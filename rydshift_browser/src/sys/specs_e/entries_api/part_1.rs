@@ -6,21 +6,21 @@
 impl FileSystemDirectoryEntry {
     /// `FileSystemDirectoryEntry.createReader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createReader"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createReader"))]
     pub fn create_reader(&self) -> FileSystemDirectoryReader {
         match self.absent {}
     }
 
     /// `FileSystemDirectoryEntry.getFile`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFile"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFile"))]
     pub fn get_file(&self) {
         match self.absent {}
     }
 
     /// `FileSystemDirectoryEntry.getFile`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFile"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFile"))]
     pub fn get_file_with_path(&self, path: Option<&str>) {
         let _ = path;
         match self.absent {}
@@ -28,7 +28,7 @@ impl FileSystemDirectoryEntry {
 
     /// `FileSystemDirectoryEntry.getFile`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFile"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFile"))]
     pub fn get_file_with_path_and_options(&self, path: Option<&str>, options: &FileSystemFlags) {
         let _ = (path, options);
         match self.absent {}
@@ -36,7 +36,7 @@ impl FileSystemDirectoryEntry {
 
     /// `FileSystemDirectoryEntry.getFile`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFile"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFile"))]
     pub fn get_file_with_path_and_options_and_success_callback(
         &self,
         path: Option<&str>,
@@ -49,7 +49,7 @@ impl FileSystemDirectoryEntry {
 
     /// `FileSystemDirectoryEntry.getFile`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFile"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFile"))]
     pub fn get_file_with_path_and_options_and_success_callback_and_error_callback(
         &self,
         path: Option<&str>,
@@ -63,14 +63,14 @@ impl FileSystemDirectoryEntry {
 
     /// `FileSystemDirectoryEntry.getDirectory`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getDirectory"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDirectory"))]
     pub fn get_directory(&self) {
         match self.absent {}
     }
 
     /// `FileSystemDirectoryEntry.getDirectory`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getDirectory"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDirectory"))]
     pub fn get_directory_with_path(&self, path: Option<&str>) {
         let _ = path;
         match self.absent {}
@@ -78,7 +78,7 @@ impl FileSystemDirectoryEntry {
 
     /// `FileSystemDirectoryEntry.getDirectory`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getDirectory"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDirectory"))]
     pub fn get_directory_with_path_and_options(
         &self,
         path: Option<&str>,
@@ -90,7 +90,7 @@ impl FileSystemDirectoryEntry {
 
     /// `FileSystemDirectoryEntry.getDirectory`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getDirectory"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDirectory"))]
     pub fn get_directory_with_path_and_options_and_success_callback(
         &self,
         path: Option<&str>,
@@ -105,7 +105,7 @@ impl FileSystemDirectoryEntry {
 impl FileSystemDirectoryEntry {
     /// `FileSystemDirectoryEntry.getDirectory`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getDirectory"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDirectory"))]
     pub fn get_directory_with_path_and_options_and_success_callback_and_error_callback(
         &self,
         path: Option<&str>,
@@ -120,20 +120,20 @@ impl FileSystemDirectoryEntry {
 
 /// `FileSystemDirectoryReader`: [MDN](https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryReader).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FileSystemDirectoryReader"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FileSystemDirectoryReader"))]
 pub struct FileSystemDirectoryReader {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for FileSystemDirectoryReader {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FileSystemDirectoryReader {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -143,14 +143,14 @@ impl PartialEq for FileSystemDirectoryReader {
 impl Eq for FileSystemDirectoryReader {}
 
 impl Handle for FileSystemDirectoryReader {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FileSystemDirectoryReader {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FileSystemDirectoryReader"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FileSystemDirectoryReader"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -159,7 +159,7 @@ impl Interface for FileSystemDirectoryReader {
 impl FileSystemDirectoryReader {
     /// `FileSystemDirectoryReader.readEntries`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "readEntries", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "readEntries", throws))]
     pub fn read_entries(&self, success_callback: &JsFunction) -> Result<(), JsError> {
         let _ = success_callback;
         match self.absent {}
@@ -167,7 +167,7 @@ impl FileSystemDirectoryReader {
 
     /// `FileSystemDirectoryReader.readEntries`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "readEntries", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "readEntries", throws))]
     pub fn read_entries_with_error_callback(
         &self,
         success_callback: &JsFunction,

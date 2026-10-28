@@ -6,7 +6,7 @@
 impl Element {
     /// `Element.slot`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "slot"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "slot"))]
     pub fn set_slot(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -14,28 +14,28 @@ impl Element {
 
     /// `Element.hasAttributes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "hasAttributes"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasAttributes"))]
     pub fn has_attributes(&self) -> bool {
         match self.absent {}
     }
 
     /// `Element.attributes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "attributes"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "attributes"))]
     pub fn attributes(&self) -> NamedNodeMap {
         match self.absent {}
     }
 
     /// `Element.getAttributeNames`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttributeNames"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttributeNames"))]
     pub fn get_attribute_names(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `Element.getAttribute`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttribute"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttribute"))]
     pub fn get_attribute(&self, qualified_name: &str) -> Option<String> {
         let _ = qualified_name;
         match self.absent {}
@@ -43,7 +43,7 @@ impl Element {
 
     /// `Element.getAttributeNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttributeNS"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttributeNS"))]
     pub fn get_attribute_ns(&self, namespace: Option<&str>, local_name: &str) -> Option<String> {
         let _ = (namespace, local_name);
         match self.absent {}
@@ -51,7 +51,7 @@ impl Element {
 
     /// `Element.setAttribute`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setAttribute", throws))]
     pub fn set_attribute(
         &self,
         qualified_name: &str,
@@ -63,7 +63,7 @@ impl Element {
 
     /// `Element.setAttributeNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setAttributeNS", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setAttributeNS", throws))]
     pub fn set_attribute_ns(
         &self,
         namespace: Option<&str>,
@@ -76,7 +76,7 @@ impl Element {
 
     /// `Element.removeAttribute`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeAttribute", throws))]
     pub fn remove_attribute(&self, qualified_name: &str) -> Result<(), JsError> {
         let _ = qualified_name;
         match self.absent {}
@@ -84,7 +84,7 @@ impl Element {
 
     /// `Element.removeAttributeNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeAttributeNS", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeAttributeNS", throws))]
     pub fn remove_attribute_ns(
         &self,
         namespace: Option<&str>,
@@ -98,7 +98,7 @@ impl Element {
 impl Element {
     /// `Element.toggleAttribute`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toggleAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toggleAttribute", throws))]
     pub fn toggle_attribute(&self, qualified_name: &str) -> Result<bool, InvalidCharacterError> {
         let _ = qualified_name;
         match self.absent {}
@@ -106,7 +106,7 @@ impl Element {
 
     /// `Element.toggleAttribute`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toggleAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toggleAttribute", throws))]
     pub fn toggle_attribute_with_force(
         &self,
         qualified_name: &str,
@@ -118,7 +118,7 @@ impl Element {
 
     /// `Element.hasAttribute`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "hasAttribute"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasAttribute"))]
     pub fn has_attribute(&self, qualified_name: &str) -> bool {
         let _ = qualified_name;
         match self.absent {}
@@ -126,7 +126,7 @@ impl Element {
 
     /// `Element.hasAttributeNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "hasAttributeNS"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasAttributeNS"))]
     pub fn has_attribute_ns(&self, namespace: Option<&str>, local_name: &str) -> bool {
         let _ = (namespace, local_name);
         match self.absent {}
@@ -134,7 +134,7 @@ impl Element {
 
     /// `Element.getAttributeNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttributeNode"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttributeNode"))]
     pub fn get_attribute_node(&self, qualified_name: &str) -> Option<Attr> {
         let _ = qualified_name;
         match self.absent {}
@@ -142,7 +142,7 @@ impl Element {
 
     /// `Element.getAttributeNodeNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttributeNodeNS"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttributeNodeNS"))]
     pub fn get_attribute_node_ns(&self, namespace: Option<&str>, local_name: &str) -> Option<Attr> {
         let _ = (namespace, local_name);
         match self.absent {}
@@ -150,7 +150,7 @@ impl Element {
 
     /// `Element.setAttributeNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setAttributeNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setAttributeNode", throws))]
     pub fn set_attribute_node(&self, attr: &Attr) -> Result<Option<Attr>, JsError> {
         let _ = attr;
         match self.absent {}
@@ -158,7 +158,7 @@ impl Element {
 
     /// `Element.setAttributeNodeNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setAttributeNodeNS", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setAttributeNodeNS", throws))]
     pub fn set_attribute_node_ns(&self, attr: &Attr) -> Result<Option<Attr>, JsError> {
         let _ = attr;
         match self.absent {}
@@ -166,7 +166,7 @@ impl Element {
 
     /// `Element.removeAttributeNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeAttributeNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeAttributeNode", throws))]
     pub fn remove_attribute_node(&self, attr: &Attr) -> Result<Attr, NotFoundError> {
         let _ = attr;
         match self.absent {}
@@ -174,7 +174,7 @@ impl Element {
 
     /// `Element.attachShadow`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "attachShadow", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "attachShadow", throws))]
     pub fn attach_shadow(&self, init: &ShadowRootInit) -> Result<ShadowRoot, NotSupportedError> {
         let _ = init;
         match self.absent {}

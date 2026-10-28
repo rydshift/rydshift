@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `DigitalCredential`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DigitalCredential`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DigitalCredential {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct DigitalCredential {
 
 impl DigitalCredential {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "DigitalCredential"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "DigitalCredential"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl DigitalCredential {
 
 /// Proof that the scope has `DocumentPictureInPicture`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.DocumentPictureInPicture`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentPictureInPicture {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct DocumentPictureInPicture {
 
 impl DocumentPictureInPicture {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "DocumentPictureInPicture"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "DocumentPictureInPicture"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl DocumentPictureInPicture {
 
 /// Proof that the scope has `DocumentPictureInPictureEvent`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.DocumentPictureInPictureEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentPictureInPictureEvent {
     _detected: (),
@@ -47,7 +47,7 @@ impl DocumentPictureInPictureEvent {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "DocumentPictureInPictureEvent")
+        rydshift::web(detect_global = "DocumentPictureInPictureEvent")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -56,7 +56,7 @@ impl DocumentPictureInPictureEvent {
 
 /// Proof that the scope has `Event.srcElement`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.srcElement`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct EventSrcElement {
     _detected: (),
@@ -64,7 +64,7 @@ pub struct EventSrcElement {
 
 impl EventSrcElement {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Event.srcElement"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Event.srcElement"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -72,7 +72,7 @@ impl EventSrcElement {
 
 /// Proof that the scope has `Event.cancelBubble`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.cancelBubble`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct EventCancelBubble {
     _detected: (),
@@ -80,7 +80,7 @@ pub struct EventCancelBubble {
 
 impl EventCancelBubble {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Event.cancelBubble"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Event.cancelBubble"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -88,7 +88,7 @@ impl EventCancelBubble {
 
 /// Proof that the scope has `Event.returnValue`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.returnValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct EventReturnValue {
     _detected: (),
@@ -96,7 +96,7 @@ pub struct EventReturnValue {
 
 impl EventReturnValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Event.returnValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Event.returnValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -104,7 +104,7 @@ impl EventReturnValue {
 
 /// Proof that the scope has `Event.initEvent`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.initEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct EventInitEvent {
     _detected: (),
@@ -112,7 +112,7 @@ pub struct EventInitEvent {
 
 impl EventInitEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Event.initEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Event.initEvent"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +120,7 @@ impl EventInitEvent {
 
 /// Proof that the scope has `EventTarget.when`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.EventTarget.when`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct EventTargetWhen {
     _detected: (),
@@ -128,7 +128,7 @@ pub struct EventTargetWhen {
 
 impl EventTargetWhen {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "EventTarget.when"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "EventTarget.when"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +136,7 @@ impl EventTargetWhen {
 
 /// Proof that the scope has `AbortSignal.timeout`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AbortSignal.timeout_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AbortSignalTimeout {
     _detected: (),
@@ -144,7 +144,7 @@ pub struct AbortSignalTimeout {
 
 impl AbortSignalTimeout {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "AbortSignal.timeout"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "AbortSignal.timeout"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +152,7 @@ impl AbortSignalTimeout {
 
 /// Proof that the scope has `Document.rootElement`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.rootElement`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentRootElement {
     _detected: (),
@@ -160,7 +160,7 @@ pub struct DocumentRootElement {
 
 impl DocumentRootElement {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.rootElement"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.rootElement"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

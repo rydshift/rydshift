@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.wakeLock`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigator.wakeLock`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "wakeLock"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "wakeLock"))]
     pub fn wake_lock(&self, feature: crate::features::NavigatorWakeLock) -> WakeLock {
         let _ = feature;
         match self.absent {}
@@ -15,20 +15,20 @@ impl Navigator {
 
 /// `WakeLock`: [MDN](https://developer.mozilla.org/docs/Web/API/WakeLock).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLock`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WakeLock"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WakeLock"))]
 pub struct WakeLock {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WakeLock {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WakeLock {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -38,14 +38,14 @@ impl PartialEq for WakeLock {
 impl Eq for WakeLock {}
 
 impl Handle for WakeLock {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WakeLock {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WakeLock"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WakeLock"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -54,14 +54,14 @@ impl Interface for WakeLock {
 impl WakeLock {
     /// `WakeLock.request`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLock.request`).
-    #[cfg_attr(rydshift, rydshift::host(method = "request", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "request", throws, promise))]
     pub fn request(&self) -> Promised<Result<WakeLockSentinel, JsError>> {
         match self.absent {}
     }
 
     /// `WakeLock.request`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLock.request`).
-    #[cfg_attr(rydshift, rydshift::host(method = "request", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "request", throws, promise))]
     pub fn request_with_type(
         &self,
         type_: WakeLockType,
@@ -73,7 +73,7 @@ impl WakeLock {
 
 /// `WakeLockSentinel`: [MDN](https://developer.mozilla.org/docs/Web/API/WakeLockSentinel).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLockSentinel`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WakeLockSentinel"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WakeLockSentinel"))]
 pub struct WakeLockSentinel {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -81,21 +81,21 @@ pub struct WakeLockSentinel {
 impl std::ops::Deref for WakeLockSentinel {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for WakeLockSentinel {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WakeLockSentinel {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -105,14 +105,14 @@ impl PartialEq for WakeLockSentinel {
 impl Eq for WakeLockSentinel {}
 
 impl Handle for WakeLockSentinel {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WakeLockSentinel {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WakeLockSentinel"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WakeLockSentinel"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -121,7 +121,7 @@ impl Interface for WakeLockSentinel {
 impl WakeLockSentinel {
     /// `WakeLockSentinel.released`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLockSentinel.released`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "released"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "released"))]
     pub fn released(&self, feature: crate::features::WakeLockSentinelReleased) -> bool {
         let _ = feature;
         match self.absent {}
@@ -129,28 +129,28 @@ impl WakeLockSentinel {
 
     /// `WakeLockSentinel.type`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLockSentinel.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> WakeLockType {
         match self.absent {}
     }
 
     /// `WakeLockSentinel.release`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLockSentinel.release`).
-    #[cfg_attr(rydshift, rydshift::host(method = "release", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "release", promise))]
     pub fn release(&self) -> Promised<()> {
         match self.absent {}
     }
 
     /// `WakeLockSentinel.onrelease`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLockSentinel.release_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onrelease"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onrelease"))]
     pub fn onrelease(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `WakeLockSentinel.onrelease`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WakeLockSentinel.release_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onrelease"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onrelease"))]
     pub fn set_onrelease(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -158,9 +158,9 @@ impl WakeLockSentinel {
 }
 
 /// The enumeration `WakeLockType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum WakeLockType {
-    #[cfg_attr(rydshift, rydshift::host(value = "screen"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "screen"))]
     Screen,
 }

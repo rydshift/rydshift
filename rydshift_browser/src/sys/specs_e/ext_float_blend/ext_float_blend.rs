@@ -5,20 +5,20 @@
 
 /// `EXT_float_blend`: [MDN](https://developer.mozilla.org/docs/Web/API/EXT_float_blend).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EXT_float_blend`).
-#[cfg_attr(rydshift, rydshift::host(interface = "EXT_float_blend"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EXT_float_blend"))]
 pub struct ExtFloatBlend {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ExtFloatBlend {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtFloatBlend {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for ExtFloatBlend {
 impl Eq for ExtFloatBlend {}
 
 impl Handle for ExtFloatBlend {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

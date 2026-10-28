@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.onresize`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onresize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onresize"))]
     pub fn set_onresize(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl Window {
 
     /// `Window.onscroll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscroll"))]
     pub fn onscroll(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onscroll`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscroll"))]
     pub fn set_onscroll(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -29,7 +29,7 @@ impl Window {
 
     /// `Window.onscrollend`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscrollend"))]
     pub fn onscrollend(&self, feature: crate::features::WindowOnscrollend) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -37,7 +37,7 @@ impl Window {
 
     /// `Window.onscrollend`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscrollend"))]
     pub fn set_onscrollend(
         &self,
         feature: crate::features::WindowOnscrollend,
@@ -49,14 +49,14 @@ impl Window {
 
     /// `Window.onsecuritypolicyviolation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsecuritypolicyviolation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsecuritypolicyviolation"))]
     pub fn onsecuritypolicyviolation(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onsecuritypolicyviolation`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsecuritypolicyviolation"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsecuritypolicyviolation"))]
     pub fn set_onsecuritypolicyviolation(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -64,7 +64,7 @@ impl Window {
 
     /// `Window.onwheel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onwheel"))]
     pub fn onwheel(&self, feature: crate::features::WindowOnwheel) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -72,7 +72,7 @@ impl Window {
 
     /// `Window.onwheel`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onwheel"))]
     pub fn set_onwheel(&self, feature: crate::features::WindowOnwheel, value: Option<&JsFunction>) {
         let _ = (feature, value);
         match self.absent {}
@@ -80,7 +80,7 @@ impl Window {
 
     /// `Window.onafterprint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onafterprint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onafterprint"))]
     pub fn onafterprint(&self) -> JsValue {
         match self.absent {}
     }
@@ -89,7 +89,7 @@ impl Window {
 impl Window {
     /// `Window.onafterprint`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onafterprint"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onafterprint"))]
     pub fn set_onafterprint(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -97,14 +97,14 @@ impl Window {
 
     /// `Window.onbeforeprint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeprint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeprint"))]
     pub fn onbeforeprint(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onbeforeprint`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeprint"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeprint"))]
     pub fn set_onbeforeprint(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -112,7 +112,7 @@ impl Window {
 
     /// `Window.onbeforeunload`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeunload"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeunload"))]
     pub fn onbeforeunload(&self, feature: crate::features::WindowOnbeforeunload) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -120,7 +120,7 @@ impl Window {
 
     /// `Window.onbeforeunload`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeunload"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeunload"))]
     pub fn set_onbeforeunload(
         &self,
         feature: crate::features::WindowOnbeforeunload,
@@ -132,14 +132,14 @@ impl Window {
 
     /// `Window.onhashchange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onhashchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onhashchange"))]
     pub fn onhashchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onhashchange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onhashchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onhashchange"))]
     pub fn set_onhashchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -147,14 +147,14 @@ impl Window {
 
     /// `Window.onlanguagechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onlanguagechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onlanguagechange"))]
     pub fn onlanguagechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onlanguagechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onlanguagechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onlanguagechange"))]
     pub fn set_onlanguagechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -162,7 +162,7 @@ impl Window {
 
     /// `Window.onmessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessage"))]
     pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }

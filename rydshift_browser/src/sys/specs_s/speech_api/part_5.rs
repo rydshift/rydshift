@@ -8,7 +8,7 @@ impl SpeechRecognitionEvent {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.SpeechRecognitionEvent.SpeechRecognitionEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "SpeechRecognitionEvent", throws)
+        rydshift::web(constructor = "SpeechRecognitionEvent", throws)
     )]
     pub fn new(
         scope: &Window,
@@ -22,14 +22,14 @@ impl SpeechRecognitionEvent {
 
     /// `SpeechRecognitionEvent.resultIndex`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.SpeechRecognitionEvent.resultIndex`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "resultIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "resultIndex"))]
     pub fn result_index(&self) -> u32 {
         match self.absent {}
     }
 
     /// `SpeechRecognitionEvent.results`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.SpeechRecognitionEvent.results`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "results"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "results"))]
     pub fn results(&self) -> SpeechRecognitionResultList {
         match self.absent {}
     }
@@ -37,20 +37,20 @@ impl SpeechRecognitionEvent {
 
 /// `SpeechGrammarList`: [MDN](https://developer.mozilla.org/docs/Web/API/SpeechGrammarList).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechGrammarList`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SpeechGrammarList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SpeechGrammarList"))]
 pub struct SpeechGrammarList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SpeechGrammarList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SpeechGrammarList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -60,14 +60,14 @@ impl PartialEq for SpeechGrammarList {
 impl Eq for SpeechGrammarList {}
 
 impl Handle for SpeechGrammarList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SpeechGrammarList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SpeechGrammarList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SpeechGrammarList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -76,7 +76,7 @@ impl Interface for SpeechGrammarList {
 impl SpeechGrammarList {
     /// `new SpeechGrammarList(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechGrammarList.SpeechGrammarList`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "SpeechGrammarList", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "SpeechGrammarList", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::SpeechGrammarList,
@@ -87,14 +87,14 @@ impl SpeechGrammarList {
 
     /// `SpeechGrammarList.length`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechGrammarList.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `SpeechGrammarList.item`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechGrammarList.item`).
-    #[cfg_attr(rydshift, rydshift::host(method = "item", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item", throws))]
     pub fn item(&self, index: u32) -> Result<JsValue, JsError> {
         let _ = index;
         match self.absent {}
@@ -102,7 +102,7 @@ impl SpeechGrammarList {
 
     /// `SpeechGrammarList.addFromString`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechGrammarList.addFromString`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addFromString", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addFromString", throws))]
     pub fn add_from_string(&self, string: &str) -> Result<(), JsError> {
         let _ = string;
         match self.absent {}
@@ -110,7 +110,7 @@ impl SpeechGrammarList {
 
     /// `SpeechGrammarList.addFromString`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechGrammarList.addFromString`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addFromString", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addFromString", throws))]
     pub fn add_from_string_with_weight(&self, string: &str, weight: f32) -> Result<(), JsError> {
         let _ = (string, weight);
         match self.absent {}
@@ -119,20 +119,20 @@ impl SpeechGrammarList {
 
 /// `SpeechRecognitionPhrase`: [MDN](https://developer.mozilla.org/docs/Web/API/SpeechRecognitionPhrase).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognitionPhrase`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SpeechRecognitionPhrase"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SpeechRecognitionPhrase"))]
 pub struct SpeechRecognitionPhrase {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SpeechRecognitionPhrase {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SpeechRecognitionPhrase {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -142,14 +142,14 @@ impl PartialEq for SpeechRecognitionPhrase {
 impl Eq for SpeechRecognitionPhrase {}
 
 impl Handle for SpeechRecognitionPhrase {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SpeechRecognitionPhrase {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SpeechRecognitionPhrase"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SpeechRecognitionPhrase"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

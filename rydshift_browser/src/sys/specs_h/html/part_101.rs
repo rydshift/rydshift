@@ -6,7 +6,7 @@
 impl CanvasRenderingContext2D {
     /// `CanvasRenderingContext2D.createPattern`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createPattern", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createPattern", throws))]
     pub fn create_pattern(
         &self,
         image: CanvasImageSource,
@@ -18,14 +18,14 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.shadowOffsetX`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowOffsetX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowOffsetX"))]
     pub fn shadow_offset_x(&self) -> f64 {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.shadowOffsetX`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowOffsetX"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowOffsetX"))]
     pub fn set_shadow_offset_x(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -33,14 +33,14 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.shadowOffsetY`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowOffsetY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowOffsetY"))]
     pub fn shadow_offset_y(&self) -> f64 {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.shadowOffsetY`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowOffsetY"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowOffsetY"))]
     pub fn set_shadow_offset_y(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -48,14 +48,14 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.shadowBlur`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowBlur"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowBlur"))]
     pub fn shadow_blur(&self) -> f64 {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.shadowBlur`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowBlur"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowBlur"))]
     pub fn set_shadow_blur(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -63,14 +63,14 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.shadowColor`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowColor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowColor"))]
     pub fn shadow_color(&self) -> String {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.shadowColor`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowColor"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowColor"))]
     pub fn set_shadow_color(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -78,7 +78,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.filter`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.filter`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "filter"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "filter"))]
     pub fn filter(&self, feature: crate::features::CanvasRenderingContext2DFilter) -> String {
         let _ = feature;
         match self.absent {}
@@ -88,7 +88,7 @@ impl CanvasRenderingContext2D {
 impl CanvasRenderingContext2D {
     /// `CanvasRenderingContext2D.filter`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.filter`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "filter"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "filter"))]
     pub fn set_filter(
         &self,
         feature: crate::features::CanvasRenderingContext2DFilter,
@@ -100,7 +100,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.clearRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearRect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearRect"))]
     pub fn clear_rect(&self, x: f64, y: f64, w: f64, h: f64) {
         let _ = (x, y, w, h);
         match self.absent {}
@@ -108,7 +108,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.fillRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillRect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fillRect"))]
     pub fn fill_rect(&self, x: f64, y: f64, w: f64, h: f64) {
         let _ = (x, y, w, h);
         match self.absent {}
@@ -116,7 +116,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.strokeRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeRect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "strokeRect"))]
     pub fn stroke_rect(&self, x: f64, y: f64, w: f64, h: f64) {
         let _ = (x, y, w, h);
         match self.absent {}
@@ -124,21 +124,21 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.beginPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "beginPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginPath"))]
     pub fn begin_path(&self) {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.fill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fill"))]
     pub fn fill(&self) {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.fill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fill"))]
     pub fn fill_with_canvas_fill_rule(&self, fill_rule: CanvasFillRule) {
         let _ = fill_rule;
         match self.absent {}
@@ -146,7 +146,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.fill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fill"))]
     pub fn fill_with_path_2_d(&self, path: &Path2D) {
         let _ = path;
         match self.absent {}
@@ -154,7 +154,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.fill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fill"))]
     pub fn fill_with_path_2_d_and_canvas_fill_rule(
         &self,
         path: &Path2D,
@@ -166,7 +166,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.stroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stroke"))]
     pub fn stroke(&self) {
         match self.absent {}
     }

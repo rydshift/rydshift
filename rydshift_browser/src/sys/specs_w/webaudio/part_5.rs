@@ -6,7 +6,7 @@
 impl AudioBuffer {
     /// `new AudioBuffer(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "AudioBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "AudioBuffer", throws))]
     pub fn new(scope: &Window, options: &AudioBufferOptions) -> Result<AudioBuffer, JsError> {
         let _ = options;
         match scope.absent {}
@@ -14,35 +14,35 @@ impl AudioBuffer {
 
     /// `AudioBuffer.sampleRate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sampleRate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sampleRate"))]
     pub fn sample_rate(&self) -> f32 {
         match self.absent {}
     }
 
     /// `AudioBuffer.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `AudioBuffer.duration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(&self) -> f64 {
         match self.absent {}
     }
 
     /// `AudioBuffer.numberOfChannels`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "numberOfChannels"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "numberOfChannels"))]
     pub fn number_of_channels(&self) -> u32 {
         match self.absent {}
     }
 
     /// `AudioBuffer.getChannelData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getChannelData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getChannelData", throws))]
     pub fn get_channel_data(&self, channel: u32) -> Result<JsValue, JsError> {
         let _ = channel;
         match self.absent {}
@@ -50,7 +50,7 @@ impl AudioBuffer {
 
     /// `AudioBuffer.copyFromChannel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "copyFromChannel", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyFromChannel", throws))]
     pub fn copy_from_channel(
         &self,
         destination: &JsValue,
@@ -62,7 +62,7 @@ impl AudioBuffer {
 
     /// `AudioBuffer.copyFromChannel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "copyFromChannel", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyFromChannel", throws))]
     pub fn copy_from_channel_with_buffer_offset(
         &self,
         destination: &JsValue,
@@ -75,7 +75,7 @@ impl AudioBuffer {
 
     /// `AudioBuffer.copyToChannel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "copyToChannel", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyToChannel", throws))]
     pub fn copy_to_channel(&self, source: &JsValue, channel_number: u32) -> Result<(), JsError> {
         let _ = (source, channel_number);
         match self.absent {}
@@ -83,7 +83,7 @@ impl AudioBuffer {
 
     /// `AudioBuffer.copyToChannel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "copyToChannel", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyToChannel", throws))]
     pub fn copy_to_channel_with_buffer_offset(
         &self,
         source: &JsValue,
@@ -97,7 +97,7 @@ impl AudioBuffer {
 
 /// `AudioNode`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioNode"))]
 pub struct AudioNode {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -105,21 +105,21 @@ pub struct AudioNode {
 impl std::ops::Deref for AudioNode {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for AudioNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -129,14 +129,14 @@ impl PartialEq for AudioNode {
 impl Eq for AudioNode {}
 
 impl Handle for AudioNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

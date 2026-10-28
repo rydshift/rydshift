@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// The dictionary `ConstrainPoint2DParameters`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ConstrainPoint2DParameters {
-    #[cfg_attr(rydshift, rydshift::host(member = "exact"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exact"))]
     pub exact: Option<Vec<Point2D>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ideal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ideal"))]
     pub ideal: Option<Vec<Point2D>>,
 }

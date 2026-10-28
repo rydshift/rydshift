@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `XRSession.domOverlayState`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.domOverlayState`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrSessionDomOverlayState {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct XrSessionDomOverlayState {
 
 impl XrSessionDomOverlayState {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "XRSession.domOverlayState"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "XRSession.domOverlayState"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl XrSessionDomOverlayState {
 
 /// Proof that the scope has `XRSession.requestHitTestSource`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestHitTestSource`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrSessionRequestHitTestSource {
     _detected: (),
@@ -31,7 +31,7 @@ impl XrSessionRequestHitTestSource {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "XRSession.requestHitTestSource")
+        rydshift::web(detect_member = "XRSession.requestHitTestSource")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -40,7 +40,7 @@ impl XrSessionRequestHitTestSource {
 
 /// Proof that the scope has `XRSession.requestHitTestSourceForTransientInput`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestHitTestSourceForTransientInput`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrSessionRequestHitTestSourceForTransientInput {
     _detected: (),
@@ -50,7 +50,7 @@ impl XrSessionRequestHitTestSourceForTransientInput {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "XRSession.requestHitTestSourceForTransientInput")
+        rydshift::web(detect_member = "XRSession.requestHitTestSourceForTransientInput")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -59,7 +59,7 @@ impl XrSessionRequestHitTestSourceForTransientInput {
 
 /// Proof that the scope has `XRSession.requestLightProbe`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestLightProbe`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrSessionRequestLightProbe {
     _detected: (),
@@ -67,10 +67,7 @@ pub struct XrSessionRequestLightProbe {
 
 impl XrSessionRequestLightProbe {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "XRSession.requestLightProbe")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "XRSession.requestLightProbe"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -78,7 +75,7 @@ impl XrSessionRequestLightProbe {
 
 /// Proof that the scope has `XRSession.preferredReflectionFormat`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.preferredReflectionFormat`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrSessionPreferredReflectionFormat {
     _detected: (),
@@ -88,7 +85,7 @@ impl XrSessionPreferredReflectionFormat {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "XRSession.preferredReflectionFormat")
+        rydshift::web(detect_member = "XRSession.preferredReflectionFormat")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -97,7 +94,7 @@ impl XrSessionPreferredReflectionFormat {
 
 /// Proof that the scope has `XRSession.initiateRoomCapture`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.initiateRoomCapture`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrSessionInitiateRoomCapture {
     _detected: (),
@@ -107,7 +104,7 @@ impl XrSessionInitiateRoomCapture {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "XRSession.initiateRoomCapture")
+        rydshift::web(detect_member = "XRSession.initiateRoomCapture")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -116,7 +113,7 @@ impl XrSessionInitiateRoomCapture {
 
 /// Proof that the scope has `XRSession.maxRenderLayers`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.maxRenderLayers`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrSessionMaxRenderLayers {
     _detected: (),
@@ -124,7 +121,7 @@ pub struct XrSessionMaxRenderLayers {
 
 impl XrSessionMaxRenderLayers {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "XRSession.maxRenderLayers"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "XRSession.maxRenderLayers"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -132,7 +129,7 @@ impl XrSessionMaxRenderLayers {
 
 /// Proof that the scope has `XRRenderState`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRenderState`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrRenderState {
     _detected: (),
@@ -140,7 +137,7 @@ pub struct XrRenderState {
 
 impl XrRenderState {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRRenderState"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRRenderState"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -148,7 +145,7 @@ impl XrRenderState {
 
 /// Proof that the scope has `XRRenderState.layers`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRenderState.layers`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrRenderStateLayers {
     _detected: (),
@@ -156,7 +153,7 @@ pub struct XrRenderStateLayers {
 
 impl XrRenderStateLayers {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "XRRenderState.layers"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "XRRenderState.layers"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -164,7 +161,7 @@ impl XrRenderStateLayers {
 
 /// Proof that the scope has `XRFrame`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrFrame {
     _detected: (),
@@ -172,7 +169,7 @@ pub struct XrFrame {
 
 impl XrFrame {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRFrame"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -180,7 +177,7 @@ impl XrFrame {
 
 /// Proof that the scope has `XRFrame.createAnchor`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.createAnchor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrFrameCreateAnchor {
     _detected: (),
@@ -188,7 +185,7 @@ pub struct XrFrameCreateAnchor {
 
 impl XrFrameCreateAnchor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "XRFrame.createAnchor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "XRFrame.createAnchor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -196,7 +193,7 @@ impl XrFrameCreateAnchor {
 
 /// Proof that the scope has `XRFrame.trackedAnchors`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.trackedAnchors`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrFrameTrackedAnchors {
     _detected: (),
@@ -204,7 +201,7 @@ pub struct XrFrameTrackedAnchors {
 
 impl XrFrameTrackedAnchors {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "XRFrame.trackedAnchors"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "XRFrame.trackedAnchors"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

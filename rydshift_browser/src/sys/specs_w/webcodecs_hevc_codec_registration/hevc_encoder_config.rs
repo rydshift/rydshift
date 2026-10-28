@@ -4,27 +4,27 @@
 // again; never edit it.
 
 /// The dictionary `HevcEncoderConfig`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HevcEncoderConfig {
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: Option<HevcBitstreamFormat>,
 }
 
 /// The enumeration `HevcBitstreamFormat`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum HevcBitstreamFormat {
-    #[cfg_attr(rydshift, rydshift::host(value = "annexb"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "annexb"))]
     Annexb,
-    #[cfg_attr(rydshift, rydshift::host(value = "hevc"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "hevc"))]
     Hevc,
 }
 
 /// The dictionary `VideoEncoderEncodeOptionsForHevc`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct VideoEncoderEncodeOptionsForHevc {
-    #[cfg_attr(rydshift, rydshift::host(member = "quantizer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "quantizer"))]
     pub quantizer: Option<Option<u16>>,
 }

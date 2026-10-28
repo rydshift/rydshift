@@ -6,14 +6,14 @@
 impl RtcRtpSender {
     /// `RTCRtpSender.track`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "track"))]
     pub fn track(&self) -> Option<MediaStreamTrack> {
         match self.absent {}
     }
 
     /// `RTCRtpSender.transport`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "transport"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "transport"))]
     pub fn transport(&self) -> Option<RtcDtlsTransport> {
         match self.absent {}
     }
@@ -22,7 +22,7 @@ impl RtcRtpSender {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "RTCRtpSender.getCapabilities")
+        rydshift::web(static_method = "RTCRtpSender.getCapabilities")
     )]
     pub fn get_capabilities(scope: &Window, kind: &str) -> Option<RtcRtpCapabilities> {
         let _ = kind;
@@ -31,7 +31,7 @@ impl RtcRtpSender {
 
     /// `RTCRtpSender.setParameters`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setParameters", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setParameters", throws, promise))]
     pub fn set_parameters(
         &self,
         parameters: &RtcRtpSendParameters,
@@ -42,7 +42,7 @@ impl RtcRtpSender {
 
     /// `RTCRtpSender.setParameters`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setParameters", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setParameters", throws, promise))]
     pub fn set_parameters_with_set_parameter_options(
         &self,
         parameters: &RtcRtpSendParameters,
@@ -54,14 +54,14 @@ impl RtcRtpSender {
 
     /// `RTCRtpSender.getParameters`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getParameters"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getParameters"))]
     pub fn get_parameters(&self) -> RtcRtpSendParameters {
         match self.absent {}
     }
 
     /// `RTCRtpSender.replaceTrack`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "replaceTrack", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "replaceTrack", throws, promise))]
     pub fn replace_track(
         &self,
         with_track: Option<&MediaStreamTrack>,
@@ -72,7 +72,7 @@ impl RtcRtpSender {
 
     /// `RTCRtpSender.setStreams`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setStreams", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setStreams", throws, variadic))]
     pub fn set_streams(&self, streams: &[MediaStream]) -> Result<(), InvalidStateError> {
         let _ = streams;
         match self.absent {}
@@ -80,14 +80,14 @@ impl RtcRtpSender {
 
     /// `RTCRtpSender.getStats`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getStats", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getStats", promise))]
     pub fn get_stats(&self) -> Promised<RtcStatsReport> {
         match self.absent {}
     }
 
     /// `RTCRtpSender.dtmf`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dtmf"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dtmf"))]
     pub fn dtmf(&self) -> Option<RtcdtmfSender> {
         match self.absent {}
     }
@@ -95,20 +95,20 @@ impl RtcRtpSender {
 
 /// `RTCRtpReceiver`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCRtpReceiver).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCRtpReceiver"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCRtpReceiver"))]
 pub struct RtcRtpReceiver {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for RtcRtpReceiver {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcRtpReceiver {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -118,14 +118,14 @@ impl PartialEq for RtcRtpReceiver {
 impl Eq for RtcRtpReceiver {}
 
 impl Handle for RtcRtpReceiver {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcRtpReceiver {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCRtpReceiver"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCRtpReceiver"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -134,14 +134,14 @@ impl Interface for RtcRtpReceiver {
 impl RtcRtpReceiver {
     /// `RTCRtpReceiver.track`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "track"))]
     pub fn track(&self) -> MediaStreamTrack {
         match self.absent {}
     }
 
     /// `RTCRtpReceiver.transport`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "transport"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "transport"))]
     pub fn transport(&self) -> Option<RtcDtlsTransport> {
         match self.absent {}
     }
@@ -150,7 +150,7 @@ impl RtcRtpReceiver {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "RTCRtpReceiver.getCapabilities")
+        rydshift::web(static_method = "RTCRtpReceiver.getCapabilities")
     )]
     pub fn get_capabilities(scope: &Window, kind: &str) -> Option<RtcRtpCapabilities> {
         let _ = kind;
@@ -159,7 +159,7 @@ impl RtcRtpReceiver {
 
     /// `RTCRtpReceiver.getParameters`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpReceiver.getParameters`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getParameters"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getParameters"))]
     pub fn get_parameters(
         &self,
         feature: crate::features::RtcRtpReceiverGetParameters,
@@ -170,28 +170,28 @@ impl RtcRtpReceiver {
 
     /// `RTCRtpReceiver.getContributingSources`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getContributingSources"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getContributingSources"))]
     pub fn get_contributing_sources(&self) -> Vec<RtcRtpContributingSource> {
         match self.absent {}
     }
 
     /// `RTCRtpReceiver.getSynchronizationSources`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getSynchronizationSources"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSynchronizationSources"))]
     pub fn get_synchronization_sources(&self) -> Vec<RtcRtpSynchronizationSource> {
         match self.absent {}
     }
 
     /// `RTCRtpReceiver.getStats`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getStats", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getStats", promise))]
     pub fn get_stats(&self) -> Promised<RtcStatsReport> {
         match self.absent {}
     }
 
     /// `RTCRtpReceiver.jitterBufferTarget`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpReceiver.jitterBufferTarget`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "jitterBufferTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "jitterBufferTarget"))]
     pub fn jitter_buffer_target(
         &self,
         feature: crate::features::RtcRtpReceiverJitterBufferTarget,
@@ -202,7 +202,7 @@ impl RtcRtpReceiver {
 
     /// `RTCRtpReceiver.jitterBufferTarget`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpReceiver.jitterBufferTarget`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "jitterBufferTarget", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "jitterBufferTarget", throws))]
     pub fn set_jitter_buffer_target(
         &self,
         feature: crate::features::RtcRtpReceiverJitterBufferTarget,

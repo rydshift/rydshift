@@ -6,7 +6,7 @@
 impl SvgsvgElement {
     /// `SVGSVGElement.ongamepadconnected`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongamepadconnected"))]
     pub fn ongamepadconnected(
         &self,
         feature: crate::features::SvgsvgElementOngamepadconnected,
@@ -17,7 +17,7 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.ongamepadconnected`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongamepadconnected"))]
     pub fn set_ongamepadconnected(
         &self,
         feature: crate::features::SvgsvgElementOngamepadconnected,
@@ -29,7 +29,7 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.ongamepaddisconnected`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepaddisconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongamepaddisconnected"))]
     pub fn ongamepaddisconnected(
         &self,
         feature: crate::features::SvgsvgElementOngamepaddisconnected,
@@ -40,7 +40,7 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.ongamepaddisconnected`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepaddisconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongamepaddisconnected"))]
     pub fn set_ongamepaddisconnected(
         &self,
         feature: crate::features::SvgsvgElementOngamepaddisconnected,
@@ -53,20 +53,20 @@ impl SvgsvgElement {
 
 /// `Gamepad`: [MDN](https://developer.mozilla.org/docs/Web/API/Gamepad).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Gamepad"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Gamepad"))]
 pub struct Gamepad {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Gamepad {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Gamepad {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -76,14 +76,14 @@ impl PartialEq for Gamepad {
 impl Eq for Gamepad {}
 
 impl Handle for Gamepad {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Gamepad {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Gamepad"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Gamepad"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -92,56 +92,56 @@ impl Interface for Gamepad {
 impl Gamepad {
     /// `Gamepad.id`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `Gamepad.index`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "index"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "index"))]
     pub fn index(&self) -> i32 {
         match self.absent {}
     }
 
     /// `Gamepad.connected`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "connected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "connected"))]
     pub fn connected(&self) -> bool {
         match self.absent {}
     }
 
     /// `Gamepad.timestamp`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timestamp"))]
     pub fn timestamp(&self) -> f64 {
         match self.absent {}
     }
 
     /// `Gamepad.mapping`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mapping"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mapping"))]
     pub fn mapping(&self) -> GamepadMappingType {
         match self.absent {}
     }
 
     /// `Gamepad.axes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "axes"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "axes"))]
     pub fn axes(&self) -> Vec<f64> {
         match self.absent {}
     }
 
     /// `Gamepad.buttons`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "buttons"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "buttons"))]
     pub fn buttons(&self) -> Vec<GamepadButton> {
         match self.absent {}
     }
 
     /// `Gamepad.vibrationActuator`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Gamepad.vibrationActuator`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vibrationActuator"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vibrationActuator"))]
     pub fn vibration_actuator(
         &self,
         feature: crate::features::GamepadVibrationActuator,
@@ -153,20 +153,20 @@ impl Gamepad {
 
 /// `GamepadButton`: [MDN](https://developer.mozilla.org/docs/Web/API/GamepadButton).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "GamepadButton"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GamepadButton"))]
 pub struct GamepadButton {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GamepadButton {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GamepadButton {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -176,14 +176,14 @@ impl PartialEq for GamepadButton {
 impl Eq for GamepadButton {}
 
 impl Handle for GamepadButton {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GamepadButton {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GamepadButton"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GamepadButton"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

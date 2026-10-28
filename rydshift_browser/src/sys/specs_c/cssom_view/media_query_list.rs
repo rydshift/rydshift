@@ -5,7 +5,7 @@
 
 /// `MediaQueryList`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaQueryList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaQueryList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaQueryList"))]
 pub struct MediaQueryList {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct MediaQueryList {
 impl std::ops::Deref for MediaQueryList {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for MediaQueryList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaQueryList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for MediaQueryList {
 impl Eq for MediaQueryList {}
 
 impl Handle for MediaQueryList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaQueryList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaQueryList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaQueryList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for MediaQueryList {
 impl MediaQueryList {
     /// `MediaQueryList.media`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "media"))]
     pub fn media(&self) -> String {
         match self.absent {}
     }
 
     /// `MediaQueryList.matches`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "matches"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "matches"))]
     pub fn matches(&self) -> bool {
         match self.absent {}
     }
 
     /// `MediaQueryList.addListener`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaQueryList.addListener`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addListener"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addListener"))]
     pub fn add_listener(&self, callback: Option<&JsFunction>) {
         let _ = callback;
         match self.absent {}
@@ -75,7 +75,7 @@ impl MediaQueryList {
 
     /// `MediaQueryList.removeListener`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaQueryList.removeListener`).
-    #[cfg_attr(rydshift, rydshift::host(method = "removeListener"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeListener"))]
     pub fn remove_listener(&self, callback: Option<&JsFunction>) {
         let _ = callback;
         match self.absent {}
@@ -83,14 +83,14 @@ impl MediaQueryList {
 
     /// `MediaQueryList.onchange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onchange"))]
     pub fn onchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MediaQueryList.onchange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onchange"))]
     pub fn set_onchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -99,7 +99,7 @@ impl MediaQueryList {
 
 /// `MediaQueryListEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaQueryListEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaQueryListEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaQueryListEvent"))]
 pub struct MediaQueryListEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -107,21 +107,21 @@ pub struct MediaQueryListEvent {
 impl std::ops::Deref for MediaQueryListEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for MediaQueryListEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaQueryListEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -131,14 +131,14 @@ impl PartialEq for MediaQueryListEvent {
 impl Eq for MediaQueryListEvent {}
 
 impl Handle for MediaQueryListEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaQueryListEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaQueryListEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaQueryListEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -147,7 +147,7 @@ impl Interface for MediaQueryListEvent {
 impl MediaQueryListEvent {
     /// `new MediaQueryListEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaQueryListEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaQueryListEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<MediaQueryListEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -155,7 +155,7 @@ impl MediaQueryListEvent {
 
     /// `new MediaQueryListEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaQueryListEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaQueryListEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -167,14 +167,14 @@ impl MediaQueryListEvent {
 
     /// `MediaQueryListEvent.media`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "media"))]
     pub fn media(&self) -> String {
         match self.absent {}
     }
 
     /// `MediaQueryListEvent.matches`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "matches"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "matches"))]
     pub fn matches(&self) -> bool {
         match self.absent {}
     }

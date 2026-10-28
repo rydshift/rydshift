@@ -6,14 +6,14 @@
 impl RtcRtpScriptTransformer {
     /// `RTCRtpScriptTransformer.readable`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer.readable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable"))]
     pub fn readable(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `RTCRtpScriptTransformer.generateKeyFrame`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer.generateKeyFrame`).
-    #[cfg_attr(rydshift, rydshift::host(method = "generateKeyFrame", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "generateKeyFrame", throws, promise))]
     pub fn generate_key_frame(
         &self,
         feature: crate::features::RtcRtpScriptTransformerGenerateKeyFrame,
@@ -24,7 +24,7 @@ impl RtcRtpScriptTransformer {
 
     /// `RTCRtpScriptTransformer.generateKeyFrame`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer.generateKeyFrame`).
-    #[cfg_attr(rydshift, rydshift::host(method = "generateKeyFrame", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "generateKeyFrame", throws, promise))]
     pub fn generate_key_frame_with_rid(
         &self,
         feature: crate::features::RtcRtpScriptTransformerGenerateKeyFrame,
@@ -38,7 +38,7 @@ impl RtcRtpScriptTransformer {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer.sendKeyFrameRequest`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "sendKeyFrameRequest", throws, promise)
+        rydshift::web(method = "sendKeyFrameRequest", throws, promise)
     )]
     pub fn send_key_frame_request(&self) -> Promised<Result<(), InvalidStateError>> {
         match self.absent {}
@@ -46,14 +46,14 @@ impl RtcRtpScriptTransformer {
 
     /// `RTCRtpScriptTransformer.writable`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer.writable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writable"))]
     pub fn writable(&self) -> WritableStream {
         match self.absent {}
     }
 
     /// `RTCRtpScriptTransformer.options`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer.options`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "options"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "options"))]
     pub fn options(&self) -> JsValue {
         match self.absent {}
     }
@@ -61,7 +61,7 @@ impl RtcRtpScriptTransformer {
 
 /// `RTCTransformEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCTransformEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCTransformEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCTransformEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCTransformEvent"))]
 pub struct RtcTransformEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -69,21 +69,21 @@ pub struct RtcTransformEvent {
 impl std::ops::Deref for RtcTransformEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for RtcTransformEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcTransformEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -93,14 +93,14 @@ impl PartialEq for RtcTransformEvent {
 impl Eq for RtcTransformEvent {}
 
 impl Handle for RtcTransformEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcTransformEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCTransformEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCTransformEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -109,82 +109,82 @@ impl Interface for RtcTransformEvent {
 impl RtcTransformEvent {
     /// `RTCTransformEvent.transformer`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCTransformEvent.transformer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "transformer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "transformer"))]
     pub fn transformer(&self) -> RtcRtpScriptTransformer {
         match self.absent {}
     }
 }
 
 /// The dictionary `RTCEncodedVideoFrameOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcEncodedVideoFrameOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "metadata"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "metadata"))]
     pub metadata: Option<RtcEncodedVideoFrameMetadata>,
 }
 
 /// The dictionary `RTCEncodedVideoFrameMetadata`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcEncodedVideoFrameMetadata {
-    #[cfg_attr(rydshift, rydshift::host(member = "synchronizationSource"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "synchronizationSource"))]
     pub synchronization_source: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "payloadType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "payloadType"))]
     pub payload_type: Option<u8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "contributingSources"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "contributingSources"))]
     pub contributing_sources: Option<Vec<u32>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rtpTimestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rtpTimestamp"))]
     pub rtp_timestamp: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "receiveTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "receiveTime"))]
     pub receive_time: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "captureTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "captureTime"))]
     pub capture_time: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "senderCaptureTimeOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "senderCaptureTimeOffset"))]
     pub sender_capture_time_offset: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mimeType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mimeType"))]
     pub mime_type: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "frameId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frameId"))]
     pub frame_id: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "dependencies"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "dependencies"))]
     pub dependencies: Option<Vec<u64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "width"))]
     pub width: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "height"))]
     pub height: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "spatialIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "spatialIndex"))]
     pub spatial_index: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "temporalIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "temporalIndex"))]
     pub temporal_index: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "timestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "timestamp"))]
     pub timestamp: Option<i64>,
 }
 
 /// The dictionary `RTCEncodedFrameMetadata`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcEncodedFrameMetadata {
-    #[cfg_attr(rydshift, rydshift::host(member = "synchronizationSource"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "synchronizationSource"))]
     pub synchronization_source: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "payloadType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "payloadType"))]
     pub payload_type: Option<u8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "contributingSources"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "contributingSources"))]
     pub contributing_sources: Option<Vec<u32>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rtpTimestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rtpTimestamp"))]
     pub rtp_timestamp: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "receiveTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "receiveTime"))]
     pub receive_time: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "captureTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "captureTime"))]
     pub capture_time: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "senderCaptureTimeOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "senderCaptureTimeOffset"))]
     pub sender_capture_time_offset: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mimeType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mimeType"))]
     pub mime_type: Option<String>,
 }
 
 /// The dictionary `RTCEncodedAudioFrameOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcEncodedAudioFrameOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "metadata"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "metadata"))]
     pub metadata: Option<RtcEncodedAudioFrameMetadata>,
 }

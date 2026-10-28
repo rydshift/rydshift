@@ -4,12 +4,12 @@
 // again; never edit it.
 
 /// One of the platform's types the union `UnsignedLongOrUnsignedLongSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UnsignedLongOrUnsignedLongSequence {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnsignedLong(u32),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     UnsignedLongSequence(Vec<u32>),
 }
 
@@ -26,12 +26,12 @@ impl From<Vec<u32>> for UnsignedLongOrUnsignedLongSequence {
 }
 
 /// One of the platform's types the union `ElementOrCssPseudoElement` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ElementOrCssPseudoElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Element"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Element"))]
     Element(Element),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSPseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSPseudoElement"))]
     CssPseudoElement(CssPseudoElement),
 }
 
@@ -48,12 +48,12 @@ impl From<CssPseudoElement> for ElementOrCssPseudoElement {
 }
 
 /// One of the platform's types the union `CssStyleValueOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum CssStyleValueOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSStyleValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSStyleValue"))]
     CssStyleValue(CssStyleValue),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -76,12 +76,12 @@ impl From<&str> for CssStyleValueOrString {
 }
 
 /// One of the platform's types the union `CssUnparsedSegment` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum CssUnparsedSegment {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSVariableReferenceValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSVariableReferenceValue"))]
     CssVariableReferenceValue(CssVariableReferenceValue),
 }
 
@@ -104,12 +104,12 @@ impl From<CssVariableReferenceValue> for CssUnparsedSegment {
 }
 
 /// One of the platform's types the union `CssNumberish` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum CssNumberish {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     Double(f64),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSNumericValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSNumericValue"))]
     CssNumericValue(CssNumericValue),
 }
 
@@ -126,14 +126,14 @@ impl From<CssNumericValue> for CssNumberish {
 }
 
 /// One of the platform's types the union `CssPerspectiveValue` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum CssPerspectiveValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSNumericValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSNumericValue"))]
     CssNumericValue(CssNumericValue),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSKeywordValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSKeywordValue"))]
     CssKeywordValue(CssKeywordValue),
 }
 
@@ -162,12 +162,12 @@ impl From<CssKeywordValue> for CssPerspectiveValue {
 }
 
 /// One of the platform's types the union `ElementOrProcessingInstruction` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ElementOrProcessingInstruction {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Element"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Element"))]
     Element(Element),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ProcessingInstruction"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ProcessingInstruction"))]
     ProcessingInstruction(ProcessingInstruction),
 }
 
@@ -184,11 +184,11 @@ impl From<ProcessingInstruction> for ElementOrProcessingInstruction {
 }
 
 /// One of the platform's types the union `AddEventListenerOptionsOrBoolean` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum AddEventListenerOptionsOrBoolean {
     AddEventListenerOptions(Box<AddEventListenerOptions>),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "boolean"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "boolean"))]
     Boolean(bool),
 }
 

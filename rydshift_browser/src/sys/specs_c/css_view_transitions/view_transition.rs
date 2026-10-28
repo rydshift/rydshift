@@ -5,20 +5,20 @@
 
 /// `ViewTransition`: [MDN](https://developer.mozilla.org/docs/Web/API/ViewTransition).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransition`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ViewTransition"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ViewTransition"))]
 pub struct ViewTransition {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ViewTransition {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ViewTransition {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for ViewTransition {
 impl Eq for ViewTransition {}
 
 impl Handle for ViewTransition {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ViewTransition {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ViewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ViewTransition"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -46,7 +46,7 @@ impl ViewTransition {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransition.updateCallbackDone`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(getter = "updateCallbackDone", throws, promise)
+        rydshift::web(getter = "updateCallbackDone", throws, promise)
     )]
     pub fn update_callback_done(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
@@ -54,28 +54,28 @@ impl ViewTransition {
 
     /// `ViewTransition.ready`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransition.ready`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ready", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ready", throws, promise))]
     pub fn ready(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `ViewTransition.finished`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransition.finished`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "finished", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "finished", throws, promise))]
     pub fn finished(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `ViewTransition.skipTransition`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransition.skipTransition`).
-    #[cfg_attr(rydshift, rydshift::host(method = "skipTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "skipTransition"))]
     pub fn skip_transition(&self) {
         match self.absent {}
     }
 
     /// `ViewTransition.types`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransition.types`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "types"))]
     pub fn types(&self, feature: crate::features::ViewTransitionTypes) -> ViewTransitionTypeSet {
         let _ = feature;
         match self.absent {}
@@ -83,7 +83,7 @@ impl ViewTransition {
 
     /// `ViewTransition.transitionRoot`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ViewTransition.transitionRoot`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "transitionRoot"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "transitionRoot"))]
     pub fn transition_root(
         &self,
         feature: crate::features::ViewTransitionTransitionRoot,
@@ -95,20 +95,20 @@ impl ViewTransition {
 
 /// `ViewTransitionTypeSet`: [MDN](https://developer.mozilla.org/docs/Web/API/ViewTransitionTypeSet).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransitionTypeSet`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ViewTransitionTypeSet"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ViewTransitionTypeSet"))]
 pub struct ViewTransitionTypeSet {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ViewTransitionTypeSet {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ViewTransitionTypeSet {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -118,14 +118,14 @@ impl PartialEq for ViewTransitionTypeSet {
 impl Eq for ViewTransitionTypeSet {}
 
 impl Handle for ViewTransitionTypeSet {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ViewTransitionTypeSet {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ViewTransitionTypeSet"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ViewTransitionTypeSet"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -2,7 +2,9 @@
 //! an enumeration's strings, a dictionary's members and a union's alternatives.
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::host::{Conversion, DictionaryMember, EnumerationValue, UnionTest, UnionVariant};
+use rydshift_ir::host::web::{
+    Conversion, DictionaryMember, EnumerationValue, UnionTest, UnionVariant,
+};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 

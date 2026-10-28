@@ -4,59 +4,59 @@
 // again; never edit it.
 
 /// The dictionary `PasswordCredentialData`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PasswordCredentialData {
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "iconURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iconURL"))]
     pub icon_url: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "origin"))]
     pub origin: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "password"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "password"))]
     pub password: String,
 }
 
 /// The dictionary `FederatedCredentialInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct FederatedCredentialInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "iconURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iconURL"))]
     pub icon_url: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "origin"))]
     pub origin: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "provider"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "provider"))]
     pub provider: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "protocol"))]
     pub protocol: Option<String>,
 }
 
 /// The enumeration `CredentialMediationRequirement`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CredentialMediationRequirement {
-    #[cfg_attr(rydshift, rydshift::host(value = "silent"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "silent"))]
     Silent,
-    #[cfg_attr(rydshift, rydshift::host(value = "optional"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "optional"))]
     Optional,
-    #[cfg_attr(rydshift, rydshift::host(value = "conditional"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "conditional"))]
     Conditional,
-    #[cfg_attr(rydshift, rydshift::host(value = "required"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "required"))]
     Required,
 }
 
 /// The dictionary `FederatedCredentialRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FederatedCredentialRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "providers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "providers"))]
     pub providers: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "protocols"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "protocols"))]
     pub protocols: Option<Vec<String>>,
 }

@@ -5,7 +5,7 @@
 
 /// `HTMLElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLElement"))]
 pub struct HtmlElement {
     pub(in crate::sys) parent: Element,
 }
@@ -13,21 +13,21 @@ pub struct HtmlElement {
 impl std::ops::Deref for HtmlElement {
     type Target = Element;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Element {
         &self.parent
     }
 }
 
 impl Clone for HtmlElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlElement {
 impl Eq for HtmlElement {}
 
 impl Handle for HtmlElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlElement {
 impl HtmlElement {
     /// `HTMLElement.title`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "title"))]
     pub fn title(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLElement.title`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "title"))]
     pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl HtmlElement {
 
     /// `HTMLElement.lang`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lang"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lang"))]
     pub fn lang(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLElement.lang`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lang"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lang"))]
     pub fn set_lang(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlElement {
 
     /// `HTMLElement.translate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "translate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "translate"))]
     pub fn translate(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLElement.translate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "translate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "translate"))]
     pub fn set_translate(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl HtmlElement {
 
     /// `HTMLElement.dir`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dir"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dir"))]
     pub fn dir(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLElement.dir`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "dir"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "dir"))]
     pub fn set_dir(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl HtmlElement {
 
     /// `HTMLElement.hidden`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hidden"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hidden"))]
     pub fn hidden(&self) -> Option<BooleanOrUnrestrictedDoubleOrString> {
         match self.absent {}
     }
 
     /// `HTMLElement.hidden`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "hidden"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hidden"))]
     pub fn set_hidden(&self, value: Option<BooleanOrUnrestrictedDoubleOrString>) {
         let _ = value;
         match self.absent {}
@@ -130,14 +130,14 @@ impl HtmlElement {
 impl HtmlElement {
     /// `HTMLElement.inert`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "inert"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inert"))]
     pub fn inert(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLElement.inert`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "inert"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "inert"))]
     pub fn set_inert(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -145,21 +145,21 @@ impl HtmlElement {
 
     /// `HTMLElement.click`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "click"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "click"))]
     pub fn click(&self) {
         match self.absent {}
     }
 
     /// `HTMLElement.accessKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "accessKey"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "accessKey"))]
     pub fn access_key(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLElement.accessKey`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "accessKey"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "accessKey"))]
     pub fn set_access_key(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -167,7 +167,7 @@ impl HtmlElement {
 
     /// `HTMLElement.accessKeyLabel`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.accessKeyLabel`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "accessKeyLabel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "accessKeyLabel"))]
     pub fn access_key_label(&self, feature: crate::features::HtmlElementAccessKeyLabel) -> String {
         let _ = feature;
         match self.absent {}
@@ -175,14 +175,14 @@ impl HtmlElement {
 
     /// `HTMLElement.draggable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "draggable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "draggable"))]
     pub fn draggable(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLElement.draggable`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "draggable"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "draggable"))]
     pub fn set_draggable(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -190,14 +190,14 @@ impl HtmlElement {
 
     /// `HTMLElement.spellcheck`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "spellcheck"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "spellcheck"))]
     pub fn spellcheck(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLElement.spellcheck`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "spellcheck"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "spellcheck"))]
     pub fn set_spellcheck(&self, value: bool) {
         let _ = value;
         match self.absent {}

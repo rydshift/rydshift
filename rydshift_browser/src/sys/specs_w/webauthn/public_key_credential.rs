@@ -5,7 +5,7 @@
 
 /// `PublicKeyCredential`: [MDN](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PublicKeyCredential"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PublicKeyCredential"))]
 pub struct PublicKeyCredential {
     pub(in crate::sys) parent: Credential,
 }
@@ -13,21 +13,21 @@ pub struct PublicKeyCredential {
 impl std::ops::Deref for PublicKeyCredential {
     type Target = Credential;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Credential {
         &self.parent
     }
 }
 
 impl Clone for PublicKeyCredential {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PublicKeyCredential {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for PublicKeyCredential {
 impl Eq for PublicKeyCredential {}
 
 impl Handle for PublicKeyCredential {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PublicKeyCredential {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PublicKeyCredential"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PublicKeyCredential"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,28 +53,28 @@ impl Interface for PublicKeyCredential {
 impl PublicKeyCredential {
     /// `PublicKeyCredential.rawId`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rawId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rawId"))]
     pub fn raw_id(&self) -> Vec<u8> {
         match self.absent {}
     }
 
     /// `PublicKeyCredential.response`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "response"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "response"))]
     pub fn response(&self) -> AuthenticatorResponse {
         match self.absent {}
     }
 
     /// `PublicKeyCredential.authenticatorAttachment`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "authenticatorAttachment"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "authenticatorAttachment"))]
     pub fn authenticator_attachment(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `PublicKeyCredential.getClientExtensionResults`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getClientExtensionResults"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getClientExtensionResults"))]
     pub fn get_client_extension_results(&self) -> AuthenticationExtensionsClientOutputs {
         match self.absent {}
     }
@@ -83,7 +83,7 @@ impl PublicKeyCredential {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PublicKeyCredential.isConditionalMediationAvailable",
             throws,
             promise
@@ -95,7 +95,7 @@ impl PublicKeyCredential {
 
     /// `PublicKeyCredential.toJSON`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PublicKeyCredential.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON", throws))]
     pub fn to_json(
         &self,
         feature: crate::features::PublicKeyCredentialToJson,
@@ -108,7 +108,7 @@ impl PublicKeyCredential {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable",
             throws,
             promise
@@ -124,7 +124,7 @@ impl PublicKeyCredential {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PublicKeyCredential.getClientCapabilities_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PublicKeyCredential.getClientCapabilities",
             throws,
             promise
@@ -142,7 +142,7 @@ impl PublicKeyCredential {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PublicKeyCredential.parseCreationOptionsFromJSON_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PublicKeyCredential.parseCreationOptionsFromJSON",
             throws
         )
@@ -160,7 +160,7 @@ impl PublicKeyCredential {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PublicKeyCredential.parseRequestOptionsFromJSON_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PublicKeyCredential.parseRequestOptionsFromJSON",
             throws
         )

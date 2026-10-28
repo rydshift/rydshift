@@ -6,14 +6,14 @@
 impl XPathEvaluator {
     /// `new XPathEvaluator(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XPathEvaluator"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XPathEvaluator"))]
     pub fn new(scope: &Window) -> XPathEvaluator {
         match scope.absent {}
     }
 
     /// `XPathEvaluator.createExpression`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createExpression"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createExpression"))]
     pub fn create_expression(&self, expression: &str) -> XPathExpression {
         let _ = expression;
         match self.absent {}
@@ -21,7 +21,7 @@ impl XPathEvaluator {
 
     /// `XPathEvaluator.createExpression`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createExpression"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createExpression"))]
     pub fn create_expression_with_resolver(
         &self,
         expression: &str,
@@ -33,7 +33,7 @@ impl XPathEvaluator {
 
     /// `XPathEvaluator.createNSResolver`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.XPathEvaluator.createNSResolver`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createNSResolver"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createNSResolver"))]
     pub fn create_ns_resolver(&self, node_resolver: &Node) -> Node {
         let _ = node_resolver;
         match self.absent {}
@@ -41,7 +41,7 @@ impl XPathEvaluator {
 
     /// `XPathEvaluator.evaluate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "evaluate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "evaluate"))]
     pub fn evaluate(&self, expression: &str, context_node: &Node) -> XPathResult {
         let _ = (expression, context_node);
         match self.absent {}
@@ -49,7 +49,7 @@ impl XPathEvaluator {
 
     /// `XPathEvaluator.evaluate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "evaluate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "evaluate"))]
     pub fn evaluate_with_resolver(
         &self,
         expression: &str,
@@ -62,7 +62,7 @@ impl XPathEvaluator {
 
     /// `XPathEvaluator.evaluate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "evaluate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "evaluate"))]
     pub fn evaluate_with_resolver_and_type(
         &self,
         expression: &str,
@@ -76,7 +76,7 @@ impl XPathEvaluator {
 
     /// `XPathEvaluator.evaluate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "evaluate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "evaluate"))]
     pub fn evaluate_with_resolver_and_type_and_result(
         &self,
         expression: &str,
@@ -92,20 +92,20 @@ impl XPathEvaluator {
 
 /// `XSLTProcessor`: [MDN](https://developer.mozilla.org/docs/Web/API/XSLTProcessor).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.XSLTProcessor`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XSLTProcessor"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XSLTProcessor"))]
 pub struct XsltProcessor {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XsltProcessor {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XsltProcessor {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -115,14 +115,14 @@ impl PartialEq for XsltProcessor {
 impl Eq for XsltProcessor {}
 
 impl Handle for XsltProcessor {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XsltProcessor {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XSLTProcessor"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XSLTProcessor"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

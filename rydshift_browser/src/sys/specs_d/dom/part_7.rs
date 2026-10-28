@@ -6,70 +6,70 @@
 impl Document {
     /// `new Document(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Document", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Document", throws))]
     pub fn new(scope: &Window) -> Result<Document, JsError> {
         match scope.absent {}
     }
 
     /// `Document.implementation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "implementation", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "implementation", throws))]
     pub fn implementation(&self) -> Result<DomImplementation, JsError> {
         match self.absent {}
     }
 
     /// `Document.URL`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "URL", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "URL", throws))]
     pub fn url(&self) -> Result<String, JsError> {
         match self.absent {}
     }
 
     /// `Document.documentURI`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "documentURI", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "documentURI", throws))]
     pub fn document_uri(&self) -> Result<String, JsError> {
         match self.absent {}
     }
 
     /// `Document.compatMode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "compatMode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "compatMode"))]
     pub fn compat_mode(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.characterSet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "characterSet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "characterSet"))]
     pub fn character_set(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.contentType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "contentType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "contentType"))]
     pub fn content_type(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.doctype`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "doctype"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "doctype"))]
     pub fn doctype(&self) -> Option<DocumentType> {
         match self.absent {}
     }
 
     /// `Document.documentElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "documentElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "documentElement"))]
     pub fn document_element(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `Document.getElementsByTagName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getElementsByTagName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getElementsByTagName"))]
     pub fn get_elements_by_tag_name(&self, qualified_name: &str) -> HtmlCollection {
         let _ = qualified_name;
         match self.absent {}
@@ -79,7 +79,7 @@ impl Document {
 impl Document {
     /// `Document.getElementsByTagNameNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getElementsByTagNameNS", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getElementsByTagNameNS", throws))]
     pub fn get_elements_by_tag_name_ns(
         &self,
         namespace: Option<&str>,
@@ -91,7 +91,7 @@ impl Document {
 
     /// `Document.getElementsByClassName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getElementsByClassName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getElementsByClassName"))]
     pub fn get_elements_by_class_name(&self, class_names: &str) -> HtmlCollection {
         let _ = class_names;
         match self.absent {}
@@ -99,7 +99,7 @@ impl Document {
 
     /// `Document.createElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createElement", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createElement", throws))]
     pub fn create_element(&self, local_name: &str) -> Result<Element, DocumentCreateElementError> {
         let _ = local_name;
         match self.absent {}
@@ -107,7 +107,7 @@ impl Document {
 
     /// `Document.createElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createElement", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createElement", throws))]
     pub fn create_element_with_options(
         &self,
         local_name: &str,
@@ -119,7 +119,7 @@ impl Document {
 
     /// `Document.createElementNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createElementNS", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createElementNS", throws))]
     pub fn create_element_ns(
         &self,
         namespace: Option<&str>,
@@ -131,7 +131,7 @@ impl Document {
 
     /// `Document.createElementNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createElementNS", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createElementNS", throws))]
     pub fn create_element_ns_with_options(
         &self,
         namespace: Option<&str>,
@@ -144,14 +144,14 @@ impl Document {
 
     /// `Document.createDocumentFragment`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createDocumentFragment"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createDocumentFragment"))]
     pub fn create_document_fragment(&self) -> DocumentFragment {
         match self.absent {}
     }
 
     /// `Document.createTextNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createTextNode"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createTextNode"))]
     pub fn create_text_node(&self, data: &str) -> Text {
         let _ = data;
         match self.absent {}
@@ -159,7 +159,7 @@ impl Document {
 
     /// `Document.createCDATASection`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createCDATASection", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createCDATASection", throws))]
     pub fn create_cdata_section(
         &self,
         data: &str,
@@ -170,7 +170,7 @@ impl Document {
 
     /// `Document.createComment`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createComment"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createComment"))]
     pub fn create_comment(&self, data: &str) -> Comment {
         let _ = data;
         match self.absent {}

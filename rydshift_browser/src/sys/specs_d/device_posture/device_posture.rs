@@ -5,7 +5,7 @@
 
 /// `DevicePosture`: [MDN](https://developer.mozilla.org/docs/Web/API/DevicePosture).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.DevicePosture`).
-#[cfg_attr(rydshift, rydshift::host(interface = "DevicePosture"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DevicePosture"))]
 pub struct DevicePosture {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct DevicePosture {
 impl std::ops::Deref for DevicePosture {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for DevicePosture {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DevicePosture {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for DevicePosture {
 impl Eq for DevicePosture {}
 
 impl Handle for DevicePosture {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DevicePosture {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DevicePosture"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DevicePosture"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for DevicePosture {
 impl DevicePosture {
     /// `DevicePosture.type`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.DevicePosture.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> DevicePostureType {
         match self.absent {}
     }
 
     /// `DevicePosture.onchange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.DevicePosture.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onchange"))]
     pub fn onchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `DevicePosture.onchange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.DevicePosture.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onchange"))]
     pub fn set_onchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -77,7 +77,7 @@ impl DevicePosture {
 impl Navigator {
     /// `Navigator.devicePosture`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.devicePosture`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "devicePosture"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "devicePosture"))]
     pub fn device_posture(
         &self,
         feature: crate::features::NavigatorDevicePosture,
@@ -88,11 +88,11 @@ impl Navigator {
 }
 
 /// The enumeration `DevicePostureType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum DevicePostureType {
-    #[cfg_attr(rydshift, rydshift::host(value = "continuous"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "continuous"))]
     Continuous,
-    #[cfg_attr(rydshift, rydshift::host(value = "folded"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "folded"))]
     Folded,
 }

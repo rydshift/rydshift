@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Window.setResizable`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.Window.setResizable`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowSetResizable {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct WindowSetResizable {
 
 impl WindowSetResizable {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.setResizable"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.setResizable"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl WindowSetResizable {
 
 /// Proof that the scope has `Window.onanimationcancel`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Element.animationcancel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnanimationcancel {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct WindowOnanimationcancel {
 
 impl WindowOnanimationcancel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onanimationcancel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onanimationcancel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl WindowOnanimationcancel {
 
 /// Proof that the scope has `Window.onauxclick`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnauxclick {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct WindowOnauxclick {
 
 impl WindowOnauxclick {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onauxclick"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl WindowOnauxclick {
 
 /// Proof that the scope has `Window.onbeforematch`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnbeforematch {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct WindowOnbeforematch {
 
 impl WindowOnbeforematch {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onbeforematch"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onbeforematch"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl WindowOnbeforematch {
 
 /// Proof that the scope has `Window.oncontextmenu`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOncontextmenu {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct WindowOncontextmenu {
 
 impl WindowOncontextmenu {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.oncontextmenu"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.oncontextmenu"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl WindowOncontextmenu {
 
 /// Proof that the scope has `Window.onkeypress`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnkeypress {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct WindowOnkeypress {
 
 impl WindowOnkeypress {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onkeypress"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onkeypress"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl WindowOnkeypress {
 
 /// Proof that the scope has `Window.onscrollend`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnscrollend {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct WindowOnscrollend {
 
 impl WindowOnscrollend {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onscrollend"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl WindowOnscrollend {
 
 /// Proof that the scope has `Window.onwheel`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnwheel {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct WindowOnwheel {
 
 impl WindowOnwheel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onwheel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl WindowOnwheel {
 
 /// Proof that the scope has `Window.onpointerrawupdate`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.pointerrawupdate_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnpointerrawupdate {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct WindowOnpointerrawupdate {
 
 impl WindowOnpointerrawupdate {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onpointerrawupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onpointerrawupdate"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl WindowOnpointerrawupdate {
 
 /// Proof that the scope has `Window.ontouchstart`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOntouchstart {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct WindowOntouchstart {
 
 impl WindowOntouchstart {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.ontouchstart"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.ontouchstart"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

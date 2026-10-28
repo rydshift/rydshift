@@ -6,7 +6,7 @@
 impl DeviceMotionEvent {
     /// `new DeviceMotionEvent(..)`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.DeviceMotionEvent.DeviceMotionEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DeviceMotionEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DeviceMotionEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<DeviceMotionEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -14,7 +14,7 @@ impl DeviceMotionEvent {
 
     /// `new DeviceMotionEvent(..)`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.DeviceMotionEvent.DeviceMotionEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DeviceMotionEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DeviceMotionEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -26,28 +26,28 @@ impl DeviceMotionEvent {
 
     /// `DeviceMotionEvent.acceleration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "acceleration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "acceleration"))]
     pub fn acceleration(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `DeviceMotionEvent.accelerationIncludingGravity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "accelerationIncludingGravity"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "accelerationIncludingGravity"))]
     pub fn acceleration_including_gravity(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `DeviceMotionEvent.rotationRate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rotationRate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rotationRate"))]
     pub fn rotation_rate(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `DeviceMotionEvent.interval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "interval"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interval"))]
     pub fn interval(&self) -> f64 {
         match self.absent {}
     }
@@ -56,7 +56,7 @@ impl DeviceMotionEvent {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEvent.requestPermission_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "DeviceMotionEvent.requestPermission", throws, promise)
+        rydshift::web(static_method = "DeviceMotionEvent.requestPermission", throws, promise)
     )]
     pub fn request_permission(
         scope: &Window,
@@ -68,65 +68,65 @@ impl DeviceMotionEvent {
 }
 
 /// The dictionary `DeviceOrientationEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DeviceOrientationEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "alpha"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "alpha"))]
     pub alpha: Option<Option<f64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "beta"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "beta"))]
     pub beta: Option<Option<f64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "gamma"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "gamma"))]
     pub gamma: Option<Option<f64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "absolute"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "absolute"))]
     pub absolute: Option<bool>,
 }
 
 /// The dictionary `DeviceMotionEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DeviceMotionEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "acceleration"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "acceleration"))]
     pub acceleration: Option<DeviceMotionEventAccelerationInit>,
-    #[cfg_attr(rydshift, rydshift::host(member = "accelerationIncludingGravity"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "accelerationIncludingGravity"))]
     pub acceleration_including_gravity: Option<DeviceMotionEventAccelerationInit>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rotationRate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rotationRate"))]
     pub rotation_rate: Option<DeviceMotionEventRotationRateInit>,
-    #[cfg_attr(rydshift, rydshift::host(member = "interval"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "interval"))]
     pub interval: Option<f64>,
 }
 
 /// The dictionary `DeviceMotionEventAccelerationInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DeviceMotionEventAccelerationInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "x"))]
     pub x: Option<Option<f64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "y"))]
     pub y: Option<Option<f64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "z"))]
     pub z: Option<Option<f64>>,
 }
 
 /// The dictionary `DeviceMotionEventRotationRateInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DeviceMotionEventRotationRateInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "alpha"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "alpha"))]
     pub alpha: Option<Option<f64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "beta"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "beta"))]
     pub beta: Option<Option<f64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "gamma"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "gamma"))]
     pub gamma: Option<Option<f64>>,
 }

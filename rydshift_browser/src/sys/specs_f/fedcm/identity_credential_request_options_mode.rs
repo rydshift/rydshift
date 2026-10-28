@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// The enumeration `IdentityCredentialRequestOptionsMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IdentityCredentialRequestOptionsMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "active"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "active"))]
     Active,
-    #[cfg_attr(rydshift, rydshift::host(value = "passive"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "passive"))]
     Passive,
 }

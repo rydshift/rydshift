@@ -6,14 +6,14 @@
 impl CssFontFeatureValuesMap {
     /// `CSSFontFeatureValuesMap.size`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `CSSFontFeatureValuesMap.get`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.get`).
-    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get"))]
     pub fn get(&self, key: &str) -> Option<Vec<u32>> {
         let _ = key;
         match self.absent {}
@@ -21,7 +21,7 @@ impl CssFontFeatureValuesMap {
 
     /// `CSSFontFeatureValuesMap.has`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, key: &str) -> bool {
         let _ = key;
         match self.absent {}
@@ -29,28 +29,28 @@ impl CssFontFeatureValuesMap {
 
     /// `CSSFontFeatureValuesMap.entries`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.entries`).
-    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "entries"))]
     pub fn entries(&self) -> Vec<(String, Vec<u32>)> {
         match self.absent {}
     }
 
     /// `CSSFontFeatureValuesMap.keys`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.keys`).
-    #[cfg_attr(rydshift, rydshift::host(method = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys"))]
     pub fn keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `CSSFontFeatureValuesMap.values`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<Vec<u32>> {
         match self.absent {}
     }
 
     /// `CSSFontFeatureValuesMap.set`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.set`).
-    #[cfg_attr(rydshift, rydshift::host(method = "set"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "set"))]
     pub fn set(&self, key: &str, value: &[u32]) -> CssFontFeatureValuesMap {
         let _ = (key, value);
         match self.absent {}
@@ -58,7 +58,7 @@ impl CssFontFeatureValuesMap {
 
     /// `CSSFontFeatureValuesMap.delete`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.delete`).
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete"))]
     pub fn delete(&self, key: &str) -> bool {
         let _ = key;
         match self.absent {}
@@ -66,7 +66,7 @@ impl CssFontFeatureValuesMap {
 
     /// `CSSFontFeatureValuesMap.clear`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSFontFeatureValuesMap.clear`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear"))]
     pub fn clear(&self) {
         match self.absent {}
     }
@@ -74,7 +74,7 @@ impl CssFontFeatureValuesMap {
 
 /// `CSSFontPaletteValuesRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSFontPaletteValuesRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSFontPaletteValuesRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSFontPaletteValuesRule"))]
 pub struct CssFontPaletteValuesRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -82,21 +82,21 @@ pub struct CssFontPaletteValuesRule {
 impl std::ops::Deref for CssFontPaletteValuesRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssFontPaletteValuesRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssFontPaletteValuesRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -106,14 +106,14 @@ impl PartialEq for CssFontPaletteValuesRule {
 impl Eq for CssFontPaletteValuesRule {}
 
 impl Handle for CssFontPaletteValuesRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssFontPaletteValuesRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSFontPaletteValuesRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSFontPaletteValuesRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -122,28 +122,28 @@ impl Interface for CssFontPaletteValuesRule {
 impl CssFontPaletteValuesRule {
     /// `CSSFontPaletteValuesRule.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontPaletteValuesRule.fontFamily`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontFamily"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontFamily"))]
     pub fn font_family(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontPaletteValuesRule.basePalette`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "basePalette"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "basePalette"))]
     pub fn base_palette(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontPaletteValuesRule.overrideColors`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "overrideColors"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "overrideColors"))]
     pub fn override_colors(&self) -> String {
         match self.absent {}
     }

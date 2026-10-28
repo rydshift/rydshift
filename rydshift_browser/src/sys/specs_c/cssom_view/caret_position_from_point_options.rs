@@ -4,87 +4,87 @@
 // again; never edit it.
 
 /// The dictionary `CaretPositionFromPointOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CaretPositionFromPointOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "shadowRoots"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shadowRoots"))]
     pub shadow_roots: Option<Vec<ShadowRoot>>,
 }
 
 /// The dictionary `CheckVisibilityOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CheckVisibilityOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "checkOpacity"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "checkOpacity"))]
     pub check_opacity: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "checkVisibilityCSS"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "checkVisibilityCSS"))]
     pub check_visibility_css: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "contentVisibilityAuto"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "contentVisibilityAuto"))]
     pub content_visibility_auto: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "opacityProperty"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "opacityProperty"))]
     pub opacity_property: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "visibilityProperty"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "visibilityProperty"))]
     pub visibility_property: Option<bool>,
 }
 
 /// The dictionary `ScrollIntoViewOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ScrollIntoViewOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "behavior"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "behavior"))]
     pub behavior: Option<ScrollBehavior>,
-    #[cfg_attr(rydshift, rydshift::host(member = "block"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "block"))]
     pub block: Option<ScrollLogicalPosition>,
-    #[cfg_attr(rydshift, rydshift::host(member = "inline"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "inline"))]
     pub inline: Option<ScrollLogicalPosition>,
-    #[cfg_attr(rydshift, rydshift::host(member = "container"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "container"))]
     pub container: Option<ScrollIntoViewContainer>,
 }
 
 /// The dictionary `ScrollToOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ScrollToOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "behavior"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "behavior"))]
     pub behavior: Option<ScrollBehavior>,
-    #[cfg_attr(rydshift, rydshift::host(member = "left"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "left"))]
     pub left: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "top"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "top"))]
     pub top: Option<f64>,
 }
 
 /// The enumeration `ScrollBehavior`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ScrollBehavior {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
-    #[cfg_attr(rydshift, rydshift::host(value = "instant"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "instant"))]
     Instant,
-    #[cfg_attr(rydshift, rydshift::host(value = "smooth"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "smooth"))]
     Smooth,
 }
 
 /// The enumeration `ScrollLogicalPosition`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ScrollLogicalPosition {
-    #[cfg_attr(rydshift, rydshift::host(value = "start"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "start"))]
     Start,
-    #[cfg_attr(rydshift, rydshift::host(value = "center"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "center"))]
     Center,
-    #[cfg_attr(rydshift, rydshift::host(value = "end"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "end"))]
     End,
-    #[cfg_attr(rydshift, rydshift::host(value = "nearest"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "nearest"))]
     Nearest,
 }
 
 /// The enumeration `ScrollIntoViewContainer`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ScrollIntoViewContainer {
-    #[cfg_attr(rydshift, rydshift::host(value = "all"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "all"))]
     All,
-    #[cfg_attr(rydshift, rydshift::host(value = "nearest"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "nearest"))]
     Nearest,
 }

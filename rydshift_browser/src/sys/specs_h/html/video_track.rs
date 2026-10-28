@@ -5,20 +5,20 @@
 
 /// `VideoTrack`: [MDN](https://developer.mozilla.org/docs/Web/API/VideoTrack).
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack`).
-#[cfg_attr(rydshift, rydshift::host(interface = "VideoTrack"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "VideoTrack"))]
 pub struct VideoTrack {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for VideoTrack {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for VideoTrack {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for VideoTrack {
 impl Eq for VideoTrack {}
 
 impl Handle for VideoTrack {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for VideoTrack {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoTrack"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,42 +44,42 @@ impl Interface for VideoTrack {
 impl VideoTrack {
     /// `VideoTrack.id`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack.id`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `VideoTrack.kind`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack.kind`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "kind"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "kind"))]
     pub fn kind(&self) -> String {
         match self.absent {}
     }
 
     /// `VideoTrack.label`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `VideoTrack.language`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack.language`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "language"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "language"))]
     pub fn language(&self) -> String {
         match self.absent {}
     }
 
     /// `VideoTrack.selected`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack.selected`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "selected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "selected"))]
     pub fn selected(&self) -> bool {
         match self.absent {}
     }
 
     /// `VideoTrack.selected`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack.selected`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "selected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "selected"))]
     pub fn set_selected(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -88,7 +88,7 @@ impl VideoTrack {
 
 /// `TextTrackList`: [MDN](https://developer.mozilla.org/docs/Web/API/TextTrackList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "TextTrackList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TextTrackList"))]
 pub struct TextTrackList {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -96,21 +96,21 @@ pub struct TextTrackList {
 impl std::ops::Deref for TextTrackList {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for TextTrackList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TextTrackList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -120,14 +120,14 @@ impl PartialEq for TextTrackList {
 impl Eq for TextTrackList {}
 
 impl Handle for TextTrackList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TextTrackList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TextTrackList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TextTrackList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -136,14 +136,14 @@ impl Interface for TextTrackList {
 impl TextTrackList {
     /// `TextTrackList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `TextTrackList.getTrackById`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTrackById"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTrackById"))]
     pub fn get_track_by_id(&self, id: &str) -> Option<TextTrack> {
         let _ = id;
         match self.absent {}
@@ -151,14 +151,14 @@ impl TextTrackList {
 
     /// `TextTrackList.onchange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onchange"))]
     pub fn onchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `TextTrackList.onchange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onchange"))]
     pub fn set_onchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -166,14 +166,14 @@ impl TextTrackList {
 
     /// `TextTrackList.onaddtrack`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onaddtrack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onaddtrack"))]
     pub fn onaddtrack(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `TextTrackList.onaddtrack`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onaddtrack"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onaddtrack"))]
     pub fn set_onaddtrack(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -181,14 +181,14 @@ impl TextTrackList {
 
     /// `TextTrackList.onremovetrack`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onremovetrack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onremovetrack"))]
     pub fn onremovetrack(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `TextTrackList.onremovetrack`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onremovetrack"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onremovetrack"))]
     pub fn set_onremovetrack(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

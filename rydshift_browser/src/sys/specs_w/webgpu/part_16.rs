@@ -6,7 +6,7 @@
 impl GpuCommandEncoder {
     /// `GPUCommandEncoder.clearBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.clearBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBuffer"))]
     pub fn clear_buffer(&self, buffer: &GpuBuffer) {
         let _ = buffer;
         match self.absent {}
@@ -14,7 +14,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.clearBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.clearBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBuffer"))]
     pub fn clear_buffer_with_offset(&self, buffer: &GpuBuffer, offset: u64) {
         let _ = (buffer, offset);
         match self.absent {}
@@ -22,7 +22,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.clearBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.clearBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBuffer"))]
     pub fn clear_buffer_with_offset_and_size(&self, buffer: &GpuBuffer, offset: u64, size: u64) {
         let _ = (buffer, offset, size);
         match self.absent {}
@@ -30,7 +30,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.resolveQuerySet`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.resolveQuerySet`).
-    #[cfg_attr(rydshift, rydshift::host(method = "resolveQuerySet"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "resolveQuerySet"))]
     pub fn resolve_query_set(
         &self,
         query_set: &GpuQuerySet,
@@ -51,14 +51,14 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.finish`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.finish`).
-    #[cfg_attr(rydshift, rydshift::host(method = "finish"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "finish"))]
     pub fn finish(&self) -> GpuCommandBuffer {
         match self.absent {}
     }
 
     /// `GPUCommandEncoder.finish`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.finish`).
-    #[cfg_attr(rydshift, rydshift::host(method = "finish"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "finish"))]
     pub fn finish_with_descriptor(
         &self,
         descriptor: &GpuCommandBufferDescriptor,
@@ -69,14 +69,14 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUCommandEncoder.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -84,7 +84,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.pushDebugGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.pushDebugGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "pushDebugGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pushDebugGroup"))]
     pub fn push_debug_group(&self, group_label: &str) {
         let _ = group_label;
         match self.absent {}
@@ -92,7 +92,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.popDebugGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.popDebugGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "popDebugGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "popDebugGroup"))]
     pub fn pop_debug_group(&self) {
         match self.absent {}
     }
@@ -101,7 +101,7 @@ impl GpuCommandEncoder {
 impl GpuCommandEncoder {
     /// `GPUCommandEncoder.insertDebugMarker`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.insertDebugMarker`).
-    #[cfg_attr(rydshift, rydshift::host(method = "insertDebugMarker"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertDebugMarker"))]
     pub fn insert_debug_marker(&self, marker_label: &str) {
         let _ = marker_label;
         match self.absent {}
@@ -110,20 +110,20 @@ impl GpuCommandEncoder {
 
 /// `GPUComputePassEncoder`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUComputePassEncoder).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUComputePassEncoder"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUComputePassEncoder"))]
 pub struct GpuComputePassEncoder {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuComputePassEncoder {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuComputePassEncoder {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -133,14 +133,14 @@ impl PartialEq for GpuComputePassEncoder {
 impl Eq for GpuComputePassEncoder {}
 
 impl Handle for GpuComputePassEncoder {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuComputePassEncoder {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUComputePassEncoder"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUComputePassEncoder"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

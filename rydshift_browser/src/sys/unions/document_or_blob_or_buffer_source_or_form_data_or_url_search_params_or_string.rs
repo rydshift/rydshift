@@ -4,19 +4,19 @@
 // again; never edit it.
 
 /// One of the platform's types the union `DocumentOrBlobOrBufferSourceOrFormDataOrUrlSearchParamsOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum DocumentOrBlobOrBufferSourceOrFormDataOrUrlSearchParamsOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Document"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Document"))]
     Document(Document),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     Blob(Blob),
     BufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FormData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FormData"))]
     FormData(FormData),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "URLSearchParams"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "URLSearchParams"))]
     UrlSearchParams(UrlSearchParams),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -63,12 +63,12 @@ impl From<&str> for DocumentOrBlobOrBufferSourceOrFormDataOrUrlSearchParamsOrStr
 }
 
 /// One of the platform's types the union `FormDataEntryValue` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum FormDataEntryValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "File"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "File"))]
     File(File),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -91,12 +91,12 @@ impl From<&str> for FormDataEntryValue {
 }
 
 /// One of the platform's types the union `BooleanOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BooleanOrString {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "boolean"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "boolean"))]
     Boolean(bool),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -119,14 +119,14 @@ impl From<&str> for BooleanOrString {
 }
 
 /// One of the platform's types the union `UnrestrictedDoubleOrCssNumericValueOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UnrestrictedDoubleOrCssNumericValueOrString {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnrestrictedDouble(f64),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSNumericValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSNumericValue"))]
     CssNumericValue(CssNumericValue),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -155,11 +155,11 @@ impl From<&str> for UnrestrictedDoubleOrCssNumericValueOrString {
 }
 
 /// One of the platform's types the union `PasswordCredentialInit` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum PasswordCredentialInit {
     PasswordCredentialData(Box<PasswordCredentialData>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLFormElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLFormElement"))]
     HtmlFormElement(HtmlFormElement),
 }
 
@@ -176,12 +176,12 @@ impl From<HtmlFormElement> for PasswordCredentialInit {
 }
 
 /// One of the platform's types the union `MediaListOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum MediaListOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaList"))]
     MediaList(MediaList),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 

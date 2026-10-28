@@ -6,14 +6,14 @@
 impl Node {
     /// `Node.cloneNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cloneNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cloneNode", throws))]
     pub fn clone_node(&self) -> Result<Node, NodeCloneNodeError> {
         match self.absent {}
     }
 
     /// `Node.cloneNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cloneNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cloneNode", throws))]
     pub fn clone_node_with_subtree(&self, subtree: bool) -> Result<Node, NodeCloneNodeError> {
         let _ = subtree;
         match self.absent {}
@@ -21,7 +21,7 @@ impl Node {
 
     /// `Node.isEqualNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isEqualNode"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isEqualNode"))]
     pub fn is_equal_node(&self, other_node: Option<&Node>) -> bool {
         let _ = other_node;
         match self.absent {}
@@ -29,7 +29,7 @@ impl Node {
 
     /// `Node.isSameNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isSameNode"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isSameNode"))]
     pub fn is_same_node(&self, other_node: Option<&Node>) -> bool {
         let _ = other_node;
         match self.absent {}
@@ -37,7 +37,7 @@ impl Node {
 
     /// `Node.compareDocumentPosition`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compareDocumentPosition"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compareDocumentPosition"))]
     pub fn compare_document_position(&self, other: &Node) -> u16 {
         let _ = other;
         match self.absent {}
@@ -45,7 +45,7 @@ impl Node {
 
     /// `Node.contains`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "contains"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "contains"))]
     pub fn contains(&self, other: Option<&Node>) -> bool {
         let _ = other;
         match self.absent {}
@@ -53,7 +53,7 @@ impl Node {
 
     /// `Node.lookupPrefix`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "lookupPrefix"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "lookupPrefix"))]
     pub fn lookup_prefix(&self, namespace: Option<&str>) -> Option<String> {
         let _ = namespace;
         match self.absent {}
@@ -61,7 +61,7 @@ impl Node {
 
     /// `Node.lookupNamespaceURI`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "lookupNamespaceURI"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "lookupNamespaceURI"))]
     pub fn lookup_namespace_uri(&self, prefix: Option<&str>) -> Option<String> {
         let _ = prefix;
         match self.absent {}
@@ -69,7 +69,7 @@ impl Node {
 
     /// `Node.isDefaultNamespace`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isDefaultNamespace"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isDefaultNamespace"))]
     pub fn is_default_namespace(&self, namespace: Option<&str>) -> bool {
         let _ = namespace;
         match self.absent {}
@@ -77,7 +77,7 @@ impl Node {
 
     /// `Node.insertBefore`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertBefore", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertBefore", throws))]
     pub fn insert_before(&self, node: &Node, child: Option<&Node>) -> Result<Node, JsError> {
         let _ = (node, child);
         match self.absent {}
@@ -87,7 +87,7 @@ impl Node {
 impl Node {
     /// `Node.appendChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "appendChild", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "appendChild", throws))]
     pub fn append_child(&self, node: &Node) -> Result<Node, JsError> {
         let _ = node;
         match self.absent {}
@@ -95,7 +95,7 @@ impl Node {
 
     /// `Node.replaceChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "replaceChild", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "replaceChild", throws))]
     pub fn replace_child(&self, node: &Node, child: &Node) -> Result<Node, JsError> {
         let _ = (node, child);
         match self.absent {}
@@ -103,7 +103,7 @@ impl Node {
 
     /// `Node.removeChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeChild", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeChild", throws))]
     pub fn remove_child(&self, child: &Node) -> Result<Node, JsError> {
         let _ = child;
         match self.absent {}
@@ -168,7 +168,7 @@ impl Node {
 
 /// `Document`: [MDN](https://developer.mozilla.org/docs/Web/API/Document).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Document"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Document"))]
 pub struct Document {
     pub(in crate::sys) parent: Node,
 }
@@ -176,21 +176,21 @@ pub struct Document {
 impl std::ops::Deref for Document {
     type Target = Node;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Node {
         &self.parent
     }
 }
 
 impl Clone for Document {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Document {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -200,14 +200,14 @@ impl PartialEq for Document {
 impl Eq for Document {}
 
 impl Handle for Document {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Document {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Document"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Document"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

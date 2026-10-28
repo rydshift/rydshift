@@ -5,20 +5,20 @@
 
 /// `CSSVariableReferenceValue`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSVariableReferenceValue).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSVariableReferenceValue`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSVariableReferenceValue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSVariableReferenceValue"))]
 pub struct CssVariableReferenceValue {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CssVariableReferenceValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssVariableReferenceValue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for CssVariableReferenceValue {
 impl Eq for CssVariableReferenceValue {}
 
 impl Handle for CssVariableReferenceValue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssVariableReferenceValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSVariableReferenceValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSVariableReferenceValue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -46,7 +46,7 @@ impl CssVariableReferenceValue {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSVariableReferenceValue.CSSVariableReferenceValue`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "CSSVariableReferenceValue", throws)
+        rydshift::web(constructor = "CSSVariableReferenceValue", throws)
     )]
     pub fn new(
         scope: &Global,
@@ -61,7 +61,7 @@ impl CssVariableReferenceValue {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSVariableReferenceValue.CSSVariableReferenceValue`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "CSSVariableReferenceValue", throws)
+        rydshift::web(constructor = "CSSVariableReferenceValue", throws)
     )]
     pub fn new_with_fallback(
         scope: &Global,
@@ -75,14 +75,14 @@ impl CssVariableReferenceValue {
 
     /// `CSSVariableReferenceValue.variable`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSVariableReferenceValue.variable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "variable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "variable"))]
     pub fn variable(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSVariableReferenceValue.variable`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSVariableReferenceValue.variable`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "variable", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "variable", throws))]
     pub fn set_variable(&self, value: &str) -> Result<(), TypeError> {
         let _ = value;
         match self.absent {}
@@ -90,7 +90,7 @@ impl CssVariableReferenceValue {
 
     /// `CSSVariableReferenceValue.fallback`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSVariableReferenceValue.fallback`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fallback"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fallback"))]
     pub fn fallback(&self) -> Option<CssUnparsedValue> {
         match self.absent {}
     }
@@ -98,7 +98,7 @@ impl CssVariableReferenceValue {
 
 /// `CSSKeywordValue`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSKeywordValue).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSKeywordValue`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSKeywordValue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSKeywordValue"))]
 pub struct CssKeywordValue {
     pub(in crate::sys) parent: CssStyleValue,
 }
@@ -106,21 +106,21 @@ pub struct CssKeywordValue {
 impl std::ops::Deref for CssKeywordValue {
     type Target = CssStyleValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssStyleValue {
         &self.parent
     }
 }
 
 impl Clone for CssKeywordValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssKeywordValue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -130,14 +130,14 @@ impl PartialEq for CssKeywordValue {
 impl Eq for CssKeywordValue {}
 
 impl Handle for CssKeywordValue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssKeywordValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSKeywordValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSKeywordValue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -146,7 +146,7 @@ impl Interface for CssKeywordValue {
 impl CssKeywordValue {
     /// `new CSSKeywordValue(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSKeywordValue.CSSKeywordValue`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSKeywordValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSKeywordValue", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssKeywordValue,
@@ -158,14 +158,14 @@ impl CssKeywordValue {
 
     /// `CSSKeywordValue.value`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSKeywordValue.value`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSKeywordValue.value`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSKeywordValue.value`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "value", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value", throws))]
     pub fn set_value(&self, value: &str) -> Result<(), TypeError> {
         let _ = value;
         match self.absent {}

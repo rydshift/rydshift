@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// One of the platform's types the union `EventListenerOptionsOrBoolean` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum EventListenerOptionsOrBoolean {
     EventListenerOptions(Box<EventListenerOptions>),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "boolean"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "boolean"))]
     Boolean(bool),
 }
 
@@ -25,10 +25,10 @@ impl From<bool> for EventListenerOptionsOrBoolean {
 }
 
 /// One of the platform's types the union `StringOrElementCreationOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrElementCreationOptions {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     ElementCreationOptions(Box<ElementCreationOptions>),
 }
@@ -52,10 +52,10 @@ impl From<ElementCreationOptions> for StringOrElementCreationOptions {
 }
 
 /// One of the platform's types the union `BooleanOrImportNodeOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BooleanOrImportNodeOptions {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "boolean"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "boolean"))]
     Boolean(bool),
     ImportNodeOptions(Box<ImportNodeOptions>),
 }
@@ -73,7 +73,7 @@ impl From<ImportNodeOptions> for BooleanOrImportNodeOptions {
 }
 
 /// One of the platform's types the union `ViewTransitionUpdateCallbackOrStartViewTransitionOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ViewTransitionUpdateCallbackOrStartViewTransitionOptions {
     ViewTransitionUpdateCallback(JsFunction),
@@ -97,12 +97,12 @@ impl From<StartViewTransitionOptions> for ViewTransitionUpdateCallbackOrStartVie
 }
 
 /// One of the platform's types the union `TrustedHtmlOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum TrustedHtmlOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedHTML"))]
     TrustedHtml(TrustedHtml),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -125,12 +125,12 @@ impl From<&str> for TrustedHtmlOrString {
 }
 
 /// One of the platform's types the union `HtmlOrSvgScriptElement` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum HtmlOrSvgScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLScriptElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLScriptElement"))]
     HtmlScriptElement(HtmlScriptElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGScriptElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGScriptElement"))]
     SvgScriptElement(SvgScriptElement),
 }
 
@@ -147,12 +147,12 @@ impl From<SvgScriptElement> for HtmlOrSvgScriptElement {
 }
 
 /// One of the platform's types the union `NodeOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum NodeOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Node"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Node"))]
     Node(Node),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 

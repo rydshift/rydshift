@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// What `RangeCompareBoundaryPoints` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RangeCompareBoundaryPointsError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "WrongDocumentError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "WrongDocumentError"))]
     WrongDocument(DomException),
 }
 
@@ -22,19 +22,19 @@ impl From<RangeCompareBoundaryPointsError> for crate::Error {
 }
 
 /// What `RangeSurroundContents` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RangeSurroundContentsError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -52,11 +52,11 @@ impl From<RangeSurroundContentsError> for crate::Error {
 }
 
 /// What `RangeIsPointInRange` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RangeIsPointInRangeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -70,13 +70,13 @@ impl From<RangeIsPointInRangeError> for crate::Error {
 }
 
 /// What `RangeComparePoint` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RangeComparePointError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "WrongDocumentError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "WrongDocumentError"))]
     WrongDocument(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -91,11 +91,11 @@ impl From<RangeComparePointError> for crate::Error {
 }
 
 /// What `TreeWalkerParentNode` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum TreeWalkerParentNodeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -109,11 +109,11 @@ impl From<TreeWalkerParentNodeError> for crate::Error {
 }
 
 /// What `TreeWalkerPreviousNode` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum TreeWalkerPreviousNodeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -127,11 +127,11 @@ impl From<TreeWalkerPreviousNodeError> for crate::Error {
 }
 
 /// What `TreeWalkerNextNode` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum TreeWalkerNextNodeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -145,11 +145,11 @@ impl From<TreeWalkerNextNodeError> for crate::Error {
 }
 
 /// What `DomTokenListAdd` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DomTokenListAddError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
     InvalidCharacter(DomException),
 }
 
@@ -163,11 +163,11 @@ impl From<DomTokenListAddError> for crate::Error {
 }
 
 /// What `DomTokenListRemove` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DomTokenListRemoveError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
     InvalidCharacter(DomException),
 }
 
@@ -181,11 +181,11 @@ impl From<DomTokenListRemoveError> for crate::Error {
 }
 
 /// What `DomTokenListToggle` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DomTokenListToggleError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
     InvalidCharacter(DomException),
 }
 

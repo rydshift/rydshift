@@ -4,59 +4,59 @@
 // again; never edit it.
 
 /// The dictionary `SummarizerSummarizeOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SummarizerSummarizeOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "context"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "context"))]
     pub context: Option<String>,
 }
 
 /// The enumeration `SummarizerType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SummarizerType {
-    #[cfg_attr(rydshift, rydshift::host(value = "tldr"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "tldr"))]
     Tldr,
-    #[cfg_attr(rydshift, rydshift::host(value = "teaser"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "teaser"))]
     Teaser,
-    #[cfg_attr(rydshift, rydshift::host(value = "key-points"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "key-points"))]
     KeyPoints,
-    #[cfg_attr(rydshift, rydshift::host(value = "headline"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "headline"))]
     Headline,
 }
 
 /// The enumeration `SummarizerFormat`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SummarizerFormat {
-    #[cfg_attr(rydshift, rydshift::host(value = "plain-text"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "plain-text"))]
     PlainText,
-    #[cfg_attr(rydshift, rydshift::host(value = "markdown"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "markdown"))]
     Markdown,
 }
 
 /// The enumeration `SummarizerLength`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SummarizerLength {
-    #[cfg_attr(rydshift, rydshift::host(value = "short"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "short"))]
     Short,
-    #[cfg_attr(rydshift, rydshift::host(value = "medium"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "medium"))]
     Medium,
-    #[cfg_attr(rydshift, rydshift::host(value = "long"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "long"))]
     Long,
 }
 
 /// The enumeration `PerformancePreference`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PerformancePreference {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
-    #[cfg_attr(rydshift, rydshift::host(value = "speed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "speed"))]
     Speed,
-    #[cfg_attr(rydshift, rydshift::host(value = "capability"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "capability"))]
     Capability,
 }

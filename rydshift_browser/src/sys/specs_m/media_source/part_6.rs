@@ -6,7 +6,7 @@
 impl SourceBufferList {
     /// `SourceBufferList.length`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBufferList.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self, feature: crate::features::SourceBufferListLength) -> u32 {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl SourceBufferList {
 
     /// `SourceBufferList.onaddsourcebuffer`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBufferList.addsourcebuffer_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onaddsourcebuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onaddsourcebuffer"))]
     pub fn onaddsourcebuffer(
         &self,
         feature: crate::features::SourceBufferListOnaddsourcebuffer,
@@ -25,7 +25,7 @@ impl SourceBufferList {
 
     /// `SourceBufferList.onaddsourcebuffer`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBufferList.addsourcebuffer_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onaddsourcebuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onaddsourcebuffer"))]
     pub fn set_onaddsourcebuffer(
         &self,
         feature: crate::features::SourceBufferListOnaddsourcebuffer,
@@ -37,7 +37,7 @@ impl SourceBufferList {
 
     /// `SourceBufferList.onremovesourcebuffer`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBufferList.removesourcebuffer_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onremovesourcebuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onremovesourcebuffer"))]
     pub fn onremovesourcebuffer(
         &self,
         feature: crate::features::SourceBufferListOnremovesourcebuffer,
@@ -48,7 +48,7 @@ impl SourceBufferList {
 
     /// `SourceBufferList.onremovesourcebuffer`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBufferList.removesourcebuffer_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onremovesourcebuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onremovesourcebuffer"))]
     pub fn set_onremovesourcebuffer(
         &self,
         feature: crate::features::SourceBufferListOnremovesourcebuffer,
@@ -61,7 +61,7 @@ impl SourceBufferList {
 
 /// `ManagedMediaSource`: [MDN](https://developer.mozilla.org/docs/Web/API/ManagedMediaSource).
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.ManagedMediaSource`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ManagedMediaSource"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ManagedMediaSource"))]
 pub struct ManagedMediaSource {
     pub(in crate::sys) parent: MediaSource,
 }
@@ -69,21 +69,21 @@ pub struct ManagedMediaSource {
 impl std::ops::Deref for ManagedMediaSource {
     type Target = MediaSource;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &MediaSource {
         &self.parent
     }
 }
 
 impl Clone for ManagedMediaSource {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ManagedMediaSource {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -93,14 +93,14 @@ impl PartialEq for ManagedMediaSource {
 impl Eq for ManagedMediaSource {}
 
 impl Handle for ManagedMediaSource {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ManagedMediaSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ManagedMediaSource"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ManagedMediaSource"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -109,7 +109,7 @@ impl Interface for ManagedMediaSource {
 impl ManagedMediaSource {
     /// `new ManagedMediaSource(..)`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.ManagedMediaSource.ManagedMediaSource`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ManagedMediaSource"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ManagedMediaSource"))]
     pub fn new(scope: &Global, feature: crate::features::ManagedMediaSource) -> ManagedMediaSource {
         let _ = feature;
         match scope.absent {}
@@ -117,21 +117,21 @@ impl ManagedMediaSource {
 
     /// `ManagedMediaSource.streaming`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.ManagedMediaSource.streaming`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "streaming"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "streaming"))]
     pub fn streaming(&self) -> bool {
         match self.absent {}
     }
 
     /// `ManagedMediaSource.onstartstreaming`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.ManagedMediaSource.startstreaming_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstartstreaming"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstartstreaming"))]
     pub fn onstartstreaming(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ManagedMediaSource.onstartstreaming`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.ManagedMediaSource.startstreaming_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstartstreaming"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstartstreaming"))]
     pub fn set_onstartstreaming(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -139,14 +139,14 @@ impl ManagedMediaSource {
 
     /// `ManagedMediaSource.onendstreaming`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.ManagedMediaSource.endstreaming_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onendstreaming"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onendstreaming"))]
     pub fn onendstreaming(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ManagedMediaSource.onendstreaming`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.ManagedMediaSource.endstreaming_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onendstreaming"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onendstreaming"))]
     pub fn set_onendstreaming(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

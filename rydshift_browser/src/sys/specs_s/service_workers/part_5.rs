@@ -6,7 +6,7 @@
 impl Clients {
     /// `Clients.get`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "get", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get", throws, promise))]
     pub fn get(&self, id: &str) -> Promised<Result<Option<Client>, SecurityError>> {
         let _ = id;
         match self.absent {}
@@ -14,14 +14,14 @@ impl Clients {
 
     /// `Clients.matchAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matchAll", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "matchAll", promise))]
     pub fn match_all(&self) -> Promised<Vec<Client>> {
         match self.absent {}
     }
 
     /// `Clients.matchAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matchAll", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "matchAll", promise))]
     pub fn match_all_with_options(&self, options: &ClientQueryOptions) -> Promised<Vec<Client>> {
         let _ = options;
         match self.absent {}
@@ -29,7 +29,7 @@ impl Clients {
 
     /// `Clients.openWindow`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "openWindow", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "openWindow", throws, promise))]
     pub fn open_window(&self, url: &str) -> Promised<Result<Option<WindowClient>, JsError>> {
         let _ = url;
         match self.absent {}
@@ -37,7 +37,7 @@ impl Clients {
 
     /// `Clients.claim`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "claim", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "claim", throws, promise))]
     pub fn claim(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
@@ -45,7 +45,7 @@ impl Clients {
 
 /// `ExtendableEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/ExtendableEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ExtendableEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ExtendableEvent"))]
 pub struct ExtendableEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -53,21 +53,21 @@ pub struct ExtendableEvent {
 impl std::ops::Deref for ExtendableEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for ExtendableEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtendableEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -77,14 +77,14 @@ impl PartialEq for ExtendableEvent {
 impl Eq for ExtendableEvent {}
 
 impl Handle for ExtendableEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ExtendableEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ExtendableEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ExtendableEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -93,7 +93,7 @@ impl Interface for ExtendableEvent {
 impl ExtendableEvent {
     /// `new ExtendableEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ExtendableEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ExtendableEvent", throws))]
     pub fn new(scope: &WorkerGlobalScope, type_: &str) -> Result<ExtendableEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -101,7 +101,7 @@ impl ExtendableEvent {
 
     /// `new ExtendableEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ExtendableEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ExtendableEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &WorkerGlobalScope,
         type_: &str,
@@ -114,7 +114,7 @@ impl ExtendableEvent {
 
 /// `InstallEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/InstallEvent).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.InstallEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "InstallEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "InstallEvent"))]
 pub struct InstallEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -122,21 +122,21 @@ pub struct InstallEvent {
 impl std::ops::Deref for InstallEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for InstallEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for InstallEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -146,14 +146,14 @@ impl PartialEq for InstallEvent {
 impl Eq for InstallEvent {}
 
 impl Handle for InstallEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for InstallEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "InstallEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "InstallEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -162,7 +162,7 @@ impl Interface for InstallEvent {
 impl InstallEvent {
     /// `new InstallEvent(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.InstallEvent.InstallEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "InstallEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "InstallEvent"))]
     pub fn new(
         scope: &WorkerGlobalScope,
         feature: crate::features::InstallEvent,
@@ -174,7 +174,7 @@ impl InstallEvent {
 
     /// `new InstallEvent(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.InstallEvent.InstallEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "InstallEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "InstallEvent"))]
     pub fn new_with_event_init_dict(
         scope: &WorkerGlobalScope,
         feature: crate::features::InstallEvent,
@@ -187,7 +187,7 @@ impl InstallEvent {
 
     /// `InstallEvent.addRoutes`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.InstallEvent.addRoutes`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addRoutes", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addRoutes", throws, promise))]
     pub fn add_routes(
         &self,
         feature: crate::features::InstallEventAddRoutes,

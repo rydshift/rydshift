@@ -8,7 +8,7 @@ impl PaymentRequest {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequest.securePaymentConfirmationAvailability_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PaymentRequest.securePaymentConfirmationAvailability",
             throws,
             promise
@@ -26,7 +26,7 @@ impl PaymentRequest {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequest.getSecurePaymentConfirmationCapabilities_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PaymentRequest.getSecurePaymentConfirmationCapabilities",
             throws,
             promise
@@ -42,84 +42,84 @@ impl PaymentRequest {
 }
 
 /// The enumeration `SecurePaymentConfirmationAvailability`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SecurePaymentConfirmationAvailability {
-    #[cfg_attr(rydshift, rydshift::host(value = "available"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "available"))]
     Available,
-    #[cfg_attr(rydshift, rydshift::host(value = "unavailable-unknown-reason"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unavailable-unknown-reason"))]
     UnavailableUnknownReason,
-    #[cfg_attr(rydshift, rydshift::host(value = "unavailable-feature-not-enabled"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unavailable-feature-not-enabled"))]
     UnavailableFeatureNotEnabled,
-    #[cfg_attr(rydshift, rydshift::host(value = "unavailable-no-permission-policy"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unavailable-no-permission-policy"))]
     UnavailableNoPermissionPolicy,
     #[cfg_attr(
         rydshift,
-        rydshift::host(value = "unavailable-no-user-verifying-platform-authenticator")
+        rydshift::web(value = "unavailable-no-user-verifying-platform-authenticator")
     )]
     UnavailableNoUserVerifyingPlatformAuthenticator,
 }
 
 /// The dictionary `AuthenticationExtensionsPaymentOutputs`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AuthenticationExtensionsPaymentOutputs {
-    #[cfg_attr(rydshift, rydshift::host(member = "browserBoundSignature"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "browserBoundSignature"))]
     pub browser_bound_signature: Option<BrowserBoundSignature>,
 }
 
 /// The dictionary `BrowserBoundSignature`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct BrowserBoundSignature {
-    #[cfg_attr(rydshift, rydshift::host(member = "signature"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signature"))]
     pub signature: Vec<u8>,
 }
 
 /// The dictionary `AuthenticationExtensionsPaymentInputs`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AuthenticationExtensionsPaymentInputs {
-    #[cfg_attr(rydshift, rydshift::host(member = "isPayment"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isPayment"))]
     pub is_payment: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "browserBoundPubKeyCredParams"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "browserBoundPubKeyCredParams"))]
     pub browser_bound_pub_key_cred_params: Option<Vec<PublicKeyCredentialParameters>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rpId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rpId"))]
     pub rp_id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "topOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "topOrigin"))]
     pub top_origin: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "payeeName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "payeeName"))]
     pub payee_name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "payeeOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "payeeOrigin"))]
     pub payee_origin: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "paymentEntitiesLogos"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "paymentEntitiesLogos"))]
     pub payment_entities_logos: Option<Vec<PaymentEntityLogo>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "total"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "total"))]
     pub total: Option<PaymentCurrencyAmount>,
-    #[cfg_attr(rydshift, rydshift::host(member = "instrument"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "instrument"))]
     pub instrument: Option<PaymentCredentialInstrument>,
 }
 
 /// The dictionary `PaymentEntityLogo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PaymentEntityLogo {
-    #[cfg_attr(rydshift, rydshift::host(member = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "url"))]
     pub url: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: String,
 }
 
 /// The dictionary `PaymentCredentialInstrument`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PaymentCredentialInstrument {
-    #[cfg_attr(rydshift, rydshift::host(member = "displayName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "displayName"))]
     pub display_name: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "icon"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "icon"))]
     pub icon: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "iconMustBeShown"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iconMustBeShown"))]
     pub icon_must_be_shown: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "details"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "details"))]
     pub details: Option<String>,
 }

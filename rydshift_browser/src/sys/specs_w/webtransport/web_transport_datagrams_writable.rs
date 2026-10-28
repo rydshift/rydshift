@@ -5,7 +5,7 @@
 
 /// `WebTransportDatagramsWritable`: [MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramsWritable).
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramsWritable`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WebTransportDatagramsWritable"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebTransportDatagramsWritable"))]
 pub struct WebTransportDatagramsWritable {
     pub(in crate::sys) parent: WritableStream,
 }
@@ -13,21 +13,21 @@ pub struct WebTransportDatagramsWritable {
 impl std::ops::Deref for WebTransportDatagramsWritable {
     type Target = WritableStream;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WritableStream {
         &self.parent
     }
 }
 
 impl Clone for WebTransportDatagramsWritable {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebTransportDatagramsWritable {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,17 +37,14 @@ impl PartialEq for WebTransportDatagramsWritable {
 impl Eq for WebTransportDatagramsWritable {}
 
 impl Handle for WebTransportDatagramsWritable {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebTransportDatagramsWritable {
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(instance_of = "WebTransportDatagramsWritable")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebTransportDatagramsWritable"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -56,14 +53,14 @@ impl Interface for WebTransportDatagramsWritable {
 impl WebTransportDatagramsWritable {
     /// `WebTransportDatagramsWritable.sendGroup`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramsWritable.sendGroup`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sendGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sendGroup"))]
     pub fn send_group(&self) -> Option<WebTransportSendGroup> {
         match self.absent {}
     }
 
     /// `WebTransportDatagramsWritable.sendGroup`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramsWritable.sendGroup`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "sendGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "sendGroup", throws))]
     pub fn set_send_group(
         &self,
         value: Option<&WebTransportSendGroup>,
@@ -74,14 +71,14 @@ impl WebTransportDatagramsWritable {
 
     /// `WebTransportDatagramsWritable.sendOrder`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramsWritable.sendOrder`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sendOrder"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sendOrder"))]
     pub fn send_order(&self) -> i64 {
         match self.absent {}
     }
 
     /// `WebTransportDatagramsWritable.sendOrder`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramsWritable.sendOrder`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "sendOrder"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "sendOrder"))]
     pub fn set_send_order(&self, value: i64) {
         let _ = value;
         match self.absent {}
@@ -92,21 +89,21 @@ impl WebTransportDatagramsWritable {
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream`).
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "WebTransportDatagramDuplexStream")
+    rydshift::web(interface = "WebTransportDatagramDuplexStream")
 )]
 pub struct WebTransportDatagramDuplexStream {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebTransportDatagramDuplexStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebTransportDatagramDuplexStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -116,7 +113,7 @@ impl PartialEq for WebTransportDatagramDuplexStream {
 impl Eq for WebTransportDatagramDuplexStream {}
 
 impl Handle for WebTransportDatagramDuplexStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -125,7 +122,7 @@ impl Handle for WebTransportDatagramDuplexStream {
 impl Interface for WebTransportDatagramDuplexStream {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "WebTransportDatagramDuplexStream")
+        rydshift::web(instance_of = "WebTransportDatagramDuplexStream")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()

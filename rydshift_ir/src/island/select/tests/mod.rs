@@ -97,6 +97,7 @@ pub(super) fn opt_in(expresses: &[Need]) -> Capabilities {
         ir_version: crate::plugin::IR_VERSION.to_owned(),
         conventions: 1,
         decisions: Vec::new(),
+        hosts: BTreeSet::new(),
         expresses: expresses.iter().copied().collect(),
         islands: IslandSupport::OptIn(OptInHint {
             error: "no {need} without the opt-in".to_owned(),
@@ -129,6 +130,7 @@ pub(super) fn enabled() -> Capabilities {
         ir_version: crate::plugin::IR_VERSION.to_owned(),
         conventions: 1,
         decisions: Vec::new(),
+        hosts: BTreeSet::new(),
         expresses: BTreeSet::new(),
         islands: IslandSupport::Enabled(Box::new(IslandHost {
             target: target("wasm32-wasip1"),

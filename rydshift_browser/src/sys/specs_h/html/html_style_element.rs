@@ -5,7 +5,7 @@
 
 /// `HTMLStyleElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLStyleElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLStyleElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLStyleElement"))]
 pub struct HtmlStyleElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlStyleElement {
 impl std::ops::Deref for HtmlStyleElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlStyleElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlStyleElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlStyleElement {
 impl Eq for HtmlStyleElement {}
 
 impl Handle for HtmlStyleElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlStyleElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLStyleElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLStyleElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlStyleElement {
 impl HtmlStyleElement {
     /// `HTMLStyleElement.disabled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "disabled"))]
     pub fn disabled(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLStyleElement.disabled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "disabled"))]
     pub fn set_disabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl HtmlStyleElement {
 
     /// `HTMLStyleElement.media`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "media"))]
     pub fn media(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLStyleElement.media`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "media"))]
     pub fn set_media(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,7 +83,7 @@ impl HtmlStyleElement {
 
     /// `HTMLStyleElement.blocking`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLStyleElement.blocking`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "blocking"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "blocking"))]
     pub fn blocking(&self, feature: crate::features::HtmlStyleElementBlocking) -> DomTokenList {
         let _ = feature;
         match self.absent {}
@@ -91,14 +91,14 @@ impl HtmlStyleElement {
 
     /// `HTMLStyleElement.type`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLStyleElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLStyleElement.type`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLStyleElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -107,7 +107,7 @@ impl HtmlStyleElement {
 
 /// `HTMLBodyElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLBodyElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLBodyElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLBodyElement"))]
 pub struct HtmlBodyElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -115,21 +115,21 @@ pub struct HtmlBodyElement {
 impl std::ops::Deref for HtmlBodyElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlBodyElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlBodyElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -139,14 +139,14 @@ impl PartialEq for HtmlBodyElement {
 impl Eq for HtmlBodyElement {}
 
 impl Handle for HtmlBodyElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlBodyElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLBodyElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLBodyElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,14 +6,14 @@
 impl HtmlVideoElement {
     /// `HTMLVideoElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLVideoElement.width`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlVideoElement {
 
     /// `HTMLVideoElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLVideoElement.height`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "height"))]
     pub fn set_height(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -36,28 +36,28 @@ impl HtmlVideoElement {
 
     /// `HTMLVideoElement.videoWidth`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "videoWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "videoWidth"))]
     pub fn video_width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLVideoElement.videoHeight`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "videoHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "videoHeight"))]
     pub fn video_height(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLVideoElement.poster`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "poster"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "poster"))]
     pub fn poster(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLVideoElement.poster`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "poster"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "poster"))]
     pub fn set_poster(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -65,7 +65,7 @@ impl HtmlVideoElement {
 
     /// `HTMLVideoElement.playsInline`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.playsInline`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "playsInline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "playsInline"))]
     pub fn plays_inline(&self, feature: crate::features::HtmlVideoElementPlaysInline) -> bool {
         let _ = feature;
         match self.absent {}
@@ -73,7 +73,7 @@ impl HtmlVideoElement {
 
     /// `HTMLVideoElement.playsInline`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.playsInline`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "playsInline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "playsInline"))]
     pub fn set_plays_inline(
         &self,
         feature: crate::features::HtmlVideoElementPlaysInline,
@@ -86,7 +86,7 @@ impl HtmlVideoElement {
 
 /// `HTMLAudioElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLAudioElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLAudioElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLAudioElement"))]
 pub struct HtmlAudioElement {
     pub(in crate::sys) parent: HtmlMediaElement,
 }
@@ -94,21 +94,21 @@ pub struct HtmlAudioElement {
 impl std::ops::Deref for HtmlAudioElement {
     type Target = HtmlMediaElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlMediaElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlAudioElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlAudioElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -118,14 +118,14 @@ impl PartialEq for HtmlAudioElement {
 impl Eq for HtmlAudioElement {}
 
 impl Handle for HtmlAudioElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlAudioElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLAudioElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLAudioElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -133,7 +133,7 @@ impl Interface for HtmlAudioElement {
 
 /// `HTMLTrackElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLTrackElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLTrackElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLTrackElement"))]
 pub struct HtmlTrackElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -141,21 +141,21 @@ pub struct HtmlTrackElement {
 impl std::ops::Deref for HtmlTrackElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlTrackElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlTrackElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -165,14 +165,14 @@ impl PartialEq for HtmlTrackElement {
 impl Eq for HtmlTrackElement {}
 
 impl Handle for HtmlTrackElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlTrackElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLTrackElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLTrackElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

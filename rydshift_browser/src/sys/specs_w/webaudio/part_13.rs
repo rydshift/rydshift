@@ -6,7 +6,7 @@
 impl BiquadFilterNode {
     /// `new BiquadFilterNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BiquadFilterNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BiquadFilterNode", throws))]
     pub fn new(scope: &Window, context: &BaseAudioContext) -> Result<BiquadFilterNode, JsError> {
         let _ = context;
         match scope.absent {}
@@ -14,7 +14,7 @@ impl BiquadFilterNode {
 
     /// `new BiquadFilterNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BiquadFilterNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BiquadFilterNode", throws))]
     pub fn new_with_options(
         scope: &Window,
         context: &BaseAudioContext,
@@ -26,14 +26,14 @@ impl BiquadFilterNode {
 
     /// `BiquadFilterNode.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> BiquadFilterType {
         match self.absent {}
     }
 
     /// `BiquadFilterNode.type`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: BiquadFilterType) {
         let _ = value;
         match self.absent {}
@@ -41,35 +41,35 @@ impl BiquadFilterNode {
 
     /// `BiquadFilterNode.frequency`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "frequency"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "frequency"))]
     pub fn frequency(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `BiquadFilterNode.detune`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "detune"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "detune"))]
     pub fn detune(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `BiquadFilterNode.Q`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "Q"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "Q"))]
     pub fn q(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `BiquadFilterNode.gain`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "gain"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gain"))]
     pub fn gain(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `BiquadFilterNode.getFrequencyResponse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFrequencyResponse"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFrequencyResponse"))]
     pub fn get_frequency_response(
         &self,
         frequency_hz: &JsValue,
@@ -83,7 +83,7 @@ impl BiquadFilterNode {
 
 /// `ChannelMergerNode`: [MDN](https://developer.mozilla.org/docs/Web/API/ChannelMergerNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ChannelMergerNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ChannelMergerNode"))]
 pub struct ChannelMergerNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -91,21 +91,21 @@ pub struct ChannelMergerNode {
 impl std::ops::Deref for ChannelMergerNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for ChannelMergerNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ChannelMergerNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -115,14 +115,14 @@ impl PartialEq for ChannelMergerNode {
 impl Eq for ChannelMergerNode {}
 
 impl Handle for ChannelMergerNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ChannelMergerNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ChannelMergerNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ChannelMergerNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -131,7 +131,7 @@ impl Interface for ChannelMergerNode {
 impl ChannelMergerNode {
     /// `new ChannelMergerNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ChannelMergerNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ChannelMergerNode", throws))]
     pub fn new(scope: &Window, context: &BaseAudioContext) -> Result<ChannelMergerNode, JsError> {
         let _ = context;
         match scope.absent {}
@@ -139,7 +139,7 @@ impl ChannelMergerNode {
 
     /// `new ChannelMergerNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ChannelMergerNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ChannelMergerNode", throws))]
     pub fn new_with_options(
         scope: &Window,
         context: &BaseAudioContext,
@@ -152,7 +152,7 @@ impl ChannelMergerNode {
 
 /// `ChannelSplitterNode`: [MDN](https://developer.mozilla.org/docs/Web/API/ChannelSplitterNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ChannelSplitterNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ChannelSplitterNode"))]
 pub struct ChannelSplitterNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -160,21 +160,21 @@ pub struct ChannelSplitterNode {
 impl std::ops::Deref for ChannelSplitterNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for ChannelSplitterNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ChannelSplitterNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -184,14 +184,14 @@ impl PartialEq for ChannelSplitterNode {
 impl Eq for ChannelSplitterNode {}
 
 impl Handle for ChannelSplitterNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ChannelSplitterNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ChannelSplitterNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ChannelSplitterNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

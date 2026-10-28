@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Window.onorientationchange`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.orientationchange_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnorientationchange {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct WindowOnorientationchange {
 
 impl WindowOnorientationchange {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onorientationchange"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onorientationchange"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl WindowOnorientationchange {
 
 /// Proof that the scope has `Window.cookieStore`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.cookieStore`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowCookieStore {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct WindowCookieStore {
 
 impl WindowCookieStore {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.cookieStore"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.cookieStore"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl WindowCookieStore {
 
 /// Proof that the scope has `Window.crashReport`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.crashReport`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowCrashReport {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct WindowCrashReport {
 
 impl WindowCrashReport {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.crashReport"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.crashReport"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl WindowCrashReport {
 
 /// Proof that the scope has `Window.requestResize`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.requestResize`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowRequestResize {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct WindowRequestResize {
 
 impl WindowRequestResize {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.requestResize"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.requestResize"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl WindowRequestResize {
 
 /// Proof that the scope has `Window.viewport`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.viewport`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowViewport {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct WindowViewport {
 
 impl WindowViewport {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.viewport"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.viewport"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl WindowViewport {
 
 /// Proof that the scope has `Window.devicePixelRatio`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.devicePixelRatio`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowDevicePixelRatio {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct WindowDevicePixelRatio {
 
 impl WindowDevicePixelRatio {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.devicePixelRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.devicePixelRatio"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl WindowDevicePixelRatio {
 
 /// Proof that the scope has `Window.getDigitalGoodsService`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.getDigitalGoodsService`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowGetDigitalGoodsService {
     _detected: (),
@@ -111,7 +111,7 @@ impl WindowGetDigitalGoodsService {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Window.getDigitalGoodsService")
+        rydshift::web(detect_member = "Window.getDigitalGoodsService")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -120,7 +120,7 @@ impl WindowGetDigitalGoodsService {
 
 /// Proof that the scope has `Window.documentPictureInPicture`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.documentPictureInPicture`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowDocumentPictureInPicture {
     _detected: (),
@@ -130,7 +130,7 @@ impl WindowDocumentPictureInPicture {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Window.documentPictureInPicture")
+        rydshift::web(detect_member = "Window.documentPictureInPicture")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -139,7 +139,7 @@ impl WindowDocumentPictureInPicture {
 
 /// Proof that the scope has `Window.event`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowEvent {
     _detected: (),
@@ -147,7 +147,7 @@ pub struct WindowEvent {
 
 impl WindowEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.event"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.event"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -155,7 +155,7 @@ impl WindowEvent {
 
 /// Proof that the scope has `Window.fence`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.fence`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowFence {
     _detected: (),
@@ -163,7 +163,7 @@ pub struct WindowFence {
 
 impl WindowFence {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.fence"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.fence"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -171,7 +171,7 @@ impl WindowFence {
 
 /// Proof that the scope has `Window.fetchLater`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.fetchLater`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowFetchLater {
     _detected: (),
@@ -179,7 +179,7 @@ pub struct WindowFetchLater {
 
 impl WindowFetchLater {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.fetchLater"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.fetchLater"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

@@ -5,7 +5,7 @@
 
 /// `WebGLVertexArrayObjectOES`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLVertexArrayObjectOES).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLVertexArrayObjectOES"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLVertexArrayObjectOES"))]
 pub struct WebGlVertexArrayObjectOes {
     pub(in crate::sys) parent: WebGlObject,
 }
@@ -13,21 +13,21 @@ pub struct WebGlVertexArrayObjectOes {
 impl std::ops::Deref for WebGlVertexArrayObjectOes {
     type Target = WebGlObject;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WebGlObject {
         &self.parent
     }
 }
 
 impl Clone for WebGlVertexArrayObjectOes {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlVertexArrayObjectOes {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,7 +37,7 @@ impl PartialEq for WebGlVertexArrayObjectOes {
 impl Eq for WebGlVertexArrayObjectOes {}
 
 impl Handle for WebGlVertexArrayObjectOes {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -45,20 +45,20 @@ impl Handle for WebGlVertexArrayObjectOes {
 
 /// `OES_vertex_array_object`: [MDN](https://developer.mozilla.org/docs/Web/API/OES_vertex_array_object).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OES_vertex_array_object"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OES_vertex_array_object"))]
 pub struct OesVertexArrayObject {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for OesVertexArrayObject {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OesVertexArrayObject {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -68,7 +68,7 @@ impl PartialEq for OesVertexArrayObject {
 impl Eq for OesVertexArrayObject {}
 
 impl Handle for OesVertexArrayObject {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -77,14 +77,14 @@ impl Handle for OesVertexArrayObject {
 impl OesVertexArrayObject {
     /// `OES_vertex_array_object.createVertexArrayOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createVertexArrayOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createVertexArrayOES"))]
     pub fn create_vertex_array_oes(&self) -> WebGlVertexArrayObjectOes {
         match self.absent {}
     }
 
     /// `OES_vertex_array_object.deleteVertexArrayOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteVertexArrayOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteVertexArrayOES"))]
     pub fn delete_vertex_array_oes(&self, array_object: Option<&WebGlVertexArrayObjectOes>) {
         let _ = array_object;
         match self.absent {}
@@ -92,7 +92,7 @@ impl OesVertexArrayObject {
 
     /// `OES_vertex_array_object.isVertexArrayOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isVertexArrayOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isVertexArrayOES"))]
     pub fn is_vertex_array_oes(&self, array_object: Option<&WebGlVertexArrayObjectOes>) -> bool {
         let _ = array_object;
         match self.absent {}
@@ -100,7 +100,7 @@ impl OesVertexArrayObject {
 
     /// `OES_vertex_array_object.bindVertexArrayOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bindVertexArrayOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bindVertexArrayOES"))]
     pub fn bind_vertex_array_oes(&self, array_object: Option<&WebGlVertexArrayObjectOes>) {
         let _ = array_object;
         match self.absent {}

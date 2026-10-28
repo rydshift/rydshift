@@ -6,14 +6,14 @@
 impl GpuRenderBundleEncoder {
     /// `GPURenderBundleEncoder.finish`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.finish`).
-    #[cfg_attr(rydshift, rydshift::host(method = "finish"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "finish"))]
     pub fn finish(&self) -> GpuRenderBundle {
         match self.absent {}
     }
 
     /// `GPURenderBundleEncoder.finish`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.finish`).
-    #[cfg_attr(rydshift, rydshift::host(method = "finish"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "finish"))]
     pub fn finish_with_descriptor(
         &self,
         descriptor: &GpuRenderBundleDescriptor,
@@ -24,14 +24,14 @@ impl GpuRenderBundleEncoder {
 
     /// `GPURenderBundleEncoder.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPURenderBundleEncoder.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -39,7 +39,7 @@ impl GpuRenderBundleEncoder {
 
     /// `GPURenderBundleEncoder.pushDebugGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.pushDebugGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "pushDebugGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pushDebugGroup"))]
     pub fn push_debug_group(&self, group_label: &str) {
         let _ = group_label;
         match self.absent {}
@@ -47,14 +47,14 @@ impl GpuRenderBundleEncoder {
 
     /// `GPURenderBundleEncoder.popDebugGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.popDebugGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "popDebugGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "popDebugGroup"))]
     pub fn pop_debug_group(&self) {
         match self.absent {}
     }
 
     /// `GPURenderBundleEncoder.insertDebugMarker`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.insertDebugMarker`).
-    #[cfg_attr(rydshift, rydshift::host(method = "insertDebugMarker"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertDebugMarker"))]
     pub fn insert_debug_marker(&self, marker_label: &str) {
         let _ = marker_label;
         match self.absent {}
@@ -62,7 +62,7 @@ impl GpuRenderBundleEncoder {
 
     /// `GPURenderBundleEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group(
         &self,
         index: u32,
@@ -74,7 +74,7 @@ impl GpuRenderBundleEncoder {
 
     /// `GPURenderBundleEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group_and_gpu_buffer_dynamic_offset_sequence(
         &self,
         index: u32,
@@ -87,7 +87,7 @@ impl GpuRenderBundleEncoder {
 
     /// `GPURenderBundleEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderBundleEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group_and_uint_32_array_and_gpu_size_64_and_gpu_size_32(
         &self,
         index: u32,

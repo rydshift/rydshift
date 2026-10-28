@@ -6,21 +6,21 @@
 impl HtmlMediaElement {
     /// `HTMLMediaElement.mediaKeys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mediaKeys"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mediaKeys"))]
     pub fn media_keys(&self) -> Option<MediaKeys> {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.onencrypted`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onencrypted"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onencrypted"))]
     pub fn onencrypted(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.onencrypted`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onencrypted"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onencrypted"))]
     pub fn set_onencrypted(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -28,7 +28,7 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.onwaitingforkey`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.waitingforkey_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onwaitingforkey"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onwaitingforkey"))]
     pub fn onwaitingforkey(
         &self,
         feature: crate::features::HtmlMediaElementOnwaitingforkey,
@@ -39,7 +39,7 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.onwaitingforkey`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.waitingforkey_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onwaitingforkey"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onwaitingforkey"))]
     pub fn set_onwaitingforkey(
         &self,
         feature: crate::features::HtmlMediaElementOnwaitingforkey,
@@ -51,7 +51,7 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.setMediaKeys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setMediaKeys", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setMediaKeys", throws, promise))]
     pub fn set_media_keys(&self, media_keys: Option<&MediaKeys>) -> Promised<Result<(), JsError>> {
         let _ = media_keys;
         match self.absent {}
@@ -63,7 +63,7 @@ impl Navigator {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "requestMediaKeySystemAccess", throws, promise)
+        rydshift::web(method = "requestMediaKeySystemAccess", throws, promise)
     )]
     pub fn request_media_key_system_access(
         &self,
@@ -76,123 +76,123 @@ impl Navigator {
 }
 
 /// The dictionary `MediaKeySystemConfiguration`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MediaKeySystemConfiguration {
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "initDataTypes"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "initDataTypes"))]
     pub init_data_types: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "audioCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "audioCapabilities"))]
     pub audio_capabilities: Option<Vec<MediaKeySystemMediaCapability>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "videoCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "videoCapabilities"))]
     pub video_capabilities: Option<Vec<MediaKeySystemMediaCapability>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "distinctiveIdentifier"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "distinctiveIdentifier"))]
     pub distinctive_identifier: Option<MediaKeysRequirement>,
-    #[cfg_attr(rydshift, rydshift::host(member = "persistentState"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "persistentState"))]
     pub persistent_state: Option<MediaKeysRequirement>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sessionTypes"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sessionTypes"))]
     pub session_types: Option<Vec<String>>,
 }
 
 /// The enumeration `MediaKeySessionType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum MediaKeySessionType {
-    #[cfg_attr(rydshift, rydshift::host(value = "temporary"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "temporary"))]
     Temporary,
-    #[cfg_attr(rydshift, rydshift::host(value = "persistent-license"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "persistent-license"))]
     PersistentLicense,
 }
 
 /// The enumeration `MediaKeyStatus`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum MediaKeyStatus {
-    #[cfg_attr(rydshift, rydshift::host(value = "usable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "usable"))]
     Usable,
-    #[cfg_attr(rydshift, rydshift::host(value = "expired"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "expired"))]
     Expired,
-    #[cfg_attr(rydshift, rydshift::host(value = "released"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "released"))]
     Released,
-    #[cfg_attr(rydshift, rydshift::host(value = "output-restricted"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "output-restricted"))]
     OutputRestricted,
-    #[cfg_attr(rydshift, rydshift::host(value = "output-downscaled"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "output-downscaled"))]
     OutputDownscaled,
-    #[cfg_attr(rydshift, rydshift::host(value = "usable-in-future"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "usable-in-future"))]
     UsableInFuture,
-    #[cfg_attr(rydshift, rydshift::host(value = "status-pending"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "status-pending"))]
     StatusPending,
-    #[cfg_attr(rydshift, rydshift::host(value = "internal-error"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "internal-error"))]
     InternalError,
 }
 
 /// The dictionary `MediaKeysPolicy`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MediaKeysPolicy {
-    #[cfg_attr(rydshift, rydshift::host(member = "minHdcpVersion"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "minHdcpVersion"))]
     pub min_hdcp_version: Option<String>,
 }
 
 /// The enumeration `MediaKeySessionClosedReason`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum MediaKeySessionClosedReason {
-    #[cfg_attr(rydshift, rydshift::host(value = "internal-error"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "internal-error"))]
     InternalError,
-    #[cfg_attr(rydshift, rydshift::host(value = "closed-by-application"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "closed-by-application"))]
     ClosedByApplication,
-    #[cfg_attr(rydshift, rydshift::host(value = "release-acknowledged"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "release-acknowledged"))]
     ReleaseAcknowledged,
-    #[cfg_attr(rydshift, rydshift::host(value = "hardware-context-reset"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "hardware-context-reset"))]
     HardwareContextReset,
-    #[cfg_attr(rydshift, rydshift::host(value = "resource-evicted"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "resource-evicted"))]
     ResourceEvicted,
 }
 
 /// The dictionary `MediaKeyMessageEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct MediaKeyMessageEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "messageType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "messageType"))]
     pub message_type: MediaKeyMessageType,
-    #[cfg_attr(rydshift, rydshift::host(member = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "message"))]
     pub message: JsValue,
 }
 
 /// The enumeration `MediaKeyMessageType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum MediaKeyMessageType {
-    #[cfg_attr(rydshift, rydshift::host(value = "license-request"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "license-request"))]
     LicenseRequest,
-    #[cfg_attr(rydshift, rydshift::host(value = "license-renewal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "license-renewal"))]
     LicenseRenewal,
-    #[cfg_attr(rydshift, rydshift::host(value = "license-release"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "license-release"))]
     LicenseRelease,
-    #[cfg_attr(rydshift, rydshift::host(value = "individualization-request"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "individualization-request"))]
     IndividualizationRequest,
 }
 
 /// The dictionary `MediaEncryptedEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MediaEncryptedEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "initDataType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "initDataType"))]
     pub init_data_type: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "initData"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "initData"))]
     pub init_data: Option<JsValue>,
 }

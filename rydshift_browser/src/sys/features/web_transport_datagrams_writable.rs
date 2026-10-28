@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `WebTransportDatagramsWritable`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramsWritable`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportDatagramsWritable {
     _detected: (),
@@ -15,7 +15,7 @@ impl WebTransportDatagramsWritable {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "WebTransportDatagramsWritable")
+        rydshift::web(detect_global = "WebTransportDatagramsWritable")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl WebTransportDatagramsWritable {
 
 /// Proof that the scope has `WebTransportDatagramDuplexStream`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportDatagramDuplexStream {
     _detected: (),
@@ -34,7 +34,7 @@ impl WebTransportDatagramDuplexStream {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "WebTransportDatagramDuplexStream")
+        rydshift::web(detect_global = "WebTransportDatagramDuplexStream")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -43,7 +43,7 @@ impl WebTransportDatagramDuplexStream {
 
 /// Proof that the scope has `WebTransportDatagramDuplexStream.createWritable`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.createWritable`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportDatagramDuplexStreamCreateWritable {
     _detected: (),
@@ -53,7 +53,7 @@ impl WebTransportDatagramDuplexStreamCreateWritable {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "WebTransportDatagramDuplexStream.createWritable")
+        rydshift::web(detect_member = "WebTransportDatagramDuplexStream.createWritable")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -62,7 +62,7 @@ impl WebTransportDatagramDuplexStreamCreateWritable {
 
 /// Proof that the scope has `WebTransportDatagramDuplexStream.incomingMaxBufferedDatagrams`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.incomingMaxBufferedDatagrams`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportDatagramDuplexStreamIncomingMaxBufferedDatagrams {
     _detected: (),
@@ -72,7 +72,7 @@ impl WebTransportDatagramDuplexStreamIncomingMaxBufferedDatagrams {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             detect_member = "WebTransportDatagramDuplexStream.incomingMaxBufferedDatagrams"
         )
     )]
@@ -83,7 +83,7 @@ impl WebTransportDatagramDuplexStreamIncomingMaxBufferedDatagrams {
 
 /// Proof that the scope has `WebTransportDatagramDuplexStream.outgoingMaxBufferedDatagrams`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.outgoingMaxBufferedDatagrams`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportDatagramDuplexStreamOutgoingMaxBufferedDatagrams {
     _detected: (),
@@ -93,7 +93,7 @@ impl WebTransportDatagramDuplexStreamOutgoingMaxBufferedDatagrams {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             detect_member = "WebTransportDatagramDuplexStream.outgoingMaxBufferedDatagrams"
         )
     )]
@@ -104,7 +104,7 @@ impl WebTransportDatagramDuplexStreamOutgoingMaxBufferedDatagrams {
 
 /// Proof that the scope has `WebTransport`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransport {
     _detected: (),
@@ -112,7 +112,7 @@ pub struct WebTransport {
 
 impl WebTransport {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "WebTransport"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "WebTransport"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +120,7 @@ impl WebTransport {
 
 /// Proof that the scope has `WebTransport.getStats`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.WebTransport.getStats`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportGetStats {
     _detected: (),
@@ -128,7 +128,7 @@ pub struct WebTransportGetStats {
 
 impl WebTransportGetStats {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "WebTransport.getStats"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "WebTransport.getStats"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +136,7 @@ impl WebTransportGetStats {
 
 /// Proof that the scope has `WebTransport.exportKeyingMaterial`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.WebTransport.exportKeyingMaterial`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportExportKeyingMaterial {
     _detected: (),
@@ -146,7 +146,7 @@ impl WebTransportExportKeyingMaterial {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "WebTransport.exportKeyingMaterial")
+        rydshift::web(detect_member = "WebTransport.exportKeyingMaterial")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -155,7 +155,7 @@ impl WebTransportExportKeyingMaterial {
 
 /// Proof that the scope has `WebTransport.reliability`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.reliability`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportReliability {
     _detected: (),
@@ -163,7 +163,7 @@ pub struct WebTransportReliability {
 
 impl WebTransportReliability {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "WebTransport.reliability"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "WebTransport.reliability"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -171,7 +171,7 @@ impl WebTransportReliability {
 
 /// Proof that the scope has `WebTransport.congestionControl`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.congestionControl`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebTransportCongestionControl {
     _detected: (),
@@ -181,7 +181,7 @@ impl WebTransportCongestionControl {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "WebTransport.congestionControl")
+        rydshift::web(detect_member = "WebTransport.congestionControl")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}

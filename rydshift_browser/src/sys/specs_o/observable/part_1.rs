@@ -6,7 +6,7 @@
 impl Observable {
     /// `new Observable(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.Observable`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Observable"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Observable"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::Observable,
@@ -18,14 +18,14 @@ impl Observable {
 
     /// `Observable.subscribe`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.subscribe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "subscribe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "subscribe", throws))]
     pub fn subscribe(&self) -> Result<(), ObservableSubscribeError> {
         match self.absent {}
     }
 
     /// `Observable.subscribe`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.subscribe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "subscribe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "subscribe", throws))]
     pub fn subscribe_with_observer(
         &self,
         observer: ObserverUnion,
@@ -36,7 +36,7 @@ impl Observable {
 
     /// `Observable.subscribe`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.subscribe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "subscribe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "subscribe", throws))]
     pub fn subscribe_with_observer_and_options(
         &self,
         observer: ObserverUnion,
@@ -48,7 +48,7 @@ impl Observable {
 
     /// `Observable.from`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.from_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Observable.from", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "Observable.from", throws))]
     pub fn from(
         scope: &Global,
         feature: crate::features::Observable,
@@ -60,7 +60,7 @@ impl Observable {
 
     /// `Observable.takeUntil`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.takeUntil`).
-    #[cfg_attr(rydshift, rydshift::host(method = "takeUntil", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "takeUntil", throws))]
     pub fn take_until(&self, value: &JsValue) -> Result<Observable, JsError> {
         let _ = value;
         match self.absent {}
@@ -68,7 +68,7 @@ impl Observable {
 
     /// `Observable.map`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.map`).
-    #[cfg_attr(rydshift, rydshift::host(method = "map", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "map", throws))]
     pub fn map(&self, mapper: &JsFunction) -> Result<Observable, ObservableMapError> {
         let _ = mapper;
         match self.absent {}
@@ -76,7 +76,7 @@ impl Observable {
 
     /// `Observable.filter`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.filter`).
-    #[cfg_attr(rydshift, rydshift::host(method = "filter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "filter", throws))]
     pub fn filter(&self, predicate: &JsFunction) -> Result<Observable, ObservableFilterError> {
         let _ = predicate;
         match self.absent {}
@@ -84,7 +84,7 @@ impl Observable {
 
     /// `Observable.take`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.take`).
-    #[cfg_attr(rydshift, rydshift::host(method = "take", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "take", throws))]
     pub fn take(&self, amount: u64) -> Result<Observable, ObservableTakeError> {
         let _ = amount;
         match self.absent {}
@@ -92,7 +92,7 @@ impl Observable {
 
     /// `Observable.drop`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.drop`).
-    #[cfg_attr(rydshift, rydshift::host(method = "drop", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drop", throws))]
     pub fn drop(&self, amount: u64) -> Result<Observable, ObservableDropError> {
         let _ = amount;
         match self.absent {}
@@ -102,7 +102,7 @@ impl Observable {
 impl Observable {
     /// `Observable.flatMap`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.flatMap`).
-    #[cfg_attr(rydshift, rydshift::host(method = "flatMap", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "flatMap", throws))]
     pub fn flat_map(&self, mapper: &JsFunction) -> Result<Observable, JsError> {
         let _ = mapper;
         match self.absent {}
@@ -110,7 +110,7 @@ impl Observable {
 
     /// `Observable.switchMap`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.switchMap`).
-    #[cfg_attr(rydshift, rydshift::host(method = "switchMap", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "switchMap", throws))]
     pub fn switch_map(&self, mapper: &JsFunction) -> Result<Observable, JsError> {
         let _ = mapper;
         match self.absent {}
@@ -118,14 +118,14 @@ impl Observable {
 
     /// `Observable.inspect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.inspect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "inspect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "inspect", throws))]
     pub fn inspect(&self) -> Result<Observable, ObservableInspectError> {
         match self.absent {}
     }
 
     /// `Observable.inspect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.inspect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "inspect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "inspect", throws))]
     pub fn inspect_with_inspector_union(
         &self,
         inspector_union: ObservableInspectorUnion,
@@ -136,7 +136,7 @@ impl Observable {
 
     /// `Observable.catch`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.catch`).
-    #[cfg_attr(rydshift, rydshift::host(method = "catch", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "catch", throws))]
     pub fn catch(&self, callback: &JsFunction) -> Result<Observable, JsError> {
         let _ = callback;
         match self.absent {}
@@ -144,7 +144,7 @@ impl Observable {
 
     /// `Observable.finally`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.finally`).
-    #[cfg_attr(rydshift, rydshift::host(method = "finally", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "finally", throws))]
     pub fn finally(&self, callback: &JsFunction) -> Result<Observable, ObservableFinallyError> {
         let _ = callback;
         match self.absent {}
@@ -152,14 +152,14 @@ impl Observable {
 
     /// `Observable.toArray`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.toArray`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toArray", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toArray", throws, promise))]
     pub fn to_array(&self) -> Promised<Result<Vec<JsValue>, JsError>> {
         match self.absent {}
     }
 
     /// `Observable.toArray`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.toArray`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toArray", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toArray", throws, promise))]
     pub fn to_array_with_options(
         &self,
         options: &SubscribeOptions,
@@ -170,7 +170,7 @@ impl Observable {
 
     /// `Observable.forEach`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.forEach`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forEach", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "forEach", throws, promise))]
     pub fn for_each(&self, callback: &JsFunction) -> Promised<Result<(), JsError>> {
         let _ = callback;
         match self.absent {}
@@ -178,7 +178,7 @@ impl Observable {
 
     /// `Observable.forEach`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.forEach`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forEach", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "forEach", throws, promise))]
     pub fn for_each_with_options(
         &self,
         callback: &JsFunction,

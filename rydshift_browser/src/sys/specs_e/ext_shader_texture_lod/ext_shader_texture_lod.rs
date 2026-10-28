@@ -5,20 +5,20 @@
 
 /// `EXT_shader_texture_lod`: [MDN](https://developer.mozilla.org/docs/Web/API/EXT_shader_texture_lod).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "EXT_shader_texture_lod"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EXT_shader_texture_lod"))]
 pub struct ExtShaderTextureLod {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ExtShaderTextureLod {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtShaderTextureLod {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for ExtShaderTextureLod {
 impl Eq for ExtShaderTextureLod {}
 
 impl Handle for ExtShaderTextureLod {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

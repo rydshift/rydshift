@@ -6,14 +6,14 @@
 impl HtmlTableColElement {
     /// `HTMLTableColElement.span`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "span"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "span"))]
     pub fn span(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLTableColElement.span`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "span"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "span"))]
     pub fn set_span(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlTableColElement {
 
     /// `HTMLTableColElement.align`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "align"))]
     pub fn align(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableColElement.align`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl HtmlTableColElement {
 
     /// `HTMLTableColElement.ch`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.ch`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ch"))]
     pub fn ch(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableColElement.ch`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.ch`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ch"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ch"))]
     pub fn set_ch(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl HtmlTableColElement {
 
     /// `HTMLTableColElement.chOff`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.chOff`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "chOff"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "chOff"))]
     pub fn ch_off(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableColElement.chOff`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.chOff`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "chOff"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "chOff"))]
     pub fn set_ch_off(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl HtmlTableColElement {
 
     /// `HTMLTableColElement.vAlign`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.vAlign`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vAlign"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vAlign"))]
     pub fn v_align(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableColElement.vAlign`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.vAlign`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "vAlign"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "vAlign"))]
     pub fn set_v_align(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlTableColElement {
 impl HtmlTableColElement {
     /// `HTMLTableColElement.width`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableColElement.width`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableColElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -99,7 +99,7 @@ impl HtmlTableColElement {
 
 /// `HTMLTableSectionElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLTableSectionElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLTableSectionElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLTableSectionElement"))]
 pub struct HtmlTableSectionElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -107,21 +107,21 @@ pub struct HtmlTableSectionElement {
 impl std::ops::Deref for HtmlTableSectionElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlTableSectionElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlTableSectionElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -131,14 +131,14 @@ impl PartialEq for HtmlTableSectionElement {
 impl Eq for HtmlTableSectionElement {}
 
 impl Handle for HtmlTableSectionElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlTableSectionElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLTableSectionElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLTableSectionElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

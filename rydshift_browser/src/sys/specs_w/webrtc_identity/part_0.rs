@@ -6,7 +6,7 @@
 impl RtcPeerConnection {
     /// `RTCPeerConnection.setIdentityProvider`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.RTCPeerConnection.setIdentityProvider`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setIdentityProvider", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setIdentityProvider", throws))]
     pub fn set_identity_provider(
         &self,
         feature: crate::features::RtcPeerConnectionSetIdentityProvider,
@@ -18,7 +18,7 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.setIdentityProvider`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.RTCPeerConnection.setIdentityProvider`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setIdentityProvider", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setIdentityProvider", throws))]
     pub fn set_identity_provider_with_options(
         &self,
         feature: crate::features::RtcPeerConnectionSetIdentityProvider,
@@ -33,7 +33,7 @@ impl RtcPeerConnection {
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.RTCPeerConnection.getIdentityAssertion`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getIdentityAssertion", throws, promise)
+        rydshift::web(method = "getIdentityAssertion", throws, promise)
     )]
     pub fn get_identity_assertion(
         &self,
@@ -45,7 +45,7 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.peerIdentity`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.RTCPeerConnection.peerIdentity`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "peerIdentity", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "peerIdentity", throws, promise))]
     pub fn peer_identity(
         &self,
         feature: crate::features::RtcPeerConnectionPeerIdentity,
@@ -56,7 +56,7 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.idpLoginUrl`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.RTCPeerConnection.idpLoginUrl`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "idpLoginUrl"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "idpLoginUrl"))]
     pub fn idp_login_url(
         &self,
         feature: crate::features::RtcPeerConnectionIdpLoginUrl,
@@ -69,7 +69,7 @@ impl RtcPeerConnection {
 impl RtcError {
     /// `RTCError.httpRequestStatusCode`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RTCError.httpRequestStatusCode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "httpRequestStatusCode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "httpRequestStatusCode"))]
     pub fn http_request_status_code(
         &self,
         feature: crate::features::RtcErrorHttpRequestStatusCode,
@@ -80,13 +80,13 @@ impl RtcError {
 }
 
 /// The dictionary `RTCIdentityProviderOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcIdentityProviderOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "protocol"))]
     pub protocol: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usernameHint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usernameHint"))]
     pub username_hint: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "peerIdentity"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "peerIdentity"))]
     pub peer_identity: Option<String>,
 }

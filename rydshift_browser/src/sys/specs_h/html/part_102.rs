@@ -6,7 +6,7 @@
 impl CanvasRenderingContext2D {
     /// `CanvasRenderingContext2D.stroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stroke"))]
     pub fn stroke_with_path_2_d(&self, path: &Path2D) {
         let _ = path;
         match self.absent {}
@@ -14,14 +14,14 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.clip`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clip"))]
     pub fn clip(&self) {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.clip`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clip"))]
     pub fn clip_with_canvas_fill_rule(&self, fill_rule: CanvasFillRule) {
         let _ = fill_rule;
         match self.absent {}
@@ -29,7 +29,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.clip`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clip"))]
     pub fn clip_with_path_2_d(&self, path: &Path2D) {
         let _ = path;
         match self.absent {}
@@ -37,7 +37,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.clip`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clip"))]
     pub fn clip_with_path_2_d_and_canvas_fill_rule(
         &self,
         path: &Path2D,
@@ -49,7 +49,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.isPointInPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInPath"))]
     pub fn is_point_in_path_with_unrestricted_double_and_unrestricted_double(
         &self,
         x: f64,
@@ -61,7 +61,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.isPointInPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInPath"))]
     pub fn is_point_in_path_with_unrestricted_double_and_unrestricted_double_and_canvas_fill_rule(
         &self,
         x: f64,
@@ -74,7 +74,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.isPointInPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInPath"))]
     pub fn is_point_in_path_with_path_2_d_and_unrestricted_double_and_unrestricted_double(
         &self,
         path: &Path2D,
@@ -87,7 +87,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.isPointInPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInPath"))]
     pub fn is_point_in_path_with_path_2_d_and_unrestricted_double_and_unrestricted_double_and_canvas_fill_rule(
         &self,
         path: &Path2D,
@@ -101,7 +101,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.isPointInStroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInStroke"))]
     pub fn is_point_in_stroke_with_unrestricted_double_and_unrestricted_double(
         &self,
         x: f64,
@@ -115,7 +115,7 @@ impl CanvasRenderingContext2D {
 impl CanvasRenderingContext2D {
     /// `CanvasRenderingContext2D.isPointInStroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInStroke"))]
     pub fn is_point_in_stroke_with_path_2_d_and_unrestricted_double_and_unrestricted_double(
         &self,
         path: &Path2D,
@@ -128,7 +128,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.drawFocusIfNeeded`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawFocusIfNeeded", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawFocusIfNeeded", throws))]
     pub fn draw_focus_if_needed_with_element(&self, element: &Element) -> Result<(), JsError> {
         let _ = element;
         match self.absent {}
@@ -136,7 +136,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.drawFocusIfNeeded`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawFocusIfNeeded", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawFocusIfNeeded", throws))]
     pub fn draw_focus_if_needed_with_path_2_d_and_element(
         &self,
         path: &Path2D,
@@ -148,7 +148,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.fillText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillText"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fillText"))]
     pub fn fill_text(&self, text: &str, x: f64, y: f64) {
         let _ = (text, x, y);
         match self.absent {}
@@ -156,7 +156,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.fillText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillText"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fillText"))]
     pub fn fill_text_with_max_width(&self, text: &str, x: f64, y: f64, max_width: f64) {
         let _ = (text, x, y, max_width);
         match self.absent {}
@@ -164,7 +164,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.strokeText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "strokeText", throws))]
     pub fn stroke_text(&self, text: &str, x: f64, y: f64) -> Result<(), JsError> {
         let _ = (text, x, y);
         match self.absent {}
@@ -172,7 +172,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.strokeText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "strokeText", throws))]
     pub fn stroke_text_with_max_width(
         &self,
         text: &str,
@@ -186,7 +186,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.measureText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "measureText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "measureText", throws))]
     pub fn measure_text(&self, text: &str) -> Result<TextMetrics, JsError> {
         let _ = text;
         match self.absent {}
@@ -194,7 +194,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.drawImage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawImage", throws))]
     pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double(
         &self,
         image: CanvasImageSource,
@@ -207,7 +207,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.drawImage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawImage", throws))]
     pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
         &self,
         image: CanvasImageSource,

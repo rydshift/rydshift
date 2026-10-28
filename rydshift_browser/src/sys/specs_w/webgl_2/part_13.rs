@@ -6,21 +6,21 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.pauseTransformFeedback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "pauseTransformFeedback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pauseTransformFeedback"))]
     pub fn pause_transform_feedback(&self) {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.resumeTransformFeedback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "resumeTransformFeedback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "resumeTransformFeedback"))]
     pub fn resume_transform_feedback(&self) {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.bindBufferBase`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bindBufferBase"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bindBufferBase"))]
     pub fn bind_buffer_base(&self, target: u32, index: u32, buffer: Option<&WebGlBuffer>) {
         let _ = (target, index, buffer);
         match self.absent {}
@@ -28,7 +28,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bindBufferRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bindBufferRange"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bindBufferRange"))]
     pub fn bind_buffer_range(
         &self,
         target: u32,
@@ -43,7 +43,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getIndexedParameter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getIndexedParameter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getIndexedParameter", throws))]
     pub fn get_indexed_parameter(&self, target: u32, index: u32) -> Result<JsValue, JsError> {
         let _ = (target, index);
         match self.absent {}
@@ -51,7 +51,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getUniformIndices`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getUniformIndices"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getUniformIndices"))]
     pub fn get_uniform_indices(
         &self,
         program: &WebGlProgram,
@@ -63,7 +63,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getActiveUniforms`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getActiveUniforms"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getActiveUniforms"))]
     pub fn get_active_uniforms(
         &self,
         program: &WebGlProgram,
@@ -76,7 +76,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getUniformBlockIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getUniformBlockIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getUniformBlockIndex"))]
     pub fn get_uniform_block_index(&self, program: &WebGlProgram, uniform_block_name: &str) -> u32 {
         let _ = (program, uniform_block_name);
         match self.absent {}
@@ -86,7 +86,7 @@ impl WebGl2RenderingContext {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getActiveUniformBlockParameter", throws)
+        rydshift::web(method = "getActiveUniformBlockParameter", throws)
     )]
     pub fn get_active_uniform_block_parameter(
         &self,
@@ -100,7 +100,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getActiveUniformBlockName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getActiveUniformBlockName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getActiveUniformBlockName"))]
     pub fn get_active_uniform_block_name(
         &self,
         program: &WebGlProgram,
@@ -114,7 +114,7 @@ impl WebGl2RenderingContext {
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.uniformBlockBinding`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniformBlockBinding"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniformBlockBinding"))]
     pub fn uniform_block_binding(
         &self,
         program: &WebGlProgram,
@@ -127,14 +127,14 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.createVertexArray`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createVertexArray"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createVertexArray"))]
     pub fn create_vertex_array(&self) -> WebGlVertexArrayObject {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.deleteVertexArray`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteVertexArray"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteVertexArray"))]
     pub fn delete_vertex_array(&self, vertex_array: Option<&WebGlVertexArrayObject>) {
         let _ = vertex_array;
         match self.absent {}
@@ -142,7 +142,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.isVertexArray`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isVertexArray"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isVertexArray"))]
     pub fn is_vertex_array(&self, vertex_array: Option<&WebGlVertexArrayObject>) -> bool {
         let _ = vertex_array;
         match self.absent {}
@@ -150,7 +150,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bindVertexArray`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bindVertexArray"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bindVertexArray"))]
     pub fn bind_vertex_array(&self, array: Option<&WebGlVertexArrayObject>) {
         let _ = array;
         match self.absent {}
@@ -158,7 +158,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bufferData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bufferData"))]
     pub fn buffer_data_with_g_lenum_and_g_lsizeiptr_and_g_lenum(
         &self,
         target: u32,
@@ -171,7 +171,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bufferData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bufferData"))]
     pub fn buffer_data_with_g_lenum_and_allow_shared_buffer_source_and_g_lenum(
         &self,
         target: u32,
@@ -184,7 +184,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bufferSubData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferSubData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bufferSubData"))]
     pub fn buffer_sub_data_with_g_lenum_and_g_lintptr_and_allow_shared_buffer_source(
         &self,
         target: u32,
@@ -197,7 +197,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bufferData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bufferData"))]
     pub fn buffer_data_with_g_lenum_and_array_buffer_view_and_g_lenum_and_unsigned_long_long(
         &self,
         target: u32,
@@ -211,7 +211,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bufferData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bufferData"))]
     pub fn buffer_data_with_g_lenum_and_array_buffer_view_and_g_lenum_and_unsigned_long_long_and_g_luint(
         &self,
         target: u32,

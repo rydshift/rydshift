@@ -6,14 +6,14 @@
 impl CssFontFaceDescriptors {
     /// `CSSFontFaceDescriptors.fontDisplay`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontDisplay`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontDisplay"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontDisplay"))]
     pub fn font_display(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.fontDisplay`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontDisplay`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontDisplay"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontDisplay"))]
     pub fn set_font_display(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,7 +21,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontLanguageOverride`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontLanguageOverride`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontLanguageOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontLanguageOverride"))]
     pub fn font_language_override(
         &self,
         feature: crate::features::CssFontFaceDescriptorsFontLanguageOverride,
@@ -32,7 +32,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontLanguageOverride`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontLanguageOverride`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontLanguageOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontLanguageOverride"))]
     pub fn set_font_language_override(
         &self,
         feature: crate::features::CssFontFaceDescriptorsFontLanguageOverride,
@@ -44,7 +44,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.ascentOverride`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.ascentOverride`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ascentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ascentOverride"))]
     pub fn ascent_override(
         &self,
         feature: crate::features::CssFontFaceDescriptorsAscentOverride,
@@ -55,7 +55,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.ascentOverride`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.ascentOverride`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ascentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ascentOverride"))]
     pub fn set_ascent_override(
         &self,
         feature: crate::features::CssFontFaceDescriptorsAscentOverride,
@@ -67,7 +67,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.descentOverride`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.descentOverride`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "descentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "descentOverride"))]
     pub fn descent_override(
         &self,
         feature: crate::features::CssFontFaceDescriptorsDescentOverride,
@@ -78,7 +78,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.descentOverride`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.descentOverride`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "descentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "descentOverride"))]
     pub fn set_descent_override(
         &self,
         feature: crate::features::CssFontFaceDescriptorsDescentOverride,
@@ -90,7 +90,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.lineGapOverride`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.lineGapOverride`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineGapOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lineGapOverride"))]
     pub fn line_gap_override(
         &self,
         feature: crate::features::CssFontFaceDescriptorsLineGapOverride,
@@ -101,7 +101,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.lineGapOverride`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.lineGapOverride`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineGapOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lineGapOverride"))]
     pub fn set_line_gap_override(
         &self,
         feature: crate::features::CssFontFaceDescriptorsLineGapOverride,
@@ -114,7 +114,7 @@ impl CssFontFaceDescriptors {
 
 /// `CSSFontFaceRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSFontFaceRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSFontFaceRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSFontFaceRule"))]
 pub struct CssFontFaceRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -122,21 +122,21 @@ pub struct CssFontFaceRule {
 impl std::ops::Deref for CssFontFaceRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssFontFaceRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssFontFaceRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -146,14 +146,14 @@ impl PartialEq for CssFontFaceRule {
 impl Eq for CssFontFaceRule {}
 
 impl Handle for CssFontFaceRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssFontFaceRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSFontFaceRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSFontFaceRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -162,7 +162,7 @@ impl Interface for CssFontFaceRule {
 impl CssFontFaceRule {
     /// `CSSFontFaceRule.style`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "style"))]
     pub fn style(&self) -> CssStyleDeclaration {
         match self.absent {}
     }

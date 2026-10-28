@@ -5,7 +5,7 @@
 
 /// `AudioEncoder`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioEncoder).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder`).
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioEncoder"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioEncoder"))]
 pub struct AudioEncoder {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct AudioEncoder {
 impl std::ops::Deref for AudioEncoder {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for AudioEncoder {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioEncoder {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for AudioEncoder {
 impl Eq for AudioEncoder {}
 
 impl Handle for AudioEncoder {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioEncoder {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioEncoder"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioEncoder"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for AudioEncoder {
 impl AudioEncoder {
     /// `new AudioEncoder(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.AudioEncoder`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "AudioEncoder", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "AudioEncoder", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::AudioEncoder,
@@ -65,21 +65,21 @@ impl AudioEncoder {
 
     /// `AudioEncoder.state`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.state`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> CodecState {
         match self.absent {}
     }
 
     /// `AudioEncoder.encodeQueueSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.encodeQueueSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "encodeQueueSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "encodeQueueSize"))]
     pub fn encode_queue_size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `AudioEncoder.ondequeue`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.dequeue_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondequeue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondequeue"))]
     pub fn ondequeue(&self, feature: crate::features::AudioEncoderOndequeue) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -87,7 +87,7 @@ impl AudioEncoder {
 
     /// `AudioEncoder.ondequeue`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.dequeue_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondequeue"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondequeue"))]
     pub fn set_ondequeue(
         &self,
         feature: crate::features::AudioEncoderOndequeue,
@@ -99,7 +99,7 @@ impl AudioEncoder {
 
     /// `AudioEncoder.configure`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.configure`).
-    #[cfg_attr(rydshift, rydshift::host(method = "configure", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "configure", throws))]
     pub fn configure(&self, config: &AudioEncoderConfig) -> Result<(), AudioEncoderConfigureError> {
         let _ = config;
         match self.absent {}
@@ -107,7 +107,7 @@ impl AudioEncoder {
 
     /// `AudioEncoder.encode`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.encode`).
-    #[cfg_attr(rydshift, rydshift::host(method = "encode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "encode", throws))]
     pub fn encode(&self, data: &AudioData) -> Result<(), AudioEncoderEncodeError> {
         let _ = data;
         match self.absent {}
@@ -115,21 +115,21 @@ impl AudioEncoder {
 
     /// `AudioEncoder.flush`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.flush`).
-    #[cfg_attr(rydshift, rydshift::host(method = "flush", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "flush", throws, promise))]
     pub fn flush(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `AudioEncoder.reset`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.reset`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reset", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reset", throws))]
     pub fn reset(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `AudioEncoder.close`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close(&self) -> Result<(), JsError> {
         match self.absent {}
     }
@@ -140,7 +140,7 @@ impl AudioEncoder {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.isConfigSupported_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "AudioEncoder.isConfigSupported", throws, promise)
+        rydshift::web(static_method = "AudioEncoder.isConfigSupported", throws, promise)
     )]
     pub fn is_config_supported(
         scope: &Global,

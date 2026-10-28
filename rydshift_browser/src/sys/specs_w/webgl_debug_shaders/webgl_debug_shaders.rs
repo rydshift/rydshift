@@ -5,20 +5,20 @@
 
 /// `WEBGL_debug_shaders`: [MDN](https://developer.mozilla.org/docs/Web/API/WEBGL_debug_shaders).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WEBGL_debug_shaders"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WEBGL_debug_shaders"))]
 pub struct WebglDebugShaders {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglDebugShaders {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglDebugShaders {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for WebglDebugShaders {
 impl Eq for WebglDebugShaders {}
 
 impl Handle for WebglDebugShaders {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -37,7 +37,7 @@ impl Handle for WebglDebugShaders {
 impl WebglDebugShaders {
     /// `WEBGL_debug_shaders.getTranslatedShaderSource`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTranslatedShaderSource"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTranslatedShaderSource"))]
     pub fn get_translated_shader_source(&self, shader: &WebGlShader) -> String {
         let _ = shader;
         match self.absent {}

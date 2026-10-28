@@ -6,7 +6,7 @@
 impl Request {
     /// `new Request(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Request", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Request", throws))]
     pub fn new(scope: &Global, input: RequestInfo) -> Result<Request, JsError> {
         let _ = input;
         match scope.absent {}
@@ -14,7 +14,7 @@ impl Request {
 
     /// `new Request(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Request", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Request", throws))]
     pub fn new_with_init(
         scope: &Global,
         input: RequestInfo,
@@ -26,56 +26,56 @@ impl Request {
 
     /// `Request.method`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "method"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "method"))]
     pub fn method(&self) -> String {
         match self.absent {}
     }
 
     /// `Request.url`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }
 
     /// `Request.headers`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "headers"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "headers"))]
     pub fn headers(&self) -> Headers {
         match self.absent {}
     }
 
     /// `Request.destination`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "destination"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "destination"))]
     pub fn destination(&self) -> RequestDestination {
         match self.absent {}
     }
 
     /// `Request.referrer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "referrer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "referrer"))]
     pub fn referrer(&self) -> String {
         match self.absent {}
     }
 
     /// `Request.referrerPolicy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "referrerPolicy"))]
     pub fn referrer_policy(&self) -> ReferrerPolicy {
         match self.absent {}
     }
 
     /// `Request.mode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mode"))]
     pub fn mode(&self) -> RequestMode {
         match self.absent {}
     }
 
     /// `Request.credentials`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "credentials"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "credentials"))]
     pub fn credentials(&self) -> RequestCredentials {
         match self.absent {}
     }
@@ -84,28 +84,28 @@ impl Request {
 impl Request {
     /// `Request.cache`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cache"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cache"))]
     pub fn cache(&self) -> RequestCache {
         match self.absent {}
     }
 
     /// `Request.redirect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "redirect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "redirect"))]
     pub fn redirect(&self) -> RequestRedirect {
         match self.absent {}
     }
 
     /// `Request.integrity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "integrity"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "integrity"))]
     pub fn integrity(&self) -> String {
         match self.absent {}
     }
 
     /// `Request.keepalive`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Request.keepalive`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "keepalive"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "keepalive"))]
     pub fn keepalive(&self, feature: crate::features::RequestKeepalive) -> bool {
         let _ = feature;
         match self.absent {}
@@ -113,7 +113,7 @@ impl Request {
 
     /// `Request.isReloadNavigation`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.isReloadNavigation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "isReloadNavigation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isReloadNavigation"))]
     pub fn is_reload_navigation(
         &self,
         feature: crate::features::RequestIsReloadNavigation,
@@ -124,7 +124,7 @@ impl Request {
 
     /// `Request.isHistoryNavigation`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.isHistoryNavigation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "isHistoryNavigation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isHistoryNavigation"))]
     pub fn is_history_navigation(
         &self,
         feature: crate::features::RequestIsHistoryNavigation,
@@ -135,14 +135,14 @@ impl Request {
 
     /// `Request.signal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "signal"))]
     pub fn signal(&self) -> AbortSignal {
         match self.absent {}
     }
 
     /// `Request.duplex`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.duplex`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "duplex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duplex"))]
     pub fn duplex(&self, feature: crate::features::RequestDuplex) -> RequestDuplex {
         let _ = feature;
         match self.absent {}
@@ -150,14 +150,14 @@ impl Request {
 
     /// `Request.clone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clone", throws))]
     pub fn clone_request(&self) -> Result<Request, JsError> {
         match self.absent {}
     }
 
     /// `Request.body`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Request.body`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "body"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "body"))]
     pub fn body(&self, feature: crate::features::RequestBody) -> Option<ReadableStream> {
         let _ = feature;
         match self.absent {}

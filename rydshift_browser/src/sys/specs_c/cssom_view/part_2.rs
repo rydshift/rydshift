@@ -6,63 +6,63 @@
 impl VisualViewport {
     /// `VisualViewport.offsetLeft`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "offsetLeft"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "offsetLeft"))]
     pub fn offset_left(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VisualViewport.offsetTop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "offsetTop"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "offsetTop"))]
     pub fn offset_top(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VisualViewport.pageLeft`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pageLeft"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pageLeft"))]
     pub fn page_left(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VisualViewport.pageTop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pageTop"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pageTop"))]
     pub fn page_top(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VisualViewport.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VisualViewport.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VisualViewport.scale`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scale"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scale"))]
     pub fn scale(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VisualViewport.onresize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onresize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onresize"))]
     pub fn onresize(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `VisualViewport.onresize`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onresize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onresize"))]
     pub fn set_onresize(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -70,7 +70,7 @@ impl VisualViewport {
 
     /// `VisualViewport.onscroll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscroll"))]
     pub fn onscroll(&self) -> JsValue {
         match self.absent {}
     }
@@ -79,7 +79,7 @@ impl VisualViewport {
 impl VisualViewport {
     /// `VisualViewport.onscroll`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscroll"))]
     pub fn set_onscroll(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -87,7 +87,7 @@ impl VisualViewport {
 
     /// `VisualViewport.onscrollend`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.VisualViewport.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscrollend"))]
     pub fn onscrollend(&self, feature: crate::features::VisualViewportOnscrollend) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -95,7 +95,7 @@ impl VisualViewport {
 
     /// `VisualViewport.onscrollend`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.VisualViewport.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscrollend"))]
     pub fn set_onscrollend(
         &self,
         feature: crate::features::VisualViewportOnscrollend,
@@ -109,7 +109,7 @@ impl VisualViewport {
 impl Document {
     /// `Document.elementFromPoint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "elementFromPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "elementFromPoint"))]
     pub fn element_from_point(&self, x: f64, y: f64) -> Option<Element> {
         let _ = (x, y);
         match self.absent {}
@@ -117,7 +117,7 @@ impl Document {
 
     /// `Document.elementsFromPoint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "elementsFromPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "elementsFromPoint"))]
     pub fn elements_from_point(&self, x: f64, y: f64) -> Vec<Element> {
         let _ = (x, y);
         match self.absent {}
@@ -125,7 +125,7 @@ impl Document {
 
     /// `Document.caretPositionFromPoint`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.caretPositionFromPoint`).
-    #[cfg_attr(rydshift, rydshift::host(method = "caretPositionFromPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "caretPositionFromPoint"))]
     pub fn caret_position_from_point(
         &self,
         feature: crate::features::DocumentCaretPositionFromPoint,
@@ -138,7 +138,7 @@ impl Document {
 
     /// `Document.caretPositionFromPoint`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.caretPositionFromPoint`).
-    #[cfg_attr(rydshift, rydshift::host(method = "caretPositionFromPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "caretPositionFromPoint"))]
     pub fn caret_position_from_point_with_options(
         &self,
         feature: crate::features::DocumentCaretPositionFromPoint,
@@ -152,7 +152,7 @@ impl Document {
 
     /// `Document.scrollingElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollingElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scrollingElement"))]
     pub fn scrolling_element(&self) -> Option<Element> {
         match self.absent {}
     }

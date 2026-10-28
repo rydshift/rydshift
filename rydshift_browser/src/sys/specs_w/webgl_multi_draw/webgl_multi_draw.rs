@@ -5,20 +5,20 @@
 
 /// `WEBGL_multi_draw`: [MDN](https://developer.mozilla.org/docs/Web/API/WEBGL_multi_draw).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WEBGL_multi_draw`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WEBGL_multi_draw"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WEBGL_multi_draw"))]
 pub struct WebglMultiDraw {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglMultiDraw {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglMultiDraw {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for WebglMultiDraw {
 impl Eq for WebglMultiDraw {}
 
 impl Handle for WebglMultiDraw {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 /// The arguments of `WebglMultiDraw::multi_draw_elements_webgl`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebglMultiDrawMultiDrawElementsWebglArguments {
     pub mode: u32,
     pub counts_list: Int32ArrayOrGLsizeiSequence,
@@ -47,7 +47,7 @@ pub struct WebglMultiDrawMultiDrawElementsWebglArguments {
 }
 
 /// The arguments of `WebglMultiDraw::multi_draw_arrays_instanced_webgl`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebglMultiDrawMultiDrawArraysInstancedWebglArguments {
     pub mode: u32,
     pub firsts_list: Int32ArrayOrGLintSequence,
@@ -60,7 +60,7 @@ pub struct WebglMultiDrawMultiDrawArraysInstancedWebglArguments {
 }
 
 /// The arguments of `WebglMultiDraw::multi_draw_elements_instanced_webgl`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebglMultiDrawMultiDrawElementsInstancedWebglArguments {
     pub mode: u32,
     pub counts_list: Int32ArrayOrGLsizeiSequence,
@@ -76,7 +76,7 @@ pub struct WebglMultiDrawMultiDrawElementsInstancedWebglArguments {
 impl WebglMultiDraw {
     /// `WEBGL_multi_draw.multiDrawArraysWEBGL`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WEBGL_multi_draw.multiDrawArraysWEBGL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "multiDrawArraysWEBGL"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "multiDrawArraysWEBGL"))]
     pub fn multi_draw_arrays_webgl(
         &self,
         mode: u32,
@@ -99,7 +99,7 @@ impl WebglMultiDraw {
 
     /// `WEBGL_multi_draw.multiDrawElementsWEBGL`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WEBGL_multi_draw.multiDrawElementsWEBGL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "multiDrawElementsWEBGL"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "multiDrawElementsWEBGL"))]
     pub fn multi_draw_elements_webgl(
         &self,
         arguments: WebglMultiDrawMultiDrawElementsWebglArguments,
@@ -110,7 +110,7 @@ impl WebglMultiDraw {
 
     /// `WEBGL_multi_draw.multiDrawArraysInstancedWEBGL`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WEBGL_multi_draw.multiDrawArraysInstancedWEBGL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "multiDrawArraysInstancedWEBGL"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "multiDrawArraysInstancedWEBGL"))]
     pub fn multi_draw_arrays_instanced_webgl(
         &self,
         arguments: WebglMultiDrawMultiDrawArraysInstancedWebglArguments,
@@ -121,7 +121,7 @@ impl WebglMultiDraw {
 
     /// `WEBGL_multi_draw.multiDrawElementsInstancedWEBGL`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WEBGL_multi_draw.multiDrawElementsInstancedWEBGL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "multiDrawElementsInstancedWEBGL"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "multiDrawElementsInstancedWEBGL"))]
     pub fn multi_draw_elements_instanced_webgl(
         &self,
         arguments: WebglMultiDrawMultiDrawElementsInstancedWebglArguments,

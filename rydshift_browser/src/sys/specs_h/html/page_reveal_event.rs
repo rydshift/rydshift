@@ -5,7 +5,7 @@
 
 /// `PageRevealEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PageRevealEvent).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PageRevealEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PageRevealEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PageRevealEvent"))]
 pub struct PageRevealEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct PageRevealEvent {
 impl std::ops::Deref for PageRevealEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for PageRevealEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PageRevealEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for PageRevealEvent {
 impl Eq for PageRevealEvent {}
 
 impl Handle for PageRevealEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PageRevealEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PageRevealEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PageRevealEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for PageRevealEvent {
 impl PageRevealEvent {
     /// `new PageRevealEvent(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PageRevealEvent.PageRevealEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PageRevealEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PageRevealEvent"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::PageRevealEvent,
@@ -65,7 +65,7 @@ impl PageRevealEvent {
 
     /// `new PageRevealEvent(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PageRevealEvent.PageRevealEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PageRevealEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PageRevealEvent"))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         feature: crate::features::PageRevealEvent,
@@ -78,7 +78,7 @@ impl PageRevealEvent {
 
     /// `PageRevealEvent.viewTransition`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PageRevealEvent.viewTransition`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "viewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "viewTransition"))]
     pub fn view_transition(
         &self,
         feature: crate::features::PageRevealEventViewTransition,
@@ -90,7 +90,7 @@ impl PageRevealEvent {
 
 /// `PageTransitionEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PageTransitionEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PageTransitionEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PageTransitionEvent"))]
 pub struct PageTransitionEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -98,21 +98,21 @@ pub struct PageTransitionEvent {
 impl std::ops::Deref for PageTransitionEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for PageTransitionEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PageTransitionEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -122,14 +122,14 @@ impl PartialEq for PageTransitionEvent {
 impl Eq for PageTransitionEvent {}
 
 impl Handle for PageTransitionEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PageTransitionEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PageTransitionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PageTransitionEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -138,7 +138,7 @@ impl Interface for PageTransitionEvent {
 impl PageTransitionEvent {
     /// `new PageTransitionEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PageTransitionEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PageTransitionEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<PageTransitionEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -146,7 +146,7 @@ impl PageTransitionEvent {
 
     /// `new PageTransitionEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PageTransitionEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PageTransitionEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -158,7 +158,7 @@ impl PageTransitionEvent {
 
     /// `PageTransitionEvent.persisted`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "persisted"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "persisted"))]
     pub fn persisted(&self) -> bool {
         match self.absent {}
     }
@@ -166,7 +166,7 @@ impl PageTransitionEvent {
 
 /// `BeforeUnloadEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/BeforeUnloadEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "BeforeUnloadEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BeforeUnloadEvent"))]
 pub struct BeforeUnloadEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -174,21 +174,21 @@ pub struct BeforeUnloadEvent {
 impl std::ops::Deref for BeforeUnloadEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for BeforeUnloadEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BeforeUnloadEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -198,14 +198,14 @@ impl PartialEq for BeforeUnloadEvent {
 impl Eq for BeforeUnloadEvent {}
 
 impl Handle for BeforeUnloadEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for BeforeUnloadEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BeforeUnloadEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "BeforeUnloadEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

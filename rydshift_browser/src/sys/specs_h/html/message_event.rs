@@ -5,7 +5,7 @@
 
 /// `MessageEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/MessageEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MessageEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MessageEvent"))]
 pub struct MessageEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct MessageEvent {
 impl std::ops::Deref for MessageEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for MessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for MessageEvent {
 impl Eq for MessageEvent {}
 
 impl Handle for MessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MessageEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for MessageEvent {
 impl MessageEvent {
     /// `new MessageEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MessageEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MessageEvent", throws))]
     pub fn new(scope: &Global, type_: &str) -> Result<MessageEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl MessageEvent {
 
     /// `new MessageEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MessageEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MessageEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Global,
         type_: &str,
@@ -73,35 +73,35 @@ impl MessageEvent {
 
     /// `MessageEvent.data`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MessageEvent.origin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "origin"))]
     pub fn origin(&self) -> String {
         match self.absent {}
     }
 
     /// `MessageEvent.lastEventId`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lastEventId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lastEventId"))]
     pub fn last_event_id(&self) -> String {
         match self.absent {}
     }
 
     /// `MessageEvent.ports`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ports"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ports"))]
     pub fn ports(&self) -> Vec<MessagePort> {
         match self.absent {}
     }
 
     /// `MessageEvent.initMessageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MessageEvent.initMessageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMessageEvent"))]
     pub fn init_message_event(&self, type_: &str) {
         let _ = type_;
         match self.absent {}
@@ -109,7 +109,7 @@ impl MessageEvent {
 
     /// `MessageEvent.initMessageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MessageEvent.initMessageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMessageEvent"))]
     pub fn init_message_event_with_bubbles(&self, type_: &str, bubbles: bool) {
         let _ = (type_, bubbles);
         match self.absent {}
@@ -117,7 +117,7 @@ impl MessageEvent {
 
     /// `MessageEvent.initMessageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MessageEvent.initMessageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMessageEvent"))]
     pub fn init_message_event_with_bubbles_and_cancelable(
         &self,
         type_: &str,
@@ -130,7 +130,7 @@ impl MessageEvent {
 
     /// `MessageEvent.initMessageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MessageEvent.initMessageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMessageEvent"))]
     pub fn init_message_event_with_bubbles_and_cancelable_and_data(
         &self,
         type_: &str,
@@ -146,7 +146,7 @@ impl MessageEvent {
 impl MessageEvent {
     /// `MessageEvent.initMessageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MessageEvent.initMessageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMessageEvent"))]
     pub fn init_message_event_with_bubbles_and_cancelable_and_data_and_origin(
         &self,
         type_: &str,
@@ -161,7 +161,7 @@ impl MessageEvent {
 
     /// `MessageEvent.initMessageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MessageEvent.initMessageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMessageEvent"))]
     pub fn init_message_event_with_bubbles_and_cancelable_and_data_and_origin_and_last_event_id(
         &self,
         type_: &str,

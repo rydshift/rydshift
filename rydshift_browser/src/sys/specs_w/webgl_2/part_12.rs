@@ -6,7 +6,7 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.deleteSampler`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteSampler"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteSampler"))]
     pub fn delete_sampler(&self, sampler: Option<&WebGlSampler>) {
         let _ = sampler;
         match self.absent {}
@@ -14,7 +14,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.isSampler`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isSampler"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isSampler"))]
     pub fn is_sampler(&self, sampler: Option<&WebGlSampler>) -> bool {
         let _ = sampler;
         match self.absent {}
@@ -22,7 +22,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bindSampler`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bindSampler"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bindSampler"))]
     pub fn bind_sampler(&self, unit: u32, sampler: Option<&WebGlSampler>) {
         let _ = (unit, sampler);
         match self.absent {}
@@ -30,7 +30,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.samplerParameteri`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "samplerParameteri"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "samplerParameteri"))]
     pub fn sampler_parameteri(&self, sampler: &WebGlSampler, pname: u32, param: i32) {
         let _ = (sampler, pname, param);
         match self.absent {}
@@ -38,7 +38,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.samplerParameterf`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "samplerParameterf"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "samplerParameterf"))]
     pub fn sampler_parameterf(&self, sampler: &WebGlSampler, pname: u32, param: f32) {
         let _ = (sampler, pname, param);
         match self.absent {}
@@ -46,7 +46,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getSamplerParameter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getSamplerParameter"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSamplerParameter"))]
     pub fn get_sampler_parameter(&self, sampler: &WebGlSampler, pname: u32) -> JsValue {
         let _ = (sampler, pname);
         match self.absent {}
@@ -54,7 +54,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.fenceSync`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fenceSync"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fenceSync"))]
     pub fn fence_sync(&self, condition: u32, flags: u32) -> Option<WebGlSync> {
         let _ = (condition, flags);
         match self.absent {}
@@ -62,7 +62,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.isSync`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isSync"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isSync"))]
     pub fn is_sync(&self, sync: Option<&WebGlSync>) -> bool {
         let _ = sync;
         match self.absent {}
@@ -70,7 +70,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.deleteSync`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteSync"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteSync"))]
     pub fn delete_sync(&self, sync: Option<&WebGlSync>) {
         let _ = sync;
         match self.absent {}
@@ -78,7 +78,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.clientWaitSync`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clientWaitSync"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clientWaitSync"))]
     pub fn client_wait_sync(&self, sync: &WebGlSync, flags: u32, timeout: u64) -> u32 {
         let _ = (sync, flags, timeout);
         match self.absent {}
@@ -88,7 +88,7 @@ impl WebGl2RenderingContext {
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.waitSync`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "waitSync"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "waitSync"))]
     pub fn wait_sync(&self, sync: &WebGlSync, flags: u32, timeout: i64) {
         let _ = (sync, flags, timeout);
         match self.absent {}
@@ -96,7 +96,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getSyncParameter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getSyncParameter"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSyncParameter"))]
     pub fn get_sync_parameter(&self, sync: &WebGlSync, pname: u32) -> JsValue {
         let _ = (sync, pname);
         match self.absent {}
@@ -104,14 +104,14 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.createTransformFeedback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createTransformFeedback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createTransformFeedback"))]
     pub fn create_transform_feedback(&self) -> WebGlTransformFeedback {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.deleteTransformFeedback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteTransformFeedback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteTransformFeedback"))]
     pub fn delete_transform_feedback(&self, tf: Option<&WebGlTransformFeedback>) {
         let _ = tf;
         match self.absent {}
@@ -119,7 +119,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.isTransformFeedback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isTransformFeedback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isTransformFeedback"))]
     pub fn is_transform_feedback(&self, tf: Option<&WebGlTransformFeedback>) -> bool {
         let _ = tf;
         match self.absent {}
@@ -127,7 +127,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bindTransformFeedback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bindTransformFeedback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bindTransformFeedback"))]
     pub fn bind_transform_feedback(&self, target: u32, tf: Option<&WebGlTransformFeedback>) {
         let _ = (target, tf);
         match self.absent {}
@@ -135,7 +135,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.beginTransformFeedback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "beginTransformFeedback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginTransformFeedback"))]
     pub fn begin_transform_feedback(&self, primitive_mode: u32) {
         let _ = primitive_mode;
         match self.absent {}
@@ -143,14 +143,14 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.endTransformFeedback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "endTransformFeedback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "endTransformFeedback"))]
     pub fn end_transform_feedback(&self) {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.transformFeedbackVaryings`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "transformFeedbackVaryings"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "transformFeedbackVaryings"))]
     pub fn transform_feedback_varyings(
         &self,
         program: &WebGlProgram,
@@ -163,7 +163,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getTransformFeedbackVarying`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTransformFeedbackVarying"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTransformFeedbackVarying"))]
     pub fn get_transform_feedback_varying(
         &self,
         program: &WebGlProgram,

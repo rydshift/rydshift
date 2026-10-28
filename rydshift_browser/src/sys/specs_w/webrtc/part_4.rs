@@ -6,14 +6,14 @@
 impl RtcIceCandidate {
     /// `new RTCIceCandidate(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCIceCandidate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCIceCandidate", throws))]
     pub fn new(scope: &Window) -> Result<RtcIceCandidate, TypeError> {
         match scope.absent {}
     }
 
     /// `new RTCIceCandidate(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCIceCandidate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCIceCandidate", throws))]
     pub fn new_with_candidate_init_dict(
         scope: &Window,
         candidate_init_dict: &RtcLocalIceCandidateInit,
@@ -24,28 +24,28 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.candidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "candidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "candidate"))]
     pub fn candidate(&self) -> String {
         match self.absent {}
     }
 
     /// `RTCIceCandidate.sdpMid`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sdpMid"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sdpMid"))]
     pub fn sdp_mid(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `RTCIceCandidate.sdpMLineIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sdpMLineIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sdpMLineIndex"))]
     pub fn sdp_m_line_index(&self) -> Option<u16> {
         match self.absent {}
     }
 
     /// `RTCIceCandidate.foundation`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.foundation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "foundation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "foundation"))]
     pub fn foundation(
         &self,
         feature: crate::features::RtcIceCandidateFoundation,
@@ -56,7 +56,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.component`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.component`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "component"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "component"))]
     pub fn component(
         &self,
         feature: crate::features::RtcIceCandidateComponent,
@@ -67,7 +67,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.priority`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.priority`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "priority"))]
     pub fn priority(&self, feature: crate::features::RtcIceCandidatePriority) -> Option<u32> {
         let _ = feature;
         match self.absent {}
@@ -75,7 +75,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.address`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.address`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "address"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "address"))]
     pub fn address(&self, feature: crate::features::RtcIceCandidateAddress) -> Option<String> {
         let _ = feature;
         match self.absent {}
@@ -83,7 +83,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.protocol`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.protocol`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "protocol"))]
     pub fn protocol(
         &self,
         feature: crate::features::RtcIceCandidateProtocol,
@@ -96,7 +96,7 @@ impl RtcIceCandidate {
 impl RtcIceCandidate {
     /// `RTCIceCandidate.port`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.port`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "port"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "port"))]
     pub fn port(&self, feature: crate::features::RtcIceCandidatePort) -> Option<u16> {
         let _ = feature;
         match self.absent {}
@@ -104,7 +104,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.type`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(
         &self,
         feature: crate::features::RtcIceCandidateType,
@@ -115,7 +115,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.tcpType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.tcpType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "tcpType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tcpType"))]
     pub fn tcp_type(
         &self,
         feature: crate::features::RtcIceCandidateTcpType,
@@ -126,7 +126,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.relatedAddress`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.relatedAddress`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "relatedAddress"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "relatedAddress"))]
     pub fn related_address(
         &self,
         feature: crate::features::RtcIceCandidateRelatedAddress,
@@ -137,7 +137,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.relatedPort`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.relatedPort`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "relatedPort"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "relatedPort"))]
     pub fn related_port(
         &self,
         feature: crate::features::RtcIceCandidateRelatedPort,
@@ -148,14 +148,14 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.usernameFragment`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "usernameFragment"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "usernameFragment"))]
     pub fn username_fragment(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `RTCIceCandidate.relayProtocol`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RTCIceCandidate.relayProtocol`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "relayProtocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "relayProtocol"))]
     pub fn relay_protocol(
         &self,
         feature: crate::features::RtcIceCandidateRelayProtocol,
@@ -166,7 +166,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.url`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RTCIceCandidate.url`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self, feature: crate::features::RtcIceCandidateUrl) -> Option<String> {
         let _ = feature;
         match self.absent {}
@@ -174,7 +174,7 @@ impl RtcIceCandidate {
 
     /// `RTCIceCandidate.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> RtcIceCandidateInit {
         match self.absent {}
     }

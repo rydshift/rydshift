@@ -6,14 +6,14 @@
 impl OffscreenCanvasRenderingContext2D {
     /// `OffscreenCanvasRenderingContext2D.closePath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "closePath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "closePath"))]
     pub fn close_path(&self) {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.moveTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "moveTo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "moveTo"))]
     pub fn move_to(&self, x: f64, y: f64) {
         let _ = (x, y);
         match self.absent {}
@@ -21,7 +21,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.lineTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "lineTo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "lineTo"))]
     pub fn line_to(&self, x: f64, y: f64) {
         let _ = (x, y);
         match self.absent {}
@@ -29,7 +29,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.quadraticCurveTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "quadraticCurveTo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "quadraticCurveTo"))]
     pub fn quadratic_curve_to(&self, cpx: f64, cpy: f64, x: f64, y: f64) {
         let _ = (cpx, cpy, x, y);
         match self.absent {}
@@ -37,7 +37,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.bezierCurveTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bezierCurveTo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bezierCurveTo"))]
     pub fn bezier_curve_to(
         &self,
         cp_1_x: f64,
@@ -53,7 +53,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.arcTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arcTo", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "arcTo", throws))]
     pub fn arc_to(
         &self,
         x_1: f64,
@@ -68,7 +68,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.rect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rect"))]
     pub fn rect(&self, x: f64, y: f64, w: f64, h: f64) {
         let _ = (x, y, w, h);
         match self.absent {}
@@ -76,7 +76,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.roundRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "roundRect", throws))]
     pub fn round_rect(&self, x: f64, y: f64, w: f64, h: f64) -> Result<(), RangeError> {
         let _ = (x, y, w, h);
         match self.absent {}
@@ -84,7 +84,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.roundRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "roundRect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "roundRect", throws))]
     pub fn round_rect_with_radii(
         &self,
         x: f64,
@@ -99,7 +99,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.arc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "arc", throws))]
     pub fn arc(
         &self,
         x: f64,
@@ -116,7 +116,7 @@ impl OffscreenCanvasRenderingContext2D {
 impl OffscreenCanvasRenderingContext2D {
     /// `OffscreenCanvasRenderingContext2D.arc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arc", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "arc", throws))]
     pub fn arc_with_counterclockwise(
         &self,
         x: f64,
@@ -132,7 +132,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.ellipse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "ellipse", throws))]
     pub fn ellipse(
         &self,
         arguments: OffscreenCanvasRenderingContext2DEllipseArguments,
@@ -143,7 +143,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.ellipse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "ellipse", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "ellipse", throws))]
     pub fn ellipse_with_counterclockwise(
         &self,
         arguments: OffscreenCanvasRenderingContext2DEllipseCounterclockwiseArguments,
@@ -155,20 +155,20 @@ impl OffscreenCanvasRenderingContext2D {
 
 /// `CustomElementRegistry`: [MDN](https://developer.mozilla.org/docs/Web/API/CustomElementRegistry).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CustomElementRegistry"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CustomElementRegistry"))]
 pub struct CustomElementRegistry {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CustomElementRegistry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CustomElementRegistry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -178,14 +178,14 @@ impl PartialEq for CustomElementRegistry {
 impl Eq for CustomElementRegistry {}
 
 impl Handle for CustomElementRegistry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CustomElementRegistry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CustomElementRegistry"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CustomElementRegistry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

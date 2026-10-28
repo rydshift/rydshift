@@ -6,7 +6,7 @@
 impl Document {
     /// `Document.hasStorageAccess`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "hasStorageAccess", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasStorageAccess", throws, promise))]
     pub fn has_storage_access(&self) -> Promised<Result<bool, JsError>> {
         match self.absent {}
     }
@@ -15,7 +15,7 @@ impl Document {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "requestStorageAccess", throws, promise)
+        rydshift::web(method = "requestStorageAccess", throws, promise)
     )]
     pub fn request_storage_access(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}

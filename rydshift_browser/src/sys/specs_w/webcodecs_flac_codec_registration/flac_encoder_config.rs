@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// The dictionary `FlacEncoderConfig`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FlacEncoderConfig {
-    #[cfg_attr(rydshift, rydshift::host(member = "blockSize"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "blockSize"))]
     pub block_size: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "compressLevel"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "compressLevel"))]
     pub compress_level: Option<u32>,
 }

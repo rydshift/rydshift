@@ -5,20 +5,20 @@
 
 /// `NDEFMessage`: [MDN](https://developer.mozilla.org/docs/Web/API/NDEFMessage).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFMessage`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NDEFMessage"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NDEFMessage"))]
 pub struct NdefMessage {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for NdefMessage {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NdefMessage {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for NdefMessage {
 impl Eq for NdefMessage {}
 
 impl Handle for NdefMessage {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NdefMessage {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NDEFMessage"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NDEFMessage"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for NdefMessage {
 impl NdefMessage {
     /// `new NDEFMessage(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFMessage.NDEFMessage`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "NDEFMessage"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "NDEFMessage"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::NdefMessage,
@@ -56,7 +56,7 @@ impl NdefMessage {
 
     /// `NDEFMessage.records`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFMessage.records`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "records"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "records"))]
     pub fn records(&self) -> Vec<NdefRecord> {
         match self.absent {}
     }
@@ -64,20 +64,20 @@ impl NdefMessage {
 
 /// `NDEFRecord`: [MDN](https://developer.mozilla.org/docs/Web/API/NDEFRecord).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NDEFRecord"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NDEFRecord"))]
 pub struct NdefRecord {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for NdefRecord {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NdefRecord {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -87,14 +87,14 @@ impl PartialEq for NdefRecord {
 impl Eq for NdefRecord {}
 
 impl Handle for NdefRecord {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NdefRecord {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NDEFRecord"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NDEFRecord"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -103,7 +103,7 @@ impl Interface for NdefRecord {
 impl NdefRecord {
     /// `new NDEFRecord(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord.NDEFRecord`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "NDEFRecord"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "NDEFRecord"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::NdefRecord,
@@ -115,49 +115,49 @@ impl NdefRecord {
 
     /// `NDEFRecord.recordType`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord.recordType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "recordType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "recordType"))]
     pub fn record_type(&self) -> String {
         match self.absent {}
     }
 
     /// `NDEFRecord.mediaType`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord.mediaType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "mediaType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mediaType"))]
     pub fn media_type(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `NDEFRecord.id`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord.id`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `NDEFRecord.data`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord.data`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> Option<Vec<u8>> {
         match self.absent {}
     }
 
     /// `NDEFRecord.encoding`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord.encoding`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "encoding"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "encoding"))]
     pub fn encoding(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `NDEFRecord.lang`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord.lang`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "lang"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lang"))]
     pub fn lang(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `NDEFRecord.toRecords`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFRecord.toRecords`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toRecords"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toRecords"))]
     pub fn to_records(&self) -> Option<Vec<NdefRecord>> {
         match self.absent {}
     }
@@ -165,7 +165,7 @@ impl NdefRecord {
 
 /// `NDEFReader`: [MDN](https://developer.mozilla.org/docs/Web/API/NDEFReader).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NDEFReader"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NDEFReader"))]
 pub struct NdefReader {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -173,21 +173,21 @@ pub struct NdefReader {
 impl std::ops::Deref for NdefReader {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for NdefReader {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NdefReader {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -197,14 +197,14 @@ impl PartialEq for NdefReader {
 impl Eq for NdefReader {}
 
 impl Handle for NdefReader {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NdefReader {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NDEFReader"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NDEFReader"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

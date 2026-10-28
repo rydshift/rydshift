@@ -5,7 +5,7 @@
 
 /// `CSSLayerBlockRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSLayerBlockRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSLayerBlockRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSLayerBlockRule"))]
 pub struct CssLayerBlockRule {
     pub(in crate::sys) parent: CssGroupingRule,
 }
@@ -13,21 +13,21 @@ pub struct CssLayerBlockRule {
 impl std::ops::Deref for CssLayerBlockRule {
     type Target = CssGroupingRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssGroupingRule {
         &self.parent
     }
 }
 
 impl Clone for CssLayerBlockRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssLayerBlockRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssLayerBlockRule {
 impl Eq for CssLayerBlockRule {}
 
 impl Handle for CssLayerBlockRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssLayerBlockRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSLayerBlockRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSLayerBlockRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for CssLayerBlockRule {
 impl CssLayerBlockRule {
     /// `CSSLayerBlockRule.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
@@ -61,7 +61,7 @@ impl CssLayerBlockRule {
 
 /// `CSSLayerStatementRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSLayerStatementRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSLayerStatementRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSLayerStatementRule"))]
 pub struct CssLayerStatementRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -69,21 +69,21 @@ pub struct CssLayerStatementRule {
 impl std::ops::Deref for CssLayerStatementRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssLayerStatementRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssLayerStatementRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -93,14 +93,14 @@ impl PartialEq for CssLayerStatementRule {
 impl Eq for CssLayerStatementRule {}
 
 impl Handle for CssLayerStatementRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssLayerStatementRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSLayerStatementRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSLayerStatementRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -109,7 +109,7 @@ impl Interface for CssLayerStatementRule {
 impl CssLayerStatementRule {
     /// `CSSLayerStatementRule.nameList`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nameList"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nameList"))]
     pub fn name_list(&self) -> Vec<String> {
         match self.absent {}
     }

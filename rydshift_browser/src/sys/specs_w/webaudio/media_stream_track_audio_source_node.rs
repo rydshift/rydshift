@@ -5,10 +5,7 @@
 
 /// `MediaStreamTrackAudioSourceNode`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaStreamTrackAudioSourceNode).
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.MediaStreamTrackAudioSourceNode`).
-#[cfg_attr(
-    rydshift,
-    rydshift::host(interface = "MediaStreamTrackAudioSourceNode")
-)]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaStreamTrackAudioSourceNode"))]
 pub struct MediaStreamTrackAudioSourceNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -16,21 +13,21 @@ pub struct MediaStreamTrackAudioSourceNode {
 impl std::ops::Deref for MediaStreamTrackAudioSourceNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for MediaStreamTrackAudioSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaStreamTrackAudioSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -40,7 +37,7 @@ impl PartialEq for MediaStreamTrackAudioSourceNode {
 impl Eq for MediaStreamTrackAudioSourceNode {}
 
 impl Handle for MediaStreamTrackAudioSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -49,7 +46,7 @@ impl Handle for MediaStreamTrackAudioSourceNode {
 impl Interface for MediaStreamTrackAudioSourceNode {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "MediaStreamTrackAudioSourceNode")
+        rydshift::web(instance_of = "MediaStreamTrackAudioSourceNode")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -61,7 +58,7 @@ impl MediaStreamTrackAudioSourceNode {
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.MediaStreamTrackAudioSourceNode.MediaStreamTrackAudioSourceNode`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "MediaStreamTrackAudioSourceNode", throws)
+        rydshift::web(constructor = "MediaStreamTrackAudioSourceNode", throws)
     )]
     pub fn new(
         scope: &Window,
@@ -76,7 +73,7 @@ impl MediaStreamTrackAudioSourceNode {
 
 /// `OscillatorNode`: [MDN](https://developer.mozilla.org/docs/Web/API/OscillatorNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OscillatorNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OscillatorNode"))]
 pub struct OscillatorNode {
     pub(in crate::sys) parent: AudioScheduledSourceNode,
 }
@@ -84,21 +81,21 @@ pub struct OscillatorNode {
 impl std::ops::Deref for OscillatorNode {
     type Target = AudioScheduledSourceNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioScheduledSourceNode {
         &self.parent
     }
 }
 
 impl Clone for OscillatorNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OscillatorNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -108,14 +105,14 @@ impl PartialEq for OscillatorNode {
 impl Eq for OscillatorNode {}
 
 impl Handle for OscillatorNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for OscillatorNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OscillatorNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OscillatorNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -124,7 +121,7 @@ impl Interface for OscillatorNode {
 impl OscillatorNode {
     /// `new OscillatorNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "OscillatorNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "OscillatorNode", throws))]
     pub fn new(scope: &Window, context: &BaseAudioContext) -> Result<OscillatorNode, JsError> {
         let _ = context;
         match scope.absent {}
@@ -132,7 +129,7 @@ impl OscillatorNode {
 
     /// `new OscillatorNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "OscillatorNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "OscillatorNode", throws))]
     pub fn new_with_options(
         scope: &Window,
         context: &BaseAudioContext,
@@ -144,14 +141,14 @@ impl OscillatorNode {
 
     /// `OscillatorNode.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> OscillatorType {
         match self.absent {}
     }
 
     /// `OscillatorNode.type`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: OscillatorType) {
         let _ = value;
         match self.absent {}
@@ -159,21 +156,21 @@ impl OscillatorNode {
 
     /// `OscillatorNode.frequency`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "frequency"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "frequency"))]
     pub fn frequency(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `OscillatorNode.detune`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "detune"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "detune"))]
     pub fn detune(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `OscillatorNode.setPeriodicWave`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setPeriodicWave"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPeriodicWave"))]
     pub fn set_periodic_wave(&self, periodic_wave: &PeriodicWave) {
         let _ = periodic_wave;
         match self.absent {}

@@ -6,7 +6,7 @@
 impl AnimationEvent {
     /// `AnimationEvent.animation`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AnimationEvent.animation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "animation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animation"))]
     pub fn animation(
         &self,
         feature: crate::features::AnimationEventAnimation,
@@ -18,7 +18,7 @@ impl AnimationEvent {
 
 /// `CSSAnimation`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSAnimation).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSAnimation"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSAnimation"))]
 pub struct CssAnimation {
     pub(in crate::sys) parent: Animation,
 }
@@ -26,21 +26,21 @@ pub struct CssAnimation {
 impl std::ops::Deref for CssAnimation {
     type Target = Animation;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Animation {
         &self.parent
     }
 }
 
 impl Clone for CssAnimation {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssAnimation {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -50,14 +50,14 @@ impl PartialEq for CssAnimation {
 impl Eq for CssAnimation {}
 
 impl Handle for CssAnimation {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssAnimation {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSAnimation"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSAnimation"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -66,7 +66,7 @@ impl Interface for CssAnimation {
 impl CssAnimation {
     /// `CSSAnimation.animationName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animationName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animationName"))]
     pub fn animation_name(&self) -> String {
         match self.absent {}
     }

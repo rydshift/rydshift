@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// What `AudioDataCopyTo` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum AudioDataCopyToError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
 }
 
@@ -25,15 +25,15 @@ impl From<AudioDataCopyToError> for crate::Error {
 }
 
 /// What `VideoFrameConstructor` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum VideoFrameConstructorError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataCloneError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataCloneError"))]
     DataClone(DomException),
 }
 
@@ -49,13 +49,13 @@ impl From<VideoFrameConstructorError> for crate::Error {
 }
 
 /// What `VideoFrameAllocationSize` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum VideoFrameAllocationSizeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -70,13 +70,13 @@ impl From<VideoFrameAllocationSizeError> for crate::Error {
 }
 
 /// What `ImageDecoderConstructor` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ImageDecoderConstructorError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataCloneError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataCloneError"))]
     DataClone(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -91,11 +91,11 @@ impl From<ImageDecoderConstructorError> for crate::Error {
 }
 
 /// What `CryptoGetRandomValues` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CryptoGetRandomValuesError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TypeMismatchError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TypeMismatchError"))]
     TypeMismatch(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "QuotaExceededError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "QuotaExceededError"))]
     QuotaExceededErrorException(DomException),
 }
 
@@ -111,11 +111,11 @@ impl From<CryptoGetRandomValuesError> for crate::Error {
 }
 
 /// What `RtcPeerConnectionAddTrack` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RtcPeerConnectionAddTrackError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidAccessError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidAccessError"))]
     InvalidAccess(DomException),
 }
 
@@ -129,11 +129,11 @@ impl From<RtcPeerConnectionAddTrackError> for crate::Error {
 }
 
 /// What `RtcPeerConnectionRemoveTrack` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RtcPeerConnectionRemoveTrackError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidAccessError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidAccessError"))]
     InvalidAccess(DomException),
 }
 
@@ -147,13 +147,13 @@ impl From<RtcPeerConnectionRemoveTrackError> for crate::Error {
 }
 
 /// What `RtcPeerConnectionCreateDataChannel` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RtcPeerConnectionCreateDataChannelError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "OperationError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "OperationError"))]
     Operation(DomException),
 }
 
@@ -170,11 +170,11 @@ impl From<RtcPeerConnectionCreateDataChannelError> for crate::Error {
 }
 
 /// What `RtcRtpTransceiverSetDirection` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RtcRtpTransceiverSetDirectionError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -188,11 +188,11 @@ impl From<RtcRtpTransceiverSetDirectionError> for crate::Error {
 }
 
 /// What `RtcRtpScriptTransformerGenerateKeyFrame` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RtcRtpScriptTransformerGenerateKeyFrameError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 

@@ -5,7 +5,7 @@
 
 /// `AudioProcessingEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioProcessingEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioProcessingEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioProcessingEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioProcessingEvent"))]
 pub struct AudioProcessingEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct AudioProcessingEvent {
 impl std::ops::Deref for AudioProcessingEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for AudioProcessingEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioProcessingEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for AudioProcessingEvent {
 impl Eq for AudioProcessingEvent {}
 
 impl Handle for AudioProcessingEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioProcessingEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioProcessingEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioProcessingEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for AudioProcessingEvent {
 impl AudioProcessingEvent {
     /// `new AudioProcessingEvent(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioProcessingEvent.AudioProcessingEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "AudioProcessingEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "AudioProcessingEvent"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::AudioProcessingEvent,
@@ -66,21 +66,21 @@ impl AudioProcessingEvent {
 
     /// `AudioProcessingEvent.playbackTime`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioProcessingEvent.playbackTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "playbackTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "playbackTime"))]
     pub fn playback_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `AudioProcessingEvent.inputBuffer`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioProcessingEvent.inputBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inputBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inputBuffer", throws))]
     pub fn input_buffer(&self) -> Result<AudioBuffer, JsError> {
         match self.absent {}
     }
 
     /// `AudioProcessingEvent.outputBuffer`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioProcessingEvent.outputBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "outputBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "outputBuffer", throws))]
     pub fn output_buffer(&self) -> Result<AudioBuffer, JsError> {
         match self.absent {}
     }
@@ -88,7 +88,7 @@ impl AudioProcessingEvent {
 
 /// `BiquadFilterNode`: [MDN](https://developer.mozilla.org/docs/Web/API/BiquadFilterNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "BiquadFilterNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BiquadFilterNode"))]
 pub struct BiquadFilterNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -96,21 +96,21 @@ pub struct BiquadFilterNode {
 impl std::ops::Deref for BiquadFilterNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for BiquadFilterNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BiquadFilterNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -120,14 +120,14 @@ impl PartialEq for BiquadFilterNode {
 impl Eq for BiquadFilterNode {}
 
 impl Handle for BiquadFilterNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for BiquadFilterNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BiquadFilterNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "BiquadFilterNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

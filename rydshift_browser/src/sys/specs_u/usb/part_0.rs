@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.usb`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.usb`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "usb"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "usb"))]
     pub fn usb(&self, feature: crate::features::NavigatorUsb) -> Usb {
         let _ = feature;
         match self.absent {}
@@ -15,7 +15,7 @@ impl Navigator {
 
 /// `USB`: [MDN](https://developer.mozilla.org/docs/Web/API/USB).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USB`).
-#[cfg_attr(rydshift, rydshift::host(interface = "USB"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "USB"))]
 pub struct Usb {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -23,21 +23,21 @@ pub struct Usb {
 impl std::ops::Deref for Usb {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for Usb {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Usb {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -47,14 +47,14 @@ impl PartialEq for Usb {
 impl Eq for Usb {}
 
 impl Handle for Usb {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Usb {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "USB"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "USB"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -63,14 +63,14 @@ impl Interface for Usb {
 impl Usb {
     /// `USB.onconnect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USB.connect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onconnect"))]
     pub fn onconnect(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `USB.onconnect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USB.connect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onconnect"))]
     pub fn set_onconnect(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -78,14 +78,14 @@ impl Usb {
 
     /// `USB.ondisconnect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USB.disconnect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondisconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondisconnect"))]
     pub fn ondisconnect(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `USB.ondisconnect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USB.disconnect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondisconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondisconnect"))]
     pub fn set_ondisconnect(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -93,14 +93,14 @@ impl Usb {
 
     /// `USB.getDevices`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USB.getDevices`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getDevices", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDevices", promise))]
     pub fn get_devices(&self) -> Promised<Vec<UsbDevice>> {
         match self.absent {}
     }
 
     /// `USB.requestDevice`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USB.requestDevice`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestDevice", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestDevice", throws, promise))]
     pub fn request_device(
         &self,
         options: &UsbDeviceRequestOptions,
@@ -112,7 +112,7 @@ impl Usb {
 
 /// `USBConnectionEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/USBConnectionEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USBConnectionEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "USBConnectionEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "USBConnectionEvent"))]
 pub struct UsbConnectionEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -120,21 +120,21 @@ pub struct UsbConnectionEvent {
 impl std::ops::Deref for UsbConnectionEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for UsbConnectionEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UsbConnectionEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -144,14 +144,14 @@ impl PartialEq for UsbConnectionEvent {
 impl Eq for UsbConnectionEvent {}
 
 impl Handle for UsbConnectionEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UsbConnectionEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "USBConnectionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "USBConnectionEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -160,7 +160,7 @@ impl Interface for UsbConnectionEvent {
 impl UsbConnectionEvent {
     /// `new USBConnectionEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBConnectionEvent.USBConnectionEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "USBConnectionEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "USBConnectionEvent", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::UsbConnectionEvent,
@@ -173,7 +173,7 @@ impl UsbConnectionEvent {
 
     /// `USBConnectionEvent.device`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBConnectionEvent.device`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "device"))]
     pub fn device(&self) -> UsbDevice {
         match self.absent {}
     }

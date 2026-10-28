@@ -6,28 +6,28 @@
 impl XrSession {
     /// `XRSession.visibilityState`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.visibilityState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "visibilityState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "visibilityState"))]
     pub fn visibility_state(&self) -> XrVisibilityState {
         match self.absent {}
     }
 
     /// `XRSession.renderState`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.renderState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "renderState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "renderState"))]
     pub fn render_state(&self) -> XrRenderState {
         match self.absent {}
     }
 
     /// `XRSession.inputSources`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.inputSources`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inputSources"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inputSources"))]
     pub fn input_sources(&self) -> XrInputSourceArray {
         match self.absent {}
     }
 
     /// `XRSession.enabledFeatures`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.enabledFeatures`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "enabledFeatures"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "enabledFeatures"))]
     pub fn enabled_features(
         &self,
         feature: crate::features::XrSessionEnabledFeatures,
@@ -38,14 +38,14 @@ impl XrSession {
 
     /// `XRSession.updateRenderState`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.updateRenderState`).
-    #[cfg_attr(rydshift, rydshift::host(method = "updateRenderState", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "updateRenderState", throws))]
     pub fn update_render_state(&self) -> Result<(), XrSessionUpdateRenderStateError> {
         match self.absent {}
     }
 
     /// `XRSession.updateRenderState`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.updateRenderState`).
-    #[cfg_attr(rydshift, rydshift::host(method = "updateRenderState", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "updateRenderState", throws))]
     pub fn update_render_state_with_state(
         &self,
         state: &XrRenderStateInit,
@@ -58,7 +58,7 @@ impl XrSession {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestReferenceSpace`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "requestReferenceSpace", throws, promise)
+        rydshift::web(method = "requestReferenceSpace", throws, promise)
     )]
     pub fn request_reference_space(
         &self,
@@ -70,7 +70,7 @@ impl XrSession {
 
     /// `XRSession.requestAnimationFrame`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestAnimationFrame`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestAnimationFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestAnimationFrame"))]
     pub fn request_animation_frame(&self, callback: &JsFunction) -> u32 {
         let _ = callback;
         match self.absent {}
@@ -78,7 +78,7 @@ impl XrSession {
 
     /// `XRSession.cancelAnimationFrame`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.cancelAnimationFrame`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancelAnimationFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancelAnimationFrame"))]
     pub fn cancel_animation_frame(&self, handle: u32) {
         let _ = handle;
         match self.absent {}
@@ -86,7 +86,7 @@ impl XrSession {
 
     /// `XRSession.end`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.end`).
-    #[cfg_attr(rydshift, rydshift::host(method = "end", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "end", throws, promise))]
     pub fn end(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
@@ -95,14 +95,14 @@ impl XrSession {
 impl XrSession {
     /// `XRSession.onend`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.end_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onend"))]
     pub fn onend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRSession.onend`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.end_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onend"))]
     pub fn set_onend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -110,14 +110,14 @@ impl XrSession {
 
     /// `XRSession.oninputsourceschange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.inputsourceschange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oninputsourceschange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oninputsourceschange"))]
     pub fn oninputsourceschange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRSession.oninputsourceschange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.inputsourceschange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oninputsourceschange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oninputsourceschange"))]
     pub fn set_oninputsourceschange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -125,14 +125,14 @@ impl XrSession {
 
     /// `XRSession.onselect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.select_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onselect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onselect"))]
     pub fn onselect(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRSession.onselect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.select_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onselect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onselect"))]
     pub fn set_onselect(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -140,14 +140,14 @@ impl XrSession {
 
     /// `XRSession.onselectstart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.selectstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onselectstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onselectstart"))]
     pub fn onselectstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRSession.onselectstart`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.selectstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onselectstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onselectstart"))]
     pub fn set_onselectstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -155,14 +155,14 @@ impl XrSession {
 
     /// `XRSession.onselectend`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.selectend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onselectend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onselectend"))]
     pub fn onselectend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRSession.onselectend`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.selectend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onselectend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onselectend"))]
     pub fn set_onselectend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

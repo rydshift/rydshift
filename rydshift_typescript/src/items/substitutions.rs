@@ -2,7 +2,7 @@
 
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
 use rydshift_ir::item::Trait;
-use rydshift_ir::types::{Captures, HostType, Type};
+use rydshift_ir::types::{Captures, Type};
 
 pub(super) fn substitute_trait_ref(
     trait_ref: &TraitRef,
@@ -114,13 +114,9 @@ pub(crate) fn substitute_types(ty: &Type, replace: &impl Fn(&Type) -> Option<Typ
             trait_ref: Box::new(trait_ref.map_types(|ty| substitute_types(ty, replace))),
             associated: associated.clone(),
         },
-        Type::Host(HostType::Runtime { class, arguments }) => Type::Host(HostType::Runtime {
-            class: *class,
-            arguments: arguments
-                .iter()
-                .map(|argument| substitute_types(argument, replace))
-                .collect(),
-        }),
+        Type::Host(host) => {
+            Type::Host(host.map_arguments(|argument| substitute_types(argument, replace)))
+        }
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -128,8 +124,7 @@ pub(crate) fn substitute_types(ty: &Type, replace: &impl Fn(&Type) -> Option<Typ
         | Type::Str
         | Type::Int(_)
         | Type::Float(_)
-        | Type::TraitObject(_)
-        | Type::Host(_) => ty.clone(),
+        | Type::TraitObject(_) => ty.clone(),
     }
 }
 
@@ -148,7 +143,7 @@ pub(super) fn mentions_self(ty: &Type) -> bool {
         Type::Projection { trait_ref, .. } => {
             mentions_self(&trait_ref.self_ty) || trait_ref.arguments.iter().any(mentions_self)
         }
-        Type::Host(HostType::Runtime { arguments, .. }) => arguments.iter().any(mentions_self),
+        Type::Host(host) => host.arguments().iter().any(mentions_self),
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -156,8 +151,7 @@ pub(super) fn mentions_self(ty: &Type) -> bool {
         | Type::Str
         | Type::Int(_)
         | Type::Float(_)
-        | Type::TraitObject(_)
-        | Type::Host(_) => false,
+        | Type::TraitObject(_) => false,
     }
 }
 

@@ -6,35 +6,35 @@
 impl GpuQuerySet {
     /// `GPUQuerySet.destroy`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQuerySet.destroy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "destroy"))]
     pub fn destroy(&self) {
         match self.absent {}
     }
 
     /// `GPUQuerySet.type`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQuerySet.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> GpuQueryType {
         match self.absent {}
     }
 
     /// `GPUQuerySet.count`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQuerySet.count`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "count"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "count"))]
     pub fn count(&self) -> u32 {
         match self.absent {}
     }
 
     /// `GPUQuerySet.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQuerySet.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUQuerySet.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQuerySet.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -43,20 +43,20 @@ impl GpuQuerySet {
 
 /// `GPUCanvasContext`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUCanvasContext).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCanvasContext`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUCanvasContext"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUCanvasContext"))]
 pub struct GpuCanvasContext {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuCanvasContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuCanvasContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -66,14 +66,14 @@ impl PartialEq for GpuCanvasContext {
 impl Eq for GpuCanvasContext {}
 
 impl Handle for GpuCanvasContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuCanvasContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUCanvasContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUCanvasContext"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -82,14 +82,14 @@ impl Interface for GpuCanvasContext {
 impl GpuCanvasContext {
     /// `GPUCanvasContext.canvas`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCanvasContext.canvas`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "canvas"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "canvas"))]
     pub fn canvas(&self) -> HtmlCanvasElementOrOffscreenCanvas {
         match self.absent {}
     }
 
     /// `GPUCanvasContext.configure`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCanvasContext.configure`).
-    #[cfg_attr(rydshift, rydshift::host(method = "configure", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "configure", throws))]
     pub fn configure(&self, configuration: &GpuCanvasConfiguration) -> Result<(), JsError> {
         let _ = configuration;
         match self.absent {}
@@ -97,14 +97,14 @@ impl GpuCanvasContext {
 
     /// `GPUCanvasContext.unconfigure`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCanvasContext.unconfigure`).
-    #[cfg_attr(rydshift, rydshift::host(method = "unconfigure"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unconfigure"))]
     pub fn unconfigure(&self) {
         match self.absent {}
     }
 
     /// `GPUCanvasContext.getConfiguration`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCanvasContext.getConfiguration`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getConfiguration"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getConfiguration"))]
     pub fn get_configuration(
         &self,
         feature: crate::features::GpuCanvasContextGetConfiguration,
@@ -115,7 +115,7 @@ impl GpuCanvasContext {
 
     /// `GPUCanvasContext.getCurrentTexture`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCanvasContext.getCurrentTexture`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getCurrentTexture", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getCurrentTexture", throws))]
     pub fn get_current_texture(&self) -> Result<GpuTexture, JsError> {
         match self.absent {}
     }
@@ -123,20 +123,20 @@ impl GpuCanvasContext {
 
 /// `GPUDeviceLostInfo`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUDeviceLostInfo).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDeviceLostInfo`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUDeviceLostInfo"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUDeviceLostInfo"))]
 pub struct GpuDeviceLostInfo {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuDeviceLostInfo {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuDeviceLostInfo {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -146,14 +146,14 @@ impl PartialEq for GpuDeviceLostInfo {
 impl Eq for GpuDeviceLostInfo {}
 
 impl Handle for GpuDeviceLostInfo {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuDeviceLostInfo {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUDeviceLostInfo"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUDeviceLostInfo"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -162,14 +162,14 @@ impl Interface for GpuDeviceLostInfo {
 impl GpuDeviceLostInfo {
     /// `GPUDeviceLostInfo.reason`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDeviceLostInfo.reason`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "reason"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "reason"))]
     pub fn reason(&self) -> GpuDeviceLostReason {
         match self.absent {}
     }
 
     /// `GPUDeviceLostInfo.message`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDeviceLostInfo.message`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "message"))]
     pub fn message(&self) -> String {
         match self.absent {}
     }

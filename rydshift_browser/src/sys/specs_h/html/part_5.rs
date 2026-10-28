@@ -6,7 +6,7 @@
 impl SvgaElement {
     /// `SVGAElement.origin`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.origin`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "origin"))]
     pub fn origin(&self, feature: crate::features::SvgaElementOrigin) -> String {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl SvgaElement {
 
     /// `SVGAElement.protocol`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.protocol`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "protocol"))]
     pub fn protocol(&self, feature: crate::features::SvgaElementProtocol) -> String {
         let _ = feature;
         match self.absent {}
@@ -22,7 +22,7 @@ impl SvgaElement {
 
     /// `SVGAElement.protocol`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.protocol`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "protocol"))]
     pub fn set_protocol(&self, feature: crate::features::SvgaElementProtocol, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -30,7 +30,7 @@ impl SvgaElement {
 
     /// `SVGAElement.username`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.username`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "username"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "username"))]
     pub fn username(&self, feature: crate::features::SvgaElementUsername) -> String {
         let _ = feature;
         match self.absent {}
@@ -38,7 +38,7 @@ impl SvgaElement {
 
     /// `SVGAElement.username`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.username`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "username"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "username"))]
     pub fn set_username(&self, feature: crate::features::SvgaElementUsername, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -46,7 +46,7 @@ impl SvgaElement {
 
     /// `SVGAElement.password`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.password`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "password"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "password"))]
     pub fn password(&self, feature: crate::features::SvgaElementPassword) -> String {
         let _ = feature;
         match self.absent {}
@@ -54,7 +54,7 @@ impl SvgaElement {
 
     /// `SVGAElement.password`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.password`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "password"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "password"))]
     pub fn set_password(&self, feature: crate::features::SvgaElementPassword, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -62,7 +62,7 @@ impl SvgaElement {
 
     /// `SVGAElement.host`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.host`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "host"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "host"))]
     pub fn host(&self, feature: crate::features::SvgaElementHost) -> String {
         let _ = feature;
         match self.absent {}
@@ -70,7 +70,7 @@ impl SvgaElement {
 
     /// `SVGAElement.host`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.host`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "host"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "host"))]
     pub fn set_host(&self, feature: crate::features::SvgaElementHost, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -78,7 +78,7 @@ impl SvgaElement {
 
     /// `SVGAElement.hostname`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.hostname`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hostname"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hostname"))]
     pub fn hostname(&self, feature: crate::features::SvgaElementHostname) -> String {
         let _ = feature;
         match self.absent {}
@@ -88,7 +88,7 @@ impl SvgaElement {
 impl SvgaElement {
     /// `SVGAElement.hostname`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.hostname`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "hostname"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hostname"))]
     pub fn set_hostname(&self, feature: crate::features::SvgaElementHostname, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -96,7 +96,7 @@ impl SvgaElement {
 
     /// `SVGAElement.port`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.port`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "port"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "port"))]
     pub fn port(&self, feature: crate::features::SvgaElementPort) -> String {
         let _ = feature;
         match self.absent {}
@@ -104,7 +104,7 @@ impl SvgaElement {
 
     /// `SVGAElement.port`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.port`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "port"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "port"))]
     pub fn set_port(&self, feature: crate::features::SvgaElementPort, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -112,7 +112,7 @@ impl SvgaElement {
 
     /// `SVGAElement.pathname`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.pathname`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pathname"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pathname"))]
     pub fn pathname(&self, feature: crate::features::SvgaElementPathname) -> String {
         let _ = feature;
         match self.absent {}
@@ -120,7 +120,7 @@ impl SvgaElement {
 
     /// `SVGAElement.pathname`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.pathname`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "pathname"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "pathname"))]
     pub fn set_pathname(&self, feature: crate::features::SvgaElementPathname, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -128,7 +128,7 @@ impl SvgaElement {
 
     /// `SVGAElement.search`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.search`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "search"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "search"))]
     pub fn search(&self, feature: crate::features::SvgaElementSearch) -> String {
         let _ = feature;
         match self.absent {}
@@ -136,7 +136,7 @@ impl SvgaElement {
 
     /// `SVGAElement.search`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.search`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "search"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "search"))]
     pub fn set_search(&self, feature: crate::features::SvgaElementSearch, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -144,7 +144,7 @@ impl SvgaElement {
 
     /// `SVGAElement.hash`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.hash`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hash"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hash"))]
     pub fn hash(&self, feature: crate::features::SvgaElementHash) -> String {
         let _ = feature;
         match self.absent {}
@@ -152,7 +152,7 @@ impl SvgaElement {
 
     /// `SVGAElement.hash`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.hash`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "hash"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hash"))]
     pub fn set_hash(&self, feature: crate::features::SvgaElementHash, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -160,7 +160,7 @@ impl SvgaElement {
 
     /// `SVGAElement.hreflang`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.hreflang`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hreflang"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hreflang"))]
     pub fn hreflang(&self, feature: crate::features::SvgaElementHreflang) -> String {
         let _ = feature;
         match self.absent {}
@@ -170,7 +170,7 @@ impl SvgaElement {
 impl SvgaElement {
     /// `SVGAElement.hreflang`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.hreflang`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "hreflang"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hreflang"))]
     pub fn set_hreflang(&self, feature: crate::features::SvgaElementHreflang, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -178,7 +178,7 @@ impl SvgaElement {
 
     /// `SVGAElement.type`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self, feature: crate::features::SvgaElementType) -> String {
         let _ = feature;
         match self.absent {}
@@ -186,7 +186,7 @@ impl SvgaElement {
 
     /// `SVGAElement.type`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, feature: crate::features::SvgaElementType, value: &str) {
         let _ = (feature, value);
         match self.absent {}

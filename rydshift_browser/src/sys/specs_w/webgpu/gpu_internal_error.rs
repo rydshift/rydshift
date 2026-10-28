@@ -5,7 +5,7 @@
 
 /// `GPUInternalError`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUInternalError).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUInternalError`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUInternalError"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUInternalError"))]
 pub struct GpuInternalError {
     pub(in crate::sys) parent: GpuError,
 }
@@ -13,21 +13,21 @@ pub struct GpuInternalError {
 impl std::ops::Deref for GpuInternalError {
     type Target = GpuError;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &GpuError {
         &self.parent
     }
 }
 
 impl Clone for GpuInternalError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuInternalError {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for GpuInternalError {
 impl Eq for GpuInternalError {}
 
 impl Handle for GpuInternalError {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuInternalError {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUInternalError"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUInternalError"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for GpuInternalError {
 impl GpuInternalError {
     /// `new GPUInternalError(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUInternalError.GPUInternalError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GPUInternalError", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GPUInternalError", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::GpuInternalError,
@@ -66,7 +66,7 @@ impl GpuInternalError {
 
 /// `GPUUncapturedErrorEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUUncapturedErrorEvent).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUUncapturedErrorEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUUncapturedErrorEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUUncapturedErrorEvent"))]
 pub struct GpuUncapturedErrorEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -74,21 +74,21 @@ pub struct GpuUncapturedErrorEvent {
 impl std::ops::Deref for GpuUncapturedErrorEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for GpuUncapturedErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuUncapturedErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -98,14 +98,14 @@ impl PartialEq for GpuUncapturedErrorEvent {
 impl Eq for GpuUncapturedErrorEvent {}
 
 impl Handle for GpuUncapturedErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuUncapturedErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUUncapturedErrorEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUUncapturedErrorEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -116,7 +116,7 @@ impl GpuUncapturedErrorEvent {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUUncapturedErrorEvent.GPUUncapturedErrorEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "GPUUncapturedErrorEvent", throws)
+        rydshift::web(constructor = "GPUUncapturedErrorEvent", throws)
     )]
     pub fn new(
         scope: &Global,
@@ -130,22 +130,22 @@ impl GpuUncapturedErrorEvent {
 
     /// `GPUUncapturedErrorEvent.error`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUUncapturedErrorEvent.error`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "error"))]
     pub fn error(&self) -> JsValue {
         match self.absent {}
     }
 }
 
 /// The dictionary `GPURequestAdapterOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuRequestAdapterOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "featureLevel"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "featureLevel"))]
     pub feature_level: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "powerPreference"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "powerPreference"))]
     pub power_preference: Option<GpuPowerPreference>,
-    #[cfg_attr(rydshift, rydshift::host(member = "forceFallbackAdapter"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "forceFallbackAdapter"))]
     pub force_fallback_adapter: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "xrCompatible"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "xrCompatible"))]
     pub xr_compatible: Option<bool>,
 }

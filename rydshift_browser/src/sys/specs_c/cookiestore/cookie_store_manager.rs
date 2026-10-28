@@ -5,20 +5,20 @@
 
 /// `CookieStoreManager`: [MDN](https://developer.mozilla.org/docs/Web/API/CookieStoreManager).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CookieStoreManager`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CookieStoreManager"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CookieStoreManager"))]
 pub struct CookieStoreManager {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CookieStoreManager {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CookieStoreManager {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for CookieStoreManager {
 impl Eq for CookieStoreManager {}
 
 impl Handle for CookieStoreManager {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CookieStoreManager {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CookieStoreManager"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CookieStoreManager"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for CookieStoreManager {
 impl CookieStoreManager {
     /// `CookieStoreManager.subscribe`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CookieStoreManager.subscribe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "subscribe", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "subscribe", throws, promise))]
     pub fn subscribe(
         &self,
         subscriptions: &[CookieStoreGetOptions],
@@ -55,14 +55,14 @@ impl CookieStoreManager {
 
     /// `CookieStoreManager.getSubscriptions`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CookieStoreManager.getSubscriptions`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getSubscriptions", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSubscriptions", promise))]
     pub fn get_subscriptions(&self) -> Promised<Vec<CookieStoreGetOptions>> {
         match self.absent {}
     }
 
     /// `CookieStoreManager.unsubscribe`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CookieStoreManager.unsubscribe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "unsubscribe", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unsubscribe", throws, promise))]
     pub fn unsubscribe(
         &self,
         subscriptions: &[CookieStoreGetOptions],
@@ -74,7 +74,7 @@ impl CookieStoreManager {
 
 /// `CookieChangeEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/CookieChangeEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CookieChangeEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CookieChangeEvent"))]
 pub struct CookieChangeEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -82,21 +82,21 @@ pub struct CookieChangeEvent {
 impl std::ops::Deref for CookieChangeEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for CookieChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CookieChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -106,14 +106,14 @@ impl PartialEq for CookieChangeEvent {
 impl Eq for CookieChangeEvent {}
 
 impl Handle for CookieChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CookieChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CookieChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CookieChangeEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -122,7 +122,7 @@ impl Interface for CookieChangeEvent {
 impl CookieChangeEvent {
     /// `new CookieChangeEvent(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieChangeEvent.CookieChangeEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CookieChangeEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CookieChangeEvent", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::CookieChangeEvent,
@@ -134,7 +134,7 @@ impl CookieChangeEvent {
 
     /// `new CookieChangeEvent(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieChangeEvent.CookieChangeEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CookieChangeEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CookieChangeEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         feature: crate::features::CookieChangeEvent,
@@ -147,14 +147,14 @@ impl CookieChangeEvent {
 
     /// `CookieChangeEvent.changed`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieChangeEvent.changed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "changed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "changed"))]
     pub fn changed(&self) -> Vec<CookieListItem> {
         match self.absent {}
     }
 
     /// `CookieChangeEvent.deleted`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieChangeEvent.deleted`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "deleted"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "deleted"))]
     pub fn deleted(&self) -> Vec<CookieListItem> {
         match self.absent {}
     }

@@ -6,7 +6,7 @@
 impl Request {
     /// `Request.targetAddressSpace`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.targetAddressSpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "targetAddressSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "targetAddressSpace"))]
     pub fn target_address_space(
         &self,
         feature: crate::features::RequestTargetAddressSpace,
@@ -17,13 +17,13 @@ impl Request {
 }
 
 /// The enumeration `IPAddressSpace`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IpAddressSpace {
-    #[cfg_attr(rydshift, rydshift::host(value = "public"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "public"))]
     Public,
-    #[cfg_attr(rydshift, rydshift::host(value = "local"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "local"))]
     Local,
-    #[cfg_attr(rydshift, rydshift::host(value = "loopback"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "loopback"))]
     Loopback,
 }

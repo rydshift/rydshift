@@ -6,7 +6,7 @@
 impl CssPerspective {
     /// `new CSSPerspective(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSPerspective.CSSPerspective`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSPerspective", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSPerspective", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssPerspective,
@@ -18,14 +18,14 @@ impl CssPerspective {
 
     /// `CSSPerspective.length`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSPerspective.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> CssPerspectiveValue {
         match self.absent {}
     }
 
     /// `CSSPerspective.length`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSPerspective.length`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "length"))]
     pub fn set_length(&self, value: CssPerspectiveValue) {
         let _ = value;
         match self.absent {}
@@ -34,7 +34,7 @@ impl CssPerspective {
 
 /// `CSSMatrixComponent`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSMatrixComponent).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMatrixComponent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSMatrixComponent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSMatrixComponent"))]
 pub struct CssMatrixComponent {
     pub(in crate::sys) parent: CssTransformComponent,
 }
@@ -42,21 +42,21 @@ pub struct CssMatrixComponent {
 impl std::ops::Deref for CssMatrixComponent {
     type Target = CssTransformComponent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssTransformComponent {
         &self.parent
     }
 }
 
 impl Clone for CssMatrixComponent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssMatrixComponent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -66,14 +66,14 @@ impl PartialEq for CssMatrixComponent {
 impl Eq for CssMatrixComponent {}
 
 impl Handle for CssMatrixComponent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssMatrixComponent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSMatrixComponent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSMatrixComponent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -82,7 +82,7 @@ impl Interface for CssMatrixComponent {
 impl CssMatrixComponent {
     /// `new CSSMatrixComponent(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMatrixComponent.CSSMatrixComponent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMatrixComponent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMatrixComponent"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssMatrixComponent,
@@ -94,7 +94,7 @@ impl CssMatrixComponent {
 
     /// `new CSSMatrixComponent(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMatrixComponent.CSSMatrixComponent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMatrixComponent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMatrixComponent"))]
     pub fn new_with_options(
         scope: &Global,
         feature: crate::features::CssMatrixComponent,
@@ -107,14 +107,14 @@ impl CssMatrixComponent {
 
     /// `CSSMatrixComponent.matrix`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMatrixComponent.matrix`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "matrix"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "matrix"))]
     pub fn matrix(&self) -> DomMatrix {
         match self.absent {}
     }
 
     /// `CSSMatrixComponent.matrix`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMatrixComponent.matrix`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "matrix"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "matrix"))]
     pub fn set_matrix(&self, value: &DomMatrix) {
         let _ = value;
         match self.absent {}
@@ -123,7 +123,7 @@ impl CssMatrixComponent {
 
 /// `CSSImageValue`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSImageValue).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSImageValue`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSImageValue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSImageValue"))]
 pub struct CssImageValue {
     pub(in crate::sys) parent: CssStyleValue,
 }
@@ -131,21 +131,21 @@ pub struct CssImageValue {
 impl std::ops::Deref for CssImageValue {
     type Target = CssStyleValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssStyleValue {
         &self.parent
     }
 }
 
 impl Clone for CssImageValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssImageValue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -155,14 +155,14 @@ impl PartialEq for CssImageValue {
 impl Eq for CssImageValue {}
 
 impl Handle for CssImageValue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssImageValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSImageValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSImageValue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -171,7 +171,7 @@ impl Interface for CssImageValue {
 impl CssStyleRule {
     /// `CSSStyleRule.styleMap`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSStyleRule.styleMap`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "styleMap"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "styleMap"))]
     pub fn style_map(&self, feature: crate::features::CssStyleRuleStyleMap) -> StylePropertyMap {
         let _ = feature;
         match self.absent {}

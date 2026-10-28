@@ -6,7 +6,7 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.bufferSubData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferSubData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bufferSubData"))]
     pub fn buffer_sub_data_with_g_lenum_and_g_lintptr_and_array_buffer_view_and_unsigned_long_long(
         &self,
         target: u32,
@@ -20,7 +20,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.bufferSubData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bufferSubData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bufferSubData"))]
     pub fn buffer_sub_data_with_g_lenum_and_g_lintptr_and_array_buffer_view_and_unsigned_long_long_and_g_luint(
         &self,
         target: u32,
@@ -35,7 +35,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage2D", throws))]
     pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view(
         &self,
         feature: crate::features::WebGl2RenderingContextTexImage2D,
@@ -47,7 +47,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage2D", throws))]
     pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source(
         &self,
         feature: crate::features::WebGl2RenderingContextTexImage2D,
@@ -59,7 +59,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texSubImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage2D", throws))]
     pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view(
         &self,
         feature: crate::features::WebGl2RenderingContextTexSubImage2D,
@@ -71,7 +71,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texSubImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage2D", throws))]
     pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source(
         &self,
         feature: crate::features::WebGl2RenderingContextTexSubImage2D,
@@ -83,7 +83,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage2D", throws))]
     pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_g_lintptr(
         &self,
         feature: crate::features::WebGl2RenderingContextTexImage2D,
@@ -95,7 +95,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage2D", throws))]
     pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source(
         &self,
         feature: crate::features::WebGl2RenderingContextTexImage2D,
@@ -107,7 +107,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage2D", throws))]
     pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view_and_unsigned_long_long(
         &self,
         feature: crate::features::WebGl2RenderingContextTexImage2D,
@@ -119,7 +119,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texSubImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage2D", throws))]
     pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_g_lintptr(
         &self,
         feature: crate::features::WebGl2RenderingContextTexSubImage2D,

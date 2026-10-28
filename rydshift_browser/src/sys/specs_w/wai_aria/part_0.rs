@@ -6,7 +6,7 @@
 impl Document {
     /// `Document.ariaNotify`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.ariaNotify`).
-    #[cfg_attr(rydshift, rydshift::host(method = "ariaNotify"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "ariaNotify"))]
     pub fn aria_notify(&self, feature: crate::features::DocumentAriaNotify, announcement: &str) {
         let _ = (feature, announcement);
         match self.absent {}
@@ -14,7 +14,7 @@ impl Document {
 
     /// `Document.ariaNotify`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.ariaNotify`).
-    #[cfg_attr(rydshift, rydshift::host(method = "ariaNotify"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "ariaNotify"))]
     pub fn aria_notify_with_options(
         &self,
         feature: crate::features::DocumentAriaNotify,
@@ -29,14 +29,14 @@ impl Document {
 impl Element {
     /// `Element.role`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "role"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "role"))]
     pub fn role(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.role`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "role"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "role"))]
     pub fn set_role(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -44,7 +44,7 @@ impl Element {
 
     /// `Element.ariaActiveDescendantElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaActiveDescendantElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaActiveDescendantElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaActiveDescendantElement"))]
     pub fn aria_active_descendant_element(
         &self,
         feature: crate::features::ElementAriaActiveDescendantElement,
@@ -55,7 +55,7 @@ impl Element {
 
     /// `Element.ariaActiveDescendantElement`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaActiveDescendantElement`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaActiveDescendantElement"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaActiveDescendantElement"))]
     pub fn set_aria_active_descendant_element(
         &self,
         feature: crate::features::ElementAriaActiveDescendantElement,
@@ -67,14 +67,14 @@ impl Element {
 
     /// `Element.ariaAtomic`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaAtomic"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaAtomic"))]
     pub fn aria_atomic(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaAtomic`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaAtomic"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaAtomic"))]
     pub fn set_aria_atomic(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -82,14 +82,14 @@ impl Element {
 
     /// `Element.ariaAutoComplete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaAutoComplete"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaAutoComplete"))]
     pub fn aria_auto_complete(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaAutoComplete`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaAutoComplete"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaAutoComplete"))]
     pub fn set_aria_auto_complete(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -97,7 +97,7 @@ impl Element {
 
     /// `Element.ariaBrailleLabel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaBrailleLabel`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaBrailleLabel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaBrailleLabel"))]
     pub fn aria_braille_label(
         &self,
         feature: crate::features::ElementAriaBrailleLabel,
@@ -108,7 +108,7 @@ impl Element {
 
     /// `Element.ariaBrailleLabel`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaBrailleLabel`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaBrailleLabel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaBrailleLabel"))]
     pub fn set_aria_braille_label(
         &self,
         feature: crate::features::ElementAriaBrailleLabel,

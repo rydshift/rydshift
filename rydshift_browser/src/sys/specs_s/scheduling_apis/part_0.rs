@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.scheduler`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.scheduler`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scheduler"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scheduler"))]
     pub fn scheduler(&self, feature: crate::features::WindowScheduler) -> Scheduler {
         let _ = feature;
         match self.absent {}
@@ -16,7 +16,7 @@ impl Window {
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.scheduler`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.scheduler`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scheduler"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scheduler"))]
     pub fn scheduler(&self, feature: crate::features::WorkerGlobalScopeScheduler) -> Scheduler {
         let _ = feature;
         match self.absent {}
@@ -25,20 +25,20 @@ impl WorkerGlobalScope {
 
 /// `Scheduler`: [MDN](https://developer.mozilla.org/docs/Web/API/Scheduler).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Scheduler`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Scheduler"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Scheduler"))]
 pub struct Scheduler {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Scheduler {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Scheduler {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -48,14 +48,14 @@ impl PartialEq for Scheduler {
 impl Eq for Scheduler {}
 
 impl Handle for Scheduler {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Scheduler {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Scheduler"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Scheduler"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -64,7 +64,7 @@ impl Interface for Scheduler {
 impl Scheduler {
     /// `Scheduler.postTask`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Scheduler.postTask`).
-    #[cfg_attr(rydshift, rydshift::host(method = "postTask", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postTask", throws, promise))]
     pub fn post_task(&self, callback: &JsFunction) -> Promised<Result<JsValue, JsError>> {
         let _ = callback;
         match self.absent {}
@@ -72,7 +72,7 @@ impl Scheduler {
 
     /// `Scheduler.postTask`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Scheduler.postTask`).
-    #[cfg_attr(rydshift, rydshift::host(method = "postTask", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postTask", throws, promise))]
     pub fn post_task_with_options(
         &self,
         callback: &JsFunction,
@@ -84,7 +84,7 @@ impl Scheduler {
 
     /// `Scheduler.yield`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Scheduler.yield`).
-    #[cfg_attr(rydshift, rydshift::host(method = "yield", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "yield", throws, promise))]
     pub fn yield_(
         &self,
         feature: crate::features::SchedulerYield,
@@ -96,7 +96,7 @@ impl Scheduler {
 
 /// `TaskPriorityChangeEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/TaskPriorityChangeEvent).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskPriorityChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TaskPriorityChangeEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TaskPriorityChangeEvent"))]
 pub struct TaskPriorityChangeEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -104,21 +104,21 @@ pub struct TaskPriorityChangeEvent {
 impl std::ops::Deref for TaskPriorityChangeEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for TaskPriorityChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TaskPriorityChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -128,14 +128,14 @@ impl PartialEq for TaskPriorityChangeEvent {
 impl Eq for TaskPriorityChangeEvent {}
 
 impl Handle for TaskPriorityChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TaskPriorityChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TaskPriorityChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TaskPriorityChangeEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -146,7 +146,7 @@ impl TaskPriorityChangeEvent {
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskPriorityChangeEvent.TaskPriorityChangeEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "TaskPriorityChangeEvent", throws)
+        rydshift::web(constructor = "TaskPriorityChangeEvent", throws)
     )]
     pub fn new(
         scope: &Global,
@@ -160,7 +160,7 @@ impl TaskPriorityChangeEvent {
 
     /// `TaskPriorityChangeEvent.previousPriority`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskPriorityChangeEvent.previousPriority`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "previousPriority"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "previousPriority"))]
     pub fn previous_priority(&self) -> TaskPriority {
         match self.absent {}
     }

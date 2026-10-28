@@ -6,7 +6,7 @@
 impl Document {
     /// `Document.onfreeze`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.freeze_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfreeze"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfreeze"))]
     pub fn onfreeze(&self, feature: crate::features::DocumentOnfreeze) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Document {
 
     /// `Document.onfreeze`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.freeze_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfreeze"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfreeze"))]
     pub fn set_onfreeze(
         &self,
         feature: crate::features::DocumentOnfreeze,
@@ -26,7 +26,7 @@ impl Document {
 
     /// `Document.onresume`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.resume_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onresume"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onresume"))]
     pub fn onresume(&self, feature: crate::features::DocumentOnresume) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -34,7 +34,7 @@ impl Document {
 
     /// `Document.onresume`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.resume_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onresume"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onresume"))]
     pub fn set_onresume(
         &self,
         feature: crate::features::DocumentOnresume,
@@ -46,7 +46,7 @@ impl Document {
 
     /// `Document.wasDiscarded`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.wasDiscarded`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "wasDiscarded"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "wasDiscarded"))]
     pub fn was_discarded(&self, feature: crate::features::DocumentWasDiscarded) -> bool {
         let _ = feature;
         match self.absent {}

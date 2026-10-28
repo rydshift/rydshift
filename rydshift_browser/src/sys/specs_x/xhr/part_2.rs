@@ -6,7 +6,7 @@
 impl XmlHttpRequest {
     /// `XMLHttpRequest.getResponseHeader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getResponseHeader", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getResponseHeader", throws))]
     pub fn get_response_header(&self, name: &str) -> Result<Option<String>, JsError> {
         let _ = name;
         match self.absent {}
@@ -14,14 +14,14 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.getAllResponseHeaders`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAllResponseHeaders"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAllResponseHeaders"))]
     pub fn get_all_response_headers(&self) -> String {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.overrideMimeType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "overrideMimeType", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "overrideMimeType", throws))]
     pub fn override_mime_type(&self, mime: &str) -> Result<(), InvalidStateError> {
         let _ = mime;
         match self.absent {}
@@ -29,14 +29,14 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.responseType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "responseType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "responseType"))]
     pub fn response_type(&self) -> XmlHttpRequestResponseType {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.responseType`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "responseType", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "responseType", throws))]
     pub fn set_response_type(
         &self,
         value: XmlHttpRequestResponseType,
@@ -47,21 +47,21 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.response`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "response", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "response", throws))]
     pub fn response(&self) -> Result<JsValue, XmlHttpRequestResponseError> {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.responseText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "responseText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "responseText", throws))]
     pub fn response_text(&self) -> Result<String, InvalidStateError> {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.responseXML`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "responseXML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "responseXML", throws))]
     pub fn response_xml(&self) -> Result<Option<Document>, InvalidStateError> {
         match self.absent {}
     }
@@ -86,20 +86,20 @@ impl XmlHttpRequest {
 
 /// `FormData`: [MDN](https://developer.mozilla.org/docs/Web/API/FormData).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FormData"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FormData"))]
 pub struct FormData {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for FormData {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FormData {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -109,14 +109,14 @@ impl PartialEq for FormData {
 impl Eq for FormData {}
 
 impl Handle for FormData {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FormData {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FormData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FormData"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -125,14 +125,14 @@ impl Interface for FormData {
 impl FormData {
     /// `new FormData(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FormData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FormData", throws))]
     pub fn new(scope: &Global) -> Result<FormData, FormDataConstructorError> {
         match scope.absent {}
     }
 
     /// `new FormData(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FormData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FormData", throws))]
     pub fn new_with_form(
         scope: &Global,
         form: &HtmlFormElement,
@@ -143,7 +143,7 @@ impl FormData {
 
     /// `new FormData(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FormData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FormData", throws))]
     pub fn new_with_form_and_submitter(
         scope: &Global,
         form: &HtmlFormElement,
@@ -155,7 +155,7 @@ impl FormData {
 
     /// `FormData.append`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "append"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "append"))]
     pub fn append_with_str_and_str(&self, name: &str, value: &str) {
         let _ = (name, value);
         match self.absent {}
@@ -163,7 +163,7 @@ impl FormData {
 
     /// `FormData.append`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "append"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "append"))]
     pub fn append_with_str_and_blob(&self, name: &str, blob_value: &Blob) {
         let _ = (name, blob_value);
         match self.absent {}
@@ -171,7 +171,7 @@ impl FormData {
 
     /// `FormData.append`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "append"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "append"))]
     pub fn append_with_str_and_blob_and_str(&self, name: &str, blob_value: &Blob, filename: &str) {
         let _ = (name, blob_value, filename);
         match self.absent {}
@@ -179,7 +179,7 @@ impl FormData {
 
     /// `FormData.delete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete"))]
     pub fn delete(&self, name: &str) {
         let _ = name;
         match self.absent {}
@@ -187,7 +187,7 @@ impl FormData {
 
     /// `FormData.get`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get"))]
     pub fn get(&self, name: &str) -> Option<FormDataEntryValue> {
         let _ = name;
         match self.absent {}
@@ -195,7 +195,7 @@ impl FormData {
 
     /// `FormData.getAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAll"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAll"))]
     pub fn get_all(&self, name: &str) -> Vec<FormDataEntryValue> {
         let _ = name;
         match self.absent {}
@@ -203,7 +203,7 @@ impl FormData {
 
     /// `FormData.has`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, name: &str) -> bool {
         let _ = name;
         match self.absent {}

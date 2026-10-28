@@ -6,7 +6,7 @@
 impl Performance {
     /// `Performance.mark`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "mark", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "mark", throws))]
     pub fn mark(&self, mark_name: &str) -> Result<PerformanceMark, JsError> {
         let _ = mark_name;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Performance {
 
     /// `Performance.mark`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "mark", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "mark", throws))]
     pub fn mark_with_mark_options(
         &self,
         mark_name: &str,
@@ -26,14 +26,14 @@ impl Performance {
 
     /// `Performance.clearMarks`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearMarks"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearMarks"))]
     pub fn clear_marks(&self) {
         match self.absent {}
     }
 
     /// `Performance.clearMarks`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearMarks"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearMarks"))]
     pub fn clear_marks_with_mark_name(&self, mark_name: &str) {
         let _ = mark_name;
         match self.absent {}
@@ -41,7 +41,7 @@ impl Performance {
 
     /// `Performance.measure`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "measure", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "measure", throws))]
     pub fn measure(&self, measure_name: &str) -> Result<PerformanceMeasure, JsError> {
         let _ = measure_name;
         match self.absent {}
@@ -49,7 +49,7 @@ impl Performance {
 
     /// `Performance.measure`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "measure", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "measure", throws))]
     pub fn measure_with_start_or_measure_options(
         &self,
         measure_name: &str,
@@ -61,7 +61,7 @@ impl Performance {
 
     /// `Performance.measure`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "measure", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "measure", throws))]
     pub fn measure_with_start_or_measure_options_and_end_mark(
         &self,
         measure_name: &str,
@@ -74,14 +74,14 @@ impl Performance {
 
     /// `Performance.clearMeasures`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearMeasures"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearMeasures"))]
     pub fn clear_measures(&self) {
         match self.absent {}
     }
 
     /// `Performance.clearMeasures`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearMeasures"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearMeasures"))]
     pub fn clear_measures_with_measure_name(&self, measure_name: &str) {
         let _ = measure_name;
         match self.absent {}
@@ -90,7 +90,7 @@ impl Performance {
 
 /// `PerformanceMark`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceMark).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceMark"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceMark"))]
 pub struct PerformanceMark {
     pub(in crate::sys) parent: PerformanceEntry,
 }
@@ -98,21 +98,21 @@ pub struct PerformanceMark {
 impl std::ops::Deref for PerformanceMark {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for PerformanceMark {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceMark {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -122,14 +122,14 @@ impl PartialEq for PerformanceMark {
 impl Eq for PerformanceMark {}
 
 impl Handle for PerformanceMark {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceMark {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceMark"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceMark"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -138,7 +138,7 @@ impl Interface for PerformanceMark {
 impl PerformanceMark {
     /// `new PerformanceMark(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PerformanceMark", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PerformanceMark", throws))]
     pub fn new(scope: &Global, mark_name: &str) -> Result<PerformanceMark, JsError> {
         let _ = mark_name;
         match scope.absent {}
@@ -146,7 +146,7 @@ impl PerformanceMark {
 
     /// `new PerformanceMark(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PerformanceMark", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PerformanceMark", throws))]
     pub fn new_with_mark_options(
         scope: &Global,
         mark_name: &str,
@@ -158,7 +158,7 @@ impl PerformanceMark {
 
     /// `PerformanceMark.detail`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "detail"))]
     pub fn detail(&self) -> JsValue {
         match self.absent {}
     }
@@ -166,7 +166,7 @@ impl PerformanceMark {
 
 /// `PerformanceMeasure`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceMeasure).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceMeasure"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceMeasure"))]
 pub struct PerformanceMeasure {
     pub(in crate::sys) parent: PerformanceEntry,
 }
@@ -174,21 +174,21 @@ pub struct PerformanceMeasure {
 impl std::ops::Deref for PerformanceMeasure {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for PerformanceMeasure {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceMeasure {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -198,14 +198,14 @@ impl PartialEq for PerformanceMeasure {
 impl Eq for PerformanceMeasure {}
 
 impl Handle for PerformanceMeasure {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceMeasure {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceMeasure"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceMeasure"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

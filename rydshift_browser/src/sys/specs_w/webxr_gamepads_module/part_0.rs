@@ -6,7 +6,7 @@
 impl XrInputSource {
     /// `XRInputSource.gamepad`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSource.gamepad`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "gamepad"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gamepad"))]
     pub fn gamepad(&self) -> Option<Gamepad> {
         match self.absent {}
     }

@@ -4,123 +4,123 @@
 // again; never edit it.
 
 /// The enumeration `RequestCache`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RequestCache {
-    #[cfg_attr(rydshift, rydshift::host(value = "default"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "default"))]
     Default,
-    #[cfg_attr(rydshift, rydshift::host(value = "no-store"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "no-store"))]
     NoStore,
-    #[cfg_attr(rydshift, rydshift::host(value = "reload"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "reload"))]
     Reload,
-    #[cfg_attr(rydshift, rydshift::host(value = "no-cache"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "no-cache"))]
     NoCache,
-    #[cfg_attr(rydshift, rydshift::host(value = "force-cache"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "force-cache"))]
     ForceCache,
-    #[cfg_attr(rydshift, rydshift::host(value = "only-if-cached"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "only-if-cached"))]
     OnlyIfCached,
 }
 
 /// The enumeration `RequestRedirect`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RequestRedirect {
-    #[cfg_attr(rydshift, rydshift::host(value = "follow"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "follow"))]
     Follow,
-    #[cfg_attr(rydshift, rydshift::host(value = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "error"))]
     Error,
-    #[cfg_attr(rydshift, rydshift::host(value = "manual"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "manual"))]
     Manual,
 }
 
 /// The enumeration `RequestDuplex`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RequestDuplex {
-    #[cfg_attr(rydshift, rydshift::host(value = "half"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "half"))]
     Half,
 }
 
 /// The dictionary `ResponseInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ResponseInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "status"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "status"))]
     pub status: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "statusText"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "statusText"))]
     pub status_text: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "headers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "headers"))]
     pub headers: Option<HeadersInit>,
 }
 
 /// The enumeration `ResponseType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ResponseType {
-    #[cfg_attr(rydshift, rydshift::host(value = "basic"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "basic"))]
     Basic,
-    #[cfg_attr(rydshift, rydshift::host(value = "cors"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "cors"))]
     Cors,
-    #[cfg_attr(rydshift, rydshift::host(value = "default"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "default"))]
     Default,
-    #[cfg_attr(rydshift, rydshift::host(value = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "error"))]
     Error,
-    #[cfg_attr(rydshift, rydshift::host(value = "opaque"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "opaque"))]
     Opaque,
-    #[cfg_attr(rydshift, rydshift::host(value = "opaqueredirect"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "opaqueredirect"))]
     Opaqueredirect,
 }
 
 /// The dictionary `DeferredRequestInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DeferredRequestInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "method"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "method"))]
     pub method: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "headers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "headers"))]
     pub headers: Option<HeadersInit>,
-    #[cfg_attr(rydshift, rydshift::host(member = "body"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "body"))]
     pub body: Option<Option<BodyInit>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referrer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referrer"))]
     pub referrer: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referrerPolicy"))]
     pub referrer_policy: Option<ReferrerPolicy>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mode"))]
     pub mode: Option<RequestMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "credentials"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "credentials"))]
     pub credentials: Option<RequestCredentials>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cache"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cache"))]
     pub cache: Option<RequestCache>,
-    #[cfg_attr(rydshift, rydshift::host(member = "redirect"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "redirect"))]
     pub redirect: Option<RequestRedirect>,
-    #[cfg_attr(rydshift, rydshift::host(member = "integrity"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "integrity"))]
     pub integrity: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "keepalive"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "keepalive"))]
     pub keepalive: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<Option<AbortSignal>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "duplex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "duplex"))]
     pub duplex: Option<RequestDuplex>,
-    #[cfg_attr(rydshift, rydshift::host(member = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "priority"))]
     pub priority: Option<RequestPriority>,
-    #[cfg_attr(rydshift, rydshift::host(member = "window"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "window"))]
     pub window: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "targetAddressSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "targetAddressSpace"))]
     pub target_address_space: Option<IpAddressSpace>,
-    #[cfg_attr(rydshift, rydshift::host(member = "privateToken"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "privateToken"))]
     pub private_token: Option<PrivateToken>,
-    #[cfg_attr(rydshift, rydshift::host(member = "activateAfter"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "activateAfter"))]
     pub activate_after: Option<f64>,
 }
 
 /// The enumeration `RequestPriority`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RequestPriority {
-    #[cfg_attr(rydshift, rydshift::host(value = "high"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "high"))]
     High,
-    #[cfg_attr(rydshift, rydshift::host(value = "low"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "low"))]
     Low,
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
 }

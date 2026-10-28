@@ -8,7 +8,7 @@ impl Performance {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Performance.measureUserAgentSpecificMemory`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "measureUserAgentSpecificMemory", throws, promise)
+        rydshift::web(method = "measureUserAgentSpecificMemory", throws, promise)
     )]
     pub fn measure_user_agent_specific_memory(
         &self,
@@ -20,45 +20,45 @@ impl Performance {
 }
 
 /// The dictionary `MemoryMeasurement`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MemoryMeasurement {
-    #[cfg_attr(rydshift, rydshift::host(member = "bytes"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bytes"))]
     pub bytes: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "breakdown"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "breakdown"))]
     pub breakdown: Option<Vec<MemoryBreakdownEntry>>,
 }
 
 /// The dictionary `MemoryBreakdownEntry`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MemoryBreakdownEntry {
-    #[cfg_attr(rydshift, rydshift::host(member = "bytes"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bytes"))]
     pub bytes: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "attribution"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "attribution"))]
     pub attribution: Option<Vec<MemoryAttribution>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "types"))]
     pub types: Option<Vec<String>>,
 }
 
 /// The dictionary `MemoryAttribution`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MemoryAttribution {
-    #[cfg_attr(rydshift, rydshift::host(member = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "url"))]
     pub url: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "container"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "container"))]
     pub container: Option<MemoryAttributionContainer>,
-    #[cfg_attr(rydshift, rydshift::host(member = "scope"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "scope"))]
     pub scope: Option<String>,
 }
 
 /// The dictionary `MemoryAttributionContainer`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MemoryAttributionContainer {
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "src"))]
     pub src: Option<String>,
 }

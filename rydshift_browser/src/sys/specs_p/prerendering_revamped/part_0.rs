@@ -6,7 +6,7 @@
 impl Document {
     /// `Document.prerendering`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.prerendering`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "prerendering"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "prerendering"))]
     pub fn prerendering(&self, feature: crate::features::DocumentPrerendering) -> bool {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Document {
 
     /// `Document.onprerenderingchange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.prerenderingchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onprerenderingchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onprerenderingchange"))]
     pub fn onprerenderingchange(
         &self,
         feature: crate::features::DocumentOnprerenderingchange,
@@ -25,7 +25,7 @@ impl Document {
 
     /// `Document.onprerenderingchange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.prerenderingchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onprerenderingchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onprerenderingchange"))]
     pub fn set_onprerenderingchange(
         &self,
         feature: crate::features::DocumentOnprerenderingchange,
@@ -39,7 +39,7 @@ impl Document {
 impl PerformanceNavigationTiming {
     /// `PerformanceNavigationTiming.activationStart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceNavigationTiming.activationStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "activationStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "activationStart"))]
     pub fn activation_start(
         &self,
         feature: crate::features::PerformanceNavigationTimingActivationStart,

@@ -11,7 +11,7 @@ use std::task::{Context, Poll};
 pub enum Absent {}
 
 /// A type whose values are the platform's own objects.
-#[cfg_attr(rydshift, rydshift::host(handles))]
+#[cfg_attr(rydshift, rydshift::web(handles))]
 pub trait Handle: Clone {
     /// The object as any value of the platform.
     fn as_value(&self) -> &JsValue;
@@ -33,7 +33,7 @@ pub trait Interface: Handle {
 }
 
 /// Any value of the platform.
-#[cfg_attr(rydshift, rydshift::host(value))]
+#[cfg_attr(rydshift, rydshift::web(value))]
 pub struct JsValue {
     absent: Absent,
 }
@@ -46,7 +46,7 @@ impl JsValue {
 }
 
 impl Clone for JsValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
@@ -54,7 +54,7 @@ impl Clone for JsValue {
 
 /// A value only the engines with a feature take, beside the token that proves this scope is one:
 /// a member of a dictionary not every engine reads.
-#[cfg_attr(rydshift, rydshift::host(detected))]
+#[cfg_attr(rydshift, rydshift::web(detected))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Detected<F, T> {
     pub feature: F,
@@ -69,40 +69,40 @@ impl<F, T> Detected<F, T> {
 }
 
 /// Whatever the platform threw, where the specification does not say what.
-#[cfg_attr(rydshift, rydshift::host(value))]
+#[cfg_attr(rydshift, rydshift::web(value))]
 pub struct JsError {
     absent: Absent,
 }
 
 impl JsError {
     /// What was thrown, as any value of the platform.
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     pub fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 
     /// What was thrown, as text: `name: message` of an error, the value written out otherwise.
-    #[cfg_attr(rydshift, rydshift::host(runtime = "describe"))]
+    #[cfg_attr(rydshift, rydshift::web(runtime = "describe"))]
     pub fn describe(&self) -> String {
         match self.absent {}
     }
 }
 
 impl Clone for JsError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 /// A function of the platform's: what a closure becomes for the platform to call.
-#[cfg_attr(rydshift, rydshift::host(function))]
+#[cfg_attr(rydshift, rydshift::web(function))]
 pub struct JsFunction {
     absent: Absent,
 }
 
 impl Clone for JsFunction {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
@@ -112,7 +112,7 @@ impl JsFunction {
     /// The function the platform calls `closure` through, for something of the platform's to
     /// call it: `owner`. `closure` is a boxed `dyn Fn`, `dyn FnMut` or `dyn FnOnce`, which says
     /// how the platform may call it. The platform holds it until `revoke`.
-    #[cfg_attr(rydshift, rydshift::host(runtime = "callback"))]
+    #[cfg_attr(rydshift, rydshift::web(runtime = "callback"))]
     pub fn wrap<F: ?Sized + 'static>(owner: &impl Handle, closure: Box<F>) -> JsFunction {
         // Without a browser nothing holds the closure: it is dropped.
         drop(closure);
@@ -120,14 +120,14 @@ impl JsFunction {
     }
 
     /// Lets go of the closure behind the function, which drops it: a later call panics.
-    #[cfg_attr(rydshift, rydshift::host(runtime = "revoke"))]
+    #[cfg_attr(rydshift, rydshift::web(runtime = "revoke"))]
     pub fn revoke(&self) {
         match self.absent {}
     }
 }
 
 /// A future over the platform's promise, which settles to `T`.
-#[cfg_attr(rydshift, rydshift::host(promise))]
+#[cfg_attr(rydshift, rydshift::web(promise))]
 pub struct Promised<T> {
     absent: Absent,
     settles: PhantomData<T>,
@@ -136,7 +136,7 @@ pub struct Promised<T> {
 impl<T> Future for Promised<T> {
     type Output = T;
 
-    #[cfg_attr(rydshift, rydshift::host(runtime = "poll_promise"))]
+    #[cfg_attr(rydshift, rydshift::web(runtime = "poll_promise"))]
     fn poll(self: Pin<&mut Self>, context: &mut Context<'_>) -> Poll<T> {
         let _ = (context, &self.settles);
         match self.absent {}

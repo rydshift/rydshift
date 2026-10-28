@@ -6,7 +6,7 @@
 impl DomMatrixReadOnly {
     /// `DOMMatrixReadOnly.scale`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scale"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scale"))]
     pub fn scale_with_scale_x_and_scale_y_and_scale_z_and_origin_x_and_origin_y_and_origin_z(
         &self,
         scale_x: f64,
@@ -22,7 +22,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.scaleNonUniform`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DOMMatrixReadOnly.scaleNonUniform`).
-    #[cfg_attr(rydshift, rydshift::host(method = "scaleNonUniform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scaleNonUniform"))]
     pub fn scale_non_uniform(
         &self,
         feature: crate::features::DomMatrixReadOnlyScaleNonUniform,
@@ -33,7 +33,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.scaleNonUniform`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DOMMatrixReadOnly.scaleNonUniform`).
-    #[cfg_attr(rydshift, rydshift::host(method = "scaleNonUniform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scaleNonUniform"))]
     pub fn scale_non_uniform_with_scale_x(
         &self,
         feature: crate::features::DomMatrixReadOnlyScaleNonUniform,
@@ -45,7 +45,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.scaleNonUniform`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DOMMatrixReadOnly.scaleNonUniform`).
-    #[cfg_attr(rydshift, rydshift::host(method = "scaleNonUniform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scaleNonUniform"))]
     pub fn scale_non_uniform_with_scale_x_and_scale_y(
         &self,
         feature: crate::features::DomMatrixReadOnlyScaleNonUniform,
@@ -58,14 +58,14 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.scale3d`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scale3d"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scale3d"))]
     pub fn scale_3_d(&self) -> DomMatrix {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.scale3d`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scale3d"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scale3d"))]
     pub fn scale_3_d_with_scale(&self, scale: f64) -> DomMatrix {
         let _ = scale;
         match self.absent {}
@@ -73,7 +73,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.scale3d`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scale3d"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scale3d"))]
     pub fn scale_3_d_with_scale_and_origin_x(&self, scale: f64, origin_x: f64) -> DomMatrix {
         let _ = (scale, origin_x);
         match self.absent {}
@@ -81,7 +81,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.scale3d`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scale3d"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scale3d"))]
     pub fn scale_3_d_with_scale_and_origin_x_and_origin_y(
         &self,
         scale: f64,
@@ -94,7 +94,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.scale3d`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scale3d"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scale3d"))]
     pub fn scale_3_d_with_scale_and_origin_x_and_origin_y_and_origin_z(
         &self,
         scale: f64,
@@ -108,7 +108,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.rotate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotate"))]
     pub fn rotate(&self) -> DomMatrix {
         match self.absent {}
     }
@@ -117,7 +117,7 @@ impl DomMatrixReadOnly {
 impl DomMatrixReadOnly {
     /// `DOMMatrixReadOnly.rotate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotate"))]
     pub fn rotate_with_rot_x(&self, rot_x: f64) -> DomMatrix {
         let _ = rot_x;
         match self.absent {}
@@ -125,7 +125,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.rotate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotate"))]
     pub fn rotate_with_rot_x_and_rot_y(&self, rot_x: f64, rot_y: f64) -> DomMatrix {
         let _ = (rot_x, rot_y);
         match self.absent {}
@@ -133,7 +133,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.rotate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotate"))]
     pub fn rotate_with_rot_x_and_rot_y_and_rot_z(
         &self,
         rot_x: f64,
@@ -146,14 +146,14 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.rotateFromVector`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotateFromVector"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotateFromVector"))]
     pub fn rotate_from_vector(&self) -> DomMatrix {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.rotateFromVector`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotateFromVector"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotateFromVector"))]
     pub fn rotate_from_vector_with_x(&self, x: f64) -> DomMatrix {
         let _ = x;
         match self.absent {}
@@ -161,7 +161,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.rotateFromVector`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotateFromVector"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotateFromVector"))]
     pub fn rotate_from_vector_with_x_and_y(&self, x: f64, y: f64) -> DomMatrix {
         let _ = (x, y);
         match self.absent {}
@@ -169,14 +169,14 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.rotateAxisAngle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotateAxisAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotateAxisAngle"))]
     pub fn rotate_axis_angle(&self) -> DomMatrix {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.rotateAxisAngle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotateAxisAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotateAxisAngle"))]
     pub fn rotate_axis_angle_with_x(&self, x: f64) -> DomMatrix {
         let _ = x;
         match self.absent {}
@@ -184,7 +184,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.rotateAxisAngle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotateAxisAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotateAxisAngle"))]
     pub fn rotate_axis_angle_with_x_and_y(&self, x: f64, y: f64) -> DomMatrix {
         let _ = (x, y);
         match self.absent {}
@@ -192,7 +192,7 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.rotateAxisAngle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotateAxisAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotateAxisAngle"))]
     pub fn rotate_axis_angle_with_x_and_y_and_z(&self, x: f64, y: f64, z: f64) -> DomMatrix {
         let _ = (x, y, z);
         match self.absent {}

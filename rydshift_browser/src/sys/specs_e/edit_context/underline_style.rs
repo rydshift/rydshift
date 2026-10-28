@@ -4,59 +4,59 @@
 // again; never edit it.
 
 /// The enumeration `UnderlineStyle`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum UnderlineStyle {
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
-    #[cfg_attr(rydshift, rydshift::host(value = "solid"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "solid"))]
     Solid,
-    #[cfg_attr(rydshift, rydshift::host(value = "dotted"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "dotted"))]
     Dotted,
-    #[cfg_attr(rydshift, rydshift::host(value = "dashed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "dashed"))]
     Dashed,
-    #[cfg_attr(rydshift, rydshift::host(value = "wavy"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "wavy"))]
     Wavy,
 }
 
 /// The enumeration `UnderlineThickness`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum UnderlineThickness {
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
-    #[cfg_attr(rydshift, rydshift::host(value = "thin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "thin"))]
     Thin,
-    #[cfg_attr(rydshift, rydshift::host(value = "thick"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "thick"))]
     Thick,
 }
 
 /// The dictionary `TextFormatUpdateEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TextFormatUpdateEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "textFormats"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "textFormats"))]
     pub text_formats: Option<Vec<TextFormat>>,
 }
 
 /// The dictionary `CharacterBoundsUpdateEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CharacterBoundsUpdateEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rangeStart"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rangeStart"))]
     pub range_start: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rangeEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rangeEnd"))]
     pub range_end: Option<u32>,
 }

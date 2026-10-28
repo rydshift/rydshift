@@ -4,29 +4,29 @@
 // again; never edit it.
 
 /// The dictionary `DocumentPictureInPictureOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DocumentPictureInPictureOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "width"))]
     pub width: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "height"))]
     pub height: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "disallowReturnToOpener"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "disallowReturnToOpener"))]
     pub disallow_return_to_opener: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "preferInitialWindowPlacement"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "preferInitialWindowPlacement"))]
     pub prefer_initial_window_placement: Option<bool>,
 }
 
 /// The dictionary `DocumentPictureInPictureEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct DocumentPictureInPictureEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "window"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "window"))]
     pub window: Window,
 }

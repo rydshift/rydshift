@@ -6,35 +6,35 @@
 impl AudioContext {
     /// `AudioContext.getOutputTimestamp`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getOutputTimestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getOutputTimestamp"))]
     pub fn get_output_timestamp(&self) -> AudioTimestamp {
         match self.absent {}
     }
 
     /// `AudioContext.resume`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "resume", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "resume", throws, promise))]
     pub fn resume(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `AudioContext.suspend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "suspend", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "suspend", throws, promise))]
     pub fn suspend(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `AudioContext.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws, promise))]
     pub fn close(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `AudioContext.setSinkId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioContext.setSinkId`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setSinkId", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setSinkId", throws, promise))]
     pub fn set_sink_id(
         &self,
         feature: crate::features::AudioContextSetSinkId,
@@ -46,7 +46,7 @@ impl AudioContext {
 
     /// `AudioContext.createMediaElementSource`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createMediaElementSource", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createMediaElementSource", throws))]
     pub fn create_media_element_source(
         &self,
         media_element: &HtmlMediaElement,
@@ -57,7 +57,7 @@ impl AudioContext {
 
     /// `AudioContext.createMediaStreamSource`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createMediaStreamSource", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createMediaStreamSource", throws))]
     pub fn create_media_stream_source(
         &self,
         media_stream: &MediaStream,
@@ -68,7 +68,7 @@ impl AudioContext {
 
     /// `AudioContext.createMediaStreamTrackSource`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.AudioContext.createMediaStreamTrackSource`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createMediaStreamTrackSource"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createMediaStreamTrackSource"))]
     pub fn create_media_stream_track_source(
         &self,
         feature: crate::features::AudioContextCreateMediaStreamTrackSource,
@@ -82,7 +82,7 @@ impl AudioContext {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "createMediaStreamDestination", throws)
+        rydshift::web(method = "createMediaStreamDestination", throws)
     )]
     pub fn create_media_stream_destination(
         &self,
@@ -93,20 +93,20 @@ impl AudioContext {
 
 /// `AudioSinkInfo`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioSinkInfo).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioSinkInfo`).
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioSinkInfo"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioSinkInfo"))]
 pub struct AudioSinkInfo {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AudioSinkInfo {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioSinkInfo {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -116,14 +116,14 @@ impl PartialEq for AudioSinkInfo {
 impl Eq for AudioSinkInfo {}
 
 impl Handle for AudioSinkInfo {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioSinkInfo {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioSinkInfo"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioSinkInfo"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -132,7 +132,7 @@ impl Interface for AudioSinkInfo {
 impl AudioSinkInfo {
     /// `AudioSinkInfo.type`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioSinkInfo.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> AudioSinkType {
         match self.absent {}
     }
@@ -140,7 +140,7 @@ impl AudioSinkInfo {
 
 /// `OfflineAudioContext`: [MDN](https://developer.mozilla.org/docs/Web/API/OfflineAudioContext).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OfflineAudioContext"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OfflineAudioContext"))]
 pub struct OfflineAudioContext {
     pub(in crate::sys) parent: BaseAudioContext,
 }
@@ -148,21 +148,21 @@ pub struct OfflineAudioContext {
 impl std::ops::Deref for OfflineAudioContext {
     type Target = BaseAudioContext;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &BaseAudioContext {
         &self.parent
     }
 }
 
 impl Clone for OfflineAudioContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OfflineAudioContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -172,14 +172,14 @@ impl PartialEq for OfflineAudioContext {
 impl Eq for OfflineAudioContext {}
 
 impl Handle for OfflineAudioContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for OfflineAudioContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OfflineAudioContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OfflineAudioContext"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

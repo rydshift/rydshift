@@ -6,14 +6,14 @@
 impl HtmlTableCellElement {
     /// `HTMLTableCellElement.colSpan`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "colSpan"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "colSpan"))]
     pub fn col_span(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.colSpan`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "colSpan"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "colSpan"))]
     pub fn set_col_span(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.rowSpan`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rowSpan"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rowSpan"))]
     pub fn row_span(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.rowSpan`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "rowSpan"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "rowSpan"))]
     pub fn set_row_span(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.headers`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "headers"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "headers"))]
     pub fn headers(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.headers`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "headers"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "headers"))]
     pub fn set_headers(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,21 +51,21 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.cellIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cellIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cellIndex"))]
     pub fn cell_index(&self) -> i32 {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.scope`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scope"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scope"))]
     pub fn scope(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.scope`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "scope"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "scope"))]
     pub fn set_scope(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -73,7 +73,7 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.abbr`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "abbr"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "abbr"))]
     pub fn abbr(&self) -> String {
         match self.absent {}
     }
@@ -82,7 +82,7 @@ impl HtmlTableCellElement {
 impl HtmlTableCellElement {
     /// `HTMLTableCellElement.abbr`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "abbr"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "abbr"))]
     pub fn set_abbr(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -90,14 +90,14 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.align`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "align"))]
     pub fn align(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.align`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -105,14 +105,14 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.axis`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.axis`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "axis"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "axis"))]
     pub fn axis(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.axis`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.axis`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "axis"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "axis"))]
     pub fn set_axis(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -120,14 +120,14 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.height`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.height`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.height`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.height`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "height"))]
     pub fn set_height(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -135,14 +135,14 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.width`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableCellElement.width`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -150,7 +150,7 @@ impl HtmlTableCellElement {
 
     /// `HTMLTableCellElement.ch`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCellElement.ch`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ch"))]
     pub fn ch(&self) -> String {
         match self.absent {}
     }

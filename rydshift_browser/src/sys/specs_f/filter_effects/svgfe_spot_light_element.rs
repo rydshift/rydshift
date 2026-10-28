@@ -5,7 +5,7 @@
 
 /// `SVGFESpotLightElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFESpotLightElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFESpotLightElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFESpotLightElement"))]
 pub struct SvgfeSpotLightElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgfeSpotLightElement {
 impl std::ops::Deref for SvgfeSpotLightElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeSpotLightElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeSpotLightElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SvgfeSpotLightElement {
 impl Eq for SvgfeSpotLightElement {}
 
 impl Handle for SvgfeSpotLightElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeSpotLightElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFESpotLightElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFESpotLightElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,56 +53,56 @@ impl Interface for SvgfeSpotLightElement {
 impl SvgfeSpotLightElement {
     /// `SVGFESpotLightElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFESpotLightElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFESpotLightElement.z`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "z"))]
     pub fn z(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFESpotLightElement.pointsAtX`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pointsAtX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pointsAtX"))]
     pub fn points_at_x(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFESpotLightElement.pointsAtY`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pointsAtY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pointsAtY"))]
     pub fn points_at_y(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFESpotLightElement.pointsAtZ`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pointsAtZ"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pointsAtZ"))]
     pub fn points_at_z(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFESpotLightElement.specularExponent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "specularExponent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "specularExponent"))]
     pub fn specular_exponent(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFESpotLightElement.limitingConeAngle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "limitingConeAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "limitingConeAngle"))]
     pub fn limiting_cone_angle(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
@@ -110,7 +110,7 @@ impl SvgfeSpotLightElement {
 
 /// `SVGFEDisplacementMapElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEDisplacementMapElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEDisplacementMapElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEDisplacementMapElement"))]
 pub struct SvgfeDisplacementMapElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -118,21 +118,21 @@ pub struct SvgfeDisplacementMapElement {
 impl std::ops::Deref for SvgfeDisplacementMapElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeDisplacementMapElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeDisplacementMapElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -142,14 +142,14 @@ impl PartialEq for SvgfeDisplacementMapElement {
 impl Eq for SvgfeDisplacementMapElement {}
 
 impl Handle for SvgfeDisplacementMapElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeDisplacementMapElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEDisplacementMapElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEDisplacementMapElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

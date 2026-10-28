@@ -5,7 +5,7 @@
 
 /// `SVGPatternElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGPatternElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGPatternElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGPatternElement"))]
 pub struct SvgPatternElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgPatternElement {
 impl std::ops::Deref for SvgPatternElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgPatternElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgPatternElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SvgPatternElement {
 impl Eq for SvgPatternElement {}
 
 impl Handle for SvgPatternElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgPatternElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGPatternElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGPatternElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,70 +53,70 @@ impl Interface for SvgPatternElement {
 impl SvgPatternElement {
     /// `SVGPatternElement.patternUnits`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "patternUnits"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "patternUnits"))]
     pub fn pattern_units(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGPatternElement.patternContentUnits`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "patternContentUnits"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "patternContentUnits"))]
     pub fn pattern_content_units(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGPatternElement.patternTransform`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "patternTransform"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "patternTransform"))]
     pub fn pattern_transform(&self) -> SvgAnimatedTransformList {
         match self.absent {}
     }
 
     /// `SVGPatternElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGPatternElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGPatternElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGPatternElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGPatternElement.viewBox`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "viewBox"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "viewBox"))]
     pub fn view_box(&self) -> SvgAnimatedRect {
         match self.absent {}
     }
 
     /// `SVGPatternElement.preserveAspectRatio`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "preserveAspectRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "preserveAspectRatio"))]
     pub fn preserve_aspect_ratio(&self) -> SvgAnimatedPreserveAspectRatio {
         match self.absent {}
     }
 
     /// `SVGPatternElement.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -124,7 +124,7 @@ impl SvgPatternElement {
 
 /// `SVGScriptElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGScriptElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGScriptElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGScriptElement"))]
 pub struct SvgScriptElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -132,21 +132,21 @@ pub struct SvgScriptElement {
 impl std::ops::Deref for SvgScriptElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -156,14 +156,14 @@ impl PartialEq for SvgScriptElement {
 impl Eq for SvgScriptElement {}
 
 impl Handle for SvgScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGScriptElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGScriptElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -172,14 +172,14 @@ impl Interface for SvgScriptElement {
 impl SvgScriptElement {
     /// `SVGScriptElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `SVGScriptElement.type`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -187,7 +187,7 @@ impl SvgScriptElement {
 
     /// `SVGScriptElement.crossOrigin`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGScriptElement.crossOrigin`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crossOrigin"))]
     pub fn cross_origin(
         &self,
         feature: crate::features::SvgScriptElementCrossOrigin,
@@ -198,7 +198,7 @@ impl SvgScriptElement {
 
     /// `SVGScriptElement.crossOrigin`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGScriptElement.crossOrigin`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "crossOrigin"))]
     pub fn set_cross_origin(
         &self,
         feature: crate::features::SvgScriptElementCrossOrigin,
@@ -210,7 +210,7 @@ impl SvgScriptElement {
 
     /// `SVGScriptElement.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> SvgAnimatedString {
         match self.absent {}
     }

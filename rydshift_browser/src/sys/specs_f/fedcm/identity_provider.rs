@@ -5,20 +5,20 @@
 
 /// `IdentityProvider`: [MDN](https://developer.mozilla.org/docs/Web/API/IdentityProvider).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityProvider`).
-#[cfg_attr(rydshift, rydshift::host(interface = "IdentityProvider"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IdentityProvider"))]
 pub struct IdentityProvider {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for IdentityProvider {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdentityProvider {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for IdentityProvider {
 impl Eq for IdentityProvider {}
 
 impl Handle for IdentityProvider {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdentityProvider {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IdentityProvider"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IdentityProvider"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for IdentityProvider {
 impl IdentityProvider {
     /// `IdentityProvider.close`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityProvider.close_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "IdentityProvider.close"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "IdentityProvider.close"))]
     pub fn close(scope: &Window, feature: crate::features::IdentityProviderClose) {
         let _ = feature;
         match scope.absent {}
@@ -54,7 +54,7 @@ impl IdentityProvider {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityProvider.resolve_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "IdentityProvider.resolve", throws, promise)
+        rydshift::web(static_method = "IdentityProvider.resolve", throws, promise)
     )]
     pub fn resolve(
         scope: &Window,
@@ -69,7 +69,7 @@ impl IdentityProvider {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityProvider.resolve_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "IdentityProvider.resolve", throws, promise)
+        rydshift::web(static_method = "IdentityProvider.resolve", throws, promise)
     )]
     pub fn resolve_with_options(
         scope: &Window,
@@ -85,7 +85,7 @@ impl IdentityProvider {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityProvider.getUserInfo_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "IdentityProvider.getUserInfo", throws, promise)
+        rydshift::web(static_method = "IdentityProvider.getUserInfo", throws, promise)
     )]
     pub fn get_user_info(
         scope: &Window,
@@ -98,99 +98,99 @@ impl IdentityProvider {
 }
 
 /// The dictionary `IdentityCredentialDisconnectOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct IdentityCredentialDisconnectOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "configURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "configURL"))]
     pub config_url: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "clientId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clientId"))]
     pub client_id: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "accountHint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "accountHint"))]
     pub account_hint: String,
 }
 
 /// The dictionary `IdentityCredentialErrorInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdentityCredentialErrorInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "error"))]
     pub error: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "url"))]
     pub url: Option<String>,
 }
 
 /// The dictionary `IdentityResolveOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdentityResolveOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "accountId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "accountId"))]
     pub account_id: Option<String>,
 }
 
 /// The dictionary `IdentityUserInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdentityUserInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "email"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "email"))]
     pub email: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "givenName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "givenName"))]
     pub given_name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "picture"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "picture"))]
     pub picture: Option<String>,
 }
 
 /// The dictionary `IdentityProviderConfig`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct IdentityProviderConfig {
-    #[cfg_attr(rydshift, rydshift::host(member = "configURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "configURL"))]
     pub config_url: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "clientId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clientId"))]
     pub client_id: String,
 }
 
 /// The dictionary `IdentityCredentialRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct IdentityCredentialRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "providers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "providers"))]
     pub providers: Vec<IdentityProviderRequestOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "context"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "context"))]
     pub context: Option<IdentityCredentialRequestOptionsContext>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mode"))]
     pub mode: Option<IdentityCredentialRequestOptionsMode>,
 }
 
 /// The dictionary `IdentityProviderRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct IdentityProviderRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "configURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "configURL"))]
     pub config_url: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "clientId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clientId"))]
     pub client_id: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "loginHint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "loginHint"))]
     pub login_hint: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "domainHint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "domainHint"))]
     pub domain_hint: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "fields"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "fields"))]
     pub fields: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "params"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "params"))]
     pub params: Option<JsValue>,
 }
 
 /// The enumeration `IdentityCredentialRequestOptionsContext`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IdentityCredentialRequestOptionsContext {
-    #[cfg_attr(rydshift, rydshift::host(value = "signin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "signin"))]
     Signin,
-    #[cfg_attr(rydshift, rydshift::host(value = "signup"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "signup"))]
     Signup,
-    #[cfg_attr(rydshift, rydshift::host(value = "use"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "use"))]
     Use,
-    #[cfg_attr(rydshift, rydshift::host(value = "continue"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "continue"))]
     Continue,
 }

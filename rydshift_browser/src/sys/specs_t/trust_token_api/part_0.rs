@@ -6,7 +6,7 @@
 impl Document {
     /// `Document.hasPrivateToken`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.hasPrivateToken`).
-    #[cfg_attr(rydshift, rydshift::host(method = "hasPrivateToken", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasPrivateToken", throws, promise))]
     pub fn has_private_token(
         &self,
         feature: crate::features::DocumentHasPrivateToken,
@@ -20,7 +20,7 @@ impl Document {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.hasRedemptionRecord`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "hasRedemptionRecord", throws, promise)
+        rydshift::web(method = "hasRedemptionRecord", throws, promise)
     )]
     pub fn has_redemption_record(
         &self,
@@ -35,7 +35,7 @@ impl Document {
 impl HtmliFrameElement {
     /// `HTMLIFrameElement.privateToken`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.privateToken`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "privateToken"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "privateToken"))]
     pub fn private_token(&self, feature: crate::features::HtmliFrameElementPrivateToken) -> String {
         let _ = feature;
         match self.absent {}
@@ -43,7 +43,7 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.privateToken`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.privateToken`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "privateToken"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "privateToken"))]
     pub fn set_private_token(
         &self,
         feature: crate::features::HtmliFrameElementPrivateToken,
@@ -57,7 +57,7 @@ impl HtmliFrameElement {
 impl XmlHttpRequest {
     /// `XMLHttpRequest.setPrivateToken`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XMLHttpRequest.setPrivateToken`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setPrivateToken", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPrivateToken", throws))]
     pub fn set_private_token(
         &self,
         feature: crate::features::XmlHttpRequestSetPrivateToken,
@@ -69,45 +69,45 @@ impl XmlHttpRequest {
 }
 
 /// The dictionary `PrivateToken`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PrivateToken {
-    #[cfg_attr(rydshift, rydshift::host(member = "version"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "version"))]
     pub version: TokenVersion,
-    #[cfg_attr(rydshift, rydshift::host(member = "operation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "operation"))]
     pub operation: OperationType,
-    #[cfg_attr(rydshift, rydshift::host(member = "refreshPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "refreshPolicy"))]
     pub refresh_policy: Option<RefreshPolicy>,
-    #[cfg_attr(rydshift, rydshift::host(member = "issuers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "issuers"))]
     pub issuers: Option<Vec<String>>,
 }
 
 /// The enumeration `TokenVersion`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum TokenVersion {
-    #[cfg_attr(rydshift, rydshift::host(value = "1"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "1"))]
     Value1,
 }
 
 /// The enumeration `OperationType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum OperationType {
-    #[cfg_attr(rydshift, rydshift::host(value = "token-request"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "token-request"))]
     TokenRequest,
-    #[cfg_attr(rydshift, rydshift::host(value = "send-redemption-record"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "send-redemption-record"))]
     SendRedemptionRecord,
-    #[cfg_attr(rydshift, rydshift::host(value = "token-redemption"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "token-redemption"))]
     TokenRedemption,
 }
 
 /// The enumeration `RefreshPolicy`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RefreshPolicy {
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
-    #[cfg_attr(rydshift, rydshift::host(value = "refresh"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "refresh"))]
     Refresh,
 }

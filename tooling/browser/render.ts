@@ -6,7 +6,7 @@ import type { RustFunction } from "./signatures.ts";
 import type { Union } from "./types.ts";
 import { typeName, variantName, memberName } from "./names.ts";
 
-const HOST = "#[cfg_attr(rydshift, rydshift::host";
+const HOST = "#[cfg_attr(rydshift, rydshift::web";
 
 function host(content: string): string {
 	return `${HOST}(${content}))]`;

@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// The dictionary `EncapsulatedBits`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct EncapsulatedBits {
-    #[cfg_attr(rydshift, rydshift::host(member = "sharedKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sharedKey"))]
     pub shared_key: Option<Vec<u8>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ciphertext"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ciphertext"))]
     pub ciphertext: Option<Vec<u8>>,
 }

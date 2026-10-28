@@ -6,7 +6,7 @@
 impl CssTranslate {
     /// `new CSSTranslate(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate.CSSTranslate`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSTranslate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSTranslate", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssTranslate,
@@ -19,7 +19,7 @@ impl CssTranslate {
 
     /// `new CSSTranslate(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate.CSSTranslate`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSTranslate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSTranslate", throws))]
     pub fn new_with_z(
         scope: &Global,
         feature: crate::features::CssTranslate,
@@ -33,14 +33,14 @@ impl CssTranslate {
 
     /// `CSSTranslate.x`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate.x`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> CssNumericValue {
         match self.absent {}
     }
 
     /// `CSSTranslate.x`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate.x`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "x"))]
     pub fn set_x(&self, value: &CssNumericValue) {
         let _ = value;
         match self.absent {}
@@ -48,14 +48,14 @@ impl CssTranslate {
 
     /// `CSSTranslate.y`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate.y`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> CssNumericValue {
         match self.absent {}
     }
 
     /// `CSSTranslate.y`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate.y`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "y"))]
     pub fn set_y(&self, value: &CssNumericValue) {
         let _ = value;
         match self.absent {}
@@ -63,14 +63,14 @@ impl CssTranslate {
 
     /// `CSSTranslate.z`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate.z`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "z"))]
     pub fn z(&self) -> CssNumericValue {
         match self.absent {}
     }
 
     /// `CSSTranslate.z`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate.z`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "z"))]
     pub fn set_z(&self, value: &CssNumericValue) {
         let _ = value;
         match self.absent {}
@@ -79,7 +79,7 @@ impl CssTranslate {
 
 /// `CSSRotate`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSRotate).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSRotate`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSRotate"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSRotate"))]
 pub struct CssRotate {
     pub(in crate::sys) parent: CssTransformComponent,
 }
@@ -87,21 +87,21 @@ pub struct CssRotate {
 impl std::ops::Deref for CssRotate {
     type Target = CssTransformComponent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssTransformComponent {
         &self.parent
     }
 }
 
 impl Clone for CssRotate {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssRotate {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -111,14 +111,14 @@ impl PartialEq for CssRotate {
 impl Eq for CssRotate {}
 
 impl Handle for CssRotate {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssRotate {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSRotate"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSRotate"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

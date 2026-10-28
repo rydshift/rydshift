@@ -1,0 +1,110 @@
+//! What the platforms provide: the items a crate declares with a platform's attribute
+//! (`#[rydshift::web(..)]`), which are never translated. A binding's type is the platform's
+//! own, and a call of one is the platform's operation. Each platform's bindings are its own
+//! module; a back end reaches the platforms its `Capabilities` lists.
+
+pub mod web;
+
+use super::symbol::SymbolId;
+use super::types::Type;
+
+/// A platform whose bindings a back end may reach.
+#[derive(
+    serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug,
+)]
+pub enum HostPlatform {
+    /// The web's: `rydshift::web`.
+    Web,
+}
+
+impl HostPlatform {
+    /// What a diagnostic calls the platform.
+    pub const fn described(self) -> &'static str {
+        match self {
+            Self::Web => "the web",
+        }
+    }
+}
+
+/// A call of a binding, as its platform calls it.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub enum HostCall {
+    Web(web::WebCall),
+}
+
+impl HostCall {
+    pub const fn platform(&self) -> HostPlatform {
+        match self {
+            Self::Web(_) => HostPlatform::Web,
+        }
+    }
+}
+
+/// A type a platform provides: a struct a crate declares with the platform's attribute, whose
+/// values are the platform's own. Nothing of the crate drops one.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub enum HostType {
+    Web(web::WebType),
+}
+
+impl HostType {
+    pub const fn platform(&self) -> HostPlatform {
+        match self {
+            Self::Web(_) => HostPlatform::Web,
+        }
+    }
+
+    /// The Rust types the platform's type is over.
+    pub fn arguments(&self) -> &[Type] {
+        match self {
+            Self::Web(web::WebType::Runtime { arguments, .. }) => arguments,
+            Self::Web(
+                web::WebType::Interface(_) | web::WebType::Value | web::WebType::Function,
+            ) => &[],
+        }
+    }
+
+    /// The same platform type over what `map` makes of each of its arguments.
+    pub fn map_arguments(&self, map: impl FnMut(&Type) -> Type) -> Self {
+        match self {
+            Self::Web(web::WebType::Runtime { class, arguments }) => {
+                Self::Web(web::WebType::Runtime {
+                    class: *class,
+                    arguments: arguments.iter().map(map).collect(),
+                })
+            }
+            Self::Web(
+                web::WebType::Interface(_) | web::WebType::Value | web::WebType::Function,
+            ) => self.clone(),
+        }
+    }
+}
+
+/// How a closure the platform calls may be called, by its `Fn` trait.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum CallbackKind {
+    /// `Fn`: again while it runs, as often as the platform likes.
+    Shared,
+    /// `FnMut`: once at a time.
+    Exclusive,
+    /// `FnOnce`: once.
+    Once,
+}
+
+impl CallbackKind {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Shared => "shared",
+            Self::Exclusive => "exclusive",
+            Self::Once => "once",
+        }
+    }
+}
+
+/// A feature's token, which the platform giving what it proves makes: a struct of the crate
+/// whose fields are all `()`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug)]
+pub struct TokenShape {
+    pub adt: SymbolId,
+    pub fields: usize,
+}

@@ -6,10 +6,7 @@
 impl Navigator {
     /// `Navigator.requestMIDIAccess`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Navigator.requestMIDIAccess`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestMIDIAccess", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestMIDIAccess", throws, promise))]
     pub fn request_midi_access(
         &self,
         feature: crate::features::NavigatorRequestMidiAccess,
@@ -20,10 +17,7 @@ impl Navigator {
 
     /// `Navigator.requestMIDIAccess`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Navigator.requestMIDIAccess`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestMIDIAccess", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestMIDIAccess", throws, promise))]
     pub fn request_midi_access_with_options(
         &self,
         feature: crate::features::NavigatorRequestMidiAccess,
@@ -36,20 +30,20 @@ impl Navigator {
 
 /// `MIDIInputMap`: [MDN](https://developer.mozilla.org/docs/Web/API/MIDIInputMap).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInputMap`).
-#[cfg_attr(rydshift, rydshift::host(interface = "MIDIInputMap"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MIDIInputMap"))]
 pub struct MidiInputMap {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MidiInputMap {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MidiInputMap {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -59,14 +53,14 @@ impl PartialEq for MidiInputMap {
 impl Eq for MidiInputMap {}
 
 impl Handle for MidiInputMap {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MidiInputMap {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MIDIInputMap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MIDIInputMap"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -75,14 +69,14 @@ impl Interface for MidiInputMap {
 impl MidiInputMap {
     /// `MIDIInputMap.size`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInputMap.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `MIDIInputMap.get`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInputMap.get`).
-    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get"))]
     pub fn get(&self, key: &str) -> Option<MidiInput> {
         let _ = key;
         match self.absent {}
@@ -90,7 +84,7 @@ impl MidiInputMap {
 
     /// `MIDIInputMap.has`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInputMap.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, key: &str) -> bool {
         let _ = key;
         match self.absent {}
@@ -98,21 +92,21 @@ impl MidiInputMap {
 
     /// `MIDIInputMap.entries`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInputMap.entries`).
-    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "entries"))]
     pub fn entries(&self) -> Vec<(String, MidiInput)> {
         match self.absent {}
     }
 
     /// `MIDIInputMap.keys`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInputMap.keys`).
-    #[cfg_attr(rydshift, rydshift::host(method = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys"))]
     pub fn keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `MIDIInputMap.values`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInputMap.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<MidiInput> {
         match self.absent {}
     }
@@ -120,20 +114,20 @@ impl MidiInputMap {
 
 /// `MIDIOutputMap`: [MDN](https://developer.mozilla.org/docs/Web/API/MIDIOutputMap).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIOutputMap`).
-#[cfg_attr(rydshift, rydshift::host(interface = "MIDIOutputMap"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MIDIOutputMap"))]
 pub struct MidiOutputMap {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MidiOutputMap {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MidiOutputMap {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -143,14 +137,14 @@ impl PartialEq for MidiOutputMap {
 impl Eq for MidiOutputMap {}
 
 impl Handle for MidiOutputMap {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MidiOutputMap {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MIDIOutputMap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MIDIOutputMap"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

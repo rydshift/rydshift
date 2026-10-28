@@ -4,9 +4,9 @@
 // again; never edit it.
 
 /// The dictionary `VideoEncoderEncodeOptionsForAv1`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct VideoEncoderEncodeOptionsForAv1 {
-    #[cfg_attr(rydshift, rydshift::host(member = "quantizer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "quantizer"))]
     pub quantizer: Option<Option<u16>>,
 }

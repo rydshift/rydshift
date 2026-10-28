@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `ToggleEvent.source`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ToggleEvent.source`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ToggleEventSource {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct ToggleEventSource {
 
 impl ToggleEventSource {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "ToggleEvent.source"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "ToggleEvent.source"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl ToggleEventSource {
 
 /// Proof that the scope has `CommandEvent`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CommandEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CommandEvent {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct CommandEvent {
 
 impl CommandEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CommandEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CommandEvent"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl CommandEvent {
 
 /// Proof that the scope has `CloseWatcher`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CloseWatcher`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CloseWatcher {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct CloseWatcher {
 
 impl CloseWatcher {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CloseWatcher"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CloseWatcher"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl CloseWatcher {
 
 /// Proof that the scope has `DataTransferItem.webkitGetAsEntry`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DataTransferItem.webkitGetAsEntry`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DataTransferItemWebkitGetAsEntry {
     _detected: (),
@@ -63,7 +63,7 @@ impl DataTransferItemWebkitGetAsEntry {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "DataTransferItem.webkitGetAsEntry")
+        rydshift::web(detect_member = "DataTransferItem.webkitGetAsEntry")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -72,7 +72,7 @@ impl DataTransferItemWebkitGetAsEntry {
 
 /// Proof that the scope has `DataTransferItem.getAsFileSystemHandle`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.DataTransferItem.getAsFileSystemHandle`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DataTransferItemGetAsFileSystemHandle {
     _detected: (),
@@ -82,7 +82,7 @@ impl DataTransferItemGetAsFileSystemHandle {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "DataTransferItem.getAsFileSystemHandle")
+        rydshift::web(detect_member = "DataTransferItem.getAsFileSystemHandle")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -91,7 +91,7 @@ impl DataTransferItemGetAsFileSystemHandle {
 
 /// Proof that the scope has `Origin`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Origin`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Origin {
     _detected: (),
@@ -99,7 +99,7 @@ pub struct Origin {
 
 impl Origin {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Origin"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "Origin"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -107,7 +107,7 @@ impl Origin {
 
 /// Proof that the scope has `Window.navigation`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.navigation`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowNavigation {
     _detected: (),
@@ -115,7 +115,7 @@ pub struct WindowNavigation {
 
 impl WindowNavigation {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.navigation"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.navigation"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -123,7 +123,7 @@ impl WindowNavigation {
 
 /// Proof that the scope has `Window.open`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.open`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOpen {
     _detected: (),
@@ -131,7 +131,7 @@ pub struct WindowOpen {
 
 impl WindowOpen {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.open"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.open"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -139,7 +139,7 @@ impl WindowOpen {
 
 /// Proof that the scope has `Window.originAgentCluster`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.originAgentCluster`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOriginAgentCluster {
     _detected: (),
@@ -147,7 +147,7 @@ pub struct WindowOriginAgentCluster {
 
 impl WindowOriginAgentCluster {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.originAgentCluster"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.originAgentCluster"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -155,7 +155,7 @@ impl WindowOriginAgentCluster {
 
 /// Proof that the scope has `Window.credentialless`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.credentialless`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowCredentialless {
     _detected: (),
@@ -163,7 +163,7 @@ pub struct WindowCredentialless {
 
 impl WindowCredentialless {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.credentialless"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.credentialless"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -171,7 +171,7 @@ impl WindowCredentialless {
 
 /// Proof that the scope has `Window.orientation`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.orientation`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOrientation {
     _detected: (),
@@ -179,7 +179,7 @@ pub struct WindowOrientation {
 
 impl WindowOrientation {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.orientation"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.orientation"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

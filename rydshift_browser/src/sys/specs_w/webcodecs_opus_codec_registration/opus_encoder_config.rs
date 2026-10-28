@@ -4,57 +4,57 @@
 // again; never edit it.
 
 /// The dictionary `OpusEncoderConfig`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct OpusEncoderConfig {
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: Option<OpusBitstreamFormat>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<OpusSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "application"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "application"))]
     pub application: Option<OpusApplication>,
-    #[cfg_attr(rydshift, rydshift::host(member = "frameDuration"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frameDuration"))]
     pub frame_duration: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "complexity"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "complexity"))]
     pub complexity: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "packetlossperc"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "packetlossperc"))]
     pub packetlossperc: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "useinbandfec"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "useinbandfec"))]
     pub useinbandfec: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usedtx"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usedtx"))]
     pub usedtx: Option<bool>,
 }
 
 /// The enumeration `OpusBitstreamFormat`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum OpusBitstreamFormat {
-    #[cfg_attr(rydshift, rydshift::host(value = "opus"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "opus"))]
     Opus,
-    #[cfg_attr(rydshift, rydshift::host(value = "ogg"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ogg"))]
     Ogg,
 }
 
 /// The enumeration `OpusSignal`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum OpusSignal {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
-    #[cfg_attr(rydshift, rydshift::host(value = "music"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "music"))]
     Music,
-    #[cfg_attr(rydshift, rydshift::host(value = "voice"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "voice"))]
     Voice,
 }
 
 /// The enumeration `OpusApplication`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum OpusApplication {
-    #[cfg_attr(rydshift, rydshift::host(value = "voip"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "voip"))]
     Voip,
-    #[cfg_attr(rydshift, rydshift::host(value = "audio"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "audio"))]
     Audio,
-    #[cfg_attr(rydshift, rydshift::host(value = "lowdelay"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "lowdelay"))]
     Lowdelay,
 }

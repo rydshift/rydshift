@@ -4,205 +4,205 @@
 // again; never edit it.
 
 /// The enumeration `GPUErrorFilter`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuErrorFilter {
-    #[cfg_attr(rydshift, rydshift::host(value = "validation"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "validation"))]
     Validation,
-    #[cfg_attr(rydshift, rydshift::host(value = "out-of-memory"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "out-of-memory"))]
     OutOfMemory,
-    #[cfg_attr(rydshift, rydshift::host(value = "internal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "internal"))]
     Internal,
 }
 
 /// The enumeration `GPUBufferMapState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuBufferMapState {
-    #[cfg_attr(rydshift, rydshift::host(value = "unmapped"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unmapped"))]
     Unmapped,
-    #[cfg_attr(rydshift, rydshift::host(value = "pending"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "pending"))]
     Pending,
-    #[cfg_attr(rydshift, rydshift::host(value = "mapped"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "mapped"))]
     Mapped,
 }
 
 /// The dictionary `GPUTextureViewDescriptor`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuTextureViewDescriptor {
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: Option<GpuTextureFormat>,
-    #[cfg_attr(rydshift, rydshift::host(member = "dimension"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "dimension"))]
     pub dimension: Option<GpuTextureViewDimension>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "usage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usage"))]
     pub usage: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "aspect"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "aspect"))]
     pub aspect: Option<GpuTextureAspect>,
-    #[cfg_attr(rydshift, rydshift::host(member = "baseMipLevel"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "baseMipLevel"))]
     pub base_mip_level: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mipLevelCount"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mipLevelCount"))]
     pub mip_level_count: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "baseArrayLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "baseArrayLayer"))]
     pub base_array_layer: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "arrayLayerCount"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "arrayLayerCount"))]
     pub array_layer_count: Option<u32>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "swizzle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "swizzle"))]
     pub swizzle: Option<String>,
 }
 
 /// The enumeration `GPUTextureDimension`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuTextureDimension {
-    #[cfg_attr(rydshift, rydshift::host(value = "1d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "1d"))]
     Value1D,
-    #[cfg_attr(rydshift, rydshift::host(value = "2d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "2d"))]
     Value2D,
-    #[cfg_attr(rydshift, rydshift::host(value = "3d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "3d"))]
     Value3D,
 }
 
 /// The enumeration `GPUTextureViewDimension`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuTextureViewDimension {
-    #[cfg_attr(rydshift, rydshift::host(value = "1d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "1d"))]
     Value1D,
-    #[cfg_attr(rydshift, rydshift::host(value = "2d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "2d"))]
     Value2D,
-    #[cfg_attr(rydshift, rydshift::host(value = "2d-array"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "2d-array"))]
     Value2DArray,
-    #[cfg_attr(rydshift, rydshift::host(value = "cube"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "cube"))]
     Cube,
-    #[cfg_attr(rydshift, rydshift::host(value = "cube-array"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "cube-array"))]
     CubeArray,
-    #[cfg_attr(rydshift, rydshift::host(value = "3d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "3d"))]
     Value3D,
 }
 
 /// The enumeration `GPUCompilationMessageType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuCompilationMessageType {
-    #[cfg_attr(rydshift, rydshift::host(value = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "error"))]
     Error,
-    #[cfg_attr(rydshift, rydshift::host(value = "warning"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "warning"))]
     Warning,
-    #[cfg_attr(rydshift, rydshift::host(value = "info"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "info"))]
     Info,
 }
 
 /// The dictionary `GPUPipelineErrorInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuPipelineErrorInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "reason"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "reason"))]
     pub reason: GpuPipelineErrorReason,
 }
 
 /// The enumeration `GPUPipelineErrorReason`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuPipelineErrorReason {
-    #[cfg_attr(rydshift, rydshift::host(value = "validation"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "validation"))]
     Validation,
-    #[cfg_attr(rydshift, rydshift::host(value = "internal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "internal"))]
     Internal,
 }
 
 /// The dictionary `GPURenderPassDescriptor`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuRenderPassDescriptor {
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorAttachments"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorAttachments"))]
     pub color_attachments: Vec<Option<GpuRenderPassColorAttachment>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthStencilAttachment"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthStencilAttachment"))]
     pub depth_stencil_attachment: Option<GpuRenderPassDepthStencilAttachment>,
-    #[cfg_attr(rydshift, rydshift::host(member = "occlusionQuerySet"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "occlusionQuerySet"))]
     pub occlusion_query_set: Option<GpuQuerySet>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "timestampWrites"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "timestampWrites"))]
     pub timestamp_writes: Option<GpuRenderPassTimestampWrites>,
-    #[cfg_attr(rydshift, rydshift::host(member = "maxDrawCount"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "maxDrawCount"))]
     pub max_draw_count: Option<u64>,
 }
 
 /// The dictionary `GPUComputePassDescriptor`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuComputePassDescriptor {
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: Option<String>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "timestampWrites"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "timestampWrites"))]
     pub timestamp_writes: Option<GpuComputePassTimestampWrites>,
 }
 
 /// The dictionary `GPUTexelCopyBufferInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuTexelCopyBufferInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "offset"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "offset"))]
     pub offset: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "bytesPerRow"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bytesPerRow"))]
     pub bytes_per_row: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rowsPerImage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rowsPerImage"))]
     pub rows_per_image: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "buffer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "buffer"))]
     pub buffer: GpuBuffer,
 }
 
 /// The dictionary `GPUTexelCopyTextureInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuTexelCopyTextureInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "texture"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "texture"))]
     pub texture: GpuTexture,
-    #[cfg_attr(rydshift, rydshift::host(member = "mipLevel"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mipLevel"))]
     pub mip_level: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "origin"))]
     pub origin: Option<GpuOrigin3D>,
-    #[cfg_attr(rydshift, rydshift::host(member = "aspect"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "aspect"))]
     pub aspect: Option<GpuTextureAspect>,
 }
 
 /// The dictionary `GPUExtent3DDict`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuExtent3DDict {
-    #[cfg_attr(rydshift, rydshift::host(member = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "width"))]
     pub width: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "height"))]
     pub height: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthOrArrayLayers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthOrArrayLayers"))]
     pub depth_or_array_layers: Option<u32>,
 }
 
 /// The dictionary `GPUCommandBufferDescriptor`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuCommandBufferDescriptor {
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: Option<String>,
 }
 
 /// The dictionary `GPUColorDict`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuColorDict {
-    #[cfg_attr(rydshift, rydshift::host(member = "r"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "r"))]
     pub r: f64,
-    #[cfg_attr(rydshift, rydshift::host(member = "g"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "g"))]
     pub g: f64,
-    #[cfg_attr(rydshift, rydshift::host(member = "b"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "b"))]
     pub b: f64,
-    #[cfg_attr(rydshift, rydshift::host(member = "a"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "a"))]
     pub a: f64,
 }

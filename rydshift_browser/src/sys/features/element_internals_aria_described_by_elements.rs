@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `ElementInternals.ariaDescribedByElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaDescribedByElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementInternalsAriaDescribedByElements {
     _detected: (),
@@ -15,7 +15,7 @@ impl ElementInternalsAriaDescribedByElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ElementInternals.ariaDescribedByElements")
+        rydshift::web(detect_member = "ElementInternals.ariaDescribedByElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl ElementInternalsAriaDescribedByElements {
 
 /// Proof that the scope has `ElementInternals.ariaDescription`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ElementInternals.ariaDescription`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementInternalsAriaDescription {
     _detected: (),
@@ -34,7 +34,7 @@ impl ElementInternalsAriaDescription {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ElementInternals.ariaDescription")
+        rydshift::web(detect_member = "ElementInternals.ariaDescription")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -43,7 +43,7 @@ impl ElementInternalsAriaDescription {
 
 /// Proof that the scope has `ElementInternals.ariaDetailsElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaDetailsElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementInternalsAriaDetailsElements {
     _detected: (),
@@ -53,7 +53,7 @@ impl ElementInternalsAriaDetailsElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ElementInternals.ariaDetailsElements")
+        rydshift::web(detect_member = "ElementInternals.ariaDetailsElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -62,7 +62,7 @@ impl ElementInternalsAriaDetailsElements {
 
 /// Proof that the scope has `ElementInternals.ariaErrorMessageElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaErrorMessageElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementInternalsAriaErrorMessageElements {
     _detected: (),
@@ -72,7 +72,7 @@ impl ElementInternalsAriaErrorMessageElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ElementInternals.ariaErrorMessageElements")
+        rydshift::web(detect_member = "ElementInternals.ariaErrorMessageElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -81,7 +81,7 @@ impl ElementInternalsAriaErrorMessageElements {
 
 /// Proof that the scope has `ElementInternals.ariaFlowToElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaFlowToElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementInternalsAriaFlowToElements {
     _detected: (),
@@ -91,7 +91,7 @@ impl ElementInternalsAriaFlowToElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ElementInternals.ariaFlowToElements")
+        rydshift::web(detect_member = "ElementInternals.ariaFlowToElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -100,7 +100,7 @@ impl ElementInternalsAriaFlowToElements {
 
 /// Proof that the scope has `ElementInternals.ariaLabelledByElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaLabelledByElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementInternalsAriaLabelledByElements {
     _detected: (),
@@ -110,7 +110,7 @@ impl ElementInternalsAriaLabelledByElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ElementInternals.ariaLabelledByElements")
+        rydshift::web(detect_member = "ElementInternals.ariaLabelledByElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -119,7 +119,7 @@ impl ElementInternalsAriaLabelledByElements {
 
 /// Proof that the scope has `ElementInternals.ariaOwnsElements`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaOwnsElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementInternalsAriaOwnsElements {
     _detected: (),
@@ -129,7 +129,7 @@ impl ElementInternalsAriaOwnsElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ElementInternals.ariaOwnsElements")
+        rydshift::web(detect_member = "ElementInternals.ariaOwnsElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -138,7 +138,7 @@ impl ElementInternalsAriaOwnsElements {
 
 /// Proof that the scope has `ElementInternals.ariaRowIndexText`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ElementInternals.ariaRowIndexText`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementInternalsAriaRowIndexText {
     _detected: (),
@@ -148,7 +148,7 @@ impl ElementInternalsAriaRowIndexText {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ElementInternals.ariaRowIndexText")
+        rydshift::web(detect_member = "ElementInternals.ariaRowIndexText")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -157,7 +157,7 @@ impl ElementInternalsAriaRowIndexText {
 
 /// Proof that the scope has `CustomStateSet`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CustomStateSet {
     _detected: (),
@@ -165,7 +165,7 @@ pub struct CustomStateSet {
 
 impl CustomStateSet {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CustomStateSet"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CustomStateSet"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -173,7 +173,7 @@ impl CustomStateSet {
 
 /// Proof that the scope has `VisibilityStateEntry`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct VisibilityStateEntry {
     _detected: (),
@@ -181,7 +181,7 @@ pub struct VisibilityStateEntry {
 
 impl VisibilityStateEntry {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "VisibilityStateEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "VisibilityStateEntry"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

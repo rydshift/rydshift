@@ -6,14 +6,14 @@
 impl CompressionStream {
     /// `CompressionStream.readable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable"))]
     pub fn readable(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `CompressionStream.writable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writable"))]
     pub fn writable(&self) -> WritableStream {
         match self.absent {}
     }
@@ -22,14 +22,14 @@ impl CompressionStream {
 impl DecompressionStream {
     /// `DecompressionStream.readable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable"))]
     pub fn readable(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `DecompressionStream.writable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writable"))]
     pub fn writable(&self) -> WritableStream {
         match self.absent {}
     }
@@ -38,14 +38,14 @@ impl DecompressionStream {
 impl TextDecoderStream {
     /// `TextDecoderStream.readable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable"))]
     pub fn readable(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `TextDecoderStream.writable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writable"))]
     pub fn writable(&self) -> WritableStream {
         match self.absent {}
     }
@@ -54,14 +54,14 @@ impl TextDecoderStream {
 impl TextEncoderStream {
     /// `TextEncoderStream.readable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable"))]
     pub fn readable(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `TextEncoderStream.writable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writable"))]
     pub fn writable(&self) -> WritableStream {
         match self.absent {}
     }
@@ -69,20 +69,20 @@ impl TextEncoderStream {
 
 /// `ReadableStream`: [MDN](https://developer.mozilla.org/docs/Web/API/ReadableStream).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ReadableStream"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ReadableStream"))]
 pub struct ReadableStream {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ReadableStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ReadableStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -92,14 +92,14 @@ impl PartialEq for ReadableStream {
 impl Eq for ReadableStream {}
 
 impl Handle for ReadableStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ReadableStream {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ReadableStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ReadableStream"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -108,14 +108,14 @@ impl Interface for ReadableStream {
 impl ReadableStream {
     /// `new ReadableStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ReadableStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ReadableStream", throws))]
     pub fn new(scope: &Global) -> Result<ReadableStream, JsError> {
         match scope.absent {}
     }
 
     /// `new ReadableStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ReadableStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ReadableStream", throws))]
     pub fn new_with_underlying_source(
         scope: &Global,
         underlying_source: &JsValue,
@@ -126,7 +126,7 @@ impl ReadableStream {
 
     /// `new ReadableStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ReadableStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ReadableStream", throws))]
     pub fn new_with_underlying_source_and_strategy(
         scope: &Global,
         underlying_source: &JsValue,
@@ -138,21 +138,21 @@ impl ReadableStream {
 
     /// `ReadableStream.locked`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "locked"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "locked"))]
     pub fn locked(&self) -> bool {
         match self.absent {}
     }
 
     /// `ReadableStream.cancel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cancel", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancel", throws, promise))]
     pub fn cancel(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `ReadableStream.cancel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cancel", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancel", throws, promise))]
     pub fn cancel_with_reason(&self, reason: &JsValue) -> Promised<Result<(), JsError>> {
         let _ = reason;
         match self.absent {}
@@ -160,14 +160,14 @@ impl ReadableStream {
 
     /// `ReadableStream.getReader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getReader", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getReader", throws))]
     pub fn get_reader(&self) -> Result<ReadableStreamReader, ReadableStreamGetReaderError> {
         match self.absent {}
     }
 
     /// `ReadableStream.getReader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getReader", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getReader", throws))]
     pub fn get_reader_with_options(
         &self,
         options: &ReadableStreamGetReaderOptions,
@@ -178,7 +178,7 @@ impl ReadableStream {
 
     /// `ReadableStream.pipeThrough`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "pipeThrough", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pipeThrough", throws))]
     pub fn pipe_through(
         &self,
         transform: &ReadableWritablePair,
@@ -189,7 +189,7 @@ impl ReadableStream {
 
     /// `ReadableStream.pipeThrough`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "pipeThrough", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pipeThrough", throws))]
     pub fn pipe_through_with_options(
         &self,
         transform: &ReadableWritablePair,

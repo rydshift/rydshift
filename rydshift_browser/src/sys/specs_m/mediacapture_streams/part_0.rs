@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.mediaDevices`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mediaDevices", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mediaDevices", throws))]
     pub fn media_devices(&self) -> Result<MediaDevices, JsError> {
         match self.absent {}
     }
@@ -14,7 +14,7 @@ impl Navigator {
 
 /// `MediaStream`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaStream).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaStream"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaStream"))]
 pub struct MediaStream {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -22,21 +22,21 @@ pub struct MediaStream {
 impl std::ops::Deref for MediaStream {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for MediaStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -46,14 +46,14 @@ impl PartialEq for MediaStream {
 impl Eq for MediaStream {}
 
 impl Handle for MediaStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaStream {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaStream"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -62,14 +62,14 @@ impl Interface for MediaStream {
 impl MediaStream {
     /// `new MediaStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaStream"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaStream"))]
     pub fn new(scope: &Window) -> MediaStream {
         match scope.absent {}
     }
 
     /// `new MediaStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaStream"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaStream"))]
     pub fn new_with_media_stream(scope: &Window, stream: &MediaStream) -> MediaStream {
         let _ = stream;
         match scope.absent {}
@@ -77,7 +77,7 @@ impl MediaStream {
 
     /// `new MediaStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaStream"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaStream"))]
     pub fn new_with_media_stream_track_sequence(
         scope: &Window,
         tracks: &[MediaStreamTrack],
@@ -88,35 +88,35 @@ impl MediaStream {
 
     /// `MediaStream.id`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `MediaStream.getAudioTracks`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAudioTracks"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAudioTracks"))]
     pub fn get_audio_tracks(&self) -> Vec<MediaStreamTrack> {
         match self.absent {}
     }
 
     /// `MediaStream.getVideoTracks`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getVideoTracks"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getVideoTracks"))]
     pub fn get_video_tracks(&self) -> Vec<MediaStreamTrack> {
         match self.absent {}
     }
 
     /// `MediaStream.getTracks`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTracks"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTracks"))]
     pub fn get_tracks(&self) -> Vec<MediaStreamTrack> {
         match self.absent {}
     }
 
     /// `MediaStream.getTrackById`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTrackById"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTrackById"))]
     pub fn get_track_by_id(&self, track_id: &str) -> Option<MediaStreamTrack> {
         let _ = track_id;
         match self.absent {}
@@ -124,7 +124,7 @@ impl MediaStream {
 
     /// `MediaStream.addTrack`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addTrack"))]
     pub fn add_track(&self, track: &MediaStreamTrack) {
         let _ = track;
         match self.absent {}
@@ -132,7 +132,7 @@ impl MediaStream {
 
     /// `MediaStream.removeTrack`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeTrack"))]
     pub fn remove_track(&self, track: &MediaStreamTrack) {
         let _ = track;
         match self.absent {}
@@ -142,28 +142,28 @@ impl MediaStream {
 impl MediaStream {
     /// `MediaStream.clone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clone"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clone"))]
     pub fn clone_media_stream(&self) -> MediaStream {
         match self.absent {}
     }
 
     /// `MediaStream.active`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "active"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "active"))]
     pub fn active(&self) -> bool {
         match self.absent {}
     }
 
     /// `MediaStream.onaddtrack`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onaddtrack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onaddtrack"))]
     pub fn onaddtrack(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MediaStream.onaddtrack`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onaddtrack"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onaddtrack"))]
     pub fn set_onaddtrack(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -171,14 +171,14 @@ impl MediaStream {
 
     /// `MediaStream.onremovetrack`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onremovetrack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onremovetrack"))]
     pub fn onremovetrack(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MediaStream.onremovetrack`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onremovetrack"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onremovetrack"))]
     pub fn set_onremovetrack(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

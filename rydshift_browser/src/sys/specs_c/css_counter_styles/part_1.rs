@@ -6,14 +6,14 @@
 impl CssCounterStyleRule {
     /// `CSSCounterStyleRule.fallback`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fallback"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fallback"))]
     pub fn fallback(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.fallback`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "fallback"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fallback"))]
     pub fn set_fallback(&self, value: &str) {
         let _ = value;
         match self.absent {}

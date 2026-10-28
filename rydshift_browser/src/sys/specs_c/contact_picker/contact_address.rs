@@ -5,20 +5,20 @@
 
 /// `ContactAddress`: [MDN](https://developer.mozilla.org/docs/Web/API/ContactAddress).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ContactAddress"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ContactAddress"))]
 pub struct ContactAddress {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ContactAddress {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ContactAddress {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for ContactAddress {
 impl Eq for ContactAddress {}
 
 impl Handle for ContactAddress {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ContactAddress {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ContactAddress"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ContactAddress"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,70 +44,70 @@ impl Interface for ContactAddress {
 impl ContactAddress {
     /// `ContactAddress.toJSON`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ContactAddress.city`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.city`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "city"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "city"))]
     pub fn city(&self) -> String {
         match self.absent {}
     }
 
     /// `ContactAddress.country`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.country`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "country"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "country"))]
     pub fn country(&self) -> String {
         match self.absent {}
     }
 
     /// `ContactAddress.dependentLocality`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.dependentLocality`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "dependentLocality"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dependentLocality"))]
     pub fn dependent_locality(&self) -> String {
         match self.absent {}
     }
 
     /// `ContactAddress.organization`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.organization`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "organization"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "organization"))]
     pub fn organization(&self) -> String {
         match self.absent {}
     }
 
     /// `ContactAddress.phone`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.phone`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "phone"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "phone"))]
     pub fn phone(&self) -> String {
         match self.absent {}
     }
 
     /// `ContactAddress.postalCode`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.postalCode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "postalCode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "postalCode"))]
     pub fn postal_code(&self) -> String {
         match self.absent {}
     }
 
     /// `ContactAddress.recipient`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.recipient`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "recipient"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "recipient"))]
     pub fn recipient(&self) -> String {
         match self.absent {}
     }
 
     /// `ContactAddress.region`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.region`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "region"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "region"))]
     pub fn region(&self) -> String {
         match self.absent {}
     }
 
     /// `ContactAddress.sortingCode`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.sortingCode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sortingCode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sortingCode"))]
     pub fn sorting_code(&self) -> String {
         match self.absent {}
     }
@@ -116,7 +116,7 @@ impl ContactAddress {
 impl ContactAddress {
     /// `ContactAddress.addressLine`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress.addressLine`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "addressLine"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "addressLine"))]
     pub fn address_line(&self) -> Vec<String> {
         match self.absent {}
     }
@@ -124,20 +124,20 @@ impl ContactAddress {
 
 /// `ContactsManager`: [MDN](https://developer.mozilla.org/docs/Web/API/ContactsManager).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactsManager`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ContactsManager"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ContactsManager"))]
 pub struct ContactsManager {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ContactsManager {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ContactsManager {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -147,14 +147,14 @@ impl PartialEq for ContactsManager {
 impl Eq for ContactsManager {}
 
 impl Handle for ContactsManager {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ContactsManager {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ContactsManager"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ContactsManager"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -163,14 +163,14 @@ impl Interface for ContactsManager {
 impl ContactsManager {
     /// `ContactsManager.getProperties`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactsManager.getProperties`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getProperties", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getProperties", promise))]
     pub fn get_properties(&self) -> Promised<Vec<ContactProperty>> {
         match self.absent {}
     }
 
     /// `ContactsManager.select`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactsManager.select`).
-    #[cfg_attr(rydshift, rydshift::host(method = "select", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "select", throws, promise))]
     pub fn select(
         &self,
         properties: &[ContactProperty],
@@ -181,7 +181,7 @@ impl ContactsManager {
 
     /// `ContactsManager.select`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactsManager.select`).
-    #[cfg_attr(rydshift, rydshift::host(method = "select", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "select", throws, promise))]
     pub fn select_with_options(
         &self,
         properties: &[ContactProperty],

@@ -8,7 +8,7 @@ impl RtcPeerConnectionIceErrorEvent {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnectionIceErrorEvent.RTCPeerConnectionIceErrorEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "RTCPeerConnectionIceErrorEvent")
+        rydshift::web(constructor = "RTCPeerConnectionIceErrorEvent")
     )]
     pub fn new(
         scope: &Window,
@@ -22,7 +22,7 @@ impl RtcPeerConnectionIceErrorEvent {
 
     /// `RTCPeerConnectionIceErrorEvent.address`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnectionIceErrorEvent.address`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "address"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "address"))]
     pub fn address(
         &self,
         feature: crate::features::RtcPeerConnectionIceErrorEventAddress,
@@ -33,7 +33,7 @@ impl RtcPeerConnectionIceErrorEvent {
 
     /// `RTCPeerConnectionIceErrorEvent.port`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnectionIceErrorEvent.port`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "port"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "port"))]
     pub fn port(
         &self,
         feature: crate::features::RtcPeerConnectionIceErrorEventPort,
@@ -44,21 +44,21 @@ impl RtcPeerConnectionIceErrorEvent {
 
     /// `RTCPeerConnectionIceErrorEvent.url`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnectionIceErrorEvent.url`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }
 
     /// `RTCPeerConnectionIceErrorEvent.errorCode`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnectionIceErrorEvent.errorCode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "errorCode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "errorCode"))]
     pub fn error_code(&self) -> u16 {
         match self.absent {}
     }
 
     /// `RTCPeerConnectionIceErrorEvent.errorText`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnectionIceErrorEvent.errorText`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "errorText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "errorText"))]
     pub fn error_text(&self) -> String {
         match self.absent {}
     }
@@ -66,20 +66,20 @@ impl RtcPeerConnectionIceErrorEvent {
 
 /// `RTCCertificate`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCCertificate).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCCertificate"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCCertificate"))]
 pub struct RtcCertificate {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for RtcCertificate {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcCertificate {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -89,14 +89,14 @@ impl PartialEq for RtcCertificate {
 impl Eq for RtcCertificate {}
 
 impl Handle for RtcCertificate {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcCertificate {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCCertificate"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCCertificate"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -105,14 +105,14 @@ impl Interface for RtcCertificate {
 impl RtcCertificate {
     /// `RTCCertificate.expires`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "expires"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "expires"))]
     pub fn expires(&self) -> u64 {
         match self.absent {}
     }
 
     /// `RTCCertificate.getFingerprints`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCCertificate.getFingerprints`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getFingerprints"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFingerprints"))]
     pub fn get_fingerprints(
         &self,
         feature: crate::features::RtcCertificateGetFingerprints,
@@ -124,20 +124,20 @@ impl RtcCertificate {
 
 /// `RTCRtpSender`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCRtpSender).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCRtpSender"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCRtpSender"))]
 pub struct RtcRtpSender {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for RtcRtpSender {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcRtpSender {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -147,14 +147,14 @@ impl PartialEq for RtcRtpSender {
 impl Eq for RtcRtpSender {}
 
 impl Handle for RtcRtpSender {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcRtpSender {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCRtpSender"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCRtpSender"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

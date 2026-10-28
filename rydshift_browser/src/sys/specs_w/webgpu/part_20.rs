@@ -6,7 +6,7 @@
 impl GpuRenderPassEncoder {
     /// `GPURenderPassEncoder.pushDebugGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPassEncoder.pushDebugGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "pushDebugGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pushDebugGroup"))]
     pub fn push_debug_group(&self, group_label: &str) {
         let _ = group_label;
         match self.absent {}
@@ -14,14 +14,14 @@ impl GpuRenderPassEncoder {
 
     /// `GPURenderPassEncoder.popDebugGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPassEncoder.popDebugGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "popDebugGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "popDebugGroup"))]
     pub fn pop_debug_group(&self) {
         match self.absent {}
     }
 
     /// `GPURenderPassEncoder.insertDebugMarker`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPassEncoder.insertDebugMarker`).
-    #[cfg_attr(rydshift, rydshift::host(method = "insertDebugMarker"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertDebugMarker"))]
     pub fn insert_debug_marker(&self, marker_label: &str) {
         let _ = marker_label;
         match self.absent {}
@@ -29,7 +29,7 @@ impl GpuRenderPassEncoder {
 
     /// `GPURenderPassEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPassEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group(
         &self,
         index: u32,
@@ -41,7 +41,7 @@ impl GpuRenderPassEncoder {
 
     /// `GPURenderPassEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPassEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group_and_gpu_buffer_dynamic_offset_sequence(
         &self,
         index: u32,
@@ -54,7 +54,7 @@ impl GpuRenderPassEncoder {
 
     /// `GPURenderPassEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPassEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group_and_uint_32_array_and_gpu_size_64_and_gpu_size_32(
         &self,
         index: u32,
@@ -75,7 +75,7 @@ impl GpuRenderPassEncoder {
 
     /// `GPURenderPassEncoder.setImmediates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPURenderPassEncoder.setImmediates`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setImmediates", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setImmediates", throws))]
     pub fn set_immediates(
         &self,
         feature: crate::features::GpuRenderPassEncoderSetImmediates,
@@ -88,7 +88,7 @@ impl GpuRenderPassEncoder {
 
     /// `GPURenderPassEncoder.setImmediates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPURenderPassEncoder.setImmediates`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setImmediates", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setImmediates", throws))]
     pub fn set_immediates_with_data_offset(
         &self,
         feature: crate::features::GpuRenderPassEncoderSetImmediates,
@@ -102,7 +102,7 @@ impl GpuRenderPassEncoder {
 
     /// `GPURenderPassEncoder.setImmediates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPURenderPassEncoder.setImmediates`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setImmediates", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setImmediates", throws))]
     pub fn set_immediates_with_data_offset_and_data_size(
         &self,
         feature: crate::features::GpuRenderPassEncoderSetImmediates,
@@ -117,7 +117,7 @@ impl GpuRenderPassEncoder {
 
     /// `GPURenderPassEncoder.setPipeline`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPassEncoder.setPipeline`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setPipeline"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPipeline"))]
     pub fn set_pipeline(&self, pipeline: &GpuRenderPipeline) {
         let _ = pipeline;
         match self.absent {}

@@ -4,197 +4,197 @@
 // again; never edit it.
 
 /// The dictionary `CommandEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CommandEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "source"))]
     pub source: Option<Option<Element>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "command"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "command"))]
     pub command: Option<String>,
 }
 
 /// The dictionary `CloseWatcherOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CloseWatcherOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }
 
 /// The dictionary `DragEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DragEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "view"))]
     pub view: Option<Option<Window>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "which"))]
     pub which: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ctrlKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ctrlKey"))]
     pub ctrl_key: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "shiftKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shiftKey"))]
     pub shift_key: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "altKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "altKey"))]
     pub alt_key: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "metaKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "metaKey"))]
     pub meta_key: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierAltGraph"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierAltGraph"))]
     pub modifier_alt_graph: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierCapsLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierCapsLock"))]
     pub modifier_caps_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierFn"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierFn"))]
     pub modifier_fn: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierFnLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierFnLock"))]
     pub modifier_fn_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierHyper"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierHyper"))]
     pub modifier_hyper: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierNumLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierNumLock"))]
     pub modifier_num_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierScrollLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierScrollLock"))]
     pub modifier_scroll_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierSuper"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierSuper"))]
     pub modifier_super: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierSymbol"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierSymbol"))]
     pub modifier_symbol: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierSymbolLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierSymbolLock"))]
     pub modifier_symbol_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "screenX"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "screenX"))]
     pub screen_x: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "screenY"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "screenY"))]
     pub screen_y: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clientX"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clientX"))]
     pub client_x: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clientY"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clientY"))]
     pub client_y: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "button"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "button"))]
     pub button: Option<i16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "buttons"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "buttons"))]
     pub buttons: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "relatedTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "relatedTarget"))]
     pub related_target: Option<Option<EventTarget>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "movementX"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "movementX"))]
     pub movement_x: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "movementY"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "movementY"))]
     pub movement_y: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "dataTransfer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "dataTransfer"))]
     pub data_transfer: Option<Option<DataTransfer>>,
 }
 
 /// The dictionary `WindowPostMessageOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct WindowPostMessageOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "transfer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "transfer"))]
     pub transfer: Option<Vec<JsValue>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "targetOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "targetOrigin"))]
     pub target_origin: Option<String>,
 }
 
 /// The dictionary `ImageBitmapOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ImageBitmapOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "imageOrientation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "imageOrientation"))]
     pub image_orientation: Option<ImageOrientation>,
-    #[cfg_attr(rydshift, rydshift::host(member = "premultiplyAlpha"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "premultiplyAlpha"))]
     pub premultiply_alpha: Option<PremultiplyAlpha>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorSpaceConversion"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorSpaceConversion"))]
     pub color_space_conversion: Option<ColorSpaceConversion>,
-    #[cfg_attr(rydshift, rydshift::host(member = "resizeWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "resizeWidth"))]
     pub resize_width: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "resizeHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "resizeHeight"))]
     pub resize_height: Option<u32>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "resizeQuality"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "resizeQuality"))]
     pub resize_quality: Option<ResizeQuality>,
 }
 
 /// The dictionary `StructuredSerializeOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct StructuredSerializeOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "transfer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "transfer"))]
     pub transfer: Option<Vec<JsValue>>,
 }
 
 /// The enumeration `ScrollRestoration`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ScrollRestoration {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
-    #[cfg_attr(rydshift, rydshift::host(value = "manual"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "manual"))]
     Manual,
 }
 
 /// The dictionary `NavigationUpdateCurrentEntryOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct NavigationUpdateCurrentEntryOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "state"))]
     pub state: JsValue,
 }
 
 /// The dictionary `NavigationResult`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NavigationResult {}
 
 /// The dictionary `NavigationNavigateOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NavigationNavigateOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "info"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "info"))]
     pub info: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "state"))]
     pub state: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "history"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "history"))]
     pub history: Option<NavigationHistoryBehavior>,
 }
 
 /// The dictionary `NavigationReloadOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NavigationReloadOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "info"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "info"))]
     pub info: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "state"))]
     pub state: Option<JsValue>,
 }
 
 /// The dictionary `NavigationOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NavigationOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "info"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "info"))]
     pub info: Option<JsValue>,
 }
 
 /// The enumeration `NavigationType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum NavigationType {
-    #[cfg_attr(rydshift, rydshift::host(value = "push"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "push"))]
     Push,
-    #[cfg_attr(rydshift, rydshift::host(value = "replace"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "replace"))]
     Replace,
-    #[cfg_attr(rydshift, rydshift::host(value = "reload"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "reload"))]
     Reload,
-    #[cfg_attr(rydshift, rydshift::host(value = "traverse"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "traverse"))]
     Traverse,
 }

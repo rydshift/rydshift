@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// One of the platform's types the union `Uint32List` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum Uint32List {
     Uint32Array(JsValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     GLuintSequence(Vec<u32>),
 }
 
@@ -25,10 +25,10 @@ impl From<Vec<u32>> for Uint32List {
 }
 
 /// One of the platform's types the union `GpuExtent3D` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum GpuExtent3D {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     GpuIntegerCoordinateSequence(Vec<u32>),
     GpuExtent3DDict(Box<GpuExtent3DDict>),
 }
@@ -46,10 +46,10 @@ impl From<GpuExtent3DDict> for GpuExtent3D {
 }
 
 /// One of the platform's types the union `GpuColor` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum GpuColor {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     DoubleSequence(Vec<f64>),
     GpuColorDict(Box<GpuColorDict>),
 }
@@ -67,12 +67,12 @@ impl From<GpuColorDict> for GpuColor {
 }
 
 /// One of the platform's types the union `MediaStreamTrackOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum MediaStreamTrackOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaStreamTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaStreamTrack"))]
     MediaStreamTrack(MediaStreamTrack),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -95,10 +95,10 @@ impl From<&str> for MediaStreamTrackOrString {
 }
 
 /// One of the platform's types the union `WorkerOrWorkerAndParameters` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum WorkerOrWorkerAndParameters {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Worker"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Worker"))]
     Worker(Worker),
     WorkerAndParameters(Box<WorkerAndParameters>),
 }
@@ -116,13 +116,13 @@ impl From<WorkerAndParameters> for WorkerOrWorkerAndParameters {
 }
 
 /// One of the platform's types the union `BufferSourceOrBlobOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BufferSourceOrBlobOrString {
     BufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     Blob(Blob),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -151,10 +151,10 @@ impl From<&str> for BufferSourceOrBlobOrString {
 }
 
 /// One of the platform's types the union `LineAndPositionSetting` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum LineAndPositionSetting {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     Double(f64),
     AutoKeyword(AutoKeyword),
 }
@@ -172,12 +172,12 @@ impl From<AutoKeyword> for LineAndPositionSetting {
 }
 
 /// One of the platform's types the union `XrWebGlRenderingContext` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum XrWebGlRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLRenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLRenderingContext"))]
     WebGlRenderingContext(WebGlRenderingContext),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGL2RenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGL2RenderingContext"))]
     WebGl2RenderingContext(WebGl2RenderingContext),
 }
 

@@ -6,14 +6,14 @@
 impl ViewTransitionTypeSet {
     /// `ViewTransitionTypeSet.size`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransitionTypeSet.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `ViewTransitionTypeSet.has`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransitionTypeSet.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, value: &str) -> bool {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl ViewTransitionTypeSet {
 
     /// `ViewTransitionTypeSet.values`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransitionTypeSet.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `ViewTransitionTypeSet.add`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransitionTypeSet.add`).
-    #[cfg_attr(rydshift, rydshift::host(method = "add"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add"))]
     pub fn add(&self, value: &str) -> ViewTransitionTypeSet {
         let _ = value;
         match self.absent {}
@@ -36,7 +36,7 @@ impl ViewTransitionTypeSet {
 
     /// `ViewTransitionTypeSet.delete`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransitionTypeSet.delete`).
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete"))]
     pub fn delete(&self, value: &str) -> bool {
         let _ = value;
         match self.absent {}
@@ -44,7 +44,7 @@ impl ViewTransitionTypeSet {
 
     /// `ViewTransitionTypeSet.clear`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransitionTypeSet.clear`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear"))]
     pub fn clear(&self) {
         match self.absent {}
     }
@@ -52,7 +52,7 @@ impl ViewTransitionTypeSet {
 
 /// `CSSViewTransitionRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSViewTransitionRule).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSViewTransitionRule`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSViewTransitionRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSViewTransitionRule"))]
 pub struct CssViewTransitionRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -60,21 +60,21 @@ pub struct CssViewTransitionRule {
 impl std::ops::Deref for CssViewTransitionRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssViewTransitionRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssViewTransitionRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -84,14 +84,14 @@ impl PartialEq for CssViewTransitionRule {
 impl Eq for CssViewTransitionRule {}
 
 impl Handle for CssViewTransitionRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssViewTransitionRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSViewTransitionRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSViewTransitionRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -100,14 +100,14 @@ impl Interface for CssViewTransitionRule {
 impl CssViewTransitionRule {
     /// `CSSViewTransitionRule.navigation`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSViewTransitionRule.navigation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "navigation"))]
     pub fn navigation(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSViewTransitionRule.types`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSViewTransitionRule.types`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "types"))]
     pub fn types(&self) -> Vec<String> {
         match self.absent {}
     }
@@ -116,7 +116,7 @@ impl CssViewTransitionRule {
 impl Document {
     /// `Document.startViewTransition`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.startViewTransition`).
-    #[cfg_attr(rydshift, rydshift::host(method = "startViewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "startViewTransition"))]
     pub fn start_view_transition(
         &self,
         feature: crate::features::DocumentStartViewTransition,
@@ -127,7 +127,7 @@ impl Document {
 
     /// `Document.startViewTransition`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.startViewTransition`).
-    #[cfg_attr(rydshift, rydshift::host(method = "startViewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "startViewTransition"))]
     pub fn start_view_transition_with_callback_options(
         &self,
         feature: crate::features::DocumentStartViewTransition,
@@ -139,7 +139,7 @@ impl Document {
 
     /// `Document.activeViewTransition`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.activeViewTransition`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "activeViewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "activeViewTransition"))]
     pub fn active_view_transition(
         &self,
         feature: crate::features::DocumentActiveViewTransition,

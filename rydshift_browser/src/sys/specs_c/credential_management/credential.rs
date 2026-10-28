@@ -5,20 +5,20 @@
 
 /// `Credential`: [MDN](https://developer.mozilla.org/docs/Web/API/Credential).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Credential"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Credential"))]
 pub struct Credential {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Credential {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Credential {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for Credential {
 impl Eq for Credential {}
 
 impl Handle for Credential {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Credential {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Credential"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Credential"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for Credential {
 impl Credential {
     /// `Credential.id`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `Credential.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
@@ -60,7 +60,7 @@ impl Credential {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Credential.isConditionalMediationAvailable_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Credential.isConditionalMediationAvailable", promise)
+        rydshift::web(static_method = "Credential.isConditionalMediationAvailable", promise)
     )]
     pub fn is_conditional_mediation_available(
         scope: &Window,
@@ -73,20 +73,20 @@ impl Credential {
 
 /// `CredentialsContainer`: [MDN](https://developer.mozilla.org/docs/Web/API/CredentialsContainer).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CredentialsContainer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CredentialsContainer"))]
 pub struct CredentialsContainer {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CredentialsContainer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CredentialsContainer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -96,14 +96,14 @@ impl PartialEq for CredentialsContainer {
 impl Eq for CredentialsContainer {}
 
 impl Handle for CredentialsContainer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CredentialsContainer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CredentialsContainer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CredentialsContainer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -112,14 +112,14 @@ impl Interface for CredentialsContainer {
 impl CredentialsContainer {
     /// `CredentialsContainer.get`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "get", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get", throws, promise))]
     pub fn get(&self) -> Promised<Result<Option<Credential>, JsError>> {
         match self.absent {}
     }
 
     /// `CredentialsContainer.get`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "get", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get", throws, promise))]
     pub fn get_with_options(
         &self,
         options: &CredentialRequestOptions,
@@ -130,7 +130,7 @@ impl CredentialsContainer {
 
     /// `CredentialsContainer.store`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "store", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "store", throws, promise))]
     pub fn store(&self, credential: &Credential) -> Promised<Result<(), JsError>> {
         let _ = credential;
         match self.absent {}
@@ -138,14 +138,14 @@ impl CredentialsContainer {
 
     /// `CredentialsContainer.create`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "create", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "create", throws, promise))]
     pub fn create(&self) -> Promised<Result<Option<Credential>, JsError>> {
         match self.absent {}
     }
 
     /// `CredentialsContainer.create`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "create", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "create", throws, promise))]
     pub fn create_with_options(
         &self,
         options: &CredentialCreationOptions,
@@ -158,7 +158,7 @@ impl CredentialsContainer {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "preventSilentAccess", throws, promise)
+        rydshift::web(method = "preventSilentAccess", throws, promise)
     )]
     pub fn prevent_silent_access(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
@@ -167,7 +167,7 @@ impl CredentialsContainer {
 
 /// `PasswordCredential`: [MDN](https://developer.mozilla.org/docs/Web/API/PasswordCredential).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PasswordCredential`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PasswordCredential"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PasswordCredential"))]
 pub struct PasswordCredential {
     pub(in crate::sys) parent: Credential,
 }
@@ -175,21 +175,21 @@ pub struct PasswordCredential {
 impl std::ops::Deref for PasswordCredential {
     type Target = Credential;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Credential {
         &self.parent
     }
 }
 
 impl Clone for PasswordCredential {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PasswordCredential {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -199,14 +199,14 @@ impl PartialEq for PasswordCredential {
 impl Eq for PasswordCredential {}
 
 impl Handle for PasswordCredential {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PasswordCredential {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PasswordCredential"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PasswordCredential"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

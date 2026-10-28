@@ -5,20 +5,20 @@
 
 /// `PressureObserver`: [MDN](https://developer.mozilla.org/docs/Web/API/PressureObserver).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PressureObserver"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PressureObserver"))]
 pub struct PressureObserver {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PressureObserver {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PressureObserver {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for PressureObserver {
 impl Eq for PressureObserver {}
 
 impl Handle for PressureObserver {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PressureObserver {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PressureObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PressureObserver"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for PressureObserver {
 impl PressureObserver {
     /// `new PressureObserver(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver.PressureObserver`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PressureObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PressureObserver"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::PressureObserver,
@@ -56,7 +56,7 @@ impl PressureObserver {
 
     /// `PressureObserver.observe`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver.observe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "observe", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe", throws, promise))]
     pub fn observe(&self, source: PressureSource) -> Promised<Result<(), JsError>> {
         let _ = source;
         match self.absent {}
@@ -64,7 +64,7 @@ impl PressureObserver {
 
     /// `PressureObserver.observe`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver.observe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "observe", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe", throws, promise))]
     pub fn observe_with_options(
         &self,
         source: PressureSource,
@@ -76,7 +76,7 @@ impl PressureObserver {
 
     /// `PressureObserver.unobserve`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver.unobserve`).
-    #[cfg_attr(rydshift, rydshift::host(method = "unobserve", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unobserve", throws))]
     pub fn unobserve(&self, source: PressureSource) -> Result<(), NotSupportedError> {
         let _ = source;
         match self.absent {}
@@ -84,14 +84,14 @@ impl PressureObserver {
 
     /// `PressureObserver.disconnect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver.disconnect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "disconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "disconnect"))]
     pub fn disconnect(&self) {
         match self.absent {}
     }
 
     /// `PressureObserver.takeRecords`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver.takeRecords`).
-    #[cfg_attr(rydshift, rydshift::host(method = "takeRecords"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "takeRecords"))]
     pub fn take_records(&self) -> Vec<PressureRecord> {
         match self.absent {}
     }
@@ -100,7 +100,7 @@ impl PressureObserver {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver.knownSources_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_getter = "PressureObserver.knownSources")
+        rydshift::web(static_getter = "PressureObserver.knownSources")
     )]
     pub fn known_sources(
         scope: &Global,
@@ -113,20 +113,20 @@ impl PressureObserver {
 
 /// `PressureRecord`: [MDN](https://developer.mozilla.org/docs/Web/API/PressureRecord).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureRecord`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PressureRecord"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PressureRecord"))]
 pub struct PressureRecord {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PressureRecord {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PressureRecord {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -136,14 +136,14 @@ impl PartialEq for PressureRecord {
 impl Eq for PressureRecord {}
 
 impl Handle for PressureRecord {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PressureRecord {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PressureRecord"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PressureRecord"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -152,45 +152,45 @@ impl Interface for PressureRecord {
 impl PressureRecord {
     /// `PressureRecord.source`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureRecord.source`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "source"))]
     pub fn source(&self) -> PressureSource {
         match self.absent {}
     }
 
     /// `PressureRecord.state`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureRecord.state`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> PressureState {
         match self.absent {}
     }
 
     /// `PressureRecord.time`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureRecord.time`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "time"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "time"))]
     pub fn time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PressureRecord.toJSON`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureRecord.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
 }
 
 /// The enumeration `PressureSource`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PressureSource {
-    #[cfg_attr(rydshift, rydshift::host(value = "cpu"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "cpu"))]
     Cpu,
 }
 
 /// The dictionary `PressureObserverOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PressureObserverOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "sampleInterval"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sampleInterval"))]
     pub sample_interval: Option<u32>,
 }

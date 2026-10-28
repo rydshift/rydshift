@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Document.fragmentDirective`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fragmentDirective`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentFragmentDirective {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct DocumentFragmentDirective {
 
 impl DocumentFragmentDirective {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.fragmentDirective"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.fragmentDirective"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl DocumentFragmentDirective {
 
 /// Proof that the scope has `Document.hasPrivateToken`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.hasPrivateToken`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentHasPrivateToken {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct DocumentHasPrivateToken {
 
 impl DocumentHasPrivateToken {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.hasPrivateToken"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.hasPrivateToken"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl DocumentHasPrivateToken {
 
 /// Proof that the scope has `Document.hasRedemptionRecord`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.hasRedemptionRecord`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentHasRedemptionRecord {
     _detected: (),
@@ -47,7 +47,7 @@ impl DocumentHasRedemptionRecord {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Document.hasRedemptionRecord")
+        rydshift::web(detect_member = "Document.hasRedemptionRecord")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -56,7 +56,7 @@ impl DocumentHasRedemptionRecord {
 
 /// Proof that the scope has `Document.customElementRegistry`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Document.customElementRegistry`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentCustomElementRegistry {
     _detected: (),
@@ -66,7 +66,7 @@ impl DocumentCustomElementRegistry {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Document.customElementRegistry")
+        rydshift::web(detect_member = "Document.customElementRegistry")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -75,7 +75,7 @@ impl DocumentCustomElementRegistry {
 
 /// Proof that the scope has `Document.fullscreenElement`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fullscreenElement`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentFullscreenElement {
     _detected: (),
@@ -83,7 +83,7 @@ pub struct DocumentFullscreenElement {
 
 impl DocumentFullscreenElement {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.fullscreenElement"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.fullscreenElement"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -91,7 +91,7 @@ impl DocumentFullscreenElement {
 
 /// Proof that the scope has `Document.pictureInPictureElement`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pictureInPictureElement`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentPictureInPictureElement {
     _detected: (),
@@ -101,7 +101,7 @@ impl DocumentPictureInPictureElement {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Document.pictureInPictureElement")
+        rydshift::web(detect_member = "Document.pictureInPictureElement")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -110,7 +110,7 @@ impl DocumentPictureInPictureElement {
 
 /// Proof that the scope has `Document.pointerLockElement`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pointerLockElement`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentPointerLockElement {
     _detected: (),
@@ -118,10 +118,7 @@ pub struct DocumentPointerLockElement {
 
 impl DocumentPointerLockElement {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "Document.pointerLockElement")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.pointerLockElement"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -129,7 +126,7 @@ impl DocumentPointerLockElement {
 
 /// Proof that the scope has `Document.moveBefore`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Document.moveBefore`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentMoveBefore {
     _detected: (),
@@ -137,7 +134,7 @@ pub struct DocumentMoveBefore {
 
 impl DocumentMoveBefore {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.moveBefore"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.moveBefore"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -145,7 +142,7 @@ impl DocumentMoveBefore {
 
 /// Proof that the scope has `Document.createNSResolver`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.createNSResolver`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentCreateNsResolver {
     _detected: (),
@@ -153,7 +150,7 @@ pub struct DocumentCreateNsResolver {
 
 impl DocumentCreateNsResolver {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.createNSResolver"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.createNSResolver"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -161,7 +158,7 @@ impl DocumentCreateNsResolver {
 
 /// Proof that the scope has `Document.onanimationcancel`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Element.animationcancel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOnanimationcancel {
     _detected: (),
@@ -169,7 +166,7 @@ pub struct DocumentOnanimationcancel {
 
 impl DocumentOnanimationcancel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.onanimationcancel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.onanimationcancel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

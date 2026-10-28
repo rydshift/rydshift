@@ -6,7 +6,7 @@
 impl IntersectionObserverEntry {
     /// `new IntersectionObserverEntry(..)`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.IntersectionObserverEntry.IntersectionObserverEntry`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "IntersectionObserverEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IntersectionObserverEntry"))]
     pub fn new(
         scope: &Window,
         intersection_observer_entry_init: &IntersectionObserverEntryInit,
@@ -17,42 +17,42 @@ impl IntersectionObserverEntry {
 
     /// `IntersectionObserverEntry.time`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "time"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "time"))]
     pub fn time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `IntersectionObserverEntry.rootBounds`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rootBounds"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rootBounds"))]
     pub fn root_bounds(&self) -> Option<DomRectReadOnly> {
         match self.absent {}
     }
 
     /// `IntersectionObserverEntry.boundingClientRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "boundingClientRect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "boundingClientRect"))]
     pub fn bounding_client_rect(&self) -> DomRectReadOnly {
         match self.absent {}
     }
 
     /// `IntersectionObserverEntry.intersectionRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "intersectionRect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "intersectionRect"))]
     pub fn intersection_rect(&self) -> DomRectReadOnly {
         match self.absent {}
     }
 
     /// `IntersectionObserverEntry.isIntersecting`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isIntersecting"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isIntersecting"))]
     pub fn is_intersecting(&self) -> bool {
         match self.absent {}
     }
 
     /// `IntersectionObserverEntry.isVisible`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IntersectionObserverEntry.isVisible`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "isVisible"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isVisible"))]
     pub fn is_visible(&self, feature: crate::features::IntersectionObserverEntryIsVisible) -> bool {
         let _ = feature;
         match self.absent {}
@@ -60,56 +60,56 @@ impl IntersectionObserverEntry {
 
     /// `IntersectionObserverEntry.intersectionRatio`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "intersectionRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "intersectionRatio"))]
     pub fn intersection_ratio(&self) -> f64 {
         match self.absent {}
     }
 
     /// `IntersectionObserverEntry.target`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self) -> Element {
         match self.absent {}
     }
 }
 
 /// The dictionary `IntersectionObserverInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IntersectionObserverInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "root"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "root"))]
     pub root: Option<Option<ElementOrDocument>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rootMargin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rootMargin"))]
     pub root_margin: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "scrollMargin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "scrollMargin"))]
     pub scroll_margin: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "threshold"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "threshold"))]
     pub threshold: Option<DoubleOrDoubleSequence>,
-    #[cfg_attr(rydshift, rydshift::host(member = "delay"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "delay"))]
     pub delay: Option<i32>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "trackVisibility"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "trackVisibility"))]
     pub track_visibility: Option<bool>,
 }
 
 /// The dictionary `IntersectionObserverEntryInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct IntersectionObserverEntryInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "time"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "time"))]
     pub time: f64,
-    #[cfg_attr(rydshift, rydshift::host(member = "rootBounds"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rootBounds"))]
     pub root_bounds: Option<DomRectInit>,
-    #[cfg_attr(rydshift, rydshift::host(member = "boundingClientRect"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "boundingClientRect"))]
     pub bounding_client_rect: DomRectInit,
-    #[cfg_attr(rydshift, rydshift::host(member = "intersectionRect"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "intersectionRect"))]
     pub intersection_rect: DomRectInit,
-    #[cfg_attr(rydshift, rydshift::host(member = "isIntersecting"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isIntersecting"))]
     pub is_intersecting: bool,
-    #[cfg_attr(rydshift, rydshift::host(member = "isVisible"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isVisible"))]
     pub is_visible: bool,
-    #[cfg_attr(rydshift, rydshift::host(member = "intersectionRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "intersectionRatio"))]
     pub intersection_ratio: f64,
-    #[cfg_attr(rydshift, rydshift::host(member = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "target"))]
     pub target: Element,
 }

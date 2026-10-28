@@ -5,20 +5,20 @@
 
 /// `KHR_parallel_shader_compile`: [MDN](https://developer.mozilla.org/docs/Web/API/KHR_parallel_shader_compile).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.KHR_parallel_shader_compile`).
-#[cfg_attr(rydshift, rydshift::host(interface = "KHR_parallel_shader_compile"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "KHR_parallel_shader_compile"))]
 pub struct KhrParallelShaderCompile {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for KhrParallelShaderCompile {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for KhrParallelShaderCompile {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for KhrParallelShaderCompile {
 impl Eq for KhrParallelShaderCompile {}
 
 impl Handle for KhrParallelShaderCompile {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

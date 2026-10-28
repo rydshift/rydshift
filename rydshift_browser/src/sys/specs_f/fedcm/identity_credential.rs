@@ -5,7 +5,7 @@
 
 /// `IdentityCredential`: [MDN](https://developer.mozilla.org/docs/Web/API/IdentityCredential).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential`).
-#[cfg_attr(rydshift, rydshift::host(interface = "IdentityCredential"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IdentityCredential"))]
 pub struct IdentityCredential {
     pub(in crate::sys) parent: Credential,
 }
@@ -13,21 +13,21 @@ pub struct IdentityCredential {
 impl std::ops::Deref for IdentityCredential {
     type Target = Credential;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Credential {
         &self.parent
     }
 }
 
 impl Clone for IdentityCredential {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdentityCredential {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for IdentityCredential {
 impl Eq for IdentityCredential {}
 
 impl Handle for IdentityCredential {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdentityCredential {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IdentityCredential"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IdentityCredential"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -55,7 +55,7 @@ impl IdentityCredential {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential.disconnect_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "IdentityCredential.disconnect", throws, promise)
+        rydshift::web(static_method = "IdentityCredential.disconnect", throws, promise)
     )]
     pub fn disconnect(
         scope: &Window,
@@ -68,14 +68,14 @@ impl IdentityCredential {
 
     /// `IdentityCredential.token`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential.token`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "token"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "token"))]
     pub fn token(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `IdentityCredential.isAutoSelected`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential.isAutoSelected`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "isAutoSelected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isAutoSelected"))]
     pub fn is_auto_selected(
         &self,
         feature: crate::features::IdentityCredentialIsAutoSelected,
@@ -86,7 +86,7 @@ impl IdentityCredential {
 
     /// `IdentityCredential.configURL`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential.configURL`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "configURL"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "configURL"))]
     pub fn config_url(&self, feature: crate::features::IdentityCredentialConfigUrl) -> String {
         let _ = feature;
         match self.absent {}
@@ -95,7 +95,7 @@ impl IdentityCredential {
 
 /// `IdentityCredentialError`: [MDN](https://developer.mozilla.org/docs/Web/API/IdentityCredentialError).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredentialError`).
-#[cfg_attr(rydshift, rydshift::host(interface = "IdentityCredentialError"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IdentityCredentialError"))]
 pub struct IdentityCredentialError {
     pub(in crate::sys) parent: DomException,
 }
@@ -103,21 +103,21 @@ pub struct IdentityCredentialError {
 impl std::ops::Deref for IdentityCredentialError {
     type Target = DomException;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &DomException {
         &self.parent
     }
 }
 
 impl Clone for IdentityCredentialError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdentityCredentialError {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -127,14 +127,14 @@ impl PartialEq for IdentityCredentialError {
 impl Eq for IdentityCredentialError {}
 
 impl Handle for IdentityCredentialError {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdentityCredentialError {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IdentityCredentialError"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IdentityCredentialError"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -143,7 +143,7 @@ impl Interface for IdentityCredentialError {
 impl IdentityCredentialError {
     /// `new IdentityCredentialError(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredentialError.IdentityCredentialError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "IdentityCredentialError"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IdentityCredentialError"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::IdentityCredentialError,
@@ -154,7 +154,7 @@ impl IdentityCredentialError {
 
     /// `new IdentityCredentialError(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredentialError.IdentityCredentialError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "IdentityCredentialError"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IdentityCredentialError"))]
     pub fn new_with_message(
         scope: &Window,
         feature: crate::features::IdentityCredentialError,
@@ -166,7 +166,7 @@ impl IdentityCredentialError {
 
     /// `new IdentityCredentialError(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredentialError.IdentityCredentialError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "IdentityCredentialError"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IdentityCredentialError"))]
     pub fn new_with_message_and_options(
         scope: &Window,
         feature: crate::features::IdentityCredentialError,
@@ -179,7 +179,7 @@ impl IdentityCredentialError {
 
     /// `IdentityCredentialError.error`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredentialError.error`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "error"))]
     pub fn error(&self, feature: crate::features::IdentityCredentialErrorError) -> String {
         let _ = feature;
         match self.absent {}
@@ -187,7 +187,7 @@ impl IdentityCredentialError {
 
     /// `IdentityCredentialError.url`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredentialError.url`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }

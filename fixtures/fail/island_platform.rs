@@ -5,20 +5,20 @@
 
 pub enum Absent {}
 
-#[cfg_attr(rydshift, rydshift::host(interface = "Console"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Console"))]
 pub struct Console {
     absent: Absent,
 }
 
 impl Console {
-    #[cfg_attr(rydshift, rydshift::host(method = "log"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "log"))]
     pub fn log(&self, message: &str) {
         let _ = message;
         match self.absent {}
     }
 }
 
-#[cfg_attr(rydshift, rydshift::host(global = "console"))]
+#[cfg_attr(rydshift, rydshift::web(global = "console"))]
 pub fn console() -> Option<Console> {
     None
 }

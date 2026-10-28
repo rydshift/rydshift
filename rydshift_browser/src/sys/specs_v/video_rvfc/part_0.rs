@@ -6,7 +6,7 @@
 impl HtmlVideoElement {
     /// `HTMLVideoElement.requestVideoFrameCallback`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.requestVideoFrameCallback`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestVideoFrameCallback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestVideoFrameCallback"))]
     pub fn request_video_frame_callback(
         &self,
         feature: crate::features::HtmlVideoElementRequestVideoFrameCallback,
@@ -18,7 +18,7 @@ impl HtmlVideoElement {
 
     /// `HTMLVideoElement.cancelVideoFrameCallback`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.cancelVideoFrameCallback`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancelVideoFrameCallback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancelVideoFrameCallback"))]
     pub fn cancel_video_frame_callback(
         &self,
         feature: crate::features::HtmlVideoElementCancelVideoFrameCallback,

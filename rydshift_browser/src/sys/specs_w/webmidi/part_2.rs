@@ -6,63 +6,63 @@
 impl MidiPort {
     /// `MIDIPort.id`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.id`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `MIDIPort.manufacturer`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.manufacturer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "manufacturer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "manufacturer"))]
     pub fn manufacturer(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `MIDIPort.name`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `MIDIPort.type`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> MidiPortType {
         match self.absent {}
     }
 
     /// `MIDIPort.version`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.version`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "version"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "version"))]
     pub fn version(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `MIDIPort.state`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.state`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> MidiPortDeviceState {
         match self.absent {}
     }
 
     /// `MIDIPort.connection`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.connection`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "connection"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "connection"))]
     pub fn connection(&self) -> MidiPortConnectionState {
         match self.absent {}
     }
 
     /// `MIDIPort.onstatechange`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.statechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstatechange"))]
     pub fn onstatechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MIDIPort.onstatechange`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.statechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstatechange"))]
     pub fn set_onstatechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -70,7 +70,7 @@ impl MidiPort {
 
     /// `MIDIPort.open`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.open`).
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws, promise))]
     pub fn open(&self) -> Promised<Result<MidiPort, JsError>> {
         match self.absent {}
     }
@@ -79,7 +79,7 @@ impl MidiPort {
 impl MidiPort {
     /// `MIDIPort.close`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIPort.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", promise))]
     pub fn close(&self) -> Promised<MidiPort> {
         match self.absent {}
     }
@@ -87,7 +87,7 @@ impl MidiPort {
 
 /// `MIDIInput`: [MDN](https://developer.mozilla.org/docs/Web/API/MIDIInput).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInput`).
-#[cfg_attr(rydshift, rydshift::host(interface = "MIDIInput"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MIDIInput"))]
 pub struct MidiInput {
     pub(in crate::sys) parent: MidiPort,
 }
@@ -95,21 +95,21 @@ pub struct MidiInput {
 impl std::ops::Deref for MidiInput {
     type Target = MidiPort;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &MidiPort {
         &self.parent
     }
 }
 
 impl Clone for MidiInput {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MidiInput {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -119,14 +119,14 @@ impl PartialEq for MidiInput {
 impl Eq for MidiInput {}
 
 impl Handle for MidiInput {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MidiInput {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MIDIInput"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MIDIInput"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -135,14 +135,14 @@ impl Interface for MidiInput {
 impl MidiInput {
     /// `MIDIInput.onmidimessage`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInput.midimessage_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmidimessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmidimessage"))]
     pub fn onmidimessage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MIDIInput.onmidimessage`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIInput.midimessage_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmidimessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmidimessage"))]
     pub fn set_onmidimessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -151,7 +151,7 @@ impl MidiInput {
 
 /// `MIDIOutput`: [MDN](https://developer.mozilla.org/docs/Web/API/MIDIOutput).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MIDIOutput`).
-#[cfg_attr(rydshift, rydshift::host(interface = "MIDIOutput"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MIDIOutput"))]
 pub struct MidiOutput {
     pub(in crate::sys) parent: MidiPort,
 }
@@ -159,21 +159,21 @@ pub struct MidiOutput {
 impl std::ops::Deref for MidiOutput {
     type Target = MidiPort;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &MidiPort {
         &self.parent
     }
 }
 
 impl Clone for MidiOutput {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MidiOutput {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -183,14 +183,14 @@ impl PartialEq for MidiOutput {
 impl Eq for MidiOutput {}
 
 impl Handle for MidiOutput {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MidiOutput {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MIDIOutput"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MIDIOutput"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

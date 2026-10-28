@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.fetchLater`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.fetchLater`).
-    #[cfg_attr(rydshift, rydshift::host(method = "fetchLater", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fetchLater", throws))]
     pub fn fetch_later(
         &self,
         feature: crate::features::WindowFetchLater,
@@ -18,7 +18,7 @@ impl Window {
 
     /// `Window.fetchLater`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.fetchLater`).
-    #[cfg_attr(rydshift, rydshift::host(method = "fetchLater", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fetchLater", throws))]
     pub fn fetch_later_with_init(
         &self,
         feature: crate::features::WindowFetchLater,
@@ -31,7 +31,7 @@ impl Window {
 
     /// `Window.fetch`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fetch", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fetch", throws, promise))]
     pub fn fetch(&self, input: RequestInfo) -> Promised<Result<Response, JsError>> {
         let _ = input;
         match self.absent {}
@@ -39,7 +39,7 @@ impl Window {
 
     /// `Window.fetch`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fetch", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fetch", throws, promise))]
     pub fn fetch_with_init(
         &self,
         input: RequestInfo,
@@ -53,7 +53,7 @@ impl Window {
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.fetch`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fetch", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fetch", throws, promise))]
     pub fn fetch(&self, input: RequestInfo) -> Promised<Result<Response, JsError>> {
         let _ = input;
         match self.absent {}
@@ -61,7 +61,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.fetch`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fetch", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fetch", throws, promise))]
     pub fn fetch_with_init(
         &self,
         input: RequestInfo,
@@ -75,7 +75,7 @@ impl WorkerGlobalScope {
 impl Global {
     /// `Global.fetch`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fetch", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fetch", throws, promise))]
     pub fn fetch(&self, input: RequestInfo) -> Promised<Result<Response, JsError>> {
         let _ = input;
         match self.absent {}
@@ -83,7 +83,7 @@ impl Global {
 
     /// `Global.fetch`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fetch", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fetch", throws, promise))]
     pub fn fetch_with_init(
         &self,
         input: RequestInfo,
@@ -95,117 +95,117 @@ impl Global {
 }
 
 /// The dictionary `RequestInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RequestInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "method"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "method"))]
     pub method: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "headers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "headers"))]
     pub headers: Option<HeadersInit>,
-    #[cfg_attr(rydshift, rydshift::host(member = "body"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "body"))]
     pub body: Option<Option<BodyInit>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referrer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referrer"))]
     pub referrer: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referrerPolicy"))]
     pub referrer_policy: Option<ReferrerPolicy>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mode"))]
     pub mode: Option<RequestMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "credentials"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "credentials"))]
     pub credentials: Option<RequestCredentials>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cache"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cache"))]
     pub cache: Option<RequestCache>,
-    #[cfg_attr(rydshift, rydshift::host(member = "redirect"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "redirect"))]
     pub redirect: Option<RequestRedirect>,
-    #[cfg_attr(rydshift, rydshift::host(member = "integrity"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "integrity"))]
     pub integrity: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "keepalive"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "keepalive"))]
     pub keepalive: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<Option<AbortSignal>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "duplex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "duplex"))]
     pub duplex: Option<RequestDuplex>,
-    #[cfg_attr(rydshift, rydshift::host(member = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "priority"))]
     pub priority: Option<RequestPriority>,
-    #[cfg_attr(rydshift, rydshift::host(member = "window"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "window"))]
     pub window: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "targetAddressSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "targetAddressSpace"))]
     pub target_address_space: Option<IpAddressSpace>,
-    #[cfg_attr(rydshift, rydshift::host(member = "privateToken"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "privateToken"))]
     pub private_token: Option<PrivateToken>,
 }
 
 /// The enumeration `RequestDestination`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RequestDestination {
-    #[cfg_attr(rydshift, rydshift::host(value = ""))]
+    #[cfg_attr(rydshift, rydshift::web(value = ""))]
     Empty,
-    #[cfg_attr(rydshift, rydshift::host(value = "audio"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "audio"))]
     Audio,
-    #[cfg_attr(rydshift, rydshift::host(value = "audioworklet"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "audioworklet"))]
     Audioworklet,
-    #[cfg_attr(rydshift, rydshift::host(value = "document"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "document"))]
     Document,
-    #[cfg_attr(rydshift, rydshift::host(value = "embed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "embed"))]
     Embed,
-    #[cfg_attr(rydshift, rydshift::host(value = "font"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "font"))]
     Font,
-    #[cfg_attr(rydshift, rydshift::host(value = "frame"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "frame"))]
     Frame,
-    #[cfg_attr(rydshift, rydshift::host(value = "iframe"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "iframe"))]
     Iframe,
-    #[cfg_attr(rydshift, rydshift::host(value = "image"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "image"))]
     Image,
-    #[cfg_attr(rydshift, rydshift::host(value = "json"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "json"))]
     Json,
-    #[cfg_attr(rydshift, rydshift::host(value = "manifest"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "manifest"))]
     Manifest,
-    #[cfg_attr(rydshift, rydshift::host(value = "object"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "object"))]
     Object,
-    #[cfg_attr(rydshift, rydshift::host(value = "paintworklet"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "paintworklet"))]
     Paintworklet,
-    #[cfg_attr(rydshift, rydshift::host(value = "report"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "report"))]
     Report,
-    #[cfg_attr(rydshift, rydshift::host(value = "script"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "script"))]
     Script,
-    #[cfg_attr(rydshift, rydshift::host(value = "sharedworker"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "sharedworker"))]
     Sharedworker,
-    #[cfg_attr(rydshift, rydshift::host(value = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "style"))]
     Style,
-    #[cfg_attr(rydshift, rydshift::host(value = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "text"))]
     Text,
-    #[cfg_attr(rydshift, rydshift::host(value = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "track"))]
     Track,
-    #[cfg_attr(rydshift, rydshift::host(value = "video"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "video"))]
     Video,
-    #[cfg_attr(rydshift, rydshift::host(value = "worker"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "worker"))]
     Worker,
-    #[cfg_attr(rydshift, rydshift::host(value = "xslt"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "xslt"))]
     Xslt,
 }
 
 /// The enumeration `RequestMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RequestMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "navigate"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "navigate"))]
     Navigate,
-    #[cfg_attr(rydshift, rydshift::host(value = "same-origin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "same-origin"))]
     SameOrigin,
-    #[cfg_attr(rydshift, rydshift::host(value = "no-cors"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "no-cors"))]
     NoCors,
-    #[cfg_attr(rydshift, rydshift::host(value = "cors"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "cors"))]
     Cors,
 }
 
 /// The enumeration `RequestCredentials`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RequestCredentials {
-    #[cfg_attr(rydshift, rydshift::host(value = "omit"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "omit"))]
     Omit,
-    #[cfg_attr(rydshift, rydshift::host(value = "same-origin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "same-origin"))]
     SameOrigin,
-    #[cfg_attr(rydshift, rydshift::host(value = "include"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "include"))]
     Include,
 }

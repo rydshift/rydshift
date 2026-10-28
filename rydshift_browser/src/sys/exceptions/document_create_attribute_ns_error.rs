@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// What `DocumentCreateAttributeNs` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentCreateAttributeNsError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
     InvalidCharacter(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NamespaceError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NamespaceError"))]
     Namespace(DomException),
 }
 
@@ -22,11 +22,11 @@ impl From<DocumentCreateAttributeNsError> for crate::Error {
 }
 
 /// What `DocumentSetBody` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentSetBodyError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -40,11 +40,11 @@ impl From<DocumentSetBodyError> for crate::Error {
 }
 
 /// What `DocumentPrepend` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentPrependError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -58,11 +58,11 @@ impl From<DocumentPrependError> for crate::Error {
 }
 
 /// What `DocumentAppend` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentAppendError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -76,11 +76,11 @@ impl From<DocumentAppendError> for crate::Error {
 }
 
 /// What `DocumentReplaceChildren` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentReplaceChildrenError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -94,11 +94,11 @@ impl From<DocumentReplaceChildrenError> for crate::Error {
 }
 
 /// What `DocumentMoveBefore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentMoveBeforeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -112,17 +112,17 @@ impl From<DocumentMoveBeforeError> for crate::Error {
 }
 
 /// What `DomImplementationCreateDocument` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DomImplementationCreateDocumentError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
     InvalidCharacter(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NamespaceError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NamespaceError"))]
     Namespace(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -143,11 +143,11 @@ impl From<DomImplementationCreateDocumentError> for crate::Error {
 }
 
 /// What `DomImplementationCreateHtmlDocument` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DomImplementationCreateHtmlDocumentError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -163,11 +163,11 @@ impl From<DomImplementationCreateHtmlDocumentError> for crate::Error {
 }
 
 /// What `DocumentTypeBefore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentTypeBeforeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -181,11 +181,11 @@ impl From<DocumentTypeBeforeError> for crate::Error {
 }
 
 /// What `DocumentTypeAfter` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentTypeAfterError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 

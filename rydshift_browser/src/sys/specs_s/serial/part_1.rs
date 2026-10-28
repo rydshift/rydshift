@@ -6,14 +6,14 @@
 impl SerialPort {
     /// `SerialPort.onconnect`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.connect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onconnect"))]
     pub fn onconnect(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SerialPort.onconnect`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.connect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onconnect"))]
     pub fn set_onconnect(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl SerialPort {
 
     /// `SerialPort.ondisconnect`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.disconnect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondisconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondisconnect"))]
     pub fn ondisconnect(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SerialPort.ondisconnect`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.disconnect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondisconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondisconnect"))]
     pub fn set_ondisconnect(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,7 +36,7 @@ impl SerialPort {
 
     /// `SerialPort.connected`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.connected`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "connected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "connected"))]
     pub fn connected(&self, feature: crate::features::SerialPortConnected) -> bool {
         let _ = feature;
         match self.absent {}
@@ -44,28 +44,28 @@ impl SerialPort {
 
     /// `SerialPort.readable`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.readable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable", throws))]
     pub fn readable(&self) -> Result<Option<ReadableStream>, SerialPortReadableError> {
         match self.absent {}
     }
 
     /// `SerialPort.writable`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.writable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writable", throws))]
     pub fn writable(&self) -> Result<Option<WritableStream>, JsError> {
         match self.absent {}
     }
 
     /// `SerialPort.getInfo`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.getInfo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getInfo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getInfo"))]
     pub fn get_info(&self) -> SerialPortInfo {
         match self.absent {}
     }
 
     /// `SerialPort.open`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.open`).
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws, promise))]
     pub fn open(&self, options: &SerialOptions) -> Promised<Result<(), JsError>> {
         let _ = options;
         match self.absent {}
@@ -73,7 +73,7 @@ impl SerialPort {
 
     /// `SerialPort.setSignals`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.setSignals`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setSignals", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setSignals", throws, promise))]
     pub fn set_signals(&self) -> Promised<Result<(), SerialPortSetSignalsError>> {
         match self.absent {}
     }
@@ -82,7 +82,7 @@ impl SerialPort {
 impl SerialPort {
     /// `SerialPort.setSignals`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.setSignals`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setSignals", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setSignals", throws, promise))]
     pub fn set_signals_with_signals(
         &self,
         signals: &SerialOutputSignals,
@@ -93,21 +93,21 @@ impl SerialPort {
 
     /// `SerialPort.getSignals`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.getSignals`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getSignals", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSignals", throws, promise))]
     pub fn get_signals(&self) -> Promised<Result<SerialInputSignals, JsError>> {
         match self.absent {}
     }
 
     /// `SerialPort.close`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws, promise))]
     pub fn close(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `SerialPort.forget`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort.forget`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forget", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "forget", throws, promise))]
     pub fn forget(
         &self,
         feature: crate::features::SerialPortForget,
@@ -118,53 +118,53 @@ impl SerialPort {
 }
 
 /// The dictionary `SerialPortRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SerialPortRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "filters"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "filters"))]
     pub filters: Option<Vec<SerialPortFilter>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "allowedBluetoothServiceClassIds"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "allowedBluetoothServiceClassIds"))]
     pub allowed_bluetooth_service_class_ids: Option<Vec<BluetoothServiceUuid>>,
 }
 
 /// The dictionary `SerialPortInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SerialPortInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "usbVendorId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usbVendorId"))]
     pub usb_vendor_id: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usbProductId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usbProductId"))]
     pub usb_product_id: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "bluetoothServiceClassId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bluetoothServiceClassId"))]
     pub bluetooth_service_class_id: Option<BluetoothServiceUuid>,
 }
 
 /// The dictionary `SerialOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct SerialOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "baudRate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "baudRate"))]
     pub baud_rate: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "dataBits"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "dataBits"))]
     pub data_bits: Option<u8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stopBits"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stopBits"))]
     pub stop_bits: Option<u8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "parity"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "parity"))]
     pub parity: Option<ParityType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "bufferSize"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bufferSize"))]
     pub buffer_size: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "flowControl"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "flowControl"))]
     pub flow_control: Option<FlowControlType>,
 }
 
 /// The dictionary `SerialOutputSignals`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SerialOutputSignals {
-    #[cfg_attr(rydshift, rydshift::host(member = "dataTerminalReady"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "dataTerminalReady"))]
     pub data_terminal_ready: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requestToSend"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestToSend"))]
     pub request_to_send: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "break"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "break"))]
     pub break_: Option<bool>,
 }

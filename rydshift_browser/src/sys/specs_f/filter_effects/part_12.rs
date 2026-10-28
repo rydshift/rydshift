@@ -6,63 +6,63 @@
 impl SvgfeMorphologyElement {
     /// `SVGFEMorphologyElement.in1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in1"))]
     pub fn in_1(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFEMorphologyElement.operator`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "operator"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "operator"))]
     pub fn operator(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGFEMorphologyElement.radiusX`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "radiusX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "radiusX"))]
     pub fn radius_x(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEMorphologyElement.radiusY`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "radiusY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "radiusY"))]
     pub fn radius_y(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEMorphologyElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEMorphologyElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEMorphologyElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEMorphologyElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEMorphologyElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl SvgfeMorphologyElement {
 
 /// `SVGFEOffsetElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEOffsetElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEOffsetElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEOffsetElement"))]
 pub struct SvgfeOffsetElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -89,21 +89,21 @@ pub struct SvgfeOffsetElement {
 impl std::ops::Deref for SvgfeOffsetElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeOffsetElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeOffsetElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -113,14 +113,14 @@ impl PartialEq for SvgfeOffsetElement {
 impl Eq for SvgfeOffsetElement {}
 
 impl Handle for SvgfeOffsetElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeOffsetElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEOffsetElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEOffsetElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -129,56 +129,56 @@ impl Interface for SvgfeOffsetElement {
 impl SvgfeOffsetElement {
     /// `SVGFEOffsetElement.in1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in1"))]
     pub fn in_1(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFEOffsetElement.dx`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dx"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dx"))]
     pub fn dx(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEOffsetElement.dy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dy"))]
     pub fn dy(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEOffsetElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEOffsetElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEOffsetElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEOffsetElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEOffsetElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }

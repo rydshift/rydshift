@@ -8,7 +8,7 @@ impl LanguageDetector {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.create_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "LanguageDetector.create", throws, promise)
+        rydshift::web(static_method = "LanguageDetector.create", throws, promise)
     )]
     pub fn create(
         scope: &Window,
@@ -22,7 +22,7 @@ impl LanguageDetector {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.create_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "LanguageDetector.create", throws, promise)
+        rydshift::web(static_method = "LanguageDetector.create", throws, promise)
     )]
     pub fn create_with_options(
         scope: &Window,
@@ -37,7 +37,7 @@ impl LanguageDetector {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.availability_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "LanguageDetector.availability", throws, promise)
+        rydshift::web(static_method = "LanguageDetector.availability", throws, promise)
     )]
     pub fn availability(
         scope: &Window,
@@ -51,7 +51,7 @@ impl LanguageDetector {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.availability_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "LanguageDetector.availability", throws, promise)
+        rydshift::web(static_method = "LanguageDetector.availability", throws, promise)
     )]
     pub fn availability_with_options(
         scope: &Window,
@@ -64,7 +64,7 @@ impl LanguageDetector {
 
     /// `LanguageDetector.detect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.detect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "detect", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "detect", throws, promise))]
     pub fn detect(&self, input: &str) -> Promised<Result<Vec<LanguageDetectionResult>, JsError>> {
         let _ = input;
         match self.absent {}
@@ -72,7 +72,7 @@ impl LanguageDetector {
 
     /// `LanguageDetector.detect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.detect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "detect", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "detect", throws, promise))]
     pub fn detect_with_options(
         &self,
         input: &str,
@@ -84,17 +84,14 @@ impl LanguageDetector {
 
     /// `LanguageDetector.expectedInputLanguages`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.expectedInputLanguages`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "expectedInputLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "expectedInputLanguages"))]
     pub fn expected_input_languages(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
     /// `LanguageDetector.measureInputUsage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.measureInputUsage`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "measureInputUsage", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "measureInputUsage", throws, promise))]
     pub fn measure_input_usage(&self, input: &str) -> Promised<Result<f64, JsError>> {
         let _ = input;
         match self.absent {}
@@ -102,10 +99,7 @@ impl LanguageDetector {
 
     /// `LanguageDetector.measureInputUsage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.measureInputUsage`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "measureInputUsage", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "measureInputUsage", throws, promise))]
     pub fn measure_input_usage_with_options(
         &self,
         input: &str,
@@ -117,78 +111,78 @@ impl LanguageDetector {
 
     /// `LanguageDetector.inputQuota`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.inputQuota`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inputQuota"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inputQuota"))]
     pub fn input_quota(&self) -> f64 {
         match self.absent {}
     }
 }
 
 /// The dictionary `TranslatorCreateOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct TranslatorCreateOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceLanguage"))]
     pub source_language: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "targetLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "targetLanguage"))]
     pub target_language: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "monitor"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "monitor"))]
     pub monitor: Option<JsFunction>,
 }
 
 /// The dictionary `TranslatorCreateCoreOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct TranslatorCreateCoreOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceLanguage"))]
     pub source_language: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "targetLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "targetLanguage"))]
     pub target_language: String,
 }
 
 /// The dictionary `TranslatorTranslateOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TranslatorTranslateOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }
 
 /// The dictionary `LanguageDetectorCreateOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageDetectorCreateOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedInputLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedInputLanguages"))]
     pub expected_input_languages: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "monitor"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "monitor"))]
     pub monitor: Option<JsFunction>,
 }
 
 /// The dictionary `LanguageDetectorCreateCoreOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageDetectorCreateCoreOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedInputLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedInputLanguages"))]
     pub expected_input_languages: Option<Vec<String>>,
 }
 
 /// The dictionary `LanguageDetectionResult`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageDetectionResult {
-    #[cfg_attr(rydshift, rydshift::host(member = "detectedLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "detectedLanguage"))]
     pub detected_language: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "confidence"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "confidence"))]
     pub confidence: Option<f64>,
 }
 
 /// The dictionary `LanguageDetectorDetectOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageDetectorDetectOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }

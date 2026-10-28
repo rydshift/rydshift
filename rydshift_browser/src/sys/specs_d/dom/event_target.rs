@@ -5,20 +5,20 @@
 
 /// `EventTarget`: [MDN](https://developer.mozilla.org/docs/Web/API/EventTarget).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "EventTarget"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EventTarget"))]
 pub struct EventTarget {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for EventTarget {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for EventTarget {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for EventTarget {
 impl Eq for EventTarget {}
 
 impl Handle for EventTarget {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for EventTarget {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "EventTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "EventTarget"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for EventTarget {
 impl EventTarget {
     /// `new EventTarget(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "EventTarget", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "EventTarget", throws))]
     pub fn new(scope: &Global) -> Result<EventTarget, JsError> {
         match scope.absent {}
     }
 
     /// `EventTarget.addEventListener`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addEventListener"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addEventListener"))]
     pub fn add_event_listener(&self, type_: &str, callback: Option<&JsFunction>) {
         let _ = (type_, callback);
         match self.absent {}
@@ -59,7 +59,7 @@ impl EventTarget {
 
     /// `EventTarget.addEventListener`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addEventListener"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addEventListener"))]
     pub fn add_event_listener_with_options(
         &self,
         type_: &str,
@@ -72,7 +72,7 @@ impl EventTarget {
 
     /// `EventTarget.removeEventListener`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeEventListener"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeEventListener"))]
     pub fn remove_event_listener(&self, type_: &str, callback: Option<&JsFunction>) {
         let _ = (type_, callback);
         match self.absent {}
@@ -80,7 +80,7 @@ impl EventTarget {
 
     /// `EventTarget.removeEventListener`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeEventListener"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeEventListener"))]
     pub fn remove_event_listener_with_options(
         &self,
         type_: &str,
@@ -93,7 +93,7 @@ impl EventTarget {
 
     /// `EventTarget.dispatchEvent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "dispatchEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "dispatchEvent", throws))]
     pub fn dispatch_event(&self, event: &Event) -> Result<bool, InvalidStateError> {
         let _ = event;
         match self.absent {}
@@ -102,20 +102,20 @@ impl EventTarget {
 
 /// `AbortController`: [MDN](https://developer.mozilla.org/docs/Web/API/AbortController).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AbortController"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AbortController"))]
 pub struct AbortController {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AbortController {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AbortController {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -125,14 +125,14 @@ impl PartialEq for AbortController {
 impl Eq for AbortController {}
 
 impl Handle for AbortController {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AbortController {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AbortController"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AbortController"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -141,28 +141,28 @@ impl Interface for AbortController {
 impl AbortController {
     /// `new AbortController(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "AbortController"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "AbortController"))]
     pub fn new(scope: &Global) -> AbortController {
         match scope.absent {}
     }
 
     /// `AbortController.signal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "signal"))]
     pub fn signal(&self) -> AbortSignal {
         match self.absent {}
     }
 
     /// `AbortController.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "abort"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort"))]
     pub fn abort(&self) {
         match self.absent {}
     }
 
     /// `AbortController.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "abort"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort"))]
     pub fn abort_with_reason(&self, reason: &JsValue) {
         let _ = reason;
         match self.absent {}
@@ -171,7 +171,7 @@ impl AbortController {
 
 /// `AbortSignal`: [MDN](https://developer.mozilla.org/docs/Web/API/AbortSignal).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AbortSignal"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AbortSignal"))]
 pub struct AbortSignal {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -179,21 +179,21 @@ pub struct AbortSignal {
 impl std::ops::Deref for AbortSignal {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for AbortSignal {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AbortSignal {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -203,14 +203,14 @@ impl PartialEq for AbortSignal {
 impl Eq for AbortSignal {}
 
 impl Handle for AbortSignal {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AbortSignal {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AbortSignal"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AbortSignal"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

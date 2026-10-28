@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `CSS.in`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.in_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssIn {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct CssIn {
 
 impl CssIn {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.in"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.in"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl CssIn {
 
 /// Proof that the scope has `CSS.pt`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.pt_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssPt {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct CssPt {
 
 impl CssPt {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.pt"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.pt"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl CssPt {
 
 /// Proof that the scope has `CSS.pc`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.pc_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssPc {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct CssPc {
 
 impl CssPc {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.pc"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.pc"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl CssPc {
 
 /// Proof that the scope has `CSS.px`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.px_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssPx {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct CssPx {
 
 impl CssPx {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.px"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.px"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl CssPx {
 
 /// Proof that the scope has `CSS.deg`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.deg_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssDeg {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct CssDeg {
 
 impl CssDeg {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.deg"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.deg"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl CssDeg {
 
 /// Proof that the scope has `CSS.grad`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.grad_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssGrad {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct CssGrad {
 
 impl CssGrad {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.grad"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.grad"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl CssGrad {
 
 /// Proof that the scope has `CSS.rad`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.rad_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssRad {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct CssRad {
 
 impl CssRad {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.rad"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.rad"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl CssRad {
 
 /// Proof that the scope has `CSS.turn`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.turn_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssTurn {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct CssTurn {
 
 impl CssTurn {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.turn"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.turn"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl CssTurn {
 
 /// Proof that the scope has `CSS.s`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.s_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssS {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct CssS {
 
 impl CssS {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.s"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.s"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl CssS {
 
 /// Proof that the scope has `CSS.ms`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.ms_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMs {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct CssMs {
 
 impl CssMs {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.ms"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.ms"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -165,7 +165,7 @@ impl CssMs {
 
 /// Proof that the scope has `CSS.Hz`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.Hz_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssHz {
     _detected: (),
@@ -173,7 +173,7 @@ pub struct CssHz {
 
 impl CssHz {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.Hz"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.Hz"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -181,7 +181,7 @@ impl CssHz {
 
 /// Proof that the scope has `CSS.kHz`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.kHz_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssKHz {
     _detected: (),
@@ -189,7 +189,7 @@ pub struct CssKHz {
 
 impl CssKHz {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "CSS.kHz"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "CSS.kHz"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

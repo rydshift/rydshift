@@ -19,7 +19,7 @@ impl MediaError {
 
 /// `AudioTrackList`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioTrackList).
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList`).
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioTrackList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioTrackList"))]
 pub struct AudioTrackList {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -27,21 +27,21 @@ pub struct AudioTrackList {
 impl std::ops::Deref for AudioTrackList {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for AudioTrackList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioTrackList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -51,14 +51,14 @@ impl PartialEq for AudioTrackList {
 impl Eq for AudioTrackList {}
 
 impl Handle for AudioTrackList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioTrackList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioTrackList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioTrackList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -67,14 +67,14 @@ impl Interface for AudioTrackList {
 impl AudioTrackList {
     /// `AudioTrackList.length`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `AudioTrackList.getTrackById`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList.getTrackById`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getTrackById"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTrackById"))]
     pub fn get_track_by_id(&self, id: &str) -> JsValue {
         let _ = id;
         match self.absent {}
@@ -82,14 +82,14 @@ impl AudioTrackList {
 
     /// `AudioTrackList.onchange`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onchange"))]
     pub fn onchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `AudioTrackList.onchange`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onchange"))]
     pub fn set_onchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -97,14 +97,14 @@ impl AudioTrackList {
 
     /// `AudioTrackList.onaddtrack`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList.addtrack_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onaddtrack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onaddtrack"))]
     pub fn onaddtrack(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `AudioTrackList.onaddtrack`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList.addtrack_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onaddtrack"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onaddtrack"))]
     pub fn set_onaddtrack(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -112,14 +112,14 @@ impl AudioTrackList {
 
     /// `AudioTrackList.onremovetrack`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList.removetrack_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onremovetrack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onremovetrack"))]
     pub fn onremovetrack(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `AudioTrackList.onremovetrack`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList.removetrack_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onremovetrack"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onremovetrack"))]
     pub fn set_onremovetrack(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -128,20 +128,20 @@ impl AudioTrackList {
 
 /// `AudioTrack`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioTrack).
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrack`).
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioTrack"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioTrack"))]
 pub struct AudioTrack {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AudioTrack {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioTrack {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -151,14 +151,14 @@ impl PartialEq for AudioTrack {
 impl Eq for AudioTrack {}
 
 impl Handle for AudioTrack {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioTrack {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioTrack"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

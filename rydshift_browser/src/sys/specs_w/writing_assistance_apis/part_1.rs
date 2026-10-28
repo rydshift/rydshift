@@ -6,45 +6,42 @@
 impl Summarizer {
     /// `Summarizer.format`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.format`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "format"))]
     pub fn format(&self) -> SummarizerFormat {
         match self.absent {}
     }
 
     /// `Summarizer.length`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> SummarizerLength {
         match self.absent {}
     }
 
     /// `Summarizer.expectedInputLanguages`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.expectedInputLanguages`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "expectedInputLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "expectedInputLanguages"))]
     pub fn expected_input_languages(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
     /// `Summarizer.expectedContextLanguages`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.expectedContextLanguages`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "expectedContextLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "expectedContextLanguages"))]
     pub fn expected_context_languages(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
     /// `Summarizer.outputLanguage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.outputLanguage`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "outputLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "outputLanguage"))]
     pub fn output_language(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Summarizer.measureInputUsage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.measureInputUsage`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "measureInputUsage", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "measureInputUsage", throws, promise))]
     pub fn measure_input_usage(&self, input: &str) -> Promised<Result<f64, JsError>> {
         let _ = input;
         match self.absent {}
@@ -52,10 +49,7 @@ impl Summarizer {
 
     /// `Summarizer.measureInputUsage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.measureInputUsage`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "measureInputUsage", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "measureInputUsage", throws, promise))]
     pub fn measure_input_usage_with_options(
         &self,
         input: &str,
@@ -67,14 +61,14 @@ impl Summarizer {
 
     /// `Summarizer.inputQuota`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.inputQuota`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inputQuota"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inputQuota"))]
     pub fn input_quota(&self) -> f64 {
         match self.absent {}
     }
 
     /// `Summarizer.destroy`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.destroy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "destroy"))]
     pub fn destroy(&self) {
         match self.absent {}
     }
@@ -82,7 +76,7 @@ impl Summarizer {
 
 /// `CreateMonitor`: [MDN](https://developer.mozilla.org/docs/Web/API/CreateMonitor).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CreateMonitor`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CreateMonitor"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CreateMonitor"))]
 pub struct CreateMonitor {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -90,21 +84,21 @@ pub struct CreateMonitor {
 impl std::ops::Deref for CreateMonitor {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for CreateMonitor {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CreateMonitor {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -114,14 +108,14 @@ impl PartialEq for CreateMonitor {
 impl Eq for CreateMonitor {}
 
 impl Handle for CreateMonitor {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CreateMonitor {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CreateMonitor"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CreateMonitor"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -130,14 +124,14 @@ impl Interface for CreateMonitor {
 impl CreateMonitor {
     /// `CreateMonitor.ondownloadprogress`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CreateMonitor.downloadprogress_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondownloadprogress"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondownloadprogress"))]
     pub fn ondownloadprogress(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `CreateMonitor.ondownloadprogress`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CreateMonitor.downloadprogress_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondownloadprogress"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondownloadprogress"))]
     pub fn set_ondownloadprogress(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -145,61 +139,61 @@ impl CreateMonitor {
 }
 
 /// The enumeration `Availability`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Availability {
-    #[cfg_attr(rydshift, rydshift::host(value = "unavailable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unavailable"))]
     Unavailable,
-    #[cfg_attr(rydshift, rydshift::host(value = "downloadable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "downloadable"))]
     Downloadable,
-    #[cfg_attr(rydshift, rydshift::host(value = "downloading"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "downloading"))]
     Downloading,
-    #[cfg_attr(rydshift, rydshift::host(value = "available"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "available"))]
     Available,
 }
 
 /// The dictionary `SummarizerCreateOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SummarizerCreateOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<SummarizerType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: Option<SummarizerFormat>,
-    #[cfg_attr(rydshift, rydshift::host(member = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "length"))]
     pub length: Option<SummarizerLength>,
-    #[cfg_attr(rydshift, rydshift::host(member = "preference"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "preference"))]
     pub preference: Option<PerformancePreference>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedInputLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedInputLanguages"))]
     pub expected_input_languages: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedContextLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedContextLanguages"))]
     pub expected_context_languages: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "outputLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "outputLanguage"))]
     pub output_language: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "monitor"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "monitor"))]
     pub monitor: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sharedContext"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sharedContext"))]
     pub shared_context: Option<String>,
 }
 
 /// The dictionary `SummarizerCreateCoreOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SummarizerCreateCoreOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<SummarizerType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: Option<SummarizerFormat>,
-    #[cfg_attr(rydshift, rydshift::host(member = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "length"))]
     pub length: Option<SummarizerLength>,
-    #[cfg_attr(rydshift, rydshift::host(member = "preference"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "preference"))]
     pub preference: Option<PerformancePreference>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedInputLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedInputLanguages"))]
     pub expected_input_languages: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedContextLanguages"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedContextLanguages"))]
     pub expected_context_languages: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "outputLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "outputLanguage"))]
     pub output_language: Option<String>,
 }

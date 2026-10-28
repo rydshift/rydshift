@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `ViewTransition.types`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransition.types`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ViewTransitionTypes {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct ViewTransitionTypes {
 
 impl ViewTransitionTypes {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "ViewTransition.types"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "ViewTransition.types"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl ViewTransitionTypes {
 
 /// Proof that the scope has `ViewTransition.transitionRoot`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ViewTransition.transitionRoot`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ViewTransitionTransitionRoot {
     _detected: (),
@@ -31,7 +31,7 @@ impl ViewTransitionTransitionRoot {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "ViewTransition.transitionRoot")
+        rydshift::web(detect_member = "ViewTransition.transitionRoot")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -40,7 +40,7 @@ impl ViewTransitionTransitionRoot {
 
 /// Proof that the scope has `ViewTransition.waitUntil`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ViewTransition.waitUntil`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ViewTransitionWaitUntil {
     _detected: (),
@@ -48,7 +48,7 @@ pub struct ViewTransitionWaitUntil {
 
 impl ViewTransitionWaitUntil {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "ViewTransition.waitUntil"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "ViewTransition.waitUntil"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -56,7 +56,7 @@ impl ViewTransitionWaitUntil {
 
 /// Proof that the scope has `ViewTransitionTypeSet`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransitionTypeSet`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ViewTransitionTypeSet {
     _detected: (),
@@ -64,7 +64,7 @@ pub struct ViewTransitionTypeSet {
 
 impl ViewTransitionTypeSet {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "ViewTransitionTypeSet"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "ViewTransitionTypeSet"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -72,7 +72,7 @@ impl ViewTransitionTypeSet {
 
 /// Proof that the scope has `CSSViewTransitionRule`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSViewTransitionRule`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssViewTransitionRule {
     _detected: (),
@@ -80,7 +80,7 @@ pub struct CssViewTransitionRule {
 
 impl CssViewTransitionRule {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSViewTransitionRule"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSViewTransitionRule"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -88,7 +88,7 @@ impl CssViewTransitionRule {
 
 /// Proof that the scope has `Viewport`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Viewport`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Viewport {
     _detected: (),
@@ -96,7 +96,7 @@ pub struct Viewport {
 
 impl Viewport {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Viewport"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "Viewport"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -104,7 +104,7 @@ impl Viewport {
 
 /// Proof that the scope has `CSSStyleSheet.rules`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.rules`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssStyleSheetRules {
     _detected: (),
@@ -112,7 +112,7 @@ pub struct CssStyleSheetRules {
 
 impl CssStyleSheetRules {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "CSSStyleSheet.rules"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "CSSStyleSheet.rules"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +120,7 @@ impl CssStyleSheetRules {
 
 /// Proof that the scope has `CSSStyleSheet.addRule`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.addRule`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssStyleSheetAddRule {
     _detected: (),
@@ -128,7 +128,7 @@ pub struct CssStyleSheetAddRule {
 
 impl CssStyleSheetAddRule {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "CSSStyleSheet.addRule"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "CSSStyleSheet.addRule"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +136,7 @@ impl CssStyleSheetAddRule {
 
 /// Proof that the scope has `CSSStyleSheet.removeRule`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.removeRule`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssStyleSheetRemoveRule {
     _detected: (),
@@ -144,7 +144,7 @@ pub struct CssStyleSheetRemoveRule {
 
 impl CssStyleSheetRemoveRule {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "CSSStyleSheet.removeRule"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "CSSStyleSheet.removeRule"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +152,7 @@ impl CssStyleSheetRemoveRule {
 
 /// Proof that the scope has `CSSStyleRule.styleMap`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSStyleRule.styleMap`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssStyleRuleStyleMap {
     _detected: (),
@@ -160,7 +160,7 @@ pub struct CssStyleRuleStyleMap {
 
 impl CssStyleRuleStyleMap {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "CSSStyleRule.styleMap"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "CSSStyleRule.styleMap"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -168,7 +168,7 @@ impl CssStyleRuleStyleMap {
 
 /// Proof that the scope has `CSSImportRule.supportsText`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSImportRule.supportsText`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssImportRuleSupportsText {
     _detected: (),
@@ -176,7 +176,7 @@ pub struct CssImportRuleSupportsText {
 
 impl CssImportRuleSupportsText {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "CSSImportRule.supportsText"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "CSSImportRule.supportsText"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

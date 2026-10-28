@@ -6,14 +6,14 @@
 impl ElementInternals {
     /// `ElementInternals.shadowRoot`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowRoot"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowRoot"))]
     pub fn shadow_root(&self) -> Option<ShadowRoot> {
         match self.absent {}
     }
 
     /// `ElementInternals.setFormValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setFormValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setFormValue", throws))]
     pub fn set_form_value(
         &self,
         value: Option<FileOrStringOrFormData>,
@@ -24,7 +24,7 @@ impl ElementInternals {
 
     /// `ElementInternals.setFormValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setFormValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setFormValue", throws))]
     pub fn set_form_value_with_state(
         &self,
         value: Option<FileOrStringOrFormData>,
@@ -36,21 +36,21 @@ impl ElementInternals {
 
     /// `ElementInternals.form`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "form"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "form"))]
     pub fn form(&self) -> Option<HtmlFormElement> {
         match self.absent {}
     }
 
     /// `ElementInternals.setValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setValidity", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setValidity", throws))]
     pub fn set_validity(&self) -> Result<(), ElementInternalsSetValidityError> {
         match self.absent {}
     }
 
     /// `ElementInternals.setValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setValidity", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setValidity", throws))]
     pub fn set_validity_with_flags(
         &self,
         flags: &ValidityStateFlags,
@@ -61,7 +61,7 @@ impl ElementInternals {
 
     /// `ElementInternals.setValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setValidity", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setValidity", throws))]
     pub fn set_validity_with_flags_and_message(
         &self,
         flags: &ValidityStateFlags,
@@ -73,7 +73,7 @@ impl ElementInternals {
 
     /// `ElementInternals.setValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setValidity", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setValidity", throws))]
     pub fn set_validity_with_flags_and_message_and_anchor(
         &self,
         flags: &ValidityStateFlags,
@@ -86,14 +86,14 @@ impl ElementInternals {
 
     /// `ElementInternals.willValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "willValidate"))]
     pub fn will_validate(&self) -> bool {
         match self.absent {}
     }
 
     /// `ElementInternals.validity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validity"))]
     pub fn validity(&self) -> ValidityState {
         match self.absent {}
     }
@@ -102,35 +102,35 @@ impl ElementInternals {
 impl ElementInternals {
     /// `ElementInternals.validationMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validationMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validationMessage", throws))]
     pub fn validation_message(&self) -> Result<String, NotSupportedError> {
         match self.absent {}
     }
 
     /// `ElementInternals.checkValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "checkValidity", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "checkValidity", throws))]
     pub fn check_validity(&self) -> Result<bool, NotSupportedError> {
         match self.absent {}
     }
 
     /// `ElementInternals.reportValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reportValidity", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reportValidity", throws))]
     pub fn report_validity(&self) -> Result<bool, NotSupportedError> {
         match self.absent {}
     }
 
     /// `ElementInternals.labels`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "labels"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "labels"))]
     pub fn labels(&self) -> NodeList {
         match self.absent {}
     }
 
     /// `ElementInternals.states`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.states`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "states"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "states"))]
     pub fn states(&self, feature: crate::features::ElementInternalsStates) -> CustomStateSet {
         let _ = feature;
         match self.absent {}
@@ -139,20 +139,20 @@ impl ElementInternals {
 
 /// `CustomStateSet`: [MDN](https://developer.mozilla.org/docs/Web/API/CustomStateSet).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CustomStateSet"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CustomStateSet"))]
 pub struct CustomStateSet {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CustomStateSet {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CustomStateSet {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -162,14 +162,14 @@ impl PartialEq for CustomStateSet {
 impl Eq for CustomStateSet {}
 
 impl Handle for CustomStateSet {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CustomStateSet {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CustomStateSet"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CustomStateSet"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

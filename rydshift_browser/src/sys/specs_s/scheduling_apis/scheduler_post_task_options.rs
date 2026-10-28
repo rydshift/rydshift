@@ -4,55 +4,55 @@
 // again; never edit it.
 
 /// The dictionary `SchedulerPostTaskOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SchedulerPostTaskOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "priority"))]
     pub priority: Option<TaskPriority>,
-    #[cfg_attr(rydshift, rydshift::host(member = "delay"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "delay"))]
     pub delay: Option<u64>,
 }
 
 /// The dictionary `TaskPriorityChangeEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct TaskPriorityChangeEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "previousPriority"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "previousPriority"))]
     pub previous_priority: TaskPriority,
 }
 
 /// The enumeration `TaskPriority`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum TaskPriority {
-    #[cfg_attr(rydshift, rydshift::host(value = "user-blocking"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "user-blocking"))]
     UserBlocking,
-    #[cfg_attr(rydshift, rydshift::host(value = "user-visible"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "user-visible"))]
     UserVisible,
-    #[cfg_attr(rydshift, rydshift::host(value = "background"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "background"))]
     Background,
 }
 
 /// The dictionary `TaskControllerInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TaskControllerInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "priority"))]
     pub priority: Option<TaskPriority>,
 }
 
 /// The dictionary `TaskSignalAnyInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TaskSignalAnyInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "priority"))]
     pub priority: Option<TaskPriorityOrTaskSignal>,
 }

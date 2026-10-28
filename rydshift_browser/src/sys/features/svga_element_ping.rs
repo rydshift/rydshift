@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `SVGAElement.ping`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SVGAElement.ping`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementPing {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct SvgaElementPing {
 
 impl SvgaElementPing {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.ping"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.ping"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl SvgaElementPing {
 
 /// Proof that the scope has `SVGAElement.rel`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.rel`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementRel {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct SvgaElementRel {
 
 impl SvgaElementRel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.rel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.rel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl SvgaElementRel {
 
 /// Proof that the scope has `SVGAElement.relList`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.relList`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementRelList {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct SvgaElementRelList {
 
 impl SvgaElementRelList {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.relList"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.relList"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl SvgaElementRelList {
 
 /// Proof that the scope has `SVGAElement.referrerPolicy`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SVGAElement.referrerPolicy`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementReferrerPolicy {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct SvgaElementReferrerPolicy {
 
 impl SvgaElementReferrerPolicy {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.referrerPolicy"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl SvgaElementReferrerPolicy {
 
 /// Proof that the scope has `SVGAElement.origin`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.origin`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementOrigin {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct SvgaElementOrigin {
 
 impl SvgaElementOrigin {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.origin"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.origin"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl SvgaElementOrigin {
 
 /// Proof that the scope has `SVGAElement.protocol`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.protocol`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementProtocol {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct SvgaElementProtocol {
 
 impl SvgaElementProtocol {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.protocol"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl SvgaElementProtocol {
 
 /// Proof that the scope has `SVGAElement.username`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.username`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementUsername {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct SvgaElementUsername {
 
 impl SvgaElementUsername {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.username"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.username"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl SvgaElementUsername {
 
 /// Proof that the scope has `SVGAElement.password`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.password`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementPassword {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct SvgaElementPassword {
 
 impl SvgaElementPassword {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.password"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.password"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl SvgaElementPassword {
 
 /// Proof that the scope has `SVGAElement.host`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.host`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementHost {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct SvgaElementHost {
 
 impl SvgaElementHost {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.host"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.host"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl SvgaElementHost {
 
 /// Proof that the scope has `SVGAElement.hostname`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.hostname`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementHostname {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct SvgaElementHostname {
 
 impl SvgaElementHostname {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.hostname"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.hostname"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -165,7 +165,7 @@ impl SvgaElementHostname {
 
 /// Proof that the scope has `SVGAElement.port`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.port`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementPort {
     _detected: (),
@@ -173,7 +173,7 @@ pub struct SvgaElementPort {
 
 impl SvgaElementPort {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.port"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.port"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -181,7 +181,7 @@ impl SvgaElementPort {
 
 /// Proof that the scope has `SVGAElement.pathname`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.pathname`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementPathname {
     _detected: (),
@@ -189,7 +189,7 @@ pub struct SvgaElementPathname {
 
 impl SvgaElementPathname {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.pathname"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.pathname"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

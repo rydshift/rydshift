@@ -3,7 +3,7 @@
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId, LocalModId};
 use rustc_middle::ty::{Ty as RustTy, TypingEnv, Unnormalized};
-use rydshift_ir::host::{HostOperation, RuntimeOperation};
+use rydshift_ir::host::web::{RuntimeOperation, WebOperation};
 use rydshift_ir::island::home::{Island, IslandParam};
 use rydshift_ir::item::{
     Code, Constant, ConstantKind, ConstantRead, Function, FunctionKind, Item, TypeAlias,
@@ -284,7 +284,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
         || matches!(
             resolver.host_item(def_id.to_def_id()),
             Some(HostItem::Binding(binding))
-                if matches!(binding.operation, HostOperation::Runtime(RuntimeOperation::SpawnWorker))
+                if matches!(binding.operation, WebOperation::Runtime(RuntimeOperation::SpawnWorker))
         )
     {
         return None;

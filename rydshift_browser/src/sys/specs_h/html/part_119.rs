@@ -6,14 +6,14 @@
 impl CustomElementRegistry {
     /// `new CustomElementRegistry(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CustomElementRegistry.CustomElementRegistry`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CustomElementRegistry"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CustomElementRegistry"))]
     pub fn new(scope: &Window) -> CustomElementRegistry {
         match scope.absent {}
     }
 
     /// `CustomElementRegistry.define`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "define", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "define", throws))]
     pub fn define(
         &self,
         name: &str,
@@ -25,7 +25,7 @@ impl CustomElementRegistry {
 
     /// `CustomElementRegistry.define`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "define", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "define", throws))]
     pub fn define_with_options(
         &self,
         name: &str,
@@ -38,7 +38,7 @@ impl CustomElementRegistry {
 
     /// `CustomElementRegistry.get`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CustomElementRegistry.get`).
-    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get"))]
     pub fn get(&self, feature: crate::features::CustomElementRegistryGet, name: &str) -> JsValue {
         let _ = (feature, name);
         match self.absent {}
@@ -46,7 +46,7 @@ impl CustomElementRegistry {
 
     /// `CustomElementRegistry.getName`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CustomElementRegistry.getName`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getName"))]
     pub fn get_name(
         &self,
         feature: crate::features::CustomElementRegistryGetName,
@@ -58,7 +58,7 @@ impl CustomElementRegistry {
 
     /// `CustomElementRegistry.whenDefined`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "whenDefined", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "whenDefined", throws, promise))]
     pub fn when_defined(&self, name: &str) -> Promised<Result<JsValue, JsError>> {
         let _ = name;
         match self.absent {}
@@ -66,7 +66,7 @@ impl CustomElementRegistry {
 
     /// `CustomElementRegistry.upgrade`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "upgrade"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "upgrade"))]
     pub fn upgrade(&self, root: &Node) {
         let _ = root;
         match self.absent {}
@@ -74,7 +74,7 @@ impl CustomElementRegistry {
 
     /// `CustomElementRegistry.initialize`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CustomElementRegistry.initialize`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initialize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initialize", throws))]
     pub fn initialize(
         &self,
         feature: crate::features::CustomElementRegistryInitialize,
@@ -87,20 +87,20 @@ impl CustomElementRegistry {
 
 /// `ElementInternals`: [MDN](https://developer.mozilla.org/docs/Web/API/ElementInternals).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ElementInternals"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ElementInternals"))]
 pub struct ElementInternals {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ElementInternals {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ElementInternals {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -110,14 +110,14 @@ impl PartialEq for ElementInternals {
 impl Eq for ElementInternals {}
 
 impl Handle for ElementInternals {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ElementInternals {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ElementInternals"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ElementInternals"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

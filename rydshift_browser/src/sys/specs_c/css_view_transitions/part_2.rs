@@ -6,7 +6,7 @@
 impl Element {
     /// `Element.startViewTransition`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.startViewTransition`).
-    #[cfg_attr(rydshift, rydshift::host(method = "startViewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "startViewTransition"))]
     pub fn start_view_transition(
         &self,
         feature: crate::features::ElementStartViewTransition,
@@ -17,7 +17,7 @@ impl Element {
 
     /// `Element.startViewTransition`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.startViewTransition`).
-    #[cfg_attr(rydshift, rydshift::host(method = "startViewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "startViewTransition"))]
     pub fn start_view_transition_with_callback_options(
         &self,
         feature: crate::features::ElementStartViewTransition,
@@ -29,7 +29,7 @@ impl Element {
 
     /// `Element.activeViewTransition`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.activeViewTransition`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "activeViewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "activeViewTransition"))]
     pub fn active_view_transition(
         &self,
         feature: crate::features::ElementActiveViewTransition,
@@ -40,11 +40,11 @@ impl Element {
 }
 
 /// The dictionary `StartViewTransitionOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct StartViewTransitionOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "update"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "update"))]
     pub update: Option<Option<JsFunction>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "types"))]
     pub types: Option<Option<Vec<String>>>,
 }

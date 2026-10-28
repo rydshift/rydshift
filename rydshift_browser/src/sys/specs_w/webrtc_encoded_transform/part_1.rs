@@ -6,7 +6,7 @@
 impl RtcEncodedAudioFrame {
     /// `new RTCEncodedAudioFrame(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCEncodedAudioFrame.RTCEncodedAudioFrame`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCEncodedAudioFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCEncodedAudioFrame"))]
     pub fn new(scope: &Global, original_frame: &RtcEncodedAudioFrame) -> RtcEncodedAudioFrame {
         let _ = original_frame;
         match scope.absent {}
@@ -14,7 +14,7 @@ impl RtcEncodedAudioFrame {
 
     /// `new RTCEncodedAudioFrame(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCEncodedAudioFrame.RTCEncodedAudioFrame`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCEncodedAudioFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCEncodedAudioFrame"))]
     pub fn new_with_options(
         scope: &Global,
         original_frame: &RtcEncodedAudioFrame,
@@ -26,14 +26,14 @@ impl RtcEncodedAudioFrame {
 
     /// `RTCEncodedAudioFrame.data`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> Vec<u8> {
         match self.absent {}
     }
 
     /// `RTCEncodedAudioFrame.data`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "data"))]
     pub fn set_data(&self, value: &JsValue) {
         let _ = value;
         match self.absent {}
@@ -41,7 +41,7 @@ impl RtcEncodedAudioFrame {
 
     /// `RTCEncodedAudioFrame.getMetadata`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getMetadata"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getMetadata"))]
     pub fn get_metadata(&self) -> RtcEncodedAudioFrameMetadata {
         match self.absent {}
     }
@@ -49,20 +49,20 @@ impl RtcEncodedAudioFrame {
 
 /// `RTCRtpScriptTransform`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCRtpScriptTransform).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransform`).
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCRtpScriptTransform"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCRtpScriptTransform"))]
 pub struct RtcRtpScriptTransform {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for RtcRtpScriptTransform {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcRtpScriptTransform {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -72,14 +72,14 @@ impl PartialEq for RtcRtpScriptTransform {
 impl Eq for RtcRtpScriptTransform {}
 
 impl Handle for RtcRtpScriptTransform {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcRtpScriptTransform {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCRtpScriptTransform"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCRtpScriptTransform"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -88,10 +88,7 @@ impl Interface for RtcRtpScriptTransform {
 impl RtcRtpScriptTransform {
     /// `new RTCRtpScriptTransform(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransform.RTCRtpScriptTransform`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(constructor = "RTCRtpScriptTransform", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCRtpScriptTransform", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::RtcRtpScriptTransform,
@@ -103,10 +100,7 @@ impl RtcRtpScriptTransform {
 
     /// `new RTCRtpScriptTransform(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransform.RTCRtpScriptTransform`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(constructor = "RTCRtpScriptTransform", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCRtpScriptTransform", throws))]
     pub fn new_with_options(
         scope: &Window,
         feature: crate::features::RtcRtpScriptTransform,
@@ -119,10 +113,7 @@ impl RtcRtpScriptTransform {
 
     /// `new RTCRtpScriptTransform(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransform.RTCRtpScriptTransform`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(constructor = "RTCRtpScriptTransform", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCRtpScriptTransform", throws))]
     pub fn new_with_options_and_transfer(
         scope: &Window,
         feature: crate::features::RtcRtpScriptTransform,
@@ -137,7 +128,7 @@ impl RtcRtpScriptTransform {
 
 /// `RTCRtpScriptTransformer`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCRtpScriptTransformer).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer`).
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCRtpScriptTransformer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCRtpScriptTransformer"))]
 pub struct RtcRtpScriptTransformer {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -145,21 +136,21 @@ pub struct RtcRtpScriptTransformer {
 impl std::ops::Deref for RtcRtpScriptTransformer {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for RtcRtpScriptTransformer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcRtpScriptTransformer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -169,14 +160,14 @@ impl PartialEq for RtcRtpScriptTransformer {
 impl Eq for RtcRtpScriptTransformer {}
 
 impl Handle for RtcRtpScriptTransformer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcRtpScriptTransformer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCRtpScriptTransformer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCRtpScriptTransformer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

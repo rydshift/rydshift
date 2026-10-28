@@ -5,7 +5,7 @@
 
 /// `HTMLTableCaptionElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLTableCaptionElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLTableCaptionElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLTableCaptionElement"))]
 pub struct HtmlTableCaptionElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlTableCaptionElement {
 impl std::ops::Deref for HtmlTableCaptionElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlTableCaptionElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlTableCaptionElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlTableCaptionElement {
 impl Eq for HtmlTableCaptionElement {}
 
 impl Handle for HtmlTableCaptionElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlTableCaptionElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLTableCaptionElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLTableCaptionElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlTableCaptionElement {
 impl HtmlTableCaptionElement {
     /// `HTMLTableCaptionElement.align`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCaptionElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "align"))]
     pub fn align(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableCaptionElement.align`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableCaptionElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -69,7 +69,7 @@ impl HtmlTableCaptionElement {
 
 /// `HTMLTableColElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLTableColElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLTableColElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLTableColElement"))]
 pub struct HtmlTableColElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -77,21 +77,21 @@ pub struct HtmlTableColElement {
 impl std::ops::Deref for HtmlTableColElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlTableColElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlTableColElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -101,14 +101,14 @@ impl PartialEq for HtmlTableColElement {
 impl Eq for HtmlTableColElement {}
 
 impl Handle for HtmlTableColElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlTableColElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLTableColElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLTableColElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

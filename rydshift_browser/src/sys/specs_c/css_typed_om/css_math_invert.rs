@@ -5,7 +5,7 @@
 
 /// `CSSMathInvert`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSMathInvert).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathInvert`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSMathInvert"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSMathInvert"))]
 pub struct CssMathInvert {
     pub(in crate::sys) parent: CssMathValue,
 }
@@ -13,21 +13,21 @@ pub struct CssMathInvert {
 impl std::ops::Deref for CssMathInvert {
     type Target = CssMathValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssMathValue {
         &self.parent
     }
 }
 
 impl Clone for CssMathInvert {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssMathInvert {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssMathInvert {
 impl Eq for CssMathInvert {}
 
 impl Handle for CssMathInvert {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssMathInvert {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSMathInvert"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSMathInvert"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for CssMathInvert {
 impl CssMathInvert {
     /// `new CSSMathInvert(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathInvert.CSSMathInvert`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMathInvert"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMathInvert"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssMathInvert,
@@ -65,7 +65,7 @@ impl CssMathInvert {
 
     /// `CSSMathInvert.value`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathInvert.value`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> CssNumericValue {
         match self.absent {}
     }
@@ -73,7 +73,7 @@ impl CssMathInvert {
 
 /// `CSSMathMin`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSMathMin).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathMin`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSMathMin"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSMathMin"))]
 pub struct CssMathMin {
     pub(in crate::sys) parent: CssMathValue,
 }
@@ -81,21 +81,21 @@ pub struct CssMathMin {
 impl std::ops::Deref for CssMathMin {
     type Target = CssMathValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssMathValue {
         &self.parent
     }
 }
 
 impl Clone for CssMathMin {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssMathMin {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -105,14 +105,14 @@ impl PartialEq for CssMathMin {
 impl Eq for CssMathMin {}
 
 impl Handle for CssMathMin {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssMathMin {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSMathMin"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSMathMin"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -121,7 +121,7 @@ impl Interface for CssMathMin {
 impl CssMathMin {
     /// `new CSSMathMin(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSMathMin.CSSMathMin`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMathMin"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMathMin"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssMathMin,
@@ -133,7 +133,7 @@ impl CssMathMin {
 
     /// `CSSMathMin.values`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathMin.values`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "values"))]
     pub fn values(&self) -> CssNumericArray {
         match self.absent {}
     }
@@ -141,7 +141,7 @@ impl CssMathMin {
 
 /// `CSSMathMax`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSMathMax).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathMax`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSMathMax"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSMathMax"))]
 pub struct CssMathMax {
     pub(in crate::sys) parent: CssMathValue,
 }
@@ -149,21 +149,21 @@ pub struct CssMathMax {
 impl std::ops::Deref for CssMathMax {
     type Target = CssMathValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssMathValue {
         &self.parent
     }
 }
 
 impl Clone for CssMathMax {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssMathMax {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -173,14 +173,14 @@ impl PartialEq for CssMathMax {
 impl Eq for CssMathMax {}
 
 impl Handle for CssMathMax {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssMathMax {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSMathMax"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSMathMax"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -189,7 +189,7 @@ impl Interface for CssMathMax {
 impl CssMathMax {
     /// `new CSSMathMax(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSMathMax.CSSMathMax`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMathMax"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMathMax"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssMathMax,
@@ -201,7 +201,7 @@ impl CssMathMax {
 
     /// `CSSMathMax.values`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathMax.values`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "values"))]
     pub fn values(&self) -> CssNumericArray {
         match self.absent {}
     }

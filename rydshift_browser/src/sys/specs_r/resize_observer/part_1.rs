@@ -6,35 +6,35 @@
 impl ResizeObserverSize {
     /// `ResizeObserverSize.inlineSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "inlineSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inlineSize"))]
     pub fn inline_size(&self) -> f64 {
         match self.absent {}
     }
 
     /// `ResizeObserverSize.blockSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "blockSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "blockSize"))]
     pub fn block_size(&self) -> f64 {
         match self.absent {}
     }
 }
 
 /// The dictionary `ResizeObserverOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ResizeObserverOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "box"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "box"))]
     pub box_: Option<ResizeObserverBoxOptions>,
 }
 
 /// The enumeration `ResizeObserverBoxOptions`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ResizeObserverBoxOptions {
-    #[cfg_attr(rydshift, rydshift::host(value = "border-box"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "border-box"))]
     BorderBox,
-    #[cfg_attr(rydshift, rydshift::host(value = "content-box"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "content-box"))]
     ContentBox,
-    #[cfg_attr(rydshift, rydshift::host(value = "device-pixel-content-box"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "device-pixel-content-box"))]
     DevicePixelContentBox,
 }

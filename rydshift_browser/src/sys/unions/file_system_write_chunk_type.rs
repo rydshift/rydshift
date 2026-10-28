@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// One of the platform's types the union `FileSystemWriteChunkType` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum FileSystemWriteChunkType {
     BufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     Blob(Blob),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     WriteParams(Box<WriteParams>),
 }
@@ -46,12 +46,12 @@ impl From<WriteParams> for FileSystemWriteChunkType {
 }
 
 /// One of the platform's types the union `StringOrUnrestrictedDoubleSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrUnrestrictedDoubleSequence {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     UnrestrictedDoubleSequence(Vec<f64>),
 }
 
@@ -74,10 +74,10 @@ impl From<Vec<f64>> for StringOrUnrestrictedDoubleSequence {
 }
 
 /// One of the platform's types the union `StringOrPerformanceMeasureOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrPerformanceMeasureOptions {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     PerformanceMeasureOptions(Box<PerformanceMeasureOptions>),
 }
@@ -101,12 +101,12 @@ impl From<PerformanceMeasureOptions> for StringOrPerformanceMeasureOptions {
 }
 
 /// One of the platform's types the union `HtmlCollectionOrElement` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum HtmlCollectionOrElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLCollection"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLCollection"))]
     HtmlCollection(HtmlCollection),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Element"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Element"))]
     Element(Element),
 }
 
@@ -123,12 +123,12 @@ impl From<Element> for HtmlCollectionOrElement {
 }
 
 /// One of the platform's types the union `RadioNodeListOrElement` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum RadioNodeListOrElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RadioNodeList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RadioNodeList"))]
     RadioNodeList(RadioNodeList),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Element"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Element"))]
     Element(Element),
 }
 
@@ -145,12 +145,12 @@ impl From<Element> for RadioNodeListOrElement {
 }
 
 /// One of the platform's types the union `HtmlOptionElementOrHtmlOptGroupElement` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum HtmlOptionElementOrHtmlOptGroupElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLOptionElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLOptionElement"))]
     HtmlOptionElement(HtmlOptionElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLOptGroupElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLOptGroupElement"))]
     HtmlOptGroupElement(HtmlOptGroupElement),
 }
 
@@ -167,12 +167,12 @@ impl From<HtmlOptGroupElement> for HtmlOptionElementOrHtmlOptGroupElement {
 }
 
 /// One of the platform's types the union `HtmlElementOrLong` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum HtmlElementOrLong {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLElement"))]
     HtmlElement(HtmlElement),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     Long(i32),
 }
 

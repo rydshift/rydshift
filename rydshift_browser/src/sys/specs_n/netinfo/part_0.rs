@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.connection`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.connection`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "connection", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "connection", throws))]
     pub fn connection(
         &self,
         feature: crate::features::NavigatorConnection,
@@ -19,7 +19,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.connection`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.connection`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "connection", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "connection", throws))]
     pub fn connection(
         &self,
         feature: crate::features::WorkerNavigatorConnection,
@@ -31,7 +31,7 @@ impl WorkerNavigator {
 
 /// `NetworkInformation`: [MDN](https://developer.mozilla.org/docs/Web/API/NetworkInformation).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NetworkInformation"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NetworkInformation"))]
 pub struct NetworkInformation {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -39,21 +39,21 @@ pub struct NetworkInformation {
 impl std::ops::Deref for NetworkInformation {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for NetworkInformation {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NetworkInformation {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -63,14 +63,14 @@ impl PartialEq for NetworkInformation {
 impl Eq for NetworkInformation {}
 
 impl Handle for NetworkInformation {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NetworkInformation {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NetworkInformation"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NetworkInformation"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -79,7 +79,7 @@ impl Interface for NetworkInformation {
 impl NetworkInformation {
     /// `NetworkInformation.type`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self, feature: crate::features::NetworkInformationType) -> ConnectionType {
         let _ = feature;
         match self.absent {}
@@ -87,14 +87,14 @@ impl NetworkInformation {
 
     /// `NetworkInformation.effectiveType`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation.effectiveType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "effectiveType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "effectiveType"))]
     pub fn effective_type(&self) -> EffectiveConnectionType {
         match self.absent {}
     }
 
     /// `NetworkInformation.downlinkMax`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation.downlinkMax`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "downlinkMax"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "downlinkMax"))]
     pub fn downlink_max(&self, feature: crate::features::NetworkInformationDownlinkMax) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -102,28 +102,28 @@ impl NetworkInformation {
 
     /// `NetworkInformation.downlink`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation.downlink`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "downlink"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "downlink"))]
     pub fn downlink(&self) -> f64 {
         match self.absent {}
     }
 
     /// `NetworkInformation.rtt`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation.rtt`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rtt"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rtt"))]
     pub fn rtt(&self) -> u64 {
         match self.absent {}
     }
 
     /// `NetworkInformation.onchange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onchange"))]
     pub fn onchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `NetworkInformation.onchange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onchange"))]
     pub fn set_onchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -131,39 +131,39 @@ impl NetworkInformation {
 }
 
 /// The enumeration `ConnectionType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ConnectionType {
-    #[cfg_attr(rydshift, rydshift::host(value = "bluetooth"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "bluetooth"))]
     Bluetooth,
-    #[cfg_attr(rydshift, rydshift::host(value = "cellular"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "cellular"))]
     Cellular,
-    #[cfg_attr(rydshift, rydshift::host(value = "ethernet"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ethernet"))]
     Ethernet,
-    #[cfg_attr(rydshift, rydshift::host(value = "mixed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "mixed"))]
     Mixed,
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
-    #[cfg_attr(rydshift, rydshift::host(value = "other"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "other"))]
     Other,
-    #[cfg_attr(rydshift, rydshift::host(value = "unknown"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unknown"))]
     Unknown,
-    #[cfg_attr(rydshift, rydshift::host(value = "wifi"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "wifi"))]
     Wifi,
-    #[cfg_attr(rydshift, rydshift::host(value = "wimax"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "wimax"))]
     Wimax,
 }
 
 /// The enumeration `EffectiveConnectionType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum EffectiveConnectionType {
-    #[cfg_attr(rydshift, rydshift::host(value = "2g"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "2g"))]
     Value2G,
-    #[cfg_attr(rydshift, rydshift::host(value = "3g"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "3g"))]
     Value3G,
-    #[cfg_attr(rydshift, rydshift::host(value = "4g"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "4g"))]
     Value4G,
-    #[cfg_attr(rydshift, rydshift::host(value = "slow-2g"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "slow-2g"))]
     Slow2G,
 }

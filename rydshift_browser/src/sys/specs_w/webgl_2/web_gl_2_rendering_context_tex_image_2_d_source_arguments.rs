@@ -4,7 +4,7 @@
 // again; never edit it.
 
 /// The arguments of `WebGl2RenderingContext::tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexImage2DSourceArguments {
     pub target: u32,
     pub level: i32,
@@ -15,7 +15,7 @@ pub struct WebGl2RenderingContextTexImage2DSourceArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexSubImage2DWidthHeightPixelsArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -29,7 +29,7 @@ pub struct WebGl2RenderingContextTexSubImage2DWidthHeightPixelsArguments<'a> {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexSubImage2DSourceArguments {
     pub target: u32,
     pub level: i32,
@@ -41,7 +41,7 @@ pub struct WebGl2RenderingContextTexSubImage2DSourceArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_g_lintptr`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexImage2DWidthHeightBorderPboOffsetArguments {
     pub target: u32,
     pub level: i32,
@@ -55,7 +55,7 @@ pub struct WebGl2RenderingContextTexImage2DWidthHeightBorderPboOffsetArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexImage2DWidthHeightBorderSourceArguments {
     pub target: u32,
     pub level: i32,
@@ -69,7 +69,7 @@ pub struct WebGl2RenderingContextTexImage2DWidthHeightBorderSourceArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view_and_unsigned_long_long`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexImage2DWidthHeightBorderSrcDataSrcOffsetArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -84,7 +84,7 @@ pub struct WebGl2RenderingContextTexImage2DWidthHeightBorderSrcDataSrcOffsetArgu
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_g_lintptr`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexSubImage2DWidthHeightPboOffsetArguments {
     pub target: u32,
     pub level: i32,
@@ -98,7 +98,7 @@ pub struct WebGl2RenderingContextTexSubImage2DWidthHeightPboOffsetArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_tex_image_source`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexSubImage2DWidthHeightSourceArguments {
     pub target: u32,
     pub level: i32,
@@ -112,7 +112,7 @@ pub struct WebGl2RenderingContextTexSubImage2DWidthHeightSourceArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view_and_unsigned_long_long`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexSubImage2DWidthHeightSrcDataSrcOffsetArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -127,7 +127,7 @@ pub struct WebGl2RenderingContextTexSubImage2DWidthHeightSrcDataSrcOffsetArgumen
 }
 
 /// The arguments of `WebGl2RenderingContext::compressed_tex_image_2_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lsizei_and_g_lintptr`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextCompressedTexImage2DImageSizeOffsetArguments {
     pub target: u32,
     pub level: i32,
@@ -140,7 +140,7 @@ pub struct WebGl2RenderingContextCompressedTexImage2DImageSizeOffsetArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::compressed_tex_image_2_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextCompressedTexImage2DSrcDataArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -152,7 +152,7 @@ pub struct WebGl2RenderingContextCompressedTexImage2DSrcDataArguments<'a> {
 }
 
 /// The arguments of `WebGl2RenderingContext::compressed_tex_image_2_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view_and_unsigned_long_long`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextCompressedTexImage2DSrcDataSrcOffsetArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -165,7 +165,7 @@ pub struct WebGl2RenderingContextCompressedTexImage2DSrcDataSrcOffsetArguments<'
 }
 
 /// The arguments of `WebGl2RenderingContext::compressed_tex_image_2_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view_and_unsigned_long_long_and_g_luint`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextCompressedTexImage2DSrcDataSrcOffsetSrcLengthOverrideArguments<'a>
 {
     pub target: u32,

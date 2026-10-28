@@ -6,7 +6,7 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.uniform2uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform2uiv"))]
     pub fn uniform_2_uiv_with_src_offset_and_src_length(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -20,7 +20,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform3uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform3uiv"))]
     pub fn uniform_3_uiv(&self, location: Option<&WebGlUniformLocation>, data: Uint32List) {
         let _ = (location, data);
         match self.absent {}
@@ -28,7 +28,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform3uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform3uiv"))]
     pub fn uniform_3_uiv_with_src_offset(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -41,7 +41,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform3uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform3uiv"))]
     pub fn uniform_3_uiv_with_src_offset_and_src_length(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -55,7 +55,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform4uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform4uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform4uiv"))]
     pub fn uniform_4_uiv(&self, location: Option<&WebGlUniformLocation>, data: Uint32List) {
         let _ = (location, data);
         match self.absent {}
@@ -63,7 +63,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform4uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform4uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform4uiv"))]
     pub fn uniform_4_uiv_with_src_offset(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -76,7 +76,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform4uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform4uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform4uiv"))]
     pub fn uniform_4_uiv_with_src_offset_and_src_length(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -90,7 +90,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniformMatrix3x2fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniformMatrix3x2fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniformMatrix3x2fv"))]
     pub fn uniform_matrix_3_x_2_fv(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -103,7 +103,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniformMatrix3x2fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniformMatrix3x2fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniformMatrix3x2fv"))]
     pub fn uniform_matrix_3_x_2_fv_with_src_offset(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -117,7 +117,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniformMatrix3x2fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniformMatrix3x2fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniformMatrix3x2fv"))]
     pub fn uniform_matrix_3_x_2_fv_with_src_offset_and_src_length(
         &self,
         location: Option<&WebGlUniformLocation>,

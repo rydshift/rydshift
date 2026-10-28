@@ -5,23 +5,20 @@
 
 /// `EXT_disjoint_timer_query_webgl2`: [MDN](https://developer.mozilla.org/docs/Web/API/EXT_disjoint_timer_query_webgl2).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.EXT_disjoint_timer_query_webgl2`).
-#[cfg_attr(
-    rydshift,
-    rydshift::host(interface = "EXT_disjoint_timer_query_webgl2")
-)]
+#[cfg_attr(rydshift, rydshift::web(interface = "EXT_disjoint_timer_query_webgl2"))]
 pub struct ExtDisjointTimerQueryWebgl2 {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ExtDisjointTimerQueryWebgl2 {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtDisjointTimerQueryWebgl2 {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -31,7 +28,7 @@ impl PartialEq for ExtDisjointTimerQueryWebgl2 {
 impl Eq for ExtDisjointTimerQueryWebgl2 {}
 
 impl Handle for ExtDisjointTimerQueryWebgl2 {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -40,7 +37,7 @@ impl Handle for ExtDisjointTimerQueryWebgl2 {
 impl ExtDisjointTimerQueryWebgl2 {
     /// `EXT_disjoint_timer_query_webgl2.queryCounterEXT`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EXT_disjoint_timer_query_webgl2.queryCounterEXT`).
-    #[cfg_attr(rydshift, rydshift::host(method = "queryCounterEXT"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queryCounterEXT"))]
     pub fn query_counter_ext(&self, query: &WebGlQuery, target: u32) {
         let _ = (query, target);
         match self.absent {}

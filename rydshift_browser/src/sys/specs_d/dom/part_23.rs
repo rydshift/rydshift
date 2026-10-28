@@ -6,63 +6,63 @@
 impl XPathResult {
     /// `XPathResult.resultType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "resultType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "resultType"))]
     pub fn result_type(&self) -> u16 {
         match self.absent {}
     }
 
     /// `XPathResult.numberValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "numberValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "numberValue", throws))]
     pub fn number_value(&self) -> Result<f64, JsError> {
         match self.absent {}
     }
 
     /// `XPathResult.stringValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "stringValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "stringValue", throws))]
     pub fn string_value(&self) -> Result<String, JsError> {
         match self.absent {}
     }
 
     /// `XPathResult.booleanValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "booleanValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "booleanValue", throws))]
     pub fn boolean_value(&self) -> Result<bool, JsError> {
         match self.absent {}
     }
 
     /// `XPathResult.singleNodeValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "singleNodeValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "singleNodeValue", throws))]
     pub fn single_node_value(&self) -> Result<Option<Node>, JsError> {
         match self.absent {}
     }
 
     /// `XPathResult.invalidIteratorState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "invalidIteratorState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "invalidIteratorState"))]
     pub fn invalid_iterator_state(&self) -> bool {
         match self.absent {}
     }
 
     /// `XPathResult.snapshotLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "snapshotLength", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "snapshotLength", throws))]
     pub fn snapshot_length(&self) -> Result<u32, JsError> {
         match self.absent {}
     }
 
     /// `XPathResult.iterateNext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "iterateNext", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "iterateNext", throws))]
     pub fn iterate_next(&self) -> Result<Option<Node>, JsError> {
         match self.absent {}
     }
 
     /// `XPathResult.snapshotItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "snapshotItem", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "snapshotItem", throws))]
     pub fn snapshot_item(&self, index: u32) -> Result<Option<Node>, JsError> {
         let _ = index;
         match self.absent {}
@@ -103,20 +103,20 @@ impl XPathResult {
 
 /// `XPathExpression`: [MDN](https://developer.mozilla.org/docs/Web/API/XPathExpression).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "XPathExpression"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XPathExpression"))]
 pub struct XPathExpression {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XPathExpression {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XPathExpression {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -126,14 +126,14 @@ impl PartialEq for XPathExpression {
 impl Eq for XPathExpression {}
 
 impl Handle for XPathExpression {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XPathExpression {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XPathExpression"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XPathExpression"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -142,7 +142,7 @@ impl Interface for XPathExpression {
 impl XPathExpression {
     /// `XPathExpression.evaluate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "evaluate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "evaluate", throws))]
     pub fn evaluate(&self, context_node: &Node) -> Result<XPathResult, JsError> {
         let _ = context_node;
         match self.absent {}
@@ -150,7 +150,7 @@ impl XPathExpression {
 
     /// `XPathExpression.evaluate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "evaluate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "evaluate", throws))]
     pub fn evaluate_with_type(
         &self,
         context_node: &Node,
@@ -162,7 +162,7 @@ impl XPathExpression {
 
     /// `XPathExpression.evaluate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "evaluate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "evaluate", throws))]
     pub fn evaluate_with_type_and_result(
         &self,
         context_node: &Node,
@@ -176,20 +176,20 @@ impl XPathExpression {
 
 /// `XPathEvaluator`: [MDN](https://developer.mozilla.org/docs/Web/API/XPathEvaluator).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "XPathEvaluator"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XPathEvaluator"))]
 pub struct XPathEvaluator {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XPathEvaluator {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XPathEvaluator {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -199,14 +199,14 @@ impl PartialEq for XPathEvaluator {
 impl Eq for XPathEvaluator {}
 
 impl Handle for XPathEvaluator {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XPathEvaluator {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XPathEvaluator"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XPathEvaluator"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

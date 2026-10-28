@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `HTMLBodyElement.onpageswap`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlBodyElementOnpageswap {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct HtmlBodyElementOnpageswap {
 
 impl HtmlBodyElementOnpageswap {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLBodyElement.onpageswap"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLBodyElement.onpageswap"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl HtmlBodyElementOnpageswap {
 
 /// Proof that the scope has `HTMLHRElement.color`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLHRElement.color`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlhrElementColor {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct HtmlhrElementColor {
 
 impl HtmlhrElementColor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLHRElement.color"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLHRElement.color"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl HtmlhrElementColor {
 
 /// Proof that the scope has `HTMLAnchorElement.ping`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLAnchorElement.ping`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlAnchorElementPing {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct HtmlAnchorElementPing {
 
 impl HtmlAnchorElementPing {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLAnchorElement.ping"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLAnchorElement.ping"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl HtmlAnchorElementPing {
 
 /// Proof that the scope has `HTMLAnchorElement.attributionSourceId`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLAnchorElement.attributionSourceId`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlAnchorElementAttributionSourceId {
     _detected: (),
@@ -63,7 +63,7 @@ impl HtmlAnchorElementAttributionSourceId {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLAnchorElement.attributionSourceId")
+        rydshift::web(detect_member = "HTMLAnchorElement.attributionSourceId")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -72,7 +72,7 @@ impl HtmlAnchorElementAttributionSourceId {
 
 /// Proof that the scope has `HTMLImageElement.fetchPriority`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.fetchPriority`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlImageElementFetchPriority {
     _detected: (),
@@ -82,7 +82,7 @@ impl HtmlImageElementFetchPriority {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLImageElement.fetchPriority")
+        rydshift::web(detect_member = "HTMLImageElement.fetchPriority")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -91,7 +91,7 @@ impl HtmlImageElementFetchPriority {
 
 /// Proof that the scope has `HTMLImageElement.name`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.name`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlImageElementName {
     _detected: (),
@@ -99,7 +99,7 @@ pub struct HtmlImageElementName {
 
 impl HtmlImageElementName {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.name"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLImageElement.name"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -107,7 +107,7 @@ impl HtmlImageElementName {
 
 /// Proof that the scope has `HTMLImageElement.lowsrc`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.lowsrc`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlImageElementLowsrc {
     _detected: (),
@@ -115,7 +115,7 @@ pub struct HtmlImageElementLowsrc {
 
 impl HtmlImageElementLowsrc {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.lowsrc"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLImageElement.lowsrc"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -123,7 +123,7 @@ impl HtmlImageElementLowsrc {
 
 /// Proof that the scope has `HTMLImageElement.align`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.align`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlImageElementAlign {
     _detected: (),
@@ -131,7 +131,7 @@ pub struct HtmlImageElementAlign {
 
 impl HtmlImageElementAlign {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.align"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLImageElement.align"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -139,7 +139,7 @@ impl HtmlImageElementAlign {
 
 /// Proof that the scope has `HTMLImageElement.hspace`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.hspace`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlImageElementHspace {
     _detected: (),
@@ -147,7 +147,7 @@ pub struct HtmlImageElementHspace {
 
 impl HtmlImageElementHspace {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.hspace"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLImageElement.hspace"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -155,7 +155,7 @@ impl HtmlImageElementHspace {
 
 /// Proof that the scope has `HTMLImageElement.vspace`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.vspace`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlImageElementVspace {
     _detected: (),
@@ -163,7 +163,7 @@ pub struct HtmlImageElementVspace {
 
 impl HtmlImageElementVspace {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.vspace"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLImageElement.vspace"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

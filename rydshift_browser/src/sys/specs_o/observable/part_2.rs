@@ -6,7 +6,7 @@
 impl Observable {
     /// `Observable.every`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.every`).
-    #[cfg_attr(rydshift, rydshift::host(method = "every", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "every", throws, promise))]
     pub fn every(&self, predicate: &JsFunction) -> Promised<Result<bool, JsError>> {
         let _ = predicate;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Observable {
 
     /// `Observable.every`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.every`).
-    #[cfg_attr(rydshift, rydshift::host(method = "every", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "every", throws, promise))]
     pub fn every_with_options(
         &self,
         predicate: &JsFunction,
@@ -26,14 +26,14 @@ impl Observable {
 
     /// `Observable.first`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.first`).
-    #[cfg_attr(rydshift, rydshift::host(method = "first", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "first", throws, promise))]
     pub fn first(&self) -> Promised<Result<JsValue, JsError>> {
         match self.absent {}
     }
 
     /// `Observable.first`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.first`).
-    #[cfg_attr(rydshift, rydshift::host(method = "first", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "first", throws, promise))]
     pub fn first_with_options(
         &self,
         options: &SubscribeOptions,
@@ -44,14 +44,14 @@ impl Observable {
 
     /// `Observable.last`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.last`).
-    #[cfg_attr(rydshift, rydshift::host(method = "last", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "last", throws, promise))]
     pub fn last(&self) -> Promised<Result<JsValue, JsError>> {
         match self.absent {}
     }
 
     /// `Observable.last`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.last`).
-    #[cfg_attr(rydshift, rydshift::host(method = "last", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "last", throws, promise))]
     pub fn last_with_options(
         &self,
         options: &SubscribeOptions,
@@ -62,7 +62,7 @@ impl Observable {
 
     /// `Observable.find`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.find`).
-    #[cfg_attr(rydshift, rydshift::host(method = "find", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "find", throws, promise))]
     pub fn find(&self, predicate: &JsFunction) -> Promised<Result<JsValue, JsError>> {
         let _ = predicate;
         match self.absent {}
@@ -70,7 +70,7 @@ impl Observable {
 
     /// `Observable.find`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.find`).
-    #[cfg_attr(rydshift, rydshift::host(method = "find", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "find", throws, promise))]
     pub fn find_with_options(
         &self,
         predicate: &JsFunction,
@@ -82,7 +82,7 @@ impl Observable {
 
     /// `Observable.some`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.some`).
-    #[cfg_attr(rydshift, rydshift::host(method = "some", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "some", throws, promise))]
     pub fn some(&self, predicate: &JsFunction) -> Promised<Result<bool, JsError>> {
         let _ = predicate;
         match self.absent {}
@@ -90,7 +90,7 @@ impl Observable {
 
     /// `Observable.some`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.some`).
-    #[cfg_attr(rydshift, rydshift::host(method = "some", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "some", throws, promise))]
     pub fn some_with_options(
         &self,
         predicate: &JsFunction,
@@ -104,7 +104,7 @@ impl Observable {
 impl Observable {
     /// `Observable.reduce`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.reduce`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reduce", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reduce", throws, promise))]
     pub fn reduce(&self, reducer: &JsFunction) -> Promised<Result<JsValue, JsError>> {
         let _ = reducer;
         match self.absent {}
@@ -112,7 +112,7 @@ impl Observable {
 
     /// `Observable.reduce`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.reduce`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reduce", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reduce", throws, promise))]
     pub fn reduce_with_initial_value(
         &self,
         reducer: &JsFunction,
@@ -124,7 +124,7 @@ impl Observable {
 
     /// `Observable.reduce`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable.reduce`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reduce", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reduce", throws, promise))]
     pub fn reduce_with_initial_value_and_options(
         &self,
         reducer: &JsFunction,
@@ -137,47 +137,47 @@ impl Observable {
 }
 
 /// The dictionary `ObservableEventListenerOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ObservableEventListenerOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "capture"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "capture"))]
     pub capture: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "passive"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "passive"))]
     pub passive: Option<bool>,
 }
 
 /// The dictionary `SubscriptionObserver`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SubscriptionObserver {
-    #[cfg_attr(rydshift, rydshift::host(member = "next"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "next"))]
     pub next: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "error"))]
     pub error: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "complete"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "complete"))]
     pub complete: Option<JsFunction>,
 }
 
 /// The dictionary `SubscribeOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SubscribeOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }
 
 /// The dictionary `ObservableInspector`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ObservableInspector {
-    #[cfg_attr(rydshift, rydshift::host(member = "next"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "next"))]
     pub next: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "error"))]
     pub error: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "complete"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "complete"))]
     pub complete: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "subscribe"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "subscribe"))]
     pub subscribe: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "abort"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "abort"))]
     pub abort: Option<JsFunction>,
 }

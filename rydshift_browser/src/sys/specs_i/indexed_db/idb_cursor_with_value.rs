@@ -5,7 +5,7 @@
 
 /// `IDBCursorWithValue`: [MDN](https://developer.mozilla.org/docs/Web/API/IDBCursorWithValue).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "IDBCursorWithValue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IDBCursorWithValue"))]
 pub struct IdbCursorWithValue {
     pub(in crate::sys) parent: IdbCursor,
 }
@@ -13,21 +13,21 @@ pub struct IdbCursorWithValue {
 impl std::ops::Deref for IdbCursorWithValue {
     type Target = IdbCursor;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &IdbCursor {
         &self.parent
     }
 }
 
 impl Clone for IdbCursorWithValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdbCursorWithValue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for IdbCursorWithValue {
 impl Eq for IdbCursorWithValue {}
 
 impl Handle for IdbCursorWithValue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdbCursorWithValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBCursorWithValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBCursorWithValue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for IdbCursorWithValue {
 impl IdbCursorWithValue {
     /// `IDBCursorWithValue.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value", throws))]
     pub fn value(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
@@ -61,7 +61,7 @@ impl IdbCursorWithValue {
 
 /// `IDBTransaction`: [MDN](https://developer.mozilla.org/docs/Web/API/IDBTransaction).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "IDBTransaction"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IDBTransaction"))]
 pub struct IdbTransaction {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -69,21 +69,21 @@ pub struct IdbTransaction {
 impl std::ops::Deref for IdbTransaction {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for IdbTransaction {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdbTransaction {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -93,14 +93,14 @@ impl PartialEq for IdbTransaction {
 impl Eq for IdbTransaction {}
 
 impl Handle for IdbTransaction {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdbTransaction {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBTransaction"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBTransaction"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -109,21 +109,21 @@ impl Interface for IdbTransaction {
 impl IdbTransaction {
     /// `IDBTransaction.objectStoreNames`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "objectStoreNames"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "objectStoreNames"))]
     pub fn object_store_names(&self) -> DomStringList {
         match self.absent {}
     }
 
     /// `IDBTransaction.mode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mode", throws))]
     pub fn mode(&self) -> Result<IdbTransactionMode, JsError> {
         match self.absent {}
     }
 
     /// `IDBTransaction.durability`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.IDBTransaction.durability`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "durability"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "durability"))]
     pub fn durability(
         &self,
         feature: crate::features::IdbTransactionDurability,
@@ -134,21 +134,21 @@ impl IdbTransaction {
 
     /// `IDBTransaction.db`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "db"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "db"))]
     pub fn db(&self) -> IdbDatabase {
         match self.absent {}
     }
 
     /// `IDBTransaction.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "error"))]
     pub fn error(&self) -> Option<DomException> {
         match self.absent {}
     }
 
     /// `IDBTransaction.objectStore`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "objectStore", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "objectStore", throws))]
     pub fn object_store(
         &self,
         name: &str,
@@ -159,28 +159,28 @@ impl IdbTransaction {
 
     /// `IDBTransaction.commit`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "commit", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "commit", throws))]
     pub fn commit(&self) -> Result<(), InvalidStateError> {
         match self.absent {}
     }
 
     /// `IDBTransaction.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "abort", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort", throws))]
     pub fn abort(&self) -> Result<(), InvalidStateError> {
         match self.absent {}
     }
 
     /// `IDBTransaction.onabort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onabort"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onabort"))]
     pub fn onabort(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `IDBTransaction.onabort`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onabort"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onabort"))]
     pub fn set_onabort(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

@@ -6,7 +6,7 @@
 impl HtmlBodyElement {
     /// `HTMLBodyElement.ongamepadconnected`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongamepadconnected"))]
     pub fn ongamepadconnected(
         &self,
         feature: crate::features::HtmlBodyElementOngamepadconnected,
@@ -17,7 +17,7 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.ongamepadconnected`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongamepadconnected"))]
     pub fn set_ongamepadconnected(
         &self,
         feature: crate::features::HtmlBodyElementOngamepadconnected,
@@ -29,7 +29,7 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.ongamepaddisconnected`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepaddisconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongamepaddisconnected"))]
     pub fn ongamepaddisconnected(
         &self,
         feature: crate::features::HtmlBodyElementOngamepaddisconnected,
@@ -40,7 +40,7 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.ongamepaddisconnected`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepaddisconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongamepaddisconnected"))]
     pub fn set_ongamepaddisconnected(
         &self,
         feature: crate::features::HtmlBodyElementOngamepaddisconnected,
@@ -54,7 +54,7 @@ impl HtmlBodyElement {
 impl Window {
     /// `Window.ongamepadconnected`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongamepadconnected"))]
     pub fn ongamepadconnected(
         &self,
         feature: crate::features::WindowOngamepadconnected,
@@ -65,7 +65,7 @@ impl Window {
 
     /// `Window.ongamepadconnected`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongamepadconnected"))]
     pub fn set_ongamepadconnected(
         &self,
         feature: crate::features::WindowOngamepadconnected,
@@ -77,7 +77,7 @@ impl Window {
 
     /// `Window.ongamepaddisconnected`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepaddisconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongamepaddisconnected"))]
     pub fn ongamepaddisconnected(
         &self,
         feature: crate::features::WindowOngamepaddisconnected,
@@ -88,7 +88,7 @@ impl Window {
 
     /// `Window.ongamepaddisconnected`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepaddisconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongamepaddisconnected"))]
     pub fn set_ongamepaddisconnected(
         &self,
         feature: crate::features::WindowOngamepaddisconnected,
@@ -102,7 +102,7 @@ impl Window {
 impl Navigator {
     /// `Navigator.getGamepads`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getGamepads", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getGamepads", throws))]
     pub fn get_gamepads(&self) -> Result<Vec<Option<Gamepad>>, SecurityError> {
         match self.absent {}
     }
@@ -111,7 +111,7 @@ impl Navigator {
 impl HtmlFrameSetElement {
     /// `HTMLFrameSetElement.ongamepadconnected`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongamepadconnected"))]
     pub fn ongamepadconnected(
         &self,
         feature: crate::features::HtmlFrameSetElementOngamepadconnected,
@@ -122,7 +122,7 @@ impl HtmlFrameSetElement {
 
     /// `HTMLFrameSetElement.ongamepadconnected`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongamepadconnected"))]
     pub fn set_ongamepadconnected(
         &self,
         feature: crate::features::HtmlFrameSetElementOngamepadconnected,
@@ -134,7 +134,7 @@ impl HtmlFrameSetElement {
 
     /// `HTMLFrameSetElement.ongamepaddisconnected`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongamepaddisconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongamepaddisconnected"))]
     pub fn ongamepaddisconnected(
         &self,
         feature: crate::features::HtmlFrameSetElementOngamepaddisconnected,
@@ -145,7 +145,7 @@ impl HtmlFrameSetElement {
 
     /// `HTMLFrameSetElement.ongamepaddisconnected`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongamepaddisconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongamepaddisconnected"))]
     pub fn set_ongamepaddisconnected(
         &self,
         feature: crate::features::HtmlFrameSetElementOngamepaddisconnected,
@@ -157,23 +157,23 @@ impl HtmlFrameSetElement {
 }
 
 /// The enumeration `GamepadMappingType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GamepadMappingType {
-    #[cfg_attr(rydshift, rydshift::host(value = ""))]
+    #[cfg_attr(rydshift, rydshift::web(value = ""))]
     Empty,
-    #[cfg_attr(rydshift, rydshift::host(value = "standard"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "standard"))]
     Standard,
-    #[cfg_attr(rydshift, rydshift::host(value = "xr-standard"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "xr-standard"))]
     XrStandard,
 }
 
 /// The enumeration `GamepadHapticEffectType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GamepadHapticEffectType {
-    #[cfg_attr(rydshift, rydshift::host(value = "dual-rumble"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "dual-rumble"))]
     DualRumble,
-    #[cfg_attr(rydshift, rydshift::host(value = "trigger-rumble"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "trigger-rumble"))]
     TriggerRumble,
 }

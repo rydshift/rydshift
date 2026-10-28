@@ -6,7 +6,7 @@
 impl Document {
     /// `Document.onpointerlockchange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pointerlockchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerlockchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerlockchange"))]
     pub fn onpointerlockchange(
         &self,
         feature: crate::features::DocumentOnpointerlockchange,
@@ -17,7 +17,7 @@ impl Document {
 
     /// `Document.onpointerlockchange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pointerlockchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerlockchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerlockchange"))]
     pub fn set_onpointerlockchange(
         &self,
         feature: crate::features::DocumentOnpointerlockchange,
@@ -29,7 +29,7 @@ impl Document {
 
     /// `Document.onpointerlockerror`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pointerlockerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerlockerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerlockerror"))]
     pub fn onpointerlockerror(
         &self,
         feature: crate::features::DocumentOnpointerlockerror,
@@ -40,7 +40,7 @@ impl Document {
 
     /// `Document.onpointerlockerror`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pointerlockerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerlockerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerlockerror"))]
     pub fn set_onpointerlockerror(
         &self,
         feature: crate::features::DocumentOnpointerlockerror,
@@ -52,7 +52,7 @@ impl Document {
 
     /// `Document.exitPointerLock`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.exitPointerLock`).
-    #[cfg_attr(rydshift, rydshift::host(method = "exitPointerLock"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "exitPointerLock"))]
     pub fn exit_pointer_lock(&self, feature: crate::features::DocumentExitPointerLock) {
         let _ = feature;
         match self.absent {}
@@ -60,7 +60,7 @@ impl Document {
 
     /// `Document.pointerLockElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.pointerLockElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pointerLockElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pointerLockElement"))]
     pub fn pointer_lock_element(
         &self,
         feature: crate::features::DocumentPointerLockElement,
@@ -73,7 +73,7 @@ impl Document {
 impl ShadowRoot {
     /// `ShadowRoot.pointerLockElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ShadowRoot.pointerLockElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pointerLockElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pointerLockElement"))]
     pub fn pointer_lock_element(
         &self,
         feature: crate::features::ShadowRootPointerLockElement,
@@ -88,7 +88,7 @@ impl Element {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.requestPointerLock`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "requestPointerLock", throws, promise)
+        rydshift::web(method = "requestPointerLock", throws, promise)
     )]
     pub fn request_pointer_lock(
         &self,
@@ -102,7 +102,7 @@ impl Element {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.requestPointerLock`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "requestPointerLock", throws, promise)
+        rydshift::web(method = "requestPointerLock", throws, promise)
     )]
     pub fn request_pointer_lock_with_options(
         &self,
@@ -117,7 +117,7 @@ impl Element {
 impl MouseEvent {
     /// `MouseEvent.movementX`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.movementX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "movementX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "movementX"))]
     pub fn movement_x(&self, feature: crate::features::MouseEventMovementX) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -125,7 +125,7 @@ impl MouseEvent {
 
     /// `MouseEvent.movementY`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.movementY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "movementY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "movementY"))]
     pub fn movement_y(&self, feature: crate::features::MouseEventMovementY) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -133,10 +133,10 @@ impl MouseEvent {
 }
 
 /// The dictionary `PointerLockOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PointerLockOptions {
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "unadjustedMovement"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unadjustedMovement"))]
     pub unadjusted_movement: Option<bool>,
 }

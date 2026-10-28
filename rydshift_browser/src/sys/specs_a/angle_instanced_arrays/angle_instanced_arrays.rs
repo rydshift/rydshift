@@ -5,20 +5,20 @@
 
 /// `ANGLE_instanced_arrays`: [MDN](https://developer.mozilla.org/docs/Web/API/ANGLE_instanced_arrays).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ANGLE_instanced_arrays"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ANGLE_instanced_arrays"))]
 pub struct AngleInstancedArrays {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AngleInstancedArrays {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AngleInstancedArrays {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for AngleInstancedArrays {
 impl Eq for AngleInstancedArrays {}
 
 impl Handle for AngleInstancedArrays {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -37,7 +37,7 @@ impl Handle for AngleInstancedArrays {
 impl AngleInstancedArrays {
     /// `ANGLE_instanced_arrays.drawArraysInstancedANGLE`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawArraysInstancedANGLE"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawArraysInstancedANGLE"))]
     pub fn draw_arrays_instanced_angle(&self, mode: u32, first: i32, count: i32, primcount: i32) {
         let _ = (mode, first, count, primcount);
         match self.absent {}
@@ -45,7 +45,7 @@ impl AngleInstancedArrays {
 
     /// `ANGLE_instanced_arrays.drawElementsInstancedANGLE`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawElementsInstancedANGLE"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawElementsInstancedANGLE"))]
     pub fn draw_elements_instanced_angle(
         &self,
         mode: u32,
@@ -60,7 +60,7 @@ impl AngleInstancedArrays {
 
     /// `ANGLE_instanced_arrays.vertexAttribDivisorANGLE`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttribDivisorANGLE"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "vertexAttribDivisorANGLE"))]
     pub fn vertex_attrib_divisor_angle(&self, index: u32, divisor: u32) {
         let _ = (index, divisor);
         match self.absent {}

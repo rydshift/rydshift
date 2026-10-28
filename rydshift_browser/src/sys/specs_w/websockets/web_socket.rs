@@ -5,7 +5,7 @@
 
 /// `WebSocket`: [MDN](https://developer.mozilla.org/docs/Web/API/WebSocket).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebSocket"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebSocket"))]
 pub struct WebSocket {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct WebSocket {
 impl std::ops::Deref for WebSocket {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for WebSocket {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebSocket {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for WebSocket {
 impl Eq for WebSocket {}
 
 impl Handle for WebSocket {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebSocket {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebSocket"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebSocket"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for WebSocket {
 impl WebSocket {
     /// `new WebSocket(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WebSocket", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WebSocket", throws))]
     pub fn new(scope: &Global, url: &str) -> Result<WebSocket, JsError> {
         let _ = url;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl WebSocket {
 
     /// `new WebSocket(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WebSocket", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WebSocket", throws))]
     pub fn new_with_protocols(
         scope: &Global,
         url: &str,
@@ -73,35 +73,35 @@ impl WebSocket {
 
     /// `WebSocket.url`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }
 
     /// `WebSocket.readyState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readyState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readyState"))]
     pub fn ready_state(&self) -> u16 {
         match self.absent {}
     }
 
     /// `WebSocket.bufferedAmount`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "bufferedAmount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bufferedAmount"))]
     pub fn buffered_amount(&self) -> u64 {
         match self.absent {}
     }
 
     /// `WebSocket.onopen`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onopen"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onopen"))]
     pub fn onopen(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `WebSocket.onopen`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onopen"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onopen"))]
     pub fn set_onopen(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -109,14 +109,14 @@ impl WebSocket {
 
     /// `WebSocket.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `WebSocket.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -124,7 +124,7 @@ impl WebSocket {
 
     /// `WebSocket.onclose`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclose"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onclose"))]
     pub fn onclose(&self) -> JsValue {
         match self.absent {}
     }
@@ -133,7 +133,7 @@ impl WebSocket {
 impl WebSocket {
     /// `WebSocket.onclose`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclose"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onclose"))]
     pub fn set_onclose(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -141,28 +141,28 @@ impl WebSocket {
 
     /// `WebSocket.extensions`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "extensions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "extensions"))]
     pub fn extensions(&self) -> String {
         match self.absent {}
     }
 
     /// `WebSocket.protocol`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "protocol"))]
     pub fn protocol(&self) -> String {
         match self.absent {}
     }
 
     /// `WebSocket.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close(&self) -> Result<(), WebSocketCloseError> {
         match self.absent {}
     }
 
     /// `WebSocket.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close_with_code(&self, code: u16) -> Result<(), WebSocketCloseError> {
         let _ = code;
         match self.absent {}
@@ -170,7 +170,7 @@ impl WebSocket {
 
     /// `WebSocket.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close_with_code_and_reason(
         &self,
         code: u16,
@@ -182,14 +182,14 @@ impl WebSocket {
 
     /// `WebSocket.onmessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessage"))]
     pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `WebSocket.onmessage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessage"))]
     pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -197,14 +197,14 @@ impl WebSocket {
 
     /// `WebSocket.binaryType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "binaryType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "binaryType"))]
     pub fn binary_type(&self) -> BinaryType {
         match self.absent {}
     }
 
     /// `WebSocket.binaryType`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "binaryType"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "binaryType"))]
     pub fn set_binary_type(&self, value: BinaryType) {
         let _ = value;
         match self.absent {}

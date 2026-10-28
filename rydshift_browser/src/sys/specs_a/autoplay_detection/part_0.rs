@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.getAutoplayPolicy`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.Navigator.getAutoplayPolicy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAutoplayPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAutoplayPolicy"))]
     pub fn get_autoplay_policy_with_autoplay_policy_media_type(
         &self,
         feature: crate::features::NavigatorGetAutoplayPolicy,
@@ -18,7 +18,7 @@ impl Navigator {
 
     /// `Navigator.getAutoplayPolicy`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.Navigator.getAutoplayPolicy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAutoplayPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAutoplayPolicy"))]
     pub fn get_autoplay_policy_with_html_media_element(
         &self,
         feature: crate::features::NavigatorGetAutoplayPolicy,
@@ -30,7 +30,7 @@ impl Navigator {
 
     /// `Navigator.getAutoplayPolicy`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.Navigator.getAutoplayPolicy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAutoplayPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAutoplayPolicy"))]
     pub fn get_autoplay_policy_with_audio_context(
         &self,
         feature: crate::features::NavigatorGetAutoplayPolicy,
@@ -42,23 +42,23 @@ impl Navigator {
 }
 
 /// The enumeration `AutoplayPolicy`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AutoplayPolicy {
-    #[cfg_attr(rydshift, rydshift::host(value = "allowed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "allowed"))]
     Allowed,
-    #[cfg_attr(rydshift, rydshift::host(value = "allowed-muted"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "allowed-muted"))]
     AllowedMuted,
-    #[cfg_attr(rydshift, rydshift::host(value = "disallowed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "disallowed"))]
     Disallowed,
 }
 
 /// The enumeration `AutoplayPolicyMediaType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AutoplayPolicyMediaType {
-    #[cfg_attr(rydshift, rydshift::host(value = "mediaelement"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "mediaelement"))]
     Mediaelement,
-    #[cfg_attr(rydshift, rydshift::host(value = "audiocontext"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "audiocontext"))]
     Audiocontext,
 }

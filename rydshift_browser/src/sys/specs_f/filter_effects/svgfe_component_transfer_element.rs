@@ -5,7 +5,7 @@
 
 /// `SVGFEComponentTransferElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEComponentTransferElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEComponentTransferElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEComponentTransferElement"))]
 pub struct SvgfeComponentTransferElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgfeComponentTransferElement {
 impl std::ops::Deref for SvgfeComponentTransferElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeComponentTransferElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeComponentTransferElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,17 +37,14 @@ impl PartialEq for SvgfeComponentTransferElement {
 impl Eq for SvgfeComponentTransferElement {}
 
 impl Handle for SvgfeComponentTransferElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeComponentTransferElement {
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(instance_of = "SVGFEComponentTransferElement")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEComponentTransferElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -56,42 +53,42 @@ impl Interface for SvgfeComponentTransferElement {
 impl SvgfeComponentTransferElement {
     /// `SVGFEComponentTransferElement.in1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in1"))]
     pub fn in_1(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFEComponentTransferElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEComponentTransferElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEComponentTransferElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEComponentTransferElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEComponentTransferElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -101,7 +98,7 @@ impl SvgfeComponentTransferElement {
 /// Baseline widely available.
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "SVGComponentTransferFunctionElement")
+    rydshift::web(interface = "SVGComponentTransferFunctionElement")
 )]
 pub struct SvgComponentTransferFunctionElement {
     pub(in crate::sys) parent: SvgElement,
@@ -110,21 +107,21 @@ pub struct SvgComponentTransferFunctionElement {
 impl std::ops::Deref for SvgComponentTransferFunctionElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgComponentTransferFunctionElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgComponentTransferFunctionElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -134,7 +131,7 @@ impl PartialEq for SvgComponentTransferFunctionElement {
 impl Eq for SvgComponentTransferFunctionElement {}
 
 impl Handle for SvgComponentTransferFunctionElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -143,7 +140,7 @@ impl Handle for SvgComponentTransferFunctionElement {
 impl Interface for SvgComponentTransferFunctionElement {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "SVGComponentTransferFunctionElement")
+        rydshift::web(instance_of = "SVGComponentTransferFunctionElement")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -153,49 +150,49 @@ impl Interface for SvgComponentTransferFunctionElement {
 impl SvgComponentTransferFunctionElement {
     /// `SVGComponentTransferFunctionElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGComponentTransferFunctionElement.tableValues`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "tableValues"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tableValues"))]
     pub fn table_values(&self) -> SvgAnimatedNumberList {
         match self.absent {}
     }
 
     /// `SVGComponentTransferFunctionElement.slope`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "slope"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "slope"))]
     pub fn slope(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGComponentTransferFunctionElement.intercept`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "intercept"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "intercept"))]
     pub fn intercept(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGComponentTransferFunctionElement.amplitude`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "amplitude"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "amplitude"))]
     pub fn amplitude(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGComponentTransferFunctionElement.exponent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "exponent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "exponent"))]
     pub fn exponent(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGComponentTransferFunctionElement.offset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "offset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "offset"))]
     pub fn offset(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }

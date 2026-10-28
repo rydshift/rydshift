@@ -6,14 +6,14 @@
 impl CssPositionTryDescriptors {
     /// `CSSPositionTryDescriptors.maxBlockSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.maxBlockSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxBlockSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxBlockSize"))]
     pub fn max_block_size(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.maxBlockSize`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.maxBlockSize`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "maxBlockSize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "maxBlockSize"))]
     pub fn set_max_block_size(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.inlineSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.inlineSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inlineSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inlineSize"))]
     pub fn inline_size(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.inlineSize`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.inlineSize`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "inlineSize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "inlineSize"))]
     pub fn set_inline_size(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.minInlineSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.minInlineSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "minInlineSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "minInlineSize"))]
     pub fn min_inline_size(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.minInlineSize`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.minInlineSize`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "minInlineSize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "minInlineSize"))]
     pub fn set_min_inline_size(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.maxInlineSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.maxInlineSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxInlineSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxInlineSize"))]
     pub fn max_inline_size(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.maxInlineSize`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.maxInlineSize`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "maxInlineSize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "maxInlineSize"))]
     pub fn set_max_inline_size(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.placeSelf`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.placeSelf`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "placeSelf"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "placeSelf"))]
     pub fn place_self(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.placeSelf`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.placeSelf`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "placeSelf"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "placeSelf"))]
     pub fn set_place_self(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl CssPositionTryDescriptors {
 impl CssPositionTryDescriptors {
     /// `CSSPositionTryDescriptors.alignSelf`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.alignSelf`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "alignSelf"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "alignSelf"))]
     pub fn align_self(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.alignSelf`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.alignSelf`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "alignSelf"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "alignSelf"))]
     pub fn set_align_self(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.justifySelf`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.justifySelf`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "justifySelf"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "justifySelf"))]
     pub fn justify_self(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.justifySelf`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.justifySelf`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "justifySelf"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "justifySelf"))]
     pub fn set_justify_self(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.positionAnchor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.positionAnchor`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "positionAnchor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "positionAnchor"))]
     pub fn position_anchor(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.positionAnchor`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.positionAnchor`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "positionAnchor"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "positionAnchor"))]
     pub fn set_position_anchor(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -128,7 +128,7 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.positionArea`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.positionArea`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "positionArea"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "positionArea"))]
     pub fn position_area(
         &self,
         feature: crate::features::CssPositionTryDescriptorsPositionArea,
@@ -139,7 +139,7 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.positionArea`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.positionArea`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "positionArea"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "positionArea"))]
     pub fn set_position_area(
         &self,
         feature: crate::features::CssPositionTryDescriptorsPositionArea,

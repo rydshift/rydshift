@@ -5,20 +5,20 @@
 
 /// `Viewport`: [MDN](https://developer.mozilla.org/docs/Web/API/Viewport).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Viewport`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Viewport"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Viewport"))]
 pub struct Viewport {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Viewport {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Viewport {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for Viewport {
 impl Eq for Viewport {}
 
 impl Handle for Viewport {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Viewport {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Viewport"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Viewport"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for Viewport {
 impl Viewport {
     /// `Viewport.segments`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Viewport.segments`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "segments"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "segments"))]
     pub fn segments(&self) -> Option<Vec<DomRect>> {
         match self.absent {}
     }
@@ -53,7 +53,7 @@ impl Viewport {
 impl Window {
     /// `Window.viewport`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.viewport`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "viewport"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "viewport"))]
     pub fn viewport(&self, feature: crate::features::WindowViewport) -> Viewport {
         let _ = feature;
         match self.absent {}

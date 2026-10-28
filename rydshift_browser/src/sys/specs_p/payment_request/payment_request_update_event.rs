@@ -5,7 +5,7 @@
 
 /// `PaymentRequestUpdateEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PaymentRequestUpdateEvent).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PaymentRequestUpdateEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PaymentRequestUpdateEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PaymentRequestUpdateEvent"))]
 pub struct PaymentRequestUpdateEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct PaymentRequestUpdateEvent {
 impl std::ops::Deref for PaymentRequestUpdateEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for PaymentRequestUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PaymentRequestUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for PaymentRequestUpdateEvent {
 impl Eq for PaymentRequestUpdateEvent {}
 
 impl Handle for PaymentRequestUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PaymentRequestUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PaymentRequestUpdateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PaymentRequestUpdateEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -55,7 +55,7 @@ impl PaymentRequestUpdateEvent {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PaymentRequestUpdateEvent.PaymentRequestUpdateEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "PaymentRequestUpdateEvent", throws)
+        rydshift::web(constructor = "PaymentRequestUpdateEvent", throws)
     )]
     pub fn new(
         scope: &Window,
@@ -70,7 +70,7 @@ impl PaymentRequestUpdateEvent {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PaymentRequestUpdateEvent.PaymentRequestUpdateEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "PaymentRequestUpdateEvent", throws)
+        rydshift::web(constructor = "PaymentRequestUpdateEvent", throws)
     )]
     pub fn new_with_event_init_dict(
         scope: &Window,
@@ -84,119 +84,119 @@ impl PaymentRequestUpdateEvent {
 }
 
 /// The dictionary `PaymentMethodData`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PaymentMethodData {
-    #[cfg_attr(rydshift, rydshift::host(member = "supportedMethods"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "supportedMethods"))]
     pub supported_methods: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: Option<JsValue>,
 }
 
 /// The dictionary `PaymentDetailsInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PaymentDetailsInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "displayItems"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "displayItems"))]
     pub display_items: Option<Vec<PaymentItem>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "shippingOptions"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shippingOptions"))]
     pub shipping_options: Option<Vec<PaymentShippingOption>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifiers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifiers"))]
     pub modifiers: Option<Vec<PaymentDetailsModifier>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "total"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "total"))]
     pub total: PaymentItem,
 }
 
 /// The dictionary `PaymentOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PaymentOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "requestPayerName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestPayerName"))]
     pub request_payer_name: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requestBillingAddress"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestBillingAddress"))]
     pub request_billing_address: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requestPayerEmail"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestPayerEmail"))]
     pub request_payer_email: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requestPayerPhone"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestPayerPhone"))]
     pub request_payer_phone: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requestShipping"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestShipping"))]
     pub request_shipping: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "shippingType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shippingType"))]
     pub shipping_type: Option<PaymentShippingType>,
 }
 
 /// The enumeration `PaymentShippingType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PaymentShippingType {
-    #[cfg_attr(rydshift, rydshift::host(value = "shipping"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "shipping"))]
     Shipping,
-    #[cfg_attr(rydshift, rydshift::host(value = "delivery"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "delivery"))]
     Delivery,
-    #[cfg_attr(rydshift, rydshift::host(value = "pickup"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "pickup"))]
     Pickup,
 }
 
 /// The enumeration `PaymentComplete`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PaymentComplete {
-    #[cfg_attr(rydshift, rydshift::host(value = "fail"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "fail"))]
     Fail,
-    #[cfg_attr(rydshift, rydshift::host(value = "success"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "success"))]
     Success,
-    #[cfg_attr(rydshift, rydshift::host(value = "unknown"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unknown"))]
     Unknown,
 }
 
 /// The dictionary `PaymentCompleteDetails`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PaymentCompleteDetails {
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: Option<JsValue>,
 }
 
 /// The dictionary `PaymentValidationErrors`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PaymentValidationErrors {
-    #[cfg_attr(rydshift, rydshift::host(member = "payer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "payer"))]
     pub payer: Option<PayerErrors>,
-    #[cfg_attr(rydshift, rydshift::host(member = "shippingAddress"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shippingAddress"))]
     pub shipping_address: Option<AddressErrors>,
-    #[cfg_attr(rydshift, rydshift::host(member = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "error"))]
     pub error: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "paymentMethod"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "paymentMethod"))]
     pub payment_method: Option<JsValue>,
 }
 
 /// The dictionary `PaymentMethodChangeEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PaymentMethodChangeEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "methodName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "methodName"))]
     pub method_name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "methodDetails"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "methodDetails"))]
     pub method_details: Option<JsValue>,
 }
 
 /// The dictionary `PaymentRequestUpdateEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PaymentRequestUpdateEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
 }

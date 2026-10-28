@@ -5,7 +5,7 @@
 
 /// `Accelerometer`: [MDN](https://developer.mozilla.org/docs/Web/API/Accelerometer).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Accelerometer`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Accelerometer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Accelerometer"))]
 pub struct Accelerometer {
     pub(in crate::sys) parent: Sensor,
 }
@@ -13,21 +13,21 @@ pub struct Accelerometer {
 impl std::ops::Deref for Accelerometer {
     type Target = Sensor;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Sensor {
         &self.parent
     }
 }
 
 impl Clone for Accelerometer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Accelerometer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for Accelerometer {
 impl Eq for Accelerometer {}
 
 impl Handle for Accelerometer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Accelerometer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Accelerometer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Accelerometer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for Accelerometer {
 impl Accelerometer {
     /// `new Accelerometer(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Accelerometer.Accelerometer`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Accelerometer"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Accelerometer"))]
     pub fn new(scope: &Window, feature: crate::features::Accelerometer) -> Accelerometer {
         let _ = feature;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl Accelerometer {
 
     /// `new Accelerometer(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Accelerometer.Accelerometer`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Accelerometer"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Accelerometer"))]
     pub fn new_with_options(
         scope: &Window,
         feature: crate::features::Accelerometer,
@@ -73,21 +73,21 @@ impl Accelerometer {
 
     /// `Accelerometer.x`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Accelerometer.x`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `Accelerometer.y`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Accelerometer.y`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `Accelerometer.z`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Accelerometer.z`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "z"))]
     pub fn z(&self) -> Option<f64> {
         match self.absent {}
     }
@@ -95,7 +95,7 @@ impl Accelerometer {
 
 /// `LinearAccelerationSensor`: [MDN](https://developer.mozilla.org/docs/Web/API/LinearAccelerationSensor).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.LinearAccelerationSensor`).
-#[cfg_attr(rydshift, rydshift::host(interface = "LinearAccelerationSensor"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "LinearAccelerationSensor"))]
 pub struct LinearAccelerationSensor {
     pub(in crate::sys) parent: Accelerometer,
 }
@@ -103,21 +103,21 @@ pub struct LinearAccelerationSensor {
 impl std::ops::Deref for LinearAccelerationSensor {
     type Target = Accelerometer;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Accelerometer {
         &self.parent
     }
 }
 
 impl Clone for LinearAccelerationSensor {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for LinearAccelerationSensor {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -127,14 +127,14 @@ impl PartialEq for LinearAccelerationSensor {
 impl Eq for LinearAccelerationSensor {}
 
 impl Handle for LinearAccelerationSensor {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for LinearAccelerationSensor {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "LinearAccelerationSensor"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "LinearAccelerationSensor"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -143,7 +143,7 @@ impl Interface for LinearAccelerationSensor {
 impl LinearAccelerationSensor {
     /// `new LinearAccelerationSensor(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LinearAccelerationSensor.LinearAccelerationSensor`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "LinearAccelerationSensor"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "LinearAccelerationSensor"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::LinearAccelerationSensor,
@@ -154,7 +154,7 @@ impl LinearAccelerationSensor {
 
     /// `new LinearAccelerationSensor(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LinearAccelerationSensor.LinearAccelerationSensor`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "LinearAccelerationSensor"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "LinearAccelerationSensor"))]
     pub fn new_with_options(
         scope: &Window,
         feature: crate::features::LinearAccelerationSensor,
@@ -167,7 +167,7 @@ impl LinearAccelerationSensor {
 
 /// `GravitySensor`: [MDN](https://developer.mozilla.org/docs/Web/API/GravitySensor).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.GravitySensor`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GravitySensor"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GravitySensor"))]
 pub struct GravitySensor {
     pub(in crate::sys) parent: Accelerometer,
 }
@@ -175,21 +175,21 @@ pub struct GravitySensor {
 impl std::ops::Deref for GravitySensor {
     type Target = Accelerometer;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Accelerometer {
         &self.parent
     }
 }
 
 impl Clone for GravitySensor {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GravitySensor {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -199,14 +199,14 @@ impl PartialEq for GravitySensor {
 impl Eq for GravitySensor {}
 
 impl Handle for GravitySensor {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GravitySensor {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GravitySensor"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GravitySensor"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

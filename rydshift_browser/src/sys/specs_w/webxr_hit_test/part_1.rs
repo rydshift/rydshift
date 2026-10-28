@@ -6,7 +6,7 @@
 impl XrHitTestResult {
     /// `XRHitTestResult.getPose`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRHitTestResult.getPose`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getPose", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPose", throws))]
     pub fn get_pose(
         &self,
         base_space: &XrSpace,
@@ -18,20 +18,20 @@ impl XrHitTestResult {
 
 /// `XRTransientInputHitTestResult`: [MDN](https://developer.mozilla.org/docs/Web/API/XRTransientInputHitTestResult).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRTransientInputHitTestResult`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRTransientInputHitTestResult"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRTransientInputHitTestResult"))]
 pub struct XrTransientInputHitTestResult {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrTransientInputHitTestResult {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrTransientInputHitTestResult {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -41,17 +41,14 @@ impl PartialEq for XrTransientInputHitTestResult {
 impl Eq for XrTransientInputHitTestResult {}
 
 impl Handle for XrTransientInputHitTestResult {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrTransientInputHitTestResult {
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(instance_of = "XRTransientInputHitTestResult")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRTransientInputHitTestResult"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -60,14 +57,14 @@ impl Interface for XrTransientInputHitTestResult {
 impl XrTransientInputHitTestResult {
     /// `XRTransientInputHitTestResult.inputSource`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRTransientInputHitTestResult.inputSource`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inputSource"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inputSource"))]
     pub fn input_source(&self) -> XrInputSource {
         match self.absent {}
     }
 
     /// `XRTransientInputHitTestResult.results`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRTransientInputHitTestResult.results`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "results"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "results"))]
     pub fn results(&self) -> Vec<XrHitTestResult> {
         match self.absent {}
     }
@@ -75,20 +72,20 @@ impl XrTransientInputHitTestResult {
 
 /// `XRRay`: [MDN](https://developer.mozilla.org/docs/Web/API/XRRay).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRay`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRRay"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRRay"))]
 pub struct XrRay {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrRay {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrRay {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -98,14 +95,14 @@ impl PartialEq for XrRay {
 impl Eq for XrRay {}
 
 impl Handle for XrRay {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrRay {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRRay"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRRay"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -114,7 +111,7 @@ impl Interface for XrRay {
 impl XrRay {
     /// `new XRRay(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRay.XRRay`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XRRay", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XRRay", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::XrRay,
@@ -125,7 +122,7 @@ impl XrRay {
 
     /// `new XRRay(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRay.XRRay`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XRRay", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XRRay", throws))]
     pub fn new_with_dom_point_init(
         scope: &Window,
         feature: crate::features::XrRay,
@@ -137,7 +134,7 @@ impl XrRay {
 
     /// `new XRRay(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRay.XRRay`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XRRay", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XRRay", throws))]
     pub fn new_with_dom_point_init_and_xr_ray_direction_init(
         scope: &Window,
         feature: crate::features::XrRay,
@@ -150,7 +147,7 @@ impl XrRay {
 
     /// `new XRRay(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRay.XRRay`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XRRay", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XRRay", throws))]
     pub fn new_with_xr_rigid_transform(
         scope: &Window,
         feature: crate::features::XrRay,
@@ -162,46 +159,46 @@ impl XrRay {
 
     /// `XRRay.origin`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRay.origin`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "origin"))]
     pub fn origin(&self) -> DomPointReadOnly {
         match self.absent {}
     }
 
     /// `XRRay.direction`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRay.direction`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "direction"))]
     pub fn direction(&self) -> DomPointReadOnly {
         match self.absent {}
     }
 
     /// `XRRay.matrix`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRay.matrix`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "matrix"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "matrix"))]
     pub fn matrix(&self) -> JsValue {
         match self.absent {}
     }
 }
 
 /// The dictionary `XRHitTestOptionsInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrHitTestOptionsInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "space"))]
     pub space: XrSpace,
-    #[cfg_attr(rydshift, rydshift::host(member = "entityTypes"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "entityTypes"))]
     pub entity_types: Option<Vec<XrHitTestTrackableType>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "offsetRay"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "offsetRay"))]
     pub offset_ray: Option<XrRay>,
 }
 
 /// The dictionary `XRTransientInputHitTestOptionsInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrTransientInputHitTestOptionsInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "profile"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "profile"))]
     pub profile: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "entityTypes"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "entityTypes"))]
     pub entity_types: Option<Vec<XrHitTestTrackableType>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "offsetRay"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "offsetRay"))]
     pub offset_ray: Option<XrRay>,
 }

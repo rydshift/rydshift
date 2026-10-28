@@ -6,14 +6,14 @@
 impl XrCubeLayer {
     /// `XRCubeLayer.space`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCubeLayer.space`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "space"))]
     pub fn space(&self) -> XrSpace {
         match self.absent {}
     }
 
     /// `XRCubeLayer.space`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCubeLayer.space`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "space"))]
     pub fn set_space(&self, value: &XrSpace) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl XrCubeLayer {
 
     /// `XRCubeLayer.orientation`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCubeLayer.orientation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "orientation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "orientation"))]
     pub fn orientation(&self) -> DomPointReadOnly {
         match self.absent {}
     }
 
     /// `XRCubeLayer.orientation`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCubeLayer.orientation`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "orientation"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "orientation"))]
     pub fn set_orientation(&self, value: &DomPointReadOnly) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl XrCubeLayer {
 
     /// `XRCubeLayer.onredraw`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCubeLayer.redraw_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onredraw"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onredraw"))]
     pub fn onredraw(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRCubeLayer.onredraw`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCubeLayer.redraw_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onredraw"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onredraw"))]
     pub fn set_onredraw(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -52,20 +52,20 @@ impl XrCubeLayer {
 
 /// `XRSubImage`: [MDN](https://developer.mozilla.org/docs/Web/API/XRSubImage).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSubImage`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRSubImage"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRSubImage"))]
 pub struct XrSubImage {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrSubImage {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrSubImage {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -75,14 +75,14 @@ impl PartialEq for XrSubImage {
 impl Eq for XrSubImage {}
 
 impl Handle for XrSubImage {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrSubImage {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRSubImage"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRSubImage"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -91,7 +91,7 @@ impl Interface for XrSubImage {
 impl XrSubImage {
     /// `XRSubImage.viewport`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSubImage.viewport`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "viewport"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "viewport"))]
     pub fn viewport(&self) -> XrViewport {
         match self.absent {}
     }
@@ -99,7 +99,7 @@ impl XrSubImage {
 
 /// `XRWebGLSubImage`: [MDN](https://developer.mozilla.org/docs/Web/API/XRWebGLSubImage).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRWebGLSubImage"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRWebGLSubImage"))]
 pub struct XrWebGlSubImage {
     pub(in crate::sys) parent: XrSubImage,
 }
@@ -107,21 +107,21 @@ pub struct XrWebGlSubImage {
 impl std::ops::Deref for XrWebGlSubImage {
     type Target = XrSubImage;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &XrSubImage {
         &self.parent
     }
 }
 
 impl Clone for XrWebGlSubImage {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrWebGlSubImage {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -131,14 +131,14 @@ impl PartialEq for XrWebGlSubImage {
 impl Eq for XrWebGlSubImage {}
 
 impl Handle for XrWebGlSubImage {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrWebGlSubImage {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRWebGLSubImage"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRWebGLSubImage"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -5,7 +5,7 @@
 
 /// `SpeechSynthesisErrorEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/SpeechSynthesisErrorEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SpeechSynthesisErrorEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SpeechSynthesisErrorEvent"))]
 pub struct SpeechSynthesisErrorEvent {
     pub(in crate::sys) parent: SpeechSynthesisEvent,
 }
@@ -13,21 +13,21 @@ pub struct SpeechSynthesisErrorEvent {
 impl std::ops::Deref for SpeechSynthesisErrorEvent {
     type Target = SpeechSynthesisEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SpeechSynthesisEvent {
         &self.parent
     }
 }
 
 impl Clone for SpeechSynthesisErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SpeechSynthesisErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SpeechSynthesisErrorEvent {
 impl Eq for SpeechSynthesisErrorEvent {}
 
 impl Handle for SpeechSynthesisErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SpeechSynthesisErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SpeechSynthesisErrorEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SpeechSynthesisErrorEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -55,7 +55,7 @@ impl SpeechSynthesisErrorEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "SpeechSynthesisErrorEvent", throws)
+        rydshift::web(constructor = "SpeechSynthesisErrorEvent", throws)
     )]
     pub fn new(
         scope: &Window,
@@ -68,7 +68,7 @@ impl SpeechSynthesisErrorEvent {
 
     /// `SpeechSynthesisErrorEvent.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "error"))]
     pub fn error(&self) -> SpeechSynthesisErrorCode {
         match self.absent {}
     }
@@ -76,20 +76,20 @@ impl SpeechSynthesisErrorEvent {
 
 /// `SpeechSynthesisVoice`: [MDN](https://developer.mozilla.org/docs/Web/API/SpeechSynthesisVoice).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SpeechSynthesisVoice"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SpeechSynthesisVoice"))]
 pub struct SpeechSynthesisVoice {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SpeechSynthesisVoice {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SpeechSynthesisVoice {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -99,14 +99,14 @@ impl PartialEq for SpeechSynthesisVoice {
 impl Eq for SpeechSynthesisVoice {}
 
 impl Handle for SpeechSynthesisVoice {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SpeechSynthesisVoice {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SpeechSynthesisVoice"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SpeechSynthesisVoice"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -115,100 +115,100 @@ impl Interface for SpeechSynthesisVoice {
 impl SpeechSynthesisVoice {
     /// `SpeechSynthesisVoice.voiceURI`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "voiceURI"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "voiceURI"))]
     pub fn voice_uri(&self) -> String {
         match self.absent {}
     }
 
     /// `SpeechSynthesisVoice.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `SpeechSynthesisVoice.lang`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lang"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lang"))]
     pub fn lang(&self) -> String {
         match self.absent {}
     }
 
     /// `SpeechSynthesisVoice.localService`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "localService"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "localService"))]
     pub fn local_service(&self) -> bool {
         match self.absent {}
     }
 
     /// `SpeechSynthesisVoice.default`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "default"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "default"))]
     pub fn default(&self) -> bool {
         match self.absent {}
     }
 }
 
 /// The enumeration `AvailabilityStatus`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AvailabilityStatus {
-    #[cfg_attr(rydshift, rydshift::host(value = "unavailable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unavailable"))]
     Unavailable,
-    #[cfg_attr(rydshift, rydshift::host(value = "downloadable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "downloadable"))]
     Downloadable,
-    #[cfg_attr(rydshift, rydshift::host(value = "downloading"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "downloading"))]
     Downloading,
-    #[cfg_attr(rydshift, rydshift::host(value = "available"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "available"))]
     Available,
 }
 
 /// The dictionary `SpeechRecognitionOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct SpeechRecognitionOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "langs"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "langs"))]
     pub langs: Vec<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "processLocally"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "processLocally"))]
     pub process_locally: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "quality"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "quality"))]
     pub quality: Option<SpeechRecognitionQuality>,
 }
 
 /// The dictionary `SpeechRecognitionErrorEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct SpeechRecognitionErrorEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "error"))]
     pub error: SpeechRecognitionErrorCode,
-    #[cfg_attr(rydshift, rydshift::host(member = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "message"))]
     pub message: Option<String>,
 }
 
 /// The enumeration `SpeechRecognitionErrorCode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SpeechRecognitionErrorCode {
-    #[cfg_attr(rydshift, rydshift::host(value = "no-speech"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "no-speech"))]
     NoSpeech,
-    #[cfg_attr(rydshift, rydshift::host(value = "aborted"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "aborted"))]
     Aborted,
-    #[cfg_attr(rydshift, rydshift::host(value = "audio-capture"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "audio-capture"))]
     AudioCapture,
-    #[cfg_attr(rydshift, rydshift::host(value = "network"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "network"))]
     Network,
-    #[cfg_attr(rydshift, rydshift::host(value = "not-allowed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "not-allowed"))]
     NotAllowed,
-    #[cfg_attr(rydshift, rydshift::host(value = "service-not-allowed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "service-not-allowed"))]
     ServiceNotAllowed,
-    #[cfg_attr(rydshift, rydshift::host(value = "language-not-supported"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "language-not-supported"))]
     LanguageNotSupported,
-    #[cfg_attr(rydshift, rydshift::host(value = "phrases-not-supported"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "phrases-not-supported"))]
     PhrasesNotSupported,
 }

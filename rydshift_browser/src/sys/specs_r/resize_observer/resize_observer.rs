@@ -5,20 +5,20 @@
 
 /// `ResizeObserver`: [MDN](https://developer.mozilla.org/docs/Web/API/ResizeObserver).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ResizeObserver"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ResizeObserver"))]
 pub struct ResizeObserver {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ResizeObserver {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ResizeObserver {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for ResizeObserver {
 impl Eq for ResizeObserver {}
 
 impl Handle for ResizeObserver {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ResizeObserver {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ResizeObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ResizeObserver"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for ResizeObserver {
 impl ResizeObserver {
     /// `new ResizeObserver(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ResizeObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ResizeObserver"))]
     pub fn new(scope: &Window, callback: &JsFunction) -> ResizeObserver {
         let _ = callback;
         match scope.absent {}
@@ -52,7 +52,7 @@ impl ResizeObserver {
 
     /// `ResizeObserver.observe`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "observe"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe"))]
     pub fn observe(&self, target: &Element) {
         let _ = target;
         match self.absent {}
@@ -60,7 +60,7 @@ impl ResizeObserver {
 
     /// `ResizeObserver.observe`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "observe"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe"))]
     pub fn observe_with_options(&self, target: &Element, options: &ResizeObserverOptions) {
         let _ = (target, options);
         match self.absent {}
@@ -68,7 +68,7 @@ impl ResizeObserver {
 
     /// `ResizeObserver.unobserve`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "unobserve"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unobserve"))]
     pub fn unobserve(&self, target: &Element) {
         let _ = target;
         match self.absent {}
@@ -76,7 +76,7 @@ impl ResizeObserver {
 
     /// `ResizeObserver.disconnect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "disconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "disconnect"))]
     pub fn disconnect(&self) {
         match self.absent {}
     }
@@ -84,20 +84,20 @@ impl ResizeObserver {
 
 /// `ResizeObserverEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/ResizeObserverEntry).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ResizeObserverEntry"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ResizeObserverEntry"))]
 pub struct ResizeObserverEntry {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ResizeObserverEntry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ResizeObserverEntry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -107,14 +107,14 @@ impl PartialEq for ResizeObserverEntry {
 impl Eq for ResizeObserverEntry {}
 
 impl Handle for ResizeObserverEntry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ResizeObserverEntry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ResizeObserverEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ResizeObserverEntry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -123,35 +123,35 @@ impl Interface for ResizeObserverEntry {
 impl ResizeObserverEntry {
     /// `ResizeObserverEntry.target`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self) -> Element {
         match self.absent {}
     }
 
     /// `ResizeObserverEntry.contentRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "contentRect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "contentRect"))]
     pub fn content_rect(&self) -> DomRectReadOnly {
         match self.absent {}
     }
 
     /// `ResizeObserverEntry.borderBoxSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "borderBoxSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "borderBoxSize"))]
     pub fn border_box_size(&self) -> Vec<ResizeObserverSize> {
         match self.absent {}
     }
 
     /// `ResizeObserverEntry.contentBoxSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "contentBoxSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "contentBoxSize"))]
     pub fn content_box_size(&self) -> Vec<ResizeObserverSize> {
         match self.absent {}
     }
 
     /// `ResizeObserverEntry.devicePixelContentBoxSize`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ResizeObserverEntry.devicePixelContentBoxSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "devicePixelContentBoxSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "devicePixelContentBoxSize"))]
     pub fn device_pixel_content_box_size(
         &self,
         feature: crate::features::ResizeObserverEntryDevicePixelContentBoxSize,
@@ -163,20 +163,20 @@ impl ResizeObserverEntry {
 
 /// `ResizeObserverSize`: [MDN](https://developer.mozilla.org/docs/Web/API/ResizeObserverSize).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ResizeObserverSize"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ResizeObserverSize"))]
 pub struct ResizeObserverSize {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ResizeObserverSize {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ResizeObserverSize {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -186,14 +186,14 @@ impl PartialEq for ResizeObserverSize {
 impl Eq for ResizeObserverSize {}
 
 impl Handle for ResizeObserverSize {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ResizeObserverSize {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ResizeObserverSize"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ResizeObserverSize"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,14 +6,14 @@
 impl AnimationTimeline {
     /// `AnimationTimeline.currentTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentTime"))]
     pub fn current_time(&self) -> Option<CssNumberish> {
         match self.absent {}
     }
 
     /// `AnimationTimeline.duration`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AnimationTimeline.duration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(
         &self,
         feature: crate::features::AnimationTimelineDuration,
@@ -26,14 +26,14 @@ impl AnimationTimeline {
 impl Animation {
     /// `Animation.startTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "startTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "startTime"))]
     pub fn start_time(&self) -> Option<CssNumberish> {
         match self.absent {}
     }
 
     /// `Animation.startTime`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "startTime"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "startTime"))]
     pub fn set_start_time(&self, value: Option<CssNumberish>) {
         let _ = value;
         match self.absent {}
@@ -41,14 +41,14 @@ impl Animation {
 
     /// `Animation.currentTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentTime"))]
     pub fn current_time(&self) -> Option<CssNumberish> {
         match self.absent {}
     }
 
     /// `Animation.currentTime`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "currentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "currentTime"))]
     pub fn set_current_time(&self, value: Option<CssNumberish>) {
         let _ = value;
         match self.absent {}
@@ -56,7 +56,7 @@ impl Animation {
 
     /// `Animation.overallProgress`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Animation.overallProgress`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "overallProgress"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "overallProgress"))]
     pub fn overall_progress(
         &self,
         feature: crate::features::AnimationOverallProgress,
@@ -69,7 +69,7 @@ impl Animation {
 impl KeyframeEffect {
     /// `KeyframeEffect.iterationComposite`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.KeyframeEffect.iterationComposite`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "iterationComposite"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "iterationComposite"))]
     pub fn iteration_composite(
         &self,
         feature: crate::features::KeyframeEffectIterationComposite,
@@ -80,7 +80,7 @@ impl KeyframeEffect {
 
     /// `KeyframeEffect.iterationComposite`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.KeyframeEffect.iterationComposite`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "iterationComposite"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "iterationComposite"))]
     pub fn set_iteration_composite(
         &self,
         feature: crate::features::KeyframeEffectIterationComposite,
@@ -93,7 +93,7 @@ impl KeyframeEffect {
 
 /// `AnimationPlaybackEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/AnimationPlaybackEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AnimationPlaybackEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AnimationPlaybackEvent"))]
 pub struct AnimationPlaybackEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -101,21 +101,21 @@ pub struct AnimationPlaybackEvent {
 impl std::ops::Deref for AnimationPlaybackEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for AnimationPlaybackEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AnimationPlaybackEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -125,14 +125,14 @@ impl PartialEq for AnimationPlaybackEvent {
 impl Eq for AnimationPlaybackEvent {}
 
 impl Handle for AnimationPlaybackEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AnimationPlaybackEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AnimationPlaybackEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AnimationPlaybackEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -143,7 +143,7 @@ impl AnimationPlaybackEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "AnimationPlaybackEvent", throws)
+        rydshift::web(constructor = "AnimationPlaybackEvent", throws)
     )]
     pub fn new(scope: &Window, type_: &str) -> Result<AnimationPlaybackEvent, JsError> {
         let _ = type_;
@@ -154,7 +154,7 @@ impl AnimationPlaybackEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "AnimationPlaybackEvent", throws)
+        rydshift::web(constructor = "AnimationPlaybackEvent", throws)
     )]
     pub fn new_with_event_init_dict(
         scope: &Window,
@@ -167,41 +167,41 @@ impl AnimationPlaybackEvent {
 
     /// `AnimationPlaybackEvent.currentTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentTime"))]
     pub fn current_time(&self) -> Option<CssNumberish> {
         match self.absent {}
     }
 
     /// `AnimationPlaybackEvent.timelineTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timelineTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timelineTime"))]
     pub fn timeline_time(&self) -> Option<CssNumberish> {
         match self.absent {}
     }
 }
 
 /// The enumeration `IterationCompositeOperation`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IterationCompositeOperation {
-    #[cfg_attr(rydshift, rydshift::host(value = "replace"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "replace"))]
     Replace,
-    #[cfg_attr(rydshift, rydshift::host(value = "accumulate"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "accumulate"))]
     Accumulate,
 }
 
 /// The dictionary `AnimationPlaybackEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AnimationPlaybackEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "currentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "currentTime"))]
     pub current_time: Option<Option<CssNumberish>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "timelineTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "timelineTime"))]
     pub timeline_time: Option<Option<CssNumberish>>,
 }

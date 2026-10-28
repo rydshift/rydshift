@@ -6,14 +6,14 @@
 impl FontFaceSet {
     /// `FontFaceSet.size`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `FontFaceSet.has`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, value: &FontFace) -> bool {
         let _ = value;
         match self.absent {}
@@ -21,7 +21,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.values`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.FontFaceSet.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self, feature: crate::features::FontFaceSetValues) -> Vec<FontFace> {
         let _ = feature;
         match self.absent {}
@@ -29,7 +29,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.add`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add", throws))]
     pub fn add(&self, value: &FontFace) -> Result<FontFaceSet, InvalidModificationError> {
         let _ = value;
         match self.absent {}
@@ -37,7 +37,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.delete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete"))]
     pub fn delete(&self, value: &FontFace) -> bool {
         let _ = value;
         match self.absent {}
@@ -45,14 +45,14 @@ impl FontFaceSet {
 
     /// `FontFaceSet.clear`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear"))]
     pub fn clear(&self) {
         match self.absent {}
     }
 
     /// `FontFaceSet.onloading`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FontFaceSet.loading_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onloading"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onloading"))]
     pub fn onloading(&self, feature: crate::features::FontFaceSetOnloading) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -60,7 +60,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.onloading`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FontFaceSet.loading_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onloading"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onloading"))]
     pub fn set_onloading(
         &self,
         feature: crate::features::FontFaceSetOnloading,
@@ -72,7 +72,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.onloadingdone`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSet.loadingdone_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onloadingdone"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onloadingdone"))]
     pub fn onloadingdone(&self, feature: crate::features::FontFaceSetOnloadingdone) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -80,7 +80,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.onloadingdone`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSet.loadingdone_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onloadingdone"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onloadingdone"))]
     pub fn set_onloadingdone(
         &self,
         feature: crate::features::FontFaceSetOnloadingdone,
@@ -94,7 +94,7 @@ impl FontFaceSet {
 impl FontFaceSet {
     /// `FontFaceSet.onloadingerror`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSet.loadingerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onloadingerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onloadingerror"))]
     pub fn onloadingerror(&self, feature: crate::features::FontFaceSetOnloadingerror) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -102,7 +102,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.onloadingerror`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSet.loadingerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onloadingerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onloadingerror"))]
     pub fn set_onloadingerror(
         &self,
         feature: crate::features::FontFaceSetOnloadingerror,
@@ -114,7 +114,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.load`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "load", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "load", throws, promise))]
     pub fn load(&self, font: &str) -> Promised<Result<Vec<FontFace>, JsError>> {
         let _ = font;
         match self.absent {}
@@ -122,7 +122,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.load`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "load", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "load", throws, promise))]
     pub fn load_with_text(
         &self,
         font: &str,
@@ -134,7 +134,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.check`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "check", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "check", throws))]
     pub fn check(&self, font: &str) -> Result<bool, JsError> {
         let _ = font;
         match self.absent {}
@@ -142,7 +142,7 @@ impl FontFaceSet {
 
     /// `FontFaceSet.check`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "check", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "check", throws))]
     pub fn check_with_text(&self, font: &str, text: &str) -> Result<bool, JsError> {
         let _ = (font, text);
         match self.absent {}
@@ -150,14 +150,14 @@ impl FontFaceSet {
 
     /// `FontFaceSet.ready`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ready", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ready", throws, promise))]
     pub fn ready(&self) -> Promised<Result<FontFaceSet, JsError>> {
         match self.absent {}
     }
 
     /// `FontFaceSet.status`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "status"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "status"))]
     pub fn status(&self) -> FontFaceSetLoadStatus {
         match self.absent {}
     }
@@ -166,7 +166,7 @@ impl FontFaceSet {
 impl Document {
     /// `Document.fonts`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fonts"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fonts"))]
     pub fn fonts(&self) -> FontFaceSet {
         match self.absent {}
     }
@@ -175,7 +175,7 @@ impl Document {
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.fonts`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fonts"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fonts"))]
     pub fn fonts(&self) -> FontFaceSet {
         match self.absent {}
     }

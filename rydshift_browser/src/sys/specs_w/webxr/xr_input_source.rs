@@ -5,20 +5,20 @@
 
 /// `XRInputSource`: [MDN](https://developer.mozilla.org/docs/Web/API/XRInputSource).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSource`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRInputSource"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRInputSource"))]
 pub struct XrInputSource {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrInputSource {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrInputSource {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for XrInputSource {
 impl Eq for XrInputSource {}
 
 impl Handle for XrInputSource {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrInputSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRInputSource"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRInputSource"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,35 +44,35 @@ impl Interface for XrInputSource {
 impl XrInputSource {
     /// `XRInputSource.handedness`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSource.handedness`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "handedness"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "handedness"))]
     pub fn handedness(&self) -> XrHandedness {
         match self.absent {}
     }
 
     /// `XRInputSource.targetRayMode`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSource.targetRayMode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "targetRayMode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "targetRayMode"))]
     pub fn target_ray_mode(&self) -> XrTargetRayMode {
         match self.absent {}
     }
 
     /// `XRInputSource.targetRaySpace`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSource.targetRaySpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "targetRaySpace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "targetRaySpace"))]
     pub fn target_ray_space(&self) -> XrSpace {
         match self.absent {}
     }
 
     /// `XRInputSource.gripSpace`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSource.gripSpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "gripSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gripSpace"))]
     pub fn grip_space(&self) -> Option<XrSpace> {
         match self.absent {}
     }
 
     /// `XRInputSource.profiles`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSource.profiles`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "profiles"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "profiles"))]
     pub fn profiles(&self) -> Vec<String> {
         match self.absent {}
     }
@@ -80,20 +80,20 @@ impl XrInputSource {
 
 /// `XRInputSourceArray`: [MDN](https://developer.mozilla.org/docs/Web/API/XRInputSourceArray).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSourceArray`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRInputSourceArray"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRInputSourceArray"))]
 pub struct XrInputSourceArray {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrInputSourceArray {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrInputSourceArray {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -103,14 +103,14 @@ impl PartialEq for XrInputSourceArray {
 impl Eq for XrInputSourceArray {}
 
 impl Handle for XrInputSourceArray {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrInputSourceArray {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRInputSourceArray"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRInputSourceArray"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -119,14 +119,14 @@ impl Interface for XrInputSourceArray {
 impl XrInputSourceArray {
     /// `XRInputSourceArray.values`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSourceArray.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<XrInputSource> {
         match self.absent {}
     }
 
     /// `XRInputSourceArray.length`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRInputSourceArray.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
@@ -134,7 +134,7 @@ impl XrInputSourceArray {
 
 /// `XRLayer`: [MDN](https://developer.mozilla.org/docs/Web/API/XRLayer).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRLayer`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRLayer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRLayer"))]
 pub struct XrLayer {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -142,21 +142,21 @@ pub struct XrLayer {
 impl std::ops::Deref for XrLayer {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for XrLayer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrLayer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -166,14 +166,14 @@ impl PartialEq for XrLayer {
 impl Eq for XrLayer {}
 
 impl Handle for XrLayer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrLayer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRLayer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

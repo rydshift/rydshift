@@ -6,14 +6,14 @@
 impl Window {
     /// `Window.ondeviceorientation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondeviceorientation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondeviceorientation"))]
     pub fn ondeviceorientation(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ondeviceorientation`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondeviceorientation"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondeviceorientation"))]
     pub fn set_ondeviceorientation(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,7 +21,7 @@ impl Window {
 
     /// `Window.ondeviceorientationabsolute`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.deviceorientationabsolute_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondeviceorientationabsolute"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondeviceorientationabsolute"))]
     pub fn ondeviceorientationabsolute(
         &self,
         feature: crate::features::WindowOndeviceorientationabsolute,
@@ -32,7 +32,7 @@ impl Window {
 
     /// `Window.ondeviceorientationabsolute`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.deviceorientationabsolute_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondeviceorientationabsolute"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondeviceorientationabsolute"))]
     pub fn set_ondeviceorientationabsolute(
         &self,
         feature: crate::features::WindowOndeviceorientationabsolute,
@@ -44,14 +44,14 @@ impl Window {
 
     /// `Window.ondevicemotion`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondevicemotion"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondevicemotion"))]
     pub fn ondevicemotion(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ondevicemotion`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondevicemotion"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondevicemotion"))]
     pub fn set_ondevicemotion(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -60,7 +60,7 @@ impl Window {
 
 /// `DeviceOrientationEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/DeviceOrientationEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DeviceOrientationEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DeviceOrientationEvent"))]
 pub struct DeviceOrientationEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -68,21 +68,21 @@ pub struct DeviceOrientationEvent {
 impl std::ops::Deref for DeviceOrientationEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for DeviceOrientationEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DeviceOrientationEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -92,14 +92,14 @@ impl PartialEq for DeviceOrientationEvent {
 impl Eq for DeviceOrientationEvent {}
 
 impl Handle for DeviceOrientationEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DeviceOrientationEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DeviceOrientationEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DeviceOrientationEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -110,7 +110,7 @@ impl DeviceOrientationEvent {
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.DeviceOrientationEvent.DeviceOrientationEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "DeviceOrientationEvent", throws)
+        rydshift::web(constructor = "DeviceOrientationEvent", throws)
     )]
     pub fn new(scope: &Window, type_: &str) -> Result<DeviceOrientationEvent, JsError> {
         let _ = type_;
@@ -121,7 +121,7 @@ impl DeviceOrientationEvent {
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.DeviceOrientationEvent.DeviceOrientationEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "DeviceOrientationEvent", throws)
+        rydshift::web(constructor = "DeviceOrientationEvent", throws)
     )]
     pub fn new_with_event_init_dict(
         scope: &Window,
@@ -134,28 +134,28 @@ impl DeviceOrientationEvent {
 
     /// `DeviceOrientationEvent.alpha`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "alpha"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "alpha"))]
     pub fn alpha(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `DeviceOrientationEvent.beta`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "beta"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "beta"))]
     pub fn beta(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `DeviceOrientationEvent.gamma`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "gamma"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gamma"))]
     pub fn gamma(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `DeviceOrientationEvent.absolute`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceOrientationEvent.absolute`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "absolute"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "absolute"))]
     pub fn absolute(&self, feature: crate::features::DeviceOrientationEventAbsolute) -> bool {
         let _ = feature;
         match self.absent {}
@@ -165,7 +165,7 @@ impl DeviceOrientationEvent {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DeviceOrientationEvent.requestPermission_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "DeviceOrientationEvent.requestPermission",
             throws,
             promise
@@ -183,7 +183,7 @@ impl DeviceOrientationEvent {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DeviceOrientationEvent.requestPermission_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "DeviceOrientationEvent.requestPermission",
             throws,
             promise

@@ -4,21 +4,21 @@
 // again; never edit it.
 
 /// One of the platform's types the union `OffscreenRenderingContext` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum OffscreenRenderingContext {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "OffscreenCanvasRenderingContext2D")
+        rydshift::web(instance_of = "OffscreenCanvasRenderingContext2D")
     )]
     OffscreenCanvasRenderingContext2D(OffscreenCanvasRenderingContext2D),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageBitmapRenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageBitmapRenderingContext"))]
     ImageBitmapRenderingContext(ImageBitmapRenderingContext),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLRenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLRenderingContext"))]
     WebGlRenderingContext(WebGlRenderingContext),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGL2RenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGL2RenderingContext"))]
     WebGl2RenderingContext(WebGl2RenderingContext),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUCanvasContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUCanvasContext"))]
     GpuCanvasContext(GpuCanvasContext),
 }
 
@@ -53,14 +53,14 @@ impl From<GpuCanvasContext> for OffscreenRenderingContext {
 }
 
 /// One of the platform's types the union `FileOrStringOrFormData` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum FileOrStringOrFormData {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "File"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "File"))]
     File(File),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FormData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FormData"))]
     FormData(FormData),
 }
 
@@ -89,13 +89,13 @@ impl From<FormData> for FileOrStringOrFormData {
 }
 
 /// One of the platform's types the union `TimerHandler` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum TimerHandler {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     Function(JsFunction),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedScript"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedScript"))]
     TrustedScript(TrustedScript),
 }
 
@@ -124,26 +124,26 @@ impl From<TrustedScript> for TimerHandler {
 }
 
 /// One of the platform's types the union `ImageBitmapSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ImageBitmapSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLImageElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLImageElement"))]
     HtmlImageElement(HtmlImageElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGImageElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGImageElement"))]
     SvgImageElement(SvgImageElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLVideoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLVideoElement"))]
     HtmlVideoElement(HtmlVideoElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLCanvasElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLCanvasElement"))]
     HtmlCanvasElement(HtmlCanvasElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageBitmap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageBitmap"))]
     ImageBitmap(ImageBitmap),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OffscreenCanvas"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OffscreenCanvas"))]
     OffscreenCanvas(OffscreenCanvas),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoFrame"))]
     VideoFrame(VideoFrame),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     Blob(Blob),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageData"))]
     ImageData(ImageData),
 }
 
@@ -202,7 +202,7 @@ impl From<ImageData> for ImageBitmapSource {
 }
 
 /// One of the platform's types the union `SanitizerConfigOrSanitizerPresets` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum SanitizerConfigOrSanitizerPresets {
     SanitizerConfig(Box<SanitizerConfig>),

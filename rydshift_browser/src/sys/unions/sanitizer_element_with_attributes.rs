@@ -4,10 +4,10 @@
 // again; never edit it.
 
 /// One of the platform's types the union `SanitizerElementWithAttributes` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum SanitizerElementWithAttributes {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     SanitizerElementNamespaceWithAttributes(Box<SanitizerElementNamespaceWithAttributes>),
 }
@@ -31,10 +31,10 @@ impl From<SanitizerElementNamespaceWithAttributes> for SanitizerElementWithAttri
 }
 
 /// One of the platform's types the union `SanitizerElement` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum SanitizerElement {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     SanitizerElementNamespace(Box<SanitizerElementNamespace>),
 }
@@ -58,10 +58,10 @@ impl From<SanitizerElementNamespace> for SanitizerElement {
 }
 
 /// One of the platform's types the union `SanitizerPi` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum SanitizerPi {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     SanitizerProcessingInstruction(Box<SanitizerProcessingInstruction>),
 }
@@ -85,10 +85,10 @@ impl From<SanitizerProcessingInstruction> for SanitizerPi {
 }
 
 /// One of the platform's types the union `SanitizerAttribute` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum SanitizerAttribute {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     SanitizerAttributeNamespace(Box<SanitizerAttributeNamespace>),
 }
@@ -112,12 +112,12 @@ impl From<SanitizerAttributeNamespace> for SanitizerAttribute {
 }
 
 /// One of the platform's types the union `UrnOrConfig` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UrnOrConfig {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FencedFrameConfig"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FencedFrameConfig"))]
     FencedFrameConfig(FencedFrameConfig),
 }
 
@@ -140,12 +140,12 @@ impl From<FencedFrameConfig> for UrnOrConfig {
 }
 
 /// One of the platform's types the union `VibratePattern` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum VibratePattern {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnsignedLong(u32),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     UnsignedLongSequence(Vec<u32>),
 }
 
@@ -162,7 +162,7 @@ impl From<Vec<u32>> for VibratePattern {
 }
 
 /// One of the platform's types the union `ImageDataArray` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ImageDataArray {
     Uint8ClampedArray(JsValue),
@@ -170,12 +170,12 @@ pub enum ImageDataArray {
 }
 
 /// One of the platform's types the union `TrustedScriptUrlOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum TrustedScriptUrlOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedScriptURL"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedScriptURL"))]
     TrustedScriptUrl(TrustedScriptUrl),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 

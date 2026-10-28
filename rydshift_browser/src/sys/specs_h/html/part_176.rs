@@ -6,14 +6,14 @@
 impl MathMlElement {
     /// `MathMLElement.onmouseup`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseup"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmouseup"))]
     pub fn onmouseup(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.onmouseup`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseup"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmouseup"))]
     pub fn set_onmouseup(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl MathMlElement {
 
     /// `MathMLElement.onpaste`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpaste"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpaste"))]
     pub fn onpaste(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.onpaste`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpaste"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpaste"))]
     pub fn set_onpaste(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl MathMlElement {
 
     /// `MathMLElement.onscroll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscroll"))]
     pub fn onscroll(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.onscroll`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscroll"))]
     pub fn set_onscroll(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -51,7 +51,7 @@ impl MathMlElement {
 
     /// `MathMLElement.onscrollend`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscrollend"))]
     pub fn onscrollend(&self, feature: crate::features::MathMlElementOnscrollend) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -59,7 +59,7 @@ impl MathMlElement {
 
     /// `MathMLElement.onscrollend`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscrollend"))]
     pub fn set_onscrollend(
         &self,
         feature: crate::features::MathMlElementOnscrollend,
@@ -71,14 +71,14 @@ impl MathMlElement {
 
     /// `MathMLElement.onsecuritypolicyviolation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsecuritypolicyviolation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsecuritypolicyviolation"))]
     pub fn onsecuritypolicyviolation(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.onsecuritypolicyviolation`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsecuritypolicyviolation"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsecuritypolicyviolation"))]
     pub fn set_onsecuritypolicyviolation(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -88,7 +88,7 @@ impl MathMlElement {
 impl MathMlElement {
     /// `MathMLElement.onwheel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onwheel"))]
     pub fn onwheel(&self, feature: crate::features::MathMlElementOnwheel) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -96,7 +96,7 @@ impl MathMlElement {
 
     /// `MathMLElement.onwheel`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onwheel"))]
     pub fn set_onwheel(
         &self,
         feature: crate::features::MathMlElementOnwheel,
@@ -108,14 +108,14 @@ impl MathMlElement {
 
     /// `MathMLElement.dataset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dataset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dataset"))]
     pub fn dataset(&self) -> DomStringMap {
         match self.absent {}
     }
 
     /// `MathMLElement.nonce`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MathMLElement.nonce`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "nonce"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nonce"))]
     pub fn nonce(&self, feature: crate::features::MathMlElementNonce) -> String {
         let _ = feature;
         match self.absent {}
@@ -123,7 +123,7 @@ impl MathMlElement {
 
     /// `MathMLElement.nonce`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MathMLElement.nonce`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "nonce"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "nonce"))]
     pub fn set_nonce(&self, feature: crate::features::MathMlElementNonce, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -131,14 +131,14 @@ impl MathMlElement {
 
     /// `MathMLElement.autofocus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "autofocus"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "autofocus"))]
     pub fn autofocus(&self) -> bool {
         match self.absent {}
     }
 
     /// `MathMLElement.autofocus`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "autofocus", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "autofocus", throws))]
     pub fn set_autofocus(&self, value: bool) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -146,14 +146,14 @@ impl MathMlElement {
 
     /// `MathMLElement.tabIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "tabIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tabIndex"))]
     pub fn tab_index(&self) -> i32 {
         match self.absent {}
     }
 
     /// `MathMLElement.tabIndex`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "tabIndex", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "tabIndex", throws))]
     pub fn set_tab_index(&self, value: i32) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -161,7 +161,7 @@ impl MathMlElement {
 
     /// `MathMLElement.focus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "focus"))]
     pub fn focus(&self) {
         match self.absent {}
     }
@@ -170,7 +170,7 @@ impl MathMlElement {
 impl MathMlElement {
     /// `MathMLElement.focus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "focus"))]
     pub fn focus_with_options(&self, options: &FocusOptions) {
         let _ = options;
         match self.absent {}
@@ -178,7 +178,7 @@ impl MathMlElement {
 
     /// `MathMLElement.blur`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blur", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blur", throws))]
     pub fn blur(&self) -> Result<(), JsError> {
         match self.absent {}
     }

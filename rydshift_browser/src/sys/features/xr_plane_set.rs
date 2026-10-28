@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `XRPlaneSet`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRPlaneSet`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrPlaneSet {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct XrPlaneSet {
 
 impl XrPlaneSet {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRPlaneSet"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRPlaneSet"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl XrPlaneSet {
 
 /// Proof that the scope has `XRCompositionLayer`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCompositionLayer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrCompositionLayer {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct XrCompositionLayer {
 
 impl XrCompositionLayer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRCompositionLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRCompositionLayer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl XrCompositionLayer {
 
 /// Proof that the scope has `XRProjectionLayer`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrProjectionLayer {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct XrProjectionLayer {
 
 impl XrProjectionLayer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRProjectionLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRProjectionLayer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl XrProjectionLayer {
 
 /// Proof that the scope has `XRQuadLayer`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrQuadLayer {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct XrQuadLayer {
 
 impl XrQuadLayer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRQuadLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRQuadLayer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl XrQuadLayer {
 
 /// Proof that the scope has `XRCylinderLayer`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCylinderLayer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrCylinderLayer {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct XrCylinderLayer {
 
 impl XrCylinderLayer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRCylinderLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRCylinderLayer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl XrCylinderLayer {
 
 /// Proof that the scope has `XREquirectLayer`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XREquirectLayer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrEquirectLayer {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct XrEquirectLayer {
 
 impl XrEquirectLayer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XREquirectLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XREquirectLayer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl XrEquirectLayer {
 
 /// Proof that the scope has `XRCubeLayer`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCubeLayer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrCubeLayer {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct XrCubeLayer {
 
 impl XrCubeLayer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRCubeLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRCubeLayer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl XrCubeLayer {
 
 /// Proof that the scope has `XRSubImage`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSubImage`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrSubImage {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct XrSubImage {
 
 impl XrSubImage {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRSubImage"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRSubImage"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl XrSubImage {
 
 /// Proof that the scope has `XRWebGLSubImage`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrWebGlSubImage {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct XrWebGlSubImage {
 
 impl XrWebGlSubImage {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRWebGLSubImage"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRWebGLSubImage"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl XrWebGlSubImage {
 
 /// Proof that the scope has `XRWebGLBinding`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrWebGlBinding {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct XrWebGlBinding {
 
 impl XrWebGlBinding {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRWebGLBinding"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRWebGLBinding"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -165,7 +165,7 @@ impl XrWebGlBinding {
 
 /// Proof that the scope has `XRWebGLBinding.nativeProjectionScaleFactor`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.nativeProjectionScaleFactor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrWebGlBindingNativeProjectionScaleFactor {
     _detected: (),
@@ -175,7 +175,7 @@ impl XrWebGlBindingNativeProjectionScaleFactor {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "XRWebGLBinding.nativeProjectionScaleFactor")
+        rydshift::web(detect_member = "XRWebGLBinding.nativeProjectionScaleFactor")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -184,7 +184,7 @@ impl XrWebGlBindingNativeProjectionScaleFactor {
 
 /// Proof that the scope has `XRWebGLBinding.usesDepthValues`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.usesDepthValues`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrWebGlBindingUsesDepthValues {
     _detected: (),
@@ -194,7 +194,7 @@ impl XrWebGlBindingUsesDepthValues {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "XRWebGLBinding.usesDepthValues")
+        rydshift::web(detect_member = "XRWebGLBinding.usesDepthValues")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}

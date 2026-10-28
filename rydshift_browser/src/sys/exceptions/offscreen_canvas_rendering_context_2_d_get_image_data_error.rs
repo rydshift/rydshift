@@ -4,17 +4,17 @@
 // again; never edit it.
 
 /// What `OffscreenCanvasRenderingContext2DGetImageData` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum OffscreenCanvasRenderingContext2DGetImageDataError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
 }
 
@@ -41,13 +41,13 @@ impl From<OffscreenCanvasRenderingContext2DGetImageDataError> for crate::Error {
 }
 
 /// What `CustomElementRegistryDefine` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CustomElementRegistryDefineError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
 }
 
@@ -62,13 +62,13 @@ impl From<CustomElementRegistryDefineError> for crate::Error {
 }
 
 /// What `ElementInternalsSetValidity` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementInternalsSetValidityError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -83,11 +83,11 @@ impl From<ElementInternalsSetValidityError> for crate::Error {
 }
 
 /// What `NavigateEventIntercept` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum NavigateEventInterceptError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
 }
 
@@ -101,11 +101,11 @@ impl From<NavigateEventInterceptError> for crate::Error {
 }
 
 /// What `NavigateEventScroll` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum NavigateEventScrollError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
 }
 
@@ -119,11 +119,11 @@ impl From<NavigateEventScrollError> for crate::Error {
 }
 
 /// What `NavigationPrecommitControllerAddHandler` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum NavigationPrecommitControllerAddHandlerError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
 }
 
@@ -141,11 +141,11 @@ impl From<NavigationPrecommitControllerAddHandlerError> for crate::Error {
 }
 
 /// What `NavigatorRegisterProtocolHandler` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum NavigatorRegisterProtocolHandlerError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
 }
 
@@ -159,11 +159,11 @@ impl From<NavigatorRegisterProtocolHandlerError> for crate::Error {
 }
 
 /// What `NavigatorUnregisterProtocolHandler` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum NavigatorUnregisterProtocolHandlerError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
 }
 
@@ -177,11 +177,11 @@ impl From<NavigatorUnregisterProtocolHandlerError> for crate::Error {
 }
 
 /// What `ImageDataConstructor` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ImageDataConstructorError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
 }
 

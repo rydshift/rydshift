@@ -6,7 +6,7 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.copyBufferSubData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "copyBufferSubData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyBufferSubData"))]
     pub fn copy_buffer_sub_data(
         &self,
         read_target: u32,
@@ -21,7 +21,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getBufferSubData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getBufferSubData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getBufferSubData"))]
     pub fn get_buffer_sub_data(&self, target: u32, src_byte_offset: i64, dst_buffer: &[u8]) {
         let _ = (target, src_byte_offset, dst_buffer);
         match self.absent {}
@@ -29,7 +29,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getBufferSubData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getBufferSubData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getBufferSubData"))]
     pub fn get_buffer_sub_data_with_dst_offset(
         &self,
         target: u32,
@@ -43,7 +43,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getBufferSubData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getBufferSubData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getBufferSubData"))]
     pub fn get_buffer_sub_data_with_dst_offset_and_length(
         &self,
         target: u32,
@@ -58,7 +58,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.blitFramebuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blitFramebuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blitFramebuffer"))]
     pub fn blit_framebuffer(&self, arguments: WebGl2RenderingContextBlitFramebufferArguments) {
         let _ = arguments;
         match self.absent {}
@@ -66,7 +66,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.framebufferTextureLayer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "framebufferTextureLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "framebufferTextureLayer"))]
     pub fn framebuffer_texture_layer(
         &self,
         target: u32,
@@ -81,7 +81,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.invalidateFramebuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "invalidateFramebuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "invalidateFramebuffer", throws))]
     pub fn invalidate_framebuffer(&self, target: u32, attachments: &[u32]) -> Result<(), JsError> {
         let _ = (target, attachments);
         match self.absent {}
@@ -89,7 +89,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.invalidateSubFramebuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "invalidateSubFramebuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "invalidateSubFramebuffer", throws))]
     pub fn invalidate_sub_framebuffer(
         &self,
         target: u32,
@@ -105,7 +105,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.readBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "readBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "readBuffer"))]
     pub fn read_buffer(&self, src: u32) {
         let _ = src;
         match self.absent {}
@@ -113,10 +113,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getInternalformatParameter`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "getInternalformatParameter", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "getInternalformatParameter", throws))]
     pub fn get_internalformat_parameter(
         &self,
         target: u32,

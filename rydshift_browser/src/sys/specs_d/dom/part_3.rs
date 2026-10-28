@@ -6,14 +6,14 @@
 impl AbortSignal {
     /// `AbortSignal.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "AbortSignal.abort"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "AbortSignal.abort"))]
     pub fn abort(scope: &Global) -> AbortSignal {
         match scope.absent {}
     }
 
     /// `AbortSignal.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "AbortSignal.abort"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "AbortSignal.abort"))]
     pub fn abort_with_reason(scope: &Global, reason: &JsValue) -> AbortSignal {
         let _ = reason;
         match scope.absent {}
@@ -21,7 +21,7 @@ impl AbortSignal {
 
     /// `AbortSignal.timeout`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AbortSignal.timeout_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "AbortSignal.timeout"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "AbortSignal.timeout"))]
     pub fn timeout(
         scope: &Global,
         feature: crate::features::AbortSignalTimeout,
@@ -33,7 +33,7 @@ impl AbortSignal {
 
     /// `AbortSignal.any`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "AbortSignal.any"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "AbortSignal.any"))]
     pub fn any(scope: &Global, signals: &[AbortSignal]) -> AbortSignal {
         let _ = signals;
         match scope.absent {}
@@ -41,35 +41,35 @@ impl AbortSignal {
 
     /// `AbortSignal.aborted`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "aborted"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "aborted"))]
     pub fn aborted(&self) -> bool {
         match self.absent {}
     }
 
     /// `AbortSignal.reason`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "reason"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "reason"))]
     pub fn reason(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `AbortSignal.throwIfAborted`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "throwIfAborted"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "throwIfAborted"))]
     pub fn throw_if_aborted(&self) {
         match self.absent {}
     }
 
     /// `AbortSignal.onabort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onabort"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onabort"))]
     pub fn onabort(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `AbortSignal.onabort`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onabort"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onabort"))]
     pub fn set_onabort(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -78,20 +78,20 @@ impl AbortSignal {
 
 /// `NodeList`: [MDN](https://developer.mozilla.org/docs/Web/API/NodeList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "NodeList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NodeList"))]
 pub struct NodeList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for NodeList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NodeList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -101,14 +101,14 @@ impl PartialEq for NodeList {
 impl Eq for NodeList {}
 
 impl Handle for NodeList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NodeList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NodeList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NodeList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -117,7 +117,7 @@ impl Interface for NodeList {
 impl NodeList {
     /// `NodeList.item`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, index: u32) -> Option<Node> {
         let _ = index;
         match self.absent {}
@@ -125,14 +125,14 @@ impl NodeList {
 
     /// `NodeList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `NodeList.values`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<Node> {
         match self.absent {}
     }
@@ -140,20 +140,20 @@ impl NodeList {
 
 /// `HTMLCollection`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLCollection).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLCollection"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLCollection"))]
 pub struct HtmlCollection {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for HtmlCollection {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlCollection {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -163,14 +163,14 @@ impl PartialEq for HtmlCollection {
 impl Eq for HtmlCollection {}
 
 impl Handle for HtmlCollection {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlCollection {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLCollection"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLCollection"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -179,14 +179,14 @@ impl Interface for HtmlCollection {
 impl HtmlCollection {
     /// `HTMLCollection.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLCollection.item`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, index: u32) -> Option<Element> {
         let _ = index;
         match self.absent {}
@@ -194,7 +194,7 @@ impl HtmlCollection {
 
     /// `HTMLCollection.namedItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "namedItem"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "namedItem"))]
     pub fn named_item(&self, name: &str) -> Option<Element> {
         let _ = name;
         match self.absent {}

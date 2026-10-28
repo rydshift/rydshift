@@ -6,14 +6,14 @@
 impl HtmlInputElement {
     /// `HTMLInputElement.min`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "min"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "min"))]
     pub fn min(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.min`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "min"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "min"))]
     pub fn set_min(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.minLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "minLength"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "minLength"))]
     pub fn min_length(&self) -> i32 {
         match self.absent {}
     }
 
     /// `HTMLInputElement.minLength`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "minLength"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "minLength"))]
     pub fn set_min_length(&self, value: i32) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.multiple`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "multiple"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "multiple"))]
     pub fn multiple(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLInputElement.multiple`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "multiple"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "multiple"))]
     pub fn set_multiple(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.name`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "name"))]
     pub fn set_name(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.pattern`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pattern"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pattern"))]
     pub fn pattern(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.pattern`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "pattern"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "pattern"))]
     pub fn set_pattern(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlInputElement {
 impl HtmlInputElement {
     /// `HTMLInputElement.placeholder`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "placeholder"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "placeholder"))]
     pub fn placeholder(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.placeholder`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "placeholder"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "placeholder"))]
     pub fn set_placeholder(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.readOnly`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readOnly"))]
     pub fn read_only(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLInputElement.readOnly`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "readOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "readOnly"))]
     pub fn set_read_only(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.required`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "required"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "required"))]
     pub fn required(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLInputElement.required`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "required"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "required"))]
     pub fn set_required(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -128,14 +128,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.size`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLInputElement.size`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "size"))]
     pub fn set_size(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -143,14 +143,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.src`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "src"))]
     pub fn src(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.src`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "src"))]
     pub fn set_src(&self, value: &str) {
         let _ = value;
         match self.absent {}

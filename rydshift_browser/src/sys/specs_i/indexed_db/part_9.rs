@@ -6,14 +6,14 @@
 impl IdbTransaction {
     /// `IDBTransaction.oncomplete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncomplete"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncomplete"))]
     pub fn oncomplete(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `IDBTransaction.oncomplete`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncomplete"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncomplete"))]
     pub fn set_oncomplete(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl IdbTransaction {
 
     /// `IDBTransaction.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `IDBTransaction.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -38,7 +38,7 @@ impl IdbTransaction {
 impl Window {
     /// `Window.indexedDB`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "indexedDB", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "indexedDB", throws))]
     pub fn indexed_db(&self) -> Result<IdbFactory, JsError> {
         match self.absent {}
     }
@@ -47,7 +47,7 @@ impl Window {
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.indexedDB`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "indexedDB", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "indexedDB", throws))]
     pub fn indexed_db(&self) -> Result<IdbFactory, JsError> {
         match self.absent {}
     }
@@ -56,122 +56,122 @@ impl WorkerGlobalScope {
 impl Global {
     /// `Global.indexedDB`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "indexedDB", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "indexedDB", throws))]
     pub fn indexed_db(&self) -> Result<IdbFactory, JsError> {
         match self.absent {}
     }
 }
 
 /// The enumeration `IDBRequestReadyState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IdbRequestReadyState {
-    #[cfg_attr(rydshift, rydshift::host(value = "pending"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "pending"))]
     Pending,
-    #[cfg_attr(rydshift, rydshift::host(value = "done"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "done"))]
     Done,
 }
 
 /// The dictionary `IDBVersionChangeEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdbVersionChangeEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "oldVersion"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "oldVersion"))]
     pub old_version: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "newVersion"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "newVersion"))]
     pub new_version: Option<Option<u64>>,
 }
 
 /// The dictionary `IDBDatabaseInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdbDatabaseInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "version"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "version"))]
     pub version: Option<u64>,
 }
 
 /// The enumeration `IDBTransactionMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IdbTransactionMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "readonly"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "readonly"))]
     Readonly,
-    #[cfg_attr(rydshift, rydshift::host(value = "readwrite"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "readwrite"))]
     Readwrite,
-    #[cfg_attr(rydshift, rydshift::host(value = "versionchange"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "versionchange"))]
     Versionchange,
 }
 
 /// The dictionary `IDBTransactionOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdbTransactionOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "durability"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "durability"))]
     pub durability: Option<IdbTransactionDurability>,
 }
 
 /// The dictionary `IDBObjectStoreParameters`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdbObjectStoreParameters {
-    #[cfg_attr(rydshift, rydshift::host(member = "keyPath"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "keyPath"))]
     pub key_path: Option<Option<StringOrStringSequence>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "autoIncrement"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "autoIncrement"))]
     pub auto_increment: Option<bool>,
 }
 
 /// The dictionary `IDBGetAllOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdbGetAllOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "query"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "query"))]
     pub query: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "count"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "count"))]
     pub count: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "direction"))]
     pub direction: Option<IdbCursorDirection>,
 }
 
 /// The enumeration `IDBCursorDirection`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IdbCursorDirection {
-    #[cfg_attr(rydshift, rydshift::host(value = "next"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "next"))]
     Next,
-    #[cfg_attr(rydshift, rydshift::host(value = "nextunique"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "nextunique"))]
     Nextunique,
-    #[cfg_attr(rydshift, rydshift::host(value = "prev"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "prev"))]
     Prev,
-    #[cfg_attr(rydshift, rydshift::host(value = "prevunique"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "prevunique"))]
     Prevunique,
 }
 
 /// The dictionary `IDBIndexParameters`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdbIndexParameters {
-    #[cfg_attr(rydshift, rydshift::host(member = "unique"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unique"))]
     pub unique: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "multiEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "multiEntry"))]
     pub multi_entry: Option<bool>,
 }
 
 /// The enumeration `IDBTransactionDurability`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum IdbTransactionDurability {
-    #[cfg_attr(rydshift, rydshift::host(value = "default"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "default"))]
     Default,
-    #[cfg_attr(rydshift, rydshift::host(value = "strict"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "strict"))]
     Strict,
-    #[cfg_attr(rydshift, rydshift::host(value = "relaxed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "relaxed"))]
     Relaxed,
 }

@@ -6,7 +6,7 @@
 impl GpuDevice {
     /// `GPUDevice.createBindGroupLayout`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createBindGroupLayout`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createBindGroupLayout", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createBindGroupLayout", throws))]
     pub fn create_bind_group_layout(
         &self,
         descriptor: &GpuBindGroupLayoutDescriptor,
@@ -17,7 +17,7 @@ impl GpuDevice {
 
     /// `GPUDevice.createPipelineLayout`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createPipelineLayout`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createPipelineLayout"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createPipelineLayout"))]
     pub fn create_pipeline_layout(
         &self,
         descriptor: &GpuPipelineLayoutDescriptor,
@@ -28,7 +28,7 @@ impl GpuDevice {
 
     /// `GPUDevice.createBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createBindGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createBindGroup"))]
     pub fn create_bind_group(&self, descriptor: &GpuBindGroupDescriptor) -> GpuBindGroup {
         let _ = descriptor;
         match self.absent {}
@@ -36,7 +36,7 @@ impl GpuDevice {
 
     /// `GPUDevice.createShaderModule`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createShaderModule`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createShaderModule"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createShaderModule"))]
     pub fn create_shader_module(&self, descriptor: &GpuShaderModuleDescriptor) -> GpuShaderModule {
         let _ = descriptor;
         match self.absent {}
@@ -44,7 +44,7 @@ impl GpuDevice {
 
     /// `GPUDevice.createComputePipeline`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createComputePipeline`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createComputePipeline"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createComputePipeline"))]
     pub fn create_compute_pipeline(
         &self,
         descriptor: &GpuComputePipelineDescriptor,
@@ -55,7 +55,7 @@ impl GpuDevice {
 
     /// `GPUDevice.createRenderPipeline`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createRenderPipeline`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createRenderPipeline", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createRenderPipeline", throws))]
     pub fn create_render_pipeline(
         &self,
         descriptor: &GpuRenderPipelineDescriptor,
@@ -68,7 +68,7 @@ impl GpuDevice {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createComputePipelineAsync`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "createComputePipelineAsync", throws, promise)
+        rydshift::web(method = "createComputePipelineAsync", throws, promise)
     )]
     pub fn create_compute_pipeline_async(
         &self,
@@ -82,7 +82,7 @@ impl GpuDevice {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createRenderPipelineAsync`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "createRenderPipelineAsync", throws, promise)
+        rydshift::web(method = "createRenderPipelineAsync", throws, promise)
     )]
     pub fn create_render_pipeline_async(
         &self,
@@ -94,14 +94,14 @@ impl GpuDevice {
 
     /// `GPUDevice.createCommandEncoder`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createCommandEncoder`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createCommandEncoder"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createCommandEncoder"))]
     pub fn create_command_encoder(&self) -> GpuCommandEncoder {
         match self.absent {}
     }
 
     /// `GPUDevice.createCommandEncoder`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createCommandEncoder`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createCommandEncoder"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createCommandEncoder"))]
     pub fn create_command_encoder_with_descriptor(
         &self,
         descriptor: &GpuCommandEncoderDescriptor,

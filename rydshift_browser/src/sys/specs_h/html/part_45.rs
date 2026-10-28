@@ -6,7 +6,7 @@
 impl HtmlImageElement {
     /// `HTMLImageElement.vspace`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "vspace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "vspace"))]
     pub fn set_vspace(&self, feature: crate::features::HtmlImageElementVspace, value: u32) {
         let _ = (feature, value);
         match self.absent {}
@@ -14,7 +14,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.longDesc`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.longDesc`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "longDesc"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "longDesc"))]
     pub fn long_desc(&self, feature: crate::features::HtmlImageElementLongDesc) -> String {
         let _ = feature;
         match self.absent {}
@@ -22,7 +22,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.longDesc`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.longDesc`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "longDesc"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "longDesc"))]
     pub fn set_long_desc(&self, feature: crate::features::HtmlImageElementLongDesc, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -30,7 +30,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.border`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.border`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "border"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "border"))]
     pub fn border(&self, feature: crate::features::HtmlImageElementBorder) -> String {
         let _ = feature;
         match self.absent {}
@@ -38,7 +38,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.border`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.border`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "border"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "border"))]
     pub fn set_border(&self, feature: crate::features::HtmlImageElementBorder, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -47,7 +47,7 @@ impl HtmlImageElement {
 
 /// `HTMLIFrameElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLIFrameElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLIFrameElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLIFrameElement"))]
 pub struct HtmliFrameElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -55,21 +55,21 @@ pub struct HtmliFrameElement {
 impl std::ops::Deref for HtmliFrameElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmliFrameElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmliFrameElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -79,14 +79,14 @@ impl PartialEq for HtmliFrameElement {
 impl Eq for HtmliFrameElement {}
 
 impl Handle for HtmliFrameElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmliFrameElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLIFrameElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLIFrameElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -95,14 +95,14 @@ impl Interface for HtmliFrameElement {
 impl HtmliFrameElement {
     /// `HTMLIFrameElement.src`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "src"))]
     pub fn src(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.src`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "src"))]
     pub fn set_src(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -110,14 +110,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.srcdoc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "srcdoc"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "srcdoc"))]
     pub fn srcdoc(&self) -> TrustedHtmlOrString {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.srcdoc`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "srcdoc", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "srcdoc", throws))]
     pub fn set_srcdoc(&self, value: TrustedHtmlOrString) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -125,14 +125,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.name`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "name"))]
     pub fn set_name(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -140,21 +140,21 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.sandbox`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sandbox"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sandbox"))]
     pub fn sandbox(&self) -> DomTokenList {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.allow`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "allow"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "allow"))]
     pub fn allow(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.allow`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "allow"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "allow"))]
     pub fn set_allow(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -162,7 +162,7 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.allowFullscreen`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.allowFullscreen`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "allowFullscreen"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "allowFullscreen"))]
     pub fn allow_fullscreen(
         &self,
         feature: crate::features::HtmliFrameElementAllowFullscreen,

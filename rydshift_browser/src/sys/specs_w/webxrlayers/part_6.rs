@@ -6,7 +6,7 @@
 impl XrWebGlBinding {
     /// `new XRWebGLBinding(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.XRWebGLBinding`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XRWebGLBinding", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XRWebGLBinding", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::XrWebGlBinding,
@@ -19,7 +19,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.nativeProjectionScaleFactor`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.nativeProjectionScaleFactor`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "nativeProjectionScaleFactor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nativeProjectionScaleFactor"))]
     pub fn native_projection_scale_factor(
         &self,
         feature: crate::features::XrWebGlBindingNativeProjectionScaleFactor,
@@ -30,7 +30,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.usesDepthValues`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.usesDepthValues`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "usesDepthValues"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "usesDepthValues"))]
     pub fn uses_depth_values(
         &self,
         feature: crate::features::XrWebGlBindingUsesDepthValues,
@@ -41,7 +41,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createProjectionLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createProjectionLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createProjectionLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createProjectionLayer", throws))]
     pub fn create_projection_layer(
         &self,
         feature: crate::features::XrWebGlBindingCreateProjectionLayer,
@@ -52,7 +52,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createProjectionLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createProjectionLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createProjectionLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createProjectionLayer", throws))]
     pub fn create_projection_layer_with_init(
         &self,
         feature: crate::features::XrWebGlBindingCreateProjectionLayer,
@@ -64,7 +64,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createQuadLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createQuadLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createQuadLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createQuadLayer", throws))]
     pub fn create_quad_layer(
         &self,
         feature: crate::features::XrWebGlBindingCreateQuadLayer,
@@ -75,7 +75,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createQuadLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createQuadLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createQuadLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createQuadLayer", throws))]
     pub fn create_quad_layer_with_init(
         &self,
         feature: crate::features::XrWebGlBindingCreateQuadLayer,
@@ -87,7 +87,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createCylinderLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createCylinderLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createCylinderLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createCylinderLayer", throws))]
     pub fn create_cylinder_layer(
         &self,
         feature: crate::features::XrWebGlBindingCreateCylinderLayer,
@@ -98,7 +98,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createCylinderLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createCylinderLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createCylinderLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createCylinderLayer", throws))]
     pub fn create_cylinder_layer_with_init(
         &self,
         feature: crate::features::XrWebGlBindingCreateCylinderLayer,
@@ -110,7 +110,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createEquirectLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createEquirectLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createEquirectLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createEquirectLayer", throws))]
     pub fn create_equirect_layer(
         &self,
         feature: crate::features::XrWebGlBindingCreateEquirectLayer,

@@ -6,7 +6,7 @@
 impl GpuCommandEncoder {
     /// `GPUCommandEncoder.beginRenderPass`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.beginRenderPass`).
-    #[cfg_attr(rydshift, rydshift::host(method = "beginRenderPass", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginRenderPass", throws))]
     pub fn begin_render_pass(
         &self,
         descriptor: &GpuRenderPassDescriptor,
@@ -17,14 +17,14 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.beginComputePass`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.beginComputePass`).
-    #[cfg_attr(rydshift, rydshift::host(method = "beginComputePass"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginComputePass"))]
     pub fn begin_compute_pass(&self) -> GpuComputePassEncoder {
         match self.absent {}
     }
 
     /// `GPUCommandEncoder.beginComputePass`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.beginComputePass`).
-    #[cfg_attr(rydshift, rydshift::host(method = "beginComputePass"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginComputePass"))]
     pub fn begin_compute_pass_with_descriptor(
         &self,
         descriptor: &GpuComputePassDescriptor,
@@ -35,7 +35,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.copyBufferToBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.copyBufferToBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyBufferToBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyBufferToBuffer", throws))]
     pub fn copy_buffer_to_buffer_with_gpu_buffer_and_gpu_buffer(
         &self,
         source: &GpuBuffer,
@@ -47,7 +47,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.copyBufferToBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.copyBufferToBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyBufferToBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyBufferToBuffer", throws))]
     pub fn copy_buffer_to_buffer_with_gpu_buffer_and_gpu_buffer_and_gpu_size_64(
         &self,
         source: &GpuBuffer,
@@ -60,7 +60,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.copyBufferToBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.copyBufferToBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyBufferToBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyBufferToBuffer", throws))]
     pub fn copy_buffer_to_buffer_with_gpu_buffer_and_gpu_size_64_and_gpu_buffer_and_gpu_size_64(
         &self,
         source: &GpuBuffer,
@@ -74,7 +74,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.copyBufferToBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.copyBufferToBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyBufferToBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyBufferToBuffer", throws))]
     pub fn copy_buffer_to_buffer_with_gpu_buffer_and_gpu_size_64_and_gpu_buffer_and_gpu_size_64_and_gpu_size_64(
         &self,
         source: &GpuBuffer,
@@ -89,7 +89,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.copyBufferToTexture`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.copyBufferToTexture`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyBufferToTexture", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyBufferToTexture", throws))]
     pub fn copy_buffer_to_texture(
         &self,
         source: &GpuTexelCopyBufferInfo,
@@ -102,7 +102,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.copyTextureToBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.copyTextureToBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyTextureToBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyTextureToBuffer", throws))]
     pub fn copy_texture_to_buffer(
         &self,
         source: &GpuTexelCopyTextureInfo,
@@ -115,7 +115,7 @@ impl GpuCommandEncoder {
 
     /// `GPUCommandEncoder.copyTextureToTexture`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder.copyTextureToTexture`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyTextureToTexture", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyTextureToTexture", throws))]
     pub fn copy_texture_to_texture(
         &self,
         source: &GpuTexelCopyTextureInfo,

@@ -6,7 +6,7 @@
 impl CssFontFaceDescriptors {
     /// `CSSFontFaceDescriptors.fontWidth`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontWidth"))]
     pub fn font_width(&self, feature: crate::features::CssFontFaceDescriptorsFontWidth) -> String {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontWidth`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontWidth`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontWidth"))]
     pub fn set_font_width(
         &self,
         feature: crate::features::CssFontFaceDescriptorsFontWidth,
@@ -26,14 +26,14 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.sizeAdjust`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.sizeAdjust`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sizeAdjust"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sizeAdjust"))]
     pub fn size_adjust(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.sizeAdjust`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.sizeAdjust`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "sizeAdjust"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "sizeAdjust"))]
     pub fn set_size_adjust(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -41,14 +41,14 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.unicodeRange`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.unicodeRange`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "unicodeRange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "unicodeRange"))]
     pub fn unicode_range(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.unicodeRange`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.unicodeRange`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "unicodeRange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "unicodeRange"))]
     pub fn set_unicode_range(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -56,14 +56,14 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontFeatureSettings`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontFeatureSettings`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontFeatureSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontFeatureSettings"))]
     pub fn font_feature_settings(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.fontFeatureSettings`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontFeatureSettings`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontFeatureSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontFeatureSettings"))]
     pub fn set_font_feature_settings(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -71,7 +71,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontVariationSettings`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontVariationSettings`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontVariationSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontVariationSettings"))]
     pub fn font_variation_settings(
         &self,
         feature: crate::features::CssFontFaceDescriptorsFontVariationSettings,
@@ -82,7 +82,7 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontVariationSettings`, written.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontVariationSettings`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontVariationSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontVariationSettings"))]
     pub fn set_font_variation_settings(
         &self,
         feature: crate::features::CssFontFaceDescriptorsFontVariationSettings,

@@ -6,14 +6,14 @@
 impl ServiceWorker {
     /// `ServiceWorker.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ServiceWorker.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -22,20 +22,20 @@ impl ServiceWorker {
 
 /// The global object of the scope the program runs in: a window's, or a worker's.
 /// What every global scope has: `WindowOrWorkerGlobalScope`.
-#[cfg_attr(rydshift, rydshift::host(interface = "Global"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Global"))]
 pub struct Global {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Global {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Global {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -45,7 +45,7 @@ impl PartialEq for Global {
 impl Eq for Global {}
 
 impl Handle for Global {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -54,28 +54,28 @@ impl Handle for Global {
 impl Global {
     /// `Global.origin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "origin"))]
     pub fn origin(&self) -> String {
         match self.absent {}
     }
 
     /// `Global.isSecureContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isSecureContext"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isSecureContext"))]
     pub fn is_secure_context(&self) -> bool {
         match self.absent {}
     }
 
     /// `Global.crossOriginIsolated`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOriginIsolated"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crossOriginIsolated"))]
     pub fn cross_origin_isolated(&self) -> bool {
         match self.absent {}
     }
 
     /// `Global.reportError`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reportError"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reportError"))]
     pub fn report_error(&self, e: &JsValue) {
         let _ = e;
         match self.absent {}
@@ -83,7 +83,7 @@ impl Global {
 
     /// `Global.btoa`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "btoa", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "btoa", throws))]
     pub fn btoa(&self, data: &str) -> Result<String, JsError> {
         let _ = data;
         match self.absent {}
@@ -91,7 +91,7 @@ impl Global {
 
     /// `Global.atob`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "atob", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "atob", throws))]
     pub fn atob(&self, data: &str) -> Result<String, InvalidCharacterError> {
         let _ = data;
         match self.absent {}
@@ -99,7 +99,7 @@ impl Global {
 
     /// `Global.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTimeout", throws))]
     pub fn set_timeout(&self, handler: TimerHandler) -> Result<i32, JsError> {
         let _ = handler;
         match self.absent {}
@@ -107,7 +107,7 @@ impl Global {
 
     /// `Global.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTimeout", throws))]
     pub fn set_timeout_with_timeout(
         &self,
         handler: TimerHandler,
@@ -119,7 +119,7 @@ impl Global {
 
     /// `Global.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTimeout", throws, variadic))]
     pub fn set_timeout_with_timeout_and_arguments(
         &self,
         handler: TimerHandler,
@@ -132,7 +132,7 @@ impl Global {
 
     /// `Global.clearTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearTimeout"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearTimeout"))]
     pub fn clear_timeout(&self) {
         match self.absent {}
     }

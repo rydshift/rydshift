@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// What `DomTokenListReplace` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DomTokenListReplaceError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
     InvalidCharacter(DomException),
 }
 
@@ -22,11 +22,11 @@ impl From<DomTokenListReplaceError> for crate::Error {
 }
 
 /// What `FenceSetReportEventDataForAutomaticBeacons` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FenceSetReportEventDataForAutomaticBeaconsError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -42,11 +42,11 @@ impl From<FenceSetReportEventDataForAutomaticBeaconsError> for crate::Error {
 }
 
 /// What `FenceGetNestedConfigs` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FenceGetNestedConfigsError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -60,11 +60,11 @@ impl From<FenceGetNestedConfigsError> for crate::Error {
 }
 
 /// What `ResponseConstructor` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ResponseConstructorError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -78,11 +78,11 @@ impl From<ResponseConstructorError> for crate::Error {
 }
 
 /// What `ResponseRedirect` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ResponseRedirectError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -96,11 +96,11 @@ impl From<ResponseRedirectError> for crate::Error {
 }
 
 /// What `ResponseJson` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ResponseJsonError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -114,11 +114,11 @@ impl From<ResponseJsonError> for crate::Error {
 }
 
 /// What `FileSystemSyncAccessHandleRead` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FileSystemSyncAccessHandleReadError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -132,13 +132,13 @@ impl From<FileSystemSyncAccessHandleReadError> for crate::Error {
 }
 
 /// What `FileSystemSyncAccessHandleWrite` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FileSystemSyncAccessHandleWriteError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "QuotaExceededError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "QuotaExceededError"))]
     QuotaExceededErrorException(DomException),
 }
 
@@ -155,13 +155,13 @@ impl From<FileSystemSyncAccessHandleWriteError> for crate::Error {
 }
 
 /// What `FileSystemSyncAccessHandleTruncate` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FileSystemSyncAccessHandleTruncateError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "QuotaExceededError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "QuotaExceededError"))]
     QuotaExceededErrorException(DomException),
 }
 
@@ -180,11 +180,11 @@ impl From<FileSystemSyncAccessHandleTruncateError> for crate::Error {
 }
 
 /// What `DomMatrixReadOnlyConstructor` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DomMatrixReadOnlyConstructorError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
 }
 

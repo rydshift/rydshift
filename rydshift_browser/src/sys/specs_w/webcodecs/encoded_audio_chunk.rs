@@ -5,20 +5,20 @@
 
 /// `EncodedAudioChunk`: [MDN](https://developer.mozilla.org/docs/Web/API/EncodedAudioChunk).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EncodedAudioChunk`).
-#[cfg_attr(rydshift, rydshift::host(interface = "EncodedAudioChunk"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EncodedAudioChunk"))]
 pub struct EncodedAudioChunk {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for EncodedAudioChunk {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for EncodedAudioChunk {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for EncodedAudioChunk {
 impl Eq for EncodedAudioChunk {}
 
 impl Handle for EncodedAudioChunk {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for EncodedAudioChunk {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "EncodedAudioChunk"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "EncodedAudioChunk"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for EncodedAudioChunk {
 impl EncodedAudioChunk {
     /// `new EncodedAudioChunk(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EncodedAudioChunk.EncodedAudioChunk`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "EncodedAudioChunk", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "EncodedAudioChunk", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::EncodedAudioChunk,
@@ -56,35 +56,35 @@ impl EncodedAudioChunk {
 
     /// `EncodedAudioChunk.type`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EncodedAudioChunk.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> EncodedAudioChunkType {
         match self.absent {}
     }
 
     /// `EncodedAudioChunk.timestamp`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EncodedAudioChunk.timestamp`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "timestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timestamp"))]
     pub fn timestamp(&self) -> i64 {
         match self.absent {}
     }
 
     /// `EncodedAudioChunk.duration`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EncodedAudioChunk.duration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(&self) -> Option<u64> {
         match self.absent {}
     }
 
     /// `EncodedAudioChunk.byteLength`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EncodedAudioChunk.byteLength`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "byteLength"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "byteLength"))]
     pub fn byte_length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `EncodedAudioChunk.copyTo`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EncodedAudioChunk.copyTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyTo", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyTo", throws))]
     pub fn copy_to(&self, destination: &[u8]) -> Result<(), TypeError> {
         let _ = destination;
         match self.absent {}
@@ -93,20 +93,20 @@ impl EncodedAudioChunk {
 
 /// `EncodedVideoChunk`: [MDN](https://developer.mozilla.org/docs/Web/API/EncodedVideoChunk).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EncodedVideoChunk`).
-#[cfg_attr(rydshift, rydshift::host(interface = "EncodedVideoChunk"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EncodedVideoChunk"))]
 pub struct EncodedVideoChunk {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for EncodedVideoChunk {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for EncodedVideoChunk {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -116,14 +116,14 @@ impl PartialEq for EncodedVideoChunk {
 impl Eq for EncodedVideoChunk {}
 
 impl Handle for EncodedVideoChunk {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for EncodedVideoChunk {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "EncodedVideoChunk"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "EncodedVideoChunk"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

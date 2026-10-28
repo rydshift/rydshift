@@ -1,7 +1,7 @@
 //! What a type's glue depends on: whether it has a glue function, and the types and
 //! parameters it mentions that only its user can drop.
 
-use rydshift_ir::types::{Captures, HostType, Type};
+use rydshift_ir::types::{Captures, Type};
 
 use crate::drops::shapes::{StdDrop, std_drop};
 
@@ -90,8 +90,8 @@ fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
                 collect_opaque(associated, found);
             }
         }
-        Type::Host(HostType::Runtime { arguments, .. }) => {
-            for argument in arguments {
+        Type::Host(host) => {
+            for argument in host.arguments() {
                 collect_opaque(argument, found);
             }
         }
@@ -101,7 +101,6 @@ fn collect_opaque(ty: &Type, found: &mut Vec<Type>) {
         | Type::Char
         | Type::Str
         | Type::Int(_)
-        | Type::Float(_)
-        | Type::Host(_) => {}
+        | Type::Float(_) => {}
     }
 }

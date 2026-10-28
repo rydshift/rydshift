@@ -5,20 +5,20 @@
 
 /// `TouchList`: [MDN](https://developer.mozilla.org/docs/Web/API/TouchList).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchList`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TouchList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TouchList"))]
 pub struct TouchList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for TouchList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TouchList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for TouchList {
 impl Eq for TouchList {}
 
 impl Handle for TouchList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TouchList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TouchList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TouchList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for TouchList {
 impl TouchList {
     /// `TouchList.length`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchList.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `TouchList.item`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchList.item`).
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, index: u32) -> JsValue {
         let _ = index;
         match self.absent {}
@@ -60,7 +60,7 @@ impl TouchList {
 
 /// `TouchEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/TouchEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TouchEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TouchEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TouchEvent"))]
 pub struct TouchEvent {
     pub(in crate::sys) parent: UiEvent,
 }
@@ -68,21 +68,21 @@ pub struct TouchEvent {
 impl std::ops::Deref for TouchEvent {
     type Target = UiEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &UiEvent {
         &self.parent
     }
 }
 
 impl Clone for TouchEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TouchEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -92,14 +92,14 @@ impl PartialEq for TouchEvent {
 impl Eq for TouchEvent {}
 
 impl Handle for TouchEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TouchEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TouchEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TouchEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

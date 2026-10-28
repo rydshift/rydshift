@@ -6,7 +6,7 @@
 impl HtmlScriptElement {
     /// `HTMLScriptElement.blocking`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.blocking`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "blocking"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "blocking"))]
     pub fn blocking(&self, feature: crate::features::HtmlScriptElementBlocking) -> DomTokenList {
         let _ = feature;
         match self.absent {}
@@ -14,14 +14,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.crossOrigin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crossOrigin"))]
     pub fn cross_origin(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.crossOrigin`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "crossOrigin"))]
     pub fn set_cross_origin(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.referrerPolicy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "referrerPolicy"))]
     pub fn referrer_policy(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.referrerPolicy`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "referrerPolicy"))]
     pub fn set_referrer_policy(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.integrity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "integrity"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "integrity"))]
     pub fn integrity(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.integrity`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "integrity"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "integrity"))]
     pub fn set_integrity(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -59,7 +59,7 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.fetchPriority`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.fetchPriority`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fetchPriority"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fetchPriority"))]
     pub fn fetch_priority(
         &self,
         feature: crate::features::HtmlScriptElementFetchPriority,
@@ -70,7 +70,7 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.fetchPriority`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.fetchPriority`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fetchPriority"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fetchPriority"))]
     pub fn set_fetch_priority(
         &self,
         feature: crate::features::HtmlScriptElementFetchPriority,
@@ -82,7 +82,7 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.text`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "text", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "text", throws))]
     pub fn text(&self) -> Result<String, JsError> {
         match self.absent {}
     }
@@ -91,7 +91,7 @@ impl HtmlScriptElement {
 impl HtmlScriptElement {
     /// `HTMLScriptElement.text`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "text", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "text", throws))]
     pub fn set_text(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -99,7 +99,7 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.supports`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "HTMLScriptElement.supports"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "HTMLScriptElement.supports"))]
     pub fn supports(scope: &Window, type_: &str) -> bool {
         let _ = type_;
         match scope.absent {}
@@ -107,14 +107,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.charset`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.charset`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "charset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "charset"))]
     pub fn charset(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.charset`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.charset`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "charset"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "charset"))]
     pub fn set_charset(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -122,14 +122,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.event`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "event"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "event"))]
     pub fn event(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.event`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "event"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "event"))]
     pub fn set_event(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -137,14 +137,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.htmlFor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.htmlFor`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "htmlFor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "htmlFor"))]
     pub fn html_for(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.htmlFor`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLScriptElement.htmlFor`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "htmlFor"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "htmlFor"))]
     pub fn set_html_for(&self, value: &str) {
         let _ = value;
         match self.absent {}

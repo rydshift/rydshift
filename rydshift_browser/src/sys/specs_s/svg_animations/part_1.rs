@@ -6,42 +6,42 @@
 impl SvgAnimationElement {
     /// `SVGAnimationElement.targetElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "targetElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "targetElement"))]
     pub fn target_element(&self) -> Option<SvgElement> {
         match self.absent {}
     }
 
     /// `SVGAnimationElement.getStartTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getStartTime", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getStartTime", throws))]
     pub fn get_start_time(&self) -> Result<f32, JsError> {
         match self.absent {}
     }
 
     /// `SVGAnimationElement.getCurrentTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getCurrentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getCurrentTime"))]
     pub fn get_current_time(&self) -> f32 {
         match self.absent {}
     }
 
     /// `SVGAnimationElement.getSimpleDuration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getSimpleDuration", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSimpleDuration", throws))]
     pub fn get_simple_duration(&self) -> Result<f32, JsError> {
         match self.absent {}
     }
 
     /// `SVGAnimationElement.beginElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "beginElement", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginElement", throws))]
     pub fn begin_element(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `SVGAnimationElement.beginElementAt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "beginElementAt", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginElementAt", throws))]
     pub fn begin_element_at(&self, offset: f32) -> Result<(), JsError> {
         let _ = offset;
         match self.absent {}
@@ -49,14 +49,14 @@ impl SvgAnimationElement {
 
     /// `SVGAnimationElement.endElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "endElement", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "endElement", throws))]
     pub fn end_element(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `SVGAnimationElement.endElementAt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "endElementAt", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "endElementAt", throws))]
     pub fn end_element_at(&self, offset: f32) -> Result<(), JsError> {
         let _ = offset;
         match self.absent {}
@@ -65,7 +65,7 @@ impl SvgAnimationElement {
 
 /// `SVGAnimateElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimateElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimateElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimateElement"))]
 pub struct SvgAnimateElement {
     pub(in crate::sys) parent: SvgAnimationElement,
 }
@@ -73,21 +73,21 @@ pub struct SvgAnimateElement {
 impl std::ops::Deref for SvgAnimateElement {
     type Target = SvgAnimationElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgAnimationElement {
         &self.parent
     }
 }
 
 impl Clone for SvgAnimateElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimateElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -97,14 +97,14 @@ impl PartialEq for SvgAnimateElement {
 impl Eq for SvgAnimateElement {}
 
 impl Handle for SvgAnimateElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimateElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimateElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimateElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -112,7 +112,7 @@ impl Interface for SvgAnimateElement {
 
 /// `SVGSetElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGSetElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGSetElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGSetElement"))]
 pub struct SvgSetElement {
     pub(in crate::sys) parent: SvgAnimationElement,
 }
@@ -120,21 +120,21 @@ pub struct SvgSetElement {
 impl std::ops::Deref for SvgSetElement {
     type Target = SvgAnimationElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgAnimationElement {
         &self.parent
     }
 }
 
 impl Clone for SvgSetElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgSetElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -144,14 +144,14 @@ impl PartialEq for SvgSetElement {
 impl Eq for SvgSetElement {}
 
 impl Handle for SvgSetElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgSetElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGSetElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGSetElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -159,7 +159,7 @@ impl Interface for SvgSetElement {
 
 /// `SVGAnimateMotionElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimateMotionElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimateMotionElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimateMotionElement"))]
 pub struct SvgAnimateMotionElement {
     pub(in crate::sys) parent: SvgAnimationElement,
 }
@@ -167,21 +167,21 @@ pub struct SvgAnimateMotionElement {
 impl std::ops::Deref for SvgAnimateMotionElement {
     type Target = SvgAnimationElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgAnimationElement {
         &self.parent
     }
 }
 
 impl Clone for SvgAnimateMotionElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimateMotionElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -191,14 +191,14 @@ impl PartialEq for SvgAnimateMotionElement {
 impl Eq for SvgAnimateMotionElement {}
 
 impl Handle for SvgAnimateMotionElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimateMotionElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimateMotionElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimateMotionElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

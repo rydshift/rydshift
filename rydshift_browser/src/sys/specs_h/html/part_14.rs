@@ -6,7 +6,7 @@
 impl Element {
     /// `Element.setHTML`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.setHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setHTML", throws))]
     pub fn set_html(
         &self,
         feature: crate::features::ElementSetHtml,
@@ -18,7 +18,7 @@ impl Element {
 
     /// `Element.setHTML`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.setHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setHTML", throws))]
     pub fn set_html_with_options(
         &self,
         feature: crate::features::ElementSetHtml,
@@ -31,7 +31,7 @@ impl Element {
 
     /// `Element.setHTMLUnsafe`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.setHTMLUnsafe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setHTMLUnsafe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setHTMLUnsafe", throws))]
     pub fn set_html_unsafe(
         &self,
         feature: crate::features::ElementSetHtmlUnsafe,
@@ -43,7 +43,7 @@ impl Element {
 
     /// `Element.setHTMLUnsafe`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.setHTMLUnsafe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setHTMLUnsafe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setHTMLUnsafe", throws))]
     pub fn set_html_unsafe_with_options(
         &self,
         feature: crate::features::ElementSetHtmlUnsafe,
@@ -56,7 +56,7 @@ impl Element {
 
     /// `Element.getHTML`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.getHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getHTML"))]
     pub fn get_html(&self, feature: crate::features::ElementGetHtml) -> String {
         let _ = feature;
         match self.absent {}
@@ -64,7 +64,7 @@ impl Element {
 
     /// `Element.getHTML`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.getHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getHTML"))]
     pub fn get_html_with_options(
         &self,
         feature: crate::features::ElementGetHtml,
@@ -76,14 +76,14 @@ impl Element {
 
     /// `Element.innerHTML`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "innerHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "innerHTML"))]
     pub fn inner_html(&self) -> TrustedHtmlOrString {
         match self.absent {}
     }
 
     /// `Element.innerHTML`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "innerHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "innerHTML", throws))]
     pub fn set_inner_html(&self, value: TrustedHtmlOrString) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -91,14 +91,14 @@ impl Element {
 
     /// `Element.outerHTML`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "outerHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "outerHTML", throws))]
     pub fn outer_html(&self) -> Result<TrustedHtmlOrString, JsError> {
         match self.absent {}
     }
 
     /// `Element.outerHTML`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "outerHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "outerHTML", throws))]
     pub fn set_outer_html(&self, value: TrustedHtmlOrString) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -108,7 +108,7 @@ impl Element {
 impl Element {
     /// `Element.insertAdjacentHTML`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertAdjacentHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertAdjacentHTML", throws))]
     pub fn insert_adjacent_html(
         &self,
         position: &str,
@@ -122,7 +122,7 @@ impl Element {
 impl Range {
     /// `Range.createContextualFragment`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createContextualFragment", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createContextualFragment", throws))]
     pub fn create_contextual_fragment(
         &self,
         string: TrustedHtmlOrString,
@@ -134,20 +134,20 @@ impl Range {
 
 /// `HTMLAllCollection`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLAllCollection`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLAllCollection"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLAllCollection"))]
 pub struct HtmlAllCollection {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for HtmlAllCollection {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlAllCollection {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -157,14 +157,14 @@ impl PartialEq for HtmlAllCollection {
 impl Eq for HtmlAllCollection {}
 
 impl Handle for HtmlAllCollection {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlAllCollection {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLAllCollection"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLAllCollection"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,7 +6,7 @@
 impl RtcDataChannelEvent {
     /// `new RTCDataChannelEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCDataChannelEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCDataChannelEvent", throws))]
     pub fn new(
         scope: &Window,
         type_: &str,
@@ -18,7 +18,7 @@ impl RtcDataChannelEvent {
 
     /// `RTCDataChannelEvent.channel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "channel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "channel"))]
     pub fn channel(&self) -> RtcDataChannel {
         match self.absent {}
     }
@@ -26,7 +26,7 @@ impl RtcDataChannelEvent {
 
 /// `RTCDTMFSender`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCDTMFSender).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCDTMFSender"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCDTMFSender"))]
 pub struct RtcdtmfSender {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -34,21 +34,21 @@ pub struct RtcdtmfSender {
 impl std::ops::Deref for RtcdtmfSender {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for RtcdtmfSender {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcdtmfSender {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -58,14 +58,14 @@ impl PartialEq for RtcdtmfSender {
 impl Eq for RtcdtmfSender {}
 
 impl Handle for RtcdtmfSender {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcdtmfSender {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCDTMFSender"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCDTMFSender"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -74,7 +74,7 @@ impl Interface for RtcdtmfSender {
 impl RtcdtmfSender {
     /// `RTCDTMFSender.insertDTMF`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertDTMF"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertDTMF"))]
     pub fn insert_dtmf(&self, tones: &str) {
         let _ = tones;
         match self.absent {}
@@ -82,7 +82,7 @@ impl RtcdtmfSender {
 
     /// `RTCDTMFSender.insertDTMF`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertDTMF"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertDTMF"))]
     pub fn insert_dtmf_with_duration(&self, tones: &str, duration: u32) {
         let _ = (tones, duration);
         match self.absent {}
@@ -90,7 +90,7 @@ impl RtcdtmfSender {
 
     /// `RTCDTMFSender.insertDTMF`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertDTMF"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertDTMF"))]
     pub fn insert_dtmf_with_duration_and_inter_tone_gap(
         &self,
         tones: &str,
@@ -103,14 +103,14 @@ impl RtcdtmfSender {
 
     /// `RTCDTMFSender.ontonechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontonechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontonechange"))]
     pub fn ontonechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCDTMFSender.ontonechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontonechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontonechange"))]
     pub fn set_ontonechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -118,7 +118,7 @@ impl RtcdtmfSender {
 
     /// `RTCDTMFSender.canInsertDTMF`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCDTMFSender.canInsertDTMF`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "canInsertDTMF"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "canInsertDTMF"))]
     pub fn can_insert_dtmf(&self, feature: crate::features::RtcdtmfSenderCanInsertDtmf) -> bool {
         let _ = feature;
         match self.absent {}
@@ -126,7 +126,7 @@ impl RtcdtmfSender {
 
     /// `RTCDTMFSender.toneBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "toneBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "toneBuffer"))]
     pub fn tone_buffer(&self) -> String {
         match self.absent {}
     }
@@ -134,7 +134,7 @@ impl RtcdtmfSender {
 
 /// `RTCDTMFToneChangeEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCDTMFToneChangeEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCDTMFToneChangeEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCDTMFToneChangeEvent"))]
 pub struct RtcdtmfToneChangeEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -142,21 +142,21 @@ pub struct RtcdtmfToneChangeEvent {
 impl std::ops::Deref for RtcdtmfToneChangeEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for RtcdtmfToneChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcdtmfToneChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -166,14 +166,14 @@ impl PartialEq for RtcdtmfToneChangeEvent {
 impl Eq for RtcdtmfToneChangeEvent {}
 
 impl Handle for RtcdtmfToneChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcdtmfToneChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCDTMFToneChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCDTMFToneChangeEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -184,7 +184,7 @@ impl RtcdtmfToneChangeEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "RTCDTMFToneChangeEvent", throws)
+        rydshift::web(constructor = "RTCDTMFToneChangeEvent", throws)
     )]
     pub fn new(scope: &Window, type_: &str) -> Result<RtcdtmfToneChangeEvent, JsError> {
         let _ = type_;
@@ -195,7 +195,7 @@ impl RtcdtmfToneChangeEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "RTCDTMFToneChangeEvent", throws)
+        rydshift::web(constructor = "RTCDTMFToneChangeEvent", throws)
     )]
     pub fn new_with_event_init_dict(
         scope: &Window,
@@ -208,7 +208,7 @@ impl RtcdtmfToneChangeEvent {
 
     /// `RTCDTMFToneChangeEvent.tone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "tone"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tone"))]
     pub fn tone(&self) -> String {
         match self.absent {}
     }

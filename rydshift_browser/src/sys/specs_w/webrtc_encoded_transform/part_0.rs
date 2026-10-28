@@ -6,7 +6,7 @@
 impl DedicatedWorkerGlobalScope {
     /// `DedicatedWorkerGlobalScope.onrtctransform`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DedicatedWorkerGlobalScope.rtctransform_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onrtctransform"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onrtctransform"))]
     pub fn onrtctransform(
         &self,
         feature: crate::features::DedicatedWorkerGlobalScopeOnrtctransform,
@@ -17,7 +17,7 @@ impl DedicatedWorkerGlobalScope {
 
     /// `DedicatedWorkerGlobalScope.onrtctransform`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DedicatedWorkerGlobalScope.rtctransform_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onrtctransform"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onrtctransform"))]
     pub fn set_onrtctransform(
         &self,
         feature: crate::features::DedicatedWorkerGlobalScopeOnrtctransform,
@@ -30,20 +30,20 @@ impl DedicatedWorkerGlobalScope {
 
 /// `RTCEncodedVideoFrame`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCEncodedVideoFrame).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCEncodedVideoFrame"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCEncodedVideoFrame"))]
 pub struct RtcEncodedVideoFrame {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for RtcEncodedVideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcEncodedVideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -53,14 +53,14 @@ impl PartialEq for RtcEncodedVideoFrame {
 impl Eq for RtcEncodedVideoFrame {}
 
 impl Handle for RtcEncodedVideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcEncodedVideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCEncodedVideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCEncodedVideoFrame"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -69,7 +69,7 @@ impl Interface for RtcEncodedVideoFrame {
 impl RtcEncodedVideoFrame {
     /// `new RTCEncodedVideoFrame(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCEncodedVideoFrame.RTCEncodedVideoFrame`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCEncodedVideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCEncodedVideoFrame"))]
     pub fn new(scope: &Global, original_frame: &RtcEncodedVideoFrame) -> RtcEncodedVideoFrame {
         let _ = original_frame;
         match scope.absent {}
@@ -77,7 +77,7 @@ impl RtcEncodedVideoFrame {
 
     /// `new RTCEncodedVideoFrame(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCEncodedVideoFrame.RTCEncodedVideoFrame`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCEncodedVideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCEncodedVideoFrame"))]
     pub fn new_with_options(
         scope: &Global,
         original_frame: &RtcEncodedVideoFrame,
@@ -89,21 +89,21 @@ impl RtcEncodedVideoFrame {
 
     /// `RTCEncodedVideoFrame.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> EncodedVideoChunkType {
         match self.absent {}
     }
 
     /// `RTCEncodedVideoFrame.data`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> Vec<u8> {
         match self.absent {}
     }
 
     /// `RTCEncodedVideoFrame.data`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "data"))]
     pub fn set_data(&self, value: &JsValue) {
         let _ = value;
         match self.absent {}
@@ -111,7 +111,7 @@ impl RtcEncodedVideoFrame {
 
     /// `RTCEncodedVideoFrame.getMetadata`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getMetadata"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getMetadata"))]
     pub fn get_metadata(&self) -> RtcEncodedVideoFrameMetadata {
         match self.absent {}
     }
@@ -119,20 +119,20 @@ impl RtcEncodedVideoFrame {
 
 /// `RTCEncodedAudioFrame`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCEncodedAudioFrame).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCEncodedAudioFrame"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCEncodedAudioFrame"))]
 pub struct RtcEncodedAudioFrame {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for RtcEncodedAudioFrame {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcEncodedAudioFrame {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -142,14 +142,14 @@ impl PartialEq for RtcEncodedAudioFrame {
 impl Eq for RtcEncodedAudioFrame {}
 
 impl Handle for RtcEncodedAudioFrame {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcEncodedAudioFrame {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCEncodedAudioFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCEncodedAudioFrame"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

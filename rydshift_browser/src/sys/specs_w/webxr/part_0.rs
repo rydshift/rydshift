@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.xr`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.xr`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "xr"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "xr"))]
     pub fn xr(&self, feature: crate::features::NavigatorXr) -> XrSystem {
         let _ = feature;
         match self.absent {}
@@ -16,7 +16,7 @@ impl Navigator {
 impl WebGlRenderingContext {
     /// `WebGLRenderingContext.makeXRCompatible`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGLRenderingContext.makeXRCompatible`).
-    #[cfg_attr(rydshift, rydshift::host(method = "makeXRCompatible", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "makeXRCompatible", throws, promise))]
     pub fn make_xr_compatible(
         &self,
         feature: crate::features::WebGlRenderingContextMakeXrCompatible,
@@ -29,7 +29,7 @@ impl WebGlRenderingContext {
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.makeXRCompatible`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGL2RenderingContext.makeXRCompatible`).
-    #[cfg_attr(rydshift, rydshift::host(method = "makeXRCompatible", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "makeXRCompatible", throws, promise))]
     pub fn make_xr_compatible(
         &self,
         feature: crate::features::WebGl2RenderingContextMakeXrCompatible,
@@ -41,7 +41,7 @@ impl WebGl2RenderingContext {
 
 /// `XRSystem`: [MDN](https://developer.mozilla.org/docs/Web/API/XRSystem).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSystem`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRSystem"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRSystem"))]
 pub struct XrSystem {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -49,21 +49,21 @@ pub struct XrSystem {
 impl std::ops::Deref for XrSystem {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for XrSystem {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrSystem {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -73,14 +73,14 @@ impl PartialEq for XrSystem {
 impl Eq for XrSystem {}
 
 impl Handle for XrSystem {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrSystem {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRSystem"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRSystem"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -91,7 +91,7 @@ impl XrSystem {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSystem.isSessionSupported`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "isSessionSupported", throws, promise)
+        rydshift::web(method = "isSessionSupported", throws, promise)
     )]
     pub fn is_session_supported(&self, mode: XrSessionMode) -> Promised<Result<bool, JsError>> {
         let _ = mode;
@@ -100,7 +100,7 @@ impl XrSystem {
 
     /// `XRSystem.requestSession`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSystem.requestSession`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestSession", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestSession", throws, promise))]
     pub fn request_session(&self, mode: XrSessionMode) -> Promised<Result<XrSession, JsError>> {
         let _ = mode;
         match self.absent {}
@@ -108,7 +108,7 @@ impl XrSystem {
 
     /// `XRSystem.requestSession`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSystem.requestSession`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestSession", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestSession", throws, promise))]
     pub fn request_session_with_options(
         &self,
         mode: XrSessionMode,
@@ -120,14 +120,14 @@ impl XrSystem {
 
     /// `XRSystem.ondevicechange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSystem.devicechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondevicechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondevicechange"))]
     pub fn ondevicechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRSystem.ondevicechange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSystem.devicechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondevicechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondevicechange"))]
     pub fn set_ondevicechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -136,7 +136,7 @@ impl XrSystem {
 
 /// `XRSession`: [MDN](https://developer.mozilla.org/docs/Web/API/XRSession).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRSession"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRSession"))]
 pub struct XrSession {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -144,21 +144,21 @@ pub struct XrSession {
 impl std::ops::Deref for XrSession {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for XrSession {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrSession {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -168,14 +168,14 @@ impl PartialEq for XrSession {
 impl Eq for XrSession {}
 
 impl Handle for XrSession {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrSession {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRSession"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRSession"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

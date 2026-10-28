@@ -8,7 +8,7 @@ impl LanguageModel {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.measureContextUsage`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "measureContextUsage", throws, promise)
+        rydshift::web(method = "measureContextUsage", throws, promise)
     )]
     pub fn measure_context_usage(
         &self,
@@ -22,7 +22,7 @@ impl LanguageModel {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.measureContextUsage`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "measureContextUsage", throws, promise)
+        rydshift::web(method = "measureContextUsage", throws, promise)
     )]
     pub fn measure_context_usage_with_options(
         &self,
@@ -35,28 +35,28 @@ impl LanguageModel {
 
     /// `LanguageModel.contextUsage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.contextUsage`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "contextUsage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "contextUsage"))]
     pub fn context_usage(&self) -> f64 {
         match self.absent {}
     }
 
     /// `LanguageModel.contextWindow`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.contextWindow`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "contextWindow"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "contextWindow"))]
     pub fn context_window(&self) -> f64 {
         match self.absent {}
     }
 
     /// `LanguageModel.oncontextoverflow`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.contextoverflow_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextoverflow"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncontextoverflow"))]
     pub fn oncontextoverflow(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `LanguageModel.oncontextoverflow`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.contextoverflow_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextoverflow"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncontextoverflow"))]
     pub fn set_oncontextoverflow(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -64,14 +64,14 @@ impl LanguageModel {
 
     /// `LanguageModel.clone`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.clone`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clone", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clone", throws, promise))]
     pub fn clone_language_model(&self) -> Promised<Result<LanguageModel, JsError>> {
         match self.absent {}
     }
 
     /// `LanguageModel.clone`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.clone`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clone", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clone", throws, promise))]
     pub fn clone_with_options(
         &self,
         options: &LanguageModelCloneOptions,
@@ -82,127 +82,127 @@ impl LanguageModel {
 }
 
 /// The dictionary `LanguageModelCreateOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageModelCreateOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "topK"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "topK"))]
     pub top_k: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "temperature"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "temperature"))]
     pub temperature: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "samplingMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "samplingMode"))]
     pub sampling_mode: Option<LanguageModelSamplingMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedInputs"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedInputs"))]
     pub expected_inputs: Option<Vec<LanguageModelExpected>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedOutputs"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedOutputs"))]
     pub expected_outputs: Option<Vec<LanguageModelExpected>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "tools"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "tools"))]
     pub tools: Option<Vec<LanguageModelToolDeclaration>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "monitor"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "monitor"))]
     pub monitor: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "initialPrompts"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "initialPrompts"))]
     pub initial_prompts: Option<Vec<LanguageModelMessage>>,
 }
 
 /// The dictionary `LanguageModelCreateCoreOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageModelCreateCoreOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "topK"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "topK"))]
     pub top_k: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "temperature"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "temperature"))]
     pub temperature: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "samplingMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "samplingMode"))]
     pub sampling_mode: Option<LanguageModelSamplingMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedInputs"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedInputs"))]
     pub expected_inputs: Option<Vec<LanguageModelExpected>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expectedOutputs"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expectedOutputs"))]
     pub expected_outputs: Option<Vec<LanguageModelExpected>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "tools"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "tools"))]
     pub tools: Option<Vec<LanguageModelToolDeclaration>>,
 }
 
 /// The dictionary `LanguageModelMessageContent`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct LanguageModelMessageContent {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: LanguageModelMessageType,
 }
 
 /// The dictionary `LanguageModelMessage`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct LanguageModelMessage {
-    #[cfg_attr(rydshift, rydshift::host(member = "role"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "role"))]
     pub role: LanguageModelMessageRole,
-    #[cfg_attr(rydshift, rydshift::host(member = "content"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "content"))]
     pub content: StringOrLanguageModelMessageContentSequence,
-    #[cfg_attr(rydshift, rydshift::host(member = "prefix"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "prefix"))]
     pub prefix: Option<bool>,
 }
 
 /// The dictionary `LanguageModelPromptOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageModelPromptOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "responseConstraint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "responseConstraint"))]
     pub response_constraint: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "omitResponseConstraintInput"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "omitResponseConstraintInput"))]
     pub omit_response_constraint_input: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }
 
 /// The dictionary `LanguageModelAppendOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageModelAppendOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }
 
 /// The dictionary `LanguageModelCloneOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LanguageModelCloneOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }
 
 /// The enumeration `LanguageModelMessageType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum LanguageModelMessageType {
-    #[cfg_attr(rydshift, rydshift::host(value = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "text"))]
     Text,
-    #[cfg_attr(rydshift, rydshift::host(value = "image"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "image"))]
     Image,
-    #[cfg_attr(rydshift, rydshift::host(value = "audio"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "audio"))]
     Audio,
-    #[cfg_attr(rydshift, rydshift::host(value = "tool-call"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "tool-call"))]
     ToolCall,
-    #[cfg_attr(rydshift, rydshift::host(value = "tool-response"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "tool-response"))]
     ToolResponse,
 }
 
 /// The enumeration `LanguageModelSamplingMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum LanguageModelSamplingMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "most-predictable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "most-predictable"))]
     MostPredictable,
-    #[cfg_attr(rydshift, rydshift::host(value = "predictable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "predictable"))]
     Predictable,
-    #[cfg_attr(rydshift, rydshift::host(value = "slightly-predictable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "slightly-predictable"))]
     SlightlyPredictable,
-    #[cfg_attr(rydshift, rydshift::host(value = "balanced"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "balanced"))]
     Balanced,
-    #[cfg_attr(rydshift, rydshift::host(value = "slightly-creative"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "slightly-creative"))]
     SlightlyCreative,
-    #[cfg_attr(rydshift, rydshift::host(value = "creative"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "creative"))]
     Creative,
-    #[cfg_attr(rydshift, rydshift::host(value = "most-creative"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "most-creative"))]
     MostCreative,
 }

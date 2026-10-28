@@ -5,20 +5,20 @@
 
 /// `OVR_multiview2`: [MDN](https://developer.mozilla.org/docs/Web/API/OVR_multiview2).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.OVR_multiview2`).
-#[cfg_attr(rydshift, rydshift::host(interface = "OVR_multiview2"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OVR_multiview2"))]
 pub struct OvrMultiview2 {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for OvrMultiview2 {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OvrMultiview2 {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for OvrMultiview2 {
 impl Eq for OvrMultiview2 {}
 
 impl Handle for OvrMultiview2 {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -37,7 +37,7 @@ impl Handle for OvrMultiview2 {
 impl OvrMultiview2 {
     /// `OVR_multiview2.framebufferTextureMultiviewOVR`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.OVR_multiview2.framebufferTextureMultiviewOVR`).
-    #[cfg_attr(rydshift, rydshift::host(method = "framebufferTextureMultiviewOVR"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "framebufferTextureMultiviewOVR"))]
     pub fn framebuffer_texture_multiview_ovr(
         &self,
         target: u32,

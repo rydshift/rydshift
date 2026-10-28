@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.contacts`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.contacts`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "contacts"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "contacts"))]
     pub fn contacts(&self, feature: crate::features::NavigatorContacts) -> ContactsManager {
         let _ = feature;
         match self.absent {}
@@ -14,41 +14,41 @@ impl Navigator {
 }
 
 /// The enumeration `ContactProperty`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ContactProperty {
-    #[cfg_attr(rydshift, rydshift::host(value = "address"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "address"))]
     Address,
-    #[cfg_attr(rydshift, rydshift::host(value = "email"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "email"))]
     Email,
-    #[cfg_attr(rydshift, rydshift::host(value = "icon"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "icon"))]
     Icon,
-    #[cfg_attr(rydshift, rydshift::host(value = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "name"))]
     Name,
-    #[cfg_attr(rydshift, rydshift::host(value = "tel"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "tel"))]
     Tel,
 }
 
 /// The dictionary `ContactInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ContactInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "address"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "address"))]
     pub address: Option<Vec<ContactAddress>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "email"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "email"))]
     pub email: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "icon"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "icon"))]
     pub icon: Option<Vec<Blob>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "tel"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "tel"))]
     pub tel: Option<Vec<String>>,
 }
 
 /// The dictionary `ContactsSelectOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ContactsSelectOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "multiple"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "multiple"))]
     pub multiple: Option<bool>,
 }

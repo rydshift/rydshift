@@ -5,20 +5,20 @@
 
 /// `NavigationPrecommitController`: [MDN](https://developer.mozilla.org/docs/Web/API/NavigationPrecommitController).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NavigationPrecommitController`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NavigationPrecommitController"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NavigationPrecommitController"))]
 pub struct NavigationPrecommitController {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for NavigationPrecommitController {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NavigationPrecommitController {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,17 +28,14 @@ impl PartialEq for NavigationPrecommitController {
 impl Eq for NavigationPrecommitController {}
 
 impl Handle for NavigationPrecommitController {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NavigationPrecommitController {
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(instance_of = "NavigationPrecommitController")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NavigationPrecommitController"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -47,7 +44,7 @@ impl Interface for NavigationPrecommitController {
 impl NavigationPrecommitController {
     /// `NavigationPrecommitController.redirect`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NavigationPrecommitController.redirect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "redirect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "redirect", throws))]
     pub fn redirect(&self, url: &str) -> Result<(), JsError> {
         let _ = url;
         match self.absent {}
@@ -55,7 +52,7 @@ impl NavigationPrecommitController {
 
     /// `NavigationPrecommitController.redirect`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NavigationPrecommitController.redirect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "redirect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "redirect", throws))]
     pub fn redirect_with_options(
         &self,
         url: &str,
@@ -67,7 +64,7 @@ impl NavigationPrecommitController {
 
     /// `NavigationPrecommitController.addHandler`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NavigationPrecommitController.addHandler`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addHandler", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addHandler", throws))]
     pub fn add_handler(
         &self,
         feature: crate::features::NavigationPrecommitControllerAddHandler,
@@ -80,20 +77,20 @@ impl NavigationPrecommitController {
 
 /// `NavigationDestination`: [MDN](https://developer.mozilla.org/docs/Web/API/NavigationDestination).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationDestination`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NavigationDestination"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NavigationDestination"))]
 pub struct NavigationDestination {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for NavigationDestination {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NavigationDestination {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -103,14 +100,14 @@ impl PartialEq for NavigationDestination {
 impl Eq for NavigationDestination {}
 
 impl Handle for NavigationDestination {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NavigationDestination {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NavigationDestination"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NavigationDestination"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -119,42 +116,42 @@ impl Interface for NavigationDestination {
 impl NavigationDestination {
     /// `NavigationDestination.url`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationDestination.url`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }
 
     /// `NavigationDestination.key`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationDestination.key`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "key"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "key"))]
     pub fn key(&self) -> String {
         match self.absent {}
     }
 
     /// `NavigationDestination.id`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationDestination.id`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `NavigationDestination.index`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationDestination.index`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "index"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "index"))]
     pub fn index(&self) -> i64 {
         match self.absent {}
     }
 
     /// `NavigationDestination.sameDocument`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationDestination.sameDocument`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sameDocument"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sameDocument"))]
     pub fn same_document(&self) -> bool {
         match self.absent {}
     }
 
     /// `NavigationDestination.getState`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationDestination.getState`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getState"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getState"))]
     pub fn get_state(&self) -> JsValue {
         match self.absent {}
     }

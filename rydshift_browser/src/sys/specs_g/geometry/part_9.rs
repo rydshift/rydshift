@@ -6,14 +6,14 @@
 impl DomMatrix {
     /// `new DOMMatrix(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMMatrix", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMMatrix", throws))]
     pub fn new(scope: &Global) -> Result<DomMatrix, JsError> {
         match scope.absent {}
     }
 
     /// `new DOMMatrix(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMMatrix", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMMatrix", throws))]
     pub fn new_with_init(
         scope: &Global,
         init: StringOrUnrestrictedDoubleSequence,
@@ -24,14 +24,14 @@ impl DomMatrix {
 
     /// `DOMMatrix.fromMatrix`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMMatrix.fromMatrix"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMMatrix.fromMatrix"))]
     pub fn from_matrix(scope: &Global) -> DomMatrix {
         match scope.absent {}
     }
 
     /// `DOMMatrix.fromMatrix`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMMatrix.fromMatrix"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMMatrix.fromMatrix"))]
     pub fn from_matrix_with_other(scope: &Global, other: &DomMatrixInit) -> DomMatrix {
         let _ = other;
         match scope.absent {}
@@ -39,7 +39,7 @@ impl DomMatrix {
 
     /// `DOMMatrix.fromFloat32Array`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMMatrix.fromFloat32Array"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMMatrix.fromFloat32Array"))]
     pub fn from_float_32_array(scope: &Global, array_32: &JsValue) -> DomMatrix {
         let _ = array_32;
         match scope.absent {}
@@ -47,7 +47,7 @@ impl DomMatrix {
 
     /// `DOMMatrix.fromFloat64Array`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMMatrix.fromFloat64Array"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMMatrix.fromFloat64Array"))]
     pub fn from_float_64_array(scope: &Global, array_64: &JsValue) -> DomMatrix {
         let _ = array_64;
         match scope.absent {}
@@ -55,14 +55,14 @@ impl DomMatrix {
 
     /// `DOMMatrix.a`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "a"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "a"))]
     pub fn a(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrix.a`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "a"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "a"))]
     pub fn set_a(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -70,14 +70,14 @@ impl DomMatrix {
 
     /// `DOMMatrix.b`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "b"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "b"))]
     pub fn b(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrix.b`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "b"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "b"))]
     pub fn set_b(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -87,14 +87,14 @@ impl DomMatrix {
 impl DomMatrix {
     /// `DOMMatrix.c`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "c"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "c"))]
     pub fn c(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrix.c`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "c"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "c"))]
     pub fn set_c(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -102,14 +102,14 @@ impl DomMatrix {
 
     /// `DOMMatrix.d`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "d"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "d"))]
     pub fn d(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrix.d`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "d"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "d"))]
     pub fn set_d(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -117,14 +117,14 @@ impl DomMatrix {
 
     /// `DOMMatrix.e`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "e"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "e"))]
     pub fn e(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrix.e`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "e"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "e"))]
     pub fn set_e(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -132,14 +132,14 @@ impl DomMatrix {
 
     /// `DOMMatrix.f`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "f"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "f"))]
     pub fn f(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrix.f`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "f"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "f"))]
     pub fn set_f(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -147,14 +147,14 @@ impl DomMatrix {
 
     /// `DOMMatrix.m11`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m11"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m11"))]
     pub fn m_11(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrix.m11`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "m11"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "m11"))]
     pub fn set_m_11(&self, value: f64) {
         let _ = value;
         match self.absent {}

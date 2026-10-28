@@ -4,15 +4,15 @@
 // again; never edit it.
 
 /// What `IdbCursorContinuePrimaryKey` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbCursorContinuePrimaryKeyError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidAccessError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidAccessError"))]
     InvalidAccess(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -30,15 +30,15 @@ impl From<IdbCursorContinuePrimaryKeyError> for crate::Error {
 }
 
 /// What `IdbCursorUpdate` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbCursorUpdateError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "ReadOnlyError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "ReadOnlyError"))]
     ReadOnly(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -54,13 +54,13 @@ impl From<IdbCursorUpdateError> for crate::Error {
 }
 
 /// What `IdbCursorDelete` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbCursorDeleteError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "ReadOnlyError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "ReadOnlyError"))]
     ReadOnly(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
 }
 
@@ -75,11 +75,11 @@ impl From<IdbCursorDeleteError> for crate::Error {
 }
 
 /// What `IdbTransactionObjectStore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbTransactionObjectStoreError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -93,15 +93,15 @@ impl From<IdbTransactionObjectStoreError> for crate::Error {
 }
 
 /// What `CrashReportContextSet` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CrashReportContextSetError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotAllowedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotAllowedError"))]
     NotAllowed(DomException),
 }
 
@@ -117,13 +117,13 @@ impl From<CrashReportContextSetError> for crate::Error {
 }
 
 /// What `CrashReportContextDelete` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CrashReportContextDeleteError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -138,11 +138,11 @@ impl From<CrashReportContextDeleteError> for crate::Error {
 }
 
 /// What `CssNumericValueDiv` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CssNumericValueDivError {
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -156,11 +156,11 @@ impl From<CssNumericValueDivError> for crate::Error {
 }
 
 /// What `CssNumericValueTo` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CssNumericValueToError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -174,11 +174,11 @@ impl From<CssNumericValueToError> for crate::Error {
 }
 
 /// What `CssNumericValueToSum` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CssNumericValueToSumError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 
@@ -192,11 +192,11 @@ impl From<CssNumericValueToSumError> for crate::Error {
 }
 
 /// What `CssMathSumConstructor` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CssMathSumConstructorError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 

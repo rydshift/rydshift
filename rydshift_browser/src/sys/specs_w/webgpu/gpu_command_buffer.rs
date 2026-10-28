@@ -5,20 +5,20 @@
 
 /// `GPUCommandBuffer`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUCommandBuffer).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandBuffer`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUCommandBuffer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUCommandBuffer"))]
 pub struct GpuCommandBuffer {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuCommandBuffer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuCommandBuffer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for GpuCommandBuffer {
 impl Eq for GpuCommandBuffer {}
 
 impl Handle for GpuCommandBuffer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuCommandBuffer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUCommandBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUCommandBuffer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for GpuCommandBuffer {
 impl GpuCommandBuffer {
     /// `GPUCommandBuffer.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandBuffer.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUCommandBuffer.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandBuffer.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -60,20 +60,20 @@ impl GpuCommandBuffer {
 
 /// `GPUCommandEncoder`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUCommandEncoder).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUCommandEncoder`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUCommandEncoder"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUCommandEncoder"))]
 pub struct GpuCommandEncoder {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuCommandEncoder {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuCommandEncoder {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -83,14 +83,14 @@ impl PartialEq for GpuCommandEncoder {
 impl Eq for GpuCommandEncoder {}
 
 impl Handle for GpuCommandEncoder {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuCommandEncoder {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUCommandEncoder"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUCommandEncoder"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

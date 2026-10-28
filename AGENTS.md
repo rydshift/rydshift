@@ -59,19 +59,24 @@ code in the parity suite and the vanilla playground.
       a pattern moves, what a closure or a future owns. `classify/` runs first, before
       anything is resolved: it reads each item's needs (`rydshift_ir`'s `need.rs`) off rustc's
       types and THIR. `deferred.rs` keeps what cannot be translated in a dependency with the
-      item it is in. `host/` reads `#[rydshift::host(..)]` (`attribute.rs`, every attribute of
-      the crate once, whether its item is used or not), works out how each value crosses
-      between its Rust representation and the platform's (`conversion.rs`) and makes a
-      binding's body and calls the operation (`call.rs`).
+      item it is in. `host/` reads each platform's attribute, `#[rydshift::web(..)]`
+      (`attribute/`: every attribute of the crate once, whether its item is used or not, and a
+      vocabulary per platform), checks that the back end reaches the platform where a binding
+      is used (`Reach`, from its `Capabilities`), and for the web's (`web/`) works out how each
+      value crosses between its Rust representation and the platform's (`conversion.rs`) and
+      makes a binding's body and calls the operation (`call.rs`).
 - `rydshift_ir/`: the Rydshift IR, the contract a back end implements, and island selection.
   Stable Rust: it knows neither rustc nor any output language, and depends on `serde` and on
   the text of `mirror/island`'s sources.
     - `src/`: the IR at the crate's root. Owned data, independent of rustc and of any output
       language. `std_item/` holds the std library's items as enums, one file per family;
-      `std_item/ownership.rs` says what each can drop inside the library.
+      `std_item/ownership.rs` says what each can drop inside the library. `host/` is what the
+      platforms provide, a module per platform (`web.rs`): `HostCall` and `HostType` are an
+      enum of them, and each back end matches its own.
     - `src/backend.rs`: `Codegen`, the trait an output language implements: what it can
       express, the files it transpiles each crate to, and `Capabilities`: the needs its language
-      expresses and what it does with the rest. A back end with islands describes the targets
+      expresses and what it does with the rest, and the platforms whose bindings it reaches
+      (`hosts`). A back end with islands describes the targets
       rustc compiles them for and how (`IslandHost`, `IslandTarget`: the triple, its pointer
       width, which the driver holds to rustc's, whether the standard library is built, and the
       crate type, flags and file of a library's island and a binary's), says where in the
@@ -555,8 +560,9 @@ writes what it reaches of its dependencies (`RYDSHIFT_REACH`), and once cargo is
 driver follows that through the dependencies' IR and generates what is reached, and nothing
 else, into `deps/` (`driver/dependencies.rs`). A crate of the package that uses an item of a
 dependency that cannot be translated is rejected there, with the dependency's diagnostics as
-notes. An item with a host binding (`rydshift::host`) is the platform's, whatever crate
-declares it: a call of it is the platform's operation wherever it is. Cargo
+notes. An item with a platform's attribute (`rydshift::web`) is the platform's, whatever crate
+declares it: a call of it is the platform's operation wherever it is, and an error where the
+back end does not reach the platform. Cargo
 keeps a dependency it compiled for as long as its source is the same, so the analysis under
 the target directory is cleared whenever the rydshift executable, the opt-in, `[island]` or
 the registry changes (`driver/freshness.rs`).

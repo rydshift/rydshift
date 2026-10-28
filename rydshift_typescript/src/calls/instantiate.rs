@@ -1,6 +1,6 @@
 //! Substitution of concrete arguments into generic implementation types.
 
-use rydshift_ir::types::{HostType, Type};
+use rydshift_ir::types::Type;
 
 pub(crate) fn instantiate_type(ty: &Type, arguments: &[Type]) -> Type {
     match ty {
@@ -37,16 +37,9 @@ pub(crate) fn instantiate_type(ty: &Type, arguments: &[Type]) -> Type {
                 .map(|value| instantiate_type(value, arguments))
                 .collect(),
         ),
-        Type::Host(HostType::Runtime {
-            class,
-            arguments: held,
-        }) => Type::Host(HostType::Runtime {
-            class: *class,
-            arguments: held
-                .iter()
-                .map(|argument| instantiate_type(argument, arguments))
-                .collect(),
-        }),
+        Type::Host(host) => {
+            Type::Host(host.map_arguments(|argument| instantiate_type(argument, arguments)))
+        }
         Type::Unit
         | Type::Never
         | Type::Bool
@@ -56,7 +49,6 @@ pub(crate) fn instantiate_type(ty: &Type, arguments: &[Type]) -> Type {
         | Type::Float(_)
         | Type::Function { .. }
         | Type::TraitObject(_)
-        | Type::Host(_)
         | Type::Projection { .. } => ty.clone(),
     }
 }

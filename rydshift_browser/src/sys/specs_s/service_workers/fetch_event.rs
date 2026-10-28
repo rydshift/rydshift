@@ -5,7 +5,7 @@
 
 /// `FetchEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/FetchEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FetchEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FetchEvent"))]
 pub struct FetchEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -13,21 +13,21 @@ pub struct FetchEvent {
 impl std::ops::Deref for FetchEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for FetchEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FetchEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for FetchEvent {
 impl Eq for FetchEvent {}
 
 impl Handle for FetchEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FetchEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FetchEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FetchEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for FetchEvent {
 impl FetchEvent {
     /// `new FetchEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FetchEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FetchEvent", throws))]
     pub fn new(
         scope: &WorkerGlobalScope,
         type_: &str,
@@ -65,35 +65,35 @@ impl FetchEvent {
 
     /// `FetchEvent.request`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "request"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "request"))]
     pub fn request(&self) -> Request {
         match self.absent {}
     }
 
     /// `FetchEvent.preloadResponse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "preloadResponse", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "preloadResponse", throws, promise))]
     pub fn preload_response(&self) -> Promised<Result<JsValue, JsError>> {
         match self.absent {}
     }
 
     /// `FetchEvent.clientId`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "clientId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "clientId"))]
     pub fn client_id(&self) -> String {
         match self.absent {}
     }
 
     /// `FetchEvent.resultingClientId`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "resultingClientId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "resultingClientId"))]
     pub fn resulting_client_id(&self) -> String {
         match self.absent {}
     }
 
     /// `FetchEvent.handled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "handled", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "handled", throws, promise))]
     pub fn handled(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
@@ -101,7 +101,7 @@ impl FetchEvent {
 
 /// `ExtendableMessageEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/ExtendableMessageEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ExtendableMessageEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ExtendableMessageEvent"))]
 pub struct ExtendableMessageEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -109,21 +109,21 @@ pub struct ExtendableMessageEvent {
 impl std::ops::Deref for ExtendableMessageEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for ExtendableMessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtendableMessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -133,14 +133,14 @@ impl PartialEq for ExtendableMessageEvent {
 impl Eq for ExtendableMessageEvent {}
 
 impl Handle for ExtendableMessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ExtendableMessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ExtendableMessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ExtendableMessageEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -151,7 +151,7 @@ impl ExtendableMessageEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "ExtendableMessageEvent", throws)
+        rydshift::web(constructor = "ExtendableMessageEvent", throws)
     )]
     pub fn new(scope: &WorkerGlobalScope, type_: &str) -> Result<ExtendableMessageEvent, JsError> {
         let _ = type_;
@@ -162,7 +162,7 @@ impl ExtendableMessageEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "ExtendableMessageEvent", throws)
+        rydshift::web(constructor = "ExtendableMessageEvent", throws)
     )]
     pub fn new_with_event_init_dict(
         scope: &WorkerGlobalScope,
@@ -175,35 +175,35 @@ impl ExtendableMessageEvent {
 
     /// `ExtendableMessageEvent.data`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ExtendableMessageEvent.origin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "origin"))]
     pub fn origin(&self) -> String {
         match self.absent {}
     }
 
     /// `ExtendableMessageEvent.lastEventId`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lastEventId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lastEventId"))]
     pub fn last_event_id(&self) -> String {
         match self.absent {}
     }
 
     /// `ExtendableMessageEvent.source`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "source"))]
     pub fn source(&self) -> Option<ClientOrServiceWorkerOrMessagePort> {
         match self.absent {}
     }
 
     /// `ExtendableMessageEvent.ports`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ports"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ports"))]
     pub fn ports(&self) -> Vec<MessagePort> {
         match self.absent {}
     }

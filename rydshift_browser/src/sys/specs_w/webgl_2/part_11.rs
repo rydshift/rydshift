@@ -6,7 +6,7 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.vertexAttribDivisor`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "vertexAttribDivisor"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "vertexAttribDivisor"))]
     pub fn vertex_attrib_divisor(&self, index: u32, divisor: u32) {
         let _ = (index, divisor);
         match self.absent {}
@@ -14,7 +14,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.drawArraysInstanced`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawArraysInstanced"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawArraysInstanced"))]
     pub fn draw_arrays_instanced(&self, mode: u32, first: i32, count: i32, instance_count: i32) {
         let _ = (mode, first, count, instance_count);
         match self.absent {}
@@ -22,7 +22,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.drawElementsInstanced`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawElementsInstanced"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawElementsInstanced"))]
     pub fn draw_elements_instanced(
         &self,
         mode: u32,
@@ -37,7 +37,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.drawRangeElements`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawRangeElements"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawRangeElements"))]
     pub fn draw_range_elements(
         &self,
         mode: u32,
@@ -53,7 +53,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.drawBuffers`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawBuffers"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawBuffers"))]
     pub fn draw_buffers(&self, buffers: &[u32]) {
         let _ = buffers;
         match self.absent {}
@@ -61,7 +61,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.clearBufferfv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBufferfv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBufferfv"))]
     pub fn clear_bufferfv(&self, buffer: u32, drawbuffer: i32, values: Float32List) {
         let _ = (buffer, drawbuffer, values);
         match self.absent {}
@@ -69,7 +69,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.clearBufferfv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBufferfv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBufferfv"))]
     pub fn clear_bufferfv_with_src_offset(
         &self,
         buffer: u32,
@@ -83,7 +83,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.clearBufferiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBufferiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBufferiv"))]
     pub fn clear_bufferiv(&self, buffer: u32, drawbuffer: i32, values: Int32List) {
         let _ = (buffer, drawbuffer, values);
         match self.absent {}
@@ -91,7 +91,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.clearBufferiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBufferiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBufferiv"))]
     pub fn clear_bufferiv_with_src_offset(
         &self,
         buffer: u32,
@@ -105,7 +105,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.clearBufferuiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBufferuiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBufferuiv"))]
     pub fn clear_bufferuiv(&self, buffer: u32, drawbuffer: i32, values: Uint32List) {
         let _ = (buffer, drawbuffer, values);
         match self.absent {}
@@ -115,7 +115,7 @@ impl WebGl2RenderingContext {
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.clearBufferuiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBufferuiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBufferuiv"))]
     pub fn clear_bufferuiv_with_src_offset(
         &self,
         buffer: u32,
@@ -129,7 +129,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.clearBufferfi`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearBufferfi"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearBufferfi"))]
     pub fn clear_bufferfi(&self, buffer: u32, drawbuffer: i32, depth: f32, stencil: i32) {
         let _ = (buffer, drawbuffer, depth, stencil);
         match self.absent {}
@@ -137,14 +137,14 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.createQuery`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createQuery"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createQuery"))]
     pub fn create_query(&self) -> WebGlQuery {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.deleteQuery`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteQuery"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteQuery"))]
     pub fn delete_query(&self, query: Option<&WebGlQuery>) {
         let _ = query;
         match self.absent {}
@@ -152,7 +152,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.isQuery`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isQuery"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isQuery"))]
     pub fn is_query(&self, query: Option<&WebGlQuery>) -> bool {
         let _ = query;
         match self.absent {}
@@ -160,7 +160,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.beginQuery`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "beginQuery"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginQuery"))]
     pub fn begin_query(&self, target: u32, query: &WebGlQuery) {
         let _ = (target, query);
         match self.absent {}
@@ -168,7 +168,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.endQuery`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "endQuery"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "endQuery"))]
     pub fn end_query(&self, target: u32) {
         let _ = target;
         match self.absent {}
@@ -176,7 +176,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getQuery`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getQuery"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getQuery"))]
     pub fn get_query(&self, target: u32, pname: u32) -> Option<WebGlQuery> {
         let _ = (target, pname);
         match self.absent {}
@@ -184,7 +184,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getQueryParameter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getQueryParameter"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getQueryParameter"))]
     pub fn get_query_parameter(&self, query: &WebGlQuery, pname: u32) -> JsValue {
         let _ = (query, pname);
         match self.absent {}
@@ -192,7 +192,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.createSampler`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createSampler"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createSampler"))]
     pub fn create_sampler(&self) -> WebGlSampler {
         match self.absent {}
     }

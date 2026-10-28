@@ -5,7 +5,7 @@
 
 /// `AudioContext`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioContext).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioContext"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioContext"))]
 pub struct AudioContext {
     pub(in crate::sys) parent: BaseAudioContext,
 }
@@ -13,21 +13,21 @@ pub struct AudioContext {
 impl std::ops::Deref for AudioContext {
     type Target = BaseAudioContext;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &BaseAudioContext {
         &self.parent
     }
 }
 
 impl Clone for AudioContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for AudioContext {
 impl Eq for AudioContext {}
 
 impl Handle for AudioContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioContext"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for AudioContext {
 impl AudioContext {
     /// `new AudioContext(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "AudioContext"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "AudioContext"))]
     pub fn new(scope: &Window) -> AudioContext {
         match scope.absent {}
     }
 
     /// `new AudioContext(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "AudioContext"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "AudioContext"))]
     pub fn new_with_context_options(
         scope: &Window,
         context_options: &AudioContextOptions,
@@ -71,14 +71,14 @@ impl AudioContext {
 
     /// `AudioContext.baseLatency`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseLatency"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseLatency"))]
     pub fn base_latency(&self) -> f64 {
         match self.absent {}
     }
 
     /// `AudioContext.outputLatency`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioContext.outputLatency`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "outputLatency"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "outputLatency"))]
     pub fn output_latency(&self, feature: crate::features::AudioContextOutputLatency) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -86,7 +86,7 @@ impl AudioContext {
 
     /// `AudioContext.sinkId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioContext.sinkId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sinkId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sinkId"))]
     pub fn sink_id(&self, feature: crate::features::AudioContextSinkId) -> StringOrAudioSinkInfo {
         let _ = feature;
         match self.absent {}
@@ -94,7 +94,7 @@ impl AudioContext {
 
     /// `AudioContext.onsinkchange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioContext.sinkchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsinkchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsinkchange"))]
     pub fn onsinkchange(&self, feature: crate::features::AudioContextOnsinkchange) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -102,7 +102,7 @@ impl AudioContext {
 
     /// `AudioContext.onsinkchange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioContext.sinkchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsinkchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsinkchange"))]
     pub fn set_onsinkchange(
         &self,
         feature: crate::features::AudioContextOnsinkchange,
@@ -114,7 +114,7 @@ impl AudioContext {
 
     /// `AudioContext.onerror`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioContext.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self, feature: crate::features::AudioContextOnerror) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -122,7 +122,7 @@ impl AudioContext {
 
     /// `AudioContext.onerror`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioContext.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(
         &self,
         feature: crate::features::AudioContextOnerror,
@@ -134,7 +134,7 @@ impl AudioContext {
 
     /// `AudioContext.playbackStats`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.AudioContext.playbackStats`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "playbackStats"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "playbackStats"))]
     pub fn playback_stats(
         &self,
         feature: crate::features::AudioContextPlaybackStats,

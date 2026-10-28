@@ -6,70 +6,70 @@
 impl SvgfeDiffuseLightingElement {
     /// `SVGFEDiffuseLightingElement.in1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in1"))]
     pub fn in_1(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.surfaceScale`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "surfaceScale"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "surfaceScale"))]
     pub fn surface_scale(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.diffuseConstant`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "diffuseConstant"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "diffuseConstant"))]
     pub fn diffuse_constant(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.kernelUnitLengthX`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "kernelUnitLengthX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "kernelUnitLengthX"))]
     pub fn kernel_unit_length_x(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.kernelUnitLengthY`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "kernelUnitLengthY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "kernelUnitLengthY"))]
     pub fn kernel_unit_length_y(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEDiffuseLightingElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -77,7 +77,7 @@ impl SvgfeDiffuseLightingElement {
 
 /// `SVGFEDistantLightElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEDistantLightElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEDistantLightElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEDistantLightElement"))]
 pub struct SvgfeDistantLightElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -85,21 +85,21 @@ pub struct SvgfeDistantLightElement {
 impl std::ops::Deref for SvgfeDistantLightElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeDistantLightElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeDistantLightElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -109,14 +109,14 @@ impl PartialEq for SvgfeDistantLightElement {
 impl Eq for SvgfeDistantLightElement {}
 
 impl Handle for SvgfeDistantLightElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeDistantLightElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEDistantLightElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEDistantLightElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -125,14 +125,14 @@ impl Interface for SvgfeDistantLightElement {
 impl SvgfeDistantLightElement {
     /// `SVGFEDistantLightElement.azimuth`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "azimuth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "azimuth"))]
     pub fn azimuth(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEDistantLightElement.elevation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "elevation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "elevation"))]
     pub fn elevation(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
@@ -140,7 +140,7 @@ impl SvgfeDistantLightElement {
 
 /// `SVGFEPointLightElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEPointLightElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEPointLightElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEPointLightElement"))]
 pub struct SvgfePointLightElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -148,21 +148,21 @@ pub struct SvgfePointLightElement {
 impl std::ops::Deref for SvgfePointLightElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfePointLightElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfePointLightElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -172,14 +172,14 @@ impl PartialEq for SvgfePointLightElement {
 impl Eq for SvgfePointLightElement {}
 
 impl Handle for SvgfePointLightElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfePointLightElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEPointLightElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEPointLightElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -188,21 +188,21 @@ impl Interface for SvgfePointLightElement {
 impl SvgfePointLightElement {
     /// `SVGFEPointLightElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEPointLightElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEPointLightElement.z`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "z"))]
     pub fn z(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }

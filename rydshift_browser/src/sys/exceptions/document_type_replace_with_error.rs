@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// What `DocumentTypeReplaceWith` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentTypeReplaceWithError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -22,11 +22,11 @@ impl From<DocumentTypeReplaceWithError> for crate::Error {
 }
 
 /// What `DocumentFragmentPrepend` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentFragmentPrependError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -40,11 +40,11 @@ impl From<DocumentFragmentPrependError> for crate::Error {
 }
 
 /// What `DocumentFragmentAppend` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentFragmentAppendError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -58,11 +58,11 @@ impl From<DocumentFragmentAppendError> for crate::Error {
 }
 
 /// What `DocumentFragmentReplaceChildren` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentFragmentReplaceChildrenError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -78,11 +78,11 @@ impl From<DocumentFragmentReplaceChildrenError> for crate::Error {
 }
 
 /// What `DocumentFragmentMoveBefore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum DocumentFragmentMoveBeforeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -96,13 +96,13 @@ impl From<DocumentFragmentMoveBeforeError> for crate::Error {
 }
 
 /// What `ElementInsertAdjacentText` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementInsertAdjacentTextError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
 }
 
@@ -117,11 +117,11 @@ impl From<ElementInsertAdjacentTextError> for crate::Error {
 }
 
 /// What `ElementPrepend` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementPrependError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -135,11 +135,11 @@ impl From<ElementPrependError> for crate::Error {
 }
 
 /// What `ElementAppend` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementAppendError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -153,11 +153,11 @@ impl From<ElementAppendError> for crate::Error {
 }
 
 /// What `ElementReplaceChildren` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementReplaceChildrenError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -171,11 +171,11 @@ impl From<ElementReplaceChildrenError> for crate::Error {
 }
 
 /// What `ElementMoveBefore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementMoveBeforeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -189,11 +189,11 @@ impl From<ElementMoveBeforeError> for crate::Error {
 }
 
 /// What `ElementBefore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementBeforeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 

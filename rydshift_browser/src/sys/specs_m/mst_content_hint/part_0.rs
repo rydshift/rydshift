@@ -6,7 +6,7 @@
 impl MediaStreamTrack {
     /// `MediaStreamTrack.contentHint`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.MediaStreamTrack.contentHint`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "contentHint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "contentHint"))]
     pub fn content_hint(&self, feature: crate::features::MediaStreamTrackContentHint) -> String {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl MediaStreamTrack {
 
     /// `MediaStreamTrack.contentHint`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.MediaStreamTrack.contentHint`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "contentHint"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "contentHint"))]
     pub fn set_content_hint(
         &self,
         feature: crate::features::MediaStreamTrackContentHint,
@@ -26,16 +26,16 @@ impl MediaStreamTrack {
 }
 
 /// The enumeration `RTCDegradationPreference`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcDegradationPreference {
-    #[cfg_attr(rydshift, rydshift::host(value = "maintain-framerate"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "maintain-framerate"))]
     MaintainFramerate,
-    #[cfg_attr(rydshift, rydshift::host(value = "maintain-resolution"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "maintain-resolution"))]
     MaintainResolution,
-    #[cfg_attr(rydshift, rydshift::host(value = "balanced"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "balanced"))]
     Balanced,
-    #[cfg_attr(rydshift, rydshift::host(value = "maintain-framerate-and-resolution"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "maintain-framerate-and-resolution"))]
     MaintainFramerateAndResolution(
         crate::features::RtcDegradationPreferenceMaintainFramerateAndResolution,
     ),

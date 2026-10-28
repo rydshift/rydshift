@@ -5,7 +5,7 @@
 
 /// `DelayNode`: [MDN](https://developer.mozilla.org/docs/Web/API/DelayNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DelayNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DelayNode"))]
 pub struct DelayNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -13,21 +13,21 @@ pub struct DelayNode {
 impl std::ops::Deref for DelayNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for DelayNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DelayNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for DelayNode {
 impl Eq for DelayNode {}
 
 impl Handle for DelayNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DelayNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DelayNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DelayNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for DelayNode {
 impl DelayNode {
     /// `new DelayNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DelayNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DelayNode", throws))]
     pub fn new(scope: &Window, context: &BaseAudioContext) -> Result<DelayNode, JsError> {
         let _ = context;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl DelayNode {
 
     /// `new DelayNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DelayNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DelayNode", throws))]
     pub fn new_with_options(
         scope: &Window,
         context: &BaseAudioContext,
@@ -73,7 +73,7 @@ impl DelayNode {
 
     /// `DelayNode.delayTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "delayTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "delayTime"))]
     pub fn delay_time(&self) -> AudioParam {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl DelayNode {
 
 /// `DynamicsCompressorNode`: [MDN](https://developer.mozilla.org/docs/Web/API/DynamicsCompressorNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DynamicsCompressorNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DynamicsCompressorNode"))]
 pub struct DynamicsCompressorNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -89,21 +89,21 @@ pub struct DynamicsCompressorNode {
 impl std::ops::Deref for DynamicsCompressorNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for DynamicsCompressorNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DynamicsCompressorNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -113,14 +113,14 @@ impl PartialEq for DynamicsCompressorNode {
 impl Eq for DynamicsCompressorNode {}
 
 impl Handle for DynamicsCompressorNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DynamicsCompressorNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DynamicsCompressorNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DynamicsCompressorNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -131,7 +131,7 @@ impl DynamicsCompressorNode {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "DynamicsCompressorNode", throws)
+        rydshift::web(constructor = "DynamicsCompressorNode", throws)
     )]
     pub fn new(
         scope: &Window,
@@ -145,7 +145,7 @@ impl DynamicsCompressorNode {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "DynamicsCompressorNode", throws)
+        rydshift::web(constructor = "DynamicsCompressorNode", throws)
     )]
     pub fn new_with_options(
         scope: &Window,
@@ -158,42 +158,42 @@ impl DynamicsCompressorNode {
 
     /// `DynamicsCompressorNode.threshold`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "threshold"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "threshold"))]
     pub fn threshold(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `DynamicsCompressorNode.knee`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "knee"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "knee"))]
     pub fn knee(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `DynamicsCompressorNode.ratio`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ratio"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ratio"))]
     pub fn ratio(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `DynamicsCompressorNode.reduction`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "reduction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "reduction"))]
     pub fn reduction(&self) -> f32 {
         match self.absent {}
     }
 
     /// `DynamicsCompressorNode.attack`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "attack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "attack"))]
     pub fn attack(&self) -> AudioParam {
         match self.absent {}
     }
 
     /// `DynamicsCompressorNode.release`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "release"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "release"))]
     pub fn release(&self) -> AudioParam {
         match self.absent {}
     }

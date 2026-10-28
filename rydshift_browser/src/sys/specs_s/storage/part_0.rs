@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.storage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "storage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "storage"))]
     pub fn storage(&self) -> StorageManager {
         match self.absent {}
     }
@@ -15,7 +15,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.storage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "storage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "storage"))]
     pub fn storage(&self) -> StorageManager {
         match self.absent {}
     }
@@ -23,20 +23,20 @@ impl WorkerNavigator {
 
 /// `StorageManager`: [MDN](https://developer.mozilla.org/docs/Web/API/StorageManager).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "StorageManager"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "StorageManager"))]
 pub struct StorageManager {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for StorageManager {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for StorageManager {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -46,14 +46,14 @@ impl PartialEq for StorageManager {
 impl Eq for StorageManager {}
 
 impl Handle for StorageManager {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for StorageManager {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StorageManager"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "StorageManager"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -62,32 +62,32 @@ impl Interface for StorageManager {
 impl StorageManager {
     /// `StorageManager.persisted`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "persisted", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "persisted", throws, promise))]
     pub fn persisted(&self) -> Promised<Result<bool, JsError>> {
         match self.absent {}
     }
 
     /// `StorageManager.persist`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "persist", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "persist", throws, promise))]
     pub fn persist(&self) -> Promised<Result<bool, JsError>> {
         match self.absent {}
     }
 
     /// `StorageManager.estimate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "estimate", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "estimate", throws, promise))]
     pub fn estimate(&self) -> Promised<Result<StorageEstimate, JsError>> {
         match self.absent {}
     }
 }
 
 /// The dictionary `StorageEstimate`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct StorageEstimate {
-    #[cfg_attr(rydshift, rydshift::host(member = "usage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usage"))]
     pub usage: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "quota"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "quota"))]
     pub quota: Option<u64>,
 }

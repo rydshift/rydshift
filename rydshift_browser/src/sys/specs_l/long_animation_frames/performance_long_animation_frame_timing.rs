@@ -7,7 +7,7 @@
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming`).
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "PerformanceLongAnimationFrameTiming")
+    rydshift::web(interface = "PerformanceLongAnimationFrameTiming")
 )]
 pub struct PerformanceLongAnimationFrameTiming {
     pub(in crate::sys) parent: PerformanceEntry,
@@ -16,21 +16,21 @@ pub struct PerformanceLongAnimationFrameTiming {
 impl std::ops::Deref for PerformanceLongAnimationFrameTiming {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for PerformanceLongAnimationFrameTiming {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceLongAnimationFrameTiming {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -40,7 +40,7 @@ impl PartialEq for PerformanceLongAnimationFrameTiming {
 impl Eq for PerformanceLongAnimationFrameTiming {}
 
 impl Handle for PerformanceLongAnimationFrameTiming {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -49,7 +49,7 @@ impl Handle for PerformanceLongAnimationFrameTiming {
 impl Interface for PerformanceLongAnimationFrameTiming {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "PerformanceLongAnimationFrameTiming")
+        rydshift::web(instance_of = "PerformanceLongAnimationFrameTiming")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -59,70 +59,70 @@ impl Interface for PerformanceLongAnimationFrameTiming {
 impl PerformanceLongAnimationFrameTiming {
     /// `PerformanceLongAnimationFrameTiming.startTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "startTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "startTime"))]
     pub fn start_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.duration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.entryType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "entryType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "entryType"))]
     pub fn entry_type(&self) -> String {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.renderStart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming.renderStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "renderStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "renderStart"))]
     pub fn render_start(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.styleAndLayoutStart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming.styleAndLayoutStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "styleAndLayoutStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "styleAndLayoutStart"))]
     pub fn style_and_layout_start(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.blockingDuration`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming.blockingDuration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "blockingDuration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "blockingDuration"))]
     pub fn blocking_duration(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.firstUIEventTimestamp`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming.firstUIEventTimestamp`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "firstUIEventTimestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "firstUIEventTimestamp"))]
     pub fn first_ui_event_timestamp(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.scripts`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming.scripts`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scripts"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scripts"))]
     pub fn scripts(&self) -> Vec<PerformanceScriptTiming> {
         match self.absent {}
     }
 
     /// `PerformanceLongAnimationFrameTiming.toJSON`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -130,7 +130,7 @@ impl PerformanceLongAnimationFrameTiming {
 
 /// `PerformanceScriptTiming`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceScriptTiming).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceScriptTiming`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceScriptTiming"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceScriptTiming"))]
 pub struct PerformanceScriptTiming {
     pub(in crate::sys) parent: PerformanceEntry,
 }
@@ -138,21 +138,21 @@ pub struct PerformanceScriptTiming {
 impl std::ops::Deref for PerformanceScriptTiming {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for PerformanceScriptTiming {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceScriptTiming {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -162,14 +162,14 @@ impl PartialEq for PerformanceScriptTiming {
 impl Eq for PerformanceScriptTiming {}
 
 impl Handle for PerformanceScriptTiming {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceScriptTiming {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceScriptTiming"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceScriptTiming"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

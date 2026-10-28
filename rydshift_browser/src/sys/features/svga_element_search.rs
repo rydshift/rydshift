@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `SVGAElement.search`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.search`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementSearch {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct SvgaElementSearch {
 
 impl SvgaElementSearch {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.search"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.search"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl SvgaElementSearch {
 
 /// Proof that the scope has `SVGAElement.hash`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGAElement.hash`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementHash {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct SvgaElementHash {
 
 impl SvgaElementHash {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.hash"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.hash"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl SvgaElementHash {
 
 /// Proof that the scope has `SVGAElement.hreflang`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.hreflang`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementHreflang {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct SvgaElementHreflang {
 
 impl SvgaElementHreflang {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.hreflang"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.hreflang"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl SvgaElementHreflang {
 
 /// Proof that the scope has `SVGAElement.type`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGAElement.type`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgaElementType {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct SvgaElementType {
 
 impl SvgaElementType {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGAElement.type"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGAElement.type"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl SvgaElementType {
 
 /// Proof that the scope has `WEBGL_compressed_texture_pvrtc`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WEBGL_compressed_texture_pvrtc`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebglCompressedTexturePvrtc {
     _detected: (),
@@ -79,7 +79,7 @@ impl WebglCompressedTexturePvrtc {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "WEBGL_compressed_texture_pvrtc")
+        rydshift::web(detect_global = "WEBGL_compressed_texture_pvrtc")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -88,7 +88,7 @@ impl WebglCompressedTexturePvrtc {
 
 /// Proof that the scope has `WEBGL_compressed_texture_s3tc`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WEBGL_compressed_texture_s3tc`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebglCompressedTextureS3Tc {
     _detected: (),
@@ -98,7 +98,7 @@ impl WebglCompressedTextureS3Tc {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "WEBGL_compressed_texture_s3tc")
+        rydshift::web(detect_global = "WEBGL_compressed_texture_s3tc")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -107,7 +107,7 @@ impl WebglCompressedTextureS3Tc {
 
 /// Proof that the scope has `WEBGL_compressed_texture_s3tc_srgb`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WEBGL_compressed_texture_s3tc_srgb`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebglCompressedTextureS3TcSrgb {
     _detected: (),
@@ -117,7 +117,7 @@ impl WebglCompressedTextureS3TcSrgb {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "WEBGL_compressed_texture_s3tc_srgb")
+        rydshift::web(detect_global = "WEBGL_compressed_texture_s3tc_srgb")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -126,7 +126,7 @@ impl WebglCompressedTextureS3TcSrgb {
 
 /// Proof that the scope has `WEBGL_draw_buffers`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WEBGL_draw_buffers`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebglDrawBuffers {
     _detected: (),
@@ -134,7 +134,7 @@ pub struct WebglDrawBuffers {
 
 impl WebglDrawBuffers {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "WEBGL_draw_buffers"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "WEBGL_draw_buffers"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -142,7 +142,7 @@ impl WebglDrawBuffers {
 
 /// Proof that the scope has `WEBGL_multi_draw`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WEBGL_multi_draw`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WebglMultiDraw {
     _detected: (),
@@ -150,7 +150,7 @@ pub struct WebglMultiDraw {
 
 impl WebglMultiDraw {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "WEBGL_multi_draw"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "WEBGL_multi_draw"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -158,7 +158,7 @@ impl WebglMultiDraw {
 
 /// Proof that the scope has `Accelerometer`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Accelerometer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Accelerometer {
     _detected: (),
@@ -166,7 +166,7 @@ pub struct Accelerometer {
 
 impl Accelerometer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Accelerometer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "Accelerometer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -174,7 +174,7 @@ impl Accelerometer {
 
 /// Proof that the scope has `LinearAccelerationSensor`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.LinearAccelerationSensor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct LinearAccelerationSensor {
     _detected: (),
@@ -182,7 +182,7 @@ pub struct LinearAccelerationSensor {
 
 impl LinearAccelerationSensor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "LinearAccelerationSensor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "LinearAccelerationSensor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

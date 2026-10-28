@@ -5,20 +5,20 @@
 
 /// `AudioParam`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioParam).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioParam"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioParam"))]
 pub struct AudioParam {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AudioParam {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioParam {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for AudioParam {
 impl Eq for AudioParam {}
 
 impl Handle for AudioParam {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioParam {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioParam"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioParam"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for AudioParam {
 impl AudioParam {
     /// `AudioParam.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> f32 {
         match self.absent {}
     }
 
     /// `AudioParam.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value"))]
     pub fn set_value(&self, value: f32) {
         let _ = value;
         match self.absent {}
@@ -59,7 +59,7 @@ impl AudioParam {
 
     /// `AudioParam.automationRate`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioParam.automationRate`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "automationRate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "automationRate"))]
     pub fn automation_rate(
         &self,
         feature: crate::features::AudioParamAutomationRate,
@@ -70,7 +70,7 @@ impl AudioParam {
 
     /// `AudioParam.automationRate`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioParam.automationRate`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "automationRate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "automationRate"))]
     pub fn set_automation_rate(
         &self,
         feature: crate::features::AudioParamAutomationRate,
@@ -82,28 +82,28 @@ impl AudioParam {
 
     /// `AudioParam.defaultValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "defaultValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "defaultValue"))]
     pub fn default_value(&self) -> f32 {
         match self.absent {}
     }
 
     /// `AudioParam.minValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "minValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "minValue"))]
     pub fn min_value(&self) -> f32 {
         match self.absent {}
     }
 
     /// `AudioParam.maxValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxValue"))]
     pub fn max_value(&self) -> f32 {
         match self.absent {}
     }
 
     /// `AudioParam.setValueAtTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setValueAtTime", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setValueAtTime", throws))]
     pub fn set_value_at_time(&self, value: f32, start_time: f64) -> Result<AudioParam, JsError> {
         let _ = (value, start_time);
         match self.absent {}
@@ -111,7 +111,7 @@ impl AudioParam {
 
     /// `AudioParam.linearRampToValueAtTime`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioParam.linearRampToValueAtTime`).
-    #[cfg_attr(rydshift, rydshift::host(method = "linearRampToValueAtTime", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "linearRampToValueAtTime", throws))]
     pub fn linear_ramp_to_value_at_time(
         &self,
         feature: crate::features::AudioParamLinearRampToValueAtTime,
@@ -126,7 +126,7 @@ impl AudioParam {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioParam.exponentialRampToValueAtTime`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "exponentialRampToValueAtTime", throws)
+        rydshift::web(method = "exponentialRampToValueAtTime", throws)
     )]
     pub fn exponential_ramp_to_value_at_time(
         &self,
@@ -142,7 +142,7 @@ impl AudioParam {
 impl AudioParam {
     /// `AudioParam.setTargetAtTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTargetAtTime", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTargetAtTime", throws))]
     pub fn set_target_at_time(
         &self,
         target: f32,
@@ -155,7 +155,7 @@ impl AudioParam {
 
     /// `AudioParam.setValueCurveAtTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setValueCurveAtTime", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setValueCurveAtTime", throws))]
     pub fn set_value_curve_at_time(
         &self,
         values: &[f32],
@@ -168,7 +168,7 @@ impl AudioParam {
 
     /// `AudioParam.cancelScheduledValues`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioParam.cancelScheduledValues`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancelScheduledValues", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancelScheduledValues", throws))]
     pub fn cancel_scheduled_values(
         &self,
         feature: crate::features::AudioParamCancelScheduledValues,
@@ -180,7 +180,7 @@ impl AudioParam {
 
     /// `AudioParam.cancelAndHoldAtTime`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioParam.cancelAndHoldAtTime`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancelAndHoldAtTime"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancelAndHoldAtTime"))]
     pub fn cancel_and_hold_at_time(
         &self,
         feature: crate::features::AudioParamCancelAndHoldAtTime,

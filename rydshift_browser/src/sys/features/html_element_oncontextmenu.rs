@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `HTMLElement.oncontextmenu`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOncontextmenu {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct HtmlElementOncontextmenu {
 
 impl HtmlElementOncontextmenu {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.oncontextmenu"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.oncontextmenu"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl HtmlElementOncontextmenu {
 
 /// Proof that the scope has `HTMLElement.onkeypress`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnkeypress {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct HtmlElementOnkeypress {
 
 impl HtmlElementOnkeypress {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onkeypress"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.onkeypress"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl HtmlElementOnkeypress {
 
 /// Proof that the scope has `HTMLElement.onscrollend`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnscrollend {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct HtmlElementOnscrollend {
 
 impl HtmlElementOnscrollend {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.onscrollend"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl HtmlElementOnscrollend {
 
 /// Proof that the scope has `HTMLElement.onwheel`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnwheel {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct HtmlElementOnwheel {
 
 impl HtmlElementOnwheel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.onwheel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl HtmlElementOnwheel {
 
 /// Proof that the scope has `HTMLElement.onpointerrawupdate`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.pointerrawupdate_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnpointerrawupdate {
     _detected: (),
@@ -79,7 +79,7 @@ impl HtmlElementOnpointerrawupdate {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLElement.onpointerrawupdate")
+        rydshift::web(detect_member = "HTMLElement.onpointerrawupdate")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -88,7 +88,7 @@ impl HtmlElementOnpointerrawupdate {
 
 /// Proof that the scope has `HTMLElement.onselectstart`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Node.selectstart_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnselectstart {
     _detected: (),
@@ -96,7 +96,7 @@ pub struct HtmlElementOnselectstart {
 
 impl HtmlElementOnselectstart {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onselectstart"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.onselectstart"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -104,7 +104,7 @@ impl HtmlElementOnselectstart {
 
 /// Proof that the scope has `HTMLElement.ontouchstart`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOntouchstart {
     _detected: (),
@@ -112,7 +112,7 @@ pub struct HtmlElementOntouchstart {
 
 impl HtmlElementOntouchstart {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.ontouchstart"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.ontouchstart"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +120,7 @@ impl HtmlElementOntouchstart {
 
 /// Proof that the scope has `HTMLElement.ontouchend`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOntouchend {
     _detected: (),
@@ -128,7 +128,7 @@ pub struct HtmlElementOntouchend {
 
 impl HtmlElementOntouchend {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.ontouchend"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.ontouchend"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +136,7 @@ impl HtmlElementOntouchend {
 
 /// Proof that the scope has `HTMLElement.ontouchmove`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOntouchmove {
     _detected: (),
@@ -144,7 +144,7 @@ pub struct HtmlElementOntouchmove {
 
 impl HtmlElementOntouchmove {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.ontouchmove"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.ontouchmove"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +152,7 @@ impl HtmlElementOntouchmove {
 
 /// Proof that the scope has `HTMLElement.ontouchcancel`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOntouchcancel {
     _detected: (),
@@ -160,7 +160,7 @@ pub struct HtmlElementOntouchcancel {
 
 impl HtmlElementOntouchcancel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.ontouchcancel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.ontouchcancel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

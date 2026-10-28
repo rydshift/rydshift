@@ -6,14 +6,14 @@
 impl HtmlElement {
     /// `HTMLElement.ontransitionrun`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionrun"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionrun"))]
     pub fn ontransitionrun(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ontransitionrun`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionrun"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionrun"))]
     pub fn set_ontransitionrun(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ontransitionstart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionstart"))]
     pub fn ontransitionstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ontransitionstart`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionstart"))]
     pub fn set_ontransitionstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ontransitionend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionend"))]
     pub fn ontransitionend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ontransitionend`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionend"))]
     pub fn set_ontransitionend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ontransitioncancel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitioncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitioncancel"))]
     pub fn ontransitioncancel(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ontransitioncancel`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitioncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitioncancel"))]
     pub fn set_ontransitioncancel(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl HtmlElement {
 impl Window {
     /// `Window.ontransitionrun`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionrun"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionrun"))]
     pub fn ontransitionrun(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ontransitionrun`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionrun"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionrun"))]
     pub fn set_ontransitionrun(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl Window {
 
     /// `Window.ontransitionstart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionstart"))]
     pub fn ontransitionstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ontransitionstart`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionstart"))]
     pub fn set_ontransitionstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl Window {
 
     /// `Window.ontransitionend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionend"))]
     pub fn ontransitionend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ontransitionend`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionend"))]
     pub fn set_ontransitionend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl Window {
 
     /// `Window.ontransitioncancel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitioncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitioncancel"))]
     pub fn ontransitioncancel(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ontransitioncancel`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitioncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitioncancel"))]
     pub fn set_ontransitioncancel(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -130,14 +130,14 @@ impl Window {
 impl MathMlElement {
     /// `MathMLElement.ontransitionrun`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionrun"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionrun"))]
     pub fn ontransitionrun(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.ontransitionrun`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionrun"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionrun"))]
     pub fn set_ontransitionrun(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -145,14 +145,14 @@ impl MathMlElement {
 
     /// `MathMLElement.ontransitionstart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionstart"))]
     pub fn ontransitionstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.ontransitionstart`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionstart"))]
     pub fn set_ontransitionstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -160,14 +160,14 @@ impl MathMlElement {
 
     /// `MathMLElement.ontransitionend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitionend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitionend"))]
     pub fn ontransitionend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.ontransitionend`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitionend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitionend"))]
     pub fn set_ontransitionend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -175,14 +175,14 @@ impl MathMlElement {
 
     /// `MathMLElement.ontransitioncancel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontransitioncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontransitioncancel"))]
     pub fn ontransitioncancel(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.ontransitioncancel`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontransitioncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontransitioncancel"))]
     pub fn set_ontransitioncancel(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -190,21 +190,21 @@ impl MathMlElement {
 }
 
 /// The dictionary `TransitionEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TransitionEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "propertyName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "propertyName"))]
     pub property_name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "elapsedTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "elapsedTime"))]
     pub elapsed_time: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pseudoElement"))]
     pub pseudo_element: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "animation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "animation"))]
     pub animation: Option<Option<CssTransition>>,
 }

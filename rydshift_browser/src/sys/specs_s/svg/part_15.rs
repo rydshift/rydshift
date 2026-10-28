@@ -6,42 +6,42 @@
 impl SvgRectElement {
     /// `SVGRectElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRectElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRectElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRectElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRectElement.rx`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rx"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rx"))]
     pub fn rx(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRectElement.ry`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ry"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ry"))]
     pub fn ry(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
@@ -49,7 +49,7 @@ impl SvgRectElement {
 
 /// `SVGCircleElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGCircleElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGCircleElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGCircleElement"))]
 pub struct SvgCircleElement {
     pub(in crate::sys) parent: SvgGeometryElement,
 }
@@ -57,21 +57,21 @@ pub struct SvgCircleElement {
 impl std::ops::Deref for SvgCircleElement {
     type Target = SvgGeometryElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgGeometryElement {
         &self.parent
     }
 }
 
 impl Clone for SvgCircleElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgCircleElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -81,14 +81,14 @@ impl PartialEq for SvgCircleElement {
 impl Eq for SvgCircleElement {}
 
 impl Handle for SvgCircleElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgCircleElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGCircleElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGCircleElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -97,21 +97,21 @@ impl Interface for SvgCircleElement {
 impl SvgCircleElement {
     /// `SVGCircleElement.cx`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cx"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cx"))]
     pub fn cx(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGCircleElement.cy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cy"))]
     pub fn cy(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGCircleElement.r`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "r"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "r"))]
     pub fn r(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
@@ -119,7 +119,7 @@ impl SvgCircleElement {
 
 /// `SVGEllipseElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGEllipseElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGEllipseElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGEllipseElement"))]
 pub struct SvgEllipseElement {
     pub(in crate::sys) parent: SvgGeometryElement,
 }
@@ -127,21 +127,21 @@ pub struct SvgEllipseElement {
 impl std::ops::Deref for SvgEllipseElement {
     type Target = SvgGeometryElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgGeometryElement {
         &self.parent
     }
 }
 
 impl Clone for SvgEllipseElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgEllipseElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -151,14 +151,14 @@ impl PartialEq for SvgEllipseElement {
 impl Eq for SvgEllipseElement {}
 
 impl Handle for SvgEllipseElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgEllipseElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGEllipseElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGEllipseElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -167,28 +167,28 @@ impl Interface for SvgEllipseElement {
 impl SvgEllipseElement {
     /// `SVGEllipseElement.cx`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cx"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cx"))]
     pub fn cx(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGEllipseElement.cy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cy"))]
     pub fn cy(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGEllipseElement.rx`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rx"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rx"))]
     pub fn rx(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGEllipseElement.ry`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ry"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ry"))]
     pub fn ry(&self) -> SvgAnimatedLength {
         match self.absent {}
     }

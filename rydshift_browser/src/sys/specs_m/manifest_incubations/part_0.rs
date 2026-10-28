@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.onappinstalled`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.appinstalled_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onappinstalled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onappinstalled"))]
     pub fn onappinstalled(&self, feature: crate::features::WindowOnappinstalled) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Window {
 
     /// `Window.onappinstalled`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.appinstalled_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onappinstalled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onappinstalled"))]
     pub fn set_onappinstalled(
         &self,
         feature: crate::features::WindowOnappinstalled,
@@ -26,7 +26,7 @@ impl Window {
 
     /// `Window.onbeforeinstallprompt`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.beforeinstallprompt_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeinstallprompt"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeinstallprompt"))]
     pub fn onbeforeinstallprompt(
         &self,
         feature: crate::features::WindowOnbeforeinstallprompt,
@@ -37,7 +37,7 @@ impl Window {
 
     /// `Window.onbeforeinstallprompt`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.beforeinstallprompt_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeinstallprompt"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeinstallprompt"))]
     pub fn set_onbeforeinstallprompt(
         &self,
         feature: crate::features::WindowOnbeforeinstallprompt,
@@ -50,7 +50,7 @@ impl Window {
 
 /// `BeforeInstallPromptEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/BeforeInstallPromptEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BeforeInstallPromptEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "BeforeInstallPromptEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BeforeInstallPromptEvent"))]
 pub struct BeforeInstallPromptEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -58,21 +58,21 @@ pub struct BeforeInstallPromptEvent {
 impl std::ops::Deref for BeforeInstallPromptEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for BeforeInstallPromptEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BeforeInstallPromptEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -82,14 +82,14 @@ impl PartialEq for BeforeInstallPromptEvent {
 impl Eq for BeforeInstallPromptEvent {}
 
 impl Handle for BeforeInstallPromptEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for BeforeInstallPromptEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BeforeInstallPromptEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "BeforeInstallPromptEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -98,7 +98,7 @@ impl Interface for BeforeInstallPromptEvent {
 impl BeforeInstallPromptEvent {
     /// `new BeforeInstallPromptEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BeforeInstallPromptEvent.BeforeInstallPromptEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BeforeInstallPromptEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BeforeInstallPromptEvent"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::BeforeInstallPromptEvent,
@@ -110,7 +110,7 @@ impl BeforeInstallPromptEvent {
 
     /// `new BeforeInstallPromptEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BeforeInstallPromptEvent.BeforeInstallPromptEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BeforeInstallPromptEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BeforeInstallPromptEvent"))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         feature: crate::features::BeforeInstallPromptEvent,
@@ -123,7 +123,7 @@ impl BeforeInstallPromptEvent {
 
     /// `BeforeInstallPromptEvent.prompt`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BeforeInstallPromptEvent.prompt`).
-    #[cfg_attr(rydshift, rydshift::host(method = "prompt", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "prompt", throws, promise))]
     pub fn prompt(
         &self,
         feature: crate::features::BeforeInstallPromptEventPrompt,
@@ -134,19 +134,19 @@ impl BeforeInstallPromptEvent {
 }
 
 /// The dictionary `PromptResponseObject`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PromptResponseObject {
-    #[cfg_attr(rydshift, rydshift::host(member = "userChoice"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "userChoice"))]
     pub user_choice: Option<AppBannerPromptOutcome>,
 }
 
 /// The enumeration `AppBannerPromptOutcome`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AppBannerPromptOutcome {
-    #[cfg_attr(rydshift, rydshift::host(value = "accepted"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "accepted"))]
     Accepted,
-    #[cfg_attr(rydshift, rydshift::host(value = "dismissed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "dismissed"))]
     Dismissed,
 }

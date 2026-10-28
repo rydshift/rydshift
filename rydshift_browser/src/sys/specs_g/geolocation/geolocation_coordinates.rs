@@ -5,20 +5,20 @@
 
 /// `GeolocationCoordinates`: [MDN](https://developer.mozilla.org/docs/Web/API/GeolocationCoordinates).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "GeolocationCoordinates"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GeolocationCoordinates"))]
 pub struct GeolocationCoordinates {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GeolocationCoordinates {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GeolocationCoordinates {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for GeolocationCoordinates {
 impl Eq for GeolocationCoordinates {}
 
 impl Handle for GeolocationCoordinates {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GeolocationCoordinates {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GeolocationCoordinates"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GeolocationCoordinates"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,56 +44,56 @@ impl Interface for GeolocationCoordinates {
 impl GeolocationCoordinates {
     /// `GeolocationCoordinates.accuracy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "accuracy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "accuracy"))]
     pub fn accuracy(&self) -> f64 {
         match self.absent {}
     }
 
     /// `GeolocationCoordinates.latitude`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "latitude"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "latitude"))]
     pub fn latitude(&self) -> f64 {
         match self.absent {}
     }
 
     /// `GeolocationCoordinates.longitude`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "longitude"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "longitude"))]
     pub fn longitude(&self) -> f64 {
         match self.absent {}
     }
 
     /// `GeolocationCoordinates.altitude`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "altitude"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "altitude"))]
     pub fn altitude(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `GeolocationCoordinates.altitudeAccuracy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "altitudeAccuracy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "altitudeAccuracy"))]
     pub fn altitude_accuracy(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `GeolocationCoordinates.heading`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "heading"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "heading"))]
     pub fn heading(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `GeolocationCoordinates.speed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "speed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "speed"))]
     pub fn speed(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `GeolocationCoordinates.toJSON`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.GeolocationCoordinates.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self, feature: crate::features::GeolocationCoordinatesToJson) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -102,20 +102,20 @@ impl GeolocationCoordinates {
 
 /// `GeolocationPositionError`: [MDN](https://developer.mozilla.org/docs/Web/API/GeolocationPositionError).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "GeolocationPositionError"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GeolocationPositionError"))]
 pub struct GeolocationPositionError {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GeolocationPositionError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GeolocationPositionError {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -125,14 +125,14 @@ impl PartialEq for GeolocationPositionError {
 impl Eq for GeolocationPositionError {}
 
 impl Handle for GeolocationPositionError {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GeolocationPositionError {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GeolocationPositionError"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GeolocationPositionError"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -141,14 +141,14 @@ impl Interface for GeolocationPositionError {
 impl GeolocationPositionError {
     /// `GeolocationPositionError.code`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "code"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "code"))]
     pub fn code(&self) -> u16 {
         match self.absent {}
     }
 
     /// `GeolocationPositionError.message`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "message"))]
     pub fn message(&self) -> String {
         match self.absent {}
     }
@@ -168,20 +168,20 @@ impl GeolocationPositionError {
 impl Navigator {
     /// `Navigator.geolocation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "geolocation", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "geolocation", throws))]
     pub fn geolocation(&self) -> Result<Geolocation, JsError> {
         match self.absent {}
     }
 }
 
 /// The dictionary `PositionOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PositionOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "enableHighAccuracy"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "enableHighAccuracy"))]
     pub enable_high_accuracy: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "timeout"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "timeout"))]
     pub timeout: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "maximumAge"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "maximumAge"))]
     pub maximum_age: Option<u32>,
 }

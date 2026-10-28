@@ -6,14 +6,14 @@
 impl TextEvent {
     /// `TextEvent.data`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TextEvent.data`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> String {
         match self.absent {}
     }
 
     /// `TextEvent.initTextEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TextEvent.initTextEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initTextEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initTextEvent"))]
     pub fn init_text_event(&self, type_: &str) {
         let _ = type_;
         match self.absent {}
@@ -21,7 +21,7 @@ impl TextEvent {
 
     /// `TextEvent.initTextEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TextEvent.initTextEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initTextEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initTextEvent"))]
     pub fn init_text_event_with_bubbles(&self, type_: &str, bubbles: bool) {
         let _ = (type_, bubbles);
         match self.absent {}
@@ -29,7 +29,7 @@ impl TextEvent {
 
     /// `TextEvent.initTextEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TextEvent.initTextEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initTextEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initTextEvent"))]
     pub fn init_text_event_with_bubbles_and_cancelable(
         &self,
         type_: &str,
@@ -42,7 +42,7 @@ impl TextEvent {
 
     /// `TextEvent.initTextEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TextEvent.initTextEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initTextEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initTextEvent"))]
     pub fn init_text_event_with_bubbles_and_cancelable_and_view(
         &self,
         type_: &str,
@@ -56,7 +56,7 @@ impl TextEvent {
 
     /// `TextEvent.initTextEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TextEvent.initTextEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initTextEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initTextEvent"))]
     pub fn init_text_event_with_bubbles_and_cancelable_and_view_and_data(
         &self,
         type_: &str,
@@ -71,73 +71,73 @@ impl TextEvent {
 }
 
 /// The dictionary `UIEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct UiEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "view"))]
     pub view: Option<Option<Window>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "which"))]
     pub which: Option<u32>,
 }
 
 /// The dictionary `FocusEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FocusEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "view"))]
     pub view: Option<Option<Window>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "which"))]
     pub which: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "relatedTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "relatedTarget"))]
     pub related_target: Option<Option<EventTarget>>,
 }
 
 /// The dictionary `InputEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct InputEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "view"))]
     pub view: Option<Option<Window>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "which"))]
     pub which: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: Option<Option<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isComposing"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isComposing"))]
     pub is_composing: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "inputType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "inputType"))]
     pub input_type: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "dataTransfer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "dataTransfer"))]
     pub data_transfer: Option<Option<DataTransfer>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "targetRanges"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "targetRanges"))]
     pub target_ranges: Option<Vec<StaticRange>>,
 }

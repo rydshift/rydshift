@@ -5,7 +5,7 @@
 
 /// `CSSPropertyRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSPropertyRule).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPropertyRule`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSPropertyRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSPropertyRule"))]
 pub struct CssPropertyRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -13,21 +13,21 @@ pub struct CssPropertyRule {
 impl std::ops::Deref for CssPropertyRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssPropertyRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssPropertyRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssPropertyRule {
 impl Eq for CssPropertyRule {}
 
 impl Handle for CssPropertyRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssPropertyRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSPropertyRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSPropertyRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,43 +53,43 @@ impl Interface for CssPropertyRule {
 impl CssPropertyRule {
     /// `CSSPropertyRule.name`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPropertyRule.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPropertyRule.syntax`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPropertyRule.syntax`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "syntax"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "syntax"))]
     pub fn syntax(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPropertyRule.inherits`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPropertyRule.inherits`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inherits"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inherits"))]
     pub fn inherits(&self) -> bool {
         match self.absent {}
     }
 
     /// `CSSPropertyRule.initialValue`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPropertyRule.initialValue`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "initialValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "initialValue"))]
     pub fn initial_value(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
 /// The dictionary `PropertyDefinition`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PropertyDefinition {
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "syntax"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "syntax"))]
     pub syntax: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "inherits"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "inherits"))]
     pub inherits: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "initialValue"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "initialValue"))]
     pub initial_value: Option<String>,
 }

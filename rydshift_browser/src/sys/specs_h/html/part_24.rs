@@ -6,21 +6,21 @@
 impl HtmlElement {
     /// `HTMLElement.isContentEditable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isContentEditable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isContentEditable"))]
     pub fn is_content_editable(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLElement.inputMode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "inputMode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inputMode"))]
     pub fn input_mode(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLElement.inputMode`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "inputMode"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "inputMode"))]
     pub fn set_input_mode(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -28,21 +28,21 @@ impl HtmlElement {
 
     /// `HTMLElement.dataset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dataset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dataset"))]
     pub fn dataset(&self) -> DomStringMap {
         match self.absent {}
     }
 
     /// `HTMLElement.nonce`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nonce"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nonce"))]
     pub fn nonce(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLElement.nonce`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "nonce"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "nonce"))]
     pub fn set_nonce(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -50,14 +50,14 @@ impl HtmlElement {
 
     /// `HTMLElement.autofocus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "autofocus"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "autofocus"))]
     pub fn autofocus(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLElement.autofocus`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "autofocus", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "autofocus", throws))]
     pub fn set_autofocus(&self, value: bool) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -65,14 +65,14 @@ impl HtmlElement {
 
     /// `HTMLElement.tabIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "tabIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tabIndex"))]
     pub fn tab_index(&self) -> i32 {
         match self.absent {}
     }
 
     /// `HTMLElement.tabIndex`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "tabIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "tabIndex"))]
     pub fn set_tab_index(&self, value: i32) {
         let _ = value;
         match self.absent {}
@@ -82,14 +82,14 @@ impl HtmlElement {
 impl HtmlElement {
     /// `HTMLElement.focus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "focus"))]
     pub fn focus(&self) {
         match self.absent {}
     }
 
     /// `HTMLElement.focus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "focus"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "focus"))]
     pub fn focus_with_options(&self, options: &FocusOptions) {
         let _ = options;
         match self.absent {}
@@ -97,7 +97,7 @@ impl HtmlElement {
 
     /// `HTMLElement.blur`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blur", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blur", throws))]
     pub fn blur(&self) -> Result<(), JsError> {
         match self.absent {}
     }
@@ -105,7 +105,7 @@ impl HtmlElement {
 
 /// `HTMLUnknownElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLUnknownElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLUnknownElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLUnknownElement"))]
 pub struct HtmlUnknownElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -113,21 +113,21 @@ pub struct HtmlUnknownElement {
 impl std::ops::Deref for HtmlUnknownElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlUnknownElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlUnknownElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -137,14 +137,14 @@ impl PartialEq for HtmlUnknownElement {
 impl Eq for HtmlUnknownElement {}
 
 impl Handle for HtmlUnknownElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlUnknownElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLUnknownElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLUnknownElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -152,20 +152,20 @@ impl Interface for HtmlUnknownElement {
 
 /// `DOMStringMap`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMStringMap).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMStringMap"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DOMStringMap"))]
 pub struct DomStringMap {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DomStringMap {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DomStringMap {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -175,14 +175,14 @@ impl PartialEq for DomStringMap {
 impl Eq for DomStringMap {}
 
 impl Handle for DomStringMap {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DomStringMap {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMStringMap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMStringMap"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

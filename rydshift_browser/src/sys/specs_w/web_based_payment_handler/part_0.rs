@@ -6,7 +6,7 @@
 impl ServiceWorkerRegistration {
     /// `ServiceWorkerRegistration.paymentManager`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.paymentManager`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paymentManager"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paymentManager"))]
     pub fn payment_manager(
         &self,
         feature: crate::features::ServiceWorkerRegistrationPaymentManager,
@@ -19,7 +19,7 @@ impl ServiceWorkerRegistration {
 impl ServiceWorkerGlobalScope {
     /// `ServiceWorkerGlobalScope.oncanmakepayment`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.canmakepayment_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncanmakepayment"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncanmakepayment"))]
     pub fn oncanmakepayment(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOncanmakepayment,
@@ -30,7 +30,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.oncanmakepayment`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.canmakepayment_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncanmakepayment"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncanmakepayment"))]
     pub fn set_oncanmakepayment(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOncanmakepayment,
@@ -42,7 +42,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onpaymentrequest`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.paymentrequest_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpaymentrequest"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpaymentrequest"))]
     pub fn onpaymentrequest(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnpaymentrequest,
@@ -53,7 +53,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onpaymentrequest`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.paymentrequest_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpaymentrequest"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpaymentrequest"))]
     pub fn set_onpaymentrequest(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnpaymentrequest,
@@ -66,20 +66,20 @@ impl ServiceWorkerGlobalScope {
 
 /// `PaymentManager`: [MDN](https://developer.mozilla.org/docs/Web/API/PaymentManager).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentManager`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PaymentManager"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PaymentManager"))]
 pub struct PaymentManager {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PaymentManager {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PaymentManager {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -89,14 +89,14 @@ impl PartialEq for PaymentManager {
 impl Eq for PaymentManager {}
 
 impl Handle for PaymentManager {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PaymentManager {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PaymentManager"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PaymentManager"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -105,14 +105,14 @@ impl Interface for PaymentManager {
 impl PaymentManager {
     /// `PaymentManager.userHint`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentManager.userHint`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "userHint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "userHint"))]
     pub fn user_hint(&self) -> String {
         match self.absent {}
     }
 
     /// `PaymentManager.userHint`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentManager.userHint`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "userHint"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "userHint"))]
     pub fn set_user_hint(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -120,10 +120,7 @@ impl PaymentManager {
 
     /// `PaymentManager.enableDelegations`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentManager.enableDelegations`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "enableDelegations", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "enableDelegations", throws, promise))]
     pub fn enable_delegations(
         &self,
         feature: crate::features::PaymentManagerEnableDelegations,
@@ -136,7 +133,7 @@ impl PaymentManager {
 
 /// `CanMakePaymentEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/CanMakePaymentEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CanMakePaymentEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CanMakePaymentEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CanMakePaymentEvent"))]
 pub struct CanMakePaymentEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -144,21 +141,21 @@ pub struct CanMakePaymentEvent {
 impl std::ops::Deref for CanMakePaymentEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for CanMakePaymentEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CanMakePaymentEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -168,14 +165,14 @@ impl PartialEq for CanMakePaymentEvent {
 impl Eq for CanMakePaymentEvent {}
 
 impl Handle for CanMakePaymentEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CanMakePaymentEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanMakePaymentEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CanMakePaymentEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -184,7 +181,7 @@ impl Interface for CanMakePaymentEvent {
 impl CanMakePaymentEvent {
     /// `new CanMakePaymentEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CanMakePaymentEvent.CanMakePaymentEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CanMakePaymentEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CanMakePaymentEvent"))]
     pub fn new(
         scope: &WorkerGlobalScope,
         feature: crate::features::CanMakePaymentEvent,

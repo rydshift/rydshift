@@ -6,14 +6,14 @@
 impl HtmlliElement {
     /// `HTMLLIElement.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> i32 {
         match self.absent {}
     }
 
     /// `HTMLLIElement.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value"))]
     pub fn set_value(&self, value: i32) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlliElement {
 
     /// `HTMLLIElement.type`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLIElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLLIElement.type`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLLIElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -37,7 +37,7 @@ impl HtmlliElement {
 
 /// `HTMLDListElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDListElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDListElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLDListElement"))]
 pub struct HtmldListElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -45,21 +45,21 @@ pub struct HtmldListElement {
 impl std::ops::Deref for HtmldListElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmldListElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmldListElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -69,14 +69,14 @@ impl PartialEq for HtmldListElement {
 impl Eq for HtmldListElement {}
 
 impl Handle for HtmldListElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmldListElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDListElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLDListElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -85,14 +85,14 @@ impl Interface for HtmldListElement {
 impl HtmldListElement {
     /// `HTMLDListElement.compact`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDListElement.compact`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "compact"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "compact"))]
     pub fn compact(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLDListElement.compact`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDListElement.compact`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "compact"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "compact"))]
     pub fn set_compact(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -101,7 +101,7 @@ impl HtmldListElement {
 
 /// `HTMLDivElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDivElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDivElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLDivElement"))]
 pub struct HtmlDivElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -109,21 +109,21 @@ pub struct HtmlDivElement {
 impl std::ops::Deref for HtmlDivElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlDivElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlDivElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -133,14 +133,14 @@ impl PartialEq for HtmlDivElement {
 impl Eq for HtmlDivElement {}
 
 impl Handle for HtmlDivElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlDivElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDivElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLDivElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -149,14 +149,14 @@ impl Interface for HtmlDivElement {
 impl HtmlDivElement {
     /// `HTMLDivElement.align`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDivElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "align"))]
     pub fn align(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLDivElement.align`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDivElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, value: &str) {
         let _ = value;
         match self.absent {}

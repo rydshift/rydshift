@@ -8,7 +8,7 @@ impl Document {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Document.hasUnpartitionedCookieAccess`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "hasUnpartitionedCookieAccess", throws, promise)
+        rydshift::web(method = "hasUnpartitionedCookieAccess", throws, promise)
     )]
     pub fn has_unpartitioned_cookie_access(
         &self,
@@ -21,20 +21,20 @@ impl Document {
 
 /// `StorageAccessHandle`: [MDN](https://developer.mozilla.org/docs/Web/API/StorageAccessHandle).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle`).
-#[cfg_attr(rydshift, rydshift::host(interface = "StorageAccessHandle"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "StorageAccessHandle"))]
 pub struct StorageAccessHandle {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for StorageAccessHandle {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for StorageAccessHandle {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -44,14 +44,14 @@ impl PartialEq for StorageAccessHandle {
 impl Eq for StorageAccessHandle {}
 
 impl Handle for StorageAccessHandle {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for StorageAccessHandle {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StorageAccessHandle"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "StorageAccessHandle"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -60,56 +60,56 @@ impl Interface for StorageAccessHandle {
 impl StorageAccessHandle {
     /// `StorageAccessHandle.sessionStorage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.sessionStorage`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sessionStorage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sessionStorage", throws))]
     pub fn session_storage(&self) -> Result<Storage, StorageAccessHandleSessionStorageError> {
         match self.absent {}
     }
 
     /// `StorageAccessHandle.localStorage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.localStorage`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "localStorage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "localStorage", throws))]
     pub fn local_storage(&self) -> Result<Storage, StorageAccessHandleLocalStorageError> {
         match self.absent {}
     }
 
     /// `StorageAccessHandle.indexedDB`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.indexedDB`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "indexedDB", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "indexedDB", throws))]
     pub fn indexed_db(&self) -> Result<IdbFactory, InvalidStateError> {
         match self.absent {}
     }
 
     /// `StorageAccessHandle.locks`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.locks`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "locks", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "locks", throws))]
     pub fn locks(&self) -> Result<LockManager, InvalidStateError> {
         match self.absent {}
     }
 
     /// `StorageAccessHandle.caches`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.caches`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "caches", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "caches", throws))]
     pub fn caches(&self) -> Result<CacheStorage, InvalidStateError> {
         match self.absent {}
     }
 
     /// `StorageAccessHandle.getDirectory`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.getDirectory`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getDirectory", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDirectory", throws, promise))]
     pub fn get_directory(&self) -> Promised<Result<FileSystemDirectoryHandle, JsError>> {
         match self.absent {}
     }
 
     /// `StorageAccessHandle.estimate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.estimate`).
-    #[cfg_attr(rydshift, rydshift::host(method = "estimate", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "estimate", throws, promise))]
     pub fn estimate(&self) -> Promised<Result<StorageEstimate, JsError>> {
         match self.absent {}
     }
 
     /// `StorageAccessHandle.createObjectURL`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.createObjectURL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createObjectURL", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createObjectURL", throws))]
     pub fn create_object_url(&self, obj: BlobOrMediaSource) -> Result<String, InvalidStateError> {
         let _ = obj;
         match self.absent {}
@@ -117,7 +117,7 @@ impl StorageAccessHandle {
 
     /// `StorageAccessHandle.revokeObjectURL`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.revokeObjectURL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "revokeObjectURL", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "revokeObjectURL", throws))]
     pub fn revoke_object_url(&self, url: &str) -> Result<(), InvalidStateError> {
         let _ = url;
         match self.absent {}
@@ -125,7 +125,7 @@ impl StorageAccessHandle {
 
     /// `StorageAccessHandle.BroadcastChannel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.BroadcastChannel`).
-    #[cfg_attr(rydshift, rydshift::host(method = "BroadcastChannel", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "BroadcastChannel", throws))]
     pub fn broadcast_channel(&self, name: &str) -> Result<BroadcastChannel, InvalidStateError> {
         let _ = name;
         match self.absent {}
@@ -135,7 +135,7 @@ impl StorageAccessHandle {
 impl StorageAccessHandle {
     /// `StorageAccessHandle.SharedWorker`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.SharedWorker`).
-    #[cfg_attr(rydshift, rydshift::host(method = "SharedWorker", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "SharedWorker", throws))]
     pub fn shared_worker(
         &self,
         feature: crate::features::StorageAccessHandleSharedWorker,
@@ -147,7 +147,7 @@ impl StorageAccessHandle {
 
     /// `StorageAccessHandle.SharedWorker`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.StorageAccessHandle.SharedWorker`).
-    #[cfg_attr(rydshift, rydshift::host(method = "SharedWorker", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "SharedWorker", throws))]
     pub fn shared_worker_with_options(
         &self,
         feature: crate::features::StorageAccessHandleSharedWorker,
@@ -160,11 +160,11 @@ impl StorageAccessHandle {
 }
 
 /// The enumeration `SameSiteCookiesType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SameSiteCookiesType {
-    #[cfg_attr(rydshift, rydshift::host(value = "all"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "all"))]
     All,
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
 }

@@ -5,7 +5,7 @@
 
 /// `SourceBuffer`: [MDN](https://developer.mozilla.org/docs/Web/API/SourceBuffer).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SourceBuffer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SourceBuffer"))]
 pub struct SourceBuffer {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct SourceBuffer {
 impl std::ops::Deref for SourceBuffer {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for SourceBuffer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SourceBuffer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SourceBuffer {
 impl Eq for SourceBuffer {}
 
 impl Handle for SourceBuffer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SourceBuffer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SourceBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SourceBuffer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for SourceBuffer {
 impl SourceBuffer {
     /// `SourceBuffer.mode`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.mode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mode"))]
     pub fn mode(&self, feature: crate::features::SourceBufferMode) -> AppendMode {
         let _ = feature;
         match self.absent {}
@@ -61,7 +61,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.mode`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.mode`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "mode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "mode", throws))]
     pub fn set_mode(
         &self,
         feature: crate::features::SourceBufferMode,
@@ -73,7 +73,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.updating`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.updating`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "updating"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "updating"))]
     pub fn updating(&self, feature: crate::features::SourceBufferUpdating) -> bool {
         let _ = feature;
         match self.absent {}
@@ -81,7 +81,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.buffered`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.buffered`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "buffered", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "buffered", throws))]
     pub fn buffered(
         &self,
         feature: crate::features::SourceBufferBuffered,
@@ -92,7 +92,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.timestampOffset`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.timestampOffset`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "timestampOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timestampOffset"))]
     pub fn timestamp_offset(&self, feature: crate::features::SourceBufferTimestampOffset) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -100,7 +100,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.timestampOffset`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.timestampOffset`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "timestampOffset", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "timestampOffset", throws))]
     pub fn set_timestamp_offset(
         &self,
         feature: crate::features::SourceBufferTimestampOffset,
@@ -112,7 +112,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.audioTracks`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.SourceBuffer.audioTracks`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "audioTracks"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "audioTracks"))]
     pub fn audio_tracks(
         &self,
         feature: crate::features::SourceBufferAudioTracks,
@@ -123,7 +123,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.videoTracks`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.SourceBuffer.videoTracks`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "videoTracks"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "videoTracks"))]
     pub fn video_tracks(
         &self,
         feature: crate::features::SourceBufferVideoTracks,
@@ -134,7 +134,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.textTracks`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.SourceBuffer.textTracks`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "textTracks"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "textTracks"))]
     pub fn text_tracks(&self, feature: crate::features::SourceBufferTextTracks) -> TextTrackList {
         let _ = feature;
         match self.absent {}
@@ -142,7 +142,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.appendWindowStart`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.appendWindowStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "appendWindowStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "appendWindowStart"))]
     pub fn append_window_start(
         &self,
         feature: crate::features::SourceBufferAppendWindowStart,

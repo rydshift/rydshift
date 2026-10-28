@@ -5,7 +5,7 @@
 
 /// `BaseAudioContext`: [MDN](https://developer.mozilla.org/docs/Web/API/BaseAudioContext).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "BaseAudioContext"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BaseAudioContext"))]
 pub struct BaseAudioContext {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct BaseAudioContext {
 impl std::ops::Deref for BaseAudioContext {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for BaseAudioContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BaseAudioContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for BaseAudioContext {
 impl Eq for BaseAudioContext {}
 
 impl Handle for BaseAudioContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for BaseAudioContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BaseAudioContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "BaseAudioContext"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,42 +53,42 @@ impl Interface for BaseAudioContext {
 impl BaseAudioContext {
     /// `BaseAudioContext.destination`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "destination"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "destination"))]
     pub fn destination(&self) -> AudioDestinationNode {
         match self.absent {}
     }
 
     /// `BaseAudioContext.sampleRate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sampleRate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sampleRate"))]
     pub fn sample_rate(&self) -> f32 {
         match self.absent {}
     }
 
     /// `BaseAudioContext.currentTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentTime"))]
     pub fn current_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `BaseAudioContext.listener`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "listener"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "listener"))]
     pub fn listener(&self) -> AudioListener {
         match self.absent {}
     }
 
     /// `BaseAudioContext.state`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> AudioContextState {
         match self.absent {}
     }
 
     /// `BaseAudioContext.renderQuantumSize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BaseAudioContext.renderQuantumSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "renderQuantumSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "renderQuantumSize"))]
     pub fn render_quantum_size(
         &self,
         feature: crate::features::BaseAudioContextRenderQuantumSize,
@@ -99,21 +99,21 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.audioWorklet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "audioWorklet", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "audioWorklet", throws))]
     pub fn audio_worklet(&self) -> Result<AudioWorklet, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.onstatechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstatechange"))]
     pub fn onstatechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `BaseAudioContext.onstatechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstatechange"))]
     pub fn set_onstatechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -121,7 +121,7 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createAnalyser`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createAnalyser", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createAnalyser", throws))]
     pub fn create_analyser(&self) -> Result<AnalyserNode, JsError> {
         match self.absent {}
     }
@@ -130,14 +130,14 @@ impl BaseAudioContext {
 impl BaseAudioContext {
     /// `BaseAudioContext.createBiquadFilter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createBiquadFilter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createBiquadFilter", throws))]
     pub fn create_biquad_filter(&self) -> Result<BiquadFilterNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createBuffer", throws))]
     pub fn create_buffer(
         &self,
         number_of_channels: u32,
@@ -150,21 +150,21 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createBufferSource`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createBufferSource", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createBufferSource", throws))]
     pub fn create_buffer_source(&self) -> Result<AudioBufferSourceNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createChannelMerger`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createChannelMerger", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createChannelMerger", throws))]
     pub fn create_channel_merger(&self) -> Result<ChannelMergerNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createChannelMerger`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createChannelMerger", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createChannelMerger", throws))]
     pub fn create_channel_merger_with_number_of_inputs(
         &self,
         number_of_inputs: u32,
@@ -175,14 +175,14 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createChannelSplitter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createChannelSplitter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createChannelSplitter", throws))]
     pub fn create_channel_splitter(&self) -> Result<ChannelSplitterNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createChannelSplitter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createChannelSplitter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createChannelSplitter", throws))]
     pub fn create_channel_splitter_with_number_of_outputs(
         &self,
         number_of_outputs: u32,
@@ -193,21 +193,21 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createConstantSource`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createConstantSource", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createConstantSource", throws))]
     pub fn create_constant_source(&self) -> Result<ConstantSourceNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createConvolver`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createConvolver", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createConvolver", throws))]
     pub fn create_convolver(&self) -> Result<ConvolverNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createDelay`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createDelay", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createDelay", throws))]
     pub fn create_delay(&self) -> Result<DelayNode, JsError> {
         match self.absent {}
     }

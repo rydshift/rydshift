@@ -4,7 +4,7 @@
 // again; never edit it.
 
 /// The arguments of `SubtleCrypto::decapsulate_key`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct SubtleCryptoDecapsulateKeyArguments<'a> {
     pub decapsulation_algorithm: AlgorithmIdentifier,
     pub decapsulation_key: &'a CryptoKey,
@@ -17,7 +17,7 @@ pub struct SubtleCryptoDecapsulateKeyArguments<'a> {
 impl SubtleCrypto {
     /// `SubtleCrypto.encapsulateKey`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SubtleCrypto.encapsulateKey`).
-    #[cfg_attr(rydshift, rydshift::host(method = "encapsulateKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "encapsulateKey", throws, promise))]
     pub fn encapsulate_key(
         &self,
         feature: crate::features::SubtleCryptoEncapsulateKey,
@@ -40,7 +40,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.encapsulateBits`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SubtleCrypto.encapsulateBits`).
-    #[cfg_attr(rydshift, rydshift::host(method = "encapsulateBits", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "encapsulateBits", throws, promise))]
     pub fn encapsulate_bits(
         &self,
         feature: crate::features::SubtleCryptoEncapsulateBits,
@@ -53,7 +53,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.decapsulateKey`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SubtleCrypto.decapsulateKey`).
-    #[cfg_attr(rydshift, rydshift::host(method = "decapsulateKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decapsulateKey", throws, promise))]
     pub fn decapsulate_key(
         &self,
         feature: crate::features::SubtleCryptoDecapsulateKey,
@@ -65,7 +65,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.decapsulateBits`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SubtleCrypto.decapsulateBits`).
-    #[cfg_attr(rydshift, rydshift::host(method = "decapsulateBits", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decapsulateBits", throws, promise))]
     pub fn decapsulate_bits(
         &self,
         feature: crate::features::SubtleCryptoDecapsulateBits,
@@ -84,7 +84,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.getPublicKey`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SubtleCrypto.getPublicKey`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getPublicKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPublicKey", throws, promise))]
     pub fn get_public_key(
         &self,
         feature: crate::features::SubtleCryptoGetPublicKey,
@@ -99,7 +99,7 @@ impl SubtleCrypto {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SubtleCrypto.supports_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "SubtleCrypto.supports", throws)
+        rydshift::web(static_method = "SubtleCrypto.supports", throws)
     )]
     pub fn supports_with_str_and_algorithm_identifier(
         scope: &Global,
@@ -115,7 +115,7 @@ impl SubtleCrypto {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SubtleCrypto.supports_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "SubtleCrypto.supports", throws)
+        rydshift::web(static_method = "SubtleCrypto.supports", throws)
     )]
     pub fn supports_with_str_and_algorithm_identifier_and_unsigned_long(
         scope: &Global,
@@ -132,7 +132,7 @@ impl SubtleCrypto {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SubtleCrypto.supports_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "SubtleCrypto.supports", throws)
+        rydshift::web(static_method = "SubtleCrypto.supports", throws)
     )]
     pub fn supports_with_str_and_algorithm_identifier_and_algorithm_identifier(
         scope: &Global,
@@ -147,63 +147,63 @@ impl SubtleCrypto {
 }
 
 /// The enumeration `KeyUsage`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum KeyUsage {
-    #[cfg_attr(rydshift, rydshift::host(value = "encrypt"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "encrypt"))]
     Encrypt,
-    #[cfg_attr(rydshift, rydshift::host(value = "decrypt"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "decrypt"))]
     Decrypt,
-    #[cfg_attr(rydshift, rydshift::host(value = "sign"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "sign"))]
     Sign,
-    #[cfg_attr(rydshift, rydshift::host(value = "verify"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "verify"))]
     Verify,
-    #[cfg_attr(rydshift, rydshift::host(value = "deriveKey"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "deriveKey"))]
     DeriveKey,
-    #[cfg_attr(rydshift, rydshift::host(value = "deriveBits"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "deriveBits"))]
     DeriveBits,
-    #[cfg_attr(rydshift, rydshift::host(value = "wrapKey"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "wrapKey"))]
     WrapKey,
-    #[cfg_attr(rydshift, rydshift::host(value = "unwrapKey"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unwrapKey"))]
     UnwrapKey,
-    #[cfg_attr(rydshift, rydshift::host(value = "encapsulateKey"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "encapsulateKey"))]
     EncapsulateKey,
-    #[cfg_attr(rydshift, rydshift::host(value = "encapsulateBits"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "encapsulateBits"))]
     EncapsulateBits,
-    #[cfg_attr(rydshift, rydshift::host(value = "decapsulateKey"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "decapsulateKey"))]
     DecapsulateKey,
-    #[cfg_attr(rydshift, rydshift::host(value = "decapsulateBits"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "decapsulateBits"))]
     DecapsulateBits,
 }
 
 /// The enumeration `KeyFormat`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum KeyFormat {
-    #[cfg_attr(rydshift, rydshift::host(value = "raw-public"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "raw-public"))]
     RawPublic,
-    #[cfg_attr(rydshift, rydshift::host(value = "raw-private"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "raw-private"))]
     RawPrivate,
-    #[cfg_attr(rydshift, rydshift::host(value = "raw-seed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "raw-seed"))]
     RawSeed,
-    #[cfg_attr(rydshift, rydshift::host(value = "raw-secret"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "raw-secret"))]
     RawSecret,
-    #[cfg_attr(rydshift, rydshift::host(value = "raw"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "raw"))]
     Raw,
-    #[cfg_attr(rydshift, rydshift::host(value = "spki"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "spki"))]
     Spki,
-    #[cfg_attr(rydshift, rydshift::host(value = "pkcs8"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "pkcs8"))]
     Pkcs8,
-    #[cfg_attr(rydshift, rydshift::host(value = "jwk"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "jwk"))]
     Jwk,
 }
 
 /// The dictionary `EncapsulatedKey`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct EncapsulatedKey {
-    #[cfg_attr(rydshift, rydshift::host(member = "sharedKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sharedKey"))]
     pub shared_key: Option<CryptoKey>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ciphertext"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ciphertext"))]
     pub ciphertext: Option<Vec<u8>>,
 }

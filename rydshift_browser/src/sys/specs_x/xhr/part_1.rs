@@ -6,21 +6,21 @@
 impl XmlHttpRequest {
     /// `new XMLHttpRequest(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XMLHttpRequest", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XMLHttpRequest", throws))]
     pub fn new(scope: &Global) -> Result<XmlHttpRequest, XmlHttpRequestConstructorError> {
         match scope.absent {}
     }
 
     /// `XMLHttpRequest.onreadystatechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onreadystatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onreadystatechange"))]
     pub fn onreadystatechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.onreadystatechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onreadystatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onreadystatechange"))]
     pub fn set_onreadystatechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -28,14 +28,14 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.readyState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readyState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readyState"))]
     pub fn ready_state(&self) -> u16 {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open_with_str_and_str(
         &self,
         method: &str,
@@ -47,7 +47,7 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open_with_str_and_str_and_boolean(
         &self,
         method: &str,
@@ -60,7 +60,7 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open_with_str_and_str_and_boolean_and_str(
         &self,
         method: &str,
@@ -74,7 +74,7 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open_with_str_and_str_and_boolean_and_str_and_str(
         &self,
         method: &str,
@@ -89,7 +89,7 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.setRequestHeader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setRequestHeader", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setRequestHeader", throws))]
     pub fn set_request_header(
         &self,
         name: &str,
@@ -101,7 +101,7 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.timeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timeout"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timeout"))]
     pub fn timeout(&self) -> u32 {
         match self.absent {}
     }
@@ -110,7 +110,7 @@ impl XmlHttpRequest {
 impl XmlHttpRequest {
     /// `XMLHttpRequest.timeout`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "timeout", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "timeout", throws))]
     pub fn set_timeout(&self, value: u32) -> Result<(), InvalidAccessError> {
         let _ = value;
         match self.absent {}
@@ -118,14 +118,14 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.withCredentials`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "withCredentials"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "withCredentials"))]
     pub fn with_credentials(&self) -> bool {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.withCredentials`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "withCredentials", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "withCredentials", throws))]
     pub fn set_with_credentials(&self, value: bool) -> Result<(), InvalidStateError> {
         let _ = value;
         match self.absent {}
@@ -133,21 +133,21 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.upload`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "upload", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "upload", throws))]
     pub fn upload(&self) -> Result<XmlHttpRequestUpload, JsError> {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.send`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.send`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_body(
         &self,
         body: Option<DocumentOrBlobOrBufferSourceOrFormDataOrUrlSearchParamsOrString>,
@@ -158,28 +158,28 @@ impl XmlHttpRequest {
 
     /// `XMLHttpRequest.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "abort"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort"))]
     pub fn abort(&self) {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.responseURL`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "responseURL"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "responseURL"))]
     pub fn response_url(&self) -> String {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.status`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "status", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "status", throws))]
     pub fn status(&self) -> Result<u16, JsError> {
         match self.absent {}
     }
 
     /// `XMLHttpRequest.statusText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "statusText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "statusText", throws))]
     pub fn status_text(&self) -> Result<String, JsError> {
         match self.absent {}
     }

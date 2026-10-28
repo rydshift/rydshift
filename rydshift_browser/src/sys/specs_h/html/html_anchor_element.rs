@@ -5,7 +5,7 @@
 
 /// `HTMLAnchorElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLAnchorElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLAnchorElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLAnchorElement"))]
 pub struct HtmlAnchorElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlAnchorElement {
 impl std::ops::Deref for HtmlAnchorElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlAnchorElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlAnchorElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlAnchorElement {
 impl Eq for HtmlAnchorElement {}
 
 impl Handle for HtmlAnchorElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlAnchorElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLAnchorElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLAnchorElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlAnchorElement {
 impl HtmlAnchorElement {
     /// `HTMLAnchorElement.download`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "download"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "download"))]
     pub fn download(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLAnchorElement.download`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "download"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "download"))]
     pub fn set_download(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -68,7 +68,7 @@ impl HtmlAnchorElement {
 
     /// `HTMLAnchorElement.ping`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLAnchorElement.ping`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ping"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ping"))]
     pub fn ping(&self, feature: crate::features::HtmlAnchorElementPing) -> String {
         let _ = feature;
         match self.absent {}
@@ -76,7 +76,7 @@ impl HtmlAnchorElement {
 
     /// `HTMLAnchorElement.ping`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLAnchorElement.ping`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ping"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ping"))]
     pub fn set_ping(&self, feature: crate::features::HtmlAnchorElementPing, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -84,14 +84,14 @@ impl HtmlAnchorElement {
 
     /// `HTMLAnchorElement.rel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rel"))]
     pub fn rel(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLAnchorElement.rel`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "rel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "rel"))]
     pub fn set_rel(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -99,21 +99,21 @@ impl HtmlAnchorElement {
 
     /// `HTMLAnchorElement.relList`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "relList"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "relList"))]
     pub fn rel_list(&self) -> DomTokenList {
         match self.absent {}
     }
 
     /// `HTMLAnchorElement.text`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "text", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "text", throws))]
     pub fn text(&self) -> Result<String, JsError> {
         match self.absent {}
     }
 
     /// `HTMLAnchorElement.text`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "text", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "text", throws))]
     pub fn set_text(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -121,7 +121,7 @@ impl HtmlAnchorElement {
 
     /// `HTMLAnchorElement.referrerPolicy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "referrerPolicy"))]
     pub fn referrer_policy(&self) -> String {
         match self.absent {}
     }

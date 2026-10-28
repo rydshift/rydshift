@@ -6,28 +6,28 @@
 impl GpuBuffer {
     /// `GPUBuffer.size`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u64 {
         match self.absent {}
     }
 
     /// `GPUBuffer.usage`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.usage`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "usage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "usage"))]
     pub fn usage(&self) -> u32 {
         match self.absent {}
     }
 
     /// `GPUBuffer.mapState`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.mapState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "mapState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mapState"))]
     pub fn map_state(&self) -> GpuBufferMapState {
         match self.absent {}
     }
 
     /// `GPUBuffer.mapAsync`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.mapAsync`).
-    #[cfg_attr(rydshift, rydshift::host(method = "mapAsync", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "mapAsync", throws, promise))]
     pub fn map_async(&self, mode: u32) -> Promised<Result<(), JsError>> {
         let _ = mode;
         match self.absent {}
@@ -35,7 +35,7 @@ impl GpuBuffer {
 
     /// `GPUBuffer.mapAsync`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.mapAsync`).
-    #[cfg_attr(rydshift, rydshift::host(method = "mapAsync", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "mapAsync", throws, promise))]
     pub fn map_async_with_offset(&self, mode: u32, offset: u64) -> Promised<Result<(), JsError>> {
         let _ = (mode, offset);
         match self.absent {}
@@ -43,7 +43,7 @@ impl GpuBuffer {
 
     /// `GPUBuffer.mapAsync`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.mapAsync`).
-    #[cfg_attr(rydshift, rydshift::host(method = "mapAsync", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "mapAsync", throws, promise))]
     pub fn map_async_with_offset_and_size(
         &self,
         mode: u32,
@@ -56,14 +56,14 @@ impl GpuBuffer {
 
     /// `GPUBuffer.getMappedRange`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.getMappedRange`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getMappedRange", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getMappedRange", throws))]
     pub fn get_mapped_range(&self) -> Result<Vec<u8>, JsError> {
         match self.absent {}
     }
 
     /// `GPUBuffer.getMappedRange`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.getMappedRange`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getMappedRange", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getMappedRange", throws))]
     pub fn get_mapped_range_with_offset(&self, offset: u64) -> Result<Vec<u8>, JsError> {
         let _ = offset;
         match self.absent {}
@@ -71,7 +71,7 @@ impl GpuBuffer {
 
     /// `GPUBuffer.getMappedRange`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.getMappedRange`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getMappedRange", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getMappedRange", throws))]
     pub fn get_mapped_range_with_offset_and_size(
         &self,
         offset: u64,
@@ -83,7 +83,7 @@ impl GpuBuffer {
 
     /// `GPUBuffer.unmap`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.unmap`).
-    #[cfg_attr(rydshift, rydshift::host(method = "unmap"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unmap"))]
     pub fn unmap(&self) {
         match self.absent {}
     }
@@ -92,21 +92,21 @@ impl GpuBuffer {
 impl GpuBuffer {
     /// `GPUBuffer.destroy`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.destroy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "destroy"))]
     pub fn destroy(&self) {
         match self.absent {}
     }
 
     /// `GPUBuffer.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUBuffer.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBuffer.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -115,20 +115,20 @@ impl GpuBuffer {
 
 /// `GPUTexture`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUTexture).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUTexture`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUTexture"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUTexture"))]
 pub struct GpuTexture {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuTexture {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuTexture {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -138,14 +138,14 @@ impl PartialEq for GpuTexture {
 impl Eq for GpuTexture {}
 
 impl Handle for GpuTexture {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuTexture {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUTexture"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -5,20 +5,20 @@
 
 /// `OES_texture_float_linear`: [MDN](https://developer.mozilla.org/docs/Web/API/OES_texture_float_linear).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OES_texture_float_linear"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OES_texture_float_linear"))]
 pub struct OesTextureFloatLinear {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for OesTextureFloatLinear {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OesTextureFloatLinear {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for OesTextureFloatLinear {
 impl Eq for OesTextureFloatLinear {}
 
 impl Handle for OesTextureFloatLinear {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

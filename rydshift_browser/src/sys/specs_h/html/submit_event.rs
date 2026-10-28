@@ -5,7 +5,7 @@
 
 /// `SubmitEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/SubmitEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SubmitEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SubmitEvent"))]
 pub struct SubmitEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct SubmitEvent {
 impl std::ops::Deref for SubmitEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for SubmitEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SubmitEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SubmitEvent {
 impl Eq for SubmitEvent {}
 
 impl Handle for SubmitEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SubmitEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SubmitEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SubmitEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for SubmitEvent {
 impl SubmitEvent {
     /// `new SubmitEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "SubmitEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "SubmitEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<SubmitEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl SubmitEvent {
 
     /// `new SubmitEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "SubmitEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "SubmitEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -73,7 +73,7 @@ impl SubmitEvent {
 
     /// `SubmitEvent.submitter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "submitter"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "submitter"))]
     pub fn submitter(&self) -> Option<HtmlElement> {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl SubmitEvent {
 
 /// `FormDataEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/FormDataEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FormDataEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FormDataEvent"))]
 pub struct FormDataEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -89,21 +89,21 @@ pub struct FormDataEvent {
 impl std::ops::Deref for FormDataEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for FormDataEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FormDataEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -113,14 +113,14 @@ impl PartialEq for FormDataEvent {
 impl Eq for FormDataEvent {}
 
 impl Handle for FormDataEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FormDataEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FormDataEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FormDataEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -129,7 +129,7 @@ impl Interface for FormDataEvent {
 impl FormDataEvent {
     /// `new FormDataEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FormDataEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FormDataEvent"))]
     pub fn new(scope: &Window, type_: &str, event_init_dict: &FormDataEventInit) -> FormDataEvent {
         let _ = (type_, event_init_dict);
         match scope.absent {}
@@ -137,7 +137,7 @@ impl FormDataEvent {
 
     /// `FormDataEvent.formData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formData"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "formData"))]
     pub fn form_data(&self) -> FormData {
         match self.absent {}
     }
@@ -145,7 +145,7 @@ impl FormDataEvent {
 
 /// `HTMLDetailsElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDetailsElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDetailsElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLDetailsElement"))]
 pub struct HtmlDetailsElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -153,21 +153,21 @@ pub struct HtmlDetailsElement {
 impl std::ops::Deref for HtmlDetailsElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlDetailsElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlDetailsElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -177,14 +177,14 @@ impl PartialEq for HtmlDetailsElement {
 impl Eq for HtmlDetailsElement {}
 
 impl Handle for HtmlDetailsElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlDetailsElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDetailsElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLDetailsElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

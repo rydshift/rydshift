@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.cpuPerformance`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.cpuPerformance`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cpuPerformance"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cpuPerformance"))]
     pub fn cpu_performance(&self, feature: crate::features::NavigatorCpuPerformance) -> u16 {
         let _ = feature;
         match self.absent {}

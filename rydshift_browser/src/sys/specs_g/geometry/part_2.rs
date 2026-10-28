@@ -6,14 +6,14 @@
 impl DomRectReadOnly {
     /// `new DOMRectReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMRectReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMRectReadOnly"))]
     pub fn new(scope: &Global) -> DomRectReadOnly {
         match scope.absent {}
     }
 
     /// `new DOMRectReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMRectReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMRectReadOnly"))]
     pub fn new_with_x(scope: &Global, x: f64) -> DomRectReadOnly {
         let _ = x;
         match scope.absent {}
@@ -21,7 +21,7 @@ impl DomRectReadOnly {
 
     /// `new DOMRectReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMRectReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMRectReadOnly"))]
     pub fn new_with_x_and_y(scope: &Global, x: f64, y: f64) -> DomRectReadOnly {
         let _ = (x, y);
         match scope.absent {}
@@ -29,7 +29,7 @@ impl DomRectReadOnly {
 
     /// `new DOMRectReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMRectReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMRectReadOnly"))]
     pub fn new_with_x_and_y_and_width(
         scope: &Global,
         x: f64,
@@ -42,7 +42,7 @@ impl DomRectReadOnly {
 
     /// `new DOMRectReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMRectReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMRectReadOnly"))]
     pub fn new_with_x_and_y_and_width_and_height(
         scope: &Global,
         x: f64,
@@ -56,14 +56,14 @@ impl DomRectReadOnly {
 
     /// `DOMRectReadOnly.fromRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMRectReadOnly.fromRect"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMRectReadOnly.fromRect"))]
     pub fn from_rect(scope: &Global) -> DomRectReadOnly {
         match scope.absent {}
     }
 
     /// `DOMRectReadOnly.fromRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMRectReadOnly.fromRect"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMRectReadOnly.fromRect"))]
     pub fn from_rect_with_other(scope: &Global, other: &DomRectInit) -> DomRectReadOnly {
         let _ = other;
         match scope.absent {}
@@ -71,21 +71,21 @@ impl DomRectReadOnly {
 
     /// `DOMRectReadOnly.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMRectReadOnly.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMRectReadOnly.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> f64 {
         match self.absent {}
     }
@@ -94,42 +94,42 @@ impl DomRectReadOnly {
 impl DomRectReadOnly {
     /// `DOMRectReadOnly.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMRectReadOnly.top`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "top"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "top"))]
     pub fn top(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMRectReadOnly.right`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "right"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "right"))]
     pub fn right(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMRectReadOnly.bottom`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "bottom"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bottom"))]
     pub fn bottom(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMRectReadOnly.left`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "left"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "left"))]
     pub fn left(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMRectReadOnly.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -137,7 +137,7 @@ impl DomRectReadOnly {
 
 /// `DOMRect`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMRect).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMRect"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DOMRect"))]
 pub struct DomRect {
     pub(in crate::sys) parent: DomRectReadOnly,
 }
@@ -145,21 +145,21 @@ pub struct DomRect {
 impl std::ops::Deref for DomRect {
     type Target = DomRectReadOnly;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &DomRectReadOnly {
         &self.parent
     }
 }
 
 impl Clone for DomRect {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DomRect {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -169,14 +169,14 @@ impl PartialEq for DomRect {
 impl Eq for DomRect {}
 
 impl Handle for DomRect {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DomRect {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMRect"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMRect"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

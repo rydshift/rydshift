@@ -6,7 +6,7 @@
 impl ShadowRoot {
     /// `ShadowRoot.setHTML`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ShadowRoot.setHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setHTML", throws))]
     pub fn set_html(
         &self,
         feature: crate::features::ShadowRootSetHtml,
@@ -18,7 +18,7 @@ impl ShadowRoot {
 
     /// `ShadowRoot.setHTML`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ShadowRoot.setHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setHTML", throws))]
     pub fn set_html_with_options(
         &self,
         feature: crate::features::ShadowRootSetHtml,
@@ -31,7 +31,7 @@ impl ShadowRoot {
 
     /// `ShadowRoot.setHTMLUnsafe`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ShadowRoot.setHTMLUnsafe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setHTMLUnsafe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setHTMLUnsafe", throws))]
     pub fn set_html_unsafe(
         &self,
         feature: crate::features::ShadowRootSetHtmlUnsafe,
@@ -43,7 +43,7 @@ impl ShadowRoot {
 
     /// `ShadowRoot.setHTMLUnsafe`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ShadowRoot.setHTMLUnsafe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setHTMLUnsafe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setHTMLUnsafe", throws))]
     pub fn set_html_unsafe_with_options(
         &self,
         feature: crate::features::ShadowRootSetHtmlUnsafe,
@@ -56,7 +56,7 @@ impl ShadowRoot {
 
     /// `ShadowRoot.getHTML`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ShadowRoot.getHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getHTML"))]
     pub fn get_html(&self, feature: crate::features::ShadowRootGetHtml) -> String {
         let _ = feature;
         match self.absent {}
@@ -64,7 +64,7 @@ impl ShadowRoot {
 
     /// `ShadowRoot.getHTML`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ShadowRoot.getHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getHTML"))]
     pub fn get_html_with_options(
         &self,
         feature: crate::features::ShadowRootGetHtml,
@@ -76,14 +76,14 @@ impl ShadowRoot {
 
     /// `ShadowRoot.innerHTML`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "innerHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "innerHTML"))]
     pub fn inner_html(&self) -> TrustedHtmlOrString {
         match self.absent {}
     }
 
     /// `ShadowRoot.innerHTML`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "innerHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "innerHTML"))]
     pub fn set_inner_html(&self, value: TrustedHtmlOrString) {
         let _ = value;
         match self.absent {}
@@ -91,7 +91,7 @@ impl ShadowRoot {
 
     /// `ShadowRoot.activeElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "activeElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "activeElement"))]
     pub fn active_element(&self) -> Option<Element> {
         match self.absent {}
     }

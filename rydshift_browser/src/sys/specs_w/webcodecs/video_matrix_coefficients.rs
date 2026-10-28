@@ -4,101 +4,101 @@
 // again; never edit it.
 
 /// The enumeration `VideoMatrixCoefficients`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum VideoMatrixCoefficients {
-    #[cfg_attr(rydshift, rydshift::host(value = "rgb"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "rgb"))]
     Rgb,
-    #[cfg_attr(rydshift, rydshift::host(value = "bt709"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "bt709"))]
     Bt709,
-    #[cfg_attr(rydshift, rydshift::host(value = "bt470bg"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "bt470bg"))]
     Bt470Bg,
-    #[cfg_attr(rydshift, rydshift::host(value = "smpte170m"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "smpte170m"))]
     Smpte170M,
-    #[cfg_attr(rydshift, rydshift::host(value = "bt2020-ncl"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "bt2020-ncl"))]
     Bt2020Ncl,
 }
 
 /// The dictionary `ImageDecoderInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct ImageDecoderInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: ImageBufferSource,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorSpaceConversion"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorSpaceConversion"))]
     pub color_space_conversion: Option<ColorSpaceConversion>,
-    #[cfg_attr(rydshift, rydshift::host(member = "desiredWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "desiredWidth"))]
     pub desired_width: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "desiredHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "desiredHeight"))]
     pub desired_height: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "preferAnimation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "preferAnimation"))]
     pub prefer_animation: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "transfer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "transfer"))]
     pub transfer: Option<Vec<JsValue>>,
 }
 
 /// The dictionary `ImageDecodeResult`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct ImageDecodeResult {
-    #[cfg_attr(rydshift, rydshift::host(member = "image"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "image"))]
     pub image: VideoFrame,
-    #[cfg_attr(rydshift, rydshift::host(member = "complete"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "complete"))]
     pub complete: bool,
 }
 
 /// The dictionary `ImageDecodeOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ImageDecodeOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "frameIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frameIndex"))]
     pub frame_index: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "completeFramesOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "completeFramesOnly"))]
     pub complete_frames_only: Option<bool>,
 }
 
 /// The enumeration `HardwareAcceleration`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum HardwareAcceleration {
-    #[cfg_attr(rydshift, rydshift::host(value = "no-preference"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "no-preference"))]
     NoPreference,
-    #[cfg_attr(rydshift, rydshift::host(value = "prefer-hardware"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "prefer-hardware"))]
     PreferHardware,
-    #[cfg_attr(rydshift, rydshift::host(value = "prefer-software"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "prefer-software"))]
     PreferSoftware,
 }
 
 /// The enumeration `AlphaOption`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AlphaOption {
-    #[cfg_attr(rydshift, rydshift::host(value = "keep"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "keep"))]
     Keep,
-    #[cfg_attr(rydshift, rydshift::host(value = "discard"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "discard"))]
     Discard,
 }
 
 /// The enumeration `VideoEncoderBitrateMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum VideoEncoderBitrateMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "constant"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "constant"))]
     Constant,
-    #[cfg_attr(rydshift, rydshift::host(value = "variable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "variable"))]
     Variable,
-    #[cfg_attr(rydshift, rydshift::host(value = "quantizer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "quantizer"))]
     Quantizer,
 }
 
 /// The enumeration `LatencyMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum LatencyMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "quality"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "quality"))]
     Quality,
-    #[cfg_attr(rydshift, rydshift::host(value = "realtime"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "realtime"))]
     Realtime,
 }

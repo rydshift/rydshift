@@ -5,7 +5,7 @@
 
 /// `TrackEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/TrackEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "TrackEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TrackEvent"))]
 pub struct TrackEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct TrackEvent {
 impl std::ops::Deref for TrackEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for TrackEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TrackEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for TrackEvent {
 impl Eq for TrackEvent {}
 
 impl Handle for TrackEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TrackEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrackEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrackEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for TrackEvent {
 impl TrackEvent {
     /// `new TrackEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TrackEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TrackEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<TrackEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl TrackEvent {
 
     /// `new TrackEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TrackEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TrackEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -73,7 +73,7 @@ impl TrackEvent {
 
     /// `TrackEvent.track`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "track"))]
     pub fn track(&self) -> Option<VideoTrackOrAudioTrackOrTextTrack> {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl TrackEvent {
 
 /// `HTMLMapElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLMapElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLMapElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLMapElement"))]
 pub struct HtmlMapElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -89,21 +89,21 @@ pub struct HtmlMapElement {
 impl std::ops::Deref for HtmlMapElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlMapElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlMapElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -113,14 +113,14 @@ impl PartialEq for HtmlMapElement {
 impl Eq for HtmlMapElement {}
 
 impl Handle for HtmlMapElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlMapElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLMapElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLMapElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -129,14 +129,14 @@ impl Interface for HtmlMapElement {
 impl HtmlMapElement {
     /// `HTMLMapElement.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLMapElement.name`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "name"))]
     pub fn set_name(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -144,7 +144,7 @@ impl HtmlMapElement {
 
     /// `HTMLMapElement.areas`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "areas"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "areas"))]
     pub fn areas(&self) -> HtmlCollection {
         match self.absent {}
     }
@@ -152,7 +152,7 @@ impl HtmlMapElement {
 
 /// `HTMLAreaElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLAreaElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLAreaElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLAreaElement"))]
 pub struct HtmlAreaElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -160,21 +160,21 @@ pub struct HtmlAreaElement {
 impl std::ops::Deref for HtmlAreaElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlAreaElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlAreaElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -184,14 +184,14 @@ impl PartialEq for HtmlAreaElement {
 impl Eq for HtmlAreaElement {}
 
 impl Handle for HtmlAreaElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlAreaElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLAreaElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLAreaElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

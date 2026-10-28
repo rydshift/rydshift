@@ -6,7 +6,7 @@
 impl PerformanceElementTiming {
     /// `PerformanceElementTiming.paintTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceElementTiming.paintTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paintTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paintTime"))]
     pub fn paint_time(&self, feature: crate::features::PerformanceElementTimingPaintTime) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl PerformanceElementTiming {
 
     /// `PerformanceElementTiming.presentationTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceElementTiming.presentationTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "presentationTime"))]
     pub fn presentation_time(
         &self,
         feature: crate::features::PerformanceElementTimingPresentationTime,
@@ -27,7 +27,7 @@ impl PerformanceElementTiming {
 impl LargestContentfulPaint {
     /// `LargestContentfulPaint.paintTime`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.LargestContentfulPaint.paintTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paintTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paintTime"))]
     pub fn paint_time(&self, feature: crate::features::LargestContentfulPaintPaintTime) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -35,7 +35,7 @@ impl LargestContentfulPaint {
 
     /// `LargestContentfulPaint.presentationTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LargestContentfulPaint.presentationTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "presentationTime"))]
     pub fn presentation_time(
         &self,
         feature: crate::features::LargestContentfulPaintPresentationTime,
@@ -48,7 +48,7 @@ impl LargestContentfulPaint {
 impl PerformanceLongAnimationFrameTiming {
     /// `PerformanceLongAnimationFrameTiming.paintTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming.paintTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paintTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paintTime"))]
     pub fn paint_time(
         &self,
         feature: crate::features::PerformanceLongAnimationFrameTimingPaintTime,
@@ -59,7 +59,7 @@ impl PerformanceLongAnimationFrameTiming {
 
     /// `PerformanceLongAnimationFrameTiming.presentationTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceLongAnimationFrameTiming.presentationTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "presentationTime"))]
     pub fn presentation_time(
         &self,
         feature: crate::features::PerformanceLongAnimationFrameTimingPresentationTime,
@@ -71,7 +71,7 @@ impl PerformanceLongAnimationFrameTiming {
 
 /// `PerformancePaintTiming`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformancePaintTiming).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformancePaintTiming"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformancePaintTiming"))]
 pub struct PerformancePaintTiming {
     pub(in crate::sys) parent: PerformanceEntry,
 }
@@ -79,21 +79,21 @@ pub struct PerformancePaintTiming {
 impl std::ops::Deref for PerformancePaintTiming {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for PerformancePaintTiming {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformancePaintTiming {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -103,14 +103,14 @@ impl PartialEq for PerformancePaintTiming {
 impl Eq for PerformancePaintTiming {}
 
 impl Handle for PerformancePaintTiming {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformancePaintTiming {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformancePaintTiming"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformancePaintTiming"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -119,14 +119,14 @@ impl Interface for PerformancePaintTiming {
 impl PerformancePaintTiming {
     /// `PerformancePaintTiming.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `PerformancePaintTiming.paintTime`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.PerformancePaintTiming.paintTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paintTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paintTime"))]
     pub fn paint_time(&self, feature: crate::features::PerformancePaintTimingPaintTime) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -134,7 +134,7 @@ impl PerformancePaintTiming {
 
     /// `PerformancePaintTiming.presentationTime`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.PerformancePaintTiming.presentationTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "presentationTime"))]
     pub fn presentation_time(
         &self,
         feature: crate::features::PerformancePaintTimingPresentationTime,
@@ -147,14 +147,14 @@ impl PerformancePaintTiming {
 impl InteractionContentfulPaint {
     /// `InteractionContentfulPaint.paintTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.InteractionContentfulPaint.paintTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paintTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paintTime"))]
     pub fn paint_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `InteractionContentfulPaint.presentationTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.InteractionContentfulPaint.presentationTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "presentationTime"))]
     pub fn presentation_time(&self) -> Option<f64> {
         match self.absent {}
     }
@@ -163,14 +163,14 @@ impl InteractionContentfulPaint {
 impl PerformanceSoftNavigation {
     /// `PerformanceSoftNavigation.paintTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceSoftNavigation.paintTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paintTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paintTime"))]
     pub fn paint_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceSoftNavigation.presentationTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceSoftNavigation.presentationTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "presentationTime"))]
     pub fn presentation_time(&self) -> Option<f64> {
         match self.absent {}
     }

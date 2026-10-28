@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.requestIdleCallback`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.requestIdleCallback`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestIdleCallback", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestIdleCallback", throws))]
     pub fn request_idle_callback(
         &self,
         feature: crate::features::WindowRequestIdleCallback,
@@ -18,7 +18,7 @@ impl Window {
 
     /// `Window.requestIdleCallback`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.requestIdleCallback`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestIdleCallback", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestIdleCallback", throws))]
     pub fn request_idle_callback_with_options(
         &self,
         feature: crate::features::WindowRequestIdleCallback,
@@ -31,7 +31,7 @@ impl Window {
 
     /// `Window.cancelIdleCallback`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.cancelIdleCallback`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancelIdleCallback"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancelIdleCallback"))]
     pub fn cancel_idle_callback(
         &self,
         feature: crate::features::WindowCancelIdleCallback,
@@ -44,20 +44,20 @@ impl Window {
 
 /// `IdleDeadline`: [MDN](https://developer.mozilla.org/docs/Web/API/IdleDeadline).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IdleDeadline`).
-#[cfg_attr(rydshift, rydshift::host(interface = "IdleDeadline"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IdleDeadline"))]
 pub struct IdleDeadline {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for IdleDeadline {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdleDeadline {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -67,14 +67,14 @@ impl PartialEq for IdleDeadline {
 impl Eq for IdleDeadline {}
 
 impl Handle for IdleDeadline {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdleDeadline {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IdleDeadline"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IdleDeadline"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -83,23 +83,23 @@ impl Interface for IdleDeadline {
 impl IdleDeadline {
     /// `IdleDeadline.timeRemaining`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IdleDeadline.timeRemaining`).
-    #[cfg_attr(rydshift, rydshift::host(method = "timeRemaining"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "timeRemaining"))]
     pub fn time_remaining(&self) -> f64 {
         match self.absent {}
     }
 
     /// `IdleDeadline.didTimeout`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IdleDeadline.didTimeout`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "didTimeout"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "didTimeout"))]
     pub fn did_timeout(&self) -> bool {
         match self.absent {}
     }
 }
 
 /// The dictionary `IdleRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdleRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "timeout"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "timeout"))]
     pub timeout: Option<u32>,
 }

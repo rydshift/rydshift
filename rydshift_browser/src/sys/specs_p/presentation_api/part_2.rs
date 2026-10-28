@@ -6,14 +6,14 @@
 impl PresentationConnection {
     /// `PresentationConnection.id`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.id`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `PresentationConnection.url`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.url`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self, feature: crate::features::PresentationConnectionUrl) -> String {
         let _ = feature;
         match self.absent {}
@@ -21,14 +21,14 @@ impl PresentationConnection {
 
     /// `PresentationConnection.state`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.state`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> PresentationConnectionState {
         match self.absent {}
     }
 
     /// `PresentationConnection.close`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close(
         &self,
         feature: crate::features::PresentationConnectionClose,
@@ -39,7 +39,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.terminate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.terminate`).
-    #[cfg_attr(rydshift, rydshift::host(method = "terminate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "terminate", throws))]
     pub fn terminate(
         &self,
         feature: crate::features::PresentationConnectionTerminate,
@@ -50,7 +50,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.onconnect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.connect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onconnect"))]
     pub fn onconnect(&self, feature: crate::features::PresentationConnectionOnconnect) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -58,7 +58,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.onconnect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.connect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onconnect"))]
     pub fn set_onconnect(
         &self,
         feature: crate::features::PresentationConnectionOnconnect,
@@ -70,7 +70,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.onclose`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.close_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclose"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onclose"))]
     pub fn onclose(&self, feature: crate::features::PresentationConnectionOnclose) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -78,7 +78,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.onclose`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.close_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclose"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onclose"))]
     pub fn set_onclose(
         &self,
         feature: crate::features::PresentationConnectionOnclose,
@@ -90,7 +90,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.onterminate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.terminate_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onterminate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onterminate"))]
     pub fn onterminate(
         &self,
         feature: crate::features::PresentationConnectionOnterminate,
@@ -103,7 +103,7 @@ impl PresentationConnection {
 impl PresentationConnection {
     /// `PresentationConnection.onterminate`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.terminate_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onterminate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onterminate"))]
     pub fn set_onterminate(
         &self,
         feature: crate::features::PresentationConnectionOnterminate,
@@ -115,14 +115,14 @@ impl PresentationConnection {
 
     /// `PresentationConnection.binaryType`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.binaryType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "binaryType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "binaryType"))]
     pub fn binary_type(&self) -> BinaryType {
         match self.absent {}
     }
 
     /// `PresentationConnection.binaryType`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.binaryType`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "binaryType"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "binaryType"))]
     pub fn set_binary_type(&self, value: BinaryType) {
         let _ = value;
         match self.absent {}
@@ -130,14 +130,14 @@ impl PresentationConnection {
 
     /// `PresentationConnection.onmessage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.message_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessage"))]
     pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `PresentationConnection.onmessage`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.message_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessage"))]
     pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -145,7 +145,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.send`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.send`).
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_str(&self, message: &str) -> Result<(), JsError> {
         let _ = message;
         match self.absent {}
@@ -153,7 +153,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.send`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.send`).
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_blob(&self, data: &Blob) -> Result<(), JsError> {
         let _ = data;
         match self.absent {}
@@ -161,7 +161,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.send`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.send`).
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_array_buffer(&self, data: &JsValue) -> Result<(), JsError> {
         let _ = data;
         match self.absent {}
@@ -169,7 +169,7 @@ impl PresentationConnection {
 
     /// `PresentationConnection.send`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection.send`).
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_array_buffer_view(&self, data: &[u8]) -> Result<(), JsError> {
         let _ = data;
         match self.absent {}

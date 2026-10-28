@@ -4,39 +4,39 @@
 // again; never edit it.
 
 /// The enumeration `FileSystemPermissionMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FileSystemPermissionMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "read"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "read"))]
     Read,
-    #[cfg_attr(rydshift, rydshift::host(value = "readwrite"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "readwrite"))]
     Readwrite,
 }
 
 /// The dictionary `FilePickerAcceptType`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FilePickerAcceptType {
-    #[cfg_attr(rydshift, rydshift::host(member = "description"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "description"))]
     pub description: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "accept"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "accept"))]
     pub accept: Option<Vec<(String, StringOrStringSequence)>>,
 }
 
 /// The enumeration `WellKnownDirectory`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum WellKnownDirectory {
-    #[cfg_attr(rydshift, rydshift::host(value = "desktop"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "desktop"))]
     Desktop,
-    #[cfg_attr(rydshift, rydshift::host(value = "documents"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "documents"))]
     Documents,
-    #[cfg_attr(rydshift, rydshift::host(value = "downloads"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "downloads"))]
     Downloads,
-    #[cfg_attr(rydshift, rydshift::host(value = "music"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "music"))]
     Music,
-    #[cfg_attr(rydshift, rydshift::host(value = "pictures"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "pictures"))]
     Pictures,
-    #[cfg_attr(rydshift, rydshift::host(value = "videos"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "videos"))]
     Videos,
 }

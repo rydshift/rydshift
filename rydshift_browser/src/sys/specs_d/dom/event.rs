@@ -5,20 +5,20 @@
 
 /// `Event`: [MDN](https://developer.mozilla.org/docs/Web/API/Event).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Event"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Event"))]
 pub struct Event {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Event {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Event {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for Event {
 impl Eq for Event {}
 
 impl Handle for Event {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Event {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Event"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Event"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for Event {
 impl Event {
     /// `new Event(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Event", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Event", throws))]
     pub fn new(scope: &Global, type_: &str) -> Result<Event, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -52,7 +52,7 @@ impl Event {
 
     /// `new Event(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Event", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Event", throws))]
     pub fn new_with_event_init_dict(
         scope: &Global,
         type_: &str,
@@ -64,21 +64,21 @@ impl Event {
 
     /// `Event.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `Event.target`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self) -> Option<EventTarget> {
         match self.absent {}
     }
 
     /// `Event.srcElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.srcElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "srcElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "srcElement"))]
     pub fn src_element(&self, feature: crate::features::EventSrcElement) -> Option<EventTarget> {
         let _ = feature;
         match self.absent {}
@@ -86,35 +86,35 @@ impl Event {
 
     /// `Event.currentTarget`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentTarget"))]
     pub fn current_target(&self) -> Option<EventTarget> {
         match self.absent {}
     }
 
     /// `Event.composedPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "composedPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "composedPath"))]
     pub fn composed_path(&self) -> Vec<EventTarget> {
         match self.absent {}
     }
 
     /// `Event.eventPhase`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "eventPhase"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "eventPhase"))]
     pub fn event_phase(&self) -> u16 {
         match self.absent {}
     }
 
     /// `Event.stopPropagation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stopPropagation"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stopPropagation"))]
     pub fn stop_propagation(&self) {
         match self.absent {}
     }
 
     /// `Event.cancelBubble`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.cancelBubble`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cancelBubble"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cancelBubble"))]
     pub fn cancel_bubble(&self, feature: crate::features::EventCancelBubble) -> bool {
         let _ = feature;
         match self.absent {}
@@ -124,7 +124,7 @@ impl Event {
 impl Event {
     /// `Event.cancelBubble`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.cancelBubble`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "cancelBubble"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "cancelBubble"))]
     pub fn set_cancel_bubble(&self, feature: crate::features::EventCancelBubble, value: bool) {
         let _ = (feature, value);
         match self.absent {}
@@ -132,28 +132,28 @@ impl Event {
 
     /// `Event.stopImmediatePropagation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stopImmediatePropagation"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stopImmediatePropagation"))]
     pub fn stop_immediate_propagation(&self) {
         match self.absent {}
     }
 
     /// `Event.bubbles`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bubbles"))]
     pub fn bubbles(&self) -> bool {
         match self.absent {}
     }
 
     /// `Event.cancelable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cancelable"))]
     pub fn cancelable(&self) -> bool {
         match self.absent {}
     }
 
     /// `Event.returnValue`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.returnValue`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "returnValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "returnValue"))]
     pub fn return_value(&self, feature: crate::features::EventReturnValue) -> bool {
         let _ = feature;
         match self.absent {}
@@ -161,7 +161,7 @@ impl Event {
 
     /// `Event.returnValue`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.returnValue`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "returnValue"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "returnValue"))]
     pub fn set_return_value(&self, feature: crate::features::EventReturnValue, value: bool) {
         let _ = (feature, value);
         match self.absent {}
@@ -169,28 +169,28 @@ impl Event {
 
     /// `Event.preventDefault`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "preventDefault"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "preventDefault"))]
     pub fn prevent_default(&self) {
         match self.absent {}
     }
 
     /// `Event.defaultPrevented`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "defaultPrevented"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "defaultPrevented"))]
     pub fn default_prevented(&self) -> bool {
         match self.absent {}
     }
 
     /// `Event.composed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "composed"))]
     pub fn composed(&self) -> bool {
         match self.absent {}
     }
 
     /// `Event.isTrusted`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isTrusted"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isTrusted"))]
     pub fn is_trusted(&self) -> bool {
         match self.absent {}
     }

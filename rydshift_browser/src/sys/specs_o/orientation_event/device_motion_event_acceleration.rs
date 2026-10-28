@@ -5,20 +5,20 @@
 
 /// `DeviceMotionEventAcceleration`: [MDN](https://developer.mozilla.org/docs/Web/API/DeviceMotionEventAcceleration).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEventAcceleration`).
-#[cfg_attr(rydshift, rydshift::host(interface = "DeviceMotionEventAcceleration"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DeviceMotionEventAcceleration"))]
 pub struct DeviceMotionEventAcceleration {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DeviceMotionEventAcceleration {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DeviceMotionEventAcceleration {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,17 +28,14 @@ impl PartialEq for DeviceMotionEventAcceleration {
 impl Eq for DeviceMotionEventAcceleration {}
 
 impl Handle for DeviceMotionEventAcceleration {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DeviceMotionEventAcceleration {
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(instance_of = "DeviceMotionEventAcceleration")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DeviceMotionEventAcceleration"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -47,21 +44,21 @@ impl Interface for DeviceMotionEventAcceleration {
 impl DeviceMotionEventAcceleration {
     /// `DeviceMotionEventAcceleration.x`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEventAcceleration.x`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `DeviceMotionEventAcceleration.y`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEventAcceleration.y`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `DeviceMotionEventAcceleration.z`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEventAcceleration.z`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "z"))]
     pub fn z(&self) -> Option<f64> {
         match self.absent {}
     }
@@ -69,20 +66,20 @@ impl DeviceMotionEventAcceleration {
 
 /// `DeviceMotionEventRotationRate`: [MDN](https://developer.mozilla.org/docs/Web/API/DeviceMotionEventRotationRate).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEventRotationRate`).
-#[cfg_attr(rydshift, rydshift::host(interface = "DeviceMotionEventRotationRate"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DeviceMotionEventRotationRate"))]
 pub struct DeviceMotionEventRotationRate {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DeviceMotionEventRotationRate {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DeviceMotionEventRotationRate {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -92,17 +89,14 @@ impl PartialEq for DeviceMotionEventRotationRate {
 impl Eq for DeviceMotionEventRotationRate {}
 
 impl Handle for DeviceMotionEventRotationRate {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DeviceMotionEventRotationRate {
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(instance_of = "DeviceMotionEventRotationRate")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DeviceMotionEventRotationRate"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -111,21 +105,21 @@ impl Interface for DeviceMotionEventRotationRate {
 impl DeviceMotionEventRotationRate {
     /// `DeviceMotionEventRotationRate.alpha`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEventRotationRate.alpha`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "alpha"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "alpha"))]
     pub fn alpha(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `DeviceMotionEventRotationRate.beta`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEventRotationRate.beta`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "beta"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "beta"))]
     pub fn beta(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `DeviceMotionEventRotationRate.gamma`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DeviceMotionEventRotationRate.gamma`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "gamma"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gamma"))]
     pub fn gamma(&self) -> Option<f64> {
         match self.absent {}
     }
@@ -133,7 +127,7 @@ impl DeviceMotionEventRotationRate {
 
 /// `DeviceMotionEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/DeviceMotionEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DeviceMotionEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DeviceMotionEvent"))]
 pub struct DeviceMotionEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -141,21 +135,21 @@ pub struct DeviceMotionEvent {
 impl std::ops::Deref for DeviceMotionEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for DeviceMotionEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DeviceMotionEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -165,14 +159,14 @@ impl PartialEq for DeviceMotionEvent {
 impl Eq for DeviceMotionEvent {}
 
 impl Handle for DeviceMotionEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DeviceMotionEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DeviceMotionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DeviceMotionEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

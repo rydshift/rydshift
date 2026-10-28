@@ -5,7 +5,7 @@
 
 /// `IdleDetector`: [MDN](https://developer.mozilla.org/docs/Web/API/IdleDetector).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector`).
-#[cfg_attr(rydshift, rydshift::host(interface = "IdleDetector"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IdleDetector"))]
 pub struct IdleDetector {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct IdleDetector {
 impl std::ops::Deref for IdleDetector {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for IdleDetector {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdleDetector {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for IdleDetector {
 impl Eq for IdleDetector {}
 
 impl Handle for IdleDetector {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdleDetector {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IdleDetector"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IdleDetector"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for IdleDetector {
 impl IdleDetector {
     /// `new IdleDetector(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector.IdleDetector`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "IdleDetector"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IdleDetector"))]
     pub fn new(scope: &Global, feature: crate::features::IdleDetector) -> IdleDetector {
         let _ = feature;
         match scope.absent {}
@@ -61,28 +61,28 @@ impl IdleDetector {
 
     /// `IdleDetector.userState`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector.userState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "userState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "userState"))]
     pub fn user_state(&self) -> Option<UserIdleState> {
         match self.absent {}
     }
 
     /// `IdleDetector.screenState`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector.screenState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "screenState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "screenState"))]
     pub fn screen_state(&self) -> Option<ScreenIdleState> {
         match self.absent {}
     }
 
     /// `IdleDetector.onchange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onchange"))]
     pub fn onchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `IdleDetector.onchange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onchange"))]
     pub fn set_onchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -92,7 +92,7 @@ impl IdleDetector {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector.requestPermission_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "IdleDetector.requestPermission", throws, promise)
+        rydshift::web(static_method = "IdleDetector.requestPermission", throws, promise)
     )]
     pub fn request_permission(
         scope: &Global,
@@ -104,14 +104,14 @@ impl IdleDetector {
 
     /// `IdleDetector.start`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector.start`).
-    #[cfg_attr(rydshift, rydshift::host(method = "start", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "start", throws, promise))]
     pub fn start(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `IdleDetector.start`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IdleDetector.start`).
-    #[cfg_attr(rydshift, rydshift::host(method = "start", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "start", throws, promise))]
     pub fn start_with_options(&self, options: &IdleOptions) -> Promised<Result<(), JsError>> {
         let _ = options;
         match self.absent {}
@@ -119,31 +119,31 @@ impl IdleDetector {
 }
 
 /// The enumeration `UserIdleState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum UserIdleState {
-    #[cfg_attr(rydshift, rydshift::host(value = "active"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "active"))]
     Active,
-    #[cfg_attr(rydshift, rydshift::host(value = "idle"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "idle"))]
     Idle,
 }
 
 /// The enumeration `ScreenIdleState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ScreenIdleState {
-    #[cfg_attr(rydshift, rydshift::host(value = "locked"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "locked"))]
     Locked,
-    #[cfg_attr(rydshift, rydshift::host(value = "unlocked"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unlocked"))]
     Unlocked,
 }
 
 /// The dictionary `IdleOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IdleOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "threshold"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "threshold"))]
     pub threshold: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }

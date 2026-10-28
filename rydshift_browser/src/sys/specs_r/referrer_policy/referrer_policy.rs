@@ -4,25 +4,25 @@
 // again; never edit it.
 
 /// The enumeration `ReferrerPolicy`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ReferrerPolicy {
-    #[cfg_attr(rydshift, rydshift::host(value = ""))]
+    #[cfg_attr(rydshift, rydshift::web(value = ""))]
     Empty,
-    #[cfg_attr(rydshift, rydshift::host(value = "no-referrer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "no-referrer"))]
     NoReferrer,
-    #[cfg_attr(rydshift, rydshift::host(value = "no-referrer-when-downgrade"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "no-referrer-when-downgrade"))]
     NoReferrerWhenDowngrade,
-    #[cfg_attr(rydshift, rydshift::host(value = "same-origin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "same-origin"))]
     SameOrigin,
-    #[cfg_attr(rydshift, rydshift::host(value = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "origin"))]
     Origin,
-    #[cfg_attr(rydshift, rydshift::host(value = "strict-origin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "strict-origin"))]
     StrictOrigin,
-    #[cfg_attr(rydshift, rydshift::host(value = "origin-when-cross-origin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "origin-when-cross-origin"))]
     OriginWhenCrossOrigin,
-    #[cfg_attr(rydshift, rydshift::host(value = "strict-origin-when-cross-origin"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "strict-origin-when-cross-origin"))]
     StrictOriginWhenCrossOrigin,
-    #[cfg_attr(rydshift, rydshift::host(value = "unsafe-url"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unsafe-url"))]
     UnsafeUrl,
 }

@@ -6,7 +6,7 @@
 impl HtmlMarqueeElement {
     /// `HTMLMarqueeElement.loop`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.loop`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "loop"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "loop"))]
     pub fn loop_(&self, feature: crate::features::HtmlMarqueeElementLoop) -> i32 {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.loop`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.loop`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "loop"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "loop"))]
     pub fn set_loop_(&self, feature: crate::features::HtmlMarqueeElementLoop, value: i32) {
         let _ = (feature, value);
         match self.absent {}
@@ -22,7 +22,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.scrollAmount`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollAmount`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollAmount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scrollAmount"))]
     pub fn scroll_amount(&self, feature: crate::features::HtmlMarqueeElementScrollAmount) -> u32 {
         let _ = feature;
         match self.absent {}
@@ -30,7 +30,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.scrollAmount`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollAmount`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "scrollAmount"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "scrollAmount"))]
     pub fn set_scroll_amount(
         &self,
         feature: crate::features::HtmlMarqueeElementScrollAmount,
@@ -42,7 +42,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.scrollDelay`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollDelay`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollDelay"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scrollDelay"))]
     pub fn scroll_delay(&self, feature: crate::features::HtmlMarqueeElementScrollDelay) -> u32 {
         let _ = feature;
         match self.absent {}
@@ -50,7 +50,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.scrollDelay`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.scrollDelay`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "scrollDelay"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "scrollDelay"))]
     pub fn set_scroll_delay(
         &self,
         feature: crate::features::HtmlMarqueeElementScrollDelay,
@@ -62,7 +62,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.trueSpeed`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.trueSpeed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "trueSpeed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "trueSpeed"))]
     pub fn true_speed(&self, feature: crate::features::HtmlMarqueeElementTrueSpeed) -> bool {
         let _ = feature;
         match self.absent {}
@@ -70,7 +70,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.trueSpeed`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.trueSpeed`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "trueSpeed"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "trueSpeed"))]
     pub fn set_true_speed(
         &self,
         feature: crate::features::HtmlMarqueeElementTrueSpeed,
@@ -82,7 +82,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.vspace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vspace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vspace"))]
     pub fn vspace(&self, feature: crate::features::HtmlMarqueeElementVspace) -> u32 {
         let _ = feature;
         match self.absent {}
@@ -90,7 +90,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.vspace`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "vspace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "vspace"))]
     pub fn set_vspace(&self, feature: crate::features::HtmlMarqueeElementVspace, value: u32) {
         let _ = (feature, value);
         match self.absent {}
@@ -100,7 +100,7 @@ impl HtmlMarqueeElement {
 impl HtmlMarqueeElement {
     /// `HTMLMarqueeElement.width`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self, feature: crate::features::HtmlMarqueeElementWidth) -> String {
         let _ = feature;
         match self.absent {}
@@ -108,7 +108,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.width`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, feature: crate::features::HtmlMarqueeElementWidth, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -116,14 +116,14 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.start`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.start`).
-    #[cfg_attr(rydshift, rydshift::host(method = "start"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "start"))]
     pub fn start(&self) {
         match self.absent {}
     }
 
     /// `HTMLMarqueeElement.stop`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.stop`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stop"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stop"))]
     pub fn stop(&self) {
         match self.absent {}
     }

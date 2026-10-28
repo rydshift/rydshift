@@ -4,6 +4,7 @@
 //! over, which the proof's type arguments and nested proofs select.
 
 mod collections;
+mod defaults;
 mod standard;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};

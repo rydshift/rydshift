@@ -5,7 +5,7 @@
 
 /// `InteractionContentfulPaint`: [MDN](https://developer.mozilla.org/docs/Web/API/InteractionContentfulPaint).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.InteractionContentfulPaint`).
-#[cfg_attr(rydshift, rydshift::host(interface = "InteractionContentfulPaint"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "InteractionContentfulPaint"))]
 pub struct InteractionContentfulPaint {
     pub(in crate::sys) parent: PerformanceEntry,
 }
@@ -13,21 +13,21 @@ pub struct InteractionContentfulPaint {
 impl std::ops::Deref for InteractionContentfulPaint {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for InteractionContentfulPaint {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for InteractionContentfulPaint {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for InteractionContentfulPaint {
 impl Eq for InteractionContentfulPaint {}
 
 impl Handle for InteractionContentfulPaint {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for InteractionContentfulPaint {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "InteractionContentfulPaint"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "InteractionContentfulPaint"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for InteractionContentfulPaint {
 impl InteractionContentfulPaint {
     /// `InteractionContentfulPaint.largestContentfulPaint`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.InteractionContentfulPaint.largestContentfulPaint`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "largestContentfulPaint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "largestContentfulPaint"))]
     pub fn largest_contentful_paint(&self) -> LargestContentfulPaint {
         match self.absent {}
     }
 
     /// `InteractionContentfulPaint.interactionId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.InteractionContentfulPaint.interactionId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interactionId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interactionId"))]
     pub fn interaction_id(&self) -> u64 {
         match self.absent {}
     }
 
     /// `InteractionContentfulPaint.toJSON`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.InteractionContentfulPaint.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -75,7 +75,7 @@ impl InteractionContentfulPaint {
 
 /// `PerformanceSoftNavigation`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceSoftNavigation).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceSoftNavigation`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceSoftNavigation"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceSoftNavigation"))]
 pub struct PerformanceSoftNavigation {
     pub(in crate::sys) parent: PerformanceEntry,
 }
@@ -83,21 +83,21 @@ pub struct PerformanceSoftNavigation {
 impl std::ops::Deref for PerformanceSoftNavigation {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for PerformanceSoftNavigation {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceSoftNavigation {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -107,14 +107,14 @@ impl PartialEq for PerformanceSoftNavigation {
 impl Eq for PerformanceSoftNavigation {}
 
 impl Handle for PerformanceSoftNavigation {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceSoftNavigation {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceSoftNavigation"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceSoftNavigation"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -123,14 +123,14 @@ impl Interface for PerformanceSoftNavigation {
 impl PerformanceSoftNavigation {
     /// `PerformanceSoftNavigation.navigationType`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceSoftNavigation.navigationType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigationType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "navigationType"))]
     pub fn navigation_type(&self) -> NavigationType {
         match self.absent {}
     }
 
     /// `PerformanceSoftNavigation.interactionId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceSoftNavigation.interactionId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interactionId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interactionId"))]
     pub fn interaction_id(&self) -> u64 {
         match self.absent {}
     }
@@ -139,7 +139,7 @@ impl PerformanceSoftNavigation {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceSoftNavigation.getLargestInteractionContentfulPaint`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getLargestInteractionContentfulPaint")
+        rydshift::web(method = "getLargestInteractionContentfulPaint")
     )]
     pub fn get_largest_interaction_contentful_paint(&self) -> Option<InteractionContentfulPaint> {
         match self.absent {}
@@ -147,7 +147,7 @@ impl PerformanceSoftNavigation {
 
     /// `PerformanceSoftNavigation.toJSON`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceSoftNavigation.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }

@@ -5,7 +5,7 @@
 
 /// `CSSCounterStyleRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSCounterStyleRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSCounterStyleRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSCounterStyleRule"))]
 pub struct CssCounterStyleRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -13,21 +13,21 @@ pub struct CssCounterStyleRule {
 impl std::ops::Deref for CssCounterStyleRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssCounterStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssCounterStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssCounterStyleRule {
 impl Eq for CssCounterStyleRule {}
 
 impl Handle for CssCounterStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssCounterStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSCounterStyleRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSCounterStyleRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for CssCounterStyleRule {
 impl CssCounterStyleRule {
     /// `CSSCounterStyleRule.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.name`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "name"))]
     pub fn set_name(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl CssCounterStyleRule {
 
     /// `CSSCounterStyleRule.system`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "system"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "system"))]
     pub fn system(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.system`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "system"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "system"))]
     pub fn set_system(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl CssCounterStyleRule {
 
     /// `CSSCounterStyleRule.symbols`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "symbols"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "symbols"))]
     pub fn symbols(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.symbols`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "symbols"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "symbols"))]
     pub fn set_symbols(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl CssCounterStyleRule {
 
     /// `CSSCounterStyleRule.additiveSymbols`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "additiveSymbols"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "additiveSymbols"))]
     pub fn additive_symbols(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.additiveSymbols`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "additiveSymbols"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "additiveSymbols"))]
     pub fn set_additive_symbols(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl CssCounterStyleRule {
 
     /// `CSSCounterStyleRule.negative`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "negative"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "negative"))]
     pub fn negative(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.negative`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "negative"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "negative"))]
     pub fn set_negative(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -130,14 +130,14 @@ impl CssCounterStyleRule {
 impl CssCounterStyleRule {
     /// `CSSCounterStyleRule.prefix`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "prefix"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "prefix"))]
     pub fn prefix(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.prefix`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "prefix"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "prefix"))]
     pub fn set_prefix(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -145,14 +145,14 @@ impl CssCounterStyleRule {
 
     /// `CSSCounterStyleRule.suffix`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "suffix"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "suffix"))]
     pub fn suffix(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.suffix`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "suffix"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "suffix"))]
     pub fn set_suffix(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -160,14 +160,14 @@ impl CssCounterStyleRule {
 
     /// `CSSCounterStyleRule.range`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "range"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "range"))]
     pub fn range(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.range`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "range"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "range"))]
     pub fn set_range(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -175,14 +175,14 @@ impl CssCounterStyleRule {
 
     /// `CSSCounterStyleRule.pad`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pad"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pad"))]
     pub fn pad(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.pad`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "pad"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "pad"))]
     pub fn set_pad(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -190,14 +190,14 @@ impl CssCounterStyleRule {
 
     /// `CSSCounterStyleRule.speakAs`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "speakAs"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "speakAs"))]
     pub fn speak_as(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSCounterStyleRule.speakAs`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "speakAs"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "speakAs"))]
     pub fn set_speak_as(&self, value: &str) {
         let _ = value;
         match self.absent {}

@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.deviceMemory`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.deviceMemory`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "deviceMemory"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "deviceMemory"))]
     pub fn device_memory(&self, feature: crate::features::NavigatorDeviceMemory) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -16,7 +16,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.deviceMemory`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.deviceMemory`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "deviceMemory"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "deviceMemory"))]
     pub fn device_memory(&self, feature: crate::features::WorkerNavigatorDeviceMemory) -> f64 {
         let _ = feature;
         match self.absent {}

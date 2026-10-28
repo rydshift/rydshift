@@ -6,7 +6,7 @@
 impl EventTarget {
     /// `EventTarget.when`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EventTarget.when`).
-    #[cfg_attr(rydshift, rydshift::host(method = "when"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "when"))]
     pub fn when(&self, feature: crate::features::EventTargetWhen, type_: &str) -> Observable {
         let _ = (feature, type_);
         match self.absent {}
@@ -14,7 +14,7 @@ impl EventTarget {
 
     /// `EventTarget.when`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EventTarget.when`).
-    #[cfg_attr(rydshift, rydshift::host(method = "when"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "when"))]
     pub fn when_with_options(
         &self,
         feature: crate::features::EventTargetWhen,
@@ -28,20 +28,20 @@ impl EventTarget {
 
 /// `Subscriber`: [MDN](https://developer.mozilla.org/docs/Web/API/Subscriber).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Subscriber`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Subscriber"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Subscriber"))]
 pub struct Subscriber {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Subscriber {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Subscriber {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -51,14 +51,14 @@ impl PartialEq for Subscriber {
 impl Eq for Subscriber {}
 
 impl Handle for Subscriber {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Subscriber {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Subscriber"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Subscriber"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -67,7 +67,7 @@ impl Interface for Subscriber {
 impl Subscriber {
     /// `Subscriber.next`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Subscriber.next`).
-    #[cfg_attr(rydshift, rydshift::host(method = "next"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "next"))]
     pub fn next(&self, value: &JsValue) {
         let _ = value;
         match self.absent {}
@@ -75,7 +75,7 @@ impl Subscriber {
 
     /// `Subscriber.error`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Subscriber.error`).
-    #[cfg_attr(rydshift, rydshift::host(method = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "error"))]
     pub fn error(&self, error: &JsValue) {
         let _ = error;
         match self.absent {}
@@ -83,14 +83,14 @@ impl Subscriber {
 
     /// `Subscriber.complete`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Subscriber.complete`).
-    #[cfg_attr(rydshift, rydshift::host(method = "complete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "complete"))]
     pub fn complete(&self) {
         match self.absent {}
     }
 
     /// `Subscriber.addTeardown`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Subscriber.addTeardown`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addTeardown"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addTeardown"))]
     pub fn add_teardown(&self, teardown: &JsFunction) {
         let _ = teardown;
         match self.absent {}
@@ -98,14 +98,14 @@ impl Subscriber {
 
     /// `Subscriber.active`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Subscriber.active`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "active"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "active"))]
     pub fn active(&self) -> bool {
         match self.absent {}
     }
 
     /// `Subscriber.signal`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Subscriber.signal`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "signal"))]
     pub fn signal(&self) -> AbortSignal {
         match self.absent {}
     }
@@ -113,20 +113,20 @@ impl Subscriber {
 
 /// `Observable`: [MDN](https://developer.mozilla.org/docs/Web/API/Observable).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Observable`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Observable"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Observable"))]
 pub struct Observable {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Observable {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Observable {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -136,14 +136,14 @@ impl PartialEq for Observable {
 impl Eq for Observable {}
 
 impl Handle for Observable {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Observable {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Observable"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Observable"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

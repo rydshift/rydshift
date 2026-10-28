@@ -6,7 +6,7 @@
 impl HtmlInputElement {
     /// `HTMLInputElement.capture`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.capture`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "capture"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "capture"))]
     pub fn capture(&self, feature: crate::features::HtmlInputElementCapture) -> String {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.capture`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.capture`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "capture"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "capture"))]
     pub fn set_capture(&self, feature: crate::features::HtmlInputElementCapture, value: &str) {
         let _ = (feature, value);
         match self.absent {}

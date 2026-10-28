@@ -4,10 +4,10 @@
 // again; never edit it.
 
 /// One of the platform's types the union `SanitizerOrSanitizerConfigOrSanitizerPresets` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum SanitizerOrSanitizerConfigOrSanitizerPresets {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Sanitizer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Sanitizer"))]
     Sanitizer(Sanitizer),
     SanitizerConfig(Box<SanitizerConfig>),
     SanitizerPresets(SanitizerPresets),
@@ -32,15 +32,15 @@ impl From<SanitizerPresets> for SanitizerOrSanitizerConfigOrSanitizerPresets {
 }
 
 /// One of the platform's types the union `TimelineRangeOffsetOrCssNumericValueOrCssKeywordValueOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum TimelineRangeOffsetOrCssNumericValueOrCssKeywordValueOrString {
     TimelineRangeOffset(Box<TimelineRangeOffset>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSNumericValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSNumericValue"))]
     CssNumericValue(CssNumericValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSKeywordValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSKeywordValue"))]
     CssKeywordValue(CssKeywordValue),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -77,12 +77,12 @@ impl From<&str> for TimelineRangeOffsetOrCssNumericValueOrCssKeywordValueOrStrin
 }
 
 /// One of the platform's types the union `StringOrDomHighResTimeStamp` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrDomHighResTimeStamp {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     DomHighResTimeStamp(f64),
 }
 
@@ -105,11 +105,11 @@ impl From<f64> for StringOrDomHighResTimeStamp {
 }
 
 /// One of the platform's types the union `StartInDirectory` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StartInDirectory {
     WellKnownDirectory(WellKnownDirectory),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FileSystemHandle"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FileSystemHandle"))]
     FileSystemHandle(FileSystemHandle),
 }
 
@@ -126,12 +126,12 @@ impl From<FileSystemHandle> for StartInDirectory {
 }
 
 /// One of the platform's types the union `DoubleOrDoubleSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum DoubleOrDoubleSequence {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     Double(f64),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     DoubleSequence(Vec<f64>),
 }
 
@@ -148,10 +148,10 @@ impl From<Vec<f64>> for DoubleOrDoubleSequence {
 }
 
 /// One of the platform's types the union `BooleanOrMediaTrackConstraints` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BooleanOrMediaTrackConstraints {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "boolean"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "boolean"))]
     Boolean(bool),
     MediaTrackConstraints(Box<MediaTrackConstraints>),
 }
@@ -169,12 +169,12 @@ impl From<MediaTrackConstraints> for BooleanOrMediaTrackConstraints {
 }
 
 /// One of the platform's types the union `StringOrLanguageModelMessageContentSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrLanguageModelMessageContentSequence {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     LanguageModelMessageContentSequence(Vec<LanguageModelMessageContent>),
 }
 

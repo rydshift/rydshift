@@ -12,9 +12,12 @@ mod worker;
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::host::{Conversion, HostCall, HostOperation, RuntimeOperation};
+use rydshift_ir::host::HostType;
+use rydshift_ir::host::web::{
+    Conversion, RuntimeOperation, WebCall, WebClass, WebOperation, WebType,
+};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{HostClass, HostType, Type};
+use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::runtime::{RuntimeType, RuntimeValue};
@@ -106,18 +109,24 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The TypeScript type of a host type: the platform's own, as the runtime declares it.
     pub(crate) fn host_type(&self, host: &HostType) -> TSType<'a> {
         match host {
-            HostType::Interface(name) => {
+            HostType::Web(web) => self.web_type(web),
+        }
+    }
+
+    fn web_type(&self, web: &WebType) -> TSType<'a> {
+        match web {
+            WebType::Interface(name) => {
                 self.runtime_types.borrow_mut().insert(RuntimeType::Host);
                 let namespace = self.runtime_local(RuntimeType::Host.as_str());
                 self.js.ty_ref(&format!("{namespace}.{name}"), Vec::new())
             }
-            HostType::Value => self.js.ty_unknown(),
-            HostType::Function => self.runtime_type(RuntimeType::HostFunction),
-            HostType::Runtime { class, arguments } => self.runtime_type_with_arguments(
+            WebType::Value => self.js.ty_unknown(),
+            WebType::Function => self.runtime_type(RuntimeType::HostFunction),
+            WebType::Runtime { class, arguments } => self.runtime_type_with_arguments(
                 match class {
-                    HostClass::Promise => RuntimeType::PromiseFuture,
-                    HostClass::Worker => RuntimeType::SpawnedWorker,
-                    HostClass::WorkerScope => RuntimeType::WorkerScope,
+                    WebClass::Promise => RuntimeType::PromiseFuture,
+                    WebClass::Worker => RuntimeType::SpawnedWorker,
+                    WebClass::WorkerScope => RuntimeType::WorkerScope,
                 },
                 arguments
                     .iter()
@@ -140,7 +149,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The call of a host binding with `arguments`, giving a value of `output`.
     pub(crate) fn host_call(
         &self,
-        call: &HostCall,
+        call: &WebCall,
         proofs: &[Proof],
         arguments: &[&Expression],
         output: &Type,
@@ -219,7 +228,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// The operation itself, on values already the platform's.
     fn host_operation(
         &self,
-        call: &HostCall,
+        call: &WebCall,
         values: Vec<JsExpression<'a>>,
         spread: Option<JsExpression<'a>>,
         operand_types: &[&Type],
@@ -243,17 +252,17 @@ impl<'a> TsCodegen<'_, 'a> {
             }
         };
         Some(match &call.operation {
-            HostOperation::Method(name) => {
+            WebOperation::Method(name) => {
                 let object = receiver()?;
                 self.method_call(object, name, values.collect(), spread, gated)
             }
-            HostOperation::Getter(name) => reach(receiver()?, name),
-            HostOperation::Setter(name) => {
+            WebOperation::Getter(name) => reach(receiver()?, name),
+            WebOperation::Setter(name) => {
                 let object = receiver()?;
                 let value = values.next()?;
                 js.assign(js.target_member(object, name), value)
             }
-            HostOperation::StaticMethod { interface, member } => {
+            WebOperation::StaticMethod { interface, member } => {
                 let scope = receiver()?;
                 self.method_call(
                     self.scope_member(scope, interface),
@@ -263,18 +272,18 @@ impl<'a> TsCodegen<'_, 'a> {
                     gated,
                 )
             }
-            HostOperation::StaticGetter { interface, member } => {
+            WebOperation::StaticGetter { interface, member } => {
                 reach(self.scope_member(receiver()?, interface), member)
             }
-            HostOperation::Constructor(interface) => {
+            WebOperation::Constructor(interface) => {
                 let scope = receiver()?;
                 js.construct(
                     self.scope_member(scope, interface),
                     values.collect::<Vec<_>>(),
                 )
             }
-            HostOperation::Global(name) => self.host_global(name),
-            HostOperation::Namespace { namespace, member } => {
+            WebOperation::Global(name) => self.host_global(name),
+            WebOperation::Namespace { namespace, member } => {
                 let scope = receiver()?;
                 self.invoked(
                     js.member(self.scope_member(scope, namespace), member),
@@ -282,8 +291,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     spread,
                 )
             }
-            HostOperation::Upcast | HostOperation::Identity => receiver()?,
-            HostOperation::InstanceOf(interface) => {
+            WebOperation::Upcast | WebOperation::Identity => receiver()?,
+            WebOperation::InstanceOf(interface) => {
                 let object = self.temp("object");
                 let test = self.is_instance(js.ident(&object), interface);
                 js.call(
@@ -301,24 +310,24 @@ impl<'a> TsCodegen<'_, 'a> {
                     ],
                 )
             }
-            HostOperation::Same => {
+            WebOperation::Same => {
                 let left = receiver()?;
                 let right = values.next()?;
                 js.binary(left, oxc_ast::ast::BinaryOperator::StrictEquality, right)
             }
-            HostOperation::Detect(detection) => self.detection(receiver()?, detection),
+            WebOperation::Detect(detection) => self.detection(receiver()?, detection),
             // The scope makes no difference to the function a closure becomes.
-            HostOperation::Runtime(RuntimeOperation::Callback) => {
+            WebOperation::Runtime(RuntimeOperation::Callback) => {
                 let _scope = receiver()?;
                 values.next()?
             }
-            HostOperation::Runtime(RuntimeOperation::Revoke) => {
+            WebOperation::Runtime(RuntimeOperation::Revoke) => {
                 js.call(self.browser(BrowserFunction::Revoke), [receiver()?])
             }
-            HostOperation::Runtime(RuntimeOperation::Describe) => {
+            WebOperation::Runtime(RuntimeOperation::Describe) => {
                 js.call(self.browser(BrowserFunction::Describe), [receiver()?])
             }
-            HostOperation::Runtime(RuntimeOperation::Spawn) => {
+            WebOperation::Runtime(RuntimeOperation::Spawn) => {
                 let scope = receiver()?;
                 let future = values.next()?;
                 let Some(proof) = proofs.first() else {
@@ -337,7 +346,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     [scope, future, record].into_iter().chain(drop),
                 )
             }
-            HostOperation::Runtime(RuntimeOperation::PollPromise) => {
+            WebOperation::Runtime(RuntimeOperation::PollPromise) => {
                 let future = receiver()?;
                 let context = values.next()?;
                 js.call(
@@ -346,7 +355,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
             // The worker's constructor is global wherever a worker can be spawned.
-            HostOperation::Runtime(RuntimeOperation::SpawnWorker) => {
+            WebOperation::Runtime(RuntimeOperation::SpawnWorker) => {
                 let _scope = receiver()?;
                 let entry = call.operands.iter().find_map(|operand| {
                     if let Conversion::Entry(entry) = operand {
@@ -361,20 +370,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 self.spawn_worker(entry, span)
             }
-            HostOperation::Runtime(RuntimeOperation::PostMessage) => {
+            WebOperation::Runtime(RuntimeOperation::PostMessage) => {
                 let side = receiver()?;
                 let message = values.next()?;
                 js.call(self.browser(BrowserFunction::PostMessage), [side, message])
             }
-            HostOperation::Runtime(RuntimeOperation::ReceiveMessage) => {
+            WebOperation::Runtime(RuntimeOperation::ReceiveMessage) => {
                 let side = receiver()?;
                 let event = values.next()?;
                 js.call(self.browser(BrowserFunction::ReceiveMessage), [side, event])
             }
-            HostOperation::Runtime(RuntimeOperation::MessagePort) => {
+            WebOperation::Runtime(RuntimeOperation::MessagePort) => {
                 js.call(self.browser(BrowserFunction::MessagePort), [receiver()?])
             }
-            HostOperation::Runtime(RuntimeOperation::TerminateWorker) => js.call(
+            WebOperation::Runtime(RuntimeOperation::TerminateWorker) => js.call(
                 self.browser(BrowserFunction::TerminateWorker),
                 [receiver()?],
             ),

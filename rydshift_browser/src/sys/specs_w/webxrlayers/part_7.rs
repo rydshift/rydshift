@@ -6,7 +6,7 @@
 impl XrWebGlBinding {
     /// `XRWebGLBinding.createEquirectLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createEquirectLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createEquirectLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createEquirectLayer", throws))]
     pub fn create_equirect_layer_with_init(
         &self,
         feature: crate::features::XrWebGlBindingCreateEquirectLayer,
@@ -18,7 +18,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createCubeLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createCubeLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createCubeLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createCubeLayer", throws))]
     pub fn create_cube_layer(
         &self,
         feature: crate::features::XrWebGlBindingCreateCubeLayer,
@@ -29,7 +29,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.createCubeLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.createCubeLayer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createCubeLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createCubeLayer", throws))]
     pub fn create_cube_layer_with_init(
         &self,
         feature: crate::features::XrWebGlBindingCreateCubeLayer,
@@ -41,7 +41,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.getSubImage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.getSubImage`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getSubImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSubImage", throws))]
     pub fn get_sub_image(
         &self,
         feature: crate::features::XrWebGlBindingGetSubImage,
@@ -54,7 +54,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.getSubImage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.getSubImage`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getSubImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSubImage", throws))]
     pub fn get_sub_image_with_eye(
         &self,
         feature: crate::features::XrWebGlBindingGetSubImage,
@@ -68,7 +68,7 @@ impl XrWebGlBinding {
 
     /// `XRWebGLBinding.getViewSubImage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.getViewSubImage`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getViewSubImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getViewSubImage", throws))]
     pub fn get_view_sub_image(
         &self,
         feature: crate::features::XrWebGlBindingGetViewSubImage,
@@ -82,7 +82,7 @@ impl XrWebGlBinding {
 
 /// `XRLayerEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/XRLayerEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRLayerEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRLayerEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRLayerEvent"))]
 pub struct XrLayerEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -90,21 +90,21 @@ pub struct XrLayerEvent {
 impl std::ops::Deref for XrLayerEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for XrLayerEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrLayerEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -114,14 +114,14 @@ impl PartialEq for XrLayerEvent {
 impl Eq for XrLayerEvent {}
 
 impl Handle for XrLayerEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrLayerEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRLayerEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRLayerEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -130,7 +130,7 @@ impl Interface for XrLayerEvent {
 impl XrLayerEvent {
     /// `new XRLayerEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRLayerEvent.XRLayerEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XRLayerEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XRLayerEvent"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::XrLayerEvent,
@@ -143,40 +143,40 @@ impl XrLayerEvent {
 
     /// `XRLayerEvent.layer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRLayerEvent.layer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "layer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "layer"))]
     pub fn layer(&self) -> XrLayer {
         match self.absent {}
     }
 }
 
 /// The enumeration `XRLayerLayout`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum XrLayerLayout {
-    #[cfg_attr(rydshift, rydshift::host(value = "default"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "default"))]
     Default,
-    #[cfg_attr(rydshift, rydshift::host(value = "mono"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "mono"))]
     Mono,
-    #[cfg_attr(rydshift, rydshift::host(value = "stereo"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "stereo"))]
     Stereo,
-    #[cfg_attr(rydshift, rydshift::host(value = "stereo-left-right"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "stereo-left-right"))]
     StereoLeftRight,
-    #[cfg_attr(rydshift, rydshift::host(value = "stereo-top-bottom"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "stereo-top-bottom"))]
     StereoTopBottom,
 }
 
 /// The dictionary `XRProjectionLayerInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct XrProjectionLayerInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "textureType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "textureType"))]
     pub texture_type: Option<XrTextureType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorFormat"))]
     pub color_format: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthFormat"))]
     pub depth_format: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "scaleFactor"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "scaleFactor"))]
     pub scale_factor: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clearOnAccess"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clearOnAccess"))]
     pub clear_on_access: Option<bool>,
 }

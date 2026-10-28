@@ -5,7 +5,7 @@
 
 /// `CSS.turn`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.turn_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.turn"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.turn"))]
 pub fn turn(scope: &Window, feature: crate::features::CssTurn, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -13,7 +13,7 @@ pub fn turn(scope: &Window, feature: crate::features::CssTurn, value: f64) -> Cs
 
 /// `CSS.s`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.s_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.s"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.s"))]
 pub fn s(scope: &Window, feature: crate::features::CssS, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -21,7 +21,7 @@ pub fn s(scope: &Window, feature: crate::features::CssS, value: f64) -> CssUnitV
 
 /// `CSS.ms`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.ms_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.ms"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.ms"))]
 pub fn ms(scope: &Window, feature: crate::features::CssMs, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -29,7 +29,7 @@ pub fn ms(scope: &Window, feature: crate::features::CssMs, value: f64) -> CssUni
 
 /// `CSS.Hz`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.Hz_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.Hz"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.Hz"))]
 pub fn hz(scope: &Window, feature: crate::features::CssHz, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -37,7 +37,7 @@ pub fn hz(scope: &Window, feature: crate::features::CssHz, value: f64) -> CssUni
 
 /// `CSS.kHz`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.kHz_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.kHz"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.kHz"))]
 pub fn k_hz(scope: &Window, feature: crate::features::CssKHz, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -45,7 +45,7 @@ pub fn k_hz(scope: &Window, feature: crate::features::CssKHz, value: f64) -> Css
 
 /// `CSS.dpi`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.dpi_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.dpi"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.dpi"))]
 pub fn dpi(scope: &Window, feature: crate::features::CssDpi, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -53,7 +53,7 @@ pub fn dpi(scope: &Window, feature: crate::features::CssDpi, value: f64) -> CssU
 
 /// `CSS.dpcm`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.dpcm_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.dpcm"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.dpcm"))]
 pub fn dpcm(scope: &Window, feature: crate::features::CssDpcm, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -61,7 +61,7 @@ pub fn dpcm(scope: &Window, feature: crate::features::CssDpcm, value: f64) -> Cs
 
 /// `CSS.dppx`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.dppx_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.dppx"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.dppx"))]
 pub fn dppx(scope: &Window, feature: crate::features::CssDppx, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -69,7 +69,7 @@ pub fn dppx(scope: &Window, feature: crate::features::CssDppx, value: f64) -> Cs
 
 /// `CSS.fr`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.fr_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.fr"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.fr"))]
 pub fn fr(scope: &Window, feature: crate::features::CssFr, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}

@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Window.pushManager`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.Window.pushManager`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowPushManager {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct WindowPushManager {
 
 impl WindowPushManager {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.pushManager"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.pushManager"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl WindowPushManager {
 
 /// Proof that the scope has `Location.ancestorOrigins`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Location.ancestorOrigins`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct LocationAncestorOrigins {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct LocationAncestorOrigins {
 
 impl LocationAncestorOrigins {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Location.ancestorOrigins"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Location.ancestorOrigins"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl LocationAncestorOrigins {
 
 /// Proof that the scope has `Navigation`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Navigation {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct Navigation {
 
 impl Navigation {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Navigation"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "Navigation"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl Navigation {
 
 /// Proof that the scope has `NavigationActivation`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationActivation`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NavigationActivation {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct NavigationActivation {
 
 impl NavigationActivation {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "NavigationActivation"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "NavigationActivation"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl NavigationActivation {
 
 /// Proof that the scope has `NavigationHistoryEntry`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationHistoryEntry`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NavigationHistoryEntry {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct NavigationHistoryEntry {
 
 impl NavigationHistoryEntry {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "NavigationHistoryEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "NavigationHistoryEntry"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl NavigationHistoryEntry {
 
 /// Proof that the scope has `NavigationTransition`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationTransition`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NavigationTransition {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct NavigationTransition {
 
 impl NavigationTransition {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "NavigationTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "NavigationTransition"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl NavigationTransition {
 
 /// Proof that the scope has `NavigationTransition.to`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.NavigationTransition.to`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NavigationTransitionTo {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct NavigationTransitionTo {
 
 impl NavigationTransitionTo {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "NavigationTransition.to"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "NavigationTransition.to"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl NavigationTransitionTo {
 
 /// Proof that the scope has `NavigationTransition.committed`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NavigationTransition.committed`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NavigationTransitionCommitted {
     _detected: (),
@@ -127,7 +127,7 @@ impl NavigationTransitionCommitted {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "NavigationTransition.committed")
+        rydshift::web(detect_member = "NavigationTransition.committed")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -136,7 +136,7 @@ impl NavigationTransitionCommitted {
 
 /// Proof that the scope has `NavigateEvent`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NavigateEvent {
     _detected: (),
@@ -144,7 +144,7 @@ pub struct NavigateEvent {
 
 impl NavigateEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "NavigateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "NavigateEvent"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +152,7 @@ impl NavigateEvent {
 
 /// Proof that the scope has `NavigateEvent.canIntercept`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.canIntercept`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NavigateEventCanIntercept {
     _detected: (),
@@ -160,7 +160,7 @@ pub struct NavigateEventCanIntercept {
 
 impl NavigateEventCanIntercept {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "NavigateEvent.canIntercept"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "NavigateEvent.canIntercept"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -168,7 +168,7 @@ impl NavigateEventCanIntercept {
 
 /// Proof that the scope has `NavigateEvent.hasUAVisualTransition`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.hasUAVisualTransition`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NavigateEventHasUaVisualTransition {
     _detected: (),
@@ -178,7 +178,7 @@ impl NavigateEventHasUaVisualTransition {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "NavigateEvent.hasUAVisualTransition")
+        rydshift::web(detect_member = "NavigateEvent.hasUAVisualTransition")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}

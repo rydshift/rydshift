@@ -5,20 +5,20 @@
 
 /// `InputDeviceCapabilities`: [MDN](https://developer.mozilla.org/docs/Web/API/InputDeviceCapabilities).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.InputDeviceCapabilities`).
-#[cfg_attr(rydshift, rydshift::host(interface = "InputDeviceCapabilities"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "InputDeviceCapabilities"))]
 pub struct InputDeviceCapabilities {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for InputDeviceCapabilities {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for InputDeviceCapabilities {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for InputDeviceCapabilities {
 impl Eq for InputDeviceCapabilities {}
 
 impl Handle for InputDeviceCapabilities {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for InputDeviceCapabilities {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "InputDeviceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "InputDeviceCapabilities"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for InputDeviceCapabilities {
 impl InputDeviceCapabilities {
     /// `new InputDeviceCapabilities(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.InputDeviceCapabilities.InputDeviceCapabilities`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "InputDeviceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "InputDeviceCapabilities"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::InputDeviceCapabilities,
@@ -55,7 +55,7 @@ impl InputDeviceCapabilities {
 
     /// `new InputDeviceCapabilities(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.InputDeviceCapabilities.InputDeviceCapabilities`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "InputDeviceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "InputDeviceCapabilities"))]
     pub fn new_with_device_init_dict(
         scope: &Window,
         feature: crate::features::InputDeviceCapabilities,
@@ -67,7 +67,7 @@ impl InputDeviceCapabilities {
 
     /// `InputDeviceCapabilities.firesTouchEvents`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.InputDeviceCapabilities.firesTouchEvents`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "firesTouchEvents"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "firesTouchEvents"))]
     pub fn fires_touch_events(&self) -> bool {
         match self.absent {}
     }
@@ -76,7 +76,7 @@ impl InputDeviceCapabilities {
 impl UiEvent {
     /// `UIEvent.sourceCapabilities`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.UIEvent.sourceCapabilities`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sourceCapabilities"))]
     pub fn source_capabilities(
         &self,
         feature: crate::features::UiEventSourceCapabilities,
@@ -87,11 +87,11 @@ impl UiEvent {
 }
 
 /// The dictionary `InputDeviceCapabilitiesInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct InputDeviceCapabilitiesInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "firesTouchEvents"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "firesTouchEvents"))]
     pub fires_touch_events: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pointerMovementScrolls"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pointerMovementScrolls"))]
     pub pointer_movement_scrolls: Option<bool>,
 }

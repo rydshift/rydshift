@@ -4,16 +4,16 @@
 // again; never edit it.
 
 /// One of the platform's types the union `TrustedHtmlOrTrustedScriptOrTrustedScriptUrlOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum TrustedHtmlOrTrustedScriptOrTrustedScriptUrlOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedHTML"))]
     TrustedHtml(TrustedHtml),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedScript"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedScript"))]
     TrustedScript(TrustedScript),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedScriptURL"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedScriptURL"))]
     TrustedScriptUrl(TrustedScriptUrl),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -48,10 +48,10 @@ impl From<&str> for TrustedHtmlOrTrustedScriptOrTrustedScriptUrlOrString {
 }
 
 /// One of the platform's types the union `BooleanOrScrollIntoViewOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BooleanOrScrollIntoViewOptions {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "boolean"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "boolean"))]
     Boolean(bool),
     ScrollIntoViewOptions(Box<ScrollIntoViewOptions>),
 }
@@ -69,10 +69,10 @@ impl From<ScrollIntoViewOptions> for BooleanOrScrollIntoViewOptions {
 }
 
 /// One of the platform's types the union `UnrestrictedDoubleOrKeyframeAnimationOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UnrestrictedDoubleOrKeyframeAnimationOptions {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnrestrictedDouble(f64),
     KeyframeAnimationOptions(Box<KeyframeAnimationOptions>),
 }
@@ -90,11 +90,11 @@ impl From<KeyframeAnimationOptions> for UnrestrictedDoubleOrKeyframeAnimationOpt
 }
 
 /// One of the platform's types the union `ReportEventType` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ReportEventType {
     FenceEvent(Box<FenceEvent>),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -117,10 +117,10 @@ impl From<&str> for ReportEventType {
 }
 
 /// One of the platform's types the union `HeadersInit` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum HeadersInit {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     StringSequenceSequence(Vec<Vec<String>>),
     StringRecord(Vec<(String, String)>),
 }
@@ -138,19 +138,19 @@ impl From<Vec<(String, String)>> for HeadersInit {
 }
 
 /// One of the platform's types the union `BodyInit` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BodyInit {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ReadableStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ReadableStream"))]
     ReadableStream(ReadableStream),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     Blob(Blob),
     BufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FormData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FormData"))]
     FormData(FormData),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "URLSearchParams"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "URLSearchParams"))]
     UrlSearchParams(UrlSearchParams),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 

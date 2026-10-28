@@ -6,7 +6,7 @@
 impl GpuPipelineError {
     /// `new GPUPipelineError(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUPipelineError.GPUPipelineError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GPUPipelineError", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GPUPipelineError", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::GpuPipelineError,
@@ -17,7 +17,7 @@ impl GpuPipelineError {
 
     /// `new GPUPipelineError(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUPipelineError.GPUPipelineError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GPUPipelineError", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GPUPipelineError", throws))]
     pub fn new_with_message(
         scope: &Global,
         feature: crate::features::GpuPipelineError,
@@ -29,7 +29,7 @@ impl GpuPipelineError {
 
     /// `new GPUPipelineError(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUPipelineError.GPUPipelineError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GPUPipelineError", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GPUPipelineError", throws))]
     pub fn new_with_message_and_options(
         scope: &Global,
         feature: crate::features::GpuPipelineError,
@@ -42,7 +42,7 @@ impl GpuPipelineError {
 
     /// `GPUPipelineError.reason`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUPipelineError.reason`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "reason"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "reason"))]
     pub fn reason(&self) -> GpuPipelineErrorReason {
         match self.absent {}
     }
@@ -50,20 +50,20 @@ impl GpuPipelineError {
 
 /// `GPUComputePipeline`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUComputePipeline).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePipeline`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUComputePipeline"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUComputePipeline"))]
 pub struct GpuComputePipeline {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuComputePipeline {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuComputePipeline {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -73,14 +73,14 @@ impl PartialEq for GpuComputePipeline {
 impl Eq for GpuComputePipeline {}
 
 impl Handle for GpuComputePipeline {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuComputePipeline {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUComputePipeline"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUComputePipeline"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -89,14 +89,14 @@ impl Interface for GpuComputePipeline {
 impl GpuComputePipeline {
     /// `GPUComputePipeline.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePipeline.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUComputePipeline.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePipeline.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -104,7 +104,7 @@ impl GpuComputePipeline {
 
     /// `GPUComputePipeline.getBindGroupLayout`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePipeline.getBindGroupLayout`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getBindGroupLayout"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getBindGroupLayout"))]
     pub fn get_bind_group_layout(&self, index: u32) -> GpuBindGroupLayout {
         let _ = index;
         match self.absent {}
@@ -113,20 +113,20 @@ impl GpuComputePipeline {
 
 /// `GPURenderPipeline`: [MDN](https://developer.mozilla.org/docs/Web/API/GPURenderPipeline).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPipeline`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPURenderPipeline"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPURenderPipeline"))]
 pub struct GpuRenderPipeline {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuRenderPipeline {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuRenderPipeline {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -136,14 +136,14 @@ impl PartialEq for GpuRenderPipeline {
 impl Eq for GpuRenderPipeline {}
 
 impl Handle for GpuRenderPipeline {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuRenderPipeline {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPURenderPipeline"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPURenderPipeline"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -152,14 +152,14 @@ impl Interface for GpuRenderPipeline {
 impl GpuRenderPipeline {
     /// `GPURenderPipeline.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPipeline.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPURenderPipeline.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPipeline.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -167,7 +167,7 @@ impl GpuRenderPipeline {
 
     /// `GPURenderPipeline.getBindGroupLayout`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPipeline.getBindGroupLayout`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getBindGroupLayout"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getBindGroupLayout"))]
     pub fn get_bind_group_layout(&self, index: u32) -> GpuBindGroupLayout {
         let _ = index;
         match self.absent {}

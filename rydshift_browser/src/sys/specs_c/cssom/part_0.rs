@@ -6,7 +6,7 @@
 impl SvgElement {
     /// `SVGElement.style`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "style"))]
     pub fn style(&self) -> CssStyleDeclaration {
         match self.absent {}
     }
@@ -15,7 +15,7 @@ impl SvgElement {
 impl SvgStyleElement {
     /// `SVGStyleElement.sheet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sheet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sheet"))]
     pub fn sheet(&self) -> Option<CssStyleSheet> {
         match self.absent {}
     }
@@ -23,20 +23,20 @@ impl SvgStyleElement {
 
 /// `MediaList`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaList"))]
 pub struct MediaList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MediaList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -46,14 +46,14 @@ impl PartialEq for MediaList {
 impl Eq for MediaList {}
 
 impl Handle for MediaList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -62,14 +62,14 @@ impl Interface for MediaList {
 impl MediaList {
     /// `MediaList.mediaText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mediaText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mediaText"))]
     pub fn media_text(&self) -> String {
         match self.absent {}
     }
 
     /// `MediaList.mediaText`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "mediaText"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "mediaText"))]
     pub fn set_media_text(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -77,14 +77,14 @@ impl MediaList {
 
     /// `MediaList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `MediaList.item`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, index: u32) -> Option<String> {
         let _ = index;
         match self.absent {}
@@ -92,7 +92,7 @@ impl MediaList {
 
     /// `MediaList.appendMedium`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "appendMedium"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "appendMedium"))]
     pub fn append_medium(&self, medium: &str) {
         let _ = medium;
         match self.absent {}
@@ -100,7 +100,7 @@ impl MediaList {
 
     /// `MediaList.deleteMedium`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteMedium", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteMedium", throws))]
     pub fn delete_medium(&self, medium: &str) -> Result<(), NotFoundError> {
         let _ = medium;
         match self.absent {}
@@ -109,20 +109,20 @@ impl MediaList {
 
 /// `StyleSheet`: [MDN](https://developer.mozilla.org/docs/Web/API/StyleSheet).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "StyleSheet"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "StyleSheet"))]
 pub struct StyleSheet {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for StyleSheet {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for StyleSheet {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -132,14 +132,14 @@ impl PartialEq for StyleSheet {
 impl Eq for StyleSheet {}
 
 impl Handle for StyleSheet {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for StyleSheet {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StyleSheet"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "StyleSheet"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -148,56 +148,56 @@ impl Interface for StyleSheet {
 impl StyleSheet {
     /// `StyleSheet.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `StyleSheet.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href", throws))]
     pub fn href(&self) -> Result<Option<String>, JsError> {
         match self.absent {}
     }
 
     /// `StyleSheet.ownerNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ownerNode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ownerNode"))]
     pub fn owner_node(&self) -> Option<ElementOrProcessingInstruction> {
         match self.absent {}
     }
 
     /// `StyleSheet.parentStyleSheet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "parentStyleSheet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "parentStyleSheet"))]
     pub fn parent_style_sheet(&self) -> Option<CssStyleSheet> {
         match self.absent {}
     }
 
     /// `StyleSheet.title`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "title"))]
     pub fn title(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `StyleSheet.media`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "media"))]
     pub fn media(&self) -> MediaList {
         match self.absent {}
     }
 
     /// `StyleSheet.disabled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "disabled"))]
     pub fn disabled(&self) -> bool {
         match self.absent {}
     }
 
     /// `StyleSheet.disabled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "disabled"))]
     pub fn set_disabled(&self, value: bool) {
         let _ = value;
         match self.absent {}

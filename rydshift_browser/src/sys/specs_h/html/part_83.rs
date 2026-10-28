@@ -6,7 +6,7 @@
 impl HtmlSelectElement {
     /// `HTMLSelectElement.add`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add", throws))]
     pub fn add_with_before(
         &self,
         element: HtmlOptionElementOrHtmlOptGroupElement,
@@ -18,14 +18,14 @@ impl HtmlSelectElement {
 
     /// `HTMLSelectElement.remove`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "remove"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "remove"))]
     pub fn remove(&self) {
         match self.absent {}
     }
 
     /// `HTMLSelectElement.remove`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "remove"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "remove"))]
     pub fn remove_with_long(&self, index: i32) {
         let _ = index;
         match self.absent {}
@@ -33,21 +33,21 @@ impl HtmlSelectElement {
 
     /// `HTMLSelectElement.selectedOptions`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectedOptions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "selectedOptions"))]
     pub fn selected_options(&self) -> HtmlCollection {
         match self.absent {}
     }
 
     /// `HTMLSelectElement.selectedIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectedIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "selectedIndex"))]
     pub fn selected_index(&self) -> i32 {
         match self.absent {}
     }
 
     /// `HTMLSelectElement.selectedIndex`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "selectedIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "selectedIndex"))]
     pub fn set_selected_index(&self, value: i32) {
         let _ = value;
         match self.absent {}
@@ -55,14 +55,14 @@ impl HtmlSelectElement {
 
     /// `HTMLSelectElement.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLSelectElement.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value", throws))]
     pub fn set_value(&self, value: &str) -> Result<(), HtmlSelectElementSetValueError> {
         let _ = value;
         match self.absent {}
@@ -70,14 +70,14 @@ impl HtmlSelectElement {
 
     /// `HTMLSelectElement.willValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "willValidate"))]
     pub fn will_validate(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLSelectElement.validity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validity"))]
     pub fn validity(&self) -> ValidityState {
         match self.absent {}
     }
@@ -86,28 +86,28 @@ impl HtmlSelectElement {
 impl HtmlSelectElement {
     /// `HTMLSelectElement.validationMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validationMessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validationMessage"))]
     pub fn validation_message(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLSelectElement.checkValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "checkValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "checkValidity"))]
     pub fn check_validity(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLSelectElement.reportValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reportValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reportValidity"))]
     pub fn report_validity(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLSelectElement.setCustomValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setCustomValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setCustomValidity"))]
     pub fn set_custom_validity(&self, error: &str) {
         let _ = error;
         match self.absent {}
@@ -115,7 +115,7 @@ impl HtmlSelectElement {
 
     /// `HTMLSelectElement.showPicker`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.HTMLSelectElement.showPicker`).
-    #[cfg_attr(rydshift, rydshift::host(method = "showPicker"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "showPicker"))]
     pub fn show_picker(&self, feature: crate::features::HtmlSelectElementShowPicker) {
         let _ = feature;
         match self.absent {}
@@ -123,7 +123,7 @@ impl HtmlSelectElement {
 
     /// `HTMLSelectElement.labels`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "labels"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "labels"))]
     pub fn labels(&self) -> NodeList {
         match self.absent {}
     }
@@ -131,7 +131,7 @@ impl HtmlSelectElement {
 
 /// `HTMLDataListElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDataListElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDataListElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLDataListElement"))]
 pub struct HtmlDataListElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -139,21 +139,21 @@ pub struct HtmlDataListElement {
 impl std::ops::Deref for HtmlDataListElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlDataListElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlDataListElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -163,14 +163,14 @@ impl PartialEq for HtmlDataListElement {
 impl Eq for HtmlDataListElement {}
 
 impl Handle for HtmlDataListElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlDataListElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDataListElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLDataListElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -179,7 +179,7 @@ impl Interface for HtmlDataListElement {
 impl HtmlDataListElement {
     /// `HTMLDataListElement.options`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "options"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "options"))]
     pub fn options(&self) -> HtmlCollection {
         match self.absent {}
     }

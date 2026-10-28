@@ -5,20 +5,20 @@
 
 /// `EyeDropper`: [MDN](https://developer.mozilla.org/docs/Web/API/EyeDropper).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.EyeDropper`).
-#[cfg_attr(rydshift, rydshift::host(interface = "EyeDropper"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EyeDropper"))]
 pub struct EyeDropper {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for EyeDropper {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for EyeDropper {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for EyeDropper {
 impl Eq for EyeDropper {}
 
 impl Handle for EyeDropper {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for EyeDropper {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "EyeDropper"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "EyeDropper"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for EyeDropper {
 impl EyeDropper {
     /// `new EyeDropper(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EyeDropper.EyeDropper`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "EyeDropper"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "EyeDropper"))]
     pub fn new(scope: &Window, feature: crate::features::EyeDropper) -> EyeDropper {
         let _ = feature;
         match scope.absent {}
@@ -52,14 +52,14 @@ impl EyeDropper {
 
     /// `EyeDropper.open`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EyeDropper.open`).
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws, promise))]
     pub fn open(&self) -> Promised<Result<ColorSelectionResult, JsError>> {
         match self.absent {}
     }
 
     /// `EyeDropper.open`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EyeDropper.open`).
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws, promise))]
     pub fn open_with_options(
         &self,
         options: &ColorSelectionOptions,
@@ -70,17 +70,17 @@ impl EyeDropper {
 }
 
 /// The dictionary `ColorSelectionResult`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ColorSelectionResult {
-    #[cfg_attr(rydshift, rydshift::host(member = "sRGBHex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sRGBHex"))]
     pub s_rgb_hex: Option<String>,
 }
 
 /// The dictionary `ColorSelectionOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ColorSelectionOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }

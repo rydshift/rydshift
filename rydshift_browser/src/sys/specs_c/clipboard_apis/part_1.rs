@@ -6,7 +6,7 @@
 impl ClipboardItem {
     /// `ClipboardItem.presentationStyle`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.ClipboardItem.presentationStyle`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentationStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "presentationStyle"))]
     pub fn presentation_style(
         &self,
         feature: crate::features::ClipboardItemPresentationStyle,
@@ -17,14 +17,14 @@ impl ClipboardItem {
 
     /// `ClipboardItem.types`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ClipboardItem.types`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "types"))]
     pub fn types(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `ClipboardItem.getType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ClipboardItem.getType`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getType", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getType", throws, promise))]
     pub fn get_type(&self, type_: &str) -> Promised<Result<Blob, JsError>> {
         let _ = type_;
         match self.absent {}
@@ -32,7 +32,7 @@ impl ClipboardItem {
 
     /// `ClipboardItem.supports`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ClipboardItem.supports_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "ClipboardItem.supports"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "ClipboardItem.supports"))]
     pub fn supports(
         scope: &Window,
         feature: crate::features::ClipboardItemSupports,
@@ -45,7 +45,7 @@ impl ClipboardItem {
 
 /// `Clipboard`: [MDN](https://developer.mozilla.org/docs/Web/API/Clipboard).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Clipboard"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Clipboard"))]
 pub struct Clipboard {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -53,21 +53,21 @@ pub struct Clipboard {
 impl std::ops::Deref for Clipboard {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for Clipboard {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Clipboard {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -77,14 +77,14 @@ impl PartialEq for Clipboard {
 impl Eq for Clipboard {}
 
 impl Handle for Clipboard {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Clipboard {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Clipboard"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Clipboard"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -93,7 +93,7 @@ impl Interface for Clipboard {
 impl Clipboard {
     /// `Clipboard.read`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Clipboard.read`).
-    #[cfg_attr(rydshift, rydshift::host(method = "read", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "read", throws, promise))]
     pub fn read(
         &self,
         feature: crate::features::ClipboardRead,
@@ -104,7 +104,7 @@ impl Clipboard {
 
     /// `Clipboard.read`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Clipboard.read`).
-    #[cfg_attr(rydshift, rydshift::host(method = "read", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "read", throws, promise))]
     pub fn read_with_formats(
         &self,
         feature: crate::features::ClipboardRead,
@@ -116,7 +116,7 @@ impl Clipboard {
 
     /// `Clipboard.readText`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Clipboard.readText`).
-    #[cfg_attr(rydshift, rydshift::host(method = "readText", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "readText", throws, promise))]
     pub fn read_text(
         &self,
         feature: crate::features::ClipboardReadText,
@@ -127,7 +127,7 @@ impl Clipboard {
 
     /// `Clipboard.write`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Clipboard.write`).
-    #[cfg_attr(rydshift, rydshift::host(method = "write", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", throws, promise))]
     pub fn write(
         &self,
         feature: crate::features::ClipboardWrite,
@@ -139,7 +139,7 @@ impl Clipboard {
 
     /// `Clipboard.writeText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "writeText", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "writeText", throws, promise))]
     pub fn write_text(&self, data: &str) -> Promised<Result<(), JsError>> {
         let _ = data;
         match self.absent {}
@@ -149,38 +149,38 @@ impl Clipboard {
 impl Navigator {
     /// `Navigator.clipboard`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "clipboard"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "clipboard"))]
     pub fn clipboard(&self) -> Clipboard {
         match self.absent {}
     }
 }
 
 /// The dictionary `ClipboardEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ClipboardEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clipboardData"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clipboardData"))]
     pub clipboard_data: Option<Option<DataTransfer>>,
 }
 
 /// The dictionary `ClipboardChangeEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ClipboardChangeEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "types"))]
     pub types: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "changeId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "changeId"))]
     pub change_id: Option<JsValue>,
 }

@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.userAgentData`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.userAgentData`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "userAgentData"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "userAgentData"))]
     pub fn user_agent_data(
         &self,
         feature: crate::features::NavigatorUserAgentData,
@@ -19,7 +19,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.userAgentData`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.userAgentData`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "userAgentData"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "userAgentData"))]
     pub fn user_agent_data(
         &self,
         feature: crate::features::WorkerNavigatorUserAgentData,
@@ -31,20 +31,20 @@ impl WorkerNavigator {
 
 /// `NavigatorUAData`: [MDN](https://developer.mozilla.org/docs/Web/API/NavigatorUAData).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.NavigatorUAData`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NavigatorUAData"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NavigatorUAData"))]
 pub struct NavigatorUaData {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for NavigatorUaData {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NavigatorUaData {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -54,14 +54,14 @@ impl PartialEq for NavigatorUaData {
 impl Eq for NavigatorUaData {}
 
 impl Handle for NavigatorUaData {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NavigatorUaData {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NavigatorUAData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NavigatorUAData"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -70,21 +70,21 @@ impl Interface for NavigatorUaData {
 impl NavigatorUaData {
     /// `NavigatorUAData.brands`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NavigatorUAData.brands`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "brands"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "brands"))]
     pub fn brands(&self) -> Vec<NavigatorUaBrandVersion> {
         match self.absent {}
     }
 
     /// `NavigatorUAData.mobile`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NavigatorUAData.mobile`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "mobile"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mobile"))]
     pub fn mobile(&self) -> bool {
         match self.absent {}
     }
 
     /// `NavigatorUAData.platform`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NavigatorUAData.platform`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "platform"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "platform"))]
     pub fn platform(&self, feature: crate::features::NavigatorUaDataPlatform) -> String {
         let _ = feature;
         match self.absent {}
@@ -94,7 +94,7 @@ impl NavigatorUaData {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NavigatorUAData.getHighEntropyValues`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getHighEntropyValues", throws, promise)
+        rydshift::web(method = "getHighEntropyValues", throws, promise)
     )]
     pub fn get_high_entropy_values(
         &self,
@@ -106,7 +106,7 @@ impl NavigatorUaData {
 
     /// `NavigatorUAData.toJSON`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NavigatorUAData.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self, feature: crate::features::NavigatorUaDataToJson) -> UaLowEntropyJson {
         let _ = feature;
         match self.absent {}
@@ -114,51 +114,51 @@ impl NavigatorUaData {
 }
 
 /// The dictionary `NavigatorUABrandVersion`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NavigatorUaBrandVersion {
-    #[cfg_attr(rydshift, rydshift::host(member = "brand"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "brand"))]
     pub brand: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "version"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "version"))]
     pub version: Option<String>,
 }
 
 /// The dictionary `UADataValues`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct UaDataValues {
-    #[cfg_attr(rydshift, rydshift::host(member = "architecture"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "architecture"))]
     pub architecture: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "bitness"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bitness"))]
     pub bitness: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "brands"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "brands"))]
     pub brands: Option<Vec<NavigatorUaBrandVersion>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "formFactors"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "formFactors"))]
     pub form_factors: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "fullVersionList"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "fullVersionList"))]
     pub full_version_list: Option<Vec<NavigatorUaBrandVersion>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "model"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "model"))]
     pub model: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mobile"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mobile"))]
     pub mobile: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "platform"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "platform"))]
     pub platform: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "platformVersion"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "platformVersion"))]
     pub platform_version: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "uaFullVersion"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "uaFullVersion"))]
     pub ua_full_version: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "wow64"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "wow64"))]
     pub wow_64: Option<bool>,
 }
 
 /// The dictionary `UALowEntropyJSON`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct UaLowEntropyJson {
-    #[cfg_attr(rydshift, rydshift::host(member = "brands"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "brands"))]
     pub brands: Option<Vec<NavigatorUaBrandVersion>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mobile"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mobile"))]
     pub mobile: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "platform"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "platform"))]
     pub platform: Option<String>,
 }

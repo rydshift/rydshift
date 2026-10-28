@@ -6,7 +6,7 @@
 impl SpeechRecognition {
     /// `SpeechRecognition.unspokenPunctuation`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.unspokenPunctuation`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "unspokenPunctuation"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "unspokenPunctuation"))]
     pub fn set_unspoken_punctuation(
         &self,
         feature: crate::features::SpeechRecognitionUnspokenPunctuation,
@@ -18,14 +18,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.maxAlternatives`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.maxAlternatives`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxAlternatives"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxAlternatives"))]
     pub fn max_alternatives(&self) -> u32 {
         match self.absent {}
     }
 
     /// `SpeechRecognition.maxAlternatives`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.maxAlternatives`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "maxAlternatives"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "maxAlternatives"))]
     pub fn set_max_alternatives(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -33,7 +33,7 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.processLocally`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.processLocally`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "processLocally"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "processLocally"))]
     pub fn process_locally(
         &self,
         feature: crate::features::SpeechRecognitionProcessLocally,
@@ -44,7 +44,7 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.processLocally`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.processLocally`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "processLocally"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "processLocally"))]
     pub fn set_process_locally(
         &self,
         feature: crate::features::SpeechRecognitionProcessLocally,
@@ -56,7 +56,7 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.phrases`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.phrases`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "phrases"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "phrases"))]
     pub fn phrases(
         &self,
         feature: crate::features::SpeechRecognitionPhrases,
@@ -67,7 +67,7 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.phrases`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.phrases`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "phrases"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "phrases"))]
     pub fn set_phrases(
         &self,
         feature: crate::features::SpeechRecognitionPhrases,
@@ -79,14 +79,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.start`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.start`).
-    #[cfg_attr(rydshift, rydshift::host(method = "start", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "start", throws))]
     pub fn start(&self) -> Result<(), InvalidStateError> {
         match self.absent {}
     }
 
     /// `SpeechRecognition.start`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.start`).
-    #[cfg_attr(rydshift, rydshift::host(method = "start", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "start", throws))]
     pub fn start_with_media_stream_track(
         &self,
         audio_track: &MediaStreamTrack,
@@ -97,7 +97,7 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.stop`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.stop`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stop"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stop"))]
     pub fn stop(&self) {
         match self.absent {}
     }

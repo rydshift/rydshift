@@ -5,7 +5,7 @@
 
 /// `EventSource`: [MDN](https://developer.mozilla.org/docs/Web/API/EventSource).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "EventSource"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EventSource"))]
 pub struct EventSource {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct EventSource {
 impl std::ops::Deref for EventSource {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for EventSource {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for EventSource {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for EventSource {
 impl Eq for EventSource {}
 
 impl Handle for EventSource {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for EventSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "EventSource"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "EventSource"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for EventSource {
 impl EventSource {
     /// `new EventSource(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "EventSource", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "EventSource", throws))]
     pub fn new(scope: &Global, url: &str) -> Result<EventSource, JsError> {
         let _ = url;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl EventSource {
 
     /// `new EventSource(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "EventSource", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "EventSource", throws))]
     pub fn new_with_event_source_init_dict(
         scope: &Global,
         url: &str,
@@ -73,35 +73,35 @@ impl EventSource {
 
     /// `EventSource.url`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }
 
     /// `EventSource.withCredentials`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "withCredentials"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "withCredentials"))]
     pub fn with_credentials(&self) -> bool {
         match self.absent {}
     }
 
     /// `EventSource.readyState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readyState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readyState"))]
     pub fn ready_state(&self) -> u16 {
         match self.absent {}
     }
 
     /// `EventSource.onopen`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onopen"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onopen"))]
     pub fn onopen(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `EventSource.onopen`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onopen"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onopen"))]
     pub fn set_onopen(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -109,14 +109,14 @@ impl EventSource {
 
     /// `EventSource.onmessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessage"))]
     pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `EventSource.onmessage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessage"))]
     pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -124,7 +124,7 @@ impl EventSource {
 
     /// `EventSource.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
@@ -133,7 +133,7 @@ impl EventSource {
 impl EventSource {
     /// `EventSource.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -141,7 +141,7 @@ impl EventSource {
 
     /// `EventSource.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
@@ -160,20 +160,20 @@ impl EventSource {
 
 /// `MessageChannel`: [MDN](https://developer.mozilla.org/docs/Web/API/MessageChannel).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MessageChannel"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MessageChannel"))]
 pub struct MessageChannel {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MessageChannel {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MessageChannel {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -183,14 +183,14 @@ impl PartialEq for MessageChannel {
 impl Eq for MessageChannel {}
 
 impl Handle for MessageChannel {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MessageChannel {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MessageChannel"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MessageChannel"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

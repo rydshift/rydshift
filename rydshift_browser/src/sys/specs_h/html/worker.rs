@@ -5,7 +5,7 @@
 
 /// `Worker`: [MDN](https://developer.mozilla.org/docs/Web/API/Worker).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Worker"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Worker"))]
 pub struct Worker {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct Worker {
 impl std::ops::Deref for Worker {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for Worker {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Worker {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for Worker {
 impl Eq for Worker {}
 
 impl Handle for Worker {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Worker {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Worker"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Worker"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for Worker {
 impl Worker {
     /// `new Worker(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Worker", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Worker", throws))]
     pub fn new(scope: &Global, script_url: TrustedScriptUrlOrString) -> Result<Worker, JsError> {
         let _ = script_url;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl Worker {
 
     /// `new Worker(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Worker", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Worker", throws))]
     pub fn new_with_options(
         scope: &Global,
         script_url: TrustedScriptUrlOrString,
@@ -73,14 +73,14 @@ impl Worker {
 
     /// `Worker.terminate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "terminate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "terminate"))]
     pub fn terminate(&self) {
         match self.absent {}
     }
 
     /// `Worker.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_object_sequence(
         &self,
         message: &JsValue,
@@ -92,7 +92,7 @@ impl Worker {
 
     /// `Worker.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any(&self, message: &JsValue) -> Result<(), JsError> {
         let _ = message;
         match self.absent {}
@@ -100,7 +100,7 @@ impl Worker {
 
     /// `Worker.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_structured_serialize_options(
         &self,
         message: &JsValue,
@@ -112,14 +112,14 @@ impl Worker {
 
     /// `Worker.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Worker.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -127,14 +127,14 @@ impl Worker {
 
     /// `Worker.onmessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessage"))]
     pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Worker.onmessage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessage"))]
     pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -144,7 +144,7 @@ impl Worker {
 impl Worker {
     /// `Worker.onmessageerror`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Worker.messageerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessageerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessageerror"))]
     pub fn onmessageerror(&self, feature: crate::features::WorkerOnmessageerror) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -152,7 +152,7 @@ impl Worker {
 
     /// `Worker.onmessageerror`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Worker.messageerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessageerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessageerror"))]
     pub fn set_onmessageerror(
         &self,
         feature: crate::features::WorkerOnmessageerror,

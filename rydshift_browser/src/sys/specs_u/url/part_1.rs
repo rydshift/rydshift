@@ -6,7 +6,7 @@
 impl Url {
     /// `URL.port`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "port"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "port"))]
     pub fn set_port(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl Url {
 
     /// `URL.pathname`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pathname"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pathname"))]
     pub fn pathname(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.pathname`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "pathname"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "pathname"))]
     pub fn set_pathname(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl Url {
 
     /// `URL.search`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "search"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "search"))]
     pub fn search(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.search`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "search"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "search"))]
     pub fn set_search(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -44,21 +44,21 @@ impl Url {
 
     /// `URL.searchParams`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "searchParams"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "searchParams"))]
     pub fn search_params(&self) -> UrlSearchParams {
         match self.absent {}
     }
 
     /// `URL.hash`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hash"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hash"))]
     pub fn hash(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.hash`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "hash"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hash"))]
     pub fn set_hash(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,7 +66,7 @@ impl Url {
 
     /// `URL.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> String {
         match self.absent {}
     }
@@ -74,20 +74,20 @@ impl Url {
 
 /// `URLSearchParams`: [MDN](https://developer.mozilla.org/docs/Web/API/URLSearchParams).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "URLSearchParams"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "URLSearchParams"))]
 pub struct UrlSearchParams {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UrlSearchParams {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UrlSearchParams {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -97,14 +97,14 @@ impl PartialEq for UrlSearchParams {
 impl Eq for UrlSearchParams {}
 
 impl Handle for UrlSearchParams {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UrlSearchParams {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "URLSearchParams"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "URLSearchParams"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -113,14 +113,14 @@ impl Interface for UrlSearchParams {
 impl UrlSearchParams {
     /// `new URLSearchParams(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "URLSearchParams", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "URLSearchParams", throws))]
     pub fn new(scope: &Global) -> Result<UrlSearchParams, TypeError> {
         match scope.absent {}
     }
 
     /// `new URLSearchParams(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "URLSearchParams", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "URLSearchParams", throws))]
     pub fn new_with_init(
         scope: &Global,
         init: StringSequenceSequenceOrStringRecordOrString,
@@ -131,14 +131,14 @@ impl UrlSearchParams {
 
     /// `URLSearchParams.size`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `URLSearchParams.append`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "append"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "append"))]
     pub fn append(&self, name: &str, value: &str) {
         let _ = (name, value);
         match self.absent {}
@@ -146,7 +146,7 @@ impl UrlSearchParams {
 
     /// `URLSearchParams.delete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete"))]
     pub fn delete(&self, name: &str) {
         let _ = name;
         match self.absent {}
@@ -154,7 +154,7 @@ impl UrlSearchParams {
 
     /// `URLSearchParams.delete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete"))]
     pub fn delete_with_value(&self, name: &str, value: &str) {
         let _ = (name, value);
         match self.absent {}
@@ -162,7 +162,7 @@ impl UrlSearchParams {
 
     /// `URLSearchParams.get`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get"))]
     pub fn get(&self, name: &str) -> Option<String> {
         let _ = name;
         match self.absent {}
@@ -170,7 +170,7 @@ impl UrlSearchParams {
 
     /// `URLSearchParams.getAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAll"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAll"))]
     pub fn get_all(&self, name: &str) -> Vec<String> {
         let _ = name;
         match self.absent {}
@@ -178,7 +178,7 @@ impl UrlSearchParams {
 
     /// `URLSearchParams.has`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, name: &str) -> bool {
         let _ = name;
         match self.absent {}
@@ -186,7 +186,7 @@ impl UrlSearchParams {
 
     /// `URLSearchParams.has`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has_with_value(&self, name: &str, value: &str) -> bool {
         let _ = (name, value);
         match self.absent {}

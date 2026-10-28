@@ -5,20 +5,20 @@
 
 /// `CropTarget`: [MDN](https://developer.mozilla.org/docs/Web/API/CropTarget).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CropTarget`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CropTarget"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CropTarget"))]
 pub struct CropTarget {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CropTarget {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CropTarget {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for CropTarget {
 impl Eq for CropTarget {}
 
 impl Handle for CropTarget {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CropTarget {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CropTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CropTarget"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -46,7 +46,7 @@ impl CropTarget {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CropTarget.fromElement_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "CropTarget.fromElement", throws, promise)
+        rydshift::web(static_method = "CropTarget.fromElement", throws, promise)
     )]
     pub fn from_element(
         scope: &Global,
@@ -60,7 +60,7 @@ impl CropTarget {
 
 /// `BrowserCaptureMediaStreamTrack`: [MDN](https://developer.mozilla.org/docs/Web/API/BrowserCaptureMediaStreamTrack).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BrowserCaptureMediaStreamTrack`).
-#[cfg_attr(rydshift, rydshift::host(interface = "BrowserCaptureMediaStreamTrack"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BrowserCaptureMediaStreamTrack"))]
 pub struct BrowserCaptureMediaStreamTrack {
     pub(in crate::sys) parent: MediaStreamTrack,
 }
@@ -68,21 +68,21 @@ pub struct BrowserCaptureMediaStreamTrack {
 impl std::ops::Deref for BrowserCaptureMediaStreamTrack {
     type Target = MediaStreamTrack;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &MediaStreamTrack {
         &self.parent
     }
 }
 
 impl Clone for BrowserCaptureMediaStreamTrack {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BrowserCaptureMediaStreamTrack {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -92,7 +92,7 @@ impl PartialEq for BrowserCaptureMediaStreamTrack {
 impl Eq for BrowserCaptureMediaStreamTrack {}
 
 impl Handle for BrowserCaptureMediaStreamTrack {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -101,7 +101,7 @@ impl Handle for BrowserCaptureMediaStreamTrack {
 impl Interface for BrowserCaptureMediaStreamTrack {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "BrowserCaptureMediaStreamTrack")
+        rydshift::web(instance_of = "BrowserCaptureMediaStreamTrack")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -111,7 +111,7 @@ impl Interface for BrowserCaptureMediaStreamTrack {
 impl BrowserCaptureMediaStreamTrack {
     /// `BrowserCaptureMediaStreamTrack.cropTo`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BrowserCaptureMediaStreamTrack.cropTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cropTo", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cropTo", throws, promise))]
     pub fn crop_to(
         &self,
         feature: crate::features::BrowserCaptureMediaStreamTrackCropTo,
@@ -123,7 +123,7 @@ impl BrowserCaptureMediaStreamTrack {
 
     /// `BrowserCaptureMediaStreamTrack.clone`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BrowserCaptureMediaStreamTrack.clone`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clone"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clone"))]
     pub fn clone_browser_capture_media_stream_track(&self) -> BrowserCaptureMediaStreamTrack {
         match self.absent {}
     }

@@ -6,14 +6,14 @@
 impl CssPositionTryDescriptors {
     /// `CSSPositionTryDescriptors.right`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.right`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "right"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "right"))]
     pub fn right(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.right`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.right`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "right"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "right"))]
     pub fn set_right(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.bottom`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.bottom`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "bottom"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bottom"))]
     pub fn bottom(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.bottom`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.bottom`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "bottom"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "bottom"))]
     pub fn set_bottom(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.width`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.width`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.width`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.minWidth`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.minWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "minWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "minWidth"))]
     pub fn min_width(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.minWidth`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.minWidth`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "minWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "minWidth"))]
     pub fn set_min_width(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.maxWidth`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.maxWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxWidth"))]
     pub fn max_width(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.maxWidth`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.maxWidth`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "maxWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "maxWidth"))]
     pub fn set_max_width(&self, value: &str) {
         let _ = value;
         match self.absent {}

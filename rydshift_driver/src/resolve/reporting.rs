@@ -24,6 +24,20 @@ impl Resolver<'_> {
         }
     }
 
+    /// Reports something the IR cannot express, with what the author can do about it.
+    pub fn error_with_help(&self, span: Span, message: String, help: String) {
+        if self.errors == Errors::Deferred {
+            self.defer(span, self.owner.get(), message, Some(help), None);
+            return;
+        }
+        let mut diagnostic = self.tcx.dcx().struct_span_err(span, message);
+        diagnostic.help(help);
+        self.failure.set(Some(diagnostic.emit_err()));
+        if let Some(module) = self.current.get() {
+            self.failed_modules.borrow_mut().insert(module);
+        }
+    }
+
     /// Reports what is wrong with the crate as a whole, at no place in it.
     pub fn error_unplaced(&self, message: impl Into<String>) {
         if self.errors == Errors::Deferred {

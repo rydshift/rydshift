@@ -5,20 +5,20 @@
 
 /// `ImageCapture`: [MDN](https://developer.mozilla.org/docs/Web/API/ImageCapture).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ImageCapture"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ImageCapture"))]
 pub struct ImageCapture {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ImageCapture {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ImageCapture {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for ImageCapture {
 impl Eq for ImageCapture {}
 
 impl Handle for ImageCapture {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ImageCapture {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageCapture"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageCapture"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for ImageCapture {
 impl ImageCapture {
     /// `new ImageCapture(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.ImageCapture`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ImageCapture", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ImageCapture", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::ImageCapture,
@@ -56,7 +56,7 @@ impl ImageCapture {
 
     /// `ImageCapture.takePhoto`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.takePhoto`).
-    #[cfg_attr(rydshift, rydshift::host(method = "takePhoto", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "takePhoto", throws, promise))]
     pub fn take_photo(
         &self,
         feature: crate::features::ImageCaptureTakePhoto,
@@ -67,7 +67,7 @@ impl ImageCapture {
 
     /// `ImageCapture.takePhoto`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.takePhoto`).
-    #[cfg_attr(rydshift, rydshift::host(method = "takePhoto", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "takePhoto", throws, promise))]
     pub fn take_photo_with_photo_settings(
         &self,
         feature: crate::features::ImageCaptureTakePhoto,
@@ -81,7 +81,7 @@ impl ImageCapture {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.getPhotoCapabilities`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getPhotoCapabilities", throws, promise)
+        rydshift::web(method = "getPhotoCapabilities", throws, promise)
     )]
     pub fn get_photo_capabilities(&self) -> Promised<Result<PhotoCapabilities, JsError>> {
         match self.absent {}
@@ -89,7 +89,7 @@ impl ImageCapture {
 
     /// `ImageCapture.getPhotoSettings`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.getPhotoSettings`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getPhotoSettings", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPhotoSettings", throws, promise))]
     pub fn get_photo_settings(
         &self,
         feature: crate::features::ImageCaptureGetPhotoSettings,
@@ -100,7 +100,7 @@ impl ImageCapture {
 
     /// `ImageCapture.grabFrame`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.grabFrame`).
-    #[cfg_attr(rydshift, rydshift::host(method = "grabFrame", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "grabFrame", throws, promise))]
     pub fn grab_frame(
         &self,
         feature: crate::features::ImageCaptureGrabFrame,
@@ -111,82 +111,82 @@ impl ImageCapture {
 
     /// `ImageCapture.track`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ImageCapture.track`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "track"))]
     pub fn track(&self) -> MediaStreamTrack {
         match self.absent {}
     }
 }
 
 /// The dictionary `PhotoSettings`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PhotoSettings {
-    #[cfg_attr(rydshift, rydshift::host(member = "fillLightMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "fillLightMode"))]
     pub fill_light_mode: Option<FillLightMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "imageHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "imageHeight"))]
     pub image_height: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "imageWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "imageWidth"))]
     pub image_width: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "redEyeReduction"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "redEyeReduction"))]
     pub red_eye_reduction: Option<bool>,
 }
 
 /// The dictionary `PhotoCapabilities`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PhotoCapabilities {
-    #[cfg_attr(rydshift, rydshift::host(member = "redEyeReduction"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "redEyeReduction"))]
     pub red_eye_reduction: Option<RedEyeReduction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "imageHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "imageHeight"))]
     pub image_height: Option<MediaSettingsRange>,
-    #[cfg_attr(rydshift, rydshift::host(member = "imageWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "imageWidth"))]
     pub image_width: Option<MediaSettingsRange>,
-    #[cfg_attr(rydshift, rydshift::host(member = "fillLightMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "fillLightMode"))]
     pub fill_light_mode: Option<Vec<FillLightMode>>,
 }
 
 /// The enumeration `RedEyeReduction`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RedEyeReduction {
-    #[cfg_attr(rydshift, rydshift::host(value = "never"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "never"))]
     Never,
-    #[cfg_attr(rydshift, rydshift::host(value = "always"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "always"))]
     Always,
-    #[cfg_attr(rydshift, rydshift::host(value = "controllable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "controllable"))]
     Controllable,
 }
 
 /// The dictionary `MediaSettingsRange`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MediaSettingsRange {
-    #[cfg_attr(rydshift, rydshift::host(member = "max"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "max"))]
     pub max: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "min"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "min"))]
     pub min: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "step"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "step"))]
     pub step: Option<f64>,
 }
 
 /// The enumeration `FillLightMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FillLightMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
-    #[cfg_attr(rydshift, rydshift::host(value = "off"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "off"))]
     Off,
-    #[cfg_attr(rydshift, rydshift::host(value = "flash"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "flash"))]
     Flash,
 }
 
 /// The dictionary `Point2D`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct Point2D {
-    #[cfg_attr(rydshift, rydshift::host(member = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "x"))]
     pub x: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "y"))]
     pub y: Option<f64>,
 }

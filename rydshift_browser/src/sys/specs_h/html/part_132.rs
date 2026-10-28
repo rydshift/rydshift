@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.onmessage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessage"))]
     pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl Window {
 
     /// `Window.onmessageerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessageerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessageerror"))]
     pub fn onmessageerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onmessageerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessageerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessageerror"))]
     pub fn set_onmessageerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl Window {
 
     /// `Window.onoffline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onoffline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onoffline"))]
     pub fn onoffline(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onoffline`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onoffline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onoffline"))]
     pub fn set_onoffline(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl Window {
 
     /// `Window.ononline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ononline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ononline"))]
     pub fn ononline(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ononline`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ononline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ononline"))]
     pub fn set_ononline(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -59,14 +59,14 @@ impl Window {
 
     /// `Window.onpagehide`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpagehide"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpagehide"))]
     pub fn onpagehide(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpagehide`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpagehide"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpagehide"))]
     pub fn set_onpagehide(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -74,7 +74,7 @@ impl Window {
 
     /// `Window.onpagereveal`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpagereveal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpagereveal"))]
     pub fn onpagereveal(&self, feature: crate::features::WindowOnpagereveal) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -84,7 +84,7 @@ impl Window {
 impl Window {
     /// `Window.onpagereveal`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpagereveal"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpagereveal"))]
     pub fn set_onpagereveal(
         &self,
         feature: crate::features::WindowOnpagereveal,
@@ -96,14 +96,14 @@ impl Window {
 
     /// `Window.onpageshow`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpageshow"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpageshow"))]
     pub fn onpageshow(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpageshow`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpageshow"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpageshow"))]
     pub fn set_onpageshow(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -111,7 +111,7 @@ impl Window {
 
     /// `Window.onpageswap`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpageswap"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpageswap"))]
     pub fn onpageswap(&self, feature: crate::features::WindowOnpageswap) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -119,7 +119,7 @@ impl Window {
 
     /// `Window.onpageswap`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpageswap"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpageswap"))]
     pub fn set_onpageswap(
         &self,
         feature: crate::features::WindowOnpageswap,
@@ -131,14 +131,14 @@ impl Window {
 
     /// `Window.onpopstate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpopstate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpopstate"))]
     pub fn onpopstate(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpopstate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpopstate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpopstate"))]
     pub fn set_onpopstate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -146,14 +146,14 @@ impl Window {
 
     /// `Window.onrejectionhandled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onrejectionhandled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onrejectionhandled"))]
     pub fn onrejectionhandled(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onrejectionhandled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onrejectionhandled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onrejectionhandled"))]
     pub fn set_onrejectionhandled(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -161,7 +161,7 @@ impl Window {
 
     /// `Window.onstorage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstorage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstorage"))]
     pub fn onstorage(&self) -> JsValue {
         match self.absent {}
     }

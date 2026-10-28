@@ -6,7 +6,7 @@
 impl SpeechRecognition {
     /// `SpeechRecognition.abort`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.abort`).
-    #[cfg_attr(rydshift, rydshift::host(method = "abort"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort"))]
     pub fn abort(&self) {
         match self.absent {}
     }
@@ -15,7 +15,7 @@ impl SpeechRecognition {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.available_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "SpeechRecognition.available", throws, promise)
+        rydshift::web(static_method = "SpeechRecognition.available", throws, promise)
     )]
     pub fn available(
         scope: &Window,
@@ -30,7 +30,7 @@ impl SpeechRecognition {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.install_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "SpeechRecognition.install", throws, promise)
+        rydshift::web(static_method = "SpeechRecognition.install", throws, promise)
     )]
     pub fn install(
         scope: &Window,
@@ -43,14 +43,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onaudiostart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.audiostart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onaudiostart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onaudiostart"))]
     pub fn onaudiostart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SpeechRecognition.onaudiostart`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.audiostart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onaudiostart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onaudiostart"))]
     pub fn set_onaudiostart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -58,14 +58,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onsoundstart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.soundstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsoundstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsoundstart"))]
     pub fn onsoundstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SpeechRecognition.onsoundstart`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.soundstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsoundstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsoundstart"))]
     pub fn set_onsoundstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -73,14 +73,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onspeechstart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.speechstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onspeechstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onspeechstart"))]
     pub fn onspeechstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SpeechRecognition.onspeechstart`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.speechstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onspeechstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onspeechstart"))]
     pub fn set_onspeechstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -88,7 +88,7 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onspeechend`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.speechend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onspeechend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onspeechend"))]
     pub fn onspeechend(&self) -> JsValue {
         match self.absent {}
     }
@@ -97,7 +97,7 @@ impl SpeechRecognition {
 impl SpeechRecognition {
     /// `SpeechRecognition.onspeechend`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.speechend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onspeechend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onspeechend"))]
     pub fn set_onspeechend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -105,14 +105,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onsoundend`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.soundend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsoundend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsoundend"))]
     pub fn onsoundend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SpeechRecognition.onsoundend`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.soundend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsoundend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsoundend"))]
     pub fn set_onsoundend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -120,14 +120,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onaudioend`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.audioend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onaudioend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onaudioend"))]
     pub fn onaudioend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SpeechRecognition.onaudioend`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.audioend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onaudioend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onaudioend"))]
     pub fn set_onaudioend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -135,14 +135,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onresult`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.result_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onresult"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onresult"))]
     pub fn onresult(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SpeechRecognition.onresult`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.result_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onresult"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onresult"))]
     pub fn set_onresult(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -150,14 +150,14 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onnomatch`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.nomatch_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onnomatch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onnomatch"))]
     pub fn onnomatch(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SpeechRecognition.onnomatch`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.nomatch_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onnomatch"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onnomatch"))]
     pub fn set_onnomatch(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -165,7 +165,7 @@ impl SpeechRecognition {
 
     /// `SpeechRecognition.onerror`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognition.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }

@@ -8,7 +8,7 @@ impl Navigator {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.getInstalledRelatedApps`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getInstalledRelatedApps", throws, promise)
+        rydshift::web(method = "getInstalledRelatedApps", throws, promise)
     )]
     pub fn get_installed_related_apps(
         &self,
@@ -20,15 +20,15 @@ impl Navigator {
 }
 
 /// The dictionary `RelatedApplication`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct RelatedApplication {
-    #[cfg_attr(rydshift, rydshift::host(member = "platform"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "platform"))]
     pub platform: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "url"))]
     pub url: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "version"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "version"))]
     pub version: Option<String>,
 }

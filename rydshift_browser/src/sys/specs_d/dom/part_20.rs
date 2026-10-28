@@ -6,21 +6,21 @@
 impl Range {
     /// `new Range(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Range", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Range", throws))]
     pub fn new(scope: &Window) -> Result<Range, JsError> {
         match scope.absent {}
     }
 
     /// `Range.commonAncestorContainer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "commonAncestorContainer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "commonAncestorContainer", throws))]
     pub fn common_ancestor_container(&self) -> Result<Node, JsError> {
         match self.absent {}
     }
 
     /// `Range.setStart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setStart", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setStart", throws))]
     pub fn set_start(&self, node: &Node, offset: u32) -> Result<(), JsError> {
         let _ = (node, offset);
         match self.absent {}
@@ -28,7 +28,7 @@ impl Range {
 
     /// `Range.setEnd`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setEnd", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setEnd", throws))]
     pub fn set_end(&self, node: &Node, offset: u32) -> Result<(), JsError> {
         let _ = (node, offset);
         match self.absent {}
@@ -36,7 +36,7 @@ impl Range {
 
     /// `Range.setStartBefore`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setStartBefore", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setStartBefore", throws))]
     pub fn set_start_before(&self, node: &Node) -> Result<(), RangeSetStartBeforeError> {
         let _ = node;
         match self.absent {}
@@ -44,7 +44,7 @@ impl Range {
 
     /// `Range.setStartAfter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setStartAfter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setStartAfter", throws))]
     pub fn set_start_after(&self, node: &Node) -> Result<(), RangeSetStartAfterError> {
         let _ = node;
         match self.absent {}
@@ -52,7 +52,7 @@ impl Range {
 
     /// `Range.setEndBefore`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setEndBefore", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setEndBefore", throws))]
     pub fn set_end_before(&self, node: &Node) -> Result<(), RangeSetEndBeforeError> {
         let _ = node;
         match self.absent {}
@@ -60,7 +60,7 @@ impl Range {
 
     /// `Range.setEndAfter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setEndAfter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setEndAfter", throws))]
     pub fn set_end_after(&self, node: &Node) -> Result<(), RangeSetEndAfterError> {
         let _ = node;
         match self.absent {}
@@ -68,14 +68,14 @@ impl Range {
 
     /// `Range.collapse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "collapse"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "collapse"))]
     pub fn collapse(&self) {
         match self.absent {}
     }
 
     /// `Range.collapse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "collapse"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "collapse"))]
     pub fn collapse_with_to_start(&self, to_start: bool) {
         let _ = to_start;
         match self.absent {}
@@ -85,7 +85,7 @@ impl Range {
 impl Range {
     /// `Range.selectNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "selectNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "selectNode", throws))]
     pub fn select_node(&self, node: &Node) -> Result<(), JsError> {
         let _ = node;
         match self.absent {}
@@ -93,7 +93,7 @@ impl Range {
 
     /// `Range.selectNodeContents`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "selectNodeContents", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "selectNodeContents", throws))]
     pub fn select_node_contents(&self, node: &Node) -> Result<(), InvalidNodeTypeError> {
         let _ = node;
         match self.absent {}
@@ -101,7 +101,7 @@ impl Range {
 
     /// `Range.compareBoundaryPoints`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compareBoundaryPoints", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compareBoundaryPoints", throws))]
     pub fn compare_boundary_points(
         &self,
         how: u16,
@@ -113,28 +113,28 @@ impl Range {
 
     /// `Range.deleteContents`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteContents", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteContents", throws))]
     pub fn delete_contents(&self) -> Result<(), IndexSizeError> {
         match self.absent {}
     }
 
     /// `Range.extractContents`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "extractContents", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "extractContents", throws))]
     pub fn extract_contents(&self) -> Result<DocumentFragment, JsError> {
         match self.absent {}
     }
 
     /// `Range.cloneContents`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cloneContents", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cloneContents", throws))]
     pub fn clone_contents(&self) -> Result<DocumentFragment, JsError> {
         match self.absent {}
     }
 
     /// `Range.insertNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertNode", throws))]
     pub fn insert_node(&self, node: &Node) -> Result<(), JsError> {
         let _ = node;
         match self.absent {}
@@ -142,7 +142,7 @@ impl Range {
 
     /// `Range.surroundContents`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "surroundContents", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "surroundContents", throws))]
     pub fn surround_contents(&self, new_parent: &Node) -> Result<(), RangeSurroundContentsError> {
         let _ = new_parent;
         match self.absent {}
@@ -150,14 +150,14 @@ impl Range {
 
     /// `Range.cloneRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cloneRange"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cloneRange"))]
     pub fn clone_range(&self) -> Range {
         match self.absent {}
     }
 
     /// `Range.detach`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Range.detach`).
-    #[cfg_attr(rydshift, rydshift::host(method = "detach"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "detach"))]
     pub fn detach(&self) {
         match self.absent {}
     }
@@ -166,7 +166,7 @@ impl Range {
 impl Range {
     /// `Range.isPointInRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInRange", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInRange", throws))]
     pub fn is_point_in_range(
         &self,
         node: &Node,
@@ -178,7 +178,7 @@ impl Range {
 
     /// `Range.comparePoint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "comparePoint", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "comparePoint", throws))]
     pub fn compare_point(&self, node: &Node, offset: u32) -> Result<i16, RangeComparePointError> {
         let _ = (node, offset);
         match self.absent {}
@@ -186,7 +186,7 @@ impl Range {
 
     /// `Range.intersectsNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "intersectsNode"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "intersectsNode"))]
     pub fn intersects_node(&self, node: &Node) -> bool {
         let _ = node;
         match self.absent {}

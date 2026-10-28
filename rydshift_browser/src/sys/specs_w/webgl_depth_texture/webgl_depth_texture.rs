@@ -5,20 +5,20 @@
 
 /// `WEBGL_depth_texture`: [MDN](https://developer.mozilla.org/docs/Web/API/WEBGL_depth_texture).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WEBGL_depth_texture"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WEBGL_depth_texture"))]
 pub struct WebglDepthTexture {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglDepthTexture {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglDepthTexture {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for WebglDepthTexture {
 impl Eq for WebglDepthTexture {}
 
 impl Handle for WebglDepthTexture {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

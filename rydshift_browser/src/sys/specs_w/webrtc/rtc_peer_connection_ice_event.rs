@@ -5,7 +5,7 @@
 
 /// `RTCPeerConnectionIceEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCPeerConnectionIceEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCPeerConnectionIceEvent"))]
 pub struct RtcPeerConnectionIceEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct RtcPeerConnectionIceEvent {
 impl std::ops::Deref for RtcPeerConnectionIceEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for RtcPeerConnectionIceEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcPeerConnectionIceEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for RtcPeerConnectionIceEvent {
 impl Eq for RtcPeerConnectionIceEvent {}
 
 impl Handle for RtcPeerConnectionIceEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcPeerConnectionIceEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCPeerConnectionIceEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCPeerConnectionIceEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -55,7 +55,7 @@ impl RtcPeerConnectionIceEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "RTCPeerConnectionIceEvent", throws)
+        rydshift::web(constructor = "RTCPeerConnectionIceEvent", throws)
     )]
     pub fn new(scope: &Window, type_: &str) -> Result<RtcPeerConnectionIceEvent, JsError> {
         let _ = type_;
@@ -66,7 +66,7 @@ impl RtcPeerConnectionIceEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "RTCPeerConnectionIceEvent", throws)
+        rydshift::web(constructor = "RTCPeerConnectionIceEvent", throws)
     )]
     pub fn new_with_event_init_dict(
         scope: &Window,
@@ -79,14 +79,14 @@ impl RtcPeerConnectionIceEvent {
 
     /// `RTCPeerConnectionIceEvent.candidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "candidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "candidate"))]
     pub fn candidate(&self) -> Option<RtcIceCandidate> {
         match self.absent {}
     }
 
     /// `RTCPeerConnectionIceEvent.url`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.RTCPeerConnectionIceEvent.url`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self, feature: crate::features::RtcPeerConnectionIceEventUrl) -> Option<String> {
         let _ = feature;
         match self.absent {}
@@ -95,7 +95,7 @@ impl RtcPeerConnectionIceEvent {
 
 /// `RTCPeerConnectionIceErrorEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnectionIceErrorEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCPeerConnectionIceErrorEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCPeerConnectionIceErrorEvent"))]
 pub struct RtcPeerConnectionIceErrorEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -103,21 +103,21 @@ pub struct RtcPeerConnectionIceErrorEvent {
 impl std::ops::Deref for RtcPeerConnectionIceErrorEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for RtcPeerConnectionIceErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcPeerConnectionIceErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -127,7 +127,7 @@ impl PartialEq for RtcPeerConnectionIceErrorEvent {
 impl Eq for RtcPeerConnectionIceErrorEvent {}
 
 impl Handle for RtcPeerConnectionIceErrorEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -136,7 +136,7 @@ impl Handle for RtcPeerConnectionIceErrorEvent {
 impl Interface for RtcPeerConnectionIceErrorEvent {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "RTCPeerConnectionIceErrorEvent")
+        rydshift::web(instance_of = "RTCPeerConnectionIceErrorEvent")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()

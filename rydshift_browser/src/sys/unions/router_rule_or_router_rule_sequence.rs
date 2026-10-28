@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// One of the platform's types the union `RouterRuleOrRouterRuleSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum RouterRuleOrRouterRuleSequence {
     RouterRule(Box<RouterRule>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     RouterRuleSequence(Vec<RouterRule>),
 }
 
@@ -25,14 +25,14 @@ impl From<Vec<RouterRule>> for RouterRuleOrRouterRuleSequence {
 }
 
 /// One of the platform's types the union `ClientOrServiceWorkerOrMessagePort` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ClientOrServiceWorkerOrMessagePort {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Client"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Client"))]
     Client(Client),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ServiceWorker"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ServiceWorker"))]
     ServiceWorker(ServiceWorker),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MessagePort"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MessagePort"))]
     MessagePort(MessagePort),
 }
 
@@ -55,12 +55,12 @@ impl From<MessagePort> for ClientOrServiceWorkerOrMessagePort {
 }
 
 /// One of the platform's types the union `ReadableStreamReader` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ReadableStreamReader {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ReadableStreamDefaultReader"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ReadableStreamDefaultReader"))]
     ReadableStreamDefaultReader(ReadableStreamDefaultReader),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ReadableStreamBYOBReader"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ReadableStreamBYOBReader"))]
     ReadableStreamByobReader(ReadableStreamByobReader),
 }
 
@@ -77,13 +77,13 @@ impl From<ReadableStreamByobReader> for ReadableStreamReader {
 }
 
 /// One of the platform's types the union `StringSequenceSequenceOrStringRecordOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringSequenceSequenceOrStringRecordOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     StringSequenceSequence(Vec<Vec<String>>),
     StringRecord(Vec<(String, String)>),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -112,10 +112,10 @@ impl From<&str> for StringSequenceSequenceOrStringRecordOrString {
 }
 
 /// One of the platform's types the union `UrlPatternInput` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UrlPatternInput {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     UrlPatternInit(Box<UrlPatternInit>),
 }
@@ -139,10 +139,10 @@ impl From<UrlPatternInit> for UrlPatternInput {
 }
 
 /// One of the platform's types the union `UnrestrictedDoubleOrKeyframeEffectOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UnrestrictedDoubleOrKeyframeEffectOptions {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnrestrictedDouble(f64),
     KeyframeEffectOptions(Box<KeyframeEffectOptions>),
 }
@@ -160,10 +160,10 @@ impl From<KeyframeEffectOptions> for UnrestrictedDoubleOrKeyframeEffectOptions {
 }
 
 /// One of the platform's types the union `NdefMessageSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum NdefMessageSource {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     BufferSource(Vec<u8>),
     NdefMessageInit(Box<NdefMessageInit>),

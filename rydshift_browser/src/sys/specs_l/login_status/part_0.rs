@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.login`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Navigator.login`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "login"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "login"))]
     pub fn login(&self, feature: crate::features::NavigatorLogin) -> NavigatorLogin {
         let _ = feature;
         match self.absent {}
@@ -15,20 +15,20 @@ impl Navigator {
 
 /// `NavigatorLogin`: [MDN](https://developer.mozilla.org/docs/Web/API/NavigatorLogin).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NavigatorLogin`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NavigatorLogin"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NavigatorLogin"))]
 pub struct NavigatorLogin {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for NavigatorLogin {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NavigatorLogin {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -38,14 +38,14 @@ impl PartialEq for NavigatorLogin {
 impl Eq for NavigatorLogin {}
 
 impl Handle for NavigatorLogin {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NavigatorLogin {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NavigatorLogin"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NavigatorLogin"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -54,7 +54,7 @@ impl Interface for NavigatorLogin {
 impl NavigatorLogin {
     /// `NavigatorLogin.setStatus`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NavigatorLogin.setStatus`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setStatus", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setStatus", throws, promise))]
     pub fn set_status(&self, status: LoginStatus) -> Promised<Result<(), JsError>> {
         let _ = status;
         match self.absent {}
@@ -62,11 +62,11 @@ impl NavigatorLogin {
 }
 
 /// The enumeration `LoginStatus`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum LoginStatus {
-    #[cfg_attr(rydshift, rydshift::host(value = "logged-in"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "logged-in"))]
     LoggedIn,
-    #[cfg_attr(rydshift, rydshift::host(value = "logged-out"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "logged-out"))]
     LoggedOut,
 }

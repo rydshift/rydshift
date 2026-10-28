@@ -29,6 +29,7 @@ pub(super) fn capabilities(islands: Islands) -> Result<Capabilities, String> {
                 help: "an island, which rustc compiles, is not hosted by the Swift back end"
                     .to_owned(),
             }),
+            hosts: BTreeSet::new(),
             decisions: Vec::new(),
         }),
     }

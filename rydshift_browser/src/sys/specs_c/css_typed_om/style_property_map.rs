@@ -5,7 +5,7 @@
 
 /// `StylePropertyMap`: [MDN](https://developer.mozilla.org/docs/Web/API/StylePropertyMap).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMap`).
-#[cfg_attr(rydshift, rydshift::host(interface = "StylePropertyMap"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "StylePropertyMap"))]
 pub struct StylePropertyMap {
     pub(in crate::sys) parent: StylePropertyMapReadOnly,
 }
@@ -13,21 +13,21 @@ pub struct StylePropertyMap {
 impl std::ops::Deref for StylePropertyMap {
     type Target = StylePropertyMapReadOnly;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &StylePropertyMapReadOnly {
         &self.parent
     }
 }
 
 impl Clone for StylePropertyMap {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for StylePropertyMap {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for StylePropertyMap {
 impl Eq for StylePropertyMap {}
 
 impl Handle for StylePropertyMap {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for StylePropertyMap {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StylePropertyMap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "StylePropertyMap"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for StylePropertyMap {
 impl StylePropertyMap {
     /// `StylePropertyMap.set`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMap.set`).
-    #[cfg_attr(rydshift, rydshift::host(method = "set", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "set", throws, variadic))]
     pub fn set(&self, property: &str, values: &[CssStyleValueOrString]) -> Result<(), TypeError> {
         let _ = (property, values);
         match self.absent {}
@@ -61,7 +61,7 @@ impl StylePropertyMap {
 
     /// `StylePropertyMap.append`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMap.append`).
-    #[cfg_attr(rydshift, rydshift::host(method = "append", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "append", throws, variadic))]
     pub fn append(
         &self,
         property: &str,
@@ -73,7 +73,7 @@ impl StylePropertyMap {
 
     /// `StylePropertyMap.delete`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMap.delete`).
-    #[cfg_attr(rydshift, rydshift::host(method = "delete", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete", throws))]
     pub fn delete(&self, property: &str) -> Result<(), TypeError> {
         let _ = property;
         match self.absent {}
@@ -81,7 +81,7 @@ impl StylePropertyMap {
 
     /// `StylePropertyMap.clear`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMap.clear`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear"))]
     pub fn clear(&self) {
         match self.absent {}
     }
@@ -89,7 +89,7 @@ impl StylePropertyMap {
 
 /// `CSSUnparsedValue`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSUnparsedValue).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSUnparsedValue`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSUnparsedValue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSUnparsedValue"))]
 pub struct CssUnparsedValue {
     pub(in crate::sys) parent: CssStyleValue,
 }
@@ -97,21 +97,21 @@ pub struct CssUnparsedValue {
 impl std::ops::Deref for CssUnparsedValue {
     type Target = CssStyleValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssStyleValue {
         &self.parent
     }
 }
 
 impl Clone for CssUnparsedValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssUnparsedValue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -121,14 +121,14 @@ impl PartialEq for CssUnparsedValue {
 impl Eq for CssUnparsedValue {}
 
 impl Handle for CssUnparsedValue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssUnparsedValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSUnparsedValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSUnparsedValue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -137,7 +137,7 @@ impl Interface for CssUnparsedValue {
 impl CssUnparsedValue {
     /// `new CSSUnparsedValue(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSUnparsedValue.CSSUnparsedValue`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSUnparsedValue"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSUnparsedValue"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssUnparsedValue,
@@ -149,14 +149,14 @@ impl CssUnparsedValue {
 
     /// `CSSUnparsedValue.values`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSUnparsedValue.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<CssUnparsedSegment> {
         match self.absent {}
     }
 
     /// `CSSUnparsedValue.length`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSUnparsedValue.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }

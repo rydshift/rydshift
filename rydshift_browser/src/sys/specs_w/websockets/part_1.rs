@@ -6,7 +6,7 @@
 impl WebSocket {
     /// `WebSocket.send`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send(&self, data: BufferSourceOrBlobOrString) -> Result<(), JsError> {
         let _ = data;
         match self.absent {}
@@ -29,7 +29,7 @@ impl WebSocket {
 
 /// `CloseEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/CloseEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CloseEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CloseEvent"))]
 pub struct CloseEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -37,21 +37,21 @@ pub struct CloseEvent {
 impl std::ops::Deref for CloseEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for CloseEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CloseEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -61,14 +61,14 @@ impl PartialEq for CloseEvent {
 impl Eq for CloseEvent {}
 
 impl Handle for CloseEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CloseEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CloseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CloseEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -77,7 +77,7 @@ impl Interface for CloseEvent {
 impl CloseEvent {
     /// `new CloseEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CloseEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CloseEvent", throws))]
     pub fn new(scope: &Global, type_: &str) -> Result<CloseEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -85,7 +85,7 @@ impl CloseEvent {
 
     /// `new CloseEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CloseEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CloseEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Global,
         type_: &str,
@@ -97,50 +97,50 @@ impl CloseEvent {
 
     /// `CloseEvent.wasClean`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "wasClean"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "wasClean"))]
     pub fn was_clean(&self) -> bool {
         match self.absent {}
     }
 
     /// `CloseEvent.code`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "code"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "code"))]
     pub fn code(&self) -> u16 {
         match self.absent {}
     }
 
     /// `CloseEvent.reason`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "reason"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "reason"))]
     pub fn reason(&self) -> String {
         match self.absent {}
     }
 }
 
 /// The enumeration `BinaryType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum BinaryType {
-    #[cfg_attr(rydshift, rydshift::host(value = "blob"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "blob"))]
     Blob,
-    #[cfg_attr(rydshift, rydshift::host(value = "arraybuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "arraybuffer"))]
     Arraybuffer,
 }
 
 /// The dictionary `CloseEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CloseEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "wasClean"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "wasClean"))]
     pub was_clean: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "code"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "code"))]
     pub code: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "reason"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "reason"))]
     pub reason: Option<String>,
 }

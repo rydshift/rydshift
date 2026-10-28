@@ -5,7 +5,7 @@
 
 /// `HTMLMarqueeElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLMarqueeElement).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLMarqueeElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLMarqueeElement"))]
 pub struct HtmlMarqueeElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlMarqueeElement {
 impl std::ops::Deref for HtmlMarqueeElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlMarqueeElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlMarqueeElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlMarqueeElement {
 impl Eq for HtmlMarqueeElement {}
 
 impl Handle for HtmlMarqueeElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlMarqueeElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLMarqueeElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLMarqueeElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for HtmlMarqueeElement {
 impl HtmlMarqueeElement {
     /// `HTMLMarqueeElement.behavior`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.behavior`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "behavior"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "behavior"))]
     pub fn behavior(&self, feature: crate::features::HtmlMarqueeElementBehavior) -> String {
         let _ = feature;
         match self.absent {}
@@ -61,7 +61,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.behavior`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.behavior`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "behavior"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "behavior"))]
     pub fn set_behavior(&self, feature: crate::features::HtmlMarqueeElementBehavior, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -69,7 +69,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.bgColor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.bgColor`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "bgColor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bgColor"))]
     pub fn bg_color(&self, feature: crate::features::HtmlMarqueeElementBgColor) -> String {
         let _ = feature;
         match self.absent {}
@@ -77,7 +77,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.bgColor`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.bgColor`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "bgColor"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "bgColor"))]
     pub fn set_bg_color(&self, feature: crate::features::HtmlMarqueeElementBgColor, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -85,7 +85,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.direction`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.direction`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "direction"))]
     pub fn direction(&self, feature: crate::features::HtmlMarqueeElementDirection) -> String {
         let _ = feature;
         match self.absent {}
@@ -93,7 +93,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.direction`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.direction`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "direction"))]
     pub fn set_direction(
         &self,
         feature: crate::features::HtmlMarqueeElementDirection,
@@ -105,7 +105,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.height`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.height`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self, feature: crate::features::HtmlMarqueeElementHeight) -> String {
         let _ = feature;
         match self.absent {}
@@ -113,7 +113,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.height`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.height`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "height"))]
     pub fn set_height(&self, feature: crate::features::HtmlMarqueeElementHeight, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -121,7 +121,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.hspace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.hspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hspace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hspace"))]
     pub fn hspace(&self, feature: crate::features::HtmlMarqueeElementHspace) -> u32 {
         let _ = feature;
         match self.absent {}
@@ -129,7 +129,7 @@ impl HtmlMarqueeElement {
 
     /// `HTMLMarqueeElement.hspace`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMarqueeElement.hspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "hspace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hspace"))]
     pub fn set_hspace(&self, feature: crate::features::HtmlMarqueeElementHspace, value: u32) {
         let _ = (feature, value);
         match self.absent {}

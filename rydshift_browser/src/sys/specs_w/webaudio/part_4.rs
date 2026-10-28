@@ -6,7 +6,7 @@
 impl OfflineAudioContext {
     /// `new OfflineAudioContext(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "OfflineAudioContext", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "OfflineAudioContext", throws))]
     pub fn new_with_offline_audio_context_options(
         scope: &Window,
         context_options: &OfflineAudioContextOptions,
@@ -17,7 +17,7 @@ impl OfflineAudioContext {
 
     /// `new OfflineAudioContext(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "OfflineAudioContext", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "OfflineAudioContext", throws))]
     pub fn new_with_unsigned_long_and_unsigned_long_and_float(
         scope: &Window,
         number_of_channels: u32,
@@ -30,14 +30,14 @@ impl OfflineAudioContext {
 
     /// `OfflineAudioContext.startRendering`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "startRendering", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "startRendering", throws, promise))]
     pub fn start_rendering(&self) -> Promised<Result<AudioBuffer, JsError>> {
         match self.absent {}
     }
 
     /// `OfflineAudioContext.startRendering`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "startRendering", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "startRendering", throws, promise))]
     pub fn start_rendering_with_chunk_size(
         &self,
         chunk_size: Option<u32>,
@@ -48,7 +48,7 @@ impl OfflineAudioContext {
 
     /// `OfflineAudioContext.resume`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OfflineAudioContext.resume`).
-    #[cfg_attr(rydshift, rydshift::host(method = "resume", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "resume", throws, promise))]
     pub fn resume(
         &self,
         feature: crate::features::OfflineAudioContextResume,
@@ -59,7 +59,7 @@ impl OfflineAudioContext {
 
     /// `OfflineAudioContext.suspend`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OfflineAudioContext.suspend`).
-    #[cfg_attr(rydshift, rydshift::host(method = "suspend", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "suspend", throws, promise))]
     pub fn suspend(
         &self,
         feature: crate::features::OfflineAudioContextSuspend,
@@ -71,21 +71,21 @@ impl OfflineAudioContext {
 
     /// `OfflineAudioContext.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> Option<u32> {
         match self.absent {}
     }
 
     /// `OfflineAudioContext.oncomplete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncomplete"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncomplete"))]
     pub fn oncomplete(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `OfflineAudioContext.oncomplete`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncomplete"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncomplete"))]
     pub fn set_oncomplete(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -94,7 +94,7 @@ impl OfflineAudioContext {
 
 /// `OfflineAudioCompletionEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/OfflineAudioCompletionEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OfflineAudioCompletionEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OfflineAudioCompletionEvent"))]
 pub struct OfflineAudioCompletionEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -102,21 +102,21 @@ pub struct OfflineAudioCompletionEvent {
 impl std::ops::Deref for OfflineAudioCompletionEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for OfflineAudioCompletionEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OfflineAudioCompletionEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -126,14 +126,14 @@ impl PartialEq for OfflineAudioCompletionEvent {
 impl Eq for OfflineAudioCompletionEvent {}
 
 impl Handle for OfflineAudioCompletionEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for OfflineAudioCompletionEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OfflineAudioCompletionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OfflineAudioCompletionEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -144,7 +144,7 @@ impl OfflineAudioCompletionEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "OfflineAudioCompletionEvent", throws)
+        rydshift::web(constructor = "OfflineAudioCompletionEvent", throws)
     )]
     pub fn new(
         scope: &Window,
@@ -157,7 +157,7 @@ impl OfflineAudioCompletionEvent {
 
     /// `OfflineAudioCompletionEvent.renderedBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "renderedBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "renderedBuffer"))]
     pub fn rendered_buffer(&self) -> AudioBuffer {
         match self.absent {}
     }
@@ -165,20 +165,20 @@ impl OfflineAudioCompletionEvent {
 
 /// `AudioBuffer`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioBuffer).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioBuffer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioBuffer"))]
 pub struct AudioBuffer {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AudioBuffer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioBuffer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -188,14 +188,14 @@ impl PartialEq for AudioBuffer {
 impl Eq for AudioBuffer {}
 
 impl Handle for AudioBuffer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioBuffer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioBuffer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,7 +6,7 @@
 impl HtmlBodyElement {
     /// `HTMLBodyElement.onorientationchange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.orientationchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onorientationchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onorientationchange"))]
     pub fn onorientationchange(
         &self,
         feature: crate::features::HtmlBodyElementOnorientationchange,
@@ -17,7 +17,7 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.onorientationchange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.orientationchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onorientationchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onorientationchange"))]
     pub fn set_onorientationchange(
         &self,
         feature: crate::features::HtmlBodyElementOnorientationchange,
@@ -31,7 +31,7 @@ impl HtmlBodyElement {
 impl Window {
     /// `Window.orientation`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.orientation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "orientation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "orientation"))]
     pub fn orientation(&self, feature: crate::features::WindowOrientation) -> i16 {
         let _ = feature;
         match self.absent {}
@@ -39,7 +39,7 @@ impl Window {
 
     /// `Window.onorientationchange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.orientationchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onorientationchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onorientationchange"))]
     pub fn onorientationchange(
         &self,
         feature: crate::features::WindowOnorientationchange,
@@ -50,7 +50,7 @@ impl Window {
 
     /// `Window.onorientationchange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.orientationchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onorientationchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onorientationchange"))]
     pub fn set_onorientationchange(
         &self,
         feature: crate::features::WindowOnorientationchange,

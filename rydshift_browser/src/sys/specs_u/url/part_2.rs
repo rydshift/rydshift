@@ -6,7 +6,7 @@
 impl UrlSearchParams {
     /// `URLSearchParams.set`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "set"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "set"))]
     pub fn set(&self, name: &str, value: &str) {
         let _ = (name, value);
         match self.absent {}
@@ -14,28 +14,28 @@ impl UrlSearchParams {
 
     /// `URLSearchParams.sort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "sort"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "sort"))]
     pub fn sort(&self) {
         match self.absent {}
     }
 
     /// `URLSearchParams.entries`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "entries"))]
     pub fn entries(&self) -> Vec<(String, String)> {
         match self.absent {}
     }
 
     /// `URLSearchParams.keys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys"))]
     pub fn keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `URLSearchParams.values`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<String> {
         match self.absent {}
     }

@@ -4,61 +4,61 @@
 // again; never edit it.
 
 /// The dictionary `NDEFRecordInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct NdefRecordInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "recordType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "recordType"))]
     pub record_type: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "mediaType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mediaType"))]
     pub media_type: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "encoding"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "encoding"))]
     pub encoding: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "lang"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "lang"))]
     pub lang: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: Option<JsValue>,
 }
 
 /// The dictionary `NDEFScanOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NdefScanOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }
 
 /// The dictionary `NDEFWriteOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NdefWriteOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "overwrite"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "overwrite"))]
     pub overwrite: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<Option<AbortSignal>>,
 }
 
 /// The dictionary `NDEFMakeReadOnlyOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NdefMakeReadOnlyOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<Option<AbortSignal>>,
 }
 
 /// The dictionary `NDEFReadingEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct NdefReadingEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "serialNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "serialNumber"))]
     pub serial_number: Option<Option<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "message"))]
     pub message: NdefMessageInit,
 }

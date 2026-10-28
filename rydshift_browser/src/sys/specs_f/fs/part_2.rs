@@ -6,7 +6,7 @@
 impl FileSystemSyncAccessHandle {
     /// `FileSystemSyncAccessHandle.read`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "read", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "read", throws))]
     pub fn read(&self, buffer: &[u8]) -> Result<u64, FileSystemSyncAccessHandleReadError> {
         let _ = buffer;
         match self.absent {}
@@ -14,7 +14,7 @@ impl FileSystemSyncAccessHandle {
 
     /// `FileSystemSyncAccessHandle.read`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "read", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "read", throws))]
     pub fn read_with_options(
         &self,
         buffer: &[u8],
@@ -26,7 +26,7 @@ impl FileSystemSyncAccessHandle {
 
     /// `FileSystemSyncAccessHandle.write`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "write", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", throws))]
     pub fn write(&self, buffer: &[u8]) -> Result<u64, FileSystemSyncAccessHandleWriteError> {
         let _ = buffer;
         match self.absent {}
@@ -34,7 +34,7 @@ impl FileSystemSyncAccessHandle {
 
     /// `FileSystemSyncAccessHandle.write`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "write", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", throws))]
     pub fn write_with_options(
         &self,
         buffer: &[u8],
@@ -46,7 +46,7 @@ impl FileSystemSyncAccessHandle {
 
     /// `FileSystemSyncAccessHandle.truncate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "truncate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "truncate", throws))]
     pub fn truncate(&self, new_size: u64) -> Result<(), FileSystemSyncAccessHandleTruncateError> {
         let _ = new_size;
         match self.absent {}
@@ -54,21 +54,21 @@ impl FileSystemSyncAccessHandle {
 
     /// `FileSystemSyncAccessHandle.getSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getSize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSize", throws))]
     pub fn get_size(&self) -> Result<u64, InvalidStateError> {
         match self.absent {}
     }
 
     /// `FileSystemSyncAccessHandle.flush`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "flush", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "flush", throws))]
     pub fn flush(&self) -> Result<(), InvalidStateError> {
         match self.absent {}
     }
 
     /// `FileSystemSyncAccessHandle.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
@@ -77,84 +77,84 @@ impl FileSystemSyncAccessHandle {
 impl StorageManager {
     /// `StorageManager.getDirectory`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getDirectory", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDirectory", throws, promise))]
     pub fn get_directory(&self) -> Promised<Result<FileSystemDirectoryHandle, JsError>> {
         match self.absent {}
     }
 }
 
 /// The enumeration `FileSystemHandleKind`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FileSystemHandleKind {
-    #[cfg_attr(rydshift, rydshift::host(value = "file"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "file"))]
     File,
-    #[cfg_attr(rydshift, rydshift::host(value = "directory"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "directory"))]
     Directory,
 }
 
 /// The dictionary `FileSystemCreateWritableOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FileSystemCreateWritableOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "keepExistingData"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "keepExistingData"))]
     pub keep_existing_data: Option<bool>,
 }
 
 /// The dictionary `FileSystemGetFileOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FileSystemGetFileOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "create"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "create"))]
     pub create: Option<bool>,
 }
 
 /// The dictionary `FileSystemGetDirectoryOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FileSystemGetDirectoryOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "create"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "create"))]
     pub create: Option<bool>,
 }
 
 /// The dictionary `FileSystemRemoveOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FileSystemRemoveOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "recursive"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "recursive"))]
     pub recursive: Option<bool>,
 }
 
 /// The dictionary `WriteParams`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct WriteParams {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: WriteCommandType,
-    #[cfg_attr(rydshift, rydshift::host(member = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "size"))]
     pub size: Option<Option<u64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "position"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "position"))]
     pub position: Option<Option<u64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: Option<Option<BufferSourceOrBlobOrString>>,
 }
 
 /// The dictionary `FileSystemReadWriteOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FileSystemReadWriteOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "at"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "at"))]
     pub at: Option<u64>,
 }
 
 /// The enumeration `WriteCommandType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum WriteCommandType {
-    #[cfg_attr(rydshift, rydshift::host(value = "write"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "write"))]
     Write,
-    #[cfg_attr(rydshift, rydshift::host(value = "seek"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "seek"))]
     Seek,
-    #[cfg_attr(rydshift, rydshift::host(value = "truncate"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "truncate"))]
     Truncate,
 }

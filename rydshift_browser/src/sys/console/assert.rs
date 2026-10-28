@@ -5,14 +5,14 @@
 
 /// `console.assert`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.assert"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.assert"))]
 pub fn assert(scope: &Global) {
     match scope.absent {}
 }
 
 /// `console.assert`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.assert"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.assert"))]
 pub fn assert_with_condition(scope: &Global, condition: bool) {
     let _ = condition;
     match scope.absent {}
@@ -20,7 +20,7 @@ pub fn assert_with_condition(scope: &Global, condition: bool) {
 
 /// `console.assert`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.assert", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.assert", variadic))]
 pub fn assert_with_condition_and_data(scope: &Global, condition: bool, data: &[JsValue]) {
     let _ = (condition, data);
     match scope.absent {}
@@ -28,14 +28,14 @@ pub fn assert_with_condition_and_data(scope: &Global, condition: bool, data: &[J
 
 /// `console.clear`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.clear"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.clear"))]
 pub fn clear(scope: &Global) {
     match scope.absent {}
 }
 
 /// `console.debug`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.debug", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.debug", variadic))]
 pub fn debug(scope: &Global, data: &[JsValue]) {
     let _ = data;
     match scope.absent {}
@@ -43,7 +43,7 @@ pub fn debug(scope: &Global, data: &[JsValue]) {
 
 /// `console.error`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.error", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.error", variadic))]
 pub fn error(scope: &Global, data: &[JsValue]) {
     let _ = data;
     match scope.absent {}
@@ -51,7 +51,7 @@ pub fn error(scope: &Global, data: &[JsValue]) {
 
 /// `console.info`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.info", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.info", variadic))]
 pub fn info(scope: &Global, data: &[JsValue]) {
     let _ = data;
     match scope.absent {}
@@ -59,7 +59,7 @@ pub fn info(scope: &Global, data: &[JsValue]) {
 
 /// `console.log`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.log", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.log", variadic))]
 pub fn log(scope: &Global, data: &[JsValue]) {
     let _ = data;
     match scope.absent {}
@@ -67,21 +67,21 @@ pub fn log(scope: &Global, data: &[JsValue]) {
 
 /// `console.table`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.table"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.table"))]
 pub fn table(scope: &Global) {
     match scope.absent {}
 }
 
 /// `console.table`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.table"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.table"))]
 pub fn table_with_tabular_data(scope: &Global, tabular_data: &JsValue) {
     let _ = tabular_data;
     match scope.absent {}
 }
 /// `console.table`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.table"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.table"))]
 pub fn table_with_tabular_data_and_properties(
     scope: &Global,
     tabular_data: &JsValue,
@@ -93,7 +93,7 @@ pub fn table_with_tabular_data_and_properties(
 
 /// `console.trace`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.trace", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.trace", variadic))]
 pub fn trace(scope: &Global, data: &[JsValue]) {
     let _ = data;
     match scope.absent {}
@@ -101,7 +101,7 @@ pub fn trace(scope: &Global, data: &[JsValue]) {
 
 /// `console.warn`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.warn", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.warn", variadic))]
 pub fn warn(scope: &Global, data: &[JsValue]) {
     let _ = data;
     match scope.absent {}
@@ -109,14 +109,14 @@ pub fn warn(scope: &Global, data: &[JsValue]) {
 
 /// `console.dir`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.dir"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.dir"))]
 pub fn dir(scope: &Global) {
     match scope.absent {}
 }
 
 /// `console.dir`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.dir"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.dir"))]
 pub fn dir_with_item(scope: &Global, item: &JsValue) {
     let _ = item;
     match scope.absent {}
@@ -124,7 +124,7 @@ pub fn dir_with_item(scope: &Global, item: &JsValue) {
 
 /// `console.dir`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.dir"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.dir"))]
 pub fn dir_with_item_and_options(scope: &Global, item: &JsValue, options: &JsValue) {
     let _ = (item, options);
     match scope.absent {}
@@ -132,7 +132,7 @@ pub fn dir_with_item_and_options(scope: &Global, item: &JsValue, options: &JsVal
 
 /// `console.dirxml`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.dirxml", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.dirxml", variadic))]
 pub fn dirxml(scope: &Global, data: &[JsValue]) {
     let _ = data;
     match scope.absent {}
@@ -140,14 +140,14 @@ pub fn dirxml(scope: &Global, data: &[JsValue]) {
 
 /// `console.count`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.count"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.count"))]
 pub fn count(scope: &Global) {
     match scope.absent {}
 }
 
 /// `console.count`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.count"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.count"))]
 pub fn count_with_label(scope: &Global, label: &str) {
     let _ = label;
     match scope.absent {}
@@ -155,7 +155,7 @@ pub fn count_with_label(scope: &Global, label: &str) {
 
 /// `console.countReset`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.countReset"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.countReset"))]
 pub fn count_reset(scope: &Global) {
     match scope.absent {}
 }

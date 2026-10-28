@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.requestResize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.requestResize`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestResize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestResize", throws))]
     pub fn request_resize(
         &self,
         feature: crate::features::WindowRequestResize,

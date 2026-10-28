@@ -52,9 +52,10 @@ impl<'ir> Lowering<'ir, '_> {
                 method: TraitMethodId::User(method),
                 ..
             } => self.trait_method_call(*method, call, arguments, span, out),
-            CallItem::Host(_) => self
-                .module
-                .unsupported(Some(span), "an operation of the platform"),
+            CallItem::Host(host) => {
+                self.module.unreached(Some(span), host.platform());
+                None
+            }
         }
     }
 

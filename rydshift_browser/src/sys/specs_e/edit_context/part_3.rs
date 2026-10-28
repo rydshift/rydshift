@@ -6,7 +6,7 @@
 impl TextFormatUpdateEvent {
     /// `new TextFormatUpdateEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.TextFormatUpdateEvent.TextFormatUpdateEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TextFormatUpdateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TextFormatUpdateEvent"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::TextFormatUpdateEvent,
@@ -18,7 +18,7 @@ impl TextFormatUpdateEvent {
 
     /// `new TextFormatUpdateEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.TextFormatUpdateEvent.TextFormatUpdateEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TextFormatUpdateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TextFormatUpdateEvent"))]
     pub fn new_with_options(
         scope: &Window,
         feature: crate::features::TextFormatUpdateEvent,
@@ -31,7 +31,7 @@ impl TextFormatUpdateEvent {
 
     /// `TextFormatUpdateEvent.getTextFormats`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.TextFormatUpdateEvent.getTextFormats`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getTextFormats"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTextFormats"))]
     pub fn get_text_formats(&self) -> Vec<TextFormat> {
         match self.absent {}
     }
@@ -39,7 +39,7 @@ impl TextFormatUpdateEvent {
 
 /// `CharacterBoundsUpdateEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/CharacterBoundsUpdateEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CharacterBoundsUpdateEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CharacterBoundsUpdateEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CharacterBoundsUpdateEvent"))]
 pub struct CharacterBoundsUpdateEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -47,21 +47,21 @@ pub struct CharacterBoundsUpdateEvent {
 impl std::ops::Deref for CharacterBoundsUpdateEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for CharacterBoundsUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CharacterBoundsUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -71,14 +71,14 @@ impl PartialEq for CharacterBoundsUpdateEvent {
 impl Eq for CharacterBoundsUpdateEvent {}
 
 impl Handle for CharacterBoundsUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CharacterBoundsUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CharacterBoundsUpdateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CharacterBoundsUpdateEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -87,7 +87,7 @@ impl Interface for CharacterBoundsUpdateEvent {
 impl CharacterBoundsUpdateEvent {
     /// `new CharacterBoundsUpdateEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CharacterBoundsUpdateEvent.CharacterBoundsUpdateEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CharacterBoundsUpdateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CharacterBoundsUpdateEvent"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::CharacterBoundsUpdateEvent,
@@ -99,7 +99,7 @@ impl CharacterBoundsUpdateEvent {
 
     /// `new CharacterBoundsUpdateEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CharacterBoundsUpdateEvent.CharacterBoundsUpdateEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CharacterBoundsUpdateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CharacterBoundsUpdateEvent"))]
     pub fn new_with_options(
         scope: &Window,
         feature: crate::features::CharacterBoundsUpdateEvent,
@@ -112,14 +112,14 @@ impl CharacterBoundsUpdateEvent {
 
     /// `CharacterBoundsUpdateEvent.rangeStart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CharacterBoundsUpdateEvent.rangeStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rangeStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rangeStart"))]
     pub fn range_start(&self) -> u32 {
         match self.absent {}
     }
 
     /// `CharacterBoundsUpdateEvent.rangeEnd`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CharacterBoundsUpdateEvent.rangeEnd`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rangeEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rangeEnd"))]
     pub fn range_end(&self) -> u32 {
         match self.absent {}
     }
@@ -128,7 +128,7 @@ impl CharacterBoundsUpdateEvent {
 impl HtmlElement {
     /// `HTMLElement.editContext`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLElement.editContext`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "editContext"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "editContext"))]
     pub fn edit_context(
         &self,
         feature: crate::features::HtmlElementEditContext,
@@ -139,7 +139,7 @@ impl HtmlElement {
 
     /// `HTMLElement.editContext`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLElement.editContext`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "editContext"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "editContext"))]
     pub fn set_edit_context(
         &self,
         feature: crate::features::HtmlElementEditContext,
@@ -151,49 +151,49 @@ impl HtmlElement {
 }
 
 /// The dictionary `EditContextInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct EditContextInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "text"))]
     pub text: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "selectionStart"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "selectionStart"))]
     pub selection_start: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "selectionEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "selectionEnd"))]
     pub selection_end: Option<u32>,
 }
 
 /// The dictionary `TextUpdateEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TextUpdateEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "updateRangeStart"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "updateRangeStart"))]
     pub update_range_start: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "updateRangeEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "updateRangeEnd"))]
     pub update_range_end: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "text"))]
     pub text: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "selectionStart"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "selectionStart"))]
     pub selection_start: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "selectionEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "selectionEnd"))]
     pub selection_end: Option<u32>,
 }
 
 /// The dictionary `TextFormatInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TextFormatInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "rangeStart"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rangeStart"))]
     pub range_start: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rangeEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rangeEnd"))]
     pub range_end: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "underlineStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "underlineStyle"))]
     pub underline_style: Option<UnderlineStyle>,
-    #[cfg_attr(rydshift, rydshift::host(member = "underlineThickness"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "underlineThickness"))]
     pub underline_thickness: Option<UnderlineThickness>,
 }

@@ -8,7 +8,7 @@ impl SpeechRecognitionPhrase {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognitionPhrase.SpeechRecognitionPhrase`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "SpeechRecognitionPhrase", throws)
+        rydshift::web(constructor = "SpeechRecognitionPhrase", throws)
     )]
     pub fn new(
         scope: &Window,
@@ -23,7 +23,7 @@ impl SpeechRecognitionPhrase {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognitionPhrase.SpeechRecognitionPhrase`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "SpeechRecognitionPhrase", throws)
+        rydshift::web(constructor = "SpeechRecognitionPhrase", throws)
     )]
     pub fn new_with_boost(
         scope: &Window,
@@ -37,14 +37,14 @@ impl SpeechRecognitionPhrase {
 
     /// `SpeechRecognitionPhrase.phrase`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognitionPhrase.phrase`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "phrase"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "phrase"))]
     pub fn phrase(&self) -> String {
         match self.absent {}
     }
 
     /// `SpeechRecognitionPhrase.boost`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SpeechRecognitionPhrase.boost`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "boost"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "boost"))]
     pub fn boost(&self) -> f32 {
         match self.absent {}
     }
@@ -52,7 +52,7 @@ impl SpeechRecognitionPhrase {
 
 /// `SpeechSynthesis`: [MDN](https://developer.mozilla.org/docs/Web/API/SpeechSynthesis).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SpeechSynthesis"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SpeechSynthesis"))]
 pub struct SpeechSynthesis {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -60,21 +60,21 @@ pub struct SpeechSynthesis {
 impl std::ops::Deref for SpeechSynthesis {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for SpeechSynthesis {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SpeechSynthesis {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -84,14 +84,14 @@ impl PartialEq for SpeechSynthesis {
 impl Eq for SpeechSynthesis {}
 
 impl Handle for SpeechSynthesis {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SpeechSynthesis {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SpeechSynthesis"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SpeechSynthesis"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -100,35 +100,35 @@ impl Interface for SpeechSynthesis {
 impl SpeechSynthesis {
     /// `SpeechSynthesis.pending`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pending"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pending"))]
     pub fn pending(&self) -> bool {
         match self.absent {}
     }
 
     /// `SpeechSynthesis.speaking`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "speaking"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "speaking"))]
     pub fn speaking(&self) -> bool {
         match self.absent {}
     }
 
     /// `SpeechSynthesis.paused`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "paused"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paused"))]
     pub fn paused(&self) -> bool {
         match self.absent {}
     }
 
     /// `SpeechSynthesis.onvoiceschanged`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onvoiceschanged"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onvoiceschanged"))]
     pub fn onvoiceschanged(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SpeechSynthesis.onvoiceschanged`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onvoiceschanged"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onvoiceschanged"))]
     pub fn set_onvoiceschanged(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -136,7 +136,7 @@ impl SpeechSynthesis {
 
     /// `SpeechSynthesis.speak`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "speak"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "speak"))]
     pub fn speak(&self, utterance: &SpeechSynthesisUtterance) {
         let _ = utterance;
         match self.absent {}
@@ -144,28 +144,28 @@ impl SpeechSynthesis {
 
     /// `SpeechSynthesis.cancel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cancel"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancel"))]
     pub fn cancel(&self) {
         match self.absent {}
     }
 
     /// `SpeechSynthesis.pause`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "pause"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pause"))]
     pub fn pause(&self) {
         match self.absent {}
     }
 
     /// `SpeechSynthesis.resume`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "resume"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "resume"))]
     pub fn resume(&self) {
         match self.absent {}
     }
 
     /// `SpeechSynthesis.getVoices`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getVoices"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getVoices"))]
     pub fn get_voices(&self) -> Vec<SpeechSynthesisVoice> {
         match self.absent {}
     }

@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `RTCPeerConnection.getIdentityAssertion`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.RTCPeerConnection.getIdentityAssertion`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcPeerConnectionGetIdentityAssertion {
     _detected: (),
@@ -15,7 +15,7 @@ impl RtcPeerConnectionGetIdentityAssertion {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "RTCPeerConnection.getIdentityAssertion")
+        rydshift::web(detect_member = "RTCPeerConnection.getIdentityAssertion")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl RtcPeerConnectionGetIdentityAssertion {
 
 /// Proof that the scope has `RTCPeerConnection.peerIdentity`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.RTCPeerConnection.peerIdentity`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcPeerConnectionPeerIdentity {
     _detected: (),
@@ -34,7 +34,7 @@ impl RtcPeerConnectionPeerIdentity {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "RTCPeerConnection.peerIdentity")
+        rydshift::web(detect_member = "RTCPeerConnection.peerIdentity")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -43,7 +43,7 @@ impl RtcPeerConnectionPeerIdentity {
 
 /// Proof that the scope has `RTCPeerConnection.idpLoginUrl`.
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.RTCPeerConnection.idpLoginUrl`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcPeerConnectionIdpLoginUrl {
     _detected: (),
@@ -53,7 +53,7 @@ impl RtcPeerConnectionIdpLoginUrl {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "RTCPeerConnection.idpLoginUrl")
+        rydshift::web(detect_member = "RTCPeerConnection.idpLoginUrl")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -62,7 +62,7 @@ impl RtcPeerConnectionIdpLoginUrl {
 
 /// Proof that the scope has `RTCIceCandidate.foundation`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.foundation`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcIceCandidateFoundation {
     _detected: (),
@@ -70,7 +70,7 @@ pub struct RtcIceCandidateFoundation {
 
 impl RtcIceCandidateFoundation {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCIceCandidate.foundation"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCIceCandidate.foundation"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -78,7 +78,7 @@ impl RtcIceCandidateFoundation {
 
 /// Proof that the scope has `RTCIceCandidate.component`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.component`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcIceCandidateComponent {
     _detected: (),
@@ -86,7 +86,7 @@ pub struct RtcIceCandidateComponent {
 
 impl RtcIceCandidateComponent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCIceCandidate.component"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCIceCandidate.component"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -94,7 +94,7 @@ impl RtcIceCandidateComponent {
 
 /// Proof that the scope has `RTCIceCandidate.priority`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.priority`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcIceCandidatePriority {
     _detected: (),
@@ -102,7 +102,7 @@ pub struct RtcIceCandidatePriority {
 
 impl RtcIceCandidatePriority {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCIceCandidate.priority"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCIceCandidate.priority"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -110,7 +110,7 @@ impl RtcIceCandidatePriority {
 
 /// Proof that the scope has `RTCIceCandidate.address`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.address`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcIceCandidateAddress {
     _detected: (),
@@ -118,7 +118,7 @@ pub struct RtcIceCandidateAddress {
 
 impl RtcIceCandidateAddress {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCIceCandidate.address"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCIceCandidate.address"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -126,7 +126,7 @@ impl RtcIceCandidateAddress {
 
 /// Proof that the scope has `RTCIceCandidate.protocol`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.protocol`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcIceCandidateProtocol {
     _detected: (),
@@ -134,7 +134,7 @@ pub struct RtcIceCandidateProtocol {
 
 impl RtcIceCandidateProtocol {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCIceCandidate.protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCIceCandidate.protocol"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -142,7 +142,7 @@ impl RtcIceCandidateProtocol {
 
 /// Proof that the scope has `RTCIceCandidate.port`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.port`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcIceCandidatePort {
     _detected: (),
@@ -150,7 +150,7 @@ pub struct RtcIceCandidatePort {
 
 impl RtcIceCandidatePort {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCIceCandidate.port"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCIceCandidate.port"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -158,7 +158,7 @@ impl RtcIceCandidatePort {
 
 /// Proof that the scope has `RTCIceCandidate.type`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceCandidate.type`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcIceCandidateType {
     _detected: (),
@@ -166,7 +166,7 @@ pub struct RtcIceCandidateType {
 
 impl RtcIceCandidateType {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCIceCandidate.type"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCIceCandidate.type"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

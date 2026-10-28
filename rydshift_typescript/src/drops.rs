@@ -19,10 +19,12 @@ use rydshift_ir::body::{LocalInitialization, Statement as IrStatement, Unsupport
 use rydshift_ir::constructor::TaggedVariant;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::GenericParamKind;
+use rydshift_ir::host::HostType;
+use rydshift_ir::host::web::{WebClass, WebType};
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
-use rydshift_ir::types::{ArrayLength, Captures, HostClass, HostType, Type};
+use rydshift_ir::types::{ArrayLength, Captures, Type};
 
 use super::TsCodegen;
 use super::items::substitutions::substitute_parameters;
@@ -440,13 +442,13 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Projection { .. } => "associated type".to_string(),
             Type::Function { .. } => "fn".to_string(),
             Type::TraitObject(_) => "dyn Trait".to_string(),
-            Type::Host(HostType::Interface(name)) => name.clone(),
-            Type::Host(HostType::Value) => "value".to_string(),
-            Type::Host(HostType::Function) => "function".to_string(),
-            Type::Host(HostType::Runtime { class, .. }) => match class {
-                HostClass::Promise => "promise",
-                HostClass::Worker => "worker",
-                HostClass::WorkerScope => "worker_scope",
+            Type::Host(HostType::Web(WebType::Interface(name))) => name.clone(),
+            Type::Host(HostType::Web(WebType::Value)) => "value".to_string(),
+            Type::Host(HostType::Web(WebType::Function)) => "function".to_string(),
+            Type::Host(HostType::Web(WebType::Runtime { class, .. })) => match class {
+                WebClass::Promise => "promise",
+                WebClass::Worker => "worker",
+                WebClass::WorkerScope => "worker_scope",
             }
             .to_string(),
         }

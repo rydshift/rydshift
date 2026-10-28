@@ -6,7 +6,7 @@
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.ononline`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WorkerGlobalScope.online_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ononline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ononline"))]
     pub fn ononline(&self, feature: crate::features::WorkerGlobalScopeOnonline) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.ononline`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WorkerGlobalScope.online_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ononline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ononline"))]
     pub fn set_ononline(
         &self,
         feature: crate::features::WorkerGlobalScopeOnonline,
@@ -26,14 +26,14 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.onrejectionhandled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onrejectionhandled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onrejectionhandled"))]
     pub fn onrejectionhandled(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.onrejectionhandled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onrejectionhandled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onrejectionhandled"))]
     pub fn set_onrejectionhandled(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -41,14 +41,14 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.onunhandledrejection`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onunhandledrejection"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onunhandledrejection"))]
     pub fn onunhandledrejection(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.onunhandledrejection`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onunhandledrejection"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onunhandledrejection"))]
     pub fn set_onunhandledrejection(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -56,28 +56,28 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.origin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "origin"))]
     pub fn origin(&self) -> String {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.isSecureContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isSecureContext"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isSecureContext"))]
     pub fn is_secure_context(&self) -> bool {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.crossOriginIsolated`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOriginIsolated"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crossOriginIsolated"))]
     pub fn cross_origin_isolated(&self) -> bool {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.reportError`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reportError"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reportError"))]
     pub fn report_error(&self, e: &JsValue) {
         let _ = e;
         match self.absent {}
@@ -87,7 +87,7 @@ impl WorkerGlobalScope {
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.btoa`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "btoa", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "btoa", throws))]
     pub fn btoa(&self, data: &str) -> Result<String, JsError> {
         let _ = data;
         match self.absent {}
@@ -95,7 +95,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.atob`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "atob", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "atob", throws))]
     pub fn atob(&self, data: &str) -> Result<String, InvalidCharacterError> {
         let _ = data;
         match self.absent {}
@@ -103,7 +103,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTimeout", throws))]
     pub fn set_timeout(&self, handler: TimerHandler) -> Result<i32, JsError> {
         let _ = handler;
         match self.absent {}
@@ -111,7 +111,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTimeout", throws))]
     pub fn set_timeout_with_timeout(
         &self,
         handler: TimerHandler,
@@ -123,7 +123,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.setTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTimeout", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTimeout", throws, variadic))]
     pub fn set_timeout_with_timeout_and_arguments(
         &self,
         handler: TimerHandler,
@@ -136,14 +136,14 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.clearTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearTimeout"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearTimeout"))]
     pub fn clear_timeout(&self) {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.clearTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearTimeout"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearTimeout"))]
     pub fn clear_timeout_with_id(&self, id: i32) {
         let _ = id;
         match self.absent {}
@@ -151,7 +151,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setInterval", throws))]
     pub fn set_interval(&self, handler: TimerHandler) -> Result<i32, JsError> {
         let _ = handler;
         match self.absent {}
@@ -159,7 +159,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setInterval", throws))]
     pub fn set_interval_with_timeout(
         &self,
         handler: TimerHandler,
@@ -171,7 +171,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setInterval", throws, variadic))]
     pub fn set_interval_with_timeout_and_arguments(
         &self,
         handler: TimerHandler,

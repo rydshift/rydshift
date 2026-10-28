@@ -5,20 +5,20 @@
 
 /// `Path2D`: [MDN](https://developer.mozilla.org/docs/Web/API/Path2D).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Path2D"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Path2D"))]
 pub struct Path2D {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Path2D {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Path2D {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,21 +28,21 @@ impl PartialEq for Path2D {
 impl Eq for Path2D {}
 
 impl Handle for Path2D {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Path2D {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Path2D"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Path2D"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
 }
 
 /// The arguments of `Path2D::ellipse`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct Path2DEllipseArguments {
     pub x: f64,
     pub y: f64,
@@ -54,7 +54,7 @@ pub struct Path2DEllipseArguments {
 }
 
 /// The arguments of `Path2D::ellipse_with_counterclockwise`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct Path2DEllipseCounterclockwiseArguments {
     pub x: f64,
     pub y: f64,
@@ -69,14 +69,14 @@ pub struct Path2DEllipseCounterclockwiseArguments {
 impl Path2D {
     /// `new Path2D(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Path2D"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Path2D"))]
     pub fn new(scope: &Global) -> Path2D {
         match scope.absent {}
     }
 
     /// `new Path2D(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Path2D"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Path2D"))]
     pub fn new_with_path(scope: &Global, path: Path2DOrString) -> Path2D {
         let _ = path;
         match scope.absent {}
@@ -84,7 +84,7 @@ impl Path2D {
 
     /// `Path2D.addPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addPath"))]
     pub fn add_path(&self, path: &Path2D) {
         let _ = path;
         match self.absent {}
@@ -92,7 +92,7 @@ impl Path2D {
 
     /// `Path2D.addPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addPath"))]
     pub fn add_path_with_transform(&self, path: &Path2D, transform: &DomMatrix2DInit) {
         let _ = (path, transform);
         match self.absent {}
@@ -100,14 +100,14 @@ impl Path2D {
 
     /// `Path2D.closePath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "closePath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "closePath"))]
     pub fn close_path(&self) {
         match self.absent {}
     }
 
     /// `Path2D.moveTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "moveTo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "moveTo"))]
     pub fn move_to(&self, x: f64, y: f64) {
         let _ = (x, y);
         match self.absent {}
@@ -115,7 +115,7 @@ impl Path2D {
 
     /// `Path2D.lineTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "lineTo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "lineTo"))]
     pub fn line_to(&self, x: f64, y: f64) {
         let _ = (x, y);
         match self.absent {}
@@ -123,7 +123,7 @@ impl Path2D {
 
     /// `Path2D.quadraticCurveTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "quadraticCurveTo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "quadraticCurveTo"))]
     pub fn quadratic_curve_to(&self, cpx: f64, cpy: f64, x: f64, y: f64) {
         let _ = (cpx, cpy, x, y);
         match self.absent {}
@@ -131,7 +131,7 @@ impl Path2D {
 
     /// `Path2D.bezierCurveTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "bezierCurveTo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bezierCurveTo"))]
     pub fn bezier_curve_to(
         &self,
         cp_1_x: f64,
@@ -147,7 +147,7 @@ impl Path2D {
 
     /// `Path2D.arcTo`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arcTo", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "arcTo", throws))]
     pub fn arc_to(
         &self,
         x_1: f64,

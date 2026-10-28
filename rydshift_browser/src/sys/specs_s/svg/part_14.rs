@@ -6,14 +6,14 @@
 impl SvgPreserveAspectRatio {
     /// `SVGPreserveAspectRatio.align`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "align"))]
     pub fn align(&self) -> u16 {
         match self.absent {}
     }
 
     /// `SVGPreserveAspectRatio.align`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, value: u16) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl SvgPreserveAspectRatio {
 
     /// `SVGPreserveAspectRatio.meetOrSlice`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "meetOrSlice"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "meetOrSlice"))]
     pub fn meet_or_slice(&self) -> u16 {
         match self.absent {}
     }
 
     /// `SVGPreserveAspectRatio.meetOrSlice`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "meetOrSlice"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "meetOrSlice"))]
     pub fn set_meet_or_slice(&self, value: u16) {
         let _ = value;
         match self.absent {}
@@ -81,20 +81,20 @@ impl SvgPreserveAspectRatio {
 
 /// `SVGAnimatedPreserveAspectRatio`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedPreserveAspectRatio).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedPreserveAspectRatio"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedPreserveAspectRatio"))]
 pub struct SvgAnimatedPreserveAspectRatio {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedPreserveAspectRatio {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedPreserveAspectRatio {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -104,7 +104,7 @@ impl PartialEq for SvgAnimatedPreserveAspectRatio {
 impl Eq for SvgAnimatedPreserveAspectRatio {}
 
 impl Handle for SvgAnimatedPreserveAspectRatio {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -113,7 +113,7 @@ impl Handle for SvgAnimatedPreserveAspectRatio {
 impl Interface for SvgAnimatedPreserveAspectRatio {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "SVGAnimatedPreserveAspectRatio")
+        rydshift::web(instance_of = "SVGAnimatedPreserveAspectRatio")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -123,14 +123,14 @@ impl Interface for SvgAnimatedPreserveAspectRatio {
 impl SvgAnimatedPreserveAspectRatio {
     /// `SVGAnimatedPreserveAspectRatio.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> SvgPreserveAspectRatio {
         match self.absent {}
     }
 
     /// `SVGAnimatedPreserveAspectRatio.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> SvgPreserveAspectRatio {
         match self.absent {}
     }
@@ -138,7 +138,7 @@ impl SvgAnimatedPreserveAspectRatio {
 
 /// `SVGRectElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGRectElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGRectElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGRectElement"))]
 pub struct SvgRectElement {
     pub(in crate::sys) parent: SvgGeometryElement,
 }
@@ -146,21 +146,21 @@ pub struct SvgRectElement {
 impl std::ops::Deref for SvgRectElement {
     type Target = SvgGeometryElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgGeometryElement {
         &self.parent
     }
 }
 
 impl Clone for SvgRectElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgRectElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -170,14 +170,14 @@ impl PartialEq for SvgRectElement {
 impl Eq for SvgRectElement {}
 
 impl Handle for SvgRectElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgRectElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGRectElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGRectElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

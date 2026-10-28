@@ -5,7 +5,7 @@
 
 /// `CSS.vw`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.vw_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.vw"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.vw"))]
 pub fn vw(scope: &Window, feature: crate::features::CssVw, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -13,7 +13,7 @@ pub fn vw(scope: &Window, feature: crate::features::CssVw, value: f64) -> CssUni
 
 /// `CSS.vh`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.vh_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.vh"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.vh"))]
 pub fn vh(scope: &Window, feature: crate::features::CssVh, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -21,7 +21,7 @@ pub fn vh(scope: &Window, feature: crate::features::CssVh, value: f64) -> CssUni
 
 /// `CSS.vi`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.vi_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.vi"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.vi"))]
 pub fn vi(scope: &Window, feature: crate::features::CssVi, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -29,7 +29,7 @@ pub fn vi(scope: &Window, feature: crate::features::CssVi, value: f64) -> CssUni
 
 /// `CSS.vb`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.vb_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.vb"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.vb"))]
 pub fn vb(scope: &Window, feature: crate::features::CssVb, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -37,7 +37,7 @@ pub fn vb(scope: &Window, feature: crate::features::CssVb, value: f64) -> CssUni
 
 /// `CSS.vmin`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.vmin_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.vmin"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.vmin"))]
 pub fn vmin(scope: &Window, feature: crate::features::CssVmin, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -45,7 +45,7 @@ pub fn vmin(scope: &Window, feature: crate::features::CssVmin, value: f64) -> Cs
 
 /// `CSS.vmax`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.vmax_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.vmax"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.vmax"))]
 pub fn vmax(scope: &Window, feature: crate::features::CssVmax, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -53,7 +53,7 @@ pub fn vmax(scope: &Window, feature: crate::features::CssVmax, value: f64) -> Cs
 
 /// `CSS.svw`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.svw_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.svw"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.svw"))]
 pub fn svw(scope: &Window, feature: crate::features::CssSvw, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -61,7 +61,7 @@ pub fn svw(scope: &Window, feature: crate::features::CssSvw, value: f64) -> CssU
 
 /// `CSS.svh`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.svh_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.svh"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.svh"))]
 pub fn svh(scope: &Window, feature: crate::features::CssSvh, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -69,7 +69,7 @@ pub fn svh(scope: &Window, feature: crate::features::CssSvh, value: f64) -> CssU
 
 /// `CSS.svi`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.svi_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.svi"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.svi"))]
 pub fn svi(scope: &Window, feature: crate::features::CssSvi, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -77,14 +77,14 @@ pub fn svi(scope: &Window, feature: crate::features::CssSvi, value: f64) -> CssU
 
 /// `CSS.svb`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.svb_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.svb"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.svb"))]
 pub fn svb(scope: &Window, feature: crate::features::CssSvb, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
 }
 /// `CSS.svmin`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.svmin_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.svmin"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.svmin"))]
 pub fn svmin(scope: &Window, feature: crate::features::CssSvmin, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -92,7 +92,7 @@ pub fn svmin(scope: &Window, feature: crate::features::CssSvmin, value: f64) -> 
 
 /// `CSS.svmax`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.svmax_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.svmax"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.svmax"))]
 pub fn svmax(scope: &Window, feature: crate::features::CssSvmax, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -100,7 +100,7 @@ pub fn svmax(scope: &Window, feature: crate::features::CssSvmax, value: f64) -> 
 
 /// `CSS.lvw`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.lvw_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.lvw"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.lvw"))]
 pub fn lvw(scope: &Window, feature: crate::features::CssLvw, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -108,7 +108,7 @@ pub fn lvw(scope: &Window, feature: crate::features::CssLvw, value: f64) -> CssU
 
 /// `CSS.lvh`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.lvh_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.lvh"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.lvh"))]
 pub fn lvh(scope: &Window, feature: crate::features::CssLvh, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -116,7 +116,7 @@ pub fn lvh(scope: &Window, feature: crate::features::CssLvh, value: f64) -> CssU
 
 /// `CSS.lvi`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.lvi_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.lvi"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.lvi"))]
 pub fn lvi(scope: &Window, feature: crate::features::CssLvi, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -124,7 +124,7 @@ pub fn lvi(scope: &Window, feature: crate::features::CssLvi, value: f64) -> CssU
 
 /// `CSS.lvb`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.lvb_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.lvb"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.lvb"))]
 pub fn lvb(scope: &Window, feature: crate::features::CssLvb, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -132,7 +132,7 @@ pub fn lvb(scope: &Window, feature: crate::features::CssLvb, value: f64) -> CssU
 
 /// `CSS.lvmin`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.lvmin_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.lvmin"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.lvmin"))]
 pub fn lvmin(scope: &Window, feature: crate::features::CssLvmin, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -140,7 +140,7 @@ pub fn lvmin(scope: &Window, feature: crate::features::CssLvmin, value: f64) -> 
 
 /// `CSS.lvmax`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.lvmax_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.lvmax"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.lvmax"))]
 pub fn lvmax(scope: &Window, feature: crate::features::CssLvmax, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -148,7 +148,7 @@ pub fn lvmax(scope: &Window, feature: crate::features::CssLvmax, value: f64) -> 
 
 /// `CSS.dvw`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.dvw_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.dvw"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.dvw"))]
 pub fn dvw(scope: &Window, feature: crate::features::CssDvw, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}
@@ -156,7 +156,7 @@ pub fn dvw(scope: &Window, feature: crate::features::CssDvw, value: f64) -> CssU
 
 /// `CSS.dvh`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSS.dvh_static`).
-#[cfg_attr(rydshift, rydshift::host(namespace = "CSS.dvh"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "CSS.dvh"))]
 pub fn dvh(scope: &Window, feature: crate::features::CssDvh, value: f64) -> CssUnitValue {
     let _ = (feature, value);
     match scope.absent {}

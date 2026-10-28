@@ -6,14 +6,14 @@
 impl XrFrame {
     /// `XRFrame.session`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.session`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "session"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "session"))]
     pub fn session(&self) -> XrSession {
         match self.absent {}
     }
 
     /// `XRFrame.getViewerPose`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.getViewerPose`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getViewerPose", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getViewerPose", throws))]
     pub fn get_viewer_pose(
         &self,
         reference_space: &XrReferenceSpace,
@@ -24,7 +24,7 @@ impl XrFrame {
 
     /// `XRFrame.getPose`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.getPose`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getPose", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPose", throws))]
     pub fn get_pose(
         &self,
         space: &XrSpace,
@@ -37,7 +37,7 @@ impl XrFrame {
 
 /// `XRSpace`: [MDN](https://developer.mozilla.org/docs/Web/API/XRSpace).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSpace`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRSpace"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRSpace"))]
 pub struct XrSpace {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -45,21 +45,21 @@ pub struct XrSpace {
 impl std::ops::Deref for XrSpace {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for XrSpace {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrSpace {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -69,14 +69,14 @@ impl PartialEq for XrSpace {
 impl Eq for XrSpace {}
 
 impl Handle for XrSpace {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrSpace {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRSpace"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -84,7 +84,7 @@ impl Interface for XrSpace {
 
 /// `XRReferenceSpace`: [MDN](https://developer.mozilla.org/docs/Web/API/XRReferenceSpace).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRReferenceSpace`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRReferenceSpace"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRReferenceSpace"))]
 pub struct XrReferenceSpace {
     pub(in crate::sys) parent: XrSpace,
 }
@@ -92,21 +92,21 @@ pub struct XrReferenceSpace {
 impl std::ops::Deref for XrReferenceSpace {
     type Target = XrSpace;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &XrSpace {
         &self.parent
     }
 }
 
 impl Clone for XrReferenceSpace {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrReferenceSpace {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -116,14 +116,14 @@ impl PartialEq for XrReferenceSpace {
 impl Eq for XrReferenceSpace {}
 
 impl Handle for XrReferenceSpace {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrReferenceSpace {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRReferenceSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRReferenceSpace"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -132,7 +132,7 @@ impl Interface for XrReferenceSpace {
 impl XrReferenceSpace {
     /// `XRReferenceSpace.getOffsetReferenceSpace`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRReferenceSpace.getOffsetReferenceSpace`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getOffsetReferenceSpace", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getOffsetReferenceSpace", throws))]
     pub fn get_offset_reference_space(
         &self,
         origin_offset: &XrRigidTransform,
@@ -143,14 +143,14 @@ impl XrReferenceSpace {
 
     /// `XRReferenceSpace.onreset`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRReferenceSpace.reset_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onreset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onreset"))]
     pub fn onreset(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRReferenceSpace.onreset`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRReferenceSpace.reset_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onreset"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onreset"))]
     pub fn set_onreset(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -159,7 +159,7 @@ impl XrReferenceSpace {
 
 /// `XRBoundedReferenceSpace`: [MDN](https://developer.mozilla.org/docs/Web/API/XRBoundedReferenceSpace).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRBoundedReferenceSpace`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRBoundedReferenceSpace"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRBoundedReferenceSpace"))]
 pub struct XrBoundedReferenceSpace {
     pub(in crate::sys) parent: XrReferenceSpace,
 }
@@ -167,21 +167,21 @@ pub struct XrBoundedReferenceSpace {
 impl std::ops::Deref for XrBoundedReferenceSpace {
     type Target = XrReferenceSpace;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &XrReferenceSpace {
         &self.parent
     }
 }
 
 impl Clone for XrBoundedReferenceSpace {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrBoundedReferenceSpace {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -191,14 +191,14 @@ impl PartialEq for XrBoundedReferenceSpace {
 impl Eq for XrBoundedReferenceSpace {}
 
 impl Handle for XrBoundedReferenceSpace {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrBoundedReferenceSpace {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRBoundedReferenceSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRBoundedReferenceSpace"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// What `StorageAccessHandleLocalStorage` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum StorageAccessHandleLocalStorageError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
 }
 
@@ -22,11 +22,11 @@ impl From<StorageAccessHandleLocalStorageError> for crate::Error {
 }
 
 /// What `CaptureControllerGetSupportedZoomLevels` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CaptureControllerGetSupportedZoomLevelsError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
 }
 
@@ -44,11 +44,11 @@ impl From<CaptureControllerGetSupportedZoomLevelsError> for crate::Error {
 }
 
 /// What `ScreenOrientationUnlock` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ScreenOrientationUnlockError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
 }
 
@@ -62,11 +62,11 @@ impl From<ScreenOrientationUnlockError> for crate::Error {
 }
 
 /// What `SelectionCollapse` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum SelectionCollapseError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -80,13 +80,13 @@ impl From<SelectionCollapseError> for crate::Error {
 }
 
 /// What `SelectionExtend` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum SelectionExtendError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -101,11 +101,11 @@ impl From<SelectionExtendError> for crate::Error {
 }
 
 /// What `SelectionSetBaseAndExtent` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum SelectionSetBaseAndExtentError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
 }
 
@@ -119,11 +119,11 @@ impl From<SelectionSetBaseAndExtentError> for crate::Error {
 }
 
 /// What `SerialPortReadable` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum SerialPortReadableError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -137,13 +137,13 @@ impl From<SerialPortReadableError> for crate::Error {
 }
 
 /// What `SerialPortSetSignals` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum SerialPortSetSignalsError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NetworkError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NetworkError"))]
     Network(DomException),
 }
 
@@ -158,11 +158,11 @@ impl From<SerialPortSetSignalsError> for crate::Error {
 }
 
 /// What `ServiceWorkerPostMessage` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ServiceWorkerPostMessageError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataCloneError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataCloneError"))]
     DataClone(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NetworkError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NetworkError"))]
     Network(DomException),
 }
 
@@ -176,11 +176,11 @@ impl From<ServiceWorkerPostMessageError> for crate::Error {
 }
 
 /// What `SpeechRecognitionAvailable` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum SpeechRecognitionAvailableError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
 }
 

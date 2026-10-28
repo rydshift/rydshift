@@ -5,7 +5,7 @@
 
 /// `Node`: [MDN](https://developer.mozilla.org/docs/Web/API/Node).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Node"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Node"))]
 pub struct Node {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct Node {
 impl std::ops::Deref for Node {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for Node {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Node {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for Node {
 impl Eq for Node {}
 
 impl Handle for Node {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Node {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Node"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Node"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,49 +53,49 @@ impl Interface for Node {
 impl Node {
     /// `Node.nodeType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nodeType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nodeType"))]
     pub fn node_type(&self) -> u16 {
         match self.absent {}
     }
 
     /// `Node.nodeName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nodeName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nodeName"))]
     pub fn node_name(&self) -> String {
         match self.absent {}
     }
 
     /// `Node.baseURI`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseURI", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseURI", throws))]
     pub fn base_uri(&self) -> Result<String, JsError> {
         match self.absent {}
     }
 
     /// `Node.isConnected`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isConnected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isConnected"))]
     pub fn is_connected(&self) -> bool {
         match self.absent {}
     }
 
     /// `Node.ownerDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ownerDocument"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ownerDocument"))]
     pub fn owner_document(&self) -> Option<Document> {
         match self.absent {}
     }
 
     /// `Node.getRootNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getRootNode"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getRootNode"))]
     pub fn get_root_node(&self) -> Node {
         match self.absent {}
     }
 
     /// `Node.getRootNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getRootNode"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getRootNode"))]
     pub fn get_root_node_with_options(&self, options: &GetRootNodeOptions) -> Node {
         let _ = options;
         match self.absent {}
@@ -103,21 +103,21 @@ impl Node {
 
     /// `Node.parentNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "parentNode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "parentNode"))]
     pub fn parent_node(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `Node.parentElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "parentElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "parentElement"))]
     pub fn parent_element(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `Node.hasChildNodes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "hasChildNodes"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasChildNodes"))]
     pub fn has_child_nodes(&self) -> bool {
         match self.absent {}
     }
@@ -126,49 +126,49 @@ impl Node {
 impl Node {
     /// `Node.childNodes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "childNodes"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "childNodes"))]
     pub fn child_nodes(&self) -> NodeList {
         match self.absent {}
     }
 
     /// `Node.firstChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "firstChild"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "firstChild"))]
     pub fn first_child(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `Node.lastChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lastChild"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lastChild"))]
     pub fn last_child(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `Node.previousSibling`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "previousSibling"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "previousSibling"))]
     pub fn previous_sibling(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `Node.nextSibling`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nextSibling"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nextSibling"))]
     pub fn next_sibling(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `Node.nodeValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nodeValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nodeValue"))]
     pub fn node_value(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Node.nodeValue`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "nodeValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "nodeValue", throws))]
     pub fn set_node_value(&self, value: Option<&str>) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -176,14 +176,14 @@ impl Node {
 
     /// `Node.textContent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "textContent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "textContent"))]
     pub fn text_content(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Node.textContent`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "textContent"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "textContent"))]
     pub fn set_text_content(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -191,7 +191,7 @@ impl Node {
 
     /// `Node.normalize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "normalize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "normalize", throws))]
     pub fn normalize(&self) -> Result<(), IndexSizeError> {
         match self.absent {}
     }

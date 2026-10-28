@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// The dictionary `ViewTimelineOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct ViewTimelineOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "subject"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "subject"))]
     pub subject: Element,
-    #[cfg_attr(rydshift, rydshift::host(member = "axis"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "axis"))]
     pub axis: Option<ScrollAxis>,
-    #[cfg_attr(rydshift, rydshift::host(member = "inset"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "inset"))]
     pub inset: Option<StringOrValueSequence>,
 }

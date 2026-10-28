@@ -6,7 +6,7 @@
 impl OffscreenCanvasRenderingContext2D {
     /// `OffscreenCanvasRenderingContext2D.isPointInStroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInStroke"))]
     pub fn is_point_in_stroke_with_path_2_d_and_unrestricted_double_and_unrestricted_double(
         &self,
         path: &Path2D,
@@ -19,7 +19,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.fillText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillText"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fillText"))]
     pub fn fill_text(&self, text: &str, x: f64, y: f64) {
         let _ = (text, x, y);
         match self.absent {}
@@ -27,7 +27,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.fillText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillText"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fillText"))]
     pub fn fill_text_with_max_width(&self, text: &str, x: f64, y: f64, max_width: f64) {
         let _ = (text, x, y, max_width);
         match self.absent {}
@@ -35,7 +35,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.strokeText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "strokeText", throws))]
     pub fn stroke_text(&self, text: &str, x: f64, y: f64) -> Result<(), JsError> {
         let _ = (text, x, y);
         match self.absent {}
@@ -43,7 +43,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.strokeText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "strokeText", throws))]
     pub fn stroke_text_with_max_width(
         &self,
         text: &str,
@@ -57,7 +57,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.measureText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "measureText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "measureText", throws))]
     pub fn measure_text(&self, text: &str) -> Result<TextMetrics, JsError> {
         let _ = text;
         match self.absent {}
@@ -65,7 +65,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.drawImage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawImage", throws))]
     pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double(
         &self,
         image: CanvasImageSource,
@@ -78,7 +78,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.drawImage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawImage", throws))]
     pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
         &self,
         image: CanvasImageSource,
@@ -93,7 +93,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.drawImage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawImage", throws))]
     pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
         &self,
         arguments: OffscreenCanvasRenderingContext2DDrawImageArguments,
@@ -104,7 +104,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.createImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageData", throws))]
     pub fn create_image_data_with_long_and_long(
         &self,
         sw: i32,

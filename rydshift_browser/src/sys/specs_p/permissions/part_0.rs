@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.permissions`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "permissions", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "permissions", throws))]
     pub fn permissions(&self) -> Result<Permissions, JsError> {
         match self.absent {}
     }
@@ -15,7 +15,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.permissions`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WorkerNavigator.permissions`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "permissions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "permissions"))]
     pub fn permissions(&self, feature: crate::features::WorkerNavigatorPermissions) -> Permissions {
         let _ = feature;
         match self.absent {}
@@ -24,20 +24,20 @@ impl WorkerNavigator {
 
 /// `Permissions`: [MDN](https://developer.mozilla.org/docs/Web/API/Permissions).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Permissions"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Permissions"))]
 pub struct Permissions {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Permissions {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Permissions {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -47,14 +47,14 @@ impl PartialEq for Permissions {
 impl Eq for Permissions {}
 
 impl Handle for Permissions {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Permissions {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Permissions"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Permissions"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -63,7 +63,7 @@ impl Interface for Permissions {
 impl Permissions {
     /// `Permissions.query`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "query", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "query", throws, promise))]
     pub fn query(&self, permission_desc: &JsValue) -> Promised<Result<PermissionStatus, JsError>> {
         let _ = permission_desc;
         match self.absent {}
@@ -72,7 +72,7 @@ impl Permissions {
 
 /// `PermissionStatus`: [MDN](https://developer.mozilla.org/docs/Web/API/PermissionStatus).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PermissionStatus"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PermissionStatus"))]
 pub struct PermissionStatus {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -80,21 +80,21 @@ pub struct PermissionStatus {
 impl std::ops::Deref for PermissionStatus {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for PermissionStatus {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PermissionStatus {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -104,14 +104,14 @@ impl PartialEq for PermissionStatus {
 impl Eq for PermissionStatus {}
 
 impl Handle for PermissionStatus {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PermissionStatus {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PermissionStatus"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PermissionStatus"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -120,21 +120,21 @@ impl Interface for PermissionStatus {
 impl PermissionStatus {
     /// `PermissionStatus.state`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> PermissionState {
         match self.absent {}
     }
 
     /// `PermissionStatus.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `PermissionStatus.onchange`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.PermissionStatus.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onchange"))]
     pub fn onchange(&self, feature: crate::features::PermissionStatusOnchange) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -142,7 +142,7 @@ impl PermissionStatus {
 
     /// `PermissionStatus.onchange`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.PermissionStatus.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onchange"))]
     pub fn set_onchange(
         &self,
         feature: crate::features::PermissionStatusOnchange,
@@ -154,13 +154,13 @@ impl PermissionStatus {
 }
 
 /// The enumeration `PermissionState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PermissionState {
-    #[cfg_attr(rydshift, rydshift::host(value = "granted"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "granted"))]
     Granted,
-    #[cfg_attr(rydshift, rydshift::host(value = "denied"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "denied"))]
     Denied,
-    #[cfg_attr(rydshift, rydshift::host(value = "prompt"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "prompt"))]
     Prompt,
 }

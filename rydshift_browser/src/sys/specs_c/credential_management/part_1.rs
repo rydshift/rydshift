@@ -6,7 +6,7 @@
 impl PasswordCredential {
     /// `new PasswordCredential(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PasswordCredential.PasswordCredential`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PasswordCredential", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PasswordCredential", throws))]
     pub fn new_with_html_form_element(
         scope: &Window,
         feature: crate::features::PasswordCredential,
@@ -18,7 +18,7 @@ impl PasswordCredential {
 
     /// `new PasswordCredential(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PasswordCredential.PasswordCredential`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PasswordCredential", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PasswordCredential", throws))]
     pub fn new_with_password_credential_data(
         scope: &Window,
         feature: crate::features::PasswordCredential,
@@ -30,7 +30,7 @@ impl PasswordCredential {
 
     /// `PasswordCredential.password`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PasswordCredential.password`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "password"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "password"))]
     pub fn password(&self, feature: crate::features::PasswordCredentialPassword) -> String {
         let _ = feature;
         match self.absent {}
@@ -38,14 +38,14 @@ impl PasswordCredential {
 
     /// `PasswordCredential.name`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PasswordCredential.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `PasswordCredential.iconURL`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PasswordCredential.iconURL`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "iconURL"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "iconURL"))]
     pub fn icon_url(&self) -> String {
         match self.absent {}
     }
@@ -53,7 +53,7 @@ impl PasswordCredential {
 
 /// `FederatedCredential`: [MDN](https://developer.mozilla.org/docs/Web/API/FederatedCredential).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.FederatedCredential`).
-#[cfg_attr(rydshift, rydshift::host(interface = "FederatedCredential"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FederatedCredential"))]
 pub struct FederatedCredential {
     pub(in crate::sys) parent: Credential,
 }
@@ -61,21 +61,21 @@ pub struct FederatedCredential {
 impl std::ops::Deref for FederatedCredential {
     type Target = Credential;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Credential {
         &self.parent
     }
 }
 
 impl Clone for FederatedCredential {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FederatedCredential {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -85,14 +85,14 @@ impl PartialEq for FederatedCredential {
 impl Eq for FederatedCredential {}
 
 impl Handle for FederatedCredential {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FederatedCredential {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FederatedCredential"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FederatedCredential"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -101,7 +101,7 @@ impl Interface for FederatedCredential {
 impl FederatedCredential {
     /// `new FederatedCredential(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FederatedCredential.FederatedCredential`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FederatedCredential", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FederatedCredential", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::FederatedCredential,
@@ -113,28 +113,28 @@ impl FederatedCredential {
 
     /// `FederatedCredential.provider`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FederatedCredential.provider`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "provider"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "provider"))]
     pub fn provider(&self) -> String {
         match self.absent {}
     }
 
     /// `FederatedCredential.protocol`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FederatedCredential.protocol`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "protocol"))]
     pub fn protocol(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `FederatedCredential.name`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FederatedCredential.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `FederatedCredential.iconURL`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FederatedCredential.iconURL`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "iconURL"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "iconURL"))]
     pub fn icon_url(&self) -> String {
         match self.absent {}
     }
@@ -143,50 +143,50 @@ impl FederatedCredential {
 impl Navigator {
     /// `Navigator.credentials`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "credentials"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "credentials"))]
     pub fn credentials(&self) -> CredentialsContainer {
         match self.absent {}
     }
 }
 
 /// The dictionary `CredentialRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CredentialRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "mediation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mediation"))]
     pub mediation: Option<CredentialMediationRequirement>,
-    #[cfg_attr(rydshift, rydshift::host(member = "uiMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "uiMode"))]
     pub ui_mode: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "password"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "password"))]
     pub password: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "federated"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "federated"))]
     pub federated: Option<FederatedCredentialRequestOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "digital"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "digital"))]
     pub digital: Option<DigitalCredentialRequestOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "identity"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "identity"))]
     pub identity: Option<IdentityCredentialRequestOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "otp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "otp"))]
     pub otp: Option<OtpCredentialRequestOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "publicKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "publicKey"))]
     pub public_key: Option<PublicKeyCredentialRequestOptions>,
 }
 
 /// The dictionary `CredentialCreationOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CredentialCreationOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "mediation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mediation"))]
     pub mediation: Option<CredentialMediationRequirement>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
-    #[cfg_attr(rydshift, rydshift::host(member = "password"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "password"))]
     pub password: Option<PasswordCredentialInit>,
-    #[cfg_attr(rydshift, rydshift::host(member = "federated"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "federated"))]
     pub federated: Option<FederatedCredentialInit>,
-    #[cfg_attr(rydshift, rydshift::host(member = "digital"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "digital"))]
     pub digital: Option<DigitalCredentialCreationOptions>,
-    #[cfg_attr(rydshift, rydshift::host(member = "publicKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "publicKey"))]
     pub public_key: Option<PublicKeyCredentialCreationOptions>,
 }

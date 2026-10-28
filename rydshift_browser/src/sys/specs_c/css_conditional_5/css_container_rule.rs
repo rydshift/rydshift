@@ -5,7 +5,7 @@
 
 /// `CSSContainerRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSContainerRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSContainerRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSContainerRule"))]
 pub struct CssContainerRule {
     pub(in crate::sys) parent: CssConditionRule,
 }
@@ -13,21 +13,21 @@ pub struct CssContainerRule {
 impl std::ops::Deref for CssContainerRule {
     type Target = CssConditionRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssConditionRule {
         &self.parent
     }
 }
 
 impl Clone for CssContainerRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssContainerRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssContainerRule {
 impl Eq for CssContainerRule {}
 
 impl Handle for CssContainerRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssContainerRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSContainerRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSContainerRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for CssContainerRule {
 impl CssContainerRule {
     /// `CSSContainerRule.containerName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "containerName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "containerName"))]
     pub fn container_name(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSContainerRule.containerQuery`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "containerQuery"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "containerQuery"))]
     pub fn container_query(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSContainerRule.conditions`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CSSContainerRule.conditions`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "conditions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "conditions"))]
     pub fn conditions(
         &self,
         feature: crate::features::CssContainerRuleConditions,
@@ -78,11 +78,11 @@ impl CssContainerRule {
 }
 
 /// The dictionary `CSSContainerCondition`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct CssContainerCondition {
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "query"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "query"))]
     pub query: String,
 }

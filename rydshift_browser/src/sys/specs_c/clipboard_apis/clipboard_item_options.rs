@@ -4,30 +4,30 @@
 // again; never edit it.
 
 /// The dictionary `ClipboardItemOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ClipboardItemOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "presentationStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "presentationStyle"))]
     pub presentation_style: Option<PresentationStyle>,
 }
 
 /// The enumeration `PresentationStyle`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PresentationStyle {
-    #[cfg_attr(rydshift, rydshift::host(value = "unspecified"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unspecified"))]
     Unspecified,
-    #[cfg_attr(rydshift, rydshift::host(value = "inline"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "inline"))]
     Inline,
-    #[cfg_attr(rydshift, rydshift::host(value = "attachment"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "attachment"))]
     Attachment,
 }
 
 /// The dictionary `ClipboardUnsanitizedFormats`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ClipboardUnsanitizedFormats {
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "unsanitized"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unsanitized"))]
     pub unsanitized: Option<Vec<String>>,
 }

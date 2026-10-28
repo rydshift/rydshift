@@ -6,7 +6,7 @@
 impl SvgElement {
     /// `SVGElement.onauxclick`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onauxclick"))]
     pub fn onauxclick(&self, feature: crate::features::SvgElementOnauxclick) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl SvgElement {
 
     /// `SVGElement.onauxclick`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onauxclick"))]
     pub fn set_onauxclick(
         &self,
         feature: crate::features::SvgElementOnauxclick,
@@ -26,14 +26,14 @@ impl SvgElement {
 
     /// `SVGElement.onbeforeinput`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeinput"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeinput"))]
     pub fn onbeforeinput(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onbeforeinput`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeinput"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeinput"))]
     pub fn set_onbeforeinput(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -41,7 +41,7 @@ impl SvgElement {
 
     /// `SVGElement.onbeforematch`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforematch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforematch"))]
     pub fn onbeforematch(&self, feature: crate::features::SvgElementOnbeforematch) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -49,7 +49,7 @@ impl SvgElement {
 
     /// `SVGElement.onbeforematch`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforematch"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforematch"))]
     pub fn set_onbeforematch(
         &self,
         feature: crate::features::SvgElementOnbeforematch,
@@ -61,14 +61,14 @@ impl SvgElement {
 
     /// `SVGElement.onblur`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onblur"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onblur"))]
     pub fn onblur(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onblur`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onblur"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onblur"))]
     pub fn set_onblur(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -76,14 +76,14 @@ impl SvgElement {
 
     /// `SVGElement.onclick`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclick"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onclick"))]
     pub fn onclick(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onclick`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclick"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onclick"))]
     pub fn set_onclick(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -93,7 +93,7 @@ impl SvgElement {
 impl SvgElement {
     /// `SVGElement.oncontextmenu`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextmenu"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncontextmenu"))]
     pub fn oncontextmenu(&self, feature: crate::features::SvgElementOncontextmenu) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -101,7 +101,7 @@ impl SvgElement {
 
     /// `SVGElement.oncontextmenu`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextmenu"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncontextmenu"))]
     pub fn set_oncontextmenu(
         &self,
         feature: crate::features::SvgElementOncontextmenu,
@@ -113,14 +113,14 @@ impl SvgElement {
 
     /// `SVGElement.oncopy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncopy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncopy"))]
     pub fn oncopy(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.oncopy`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncopy"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncopy"))]
     pub fn set_oncopy(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -128,14 +128,14 @@ impl SvgElement {
 
     /// `SVGElement.oncut`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncut"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncut"))]
     pub fn oncut(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.oncut`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncut"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncut"))]
     pub fn set_oncut(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -143,14 +143,14 @@ impl SvgElement {
 
     /// `SVGElement.ondblclick`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondblclick"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondblclick"))]
     pub fn ondblclick(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.ondblclick`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondblclick"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondblclick"))]
     pub fn set_ondblclick(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -158,14 +158,14 @@ impl SvgElement {
 
     /// `SVGElement.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

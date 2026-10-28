@@ -5,20 +5,20 @@
 
 /// `ReportingObserver`: [MDN](https://developer.mozilla.org/docs/Web/API/ReportingObserver).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReportingObserver`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ReportingObserver"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ReportingObserver"))]
 pub struct ReportingObserver {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ReportingObserver {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ReportingObserver {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for ReportingObserver {
 impl Eq for ReportingObserver {}
 
 impl Handle for ReportingObserver {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ReportingObserver {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ReportingObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ReportingObserver"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for ReportingObserver {
 impl ReportingObserver {
     /// `new ReportingObserver(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReportingObserver.ReportingObserver`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ReportingObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ReportingObserver"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::ReportingObserver,
@@ -56,7 +56,7 @@ impl ReportingObserver {
 
     /// `new ReportingObserver(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReportingObserver.ReportingObserver`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ReportingObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ReportingObserver"))]
     pub fn new_with_options(
         scope: &Global,
         feature: crate::features::ReportingObserver,
@@ -69,49 +69,49 @@ impl ReportingObserver {
 
     /// `ReportingObserver.observe`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReportingObserver.observe`).
-    #[cfg_attr(rydshift, rydshift::host(method = "observe"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe"))]
     pub fn observe(&self) {
         match self.absent {}
     }
 
     /// `ReportingObserver.disconnect`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReportingObserver.disconnect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "disconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "disconnect"))]
     pub fn disconnect(&self) {
         match self.absent {}
     }
 
     /// `ReportingObserver.takeRecords`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReportingObserver.takeRecords`).
-    #[cfg_attr(rydshift, rydshift::host(method = "takeRecords"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "takeRecords"))]
     pub fn take_records(&self) -> Vec<Report> {
         match self.absent {}
     }
 }
 
 /// The dictionary `ReportingObserverOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ReportingObserverOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "types"))]
     pub types: Option<Vec<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "buffered"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "buffered"))]
     pub buffered: Option<bool>,
 }
 
 /// The dictionary `Report`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct Report {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "url"))]
     pub url: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "body"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "body"))]
     pub body: Option<Option<ReportBody>>,
 }
 
 /// The dictionary `ReportBody`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ReportBody {}

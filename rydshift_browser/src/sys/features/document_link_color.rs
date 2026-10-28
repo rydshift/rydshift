@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Document.linkColor`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.linkColor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentLinkColor {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct DocumentLinkColor {
 
 impl DocumentLinkColor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.linkColor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.linkColor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl DocumentLinkColor {
 
 /// Proof that the scope has `Document.vlinkColor`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.vlinkColor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentVlinkColor {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct DocumentVlinkColor {
 
 impl DocumentVlinkColor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.vlinkColor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.vlinkColor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl DocumentVlinkColor {
 
 /// Proof that the scope has `Document.alinkColor`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.alinkColor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentAlinkColor {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct DocumentAlinkColor {
 
 impl DocumentAlinkColor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.alinkColor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.alinkColor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl DocumentAlinkColor {
 
 /// Proof that the scope has `Document.bgColor`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.bgColor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentBgColor {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct DocumentBgColor {
 
 impl DocumentBgColor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.bgColor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.bgColor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl DocumentBgColor {
 
 /// Proof that the scope has `Document.anchors`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.anchors`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentAnchors {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct DocumentAnchors {
 
 impl DocumentAnchors {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.anchors"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.anchors"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl DocumentAnchors {
 
 /// Proof that the scope has `Document.applets`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.applets`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentApplets {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct DocumentApplets {
 
 impl DocumentApplets {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.applets"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.applets"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl DocumentApplets {
 
 /// Proof that the scope has `Document.clear`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.clear`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentClear {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct DocumentClear {
 
 impl DocumentClear {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.clear"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.clear"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl DocumentClear {
 
 /// Proof that the scope has `Document.captureEvents`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.captureEvents`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentCaptureEvents {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct DocumentCaptureEvents {
 
 impl DocumentCaptureEvents {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.captureEvents"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.captureEvents"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl DocumentCaptureEvents {
 
 /// Proof that the scope has `Document.releaseEvents`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.releaseEvents`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentReleaseEvents {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct DocumentReleaseEvents {
 
 impl DocumentReleaseEvents {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.releaseEvents"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.releaseEvents"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl DocumentReleaseEvents {
 
 /// Proof that the scope has `Document.all`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.all`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentAll {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct DocumentAll {
 
 impl DocumentAll {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.all"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.all"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

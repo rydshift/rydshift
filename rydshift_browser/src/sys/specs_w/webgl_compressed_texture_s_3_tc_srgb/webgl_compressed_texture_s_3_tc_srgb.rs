@@ -7,21 +7,21 @@
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WEBGL_compressed_texture_s3tc_srgb`).
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "WEBGL_compressed_texture_s3tc_srgb")
+    rydshift::web(interface = "WEBGL_compressed_texture_s3tc_srgb")
 )]
 pub struct WebglCompressedTextureS3TcSrgb {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglCompressedTextureS3TcSrgb {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglCompressedTextureS3TcSrgb {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -31,7 +31,7 @@ impl PartialEq for WebglCompressedTextureS3TcSrgb {
 impl Eq for WebglCompressedTextureS3TcSrgb {}
 
 impl Handle for WebglCompressedTextureS3TcSrgb {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

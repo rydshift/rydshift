@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.setAppBadge`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Navigator.setAppBadge`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setAppBadge", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setAppBadge", throws, promise))]
     pub fn set_app_badge(
         &self,
         feature: crate::features::NavigatorSetAppBadge,
@@ -17,7 +17,7 @@ impl Navigator {
 
     /// `Navigator.setAppBadge`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Navigator.setAppBadge`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setAppBadge", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setAppBadge", throws, promise))]
     pub fn set_app_badge_with_contents(
         &self,
         feature: crate::features::NavigatorSetAppBadge,
@@ -29,7 +29,7 @@ impl Navigator {
 
     /// `Navigator.clearAppBadge`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Navigator.clearAppBadge`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clearAppBadge", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearAppBadge", throws, promise))]
     pub fn clear_app_badge(
         &self,
         feature: crate::features::NavigatorClearAppBadge,

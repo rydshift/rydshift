@@ -4,27 +4,27 @@
 // again; never edit it.
 
 /// The dictionary `XRRayDirectionInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct XrRayDirectionInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "x"))]
     pub x: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "y"))]
     pub y: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "z"))]
     pub z: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "w"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "w"))]
     pub w: Option<f64>,
 }
 
 /// The enumeration `XRHitTestTrackableType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum XrHitTestTrackableType {
-    #[cfg_attr(rydshift, rydshift::host(value = "point"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "point"))]
     Point,
-    #[cfg_attr(rydshift, rydshift::host(value = "plane"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "plane"))]
     Plane,
-    #[cfg_attr(rydshift, rydshift::host(value = "mesh"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "mesh"))]
     Mesh,
 }

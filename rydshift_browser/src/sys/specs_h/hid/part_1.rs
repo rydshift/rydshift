@@ -6,14 +6,14 @@
 impl HidDevice {
     /// `HIDDevice.oninputreport`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.inputreport_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oninputreport"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oninputreport"))]
     pub fn oninputreport(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HIDDevice.oninputreport`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.inputreport_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oninputreport"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oninputreport"))]
     pub fn set_oninputreport(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,56 +21,56 @@ impl HidDevice {
 
     /// `HIDDevice.opened`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.opened`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "opened"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "opened"))]
     pub fn opened(&self) -> bool {
         match self.absent {}
     }
 
     /// `HIDDevice.vendorId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.vendorId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vendorId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vendorId"))]
     pub fn vendor_id(&self) -> u16 {
         match self.absent {}
     }
 
     /// `HIDDevice.productId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.productId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "productId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "productId"))]
     pub fn product_id(&self) -> u16 {
         match self.absent {}
     }
 
     /// `HIDDevice.productName`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.productName`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "productName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "productName"))]
     pub fn product_name(&self) -> String {
         match self.absent {}
     }
 
     /// `HIDDevice.collections`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.collections`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "collections"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "collections"))]
     pub fn collections(&self) -> Vec<HidCollectionInfo> {
         match self.absent {}
     }
 
     /// `HIDDevice.open`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.open`).
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws, promise))]
     pub fn open(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `HIDDevice.close`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws, promise))]
     pub fn close(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `HIDDevice.forget`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.forget`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forget", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "forget", throws, promise))]
     pub fn forget(
         &self,
         feature: crate::features::HidDeviceForget,
@@ -83,7 +83,7 @@ impl HidDevice {
 impl HidDevice {
     /// `HIDDevice.sendReport`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.sendReport`).
-    #[cfg_attr(rydshift, rydshift::host(method = "sendReport", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "sendReport", throws, promise))]
     pub fn send_report(&self, report_id: u8, data: &[u8]) -> Promised<Result<(), JsError>> {
         let _ = (report_id, data);
         match self.absent {}
@@ -91,10 +91,7 @@ impl HidDevice {
 
     /// `HIDDevice.sendFeatureReport`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.sendFeatureReport`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "sendFeatureReport", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "sendFeatureReport", throws, promise))]
     pub fn send_feature_report(&self, report_id: u8, data: &[u8]) -> Promised<Result<(), JsError>> {
         let _ = (report_id, data);
         match self.absent {}
@@ -104,7 +101,7 @@ impl HidDevice {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.receiveFeatureReport`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "receiveFeatureReport", throws, promise)
+        rydshift::web(method = "receiveFeatureReport", throws, promise)
     )]
     pub fn receive_feature_report(&self, report_id: u8) -> Promised<Result<Vec<u8>, JsError>> {
         let _ = report_id;
@@ -114,7 +111,7 @@ impl HidDevice {
 
 /// `HIDConnectionEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/HIDConnectionEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDConnectionEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HIDConnectionEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HIDConnectionEvent"))]
 pub struct HidConnectionEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -122,21 +119,21 @@ pub struct HidConnectionEvent {
 impl std::ops::Deref for HidConnectionEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for HidConnectionEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HidConnectionEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -146,14 +143,14 @@ impl PartialEq for HidConnectionEvent {
 impl Eq for HidConnectionEvent {}
 
 impl Handle for HidConnectionEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HidConnectionEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HIDConnectionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HIDConnectionEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -162,7 +159,7 @@ impl Interface for HidConnectionEvent {
 impl HidConnectionEvent {
     /// `new HIDConnectionEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDConnectionEvent.HIDConnectionEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "HIDConnectionEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "HIDConnectionEvent", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::HidConnectionEvent,
@@ -175,7 +172,7 @@ impl HidConnectionEvent {
 
     /// `HIDConnectionEvent.device`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDConnectionEvent.device`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "device"))]
     pub fn device(&self) -> HidDevice {
         match self.absent {}
     }

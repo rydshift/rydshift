@@ -6,7 +6,7 @@
 impl TransitionEvent {
     /// `TransitionEvent.animation`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TransitionEvent.animation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "animation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animation"))]
     pub fn animation(
         &self,
         feature: crate::features::TransitionEventAnimation,
@@ -18,7 +18,7 @@ impl TransitionEvent {
 
 /// `CSSStartingStyleRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSStartingStyleRule).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStartingStyleRule`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSStartingStyleRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSStartingStyleRule"))]
 pub struct CssStartingStyleRule {
     pub(in crate::sys) parent: CssGroupingRule,
 }
@@ -26,21 +26,21 @@ pub struct CssStartingStyleRule {
 impl std::ops::Deref for CssStartingStyleRule {
     type Target = CssGroupingRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssGroupingRule {
         &self.parent
     }
 }
 
 impl Clone for CssStartingStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssStartingStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -50,14 +50,14 @@ impl PartialEq for CssStartingStyleRule {
 impl Eq for CssStartingStyleRule {}
 
 impl Handle for CssStartingStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssStartingStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSStartingStyleRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSStartingStyleRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -65,7 +65,7 @@ impl Interface for CssStartingStyleRule {
 
 /// `CSSTransition`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSTransition).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSTransition"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSTransition"))]
 pub struct CssTransition {
     pub(in crate::sys) parent: Animation,
 }
@@ -73,21 +73,21 @@ pub struct CssTransition {
 impl std::ops::Deref for CssTransition {
     type Target = Animation;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Animation {
         &self.parent
     }
 }
 
 impl Clone for CssTransition {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssTransition {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -97,14 +97,14 @@ impl PartialEq for CssTransition {
 impl Eq for CssTransition {}
 
 impl Handle for CssTransition {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssTransition {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSTransition"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -113,7 +113,7 @@ impl Interface for CssTransition {
 impl CssTransition {
     /// `CSSTransition.transitionProperty`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "transitionProperty"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "transitionProperty"))]
     pub fn transition_property(&self) -> String {
         match self.absent {}
     }

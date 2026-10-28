@@ -5,7 +5,7 @@
 
 /// `ExtendableCookieChangeEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/ExtendableCookieChangeEvent).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ExtendableCookieChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ExtendableCookieChangeEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ExtendableCookieChangeEvent"))]
 pub struct ExtendableCookieChangeEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -13,21 +13,21 @@ pub struct ExtendableCookieChangeEvent {
 impl std::ops::Deref for ExtendableCookieChangeEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for ExtendableCookieChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtendableCookieChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for ExtendableCookieChangeEvent {
 impl Eq for ExtendableCookieChangeEvent {}
 
 impl Handle for ExtendableCookieChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ExtendableCookieChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ExtendableCookieChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ExtendableCookieChangeEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -55,7 +55,7 @@ impl ExtendableCookieChangeEvent {
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ExtendableCookieChangeEvent.ExtendableCookieChangeEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "ExtendableCookieChangeEvent", throws)
+        rydshift::web(constructor = "ExtendableCookieChangeEvent", throws)
     )]
     pub fn new(
         scope: &WorkerGlobalScope,
@@ -70,7 +70,7 @@ impl ExtendableCookieChangeEvent {
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ExtendableCookieChangeEvent.ExtendableCookieChangeEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "ExtendableCookieChangeEvent", throws)
+        rydshift::web(constructor = "ExtendableCookieChangeEvent", throws)
     )]
     pub fn new_with_event_init_dict(
         scope: &WorkerGlobalScope,
@@ -84,14 +84,14 @@ impl ExtendableCookieChangeEvent {
 
     /// `ExtendableCookieChangeEvent.changed`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ExtendableCookieChangeEvent.changed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "changed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "changed"))]
     pub fn changed(&self) -> Vec<CookieListItem> {
         match self.absent {}
     }
 
     /// `ExtendableCookieChangeEvent.deleted`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ExtendableCookieChangeEvent.deleted`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "deleted"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "deleted"))]
     pub fn deleted(&self) -> Vec<CookieListItem> {
         match self.absent {}
     }
@@ -100,7 +100,7 @@ impl ExtendableCookieChangeEvent {
 impl Window {
     /// `Window.cookieStore`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.cookieStore`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cookieStore"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cookieStore"))]
     pub fn cookie_store(&self, feature: crate::features::WindowCookieStore) -> CookieStore {
         let _ = feature;
         match self.absent {}
@@ -110,7 +110,7 @@ impl Window {
 impl ServiceWorkerRegistration {
     /// `ServiceWorkerRegistration.cookies`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.cookies`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cookies"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cookies"))]
     pub fn cookies(
         &self,
         feature: crate::features::ServiceWorkerRegistrationCookies,
@@ -123,7 +123,7 @@ impl ServiceWorkerRegistration {
 impl ServiceWorkerGlobalScope {
     /// `ServiceWorkerGlobalScope.cookieStore`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.cookieStore`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cookieStore"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cookieStore"))]
     pub fn cookie_store(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeCookieStore,
@@ -134,7 +134,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.oncookiechange`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.cookiechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncookiechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncookiechange"))]
     pub fn oncookiechange(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOncookiechange,
@@ -145,7 +145,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.oncookiechange`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.cookiechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncookiechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncookiechange"))]
     pub fn set_oncookiechange(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOncookiechange,
@@ -157,21 +157,21 @@ impl ServiceWorkerGlobalScope {
 }
 
 /// The dictionary `CookieListItem`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CookieListItem {
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "value"))]
     pub value: Option<String>,
 }
 
 /// The dictionary `CookieStoreGetOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CookieStoreGetOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "url"))]
     pub url: Option<String>,
 }

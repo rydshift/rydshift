@@ -6,7 +6,7 @@
 impl UsbConfiguration {
     /// `new USBConfiguration(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBConfiguration.USBConfiguration`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "USBConfiguration", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "USBConfiguration", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::UsbConfiguration,
@@ -19,21 +19,21 @@ impl UsbConfiguration {
 
     /// `USBConfiguration.configurationValue`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBConfiguration.configurationValue`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "configurationValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "configurationValue"))]
     pub fn configuration_value(&self) -> u8 {
         match self.absent {}
     }
 
     /// `USBConfiguration.configurationName`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBConfiguration.configurationName`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "configurationName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "configurationName"))]
     pub fn configuration_name(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `USBConfiguration.interfaces`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBConfiguration.interfaces`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interfaces"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interfaces"))]
     pub fn interfaces(&self) -> Vec<UsbInterface> {
         match self.absent {}
     }
@@ -41,20 +41,20 @@ impl UsbConfiguration {
 
 /// `USBInterface`: [MDN](https://developer.mozilla.org/docs/Web/API/USBInterface).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USBInterface`).
-#[cfg_attr(rydshift, rydshift::host(interface = "USBInterface"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "USBInterface"))]
 pub struct UsbInterface {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UsbInterface {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UsbInterface {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -64,14 +64,14 @@ impl PartialEq for UsbInterface {
 impl Eq for UsbInterface {}
 
 impl Handle for UsbInterface {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UsbInterface {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "USBInterface"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "USBInterface"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -80,7 +80,7 @@ impl Interface for UsbInterface {
 impl UsbInterface {
     /// `new USBInterface(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBInterface.USBInterface`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "USBInterface", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "USBInterface", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::UsbInterface,
@@ -93,28 +93,28 @@ impl UsbInterface {
 
     /// `USBInterface.interfaceNumber`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBInterface.interfaceNumber`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interfaceNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interfaceNumber"))]
     pub fn interface_number(&self) -> u8 {
         match self.absent {}
     }
 
     /// `USBInterface.alternate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBInterface.alternate`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "alternate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "alternate"))]
     pub fn alternate(&self) -> UsbAlternateInterface {
         match self.absent {}
     }
 
     /// `USBInterface.alternates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBInterface.alternates`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "alternates"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "alternates"))]
     pub fn alternates(&self) -> Vec<UsbAlternateInterface> {
         match self.absent {}
     }
 
     /// `USBInterface.claimed`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBInterface.claimed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "claimed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "claimed"))]
     pub fn claimed(&self) -> bool {
         match self.absent {}
     }
@@ -122,20 +122,20 @@ impl UsbInterface {
 
 /// `USBAlternateInterface`: [MDN](https://developer.mozilla.org/docs/Web/API/USBAlternateInterface).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USBAlternateInterface`).
-#[cfg_attr(rydshift, rydshift::host(interface = "USBAlternateInterface"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "USBAlternateInterface"))]
 pub struct UsbAlternateInterface {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UsbAlternateInterface {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UsbAlternateInterface {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -145,14 +145,14 @@ impl PartialEq for UsbAlternateInterface {
 impl Eq for UsbAlternateInterface {}
 
 impl Handle for UsbAlternateInterface {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UsbAlternateInterface {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "USBAlternateInterface"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "USBAlternateInterface"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

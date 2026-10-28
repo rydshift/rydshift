@@ -5,7 +5,7 @@
 
 /// `ProcessingInstruction`: [MDN](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ProcessingInstruction"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ProcessingInstruction"))]
 pub struct ProcessingInstruction {
     pub(in crate::sys) parent: CharacterData,
 }
@@ -13,21 +13,21 @@ pub struct ProcessingInstruction {
 impl std::ops::Deref for ProcessingInstruction {
     type Target = CharacterData;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CharacterData {
         &self.parent
     }
 }
 
 impl Clone for ProcessingInstruction {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ProcessingInstruction {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for ProcessingInstruction {
 impl Eq for ProcessingInstruction {}
 
 impl Handle for ProcessingInstruction {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ProcessingInstruction {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ProcessingInstruction"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ProcessingInstruction"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for ProcessingInstruction {
 impl ProcessingInstruction {
     /// `ProcessingInstruction.target`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self) -> String {
         match self.absent {}
     }
 
     /// `ProcessingInstruction.hasAttributes`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ProcessingInstruction.hasAttributes`).
-    #[cfg_attr(rydshift, rydshift::host(method = "hasAttributes"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasAttributes"))]
     pub fn has_attributes(
         &self,
         feature: crate::features::ProcessingInstructionHasAttributes,
@@ -71,7 +71,7 @@ impl ProcessingInstruction {
 
     /// `ProcessingInstruction.getAttributeNames`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ProcessingInstruction.getAttributeNames`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttributeNames"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttributeNames"))]
     pub fn get_attribute_names(
         &self,
         feature: crate::features::ProcessingInstructionGetAttributeNames,
@@ -82,7 +82,7 @@ impl ProcessingInstruction {
 
     /// `ProcessingInstruction.getAttribute`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ProcessingInstruction.getAttribute`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttribute"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttribute"))]
     pub fn get_attribute(
         &self,
         feature: crate::features::ProcessingInstructionGetAttribute,
@@ -94,7 +94,7 @@ impl ProcessingInstruction {
 
     /// `ProcessingInstruction.setAttribute`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ProcessingInstruction.setAttribute`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setAttribute", throws))]
     pub fn set_attribute(
         &self,
         feature: crate::features::ProcessingInstructionSetAttribute,
@@ -107,7 +107,7 @@ impl ProcessingInstruction {
 
     /// `ProcessingInstruction.removeAttribute`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ProcessingInstruction.removeAttribute`).
-    #[cfg_attr(rydshift, rydshift::host(method = "removeAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeAttribute", throws))]
     pub fn remove_attribute(
         &self,
         feature: crate::features::ProcessingInstructionRemoveAttribute,
@@ -119,7 +119,7 @@ impl ProcessingInstruction {
 
     /// `ProcessingInstruction.toggleAttribute`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ProcessingInstruction.toggleAttribute`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toggleAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toggleAttribute", throws))]
     pub fn toggle_attribute(
         &self,
         feature: crate::features::ProcessingInstructionToggleAttribute,
@@ -131,7 +131,7 @@ impl ProcessingInstruction {
 
     /// `ProcessingInstruction.toggleAttribute`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ProcessingInstruction.toggleAttribute`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toggleAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toggleAttribute", throws))]
     pub fn toggle_attribute_with_force(
         &self,
         feature: crate::features::ProcessingInstructionToggleAttribute,
@@ -144,7 +144,7 @@ impl ProcessingInstruction {
 
     /// `ProcessingInstruction.hasAttribute`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ProcessingInstruction.hasAttribute`).
-    #[cfg_attr(rydshift, rydshift::host(method = "hasAttribute"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasAttribute"))]
     pub fn has_attribute(
         &self,
         feature: crate::features::ProcessingInstructionHasAttribute,
@@ -157,7 +157,7 @@ impl ProcessingInstruction {
 
 /// `Comment`: [MDN](https://developer.mozilla.org/docs/Web/API/Comment).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Comment"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Comment"))]
 pub struct Comment {
     pub(in crate::sys) parent: CharacterData,
 }
@@ -165,21 +165,21 @@ pub struct Comment {
 impl std::ops::Deref for Comment {
     type Target = CharacterData;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CharacterData {
         &self.parent
     }
 }
 
 impl Clone for Comment {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Comment {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -189,14 +189,14 @@ impl PartialEq for Comment {
 impl Eq for Comment {}
 
 impl Handle for Comment {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Comment {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Comment"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Comment"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

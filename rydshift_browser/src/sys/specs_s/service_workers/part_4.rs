@@ -6,35 +6,35 @@
 impl Client {
     /// `Client.url`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }
 
     /// `Client.frameType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "frameType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "frameType"))]
     pub fn frame_type(&self) -> FrameType {
         match self.absent {}
     }
 
     /// `Client.id`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `Client.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> ClientType {
         match self.absent {}
     }
 
     /// `Client.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_object_sequence(
         &self,
         message: &JsValue,
@@ -46,7 +46,7 @@ impl Client {
 
     /// `Client.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any(&self, message: &JsValue) -> Result<(), DataCloneError> {
         let _ = message;
         match self.absent {}
@@ -54,7 +54,7 @@ impl Client {
 
     /// `Client.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_structured_serialize_options(
         &self,
         message: &JsValue,
@@ -67,7 +67,7 @@ impl Client {
 
 /// `WindowClient`: [MDN](https://developer.mozilla.org/docs/Web/API/WindowClient).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WindowClient"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WindowClient"))]
 pub struct WindowClient {
     pub(in crate::sys) parent: Client,
 }
@@ -75,21 +75,21 @@ pub struct WindowClient {
 impl std::ops::Deref for WindowClient {
     type Target = Client;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Client {
         &self.parent
     }
 }
 
 impl Clone for WindowClient {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WindowClient {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -99,14 +99,14 @@ impl PartialEq for WindowClient {
 impl Eq for WindowClient {}
 
 impl Handle for WindowClient {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WindowClient {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WindowClient"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WindowClient"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -115,21 +115,21 @@ impl Interface for WindowClient {
 impl WindowClient {
     /// `WindowClient.visibilityState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "visibilityState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "visibilityState"))]
     pub fn visibility_state(&self) -> DocumentVisibilityState {
         match self.absent {}
     }
 
     /// `WindowClient.focused`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "focused"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "focused"))]
     pub fn focused(&self) -> bool {
         match self.absent {}
     }
 
     /// `WindowClient.ancestorOrigins`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.WindowClient.ancestorOrigins`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ancestorOrigins"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ancestorOrigins"))]
     pub fn ancestor_origins(
         &self,
         feature: crate::features::WindowClientAncestorOrigins,
@@ -140,14 +140,14 @@ impl WindowClient {
 
     /// `WindowClient.focus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "focus", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "focus", throws, promise))]
     pub fn focus(&self) -> Promised<Result<WindowClient, JsError>> {
         match self.absent {}
     }
 
     /// `WindowClient.navigate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "navigate", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "navigate", throws, promise))]
     pub fn navigate(&self, url: &str) -> Promised<Result<Option<WindowClient>, JsError>> {
         let _ = url;
         match self.absent {}
@@ -156,20 +156,20 @@ impl WindowClient {
 
 /// `Clients`: [MDN](https://developer.mozilla.org/docs/Web/API/Clients).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Clients"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Clients"))]
 pub struct Clients {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Clients {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Clients {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -179,14 +179,14 @@ impl PartialEq for Clients {
 impl Eq for Clients {}
 
 impl Handle for Clients {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Clients {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Clients"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Clients"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

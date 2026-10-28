@@ -6,7 +6,7 @@
 impl NdefReader {
     /// `new NDEFReader(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.NDEFReader`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "NDEFReader"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "NDEFReader"))]
     pub fn new(scope: &Window, feature: crate::features::NdefReader) -> NdefReader {
         let _ = feature;
         match scope.absent {}
@@ -14,14 +14,14 @@ impl NdefReader {
 
     /// `NDEFReader.onreading`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.reading_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onreading"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onreading"))]
     pub fn onreading(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `NDEFReader.onreading`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.reading_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onreading"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onreading"))]
     pub fn set_onreading(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl NdefReader {
 
     /// `NDEFReader.onreadingerror`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.readingerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onreadingerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onreadingerror"))]
     pub fn onreadingerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `NDEFReader.onreadingerror`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.readingerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onreadingerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onreadingerror"))]
     pub fn set_onreadingerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl NdefReader {
 
     /// `NDEFReader.scan`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.scan`).
-    #[cfg_attr(rydshift, rydshift::host(method = "scan", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scan", throws, promise))]
     pub fn scan(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `NDEFReader.scan`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.scan`).
-    #[cfg_attr(rydshift, rydshift::host(method = "scan", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scan", throws, promise))]
     pub fn scan_with_options(&self, options: &NdefScanOptions) -> Promised<Result<(), JsError>> {
         let _ = options;
         match self.absent {}
@@ -59,7 +59,7 @@ impl NdefReader {
 
     /// `NDEFReader.write`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.write`).
-    #[cfg_attr(rydshift, rydshift::host(method = "write", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", throws, promise))]
     pub fn write(&self, message: NdefMessageSource) -> Promised<Result<(), JsError>> {
         let _ = message;
         match self.absent {}
@@ -67,7 +67,7 @@ impl NdefReader {
 
     /// `NDEFReader.write`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.write`).
-    #[cfg_attr(rydshift, rydshift::host(method = "write", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", throws, promise))]
     pub fn write_with_options(
         &self,
         message: NdefMessageSource,
@@ -79,7 +79,7 @@ impl NdefReader {
 
     /// `NDEFReader.makeReadOnly`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.makeReadOnly`).
-    #[cfg_attr(rydshift, rydshift::host(method = "makeReadOnly", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "makeReadOnly", throws, promise))]
     pub fn make_read_only(
         &self,
         feature: crate::features::NdefReaderMakeReadOnly,
@@ -92,7 +92,7 @@ impl NdefReader {
 impl NdefReader {
     /// `NDEFReader.makeReadOnly`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReader.makeReadOnly`).
-    #[cfg_attr(rydshift, rydshift::host(method = "makeReadOnly", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "makeReadOnly", throws, promise))]
     pub fn make_read_only_with_options(
         &self,
         feature: crate::features::NdefReaderMakeReadOnly,
@@ -105,7 +105,7 @@ impl NdefReader {
 
 /// `NDEFReadingEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/NDEFReadingEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReadingEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NDEFReadingEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NDEFReadingEvent"))]
 pub struct NdefReadingEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -113,21 +113,21 @@ pub struct NdefReadingEvent {
 impl std::ops::Deref for NdefReadingEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for NdefReadingEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NdefReadingEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -137,14 +137,14 @@ impl PartialEq for NdefReadingEvent {
 impl Eq for NdefReadingEvent {}
 
 impl Handle for NdefReadingEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NdefReadingEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NDEFReadingEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NDEFReadingEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -153,7 +153,7 @@ impl Interface for NdefReadingEvent {
 impl NdefReadingEvent {
     /// `new NDEFReadingEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReadingEvent.NDEFReadingEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "NDEFReadingEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "NDEFReadingEvent"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::NdefReadingEvent,
@@ -166,23 +166,23 @@ impl NdefReadingEvent {
 
     /// `NDEFReadingEvent.serialNumber`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReadingEvent.serialNumber`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "serialNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "serialNumber"))]
     pub fn serial_number(&self) -> String {
         match self.absent {}
     }
 
     /// `NDEFReadingEvent.message`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NDEFReadingEvent.message`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "message"))]
     pub fn message(&self) -> NdefMessage {
         match self.absent {}
     }
 }
 
 /// The dictionary `NDEFMessageInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct NdefMessageInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "records"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "records"))]
     pub records: Vec<NdefRecordInit>,
 }

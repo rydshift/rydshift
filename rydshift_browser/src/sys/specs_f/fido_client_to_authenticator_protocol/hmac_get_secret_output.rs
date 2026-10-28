@@ -4,21 +4,21 @@
 // again; never edit it.
 
 /// The dictionary `HMACGetSecretOutput`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct HmacGetSecretOutput {
-    #[cfg_attr(rydshift, rydshift::host(member = "output1"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "output1"))]
     pub output_1: Vec<u8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "output2"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "output2"))]
     pub output_2: Option<Vec<u8>>,
 }
 
 /// The dictionary `HMACGetSecretInput`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct HmacGetSecretInput {
-    #[cfg_attr(rydshift, rydshift::host(member = "salt1"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "salt1"))]
     pub salt_1: Vec<u8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "salt2"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "salt2"))]
     pub salt_2: Option<Vec<u8>>,
 }

@@ -5,20 +5,20 @@
 
 /// `SVGAnimatedAngle`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedAngle).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedAngle"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedAngle"))]
 pub struct SvgAnimatedAngle {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedAngle {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedAngle {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for SvgAnimatedAngle {
 impl Eq for SvgAnimatedAngle {}
 
 impl Handle for SvgAnimatedAngle {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedAngle {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedAngle"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for SvgAnimatedAngle {
 impl SvgAnimatedAngle {
     /// `SVGAnimatedAngle.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> SvgAngle {
         match self.absent {}
     }
 
     /// `SVGAnimatedAngle.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> SvgAngle {
         match self.absent {}
     }
@@ -59,20 +59,20 @@ impl SvgAnimatedAngle {
 
 /// `SVGAnimatedString`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedString).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedString"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedString"))]
 pub struct SvgAnimatedString {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedString {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedString {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -82,14 +82,14 @@ impl PartialEq for SvgAnimatedString {
 impl Eq for SvgAnimatedString {}
 
 impl Handle for SvgAnimatedString {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedString"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedString"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -98,14 +98,14 @@ impl Interface for SvgAnimatedString {
 impl SvgAnimatedString {
     /// `SVGAnimatedString.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> StringOrTrustedScriptUrl {
         match self.absent {}
     }
 
     /// `SVGAnimatedString.baseVal`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "baseVal"))]
     pub fn set_base_val(&self, value: StringOrTrustedScriptUrl) {
         let _ = value;
         match self.absent {}
@@ -113,7 +113,7 @@ impl SvgAnimatedString {
 
     /// `SVGAnimatedString.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> String {
         match self.absent {}
     }
@@ -121,20 +121,20 @@ impl SvgAnimatedString {
 
 /// `SVGAnimatedRect`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedRect).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedRect"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedRect"))]
 pub struct SvgAnimatedRect {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedRect {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedRect {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -144,14 +144,14 @@ impl PartialEq for SvgAnimatedRect {
 impl Eq for SvgAnimatedRect {}
 
 impl Handle for SvgAnimatedRect {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedRect {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedRect"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedRect"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -159,20 +159,20 @@ impl Interface for SvgAnimatedRect {
 
 /// `SVGAnimatedNumberList`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedNumberList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedNumberList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedNumberList"))]
 pub struct SvgAnimatedNumberList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedNumberList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedNumberList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -182,14 +182,14 @@ impl PartialEq for SvgAnimatedNumberList {
 impl Eq for SvgAnimatedNumberList {}
 
 impl Handle for SvgAnimatedNumberList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedNumberList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedNumberList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedNumberList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -198,14 +198,14 @@ impl Interface for SvgAnimatedNumberList {
 impl SvgAnimatedNumberList {
     /// `SVGAnimatedNumberList.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> SvgNumberList {
         match self.absent {}
     }
 
     /// `SVGAnimatedNumberList.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> SvgNumberList {
         match self.absent {}
     }

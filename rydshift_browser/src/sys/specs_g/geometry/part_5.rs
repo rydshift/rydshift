@@ -6,14 +6,14 @@
 impl DomMatrixReadOnly {
     /// `new DOMMatrixReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMMatrixReadOnly", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMMatrixReadOnly", throws))]
     pub fn new(scope: &Global) -> Result<DomMatrixReadOnly, DomMatrixReadOnlyConstructorError> {
         match scope.absent {}
     }
 
     /// `new DOMMatrixReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMMatrixReadOnly", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMMatrixReadOnly", throws))]
     pub fn new_with_init(
         scope: &Global,
         init: StringOrUnrestrictedDoubleSequence,
@@ -26,7 +26,7 @@ impl DomMatrixReadOnly {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "DOMMatrixReadOnly.fromMatrix")
+        rydshift::web(static_method = "DOMMatrixReadOnly.fromMatrix")
     )]
     pub fn from_matrix(scope: &Global) -> DomMatrixReadOnly {
         match scope.absent {}
@@ -36,7 +36,7 @@ impl DomMatrixReadOnly {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "DOMMatrixReadOnly.fromMatrix")
+        rydshift::web(static_method = "DOMMatrixReadOnly.fromMatrix")
     )]
     pub fn from_matrix_with_other(scope: &Global, other: &DomMatrixInit) -> DomMatrixReadOnly {
         let _ = other;
@@ -47,7 +47,7 @@ impl DomMatrixReadOnly {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "DOMMatrixReadOnly.fromFloat32Array", throws)
+        rydshift::web(static_method = "DOMMatrixReadOnly.fromFloat32Array", throws)
     )]
     pub fn from_float_32_array(
         scope: &Global,
@@ -61,7 +61,7 @@ impl DomMatrixReadOnly {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "DOMMatrixReadOnly.fromFloat64Array", throws)
+        rydshift::web(static_method = "DOMMatrixReadOnly.fromFloat64Array", throws)
     )]
     pub fn from_float_64_array(
         scope: &Global,
@@ -73,28 +73,28 @@ impl DomMatrixReadOnly {
 
     /// `DOMMatrixReadOnly.a`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "a"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "a"))]
     pub fn a(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.b`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "b"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "b"))]
     pub fn b(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.c`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "c"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "c"))]
     pub fn c(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.d`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "d"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "d"))]
     pub fn d(&self) -> f64 {
         match self.absent {}
     }
@@ -103,70 +103,70 @@ impl DomMatrixReadOnly {
 impl DomMatrixReadOnly {
     /// `DOMMatrixReadOnly.e`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "e"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "e"))]
     pub fn e(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.f`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "f"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "f"))]
     pub fn f(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.m11`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m11"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m11"))]
     pub fn m_11(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.m12`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m12"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m12"))]
     pub fn m_12(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.m13`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m13"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m13"))]
     pub fn m_13(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.m14`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m14"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m14"))]
     pub fn m_14(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.m21`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m21"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m21"))]
     pub fn m_21(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.m22`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m22"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m22"))]
     pub fn m_22(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.m23`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m23"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m23"))]
     pub fn m_23(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMMatrixReadOnly.m24`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "m24"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "m24"))]
     pub fn m_24(&self) -> f64 {
         match self.absent {}
     }

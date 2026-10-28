@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// What `IdbIndexGetKey` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbIndexGetKeyError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -25,13 +25,13 @@ impl From<IdbIndexGetKeyError> for crate::Error {
 }
 
 /// What `IdbIndexGetAll` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbIndexGetAllError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -46,13 +46,13 @@ impl From<IdbIndexGetAllError> for crate::Error {
 }
 
 /// What `IdbIndexGetAllKeys` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbIndexGetAllKeysError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -67,13 +67,13 @@ impl From<IdbIndexGetAllKeysError> for crate::Error {
 }
 
 /// What `IdbIndexGetAllRecords` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbIndexGetAllRecordsError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -88,13 +88,13 @@ impl From<IdbIndexGetAllRecordsError> for crate::Error {
 }
 
 /// What `IdbIndexCount` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbIndexCountError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -109,13 +109,13 @@ impl From<IdbIndexCountError> for crate::Error {
 }
 
 /// What `IdbIndexOpenCursor` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbIndexOpenCursorError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -130,13 +130,13 @@ impl From<IdbIndexOpenCursorError> for crate::Error {
 }
 
 /// What `IdbIndexOpenKeyCursor` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbIndexOpenKeyCursorError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 
@@ -151,13 +151,13 @@ impl From<IdbIndexOpenKeyCursorError> for crate::Error {
 }
 
 /// What `IdbCursorAdvance` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbCursorAdvanceError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
 }
 
@@ -172,13 +172,13 @@ impl From<IdbCursorAdvanceError> for crate::Error {
 }
 
 /// What `IdbCursorContinue` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbCursorContinueError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
     TransactionInactive(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
     Data(DomException),
 }
 

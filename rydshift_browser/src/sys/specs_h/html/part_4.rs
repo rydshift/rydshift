@@ -6,7 +6,7 @@
 impl SvgsvgElement {
     /// `SVGSVGElement.onpagereveal`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpagereveal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpagereveal"))]
     pub fn onpagereveal(&self, feature: crate::features::SvgsvgElementOnpagereveal) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.onpagereveal`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpagereveal"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpagereveal"))]
     pub fn set_onpagereveal(
         &self,
         feature: crate::features::SvgsvgElementOnpagereveal,
@@ -26,14 +26,14 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.onpageshow`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpageshow"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpageshow"))]
     pub fn onpageshow(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGSVGElement.onpageshow`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpageshow"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpageshow"))]
     pub fn set_onpageshow(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -41,7 +41,7 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.onpageswap`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpageswap"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpageswap"))]
     pub fn onpageswap(&self, feature: crate::features::SvgsvgElementOnpageswap) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -49,7 +49,7 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.onpageswap`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpageswap"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpageswap"))]
     pub fn set_onpageswap(
         &self,
         feature: crate::features::SvgsvgElementOnpageswap,
@@ -61,14 +61,14 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.onpopstate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpopstate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpopstate"))]
     pub fn onpopstate(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGSVGElement.onpopstate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpopstate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpopstate"))]
     pub fn set_onpopstate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -76,14 +76,14 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.onrejectionhandled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onrejectionhandled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onrejectionhandled"))]
     pub fn onrejectionhandled(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGSVGElement.onrejectionhandled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onrejectionhandled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onrejectionhandled"))]
     pub fn set_onrejectionhandled(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -93,14 +93,14 @@ impl SvgsvgElement {
 impl SvgsvgElement {
     /// `SVGSVGElement.onstorage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstorage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstorage"))]
     pub fn onstorage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGSVGElement.onstorage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstorage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstorage"))]
     pub fn set_onstorage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -108,14 +108,14 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.onunhandledrejection`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onunhandledrejection"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onunhandledrejection"))]
     pub fn onunhandledrejection(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGSVGElement.onunhandledrejection`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onunhandledrejection"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onunhandledrejection"))]
     pub fn set_onunhandledrejection(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -123,14 +123,14 @@ impl SvgsvgElement {
 
     /// `SVGSVGElement.onunload`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onunload"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onunload"))]
     pub fn onunload(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGSVGElement.onunload`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onunload"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onunload"))]
     pub fn set_onunload(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

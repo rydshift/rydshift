@@ -5,20 +5,20 @@
 
 /// `EXT_sRGB`: [MDN](https://developer.mozilla.org/docs/Web/API/EXT_sRGB).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "EXT_sRGB"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EXT_sRGB"))]
 pub struct ExtSRgb {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ExtSRgb {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtSRgb {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for ExtSRgb {
 impl Eq for ExtSRgb {}
 
 impl Handle for ExtSRgb {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

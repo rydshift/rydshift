@@ -5,7 +5,7 @@
 
 /// `WebTransportSendStream`: [MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream).
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportSendStream`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WebTransportSendStream"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebTransportSendStream"))]
 pub struct WebTransportSendStream {
     pub(in crate::sys) parent: WritableStream,
 }
@@ -13,21 +13,21 @@ pub struct WebTransportSendStream {
 impl std::ops::Deref for WebTransportSendStream {
     type Target = WritableStream;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WritableStream {
         &self.parent
     }
 }
 
 impl Clone for WebTransportSendStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebTransportSendStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for WebTransportSendStream {
 impl Eq for WebTransportSendStream {}
 
 impl Handle for WebTransportSendStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebTransportSendStream {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebTransportSendStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebTransportSendStream"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for WebTransportSendStream {
 impl WebTransportSendStream {
     /// `WebTransportSendStream.sendGroup`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportSendStream.sendGroup`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sendGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sendGroup"))]
     pub fn send_group(
         &self,
         feature: crate::features::WebTransportSendStreamSendGroup,
@@ -64,7 +64,7 @@ impl WebTransportSendStream {
 
     /// `WebTransportSendStream.sendGroup`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportSendStream.sendGroup`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "sendGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "sendGroup", throws))]
     pub fn set_send_group(
         &self,
         feature: crate::features::WebTransportSendStreamSendGroup,
@@ -76,7 +76,7 @@ impl WebTransportSendStream {
 
     /// `WebTransportSendStream.sendOrder`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportSendStream.sendOrder`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sendOrder"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sendOrder"))]
     pub fn send_order(&self, feature: crate::features::WebTransportSendStreamSendOrder) -> i64 {
         let _ = feature;
         match self.absent {}
@@ -84,7 +84,7 @@ impl WebTransportSendStream {
 
     /// `WebTransportSendStream.sendOrder`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportSendStream.sendOrder`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "sendOrder"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "sendOrder"))]
     pub fn set_send_order(
         &self,
         feature: crate::features::WebTransportSendStreamSendOrder,
@@ -96,7 +96,7 @@ impl WebTransportSendStream {
 
     /// `WebTransportSendStream.getStats`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportSendStream.getStats`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getStats", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getStats", throws, promise))]
     pub fn get_stats(&self) -> Promised<Result<WebTransportSendStreamStats, JsError>> {
         match self.absent {}
     }
@@ -104,20 +104,20 @@ impl WebTransportSendStream {
 
 /// `WebTransportSendGroup`: [MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup).
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportSendGroup`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WebTransportSendGroup"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebTransportSendGroup"))]
 pub struct WebTransportSendGroup {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebTransportSendGroup {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebTransportSendGroup {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -127,14 +127,14 @@ impl PartialEq for WebTransportSendGroup {
 impl Eq for WebTransportSendGroup {}
 
 impl Handle for WebTransportSendGroup {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebTransportSendGroup {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebTransportSendGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebTransportSendGroup"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -143,7 +143,7 @@ impl Interface for WebTransportSendGroup {
 impl WebTransportSendGroup {
     /// `WebTransportSendGroup.getStats`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportSendGroup.getStats`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getStats", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getStats", throws, promise))]
     pub fn get_stats(&self) -> Promised<Result<WebTransportSendStreamStats, JsError>> {
         match self.absent {}
     }

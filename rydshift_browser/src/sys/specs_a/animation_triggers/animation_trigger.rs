@@ -5,20 +5,20 @@
 
 /// `AnimationTrigger`: [MDN](https://developer.mozilla.org/docs/Web/API/AnimationTrigger).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.AnimationTrigger`).
-#[cfg_attr(rydshift, rydshift::host(interface = "AnimationTrigger"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AnimationTrigger"))]
 pub struct AnimationTrigger {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AnimationTrigger {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AnimationTrigger {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for AnimationTrigger {
 impl Eq for AnimationTrigger {}
 
 impl Handle for AnimationTrigger {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AnimationTrigger {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AnimationTrigger"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AnimationTrigger"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

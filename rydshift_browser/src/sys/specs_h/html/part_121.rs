@@ -6,14 +6,14 @@
 impl CustomStateSet {
     /// `CustomStateSet.size`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `CustomStateSet.has`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, value: &str) -> bool {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl CustomStateSet {
 
     /// `CustomStateSet.values`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `CustomStateSet.add`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.add`).
-    #[cfg_attr(rydshift, rydshift::host(method = "add"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add"))]
     pub fn add(&self, value: &str) -> CustomStateSet {
         let _ = value;
         match self.absent {}
@@ -36,7 +36,7 @@ impl CustomStateSet {
 
     /// `CustomStateSet.delete`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.delete`).
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete"))]
     pub fn delete(&self, value: &str) -> bool {
         let _ = value;
         match self.absent {}
@@ -44,7 +44,7 @@ impl CustomStateSet {
 
     /// `CustomStateSet.clear`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomStateSet.clear`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear"))]
     pub fn clear(&self) {
         match self.absent {}
     }
@@ -52,7 +52,7 @@ impl CustomStateSet {
 
 /// `VisibilityStateEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/VisibilityStateEntry).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry`).
-#[cfg_attr(rydshift, rydshift::host(interface = "VisibilityStateEntry"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "VisibilityStateEntry"))]
 pub struct VisibilityStateEntry {
     pub(in crate::sys) parent: PerformanceEntry,
 }
@@ -60,21 +60,21 @@ pub struct VisibilityStateEntry {
 impl std::ops::Deref for VisibilityStateEntry {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for VisibilityStateEntry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for VisibilityStateEntry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -84,14 +84,14 @@ impl PartialEq for VisibilityStateEntry {
 impl Eq for VisibilityStateEntry {}
 
 impl Handle for VisibilityStateEntry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for VisibilityStateEntry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VisibilityStateEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VisibilityStateEntry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -100,28 +100,28 @@ impl Interface for VisibilityStateEntry {
 impl VisibilityStateEntry {
     /// `VisibilityStateEntry.name`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `VisibilityStateEntry.entryType`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.entryType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "entryType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "entryType"))]
     pub fn entry_type(&self) -> String {
         match self.absent {}
     }
 
     /// `VisibilityStateEntry.startTime`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.startTime`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "startTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "startTime"))]
     pub fn start_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VisibilityStateEntry.duration`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.VisibilityStateEntry.duration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(&self) -> u32 {
         match self.absent {}
     }
@@ -129,20 +129,20 @@ impl VisibilityStateEntry {
 
 /// `UserActivation`: [MDN](https://developer.mozilla.org/docs/Web/API/UserActivation).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "UserActivation"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "UserActivation"))]
 pub struct UserActivation {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UserActivation {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UserActivation {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -152,14 +152,14 @@ impl PartialEq for UserActivation {
 impl Eq for UserActivation {}
 
 impl Handle for UserActivation {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UserActivation {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "UserActivation"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "UserActivation"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -168,14 +168,14 @@ impl Interface for UserActivation {
 impl UserActivation {
     /// `UserActivation.hasBeenActive`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hasBeenActive"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hasBeenActive"))]
     pub fn has_been_active(&self) -> bool {
         match self.absent {}
     }
 
     /// `UserActivation.isActive`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isActive"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isActive"))]
     pub fn is_active(&self) -> bool {
         match self.absent {}
     }

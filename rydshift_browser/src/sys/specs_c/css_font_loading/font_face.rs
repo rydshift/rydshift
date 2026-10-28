@@ -5,20 +5,20 @@
 
 /// `FontFace`: [MDN](https://developer.mozilla.org/docs/Web/API/FontFace).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FontFace"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FontFace"))]
 pub struct FontFace {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for FontFace {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FontFace {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for FontFace {
 impl Eq for FontFace {}
 
 impl Handle for FontFace {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FontFace {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FontFace"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FontFace"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for FontFace {
 impl FontFace {
     /// `new FontFace(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FontFace"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FontFace"))]
     pub fn new(scope: &Global, family: &str, source: StringOrBufferSource) -> FontFace {
         let _ = (family, source);
         match scope.absent {}
@@ -52,7 +52,7 @@ impl FontFace {
 
     /// `new FontFace(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FontFace"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FontFace"))]
     pub fn new_with_descriptors(
         scope: &Global,
         family: &str,
@@ -65,14 +65,14 @@ impl FontFace {
 
     /// `FontFace.family`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "family"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "family"))]
     pub fn family(&self) -> String {
         match self.absent {}
     }
 
     /// `FontFace.family`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "family"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "family"))]
     pub fn set_family(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -80,14 +80,14 @@ impl FontFace {
 
     /// `FontFace.style`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "style"))]
     pub fn style(&self) -> String {
         match self.absent {}
     }
 
     /// `FontFace.style`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "style"))]
     pub fn set_style(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -95,14 +95,14 @@ impl FontFace {
 
     /// `FontFace.weight`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "weight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "weight"))]
     pub fn weight(&self) -> String {
         match self.absent {}
     }
 
     /// `FontFace.weight`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "weight"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "weight"))]
     pub fn set_weight(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -110,14 +110,14 @@ impl FontFace {
 
     /// `FontFace.stretch`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "stretch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "stretch"))]
     pub fn stretch(&self) -> String {
         match self.absent {}
     }
 
     /// `FontFace.stretch`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "stretch"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "stretch"))]
     pub fn set_stretch(&self, value: &str) {
         let _ = value;
         match self.absent {}

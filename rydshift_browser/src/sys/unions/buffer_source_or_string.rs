@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// One of the platform's types the union `BufferSourceOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BufferSourceOrString {
     BufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -31,11 +31,11 @@ impl From<&str> for BufferSourceOrString {
 }
 
 /// One of the platform's types the union `PushMessageDataInit` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum PushMessageDataInit {
     BufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -58,11 +58,11 @@ impl From<&str> for PushMessageDataInit {
 }
 
 /// One of the platform's types the union `TaskPriorityOrTaskSignal` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum TaskPriorityOrTaskSignal {
     TaskPriority(TaskPriority),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TaskSignal"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TaskSignal"))]
     TaskSignal(TaskSignal),
 }
 
@@ -79,12 +79,12 @@ impl From<TaskSignal> for TaskPriorityOrTaskSignal {
 }
 
 /// One of the platform's types the union `CssNumericValueOrCssKeywordValue` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum CssNumericValueOrCssKeywordValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSNumericValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSNumericValue"))]
     CssNumericValue(CssNumericValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSKeywordValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSKeywordValue"))]
     CssKeywordValue(CssKeywordValue),
 }
 
@@ -101,12 +101,12 @@ impl From<CssKeywordValue> for CssNumericValueOrCssKeywordValue {
 }
 
 /// One of the platform's types the union `StringOrValueSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrValueSequence {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     ValueSequence(Vec<CssNumericValueOrCssKeywordValue>),
 }
 
@@ -129,7 +129,7 @@ impl From<Vec<CssNumericValueOrCssKeywordValue>> for StringOrValueSequence {
 }
 
 /// One of the platform's types the union `RouterSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum RouterSource {
     RouterSourceDict(Box<RouterSourceDict>),
@@ -149,12 +149,12 @@ impl From<RouterSourceEnum> for RouterSource {
 }
 
 /// One of the platform's types the union `UnrestrictedDoubleOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UnrestrictedDoubleOrString {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnrestrictedDouble(f64),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -177,11 +177,11 @@ impl From<&str> for UnrestrictedDoubleOrString {
 }
 
 /// One of the platform's types the union `AudioContextLatencyCategoryOrDouble` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum AudioContextLatencyCategoryOrDouble {
     AudioContextLatencyCategory(AudioContextLatencyCategory),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     Double(f64),
 }
 

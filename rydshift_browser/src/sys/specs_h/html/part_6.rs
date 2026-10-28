@@ -8,7 +8,7 @@ impl Document {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.parseHTMLUnsafe_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Document.parseHTMLUnsafe", throws)
+        rydshift::web(static_method = "Document.parseHTMLUnsafe", throws)
     )]
     pub fn parse_html_unsafe(
         scope: &Window,
@@ -23,7 +23,7 @@ impl Document {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.parseHTMLUnsafe_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Document.parseHTMLUnsafe", throws)
+        rydshift::web(static_method = "Document.parseHTMLUnsafe", throws)
     )]
     pub fn parse_html_unsafe_with_options(
         scope: &Window,
@@ -37,7 +37,7 @@ impl Document {
 
     /// `Document.parseHTML`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Document.parseHTML_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Document.parseHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "Document.parseHTML", throws))]
     pub fn parse_html(
         scope: &Window,
         feature: crate::features::DocumentParseHtml,
@@ -49,7 +49,7 @@ impl Document {
 
     /// `Document.parseHTML`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Document.parseHTML_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Document.parseHTML", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "Document.parseHTML", throws))]
     pub fn parse_html_with_options(
         scope: &Window,
         feature: crate::features::DocumentParseHtml,
@@ -62,14 +62,14 @@ impl Document {
 
     /// `Document.location`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "location"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "location"))]
     pub fn location(&self) -> Option<Location> {
         match self.absent {}
     }
 
     /// `Document.domain`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.domain`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "domain"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "domain"))]
     pub fn domain(&self, feature: crate::features::DocumentDomain) -> String {
         let _ = feature;
         match self.absent {}
@@ -77,7 +77,7 @@ impl Document {
 
     /// `Document.domain`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.domain`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "domain", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "domain", throws))]
     pub fn set_domain(
         &self,
         feature: crate::features::DocumentDomain,
@@ -89,21 +89,21 @@ impl Document {
 
     /// `Document.referrer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "referrer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "referrer"))]
     pub fn referrer(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.cookie`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cookie"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cookie"))]
     pub fn cookie(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.cookie`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "cookie"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "cookie"))]
     pub fn set_cookie(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -113,28 +113,28 @@ impl Document {
 impl Document {
     /// `Document.lastModified`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lastModified"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lastModified"))]
     pub fn last_modified(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.readyState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readyState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readyState"))]
     pub fn ready_state(&self) -> DocumentReadyState {
         match self.absent {}
     }
 
     /// `Document.title`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "title"))]
     pub fn title(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.title`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "title"))]
     pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -142,14 +142,14 @@ impl Document {
 
     /// `Document.dir`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dir"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dir"))]
     pub fn dir(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.dir`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "dir"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "dir"))]
     pub fn set_dir(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -157,14 +157,14 @@ impl Document {
 
     /// `Document.body`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "body"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "body"))]
     pub fn body(&self) -> Option<HtmlElement> {
         match self.absent {}
     }
 
     /// `Document.body`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "body", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "body", throws))]
     pub fn set_body(&self, value: Option<&HtmlElement>) -> Result<(), DocumentSetBodyError> {
         let _ = value;
         match self.absent {}
@@ -172,14 +172,14 @@ impl Document {
 
     /// `Document.head`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "head"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "head"))]
     pub fn head(&self) -> Option<HtmlHeadElement> {
         match self.absent {}
     }
 
     /// `Document.images`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "images"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "images"))]
     pub fn images(&self) -> HtmlCollection {
         match self.absent {}
     }

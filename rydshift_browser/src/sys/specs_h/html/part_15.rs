@@ -6,7 +6,7 @@
 impl HtmlAllCollection {
     /// `HTMLAllCollection.length`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLAllCollection.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self, feature: crate::features::HtmlAllCollectionLength) -> u32 {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl HtmlAllCollection {
 
     /// `HTMLAllCollection.namedItem`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLAllCollection.namedItem`).
-    #[cfg_attr(rydshift, rydshift::host(method = "namedItem"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "namedItem"))]
     pub fn named_item(&self, name: &str) -> Option<HtmlCollectionOrElement> {
         let _ = name;
         match self.absent {}
@@ -22,14 +22,14 @@ impl HtmlAllCollection {
 
     /// `HTMLAllCollection.item`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLAllCollection.item`).
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self) -> Option<HtmlCollectionOrElement> {
         match self.absent {}
     }
 
     /// `HTMLAllCollection.item`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLAllCollection.item`).
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item_with_name_or_index(&self, name_or_index: &str) -> Option<HtmlCollectionOrElement> {
         let _ = name_or_index;
         match self.absent {}
@@ -38,7 +38,7 @@ impl HtmlAllCollection {
 
 /// `HTMLFormControlsCollection`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLFormControlsCollection).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLFormControlsCollection"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLFormControlsCollection"))]
 pub struct HtmlFormControlsCollection {
     pub(in crate::sys) parent: HtmlCollection,
 }
@@ -46,21 +46,21 @@ pub struct HtmlFormControlsCollection {
 impl std::ops::Deref for HtmlFormControlsCollection {
     type Target = HtmlCollection;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlCollection {
         &self.parent
     }
 }
 
 impl Clone for HtmlFormControlsCollection {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlFormControlsCollection {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -70,14 +70,14 @@ impl PartialEq for HtmlFormControlsCollection {
 impl Eq for HtmlFormControlsCollection {}
 
 impl Handle for HtmlFormControlsCollection {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlFormControlsCollection {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLFormControlsCollection"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLFormControlsCollection"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -86,7 +86,7 @@ impl Interface for HtmlFormControlsCollection {
 impl HtmlFormControlsCollection {
     /// `HTMLFormControlsCollection.namedItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "namedItem"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "namedItem"))]
     pub fn named_item(&self, name: &str) -> Option<RadioNodeListOrElement> {
         let _ = name;
         match self.absent {}
@@ -95,7 +95,7 @@ impl HtmlFormControlsCollection {
 
 /// `RadioNodeList`: [MDN](https://developer.mozilla.org/docs/Web/API/RadioNodeList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RadioNodeList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RadioNodeList"))]
 pub struct RadioNodeList {
     pub(in crate::sys) parent: NodeList,
 }
@@ -103,21 +103,21 @@ pub struct RadioNodeList {
 impl std::ops::Deref for RadioNodeList {
     type Target = NodeList;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &NodeList {
         &self.parent
     }
 }
 
 impl Clone for RadioNodeList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RadioNodeList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -127,14 +127,14 @@ impl PartialEq for RadioNodeList {
 impl Eq for RadioNodeList {}
 
 impl Handle for RadioNodeList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RadioNodeList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RadioNodeList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RadioNodeList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -143,14 +143,14 @@ impl Interface for RadioNodeList {
 impl RadioNodeList {
     /// `RadioNodeList.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> String {
         match self.absent {}
     }
 
     /// `RadioNodeList.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value"))]
     pub fn set_value(&self, value: &str) {
         let _ = value;
         match self.absent {}

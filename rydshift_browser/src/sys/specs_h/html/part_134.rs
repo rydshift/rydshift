@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearInterval"))]
     pub fn clear_interval_with_id(&self, id: i32) {
         let _ = id;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Window {
 
     /// `Window.queueMicrotask`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "queueMicrotask"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queueMicrotask"))]
     pub fn queue_microtask(&self, callback: &JsFunction) {
         let _ = callback;
         match self.absent {}
@@ -22,10 +22,7 @@ impl Window {
 
     /// `Window.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source(
         &self,
         image: ImageBitmapSource,
@@ -36,10 +33,7 @@ impl Window {
 
     /// `Window.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_image_bitmap_options(
         &self,
         image: ImageBitmapSource,
@@ -51,10 +45,7 @@ impl Window {
 
     /// `Window.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long(
         &self,
         image: ImageBitmapSource,
@@ -69,10 +60,7 @@ impl Window {
 
     /// `Window.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long_and_image_bitmap_options(
         &self,
         image: ImageBitmapSource,
@@ -88,7 +76,7 @@ impl Window {
 
     /// `Window.structuredClone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "structuredClone", throws))]
     pub fn structured_clone(&self, value: &JsValue) -> Result<JsValue, DataCloneError> {
         let _ = value;
         match self.absent {}
@@ -96,7 +84,7 @@ impl Window {
 
     /// `Window.structuredClone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "structuredClone", throws))]
     pub fn structured_clone_with_options(
         &self,
         value: &JsValue,
@@ -108,7 +96,7 @@ impl Window {
 
     /// `Window.requestAnimationFrame`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "requestAnimationFrame", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestAnimationFrame", throws))]
     pub fn request_animation_frame(&self, callback: &JsFunction) -> Result<u32, NotSupportedError> {
         let _ = callback;
         match self.absent {}
@@ -116,7 +104,7 @@ impl Window {
 
     /// `Window.cancelAnimationFrame`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cancelAnimationFrame", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancelAnimationFrame", throws))]
     pub fn cancel_animation_frame(&self, handle: u32) -> Result<(), NotSupportedError> {
         let _ = handle;
         match self.absent {}
@@ -126,14 +114,14 @@ impl Window {
 impl Window {
     /// `Window.sessionStorage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sessionStorage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sessionStorage", throws))]
     pub fn session_storage(&self) -> Result<Storage, SecurityError> {
         match self.absent {}
     }
 
     /// `Window.localStorage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "localStorage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "localStorage", throws))]
     pub fn local_storage(&self) -> Result<Storage, SecurityError> {
         match self.absent {}
     }
@@ -141,20 +129,20 @@ impl Window {
 
 /// `BarProp`: [MDN](https://developer.mozilla.org/docs/Web/API/BarProp).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "BarProp"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BarProp"))]
 pub struct BarProp {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for BarProp {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BarProp {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -164,14 +152,14 @@ impl PartialEq for BarProp {
 impl Eq for BarProp {}
 
 impl Handle for BarProp {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for BarProp {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BarProp"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "BarProp"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -180,7 +168,7 @@ impl Interface for BarProp {
 impl BarProp {
     /// `BarProp.visible`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "visible"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "visible"))]
     pub fn visible(&self) -> bool {
         match self.absent {}
     }
@@ -188,20 +176,20 @@ impl BarProp {
 
 /// `Location`: [MDN](https://developer.mozilla.org/docs/Web/API/Location).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Location"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Location"))]
 pub struct Location {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Location {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Location {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -211,14 +199,14 @@ impl PartialEq for Location {
 impl Eq for Location {}
 
 impl Handle for Location {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Location {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Location"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Location"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

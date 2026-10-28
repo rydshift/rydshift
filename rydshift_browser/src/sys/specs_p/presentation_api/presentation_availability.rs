@@ -5,7 +5,7 @@
 
 /// `PresentationAvailability`: [MDN](https://developer.mozilla.org/docs/Web/API/PresentationAvailability).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationAvailability`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PresentationAvailability"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PresentationAvailability"))]
 pub struct PresentationAvailability {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct PresentationAvailability {
 impl std::ops::Deref for PresentationAvailability {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for PresentationAvailability {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PresentationAvailability {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for PresentationAvailability {
 impl Eq for PresentationAvailability {}
 
 impl Handle for PresentationAvailability {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PresentationAvailability {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PresentationAvailability"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PresentationAvailability"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for PresentationAvailability {
 impl PresentationAvailability {
     /// `PresentationAvailability.value`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationAvailability.value`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> bool {
         match self.absent {}
     }
 
     /// `PresentationAvailability.onchange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationAvailability.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onchange"))]
     pub fn onchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `PresentationAvailability.onchange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationAvailability.change_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onchange"))]
     pub fn set_onchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -78,7 +78,7 @@ impl PresentationAvailability {
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnectionAvailableEvent`).
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "PresentationConnectionAvailableEvent")
+    rydshift::web(interface = "PresentationConnectionAvailableEvent")
 )]
 pub struct PresentationConnectionAvailableEvent {
     pub(in crate::sys) parent: Event,
@@ -87,21 +87,21 @@ pub struct PresentationConnectionAvailableEvent {
 impl std::ops::Deref for PresentationConnectionAvailableEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for PresentationConnectionAvailableEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PresentationConnectionAvailableEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -111,7 +111,7 @@ impl PartialEq for PresentationConnectionAvailableEvent {
 impl Eq for PresentationConnectionAvailableEvent {}
 
 impl Handle for PresentationConnectionAvailableEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -120,7 +120,7 @@ impl Handle for PresentationConnectionAvailableEvent {
 impl Interface for PresentationConnectionAvailableEvent {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "PresentationConnectionAvailableEvent")
+        rydshift::web(instance_of = "PresentationConnectionAvailableEvent")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -132,7 +132,7 @@ impl PresentationConnectionAvailableEvent {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnectionAvailableEvent.PresentationConnectionAvailableEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "PresentationConnectionAvailableEvent", throws)
+        rydshift::web(constructor = "PresentationConnectionAvailableEvent", throws)
     )]
     pub fn new(
         scope: &Window,
@@ -146,7 +146,7 @@ impl PresentationConnectionAvailableEvent {
 
     /// `PresentationConnectionAvailableEvent.connection`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnectionAvailableEvent.connection`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "connection"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "connection"))]
     pub fn connection(&self) -> PresentationConnection {
         match self.absent {}
     }
@@ -154,7 +154,7 @@ impl PresentationConnectionAvailableEvent {
 
 /// `PresentationConnection`: [MDN](https://developer.mozilla.org/docs/Web/API/PresentationConnection).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnection`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PresentationConnection"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PresentationConnection"))]
 pub struct PresentationConnection {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -162,21 +162,21 @@ pub struct PresentationConnection {
 impl std::ops::Deref for PresentationConnection {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for PresentationConnection {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PresentationConnection {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -186,14 +186,14 @@ impl PartialEq for PresentationConnection {
 impl Eq for PresentationConnection {}
 
 impl Handle for PresentationConnection {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PresentationConnection {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PresentationConnection"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PresentationConnection"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,7 +6,7 @@
 impl WebGlRenderingContext {
     /// `WebGLRenderingContext.compressedTexImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage2D"))]
     pub fn compressed_tex_image_2_d(
         &self,
         arguments: WebGlRenderingContextCompressedTexImage2DArguments<'_>,
@@ -17,7 +17,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.compressedTexSubImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage2D"))]
     pub fn compressed_tex_sub_image_2_d(
         &self,
         arguments: WebGlRenderingContextCompressedTexSubImage2DArguments<'_>,
@@ -28,7 +28,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.readPixels`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "readPixels", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "readPixels", throws))]
     pub fn read_pixels(
         &self,
         arguments: WebGlRenderingContextReadPixelsArguments<'_>,
@@ -39,7 +39,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.texImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage2D", throws))]
     pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view(
         &self,
         feature: crate::features::WebGlRenderingContextTexImage2D,
@@ -51,7 +51,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.texImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.texImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage2D", throws))]
     pub fn tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source(
         &self,
         feature: crate::features::WebGlRenderingContextTexImage2D,
@@ -63,7 +63,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.texSubImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage2D", throws))]
     pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view(
         &self,
         feature: crate::features::WebGlRenderingContextTexSubImage2D,
@@ -75,7 +75,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.texSubImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage2D", throws))]
     pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source(
         &self,
         feature: crate::features::WebGlRenderingContextTexSubImage2D,
@@ -87,7 +87,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniform1fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform1fv"))]
     pub fn uniform_1_fv(&self, location: Option<&WebGlUniformLocation>, v: Float32List) {
         let _ = (location, v);
         match self.absent {}
@@ -95,7 +95,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniform2fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform2fv"))]
     pub fn uniform_2_fv(&self, location: Option<&WebGlUniformLocation>, v: Float32List) {
         let _ = (location, v);
         match self.absent {}
@@ -103,7 +103,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniform3fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform3fv"))]
     pub fn uniform_3_fv(&self, location: Option<&WebGlUniformLocation>, v: Float32List) {
         let _ = (location, v);
         match self.absent {}
@@ -113,7 +113,7 @@ impl WebGlRenderingContext {
 impl WebGlRenderingContext {
     /// `WebGLRenderingContext.uniform4fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform4fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform4fv"))]
     pub fn uniform_4_fv(&self, location: Option<&WebGlUniformLocation>, v: Float32List) {
         let _ = (location, v);
         match self.absent {}
@@ -121,7 +121,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniform1iv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1iv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform1iv"))]
     pub fn uniform_1_iv(&self, location: Option<&WebGlUniformLocation>, v: Int32List) {
         let _ = (location, v);
         match self.absent {}
@@ -129,7 +129,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniform2iv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2iv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform2iv"))]
     pub fn uniform_2_iv(&self, location: Option<&WebGlUniformLocation>, v: Int32List) {
         let _ = (location, v);
         match self.absent {}
@@ -137,7 +137,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniform3iv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3iv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform3iv"))]
     pub fn uniform_3_iv(&self, location: Option<&WebGlUniformLocation>, v: Int32List) {
         let _ = (location, v);
         match self.absent {}
@@ -145,7 +145,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniform4iv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform4iv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform4iv"))]
     pub fn uniform_4_iv(&self, location: Option<&WebGlUniformLocation>, v: Int32List) {
         let _ = (location, v);
         match self.absent {}
@@ -153,7 +153,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniformMatrix2fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniformMatrix2fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniformMatrix2fv"))]
     pub fn uniform_matrix_2_fv(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -166,7 +166,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniformMatrix3fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniformMatrix3fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniformMatrix3fv"))]
     pub fn uniform_matrix_3_fv(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -179,7 +179,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.uniformMatrix4fv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniformMatrix4fv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniformMatrix4fv"))]
     pub fn uniform_matrix_4_fv(
         &self,
         location: Option<&WebGlUniformLocation>,

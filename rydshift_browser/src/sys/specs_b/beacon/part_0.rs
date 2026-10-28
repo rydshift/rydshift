@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.sendBeacon`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "sendBeacon", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "sendBeacon", throws))]
     pub fn send_beacon(&self, url: &str) -> Result<bool, JsError> {
         let _ = url;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Navigator {
 
     /// `Navigator.sendBeacon`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "sendBeacon", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "sendBeacon", throws))]
     pub fn send_beacon_with_data(
         &self,
         url: &str,

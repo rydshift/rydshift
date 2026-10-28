@@ -5,20 +5,20 @@
 
 /// `DataTransferItem`: [MDN](https://developer.mozilla.org/docs/Web/API/DataTransferItem).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DataTransferItem"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DataTransferItem"))]
 pub struct DataTransferItem {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DataTransferItem {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DataTransferItem {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for DataTransferItem {
 impl Eq for DataTransferItem {}
 
 impl Handle for DataTransferItem {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DataTransferItem {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DataTransferItem"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DataTransferItem"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,21 +44,21 @@ impl Interface for DataTransferItem {
 impl DataTransferItem {
     /// `DataTransferItem.kind`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "kind"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "kind"))]
     pub fn kind(&self) -> String {
         match self.absent {}
     }
 
     /// `DataTransferItem.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `DataTransferItem.getAsString`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAsString"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAsString"))]
     pub fn get_as_string(&self, callback: Option<&JsFunction>) {
         let _ = callback;
         match self.absent {}
@@ -66,7 +66,7 @@ impl DataTransferItem {
 
     /// `DataTransferItem.getAsFile`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAsFile"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAsFile"))]
     pub fn get_as_file(&self) -> Option<File> {
         match self.absent {}
     }
@@ -74,7 +74,7 @@ impl DataTransferItem {
 
 /// `DragEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/DragEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DragEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DragEvent"))]
 pub struct DragEvent {
     pub(in crate::sys) parent: MouseEvent,
 }
@@ -82,21 +82,21 @@ pub struct DragEvent {
 impl std::ops::Deref for DragEvent {
     type Target = MouseEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &MouseEvent {
         &self.parent
     }
 }
 
 impl Clone for DragEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DragEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -106,14 +106,14 @@ impl PartialEq for DragEvent {
 impl Eq for DragEvent {}
 
 impl Handle for DragEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DragEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DragEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DragEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -122,7 +122,7 @@ impl Interface for DragEvent {
 impl DragEvent {
     /// `new DragEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DragEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DragEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<DragEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -130,7 +130,7 @@ impl DragEvent {
 
     /// `new DragEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DragEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DragEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -142,7 +142,7 @@ impl DragEvent {
 
     /// `DragEvent.dataTransfer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dataTransfer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dataTransfer"))]
     pub fn data_transfer(&self) -> Option<DataTransfer> {
         match self.absent {}
     }
@@ -150,20 +150,20 @@ impl DragEvent {
 
 /// `Origin`: [MDN](https://developer.mozilla.org/docs/Web/API/Origin).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Origin`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Origin"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Origin"))]
 pub struct Origin {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Origin {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Origin {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -173,14 +173,14 @@ impl PartialEq for Origin {
 impl Eq for Origin {}
 
 impl Handle for Origin {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Origin {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Origin"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Origin"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

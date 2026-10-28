@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// One of the platform's types the union `AudioContextRenderSizeCategoryOrUnsignedLong` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum AudioContextRenderSizeCategoryOrUnsignedLong {
     AudioContextRenderSizeCategory(AudioContextRenderSizeCategory),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnsignedLong(u32),
 }
 
@@ -25,11 +25,11 @@ impl From<u32> for AudioContextRenderSizeCategoryOrUnsignedLong {
 }
 
 /// One of the platform's types the union `ImageBufferSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ImageBufferSource {
     AllowSharedBufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ReadableStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ReadableStream"))]
     ReadableStream(ReadableStream),
 }
 
@@ -46,12 +46,12 @@ impl From<ReadableStream> for ImageBufferSource {
 }
 
 /// One of the platform's types the union `HtmlVideoElementOrVideoFrame` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum HtmlVideoElementOrVideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLVideoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLVideoElement"))]
     HtmlVideoElement(HtmlVideoElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoFrame"))]
     VideoFrame(VideoFrame),
 }
 
@@ -68,10 +68,10 @@ impl From<VideoFrame> for HtmlVideoElementOrVideoFrame {
 }
 
 /// One of the platform's types the union `GpuPipelineLayoutOrGpuAutoLayoutMode` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum GpuPipelineLayoutOrGpuAutoLayoutMode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUPipelineLayout"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUPipelineLayout"))]
     GpuPipelineLayout(GpuPipelineLayout),
     GpuAutoLayoutMode(GpuAutoLayoutMode),
 }
@@ -89,10 +89,10 @@ impl From<GpuAutoLayoutMode> for GpuPipelineLayoutOrGpuAutoLayoutMode {
 }
 
 /// One of the platform's types the union `GpuOrigin3D` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum GpuOrigin3D {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     GpuIntegerCoordinateSequence(Vec<u32>),
     GpuOrigin3DDict(Box<GpuOrigin3DDict>),
 }
@@ -110,22 +110,22 @@ impl From<GpuOrigin3DDict> for GpuOrigin3D {
 }
 
 /// One of the platform's types the union `GpuCopyExternalImageSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum GpuCopyExternalImageSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageBitmap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageBitmap"))]
     ImageBitmap(ImageBitmap),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageData"))]
     ImageData(ImageData),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLImageElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLImageElement"))]
     HtmlImageElement(HtmlImageElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLVideoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLVideoElement"))]
     HtmlVideoElement(HtmlVideoElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoFrame"))]
     VideoFrame(VideoFrame),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLCanvasElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLCanvasElement"))]
     HtmlCanvasElement(HtmlCanvasElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OffscreenCanvas"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OffscreenCanvas"))]
     OffscreenCanvas(OffscreenCanvas),
 }
 
@@ -172,10 +172,10 @@ impl From<OffscreenCanvas> for GpuCopyExternalImageSource {
 }
 
 /// One of the platform's types the union `GpuOrigin2D` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum GpuOrigin2D {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     GpuIntegerCoordinateSequence(Vec<u32>),
     GpuOrigin2DDict(Box<GpuOrigin2DDict>),
 }

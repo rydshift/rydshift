@@ -5,20 +5,20 @@
 
 /// `RestrictionTarget`: [MDN](https://developer.mozilla.org/docs/Web/API/RestrictionTarget).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.RestrictionTarget`).
-#[cfg_attr(rydshift, rydshift::host(interface = "RestrictionTarget"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RestrictionTarget"))]
 pub struct RestrictionTarget {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for RestrictionTarget {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RestrictionTarget {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for RestrictionTarget {
 impl Eq for RestrictionTarget {}
 
 impl Handle for RestrictionTarget {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RestrictionTarget {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RestrictionTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RestrictionTarget"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -46,7 +46,7 @@ impl RestrictionTarget {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RestrictionTarget.fromElement_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "RestrictionTarget.fromElement", throws, promise)
+        rydshift::web(static_method = "RestrictionTarget.fromElement", throws, promise)
     )]
     pub fn from_element(
         scope: &Global,
@@ -61,7 +61,7 @@ impl RestrictionTarget {
 impl BrowserCaptureMediaStreamTrack {
     /// `BrowserCaptureMediaStreamTrack.restrictTo`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BrowserCaptureMediaStreamTrack.restrictTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "restrictTo", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "restrictTo", throws, promise))]
     pub fn restrict_to(
         &self,
         feature: crate::features::BrowserCaptureMediaStreamTrackRestrictTo,

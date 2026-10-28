@@ -622,7 +622,7 @@ one that keeps exact parity.
 - **Scope:** Rust that drives a page: the DOM, events, timers, `fetch`, storage,
   and every other API of the platform.
 - **Bindings:** `rydshift_browser` is ordinary Rust, generated from webref's
-  WebIDL. Each item carries `#[rydshift::host(..)]`, which only rydshift reads: a
+  WebIDL. Each item carries `#[rydshift::web(..)]`, which only rydshift reads: a
   handle type per interface, a function per way a member can be called, a struct
   per dictionary, an enum per enumeration, union and set of exceptions. A call of a
   binding is the platform's own operation in the generated code

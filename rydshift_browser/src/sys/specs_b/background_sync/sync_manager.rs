@@ -5,20 +5,20 @@
 
 /// `SyncManager`: [MDN](https://developer.mozilla.org/docs/Web/API/SyncManager).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncManager`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SyncManager"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SyncManager"))]
 pub struct SyncManager {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SyncManager {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SyncManager {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for SyncManager {
 impl Eq for SyncManager {}
 
 impl Handle for SyncManager {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SyncManager {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SyncManager"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SyncManager"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for SyncManager {
 impl SyncManager {
     /// `SyncManager.register`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncManager.register`).
-    #[cfg_attr(rydshift, rydshift::host(method = "register", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "register", throws, promise))]
     pub fn register(&self, tag: &str) -> Promised<Result<(), JsError>> {
         let _ = tag;
         match self.absent {}
@@ -52,7 +52,7 @@ impl SyncManager {
 
     /// `SyncManager.getTags`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncManager.getTags`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getTags", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTags", promise))]
     pub fn get_tags(&self) -> Promised<Vec<String>> {
         match self.absent {}
     }
@@ -60,7 +60,7 @@ impl SyncManager {
 
 /// `SyncEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/SyncEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SyncEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SyncEvent"))]
 pub struct SyncEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -68,21 +68,21 @@ pub struct SyncEvent {
 impl std::ops::Deref for SyncEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for SyncEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SyncEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -92,14 +92,14 @@ impl PartialEq for SyncEvent {
 impl Eq for SyncEvent {}
 
 impl Handle for SyncEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SyncEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SyncEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SyncEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -108,7 +108,7 @@ impl Interface for SyncEvent {
 impl SyncEvent {
     /// `new SyncEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncEvent.SyncEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "SyncEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "SyncEvent"))]
     pub fn new(
         scope: &WorkerGlobalScope,
         feature: crate::features::SyncEvent,
@@ -121,14 +121,14 @@ impl SyncEvent {
 
     /// `SyncEvent.tag`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncEvent.tag`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "tag"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tag"))]
     pub fn tag(&self) -> String {
         match self.absent {}
     }
 
     /// `SyncEvent.lastChance`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncEvent.lastChance`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "lastChance"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lastChance"))]
     pub fn last_chance(&self) -> bool {
         match self.absent {}
     }
@@ -137,7 +137,7 @@ impl SyncEvent {
 impl ServiceWorkerRegistration {
     /// `ServiceWorkerRegistration.sync`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.sync`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sync"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sync"))]
     pub fn sync(&self, feature: crate::features::ServiceWorkerRegistrationSync) -> SyncManager {
         let _ = feature;
         match self.absent {}
@@ -147,7 +147,7 @@ impl ServiceWorkerRegistration {
 impl ServiceWorkerGlobalScope {
     /// `ServiceWorkerGlobalScope.onsync`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.sync_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsync"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsync"))]
     pub fn onsync(&self, feature: crate::features::ServiceWorkerGlobalScopeOnsync) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -155,7 +155,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onsync`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.sync_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsync"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsync"))]
     pub fn set_onsync(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnsync,
@@ -167,17 +167,17 @@ impl ServiceWorkerGlobalScope {
 }
 
 /// The dictionary `SyncEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct SyncEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "tag"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "tag"))]
     pub tag: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "lastChance"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "lastChance"))]
     pub last_chance: Option<bool>,
 }

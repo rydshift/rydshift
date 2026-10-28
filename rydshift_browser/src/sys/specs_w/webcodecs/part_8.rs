@@ -6,42 +6,42 @@
 impl VideoFrame {
     /// `VideoFrame.displayWidth`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.displayWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "displayWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "displayWidth"))]
     pub fn display_width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `VideoFrame.displayHeight`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.displayHeight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "displayHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "displayHeight"))]
     pub fn display_height(&self) -> u32 {
         match self.absent {}
     }
 
     /// `VideoFrame.duration`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.duration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(&self) -> Option<u64> {
         match self.absent {}
     }
 
     /// `VideoFrame.timestamp`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.timestamp`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "timestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timestamp"))]
     pub fn timestamp(&self) -> i64 {
         match self.absent {}
     }
 
     /// `VideoFrame.colorSpace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.colorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "colorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "colorSpace"))]
     pub fn color_space(&self) -> VideoColorSpace {
         match self.absent {}
     }
 
     /// `VideoFrame.metadata`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.VideoFrame.metadata`).
-    #[cfg_attr(rydshift, rydshift::host(method = "metadata", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "metadata", throws))]
     pub fn metadata(
         &self,
         feature: crate::features::VideoFrameMetadata,
@@ -52,14 +52,14 @@ impl VideoFrame {
 
     /// `VideoFrame.allocationSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.allocationSize`).
-    #[cfg_attr(rydshift, rydshift::host(method = "allocationSize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "allocationSize", throws))]
     pub fn allocation_size(&self) -> Result<u32, VideoFrameAllocationSizeError> {
         match self.absent {}
     }
 
     /// `VideoFrame.allocationSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.allocationSize`).
-    #[cfg_attr(rydshift, rydshift::host(method = "allocationSize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "allocationSize", throws))]
     pub fn allocation_size_with_options(
         &self,
         options: &VideoFrameCopyToOptions,
@@ -70,7 +70,7 @@ impl VideoFrame {
 
     /// `VideoFrame.copyTo`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.copyTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyTo", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyTo", throws, promise))]
     pub fn copy_to(&self, destination: &[u8]) -> Promised<Result<Vec<PlaneLayout>, JsError>> {
         let _ = destination;
         match self.absent {}
@@ -78,7 +78,7 @@ impl VideoFrame {
 
     /// `VideoFrame.copyTo`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.copyTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyTo", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyTo", throws, promise))]
     pub fn copy_to_with_options(
         &self,
         destination: &[u8],
@@ -92,14 +92,14 @@ impl VideoFrame {
 impl VideoFrame {
     /// `VideoFrame.clone`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.clone`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clone", throws))]
     pub fn clone_video_frame(&self) -> Result<VideoFrame, InvalidStateError> {
         match self.absent {}
     }
 
     /// `VideoFrame.close`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
@@ -107,20 +107,20 @@ impl VideoFrame {
 
 /// `VideoColorSpace`: [MDN](https://developer.mozilla.org/docs/Web/API/VideoColorSpace).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoColorSpace`).
-#[cfg_attr(rydshift, rydshift::host(interface = "VideoColorSpace"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "VideoColorSpace"))]
 pub struct VideoColorSpace {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for VideoColorSpace {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for VideoColorSpace {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -130,14 +130,14 @@ impl PartialEq for VideoColorSpace {
 impl Eq for VideoColorSpace {}
 
 impl Handle for VideoColorSpace {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for VideoColorSpace {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoColorSpace"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

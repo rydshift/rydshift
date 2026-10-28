@@ -6,7 +6,7 @@
 impl RtcDataChannel {
     /// `RTCDataChannel.bufferedAmountLowThreshold`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "bufferedAmountLowThreshold"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "bufferedAmountLowThreshold"))]
     pub fn set_buffered_amount_low_threshold(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.onopen`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onopen"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onopen"))]
     pub fn onopen(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCDataChannel.onopen`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onopen"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onopen"))]
     pub fn set_onopen(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.onbufferedamountlow`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbufferedamountlow"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbufferedamountlow"))]
     pub fn onbufferedamountlow(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCDataChannel.onbufferedamountlow`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbufferedamountlow"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbufferedamountlow"))]
     pub fn set_onbufferedamountlow(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCDataChannel.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -59,7 +59,7 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.onclosing`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCDataChannel.closing_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclosing"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onclosing"))]
     pub fn onclosing(&self, feature: crate::features::RtcDataChannelOnclosing) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -67,7 +67,7 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.onclosing`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCDataChannel.closing_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclosing"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onclosing"))]
     pub fn set_onclosing(
         &self,
         feature: crate::features::RtcDataChannelOnclosing,
@@ -79,7 +79,7 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.onclose`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclose"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onclose"))]
     pub fn onclose(&self) -> JsValue {
         match self.absent {}
     }
@@ -88,7 +88,7 @@ impl RtcDataChannel {
 impl RtcDataChannel {
     /// `RTCDataChannel.onclose`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclose"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onclose"))]
     pub fn set_onclose(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -96,21 +96,21 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
 
     /// `RTCDataChannel.onmessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessage"))]
     pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCDataChannel.onmessage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessage"))]
     pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -118,14 +118,14 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.binaryType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "binaryType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "binaryType"))]
     pub fn binary_type(&self) -> BinaryType {
         match self.absent {}
     }
 
     /// `RTCDataChannel.binaryType`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "binaryType"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "binaryType"))]
     pub fn set_binary_type(&self, value: BinaryType) {
         let _ = value;
         match self.absent {}
@@ -133,7 +133,7 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.send`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_str(&self, data: &str) -> Result<(), JsError> {
         let _ = data;
         match self.absent {}
@@ -141,7 +141,7 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.send`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_blob(&self, data: &Blob) -> Result<(), JsError> {
         let _ = data;
         match self.absent {}
@@ -149,7 +149,7 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.send`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_array_buffer(&self, data: &JsValue) -> Result<(), JsError> {
         let _ = data;
         match self.absent {}
@@ -157,7 +157,7 @@ impl RtcDataChannel {
 
     /// `RTCDataChannel.send`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "send", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "send", throws))]
     pub fn send_with_array_buffer_view(&self, data: &[u8]) -> Result<(), JsError> {
         let _ = data;
         match self.absent {}
@@ -166,7 +166,7 @@ impl RtcDataChannel {
 
 /// `RTCDataChannelEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCDataChannelEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCDataChannelEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCDataChannelEvent"))]
 pub struct RtcDataChannelEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -174,21 +174,21 @@ pub struct RtcDataChannelEvent {
 impl std::ops::Deref for RtcDataChannelEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for RtcDataChannelEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcDataChannelEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -198,14 +198,14 @@ impl PartialEq for RtcDataChannelEvent {
 impl Eq for RtcDataChannelEvent {}
 
 impl Handle for RtcDataChannelEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcDataChannelEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCDataChannelEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCDataChannelEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

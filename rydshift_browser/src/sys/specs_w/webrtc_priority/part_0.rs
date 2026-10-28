@@ -6,7 +6,7 @@
 impl RtcDataChannel {
     /// `RTCDataChannel.priority`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.RTCDataChannel.priority`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "priority"))]
     pub fn priority(&self, feature: crate::features::RtcDataChannelPriority) -> RtcPriorityType {
         let _ = feature;
         match self.absent {}
@@ -14,15 +14,15 @@ impl RtcDataChannel {
 }
 
 /// The enumeration `RTCPriorityType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcPriorityType {
-    #[cfg_attr(rydshift, rydshift::host(value = "very-low"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "very-low"))]
     VeryLow,
-    #[cfg_attr(rydshift, rydshift::host(value = "low"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "low"))]
     Low,
-    #[cfg_attr(rydshift, rydshift::host(value = "medium"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "medium"))]
     Medium,
-    #[cfg_attr(rydshift, rydshift::host(value = "high"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "high"))]
     High,
 }

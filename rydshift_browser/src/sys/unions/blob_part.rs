@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// One of the platform's types the union `BlobPart` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BlobPart {
     BufferSource(Vec<u8>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     Blob(Blob),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -39,14 +39,14 @@ impl From<&str> for BlobPart {
 }
 
 /// One of the platform's types the union `IdbObjectStoreOrIdbIndexOrIdbCursor` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum IdbObjectStoreOrIdbIndexOrIdbCursor {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBObjectStore"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBObjectStore"))]
     IdbObjectStore(IdbObjectStore),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBIndex"))]
     IdbIndex(IdbIndex),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBCursor"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBCursor"))]
     IdbCursor(IdbCursor),
 }
 
@@ -69,12 +69,12 @@ impl From<IdbCursor> for IdbObjectStoreOrIdbIndexOrIdbCursor {
 }
 
 /// One of the platform's types the union `StringOrStringSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrStringSequence {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     StringSequence(Vec<String>),
 }
 
@@ -97,12 +97,12 @@ impl From<Vec<String>> for StringOrStringSequence {
 }
 
 /// One of the platform's types the union `IdbObjectStoreOrIdbIndex` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum IdbObjectStoreOrIdbIndex {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBObjectStore"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBObjectStore"))]
     IdbObjectStore(IdbObjectStore),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBIndex"))]
     IdbIndex(IdbIndex),
 }
 
@@ -119,12 +119,12 @@ impl From<IdbIndex> for IdbObjectStoreOrIdbIndex {
 }
 
 /// One of the platform's types the union `StringOrTrustedScriptUrl` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrTrustedScriptUrl {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedScriptURL"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedScriptURL"))]
     TrustedScriptUrl(TrustedScriptUrl),
 }
 
@@ -147,11 +147,11 @@ impl From<TrustedScriptUrl> for StringOrTrustedScriptUrl {
 }
 
 /// One of the platform's types the union `Int32ArrayOrGLintSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum Int32ArrayOrGLintSequence {
     Int32Array(JsValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     GLintSequence(Vec<i32>),
 }
 
@@ -168,11 +168,11 @@ impl From<Vec<i32>> for Int32ArrayOrGLintSequence {
 }
 
 /// One of the platform's types the union `Int32ArrayOrGLsizeiSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum Int32ArrayOrGLsizeiSequence {
     Int32Array(JsValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     GLsizeiSequence(Vec<i32>),
 }
 

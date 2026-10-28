@@ -6,7 +6,7 @@
 impl HtmlTextAreaElement {
     /// `HTMLTextAreaElement.maxLength`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "maxLength"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "maxLength"))]
     pub fn set_max_length(&self, value: i32) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.minLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "minLength"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "minLength"))]
     pub fn min_length(&self) -> i32 {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.minLength`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "minLength"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "minLength"))]
     pub fn set_min_length(&self, value: i32) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.name`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "name"))]
     pub fn set_name(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.placeholder`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "placeholder"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "placeholder"))]
     pub fn placeholder(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.placeholder`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "placeholder"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "placeholder"))]
     pub fn set_placeholder(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -59,14 +59,14 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.readOnly`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readOnly"))]
     pub fn read_only(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.readOnly`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "readOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "readOnly"))]
     pub fn set_read_only(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -74,7 +74,7 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.required`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "required"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "required"))]
     pub fn required(&self) -> bool {
         match self.absent {}
     }
@@ -83,7 +83,7 @@ impl HtmlTextAreaElement {
 impl HtmlTextAreaElement {
     /// `HTMLTextAreaElement.required`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "required"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "required"))]
     pub fn set_required(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -91,14 +91,14 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.rows`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rows"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rows"))]
     pub fn rows(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.rows`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "rows"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "rows"))]
     pub fn set_rows(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -106,14 +106,14 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.wrap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "wrap"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "wrap"))]
     pub fn wrap(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.wrap`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "wrap"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "wrap"))]
     pub fn set_wrap(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -121,21 +121,21 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.defaultValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "defaultValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "defaultValue", throws))]
     pub fn default_value(&self) -> Result<String, JsError> {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.defaultValue`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "defaultValue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "defaultValue", throws))]
     pub fn set_default_value(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -143,14 +143,14 @@ impl HtmlTextAreaElement {
 
     /// `HTMLTextAreaElement.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTextAreaElement.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value"))]
     pub fn set_value(&self, value: &str) {
         let _ = value;
         match self.absent {}

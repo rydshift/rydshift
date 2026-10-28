@@ -6,7 +6,7 @@
 impl KeyframeEffect {
     /// `new KeyframeEffect(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "KeyframeEffect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "KeyframeEffect", throws))]
     pub fn new_with_element_and_object(
         scope: &Window,
         target: Option<&Element>,
@@ -18,7 +18,7 @@ impl KeyframeEffect {
 
     /// `new KeyframeEffect(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "KeyframeEffect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "KeyframeEffect", throws))]
     pub fn new_with_element_and_object_and_unrestricted_double_or_keyframe_effect_options(
         scope: &Window,
         target: Option<&Element>,
@@ -31,7 +31,7 @@ impl KeyframeEffect {
 
     /// `new KeyframeEffect(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "KeyframeEffect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "KeyframeEffect", throws))]
     pub fn new_with_keyframe_effect(
         scope: &Window,
         source: &KeyframeEffect,
@@ -42,14 +42,14 @@ impl KeyframeEffect {
 
     /// `KeyframeEffect.target`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `KeyframeEffect.target`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "target"))]
     pub fn set_target(&self, value: Option<&Element>) {
         let _ = value;
         match self.absent {}
@@ -57,14 +57,14 @@ impl KeyframeEffect {
 
     /// `KeyframeEffect.pseudoElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pseudoElement"))]
     pub fn pseudo_element(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `KeyframeEffect.pseudoElement`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "pseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "pseudoElement"))]
     pub fn set_pseudo_element(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -72,14 +72,14 @@ impl KeyframeEffect {
 
     /// `KeyframeEffect.composite`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "composite"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "composite"))]
     pub fn composite(&self) -> CompositeOperation {
         match self.absent {}
     }
 
     /// `KeyframeEffect.composite`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "composite"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "composite"))]
     pub fn set_composite(&self, value: CompositeOperation) {
         let _ = value;
         match self.absent {}
@@ -87,7 +87,7 @@ impl KeyframeEffect {
 
     /// `KeyframeEffect.getKeyframes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getKeyframes"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getKeyframes"))]
     pub fn get_keyframes(&self) -> Vec<JsValue> {
         match self.absent {}
     }
@@ -96,7 +96,7 @@ impl KeyframeEffect {
 impl KeyframeEffect {
     /// `KeyframeEffect.setKeyframes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setKeyframes", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setKeyframes", throws))]
     pub fn set_keyframes(&self, keyframes: &JsValue) -> Result<(), JsError> {
         let _ = keyframes;
         match self.absent {}
@@ -104,105 +104,105 @@ impl KeyframeEffect {
 }
 
 /// The dictionary `KeyframeAnimationOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct KeyframeAnimationOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "fill"))]
     pub fill: Option<FillMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "iterationStart"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iterationStart"))]
     pub iteration_start: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "iterations"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iterations"))]
     pub iterations: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "direction"))]
     pub direction: Option<PlaybackDirection>,
-    #[cfg_attr(rydshift, rydshift::host(member = "easing"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "easing"))]
     pub easing: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "delay"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "delay"))]
     pub delay: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "endDelay"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "endDelay"))]
     pub end_delay: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "playbackRate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "playbackRate"))]
     pub playback_rate: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "duration"))]
     pub duration: Option<UnrestrictedDoubleOrCssNumericValueOrString>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composite"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composite"))]
     pub composite: Option<CompositeOperation>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pseudoElement"))]
     pub pseudo_element: Option<Option<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "iterationComposite"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iterationComposite"))]
     pub iteration_composite: Option<
         crate::Detected<
             crate::features::KeyframeEffectOptionsIterationComposite,
             IterationCompositeOperation,
         >,
     >,
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "timeline"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "timeline"))]
     pub timeline: Option<
         crate::Detected<
             crate::features::KeyframeAnimationOptionsTimeline,
             Option<AnimationTimeline>,
         >,
     >,
-    #[cfg_attr(rydshift, rydshift::host(member = "rangeStart"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rangeStart"))]
     pub range_start: Option<
         crate::Detected<
             crate::features::KeyframeAnimationOptionsRangeStart,
             TimelineRangeOffsetOrCssNumericValueOrCssKeywordValueOrString,
         >,
     >,
-    #[cfg_attr(rydshift, rydshift::host(member = "rangeEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rangeEnd"))]
     pub range_end: Option<
         crate::Detected<
             crate::features::KeyframeAnimationOptionsRangeEnd,
             TimelineRangeOffsetOrCssNumericValueOrCssKeywordValueOrString,
         >,
     >,
-    #[cfg_attr(rydshift, rydshift::host(member = "trigger"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "trigger"))]
     pub trigger: Option<Option<AnimationTrigger>>,
 }
 
 /// The dictionary `GetAnimationsOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GetAnimationsOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "subtree"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "subtree"))]
     pub subtree: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pseudoElement"))]
     pub pseudo_element: Option<Option<String>>,
 }
 
 /// The dictionary `DocumentTimelineOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DocumentTimelineOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "originTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "originTime"))]
     pub origin_time: Option<f64>,
 }
 
 /// The enumeration `AnimationPlayState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AnimationPlayState {
-    #[cfg_attr(rydshift, rydshift::host(value = "idle"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "idle"))]
     Idle,
-    #[cfg_attr(rydshift, rydshift::host(value = "running"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "running"))]
     Running,
-    #[cfg_attr(rydshift, rydshift::host(value = "paused"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "paused"))]
     Paused,
-    #[cfg_attr(rydshift, rydshift::host(value = "finished"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "finished"))]
     Finished,
 }
 
 /// The enumeration `AnimationReplaceState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AnimationReplaceState {
-    #[cfg_attr(rydshift, rydshift::host(value = "active"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "active"))]
     Active,
-    #[cfg_attr(rydshift, rydshift::host(value = "removed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "removed"))]
     Removed,
-    #[cfg_attr(rydshift, rydshift::host(value = "persisted"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "persisted"))]
     Persisted,
 }

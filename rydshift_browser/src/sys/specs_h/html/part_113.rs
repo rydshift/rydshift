@@ -6,7 +6,7 @@
 impl OffscreenCanvasRenderingContext2D {
     /// `OffscreenCanvasRenderingContext2D.filter`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.filter`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "filter"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "filter"))]
     pub fn set_filter(
         &self,
         feature: crate::features::OffscreenCanvasRenderingContext2DFilter,
@@ -18,7 +18,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.clearRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearRect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearRect"))]
     pub fn clear_rect(&self, x: f64, y: f64, w: f64, h: f64) {
         let _ = (x, y, w, h);
         match self.absent {}
@@ -26,7 +26,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.fillRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fillRect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fillRect"))]
     pub fn fill_rect(&self, x: f64, y: f64, w: f64, h: f64) {
         let _ = (x, y, w, h);
         match self.absent {}
@@ -34,7 +34,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.strokeRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "strokeRect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "strokeRect"))]
     pub fn stroke_rect(&self, x: f64, y: f64, w: f64, h: f64) {
         let _ = (x, y, w, h);
         match self.absent {}
@@ -42,21 +42,21 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.beginPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "beginPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "beginPath"))]
     pub fn begin_path(&self) {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.fill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fill"))]
     pub fn fill(&self) {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.fill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fill"))]
     pub fn fill_with_canvas_fill_rule(&self, fill_rule: CanvasFillRule) {
         let _ = fill_rule;
         match self.absent {}
@@ -64,7 +64,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.fill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fill"))]
     pub fn fill_with_path_2_d(&self, path: &Path2D) {
         let _ = path;
         match self.absent {}
@@ -72,7 +72,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.fill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "fill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fill"))]
     pub fn fill_with_path_2_d_and_canvas_fill_rule(
         &self,
         path: &Path2D,
@@ -84,7 +84,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.stroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stroke"))]
     pub fn stroke(&self) {
         match self.absent {}
     }
@@ -93,7 +93,7 @@ impl OffscreenCanvasRenderingContext2D {
 impl OffscreenCanvasRenderingContext2D {
     /// `OffscreenCanvasRenderingContext2D.stroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stroke"))]
     pub fn stroke_with_path_2_d(&self, path: &Path2D) {
         let _ = path;
         match self.absent {}
@@ -101,14 +101,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.clip`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clip"))]
     pub fn clip(&self) {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.clip`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clip"))]
     pub fn clip_with_canvas_fill_rule(&self, fill_rule: CanvasFillRule) {
         let _ = fill_rule;
         match self.absent {}
@@ -116,7 +116,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.clip`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clip"))]
     pub fn clip_with_path_2_d(&self, path: &Path2D) {
         let _ = path;
         match self.absent {}
@@ -124,7 +124,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.clip`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clip"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clip"))]
     pub fn clip_with_path_2_d_and_canvas_fill_rule(
         &self,
         path: &Path2D,
@@ -136,7 +136,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.isPointInPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInPath"))]
     pub fn is_point_in_path_with_unrestricted_double_and_unrestricted_double(
         &self,
         x: f64,
@@ -148,7 +148,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.isPointInPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInPath"))]
     pub fn is_point_in_path_with_unrestricted_double_and_unrestricted_double_and_canvas_fill_rule(
         &self,
         x: f64,
@@ -161,7 +161,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.isPointInPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInPath"))]
     pub fn is_point_in_path_with_path_2_d_and_unrestricted_double_and_unrestricted_double(
         &self,
         path: &Path2D,
@@ -174,7 +174,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.isPointInPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInPath"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInPath"))]
     pub fn is_point_in_path_with_path_2_d_and_unrestricted_double_and_unrestricted_double_and_canvas_fill_rule(
         &self,
         path: &Path2D,
@@ -188,7 +188,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.isPointInStroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInStroke"))]
     pub fn is_point_in_stroke_with_unrestricted_double_and_unrestricted_double(
         &self,
         x: f64,

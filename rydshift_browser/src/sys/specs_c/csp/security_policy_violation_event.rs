@@ -5,7 +5,7 @@
 
 /// `SecurityPolicyViolationEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/SecurityPolicyViolationEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SecurityPolicyViolationEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SecurityPolicyViolationEvent"))]
 pub struct SecurityPolicyViolationEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct SecurityPolicyViolationEvent {
 impl std::ops::Deref for SecurityPolicyViolationEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for SecurityPolicyViolationEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SecurityPolicyViolationEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SecurityPolicyViolationEvent {
 impl Eq for SecurityPolicyViolationEvent {}
 
 impl Handle for SecurityPolicyViolationEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SecurityPolicyViolationEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SecurityPolicyViolationEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SecurityPolicyViolationEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -55,7 +55,7 @@ impl SecurityPolicyViolationEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "SecurityPolicyViolationEvent", throws)
+        rydshift::web(constructor = "SecurityPolicyViolationEvent", throws)
     )]
     pub fn new(scope: &Global, type_: &str) -> Result<SecurityPolicyViolationEvent, JsError> {
         let _ = type_;
@@ -66,7 +66,7 @@ impl SecurityPolicyViolationEvent {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "SecurityPolicyViolationEvent", throws)
+        rydshift::web(constructor = "SecurityPolicyViolationEvent", throws)
     )]
     pub fn new_with_event_init_dict(
         scope: &Global,
@@ -79,56 +79,56 @@ impl SecurityPolicyViolationEvent {
 
     /// `SecurityPolicyViolationEvent.documentURI`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "documentURI"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "documentURI"))]
     pub fn document_uri(&self) -> String {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.referrer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "referrer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "referrer"))]
     pub fn referrer(&self) -> String {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.blockedURI`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "blockedURI"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "blockedURI"))]
     pub fn blocked_uri(&self) -> String {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.effectiveDirective`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "effectiveDirective"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "effectiveDirective"))]
     pub fn effective_directive(&self) -> String {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.violatedDirective`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "violatedDirective"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "violatedDirective"))]
     pub fn violated_directive(&self) -> String {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.originalPolicy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "originalPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "originalPolicy"))]
     pub fn original_policy(&self) -> String {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.sourceFile`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceFile"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sourceFile"))]
     pub fn source_file(&self) -> String {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.sample`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sample"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sample"))]
     pub fn sample(&self) -> String {
         match self.absent {}
     }
@@ -137,75 +137,75 @@ impl SecurityPolicyViolationEvent {
 impl SecurityPolicyViolationEvent {
     /// `SecurityPolicyViolationEvent.disposition`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "disposition"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "disposition"))]
     pub fn disposition(&self) -> SecurityPolicyViolationEventDisposition {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.statusCode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "statusCode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "statusCode"))]
     pub fn status_code(&self) -> u16 {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.lineNumber`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lineNumber"))]
     pub fn line_number(&self) -> u32 {
         match self.absent {}
     }
 
     /// `SecurityPolicyViolationEvent.columnNumber`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "columnNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "columnNumber"))]
     pub fn column_number(&self) -> u32 {
         match self.absent {}
     }
 }
 
 /// The dictionary `SecurityPolicyViolationEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SecurityPolicyViolationEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "documentURI"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "documentURI"))]
     pub document_uri: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referrer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referrer"))]
     pub referrer: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "blockedURI"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "blockedURI"))]
     pub blocked_uri: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "violatedDirective"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "violatedDirective"))]
     pub violated_directive: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "effectiveDirective"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "effectiveDirective"))]
     pub effective_directive: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "originalPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "originalPolicy"))]
     pub original_policy: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceFile"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceFile"))]
     pub source_file: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sample"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sample"))]
     pub sample: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "disposition"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "disposition"))]
     pub disposition: Option<SecurityPolicyViolationEventDisposition>,
-    #[cfg_attr(rydshift, rydshift::host(member = "statusCode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "statusCode"))]
     pub status_code: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "lineNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "lineNumber"))]
     pub line_number: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "columnNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "columnNumber"))]
     pub column_number: Option<u32>,
 }
 
 /// The enumeration `SecurityPolicyViolationEventDisposition`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SecurityPolicyViolationEventDisposition {
-    #[cfg_attr(rydshift, rydshift::host(value = "enforce"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "enforce"))]
     Enforce,
-    #[cfg_attr(rydshift, rydshift::host(value = "report"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "report"))]
     Report,
 }

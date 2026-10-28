@@ -4,39 +4,39 @@
 // again; never edit it.
 
 /// The dictionary `XRReferenceSpaceEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrReferenceSpaceEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referenceSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referenceSpace"))]
     pub reference_space: XrReferenceSpace,
-    #[cfg_attr(rydshift, rydshift::host(member = "transform"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "transform"))]
     pub transform: Option<Option<XrRigidTransform>>,
 }
 
 /// The dictionary `XRVisibilityMaskChangeEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrVisibilityMaskChangeEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "session"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "session"))]
     pub session: XrSession,
-    #[cfg_attr(rydshift, rydshift::host(member = "eye"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "eye"))]
     pub eye: XrEye,
-    #[cfg_attr(rydshift, rydshift::host(member = "index"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "index"))]
     pub index: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "vertices"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "vertices"))]
     pub vertices: JsValue,
-    #[cfg_attr(rydshift, rydshift::host(member = "indices"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "indices"))]
     pub indices: JsValue,
 }

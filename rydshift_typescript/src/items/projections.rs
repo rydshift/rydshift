@@ -6,7 +6,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{Generics, TraitRef};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::place_projection;
-use rydshift_ir::types::{AssociatedTypeId, HostType, StdAssociatedType, Type};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::calls::records::members::runtime_bound;
@@ -45,8 +45,8 @@ pub(super) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
             }
             collect_projections(result, output);
         }
-        Type::Host(HostType::Runtime { arguments, .. }) => {
-            for argument in arguments {
+        Type::Host(host) => {
+            for argument in host.arguments() {
                 collect_projections(argument, output);
             }
         }
@@ -58,7 +58,6 @@ pub(super) fn collect_projections(ty: &Type, output: &mut Vec<Type>) {
         | Type::Int(_)
         | Type::Float(_)
         | Type::TraitObject(_)
-        | Type::Host(_)
         | Type::Parameter(_) => {}
     }
 }

@@ -5,7 +5,7 @@
 
 /// `HTMLCameraElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLCameraElement).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLCameraElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLCameraElement"))]
 pub struct HtmlCameraElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlCameraElement {
 impl std::ops::Deref for HtmlCameraElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlCameraElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlCameraElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlCameraElement {
 impl Eq for HtmlCameraElement {}
 
 impl Handle for HtmlCameraElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlCameraElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLCameraElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLCameraElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,28 +53,28 @@ impl Interface for HtmlCameraElement {
 impl HtmlCameraElement {
     /// `HTMLCameraElement.track`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.track`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "track"))]
     pub fn track(&self) -> Option<MediaStreamTrack> {
         match self.absent {}
     }
 
     /// `HTMLCameraElement.error`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.error`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "error"))]
     pub fn error(&self) -> Option<DomException> {
         match self.absent {}
     }
 
     /// `HTMLCameraElement.setConstraints`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.setConstraints`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setConstraints"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setConstraints"))]
     pub fn set_constraints(&self) {
         match self.absent {}
     }
 
     /// `HTMLCameraElement.setConstraints`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.setConstraints`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setConstraints"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setConstraints"))]
     pub fn set_constraints_with_constraints(&self, constraints: &MediaTrackConstraintSet) {
         let _ = constraints;
         match self.absent {}
@@ -82,14 +82,14 @@ impl HtmlCameraElement {
 
     /// `HTMLCameraElement.ontrack`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.track_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontrack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontrack"))]
     pub fn ontrack(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLCameraElement.ontrack`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.track_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontrack"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontrack"))]
     pub fn set_ontrack(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -97,14 +97,14 @@ impl HtmlCameraElement {
 
     /// `HTMLCameraElement.onerror`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLCameraElement.onerror`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -112,14 +112,14 @@ impl HtmlCameraElement {
 
     /// `HTMLCameraElement.oncancel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.cancel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncancel"))]
     pub fn oncancel(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLCameraElement.oncancel`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLCameraElement.cancel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncancel"))]
     pub fn set_oncancel(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -128,7 +128,7 @@ impl HtmlCameraElement {
 
 /// `HTMLMicrophoneElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLMicrophoneElement).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLMicrophoneElement`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLMicrophoneElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLMicrophoneElement"))]
 pub struct HtmlMicrophoneElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -136,21 +136,21 @@ pub struct HtmlMicrophoneElement {
 impl std::ops::Deref for HtmlMicrophoneElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlMicrophoneElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlMicrophoneElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -160,14 +160,14 @@ impl PartialEq for HtmlMicrophoneElement {
 impl Eq for HtmlMicrophoneElement {}
 
 impl Handle for HtmlMicrophoneElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlMicrophoneElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLMicrophoneElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLMicrophoneElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

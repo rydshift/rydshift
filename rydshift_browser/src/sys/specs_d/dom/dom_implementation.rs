@@ -5,20 +5,20 @@
 
 /// `DOMImplementation`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMImplementation).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMImplementation"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DOMImplementation"))]
 pub struct DomImplementation {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DomImplementation {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DomImplementation {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for DomImplementation {
 impl Eq for DomImplementation {}
 
 impl Handle for DomImplementation {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DomImplementation {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMImplementation"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMImplementation"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for DomImplementation {
 impl DomImplementation {
     /// `DOMImplementation.createDocumentType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createDocumentType", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createDocumentType", throws))]
     pub fn create_document_type(
         &self,
         name: &str,
@@ -57,7 +57,7 @@ impl DomImplementation {
 
     /// `DOMImplementation.createDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createDocument", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createDocument", throws))]
     pub fn create_document(
         &self,
         namespace: Option<&str>,
@@ -69,7 +69,7 @@ impl DomImplementation {
 
     /// `DOMImplementation.createDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createDocument", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createDocument", throws))]
     pub fn create_document_with_doctype(
         &self,
         namespace: Option<&str>,
@@ -82,7 +82,7 @@ impl DomImplementation {
 
     /// `DOMImplementation.createHTMLDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createHTMLDocument", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createHTMLDocument", throws))]
     pub fn create_html_document(
         &self,
     ) -> Result<Document, DomImplementationCreateHtmlDocumentError> {
@@ -91,7 +91,7 @@ impl DomImplementation {
 
     /// `DOMImplementation.createHTMLDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createHTMLDocument", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createHTMLDocument", throws))]
     pub fn create_html_document_with_title(
         &self,
         title: &str,
@@ -102,7 +102,7 @@ impl DomImplementation {
 
     /// `DOMImplementation.hasFeature`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DOMImplementation.hasFeature`).
-    #[cfg_attr(rydshift, rydshift::host(method = "hasFeature"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasFeature"))]
     pub fn has_feature(&self) -> bool {
         match self.absent {}
     }
@@ -110,7 +110,7 @@ impl DomImplementation {
 
 /// `DocumentType`: [MDN](https://developer.mozilla.org/docs/Web/API/DocumentType).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DocumentType"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DocumentType"))]
 pub struct DocumentType {
     pub(in crate::sys) parent: Node,
 }
@@ -118,21 +118,21 @@ pub struct DocumentType {
 impl std::ops::Deref for DocumentType {
     type Target = Node;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Node {
         &self.parent
     }
 }
 
 impl Clone for DocumentType {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DocumentType {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -142,14 +142,14 @@ impl PartialEq for DocumentType {
 impl Eq for DocumentType {}
 
 impl Handle for DocumentType {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DocumentType {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DocumentType"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DocumentType"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -158,28 +158,28 @@ impl Interface for DocumentType {
 impl DocumentType {
     /// `DocumentType.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `DocumentType.publicId`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "publicId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "publicId"))]
     pub fn public_id(&self) -> String {
         match self.absent {}
     }
 
     /// `DocumentType.systemId`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "systemId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "systemId"))]
     pub fn system_id(&self) -> String {
         match self.absent {}
     }
 
     /// `DocumentType.before`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "before", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "before", throws, variadic))]
     pub fn before(&self, nodes: &[NodeOrString]) -> Result<(), DocumentTypeBeforeError> {
         let _ = nodes;
         match self.absent {}
@@ -187,7 +187,7 @@ impl DocumentType {
 
     /// `DocumentType.after`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "after", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "after", throws, variadic))]
     pub fn after(&self, nodes: &[NodeOrString]) -> Result<(), DocumentTypeAfterError> {
         let _ = nodes;
         match self.absent {}
@@ -195,7 +195,7 @@ impl DocumentType {
 
     /// `DocumentType.replaceWith`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "replaceWith", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "replaceWith", throws, variadic))]
     pub fn replace_with(&self, nodes: &[NodeOrString]) -> Result<(), DocumentTypeReplaceWithError> {
         let _ = nodes;
         match self.absent {}
@@ -203,7 +203,7 @@ impl DocumentType {
 
     /// `DocumentType.remove`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "remove"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "remove"))]
     pub fn remove(&self) {
         match self.absent {}
     }

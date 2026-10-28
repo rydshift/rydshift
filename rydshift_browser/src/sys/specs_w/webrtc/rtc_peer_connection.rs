@@ -5,7 +5,7 @@
 
 /// `RTCPeerConnection`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCPeerConnection).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCPeerConnection"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCPeerConnection"))]
 pub struct RtcPeerConnection {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct RtcPeerConnection {
 impl std::ops::Deref for RtcPeerConnection {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for RtcPeerConnection {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcPeerConnection {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for RtcPeerConnection {
 impl Eq for RtcPeerConnection {}
 
 impl Handle for RtcPeerConnection {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcPeerConnection {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCPeerConnection"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCPeerConnection"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for RtcPeerConnection {
 impl RtcPeerConnection {
     /// `new RTCPeerConnection(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCPeerConnection", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCPeerConnection", throws))]
     pub fn new(scope: &Window) -> Result<RtcPeerConnection, JsError> {
         match scope.absent {}
     }
 
     /// `new RTCPeerConnection(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RTCPeerConnection", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RTCPeerConnection", throws))]
     pub fn new_with_configuration(
         scope: &Window,
         configuration: &RtcConfiguration,
@@ -71,14 +71,14 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.createOffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createOffer", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createOffer", throws, promise))]
     pub fn create_offer(&self) -> Promised<Result<RtcSessionDescriptionInit, JsError>> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.createOffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createOffer", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createOffer", throws, promise))]
     pub fn create_offer_with_rtc_offer_options(
         &self,
         options: &RtcOfferOptions,
@@ -89,14 +89,14 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.createAnswer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createAnswer", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createAnswer", throws, promise))]
     pub fn create_answer(&self) -> Promised<Result<RtcSessionDescriptionInit, JsError>> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.createAnswer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createAnswer", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createAnswer", throws, promise))]
     pub fn create_answer_with_rtc_answer_options(
         &self,
         options: &RtcAnswerOptions,
@@ -109,7 +109,7 @@ impl RtcPeerConnection {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "setLocalDescription", throws, promise)
+        rydshift::web(method = "setLocalDescription", throws, promise)
     )]
     pub fn set_local_description(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
@@ -119,7 +119,7 @@ impl RtcPeerConnection {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "setLocalDescription", throws, promise)
+        rydshift::web(method = "setLocalDescription", throws, promise)
     )]
     pub fn set_local_description_with_rtc_local_session_description_init(
         &self,
@@ -131,14 +131,14 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.localDescription`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "localDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "localDescription"))]
     pub fn local_description(&self) -> Option<RtcSessionDescription> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.currentLocalDescription`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentLocalDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentLocalDescription"))]
     pub fn current_local_description(&self) -> Option<RtcSessionDescription> {
         match self.absent {}
     }
@@ -147,7 +147,7 @@ impl RtcPeerConnection {
 impl RtcPeerConnection {
     /// `RTCPeerConnection.pendingLocalDescription`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pendingLocalDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pendingLocalDescription"))]
     pub fn pending_local_description(&self) -> Option<RtcSessionDescription> {
         match self.absent {}
     }
@@ -156,7 +156,7 @@ impl RtcPeerConnection {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "setRemoteDescription", throws, promise)
+        rydshift::web(method = "setRemoteDescription", throws, promise)
     )]
     pub fn set_remote_description_with_rtc_session_description_init(
         &self,
@@ -168,35 +168,35 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.remoteDescription`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "remoteDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "remoteDescription"))]
     pub fn remote_description(&self) -> Option<RtcSessionDescription> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.currentRemoteDescription`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentRemoteDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentRemoteDescription"))]
     pub fn current_remote_description(&self) -> Option<RtcSessionDescription> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.pendingRemoteDescription`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pendingRemoteDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pendingRemoteDescription"))]
     pub fn pending_remote_description(&self) -> Option<RtcSessionDescription> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.addIceCandidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addIceCandidate", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addIceCandidate", throws, promise))]
     pub fn add_ice_candidate(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.addIceCandidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addIceCandidate", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addIceCandidate", throws, promise))]
     pub fn add_ice_candidate_with_rtc_ice_candidate_init(
         &self,
         candidate: &RtcIceCandidateInit,
@@ -207,21 +207,21 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.signalingState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "signalingState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "signalingState"))]
     pub fn signaling_state(&self) -> RtcSignalingState {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.iceGatheringState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "iceGatheringState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "iceGatheringState"))]
     pub fn ice_gathering_state(&self) -> RtcIceGatheringState {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.iceConnectionState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "iceConnectionState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "iceConnectionState"))]
     pub fn ice_connection_state(&self) -> RtcIceConnectionState {
         match self.absent {}
     }

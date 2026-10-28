@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.globalPrivacyControl`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.Navigator.globalPrivacyControl`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "globalPrivacyControl"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "globalPrivacyControl"))]
     pub fn global_privacy_control(
         &self,
         feature: crate::features::NavigatorGlobalPrivacyControl,
@@ -19,7 +19,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.globalPrivacyControl`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.WorkerNavigator.globalPrivacyControl`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "globalPrivacyControl"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "globalPrivacyControl"))]
     pub fn global_privacy_control(
         &self,
         feature: crate::features::WorkerNavigatorGlobalPrivacyControl,

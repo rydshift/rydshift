@@ -6,7 +6,7 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.texSubImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage2D", throws))]
     pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_tex_image_source(
         &self,
         feature: crate::features::WebGl2RenderingContextTexSubImage2D,
@@ -18,7 +18,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texSubImage2D`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.texSubImage2D`).
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage2D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage2D", throws))]
     pub fn tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view_and_unsigned_long_long(
         &self,
         feature: crate::features::WebGl2RenderingContextTexSubImage2D,
@@ -30,7 +30,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage2D"))]
     pub fn compressed_tex_image_2_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lsizei_and_g_lintptr(
         &self,
         arguments: WebGl2RenderingContextCompressedTexImage2DImageSizeOffsetArguments,
@@ -41,7 +41,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage2D"))]
     pub fn compressed_tex_image_2_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view(
         &self,
         arguments: WebGl2RenderingContextCompressedTexImage2DSrcDataArguments<'_>,
@@ -52,7 +52,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage2D"))]
     pub fn compressed_tex_image_2_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view_and_unsigned_long_long(
         &self,
         arguments: WebGl2RenderingContextCompressedTexImage2DSrcDataSrcOffsetArguments<'_>,
@@ -63,7 +63,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage2D"))]
     pub fn compressed_tex_image_2_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view_and_unsigned_long_long_and_g_luint(
         &self,
         arguments: WebGl2RenderingContextCompressedTexImage2DSrcDataSrcOffsetSrcLengthOverrideArguments<'_>,
@@ -74,7 +74,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexSubImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage2D"))]
     pub fn compressed_tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lsizei_and_g_lintptr(
         &self,
         arguments: WebGl2RenderingContextCompressedTexSubImage2DImageSizeOffsetArguments,
@@ -85,7 +85,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexSubImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage2D"))]
     pub fn compressed_tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_array_buffer_view(
         &self,
         arguments: WebGl2RenderingContextCompressedTexSubImage2DSrcDataArguments<'_>,
@@ -96,7 +96,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexSubImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage2D"))]
     pub fn compressed_tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_array_buffer_view_and_unsigned_long_long(
         &self,
         arguments: WebGl2RenderingContextCompressedTexSubImage2DSrcDataSrcOffsetArguments<'_>,
@@ -107,7 +107,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexSubImage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage2D"))]
     pub fn compressed_tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_array_buffer_view_and_unsigned_long_long_and_g_luint(
         &self,
         arguments: WebGl2RenderingContextCompressedTexSubImage2DSrcDataSrcOffsetSrcLengthOverrideArguments<'_>,

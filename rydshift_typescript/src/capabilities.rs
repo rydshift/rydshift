@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 use rydshift_ir::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandSupport, IslandTarget, OptInHint,
 };
+use rydshift_ir::host::HostPlatform;
 use rydshift_ir::plugin::{IR_VERSION, Islands};
 
 use super::CONVENTIONS;
@@ -30,6 +31,7 @@ pub(super) fn capabilities(islands: Islands) -> Capabilities {
                 help: "set `islands = true` in rydshift.toml, or pass `--islands`".to_owned(),
             }),
         },
+        hosts: BTreeSet::from([HostPlatform::Web]),
         decisions: declared(),
     }
 }

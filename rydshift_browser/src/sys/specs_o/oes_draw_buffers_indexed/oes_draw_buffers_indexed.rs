@@ -5,20 +5,20 @@
 
 /// `OES_draw_buffers_indexed`: [MDN](https://developer.mozilla.org/docs/Web/API/OES_draw_buffers_indexed).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OES_draw_buffers_indexed"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OES_draw_buffers_indexed"))]
 pub struct OesDrawBuffersIndexed {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for OesDrawBuffersIndexed {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OesDrawBuffersIndexed {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for OesDrawBuffersIndexed {
 impl Eq for OesDrawBuffersIndexed {}
 
 impl Handle for OesDrawBuffersIndexed {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -37,7 +37,7 @@ impl Handle for OesDrawBuffersIndexed {
 impl OesDrawBuffersIndexed {
     /// `OES_draw_buffers_indexed.enableiOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "enableiOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "enableiOES"))]
     pub fn enablei_oes(&self, target: u32, index: u32) {
         let _ = (target, index);
         match self.absent {}
@@ -45,7 +45,7 @@ impl OesDrawBuffersIndexed {
 
     /// `OES_draw_buffers_indexed.disableiOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "disableiOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "disableiOES"))]
     pub fn disablei_oes(&self, target: u32, index: u32) {
         let _ = (target, index);
         match self.absent {}
@@ -53,7 +53,7 @@ impl OesDrawBuffersIndexed {
 
     /// `OES_draw_buffers_indexed.blendEquationiOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blendEquationiOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blendEquationiOES"))]
     pub fn blend_equationi_oes(&self, buf: u32, mode: u32) {
         let _ = (buf, mode);
         match self.absent {}
@@ -61,7 +61,7 @@ impl OesDrawBuffersIndexed {
 
     /// `OES_draw_buffers_indexed.blendEquationSeparateiOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blendEquationSeparateiOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blendEquationSeparateiOES"))]
     pub fn blend_equation_separatei_oes(&self, buf: u32, mode_rgb: u32, mode_alpha: u32) {
         let _ = (buf, mode_rgb, mode_alpha);
         match self.absent {}
@@ -69,7 +69,7 @@ impl OesDrawBuffersIndexed {
 
     /// `OES_draw_buffers_indexed.blendFunciOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blendFunciOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blendFunciOES"))]
     pub fn blend_funci_oes(&self, buf: u32, src: u32, dst: u32) {
         let _ = (buf, src, dst);
         match self.absent {}
@@ -77,7 +77,7 @@ impl OesDrawBuffersIndexed {
 
     /// `OES_draw_buffers_indexed.blendFuncSeparateiOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blendFuncSeparateiOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blendFuncSeparateiOES"))]
     pub fn blend_func_separatei_oes(
         &self,
         buf: u32,
@@ -92,7 +92,7 @@ impl OesDrawBuffersIndexed {
 
     /// `OES_draw_buffers_indexed.colorMaskiOES`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "colorMaskiOES"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "colorMaskiOES"))]
     pub fn color_maski_oes(&self, buf: u32, r: bool, g: bool, b: bool, a: bool) {
         let _ = (buf, r, g, b, a);
         match self.absent {}

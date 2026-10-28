@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `HTMLMediaElement.videoTracks`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.videoTracks`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementVideoTracks {
     _detected: (),
@@ -15,7 +15,7 @@ impl HtmlMediaElementVideoTracks {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLMediaElement.videoTracks")
+        rydshift::web(detect_member = "HTMLMediaElement.videoTracks")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl HtmlMediaElementVideoTracks {
 
 /// Proof that the scope has `HTMLMediaElement.sinkId`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.sinkId`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementSinkId {
     _detected: (),
@@ -32,7 +32,7 @@ pub struct HtmlMediaElementSinkId {
 
 impl HtmlMediaElementSinkId {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLMediaElement.sinkId"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLMediaElement.sinkId"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -40,7 +40,7 @@ impl HtmlMediaElementSinkId {
 
 /// Proof that the scope has `HTMLMediaElement.setSinkId`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.setSinkId`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementSetSinkId {
     _detected: (),
@@ -48,7 +48,7 @@ pub struct HtmlMediaElementSetSinkId {
 
 impl HtmlMediaElementSetSinkId {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLMediaElement.setSinkId"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLMediaElement.setSinkId"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -56,7 +56,7 @@ impl HtmlMediaElementSetSinkId {
 
 /// Proof that the scope has `HTMLMediaElement.onwaitingforkey`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.waitingforkey_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementOnwaitingforkey {
     _detected: (),
@@ -66,7 +66,7 @@ impl HtmlMediaElementOnwaitingforkey {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLMediaElement.onwaitingforkey")
+        rydshift::web(detect_member = "HTMLMediaElement.onwaitingforkey")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -75,7 +75,7 @@ impl HtmlMediaElementOnwaitingforkey {
 
 /// Proof that the scope has `HTMLMediaElement.captureStream`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.HTMLMediaElement.captureStream`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementCaptureStream {
     _detected: (),
@@ -85,7 +85,7 @@ impl HtmlMediaElementCaptureStream {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLMediaElement.captureStream")
+        rydshift::web(detect_member = "HTMLMediaElement.captureStream")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -94,7 +94,7 @@ impl HtmlMediaElementCaptureStream {
 
 /// Proof that the scope has `HTMLMediaElement.remote`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.remote`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementRemote {
     _detected: (),
@@ -102,7 +102,7 @@ pub struct HtmlMediaElementRemote {
 
 impl HtmlMediaElementRemote {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLMediaElement.remote"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLMediaElement.remote"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -110,7 +110,7 @@ impl HtmlMediaElementRemote {
 
 /// Proof that the scope has `HTMLMediaElement.disableRemotePlayback`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.disableRemotePlayback`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementDisableRemotePlayback {
     _detected: (),
@@ -120,7 +120,7 @@ impl HtmlMediaElementDisableRemotePlayback {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLMediaElement.disableRemotePlayback")
+        rydshift::web(detect_member = "HTMLMediaElement.disableRemotePlayback")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -129,7 +129,7 @@ impl HtmlMediaElementDisableRemotePlayback {
 
 /// Proof that the scope has `AudioTrackList`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrackList`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AudioTrackList {
     _detected: (),
@@ -137,7 +137,7 @@ pub struct AudioTrackList {
 
 impl AudioTrackList {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "AudioTrackList"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "AudioTrackList"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -145,7 +145,7 @@ impl AudioTrackList {
 
 /// Proof that the scope has `AudioTrack`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrack`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AudioTrack {
     _detected: (),
@@ -153,7 +153,7 @@ pub struct AudioTrack {
 
 impl AudioTrack {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "AudioTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "AudioTrack"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -161,7 +161,7 @@ impl AudioTrack {
 
 /// Proof that the scope has `AudioTrack.sourceBuffer`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrack.sourceBuffer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AudioTrackSourceBuffer {
     _detected: (),
@@ -169,7 +169,7 @@ pub struct AudioTrackSourceBuffer {
 
 impl AudioTrackSourceBuffer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "AudioTrack.sourceBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "AudioTrack.sourceBuffer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -177,7 +177,7 @@ impl AudioTrackSourceBuffer {
 
 /// Proof that the scope has `VideoTrackList`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrackList`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct VideoTrackList {
     _detected: (),
@@ -185,7 +185,7 @@ pub struct VideoTrackList {
 
 impl VideoTrackList {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "VideoTrackList"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "VideoTrackList"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

@@ -6,7 +6,7 @@
 impl MediaStreamTrack {
     /// `MediaStreamTrack.getCaptureHandle`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.MediaStreamTrack.getCaptureHandle`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getCaptureHandle"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getCaptureHandle"))]
     pub fn get_capture_handle(
         &self,
         feature: crate::features::MediaStreamTrackGetCaptureHandle,
@@ -17,7 +17,7 @@ impl MediaStreamTrack {
 
     /// `MediaStreamTrack.oncapturehandlechange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.MediaStreamTrack.capturehandlechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncapturehandlechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncapturehandlechange"))]
     pub fn oncapturehandlechange(
         &self,
         feature: crate::features::MediaStreamTrackOncapturehandlechange,
@@ -28,7 +28,7 @@ impl MediaStreamTrack {
 
     /// `MediaStreamTrack.oncapturehandlechange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.MediaStreamTrack.capturehandlechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncapturehandlechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncapturehandlechange"))]
     pub fn set_oncapturehandlechange(
         &self,
         feature: crate::features::MediaStreamTrackOncapturehandlechange,
@@ -42,7 +42,7 @@ impl MediaStreamTrack {
 impl MediaDevices {
     /// `MediaDevices.setCaptureHandleConfig`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.MediaDevices.setCaptureHandleConfig`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setCaptureHandleConfig"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setCaptureHandleConfig"))]
     pub fn set_capture_handle_config(
         &self,
         feature: crate::features::MediaDevicesSetCaptureHandleConfig,
@@ -53,7 +53,7 @@ impl MediaDevices {
 
     /// `MediaDevices.setCaptureHandleConfig`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.MediaDevices.setCaptureHandleConfig`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setCaptureHandleConfig"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setCaptureHandleConfig"))]
     pub fn set_capture_handle_config_with_config(
         &self,
         feature: crate::features::MediaDevicesSetCaptureHandleConfig,
@@ -65,23 +65,23 @@ impl MediaDevices {
 }
 
 /// The dictionary `CaptureHandle`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CaptureHandle {
-    #[cfg_attr(rydshift, rydshift::host(member = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "origin"))]
     pub origin: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "handle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "handle"))]
     pub handle: Option<String>,
 }
 
 /// The dictionary `CaptureHandleConfig`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CaptureHandleConfig {
-    #[cfg_attr(rydshift, rydshift::host(member = "exposeOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exposeOrigin"))]
     pub expose_origin: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "handle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "handle"))]
     pub handle: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "permittedOrigins"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "permittedOrigins"))]
     pub permitted_origins: Option<Vec<String>>,
 }

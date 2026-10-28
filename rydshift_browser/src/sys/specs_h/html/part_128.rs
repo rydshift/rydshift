@@ -6,14 +6,14 @@
 impl Window {
     /// `Window.prompt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "prompt"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "prompt"))]
     pub fn prompt(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Window.prompt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "prompt"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "prompt"))]
     pub fn prompt_with_message(&self, message: &str) -> Option<String> {
         let _ = message;
         match self.absent {}
@@ -21,7 +21,7 @@ impl Window {
 
     /// `Window.prompt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "prompt"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "prompt"))]
     pub fn prompt_with_message_and_default(&self, message: &str, default: &str) -> Option<String> {
         let _ = (message, default);
         match self.absent {}
@@ -29,14 +29,14 @@ impl Window {
 
     /// `Window.print`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "print"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "print"))]
     pub fn print(&self) {
         match self.absent {}
     }
 
     /// `Window.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_str(
         &self,
         message: &JsValue,
@@ -48,7 +48,7 @@ impl Window {
 
     /// `Window.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_str_and_object_sequence(
         &self,
         message: &JsValue,
@@ -61,7 +61,7 @@ impl Window {
 
     /// `Window.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any(&self, message: &JsValue) -> Result<(), JsError> {
         let _ = message;
         match self.absent {}
@@ -69,7 +69,7 @@ impl Window {
 
     /// `Window.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_window_post_message_options(
         &self,
         message: &JsValue,
@@ -81,14 +81,14 @@ impl Window {
 
     /// `Window.captureEvents`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.captureEvents`).
-    #[cfg_attr(rydshift, rydshift::host(method = "captureEvents"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "captureEvents"))]
     pub fn capture_events(&self) {
         match self.absent {}
     }
 
     /// `Window.releaseEvents`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.releaseEvents`).
-    #[cfg_attr(rydshift, rydshift::host(method = "releaseEvents"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "releaseEvents"))]
     pub fn release_events(&self) {
         match self.absent {}
     }
@@ -97,7 +97,7 @@ impl Window {
 impl Window {
     /// `Window.external`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Window.external`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "external", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "external", throws))]
     pub fn external(&self, feature: crate::features::WindowExternal) -> Result<External, JsError> {
         let _ = feature;
         match self.absent {}
@@ -105,7 +105,7 @@ impl Window {
 
     /// `Window.onauxclick`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onauxclick"))]
     pub fn onauxclick(&self, feature: crate::features::WindowOnauxclick) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -113,7 +113,7 @@ impl Window {
 
     /// `Window.onauxclick`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onauxclick"))]
     pub fn set_onauxclick(
         &self,
         feature: crate::features::WindowOnauxclick,
@@ -125,14 +125,14 @@ impl Window {
 
     /// `Window.onbeforeinput`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeinput"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeinput"))]
     pub fn onbeforeinput(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onbeforeinput`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeinput"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeinput"))]
     pub fn set_onbeforeinput(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -140,7 +140,7 @@ impl Window {
 
     /// `Window.onbeforematch`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforematch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforematch"))]
     pub fn onbeforematch(&self, feature: crate::features::WindowOnbeforematch) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -148,7 +148,7 @@ impl Window {
 
     /// `Window.onbeforematch`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforematch"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforematch"))]
     pub fn set_onbeforematch(
         &self,
         feature: crate::features::WindowOnbeforematch,
@@ -160,14 +160,14 @@ impl Window {
 
     /// `Window.onblur`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onblur"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onblur"))]
     pub fn onblur(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onblur`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onblur"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onblur"))]
     pub fn set_onblur(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -175,7 +175,7 @@ impl Window {
 
     /// `Window.onclick`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclick"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onclick"))]
     pub fn onclick(&self) -> JsValue {
         match self.absent {}
     }

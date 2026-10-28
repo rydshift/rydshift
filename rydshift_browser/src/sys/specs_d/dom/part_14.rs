@@ -6,14 +6,14 @@
 impl Element {
     /// `Element.shadowRoot`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowRoot"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowRoot"))]
     pub fn shadow_root(&self) -> Option<ShadowRoot> {
         match self.absent {}
     }
 
     /// `Element.customElementRegistry`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Element.customElementRegistry`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "customElementRegistry"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "customElementRegistry"))]
     pub fn custom_element_registry(
         &self,
         feature: crate::features::ElementCustomElementRegistry,
@@ -24,7 +24,7 @@ impl Element {
 
     /// `Element.closest`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "closest", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "closest", throws))]
     pub fn closest(&self, selectors: &str) -> Result<Option<Element>, SyntaxError> {
         let _ = selectors;
         match self.absent {}
@@ -32,7 +32,7 @@ impl Element {
 
     /// `Element.matches`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matches", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "matches", throws))]
     pub fn matches(&self, selectors: &str) -> Result<bool, SyntaxError> {
         let _ = selectors;
         match self.absent {}
@@ -40,7 +40,7 @@ impl Element {
 
     /// `Element.getElementsByTagName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getElementsByTagName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getElementsByTagName"))]
     pub fn get_elements_by_tag_name(&self, qualified_name: &str) -> HtmlCollection {
         let _ = qualified_name;
         match self.absent {}
@@ -48,7 +48,7 @@ impl Element {
 
     /// `Element.getElementsByTagNameNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getElementsByTagNameNS", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getElementsByTagNameNS", throws))]
     pub fn get_elements_by_tag_name_ns(
         &self,
         namespace: Option<&str>,
@@ -60,7 +60,7 @@ impl Element {
 
     /// `Element.getElementsByClassName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getElementsByClassName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getElementsByClassName"))]
     pub fn get_elements_by_class_name(&self, class_names: &str) -> HtmlCollection {
         let _ = class_names;
         match self.absent {}
@@ -68,7 +68,7 @@ impl Element {
 
     /// `Element.insertAdjacentElement`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertAdjacentElement", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertAdjacentElement", throws))]
     pub fn insert_adjacent_element(
         &self,
         where_: &str,
@@ -80,7 +80,7 @@ impl Element {
 
     /// `Element.insertAdjacentText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertAdjacentText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertAdjacentText", throws))]
     pub fn insert_adjacent_text(
         &self,
         where_: &str,
@@ -92,7 +92,7 @@ impl Element {
 
     /// `Element.children`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "children"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "children"))]
     pub fn children(&self) -> HtmlCollection {
         match self.absent {}
     }
@@ -101,28 +101,28 @@ impl Element {
 impl Element {
     /// `Element.firstElementChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "firstElementChild"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "firstElementChild"))]
     pub fn first_element_child(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `Element.lastElementChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lastElementChild"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lastElementChild"))]
     pub fn last_element_child(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `Element.childElementCount`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "childElementCount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "childElementCount"))]
     pub fn child_element_count(&self) -> u32 {
         match self.absent {}
     }
 
     /// `Element.prepend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "prepend", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "prepend", throws, variadic))]
     pub fn prepend(&self, nodes: &[NodeOrString]) -> Result<(), ElementPrependError> {
         let _ = nodes;
         match self.absent {}
@@ -130,7 +130,7 @@ impl Element {
 
     /// `Element.append`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "append", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "append", throws, variadic))]
     pub fn append(&self, nodes: &[NodeOrString]) -> Result<(), ElementAppendError> {
         let _ = nodes;
         match self.absent {}
@@ -138,7 +138,7 @@ impl Element {
 
     /// `Element.replaceChildren`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "replaceChildren", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "replaceChildren", throws, variadic))]
     pub fn replace_children(
         &self,
         nodes: &[NodeOrString],
@@ -149,7 +149,7 @@ impl Element {
 
     /// `Element.moveBefore`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.moveBefore`).
-    #[cfg_attr(rydshift, rydshift::host(method = "moveBefore", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "moveBefore", throws))]
     pub fn move_before(
         &self,
         feature: crate::features::ElementMoveBefore,
@@ -162,7 +162,7 @@ impl Element {
 
     /// `Element.querySelector`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "querySelector", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "querySelector", throws))]
     pub fn query_selector(&self, selectors: &str) -> Result<Option<Element>, JsError> {
         let _ = selectors;
         match self.absent {}
@@ -170,7 +170,7 @@ impl Element {
 
     /// `Element.querySelectorAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "querySelectorAll", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "querySelectorAll", throws))]
     pub fn query_selector_all(&self, selectors: &str) -> Result<NodeList, JsError> {
         let _ = selectors;
         match self.absent {}
@@ -178,7 +178,7 @@ impl Element {
 
     /// `Element.previousElementSibling`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "previousElementSibling"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "previousElementSibling"))]
     pub fn previous_element_sibling(&self) -> Option<Element> {
         match self.absent {}
     }

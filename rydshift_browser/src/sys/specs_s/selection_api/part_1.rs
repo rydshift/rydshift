@@ -6,56 +6,56 @@
 impl Selection {
     /// `Selection.anchorNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "anchorNode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "anchorNode"))]
     pub fn anchor_node(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `Selection.anchorOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "anchorOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "anchorOffset"))]
     pub fn anchor_offset(&self) -> u32 {
         match self.absent {}
     }
 
     /// `Selection.focusNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "focusNode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "focusNode"))]
     pub fn focus_node(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `Selection.focusOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "focusOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "focusOffset"))]
     pub fn focus_offset(&self) -> u32 {
         match self.absent {}
     }
 
     /// `Selection.isCollapsed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isCollapsed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isCollapsed"))]
     pub fn is_collapsed(&self) -> bool {
         match self.absent {}
     }
 
     /// `Selection.rangeCount`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rangeCount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rangeCount"))]
     pub fn range_count(&self) -> u32 {
         match self.absent {}
     }
 
     /// `Selection.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `Selection.direction`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Selection.direction`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "direction"))]
     pub fn direction(&self, feature: crate::features::SelectionDirection) -> String {
         let _ = feature;
         match self.absent {}
@@ -63,7 +63,7 @@ impl Selection {
 
     /// `Selection.getRangeAt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getRangeAt", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getRangeAt", throws))]
     pub fn get_range_at(&self, index: u32) -> Result<Range, JsError> {
         let _ = index;
         match self.absent {}
@@ -71,7 +71,7 @@ impl Selection {
 
     /// `Selection.addRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addRange"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addRange"))]
     pub fn add_range(&self, range: &Range) {
         let _ = range;
         match self.absent {}
@@ -81,7 +81,7 @@ impl Selection {
 impl Selection {
     /// `Selection.removeRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeRange", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeRange", throws))]
     pub fn remove_range(&self, range: &Range) -> Result<(), JsError> {
         let _ = range;
         match self.absent {}
@@ -89,21 +89,21 @@ impl Selection {
 
     /// `Selection.removeAllRanges`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeAllRanges", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeAllRanges", throws))]
     pub fn remove_all_ranges(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `Selection.empty`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "empty", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "empty", throws))]
     pub fn empty(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `Selection.getComposedRanges`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Selection.getComposedRanges`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getComposedRanges"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getComposedRanges"))]
     pub fn get_composed_ranges(
         &self,
         feature: crate::features::SelectionGetComposedRanges,
@@ -114,7 +114,7 @@ impl Selection {
 
     /// `Selection.getComposedRanges`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Selection.getComposedRanges`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getComposedRanges"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getComposedRanges"))]
     pub fn get_composed_ranges_with_options(
         &self,
         feature: crate::features::SelectionGetComposedRanges,
@@ -126,7 +126,7 @@ impl Selection {
 
     /// `Selection.collapse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "collapse", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "collapse", throws))]
     pub fn collapse(&self, node: Option<&Node>) -> Result<(), SelectionCollapseError> {
         let _ = node;
         match self.absent {}
@@ -134,7 +134,7 @@ impl Selection {
 
     /// `Selection.collapse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "collapse", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "collapse", throws))]
     pub fn collapse_with_offset(
         &self,
         node: Option<&Node>,
@@ -146,7 +146,7 @@ impl Selection {
 
     /// `Selection.setPosition`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setPosition", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPosition", throws))]
     pub fn set_position(&self, node: Option<&Node>) -> Result<(), JsError> {
         let _ = node;
         match self.absent {}
@@ -154,7 +154,7 @@ impl Selection {
 
     /// `Selection.setPosition`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setPosition", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPosition", throws))]
     pub fn set_position_with_offset(
         &self,
         node: Option<&Node>,
@@ -166,7 +166,7 @@ impl Selection {
 
     /// `Selection.collapseToStart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "collapseToStart", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "collapseToStart", throws))]
     pub fn collapse_to_start(&self) -> Result<(), JsError> {
         match self.absent {}
     }

@@ -4,15 +4,15 @@
 // again; never edit it.
 
 /// The dictionary `ImageResource`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct ImageResource {
-    #[cfg_attr(rydshift, rydshift::host(member = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "src"))]
     pub src: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "sizes"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sizes"))]
     pub sizes: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: Option<String>,
 }

@@ -5,20 +5,20 @@
 
 /// `EXT_texture_compression_bptc`: [MDN](https://developer.mozilla.org/docs/Web/API/EXT_texture_compression_bptc).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EXT_texture_compression_bptc`).
-#[cfg_attr(rydshift, rydshift::host(interface = "EXT_texture_compression_bptc"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EXT_texture_compression_bptc"))]
 pub struct ExtTextureCompressionBptc {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ExtTextureCompressionBptc {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtTextureCompressionBptc {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for ExtTextureCompressionBptc {
 impl Eq for ExtTextureCompressionBptc {}
 
 impl Handle for ExtTextureCompressionBptc {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

@@ -4,195 +4,195 @@
 // again; never edit it.
 
 /// The dictionary `NavigateEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct NavigateEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "navigationType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "navigationType"))]
     pub navigation_type: Option<NavigationType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "destination"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "destination"))]
     pub destination: NavigationDestination,
-    #[cfg_attr(rydshift, rydshift::host(member = "canIntercept"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "canIntercept"))]
     pub can_intercept: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "userInitiated"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "userInitiated"))]
     pub user_initiated: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hashChange"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "hashChange"))]
     pub hash_change: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: AbortSignal,
-    #[cfg_attr(rydshift, rydshift::host(member = "formData"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "formData"))]
     pub form_data: Option<Option<FormData>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "downloadRequest"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "downloadRequest"))]
     pub download_request: Option<Option<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "info"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "info"))]
     pub info: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hasUAVisualTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "hasUAVisualTransition"))]
     pub has_ua_visual_transition: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceElement"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceElement"))]
     pub source_element: Option<Option<Element>>,
 }
 
 /// The dictionary `NavigationInterceptOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NavigationInterceptOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "precommitHandler"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "precommitHandler"))]
     pub precommit_handler: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "handler"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "handler"))]
     pub handler: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "focusReset"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "focusReset"))]
     pub focus_reset: Option<NavigationFocusReset>,
-    #[cfg_attr(rydshift, rydshift::host(member = "scroll"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "scroll"))]
     pub scroll: Option<NavigationScrollBehavior>,
 }
 
 /// The dictionary `NavigationCurrentEntryChangeEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct NavigationCurrentEntryChangeEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "navigationType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "navigationType"))]
     pub navigation_type: Option<Option<NavigationType>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "from"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "from"))]
     pub from: NavigationHistoryEntry,
 }
 
 /// The dictionary `PopStateEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PopStateEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "state"))]
     pub state: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hasUAVisualTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "hasUAVisualTransition"))]
     pub has_ua_visual_transition: Option<bool>,
 }
 
 /// The dictionary `HashChangeEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HashChangeEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "oldURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "oldURL"))]
     pub old_url: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "newURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "newURL"))]
     pub new_url: Option<String>,
 }
 
 /// The dictionary `PageSwapEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PageSwapEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "activation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "activation"))]
     pub activation: Option<Option<NavigationActivation>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewTransition"))]
     pub view_transition: Option<Option<ViewTransition>>,
 }
 
 /// The dictionary `PageRevealEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PageRevealEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewTransition"))]
     pub view_transition: Option<Option<ViewTransition>>,
 }
 
 /// The dictionary `PageTransitionEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PageTransitionEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "persisted"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "persisted"))]
     pub persisted: Option<bool>,
 }
 
 /// The dictionary `ErrorEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ErrorEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "message"))]
     pub message: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "filename"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "filename"))]
     pub filename: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "lineno"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "lineno"))]
     pub lineno: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colno"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colno"))]
     pub colno: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "error"))]
     pub error: Option<JsValue>,
 }
 
 /// The dictionary `PromiseRejectionEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PromiseRejectionEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "promise"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "promise"))]
     pub promise: JsValue,
-    #[cfg_attr(rydshift, rydshift::host(member = "reason"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "reason"))]
     pub reason: Option<JsValue>,
 }
 
 /// The enumeration `DOMParserSupportedType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum DomParserSupportedType {
-    #[cfg_attr(rydshift, rydshift::host(value = "text/html"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "text/html"))]
     TextHtml,
-    #[cfg_attr(rydshift, rydshift::host(value = "text/xml"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "text/xml"))]
     TextXml,
-    #[cfg_attr(rydshift, rydshift::host(value = "application/xml"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "application/xml"))]
     ApplicationXml,
-    #[cfg_attr(rydshift, rydshift::host(value = "application/xhtml+xml"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "application/xhtml+xml"))]
     ApplicationXhtmlXml,
-    #[cfg_attr(rydshift, rydshift::host(value = "image/svg+xml"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "image/svg+xml"))]
     ImageSvgXml,
 }

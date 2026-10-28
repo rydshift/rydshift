@@ -5,7 +5,7 @@
 
 /// `SnapEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/SnapEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SnapEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SnapEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SnapEvent"))]
 pub struct SnapEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct SnapEvent {
 impl std::ops::Deref for SnapEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for SnapEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SnapEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SnapEvent {
 impl Eq for SnapEvent {}
 
 impl Handle for SnapEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SnapEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SnapEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SnapEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for SnapEvent {
 impl SnapEvent {
     /// `SnapEvent.snapTargetBlock`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SnapEvent.snapTargetBlock`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "snapTargetBlock"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "snapTargetBlock"))]
     pub fn snap_target_block(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `SnapEvent.snapTargetInline`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.SnapEvent.snapTargetInline`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "snapTargetInline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "snapTargetInline"))]
     pub fn snap_target_inline(&self) -> Option<Node> {
         match self.absent {}
     }

@@ -6,14 +6,14 @@
 impl EventCounts {
     /// `EventCounts.size`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `EventCounts.get`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts.get`).
-    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get"))]
     pub fn get(&self, key: &str) -> Option<u64> {
         let _ = key;
         match self.absent {}
@@ -21,7 +21,7 @@ impl EventCounts {
 
     /// `EventCounts.has`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, key: &str) -> bool {
         let _ = key;
         match self.absent {}
@@ -29,21 +29,21 @@ impl EventCounts {
 
     /// `EventCounts.entries`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts.entries`).
-    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "entries"))]
     pub fn entries(&self) -> Vec<(String, u64)> {
         match self.absent {}
     }
 
     /// `EventCounts.keys`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts.keys`).
-    #[cfg_attr(rydshift, rydshift::host(method = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys"))]
     pub fn keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `EventCounts.values`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<u64> {
         match self.absent {}
     }
@@ -52,7 +52,7 @@ impl EventCounts {
 impl Performance {
     /// `Performance.eventCounts`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Performance.eventCounts`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "eventCounts"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "eventCounts"))]
     pub fn event_counts(&self, feature: crate::features::PerformanceEventCounts) -> EventCounts {
         let _ = feature;
         match self.absent {}
@@ -60,7 +60,7 @@ impl Performance {
 
     /// `Performance.interactionCount`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Performance.interactionCount`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interactionCount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interactionCount"))]
     pub fn interaction_count(&self, feature: crate::features::PerformanceInteractionCount) -> u64 {
         let _ = feature;
         match self.absent {}

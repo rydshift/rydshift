@@ -5,7 +5,7 @@
 
 /// `PerformanceEventTiming`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceEventTiming).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceEventTiming"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceEventTiming"))]
 pub struct PerformanceEventTiming {
     pub(in crate::sys) parent: PerformanceEntry,
 }
@@ -13,21 +13,21 @@ pub struct PerformanceEventTiming {
 impl std::ops::Deref for PerformanceEventTiming {
     type Target = PerformanceEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &PerformanceEntry {
         &self.parent
     }
 }
 
 impl Clone for PerformanceEventTiming {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceEventTiming {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for PerformanceEventTiming {
 impl Eq for PerformanceEventTiming {}
 
 impl Handle for PerformanceEventTiming {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceEventTiming {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceEventTiming"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceEventTiming"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,28 +53,28 @@ impl Interface for PerformanceEventTiming {
 impl PerformanceEventTiming {
     /// `PerformanceEventTiming.processingStart`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming.processingStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "processingStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "processingStart"))]
     pub fn processing_start(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceEventTiming.processingEnd`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming.processingEnd`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "processingEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "processingEnd"))]
     pub fn processing_end(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceEventTiming.cancelable`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming.cancelable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cancelable"))]
     pub fn cancelable(&self) -> bool {
         match self.absent {}
     }
 
     /// `PerformanceEventTiming.target`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming.target`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self, feature: crate::features::PerformanceEventTimingTarget) -> Option<Node> {
         let _ = feature;
         match self.absent {}
@@ -82,7 +82,7 @@ impl PerformanceEventTiming {
 
     /// `PerformanceEventTiming.interactionId`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming.interactionId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interactionId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interactionId"))]
     pub fn interaction_id(
         &self,
         feature: crate::features::PerformanceEventTimingInteractionId,
@@ -93,7 +93,7 @@ impl PerformanceEventTiming {
 
     /// `PerformanceEventTiming.toJSON`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceEventTiming.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -101,20 +101,20 @@ impl PerformanceEventTiming {
 
 /// `EventCounts`: [MDN](https://developer.mozilla.org/docs/Web/API/EventCounts).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts`).
-#[cfg_attr(rydshift, rydshift::host(interface = "EventCounts"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EventCounts"))]
 pub struct EventCounts {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for EventCounts {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for EventCounts {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -124,14 +124,14 @@ impl PartialEq for EventCounts {
 impl Eq for EventCounts {}
 
 impl Handle for EventCounts {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for EventCounts {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "EventCounts"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "EventCounts"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

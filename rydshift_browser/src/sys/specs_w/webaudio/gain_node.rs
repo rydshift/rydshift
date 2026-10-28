@@ -5,7 +5,7 @@
 
 /// `GainNode`: [MDN](https://developer.mozilla.org/docs/Web/API/GainNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "GainNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GainNode"))]
 pub struct GainNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -13,21 +13,21 @@ pub struct GainNode {
 impl std::ops::Deref for GainNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for GainNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GainNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for GainNode {
 impl Eq for GainNode {}
 
 impl Handle for GainNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GainNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GainNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GainNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for GainNode {
 impl GainNode {
     /// `new GainNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GainNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GainNode", throws))]
     pub fn new(scope: &Window, context: &BaseAudioContext) -> Result<GainNode, JsError> {
         let _ = context;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl GainNode {
 
     /// `new GainNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GainNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GainNode", throws))]
     pub fn new_with_options(
         scope: &Window,
         context: &BaseAudioContext,
@@ -73,7 +73,7 @@ impl GainNode {
 
     /// `GainNode.gain`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "gain"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gain"))]
     pub fn gain(&self) -> AudioParam {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl GainNode {
 
 /// `IIRFilterNode`: [MDN](https://developer.mozilla.org/docs/Web/API/IIRFilterNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "IIRFilterNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IIRFilterNode"))]
 pub struct IirFilterNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -89,21 +89,21 @@ pub struct IirFilterNode {
 impl std::ops::Deref for IirFilterNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for IirFilterNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IirFilterNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -113,14 +113,14 @@ impl PartialEq for IirFilterNode {
 impl Eq for IirFilterNode {}
 
 impl Handle for IirFilterNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IirFilterNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IIRFilterNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IIRFilterNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -129,7 +129,7 @@ impl Interface for IirFilterNode {
 impl IirFilterNode {
     /// `new IIRFilterNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "IIRFilterNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IIRFilterNode", throws))]
     pub fn new(
         scope: &Window,
         context: &BaseAudioContext,
@@ -141,7 +141,7 @@ impl IirFilterNode {
 
     /// `IIRFilterNode.getFrequencyResponse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFrequencyResponse"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFrequencyResponse"))]
     pub fn get_frequency_response(
         &self,
         frequency_hz: &JsValue,
@@ -155,7 +155,7 @@ impl IirFilterNode {
 
 /// `MediaElementAudioSourceNode`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaElementAudioSourceNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaElementAudioSourceNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaElementAudioSourceNode"))]
 pub struct MediaElementAudioSourceNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -163,21 +163,21 @@ pub struct MediaElementAudioSourceNode {
 impl std::ops::Deref for MediaElementAudioSourceNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for MediaElementAudioSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaElementAudioSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -187,14 +187,14 @@ impl PartialEq for MediaElementAudioSourceNode {
 impl Eq for MediaElementAudioSourceNode {}
 
 impl Handle for MediaElementAudioSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaElementAudioSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaElementAudioSourceNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaElementAudioSourceNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

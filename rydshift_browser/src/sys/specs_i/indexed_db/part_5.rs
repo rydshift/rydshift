@@ -6,14 +6,14 @@
 impl IdbIndex {
     /// `IDBIndex.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `IDBIndex.name`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "name", throws))]
     pub fn set_name(&self, value: &str) -> Result<(), IdbIndexSetNameError> {
         let _ = value;
         match self.absent {}
@@ -21,35 +21,35 @@ impl IdbIndex {
 
     /// `IDBIndex.objectStore`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "objectStore"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "objectStore"))]
     pub fn object_store(&self) -> IdbObjectStore {
         match self.absent {}
     }
 
     /// `IDBIndex.keyPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "keyPath", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "keyPath", throws))]
     pub fn key_path(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `IDBIndex.multiEntry`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "multiEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "multiEntry"))]
     pub fn multi_entry(&self) -> bool {
         match self.absent {}
     }
 
     /// `IDBIndex.unique`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "unique"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "unique"))]
     pub fn unique(&self) -> bool {
         match self.absent {}
     }
 
     /// `IDBIndex.get`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "get", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get", throws))]
     pub fn get(&self, query: &JsValue) -> Result<IdbRequest, IdbIndexGetError> {
         let _ = query;
         match self.absent {}
@@ -57,7 +57,7 @@ impl IdbIndex {
 
     /// `IDBIndex.getKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getKey", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getKey", throws))]
     pub fn get_key(&self, query: &JsValue) -> Result<IdbRequest, IdbIndexGetKeyError> {
         let _ = query;
         match self.absent {}
@@ -65,14 +65,14 @@ impl IdbIndex {
 
     /// `IDBIndex.getAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAll", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAll", throws))]
     pub fn get_all(&self) -> Result<IdbRequest, IdbIndexGetAllError> {
         match self.absent {}
     }
 
     /// `IDBIndex.getAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAll", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAll", throws))]
     pub fn get_all_with_query_or_options(
         &self,
         query_or_options: &JsValue,
@@ -85,7 +85,7 @@ impl IdbIndex {
 impl IdbIndex {
     /// `IDBIndex.getAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAll", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAll", throws))]
     pub fn get_all_with_query_or_options_and_count(
         &self,
         query_or_options: &JsValue,
@@ -97,14 +97,14 @@ impl IdbIndex {
 
     /// `IDBIndex.getAllKeys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAllKeys", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAllKeys", throws))]
     pub fn get_all_keys(&self) -> Result<IdbRequest, IdbIndexGetAllKeysError> {
         match self.absent {}
     }
 
     /// `IDBIndex.getAllKeys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAllKeys", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAllKeys", throws))]
     pub fn get_all_keys_with_query_or_options(
         &self,
         query_or_options: &JsValue,
@@ -115,7 +115,7 @@ impl IdbIndex {
 
     /// `IDBIndex.getAllKeys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAllKeys", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAllKeys", throws))]
     pub fn get_all_keys_with_query_or_options_and_count(
         &self,
         query_or_options: &JsValue,
@@ -127,7 +127,7 @@ impl IdbIndex {
 
     /// `IDBIndex.getAllRecords`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IDBIndex.getAllRecords`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAllRecords", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAllRecords", throws))]
     pub fn get_all_records(
         &self,
         feature: crate::features::IdbIndexGetAllRecords,
@@ -138,7 +138,7 @@ impl IdbIndex {
 
     /// `IDBIndex.getAllRecords`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IDBIndex.getAllRecords`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAllRecords", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAllRecords", throws))]
     pub fn get_all_records_with_options(
         &self,
         feature: crate::features::IdbIndexGetAllRecords,
@@ -150,14 +150,14 @@ impl IdbIndex {
 
     /// `IDBIndex.count`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "count", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "count", throws))]
     pub fn count(&self) -> Result<IdbRequest, IdbIndexCountError> {
         match self.absent {}
     }
 
     /// `IDBIndex.count`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "count", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "count", throws))]
     pub fn count_with_query(&self, query: &JsValue) -> Result<IdbRequest, IdbIndexCountError> {
         let _ = query;
         match self.absent {}
@@ -165,14 +165,14 @@ impl IdbIndex {
 
     /// `IDBIndex.openCursor`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "openCursor", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "openCursor", throws))]
     pub fn open_cursor(&self) -> Result<IdbRequest, IdbIndexOpenCursorError> {
         match self.absent {}
     }
 
     /// `IDBIndex.openCursor`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "openCursor", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "openCursor", throws))]
     pub fn open_cursor_with_query(
         &self,
         query: &JsValue,

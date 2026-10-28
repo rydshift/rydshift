@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// The dictionary `FunctionParameter`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct FunctionParameter {
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "defaultValue"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "defaultValue"))]
     pub default_value: Option<String>,
 }

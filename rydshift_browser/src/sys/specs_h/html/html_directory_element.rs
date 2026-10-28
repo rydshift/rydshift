@@ -5,7 +5,7 @@
 
 /// `HTMLDirectoryElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLDirectoryElement).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDirectoryElement`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLDirectoryElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLDirectoryElement"))]
 pub struct HtmlDirectoryElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlDirectoryElement {
 impl std::ops::Deref for HtmlDirectoryElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlDirectoryElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlDirectoryElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlDirectoryElement {
 impl Eq for HtmlDirectoryElement {}
 
 impl Handle for HtmlDirectoryElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlDirectoryElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLDirectoryElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLDirectoryElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlDirectoryElement {
 impl HtmlDirectoryElement {
     /// `HTMLDirectoryElement.compact`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDirectoryElement.compact`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "compact"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "compact"))]
     pub fn compact(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLDirectoryElement.compact`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLDirectoryElement.compact`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "compact"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "compact"))]
     pub fn set_compact(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -69,7 +69,7 @@ impl HtmlDirectoryElement {
 
 /// `HTMLFontElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLFontElement).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFontElement`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLFontElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLFontElement"))]
 pub struct HtmlFontElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -77,21 +77,21 @@ pub struct HtmlFontElement {
 impl std::ops::Deref for HtmlFontElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlFontElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlFontElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -101,14 +101,14 @@ impl PartialEq for HtmlFontElement {
 impl Eq for HtmlFontElement {}
 
 impl Handle for HtmlFontElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlFontElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLFontElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLFontElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -117,14 +117,14 @@ impl Interface for HtmlFontElement {
 impl HtmlFontElement {
     /// `HTMLFontElement.color`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFontElement.color`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "color"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "color"))]
     pub fn color(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLFontElement.color`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFontElement.color`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "color"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "color"))]
     pub fn set_color(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -132,14 +132,14 @@ impl HtmlFontElement {
 
     /// `HTMLFontElement.face`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFontElement.face`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "face"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "face"))]
     pub fn face(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLFontElement.face`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFontElement.face`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "face"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "face"))]
     pub fn set_face(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -147,14 +147,14 @@ impl HtmlFontElement {
 
     /// `HTMLFontElement.size`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFontElement.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLFontElement.size`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFontElement.size`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "size"))]
     pub fn set_size(&self, value: &str) {
         let _ = value;
         match self.absent {}

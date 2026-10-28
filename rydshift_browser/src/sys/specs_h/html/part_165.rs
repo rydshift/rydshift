@@ -6,7 +6,7 @@
 impl StorageEvent {
     /// `new StorageEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "StorageEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "StorageEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<StorageEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -14,7 +14,7 @@ impl StorageEvent {
 
     /// `new StorageEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "StorageEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "StorageEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -26,42 +26,42 @@ impl StorageEvent {
 
     /// `StorageEvent.key`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "key"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "key"))]
     pub fn key(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `StorageEvent.oldValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oldValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oldValue"))]
     pub fn old_value(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `StorageEvent.newValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "newValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "newValue"))]
     pub fn new_value(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `StorageEvent.url`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }
 
     /// `StorageEvent.storageArea`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "storageArea"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "storageArea"))]
     pub fn storage_area(&self) -> Option<Storage> {
         match self.absent {}
     }
 
     /// `StorageEvent.initStorageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.StorageEvent.initStorageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initStorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initStorageEvent"))]
     pub fn init_storage_event(
         &self,
         feature: crate::features::StorageEventInitStorageEvent,
@@ -73,7 +73,7 @@ impl StorageEvent {
 
     /// `StorageEvent.initStorageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.StorageEvent.initStorageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initStorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initStorageEvent"))]
     pub fn init_storage_event_with_bubbles(
         &self,
         feature: crate::features::StorageEventInitStorageEvent,
@@ -86,7 +86,7 @@ impl StorageEvent {
 
     /// `StorageEvent.initStorageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.StorageEvent.initStorageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initStorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initStorageEvent"))]
     pub fn init_storage_event_with_bubbles_and_cancelable(
         &self,
         feature: crate::features::StorageEventInitStorageEvent,
@@ -102,7 +102,7 @@ impl StorageEvent {
 impl StorageEvent {
     /// `StorageEvent.initStorageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.StorageEvent.initStorageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initStorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initStorageEvent"))]
     pub fn init_storage_event_with_bubbles_and_cancelable_and_key(
         &self,
         feature: crate::features::StorageEventInitStorageEvent,
@@ -117,7 +117,7 @@ impl StorageEvent {
 
     /// `StorageEvent.initStorageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.StorageEvent.initStorageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initStorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initStorageEvent"))]
     pub fn init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value(
         &self,
         feature: crate::features::StorageEventInitStorageEvent,
@@ -133,7 +133,7 @@ impl StorageEvent {
 
     /// `StorageEvent.initStorageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.StorageEvent.initStorageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initStorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initStorageEvent"))]
     pub fn init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value(
         &self,
         feature: crate::features::StorageEventInitStorageEvent,
@@ -145,7 +145,7 @@ impl StorageEvent {
 
     /// `StorageEvent.initStorageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.StorageEvent.initStorageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initStorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initStorageEvent"))]
     pub fn init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value_and_url(
         &self,
         feature: crate::features::StorageEventInitStorageEvent,
@@ -157,7 +157,7 @@ impl StorageEvent {
 
     /// `StorageEvent.initStorageEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.StorageEvent.initStorageEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initStorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initStorageEvent"))]
     pub fn init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value_and_url_and_storage_area(
         &self,
         feature: crate::features::StorageEventInitStorageEvent,

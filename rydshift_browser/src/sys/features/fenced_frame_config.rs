@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `FencedFrameConfig`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.FencedFrameConfig`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FencedFrameConfig {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct FencedFrameConfig {
 
 impl FencedFrameConfig {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "FencedFrameConfig"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "FencedFrameConfig"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl FencedFrameConfig {
 
 /// Proof that the scope has `Fence`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Fence`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Fence {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct Fence {
 
 impl Fence {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Fence"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "Fence"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl Fence {
 
 /// Proof that the scope has `Request.keepalive`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Request.keepalive`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestKeepalive {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct RequestKeepalive {
 
 impl RequestKeepalive {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Request.keepalive"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.keepalive"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl RequestKeepalive {
 
 /// Proof that the scope has `Request.isReloadNavigation`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.isReloadNavigation`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestIsReloadNavigation {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct RequestIsReloadNavigation {
 
 impl RequestIsReloadNavigation {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Request.isReloadNavigation"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.isReloadNavigation"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl RequestIsReloadNavigation {
 
 /// Proof that the scope has `Request.isHistoryNavigation`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.isHistoryNavigation`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestIsHistoryNavigation {
     _detected: (),
@@ -77,10 +77,7 @@ pub struct RequestIsHistoryNavigation {
 
 impl RequestIsHistoryNavigation {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "Request.isHistoryNavigation")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.isHistoryNavigation"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -88,7 +85,7 @@ impl RequestIsHistoryNavigation {
 
 /// Proof that the scope has `Request.duplex`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.duplex`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestDuplex {
     _detected: (),
@@ -96,7 +93,7 @@ pub struct RequestDuplex {
 
 impl RequestDuplex {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Request.duplex"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.duplex"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -104,7 +101,7 @@ impl RequestDuplex {
 
 /// Proof that the scope has `Request.targetAddressSpace`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.targetAddressSpace`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestTargetAddressSpace {
     _detected: (),
@@ -112,7 +109,7 @@ pub struct RequestTargetAddressSpace {
 
 impl RequestTargetAddressSpace {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Request.targetAddressSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.targetAddressSpace"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +117,7 @@ impl RequestTargetAddressSpace {
 
 /// Proof that the scope has `Request.body`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Request.body`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestBody {
     _detected: (),
@@ -128,7 +125,7 @@ pub struct RequestBody {
 
 impl RequestBody {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Request.body"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.body"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +133,7 @@ impl RequestBody {
 
 /// Proof that the scope has `Request.bytes`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Request.bytes`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestBytes {
     _detected: (),
@@ -144,7 +141,7 @@ pub struct RequestBytes {
 
 impl RequestBytes {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Request.bytes"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.bytes"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +149,7 @@ impl RequestBytes {
 
 /// Proof that the scope has `Request.formData`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Request.formData`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestFormData {
     _detected: (),
@@ -160,7 +157,7 @@ pub struct RequestFormData {
 
 impl RequestFormData {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Request.formData"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.formData"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -168,7 +165,7 @@ impl RequestFormData {
 
 /// Proof that the scope has `Request.textStream`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.textStream`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RequestTextStream {
     _detected: (),
@@ -176,7 +173,7 @@ pub struct RequestTextStream {
 
 impl RequestTextStream {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Request.textStream"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Request.textStream"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }

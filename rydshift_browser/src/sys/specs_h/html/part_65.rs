@@ -6,14 +6,14 @@
 impl HtmlTableElement {
     /// `HTMLTableElement.border`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.border`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "border"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "border"))]
     pub fn border(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableElement.border`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.border`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "border"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "border"))]
     pub fn set_border(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlTableElement {
 
     /// `HTMLTableElement.frame`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.frame`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "frame"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "frame"))]
     pub fn frame(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableElement.frame`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.frame`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "frame"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "frame"))]
     pub fn set_frame(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl HtmlTableElement {
 
     /// `HTMLTableElement.rules`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.rules`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rules"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rules"))]
     pub fn rules(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableElement.rules`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.rules`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "rules"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "rules"))]
     pub fn set_rules(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl HtmlTableElement {
 
     /// `HTMLTableElement.summary`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.summary`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "summary"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "summary"))]
     pub fn summary(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableElement.summary`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.summary`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "summary"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "summary"))]
     pub fn set_summary(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl HtmlTableElement {
 
     /// `HTMLTableElement.width`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableElement.width`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.width`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlTableElement {
 impl HtmlTableElement {
     /// `HTMLTableElement.bgColor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.bgColor`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "bgColor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bgColor"))]
     pub fn bg_color(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableElement.bgColor`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.bgColor`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "bgColor"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "bgColor"))]
     pub fn set_bg_color(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl HtmlTableElement {
 
     /// `HTMLTableElement.cellPadding`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.cellPadding`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cellPadding"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cellPadding"))]
     pub fn cell_padding(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableElement.cellPadding`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.cellPadding`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "cellPadding"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "cellPadding"))]
     pub fn set_cell_padding(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl HtmlTableElement {
 
     /// `HTMLTableElement.cellSpacing`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.cellSpacing`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cellSpacing"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cellSpacing"))]
     pub fn cell_spacing(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTableElement.cellSpacing`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTableElement.cellSpacing`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "cellSpacing"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "cellSpacing"))]
     pub fn set_cell_spacing(&self, value: &str) {
         let _ = value;
         match self.absent {}

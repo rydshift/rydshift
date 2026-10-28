@@ -6,7 +6,7 @@
 impl HtmlMediaElement {
     /// `HTMLMediaElement.sinkId`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.sinkId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sinkId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sinkId"))]
     pub fn sink_id(&self, feature: crate::features::HtmlMediaElementSinkId) -> String {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.setSinkId`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.setSinkId`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setSinkId", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setSinkId", throws, promise))]
     pub fn set_sink_id(
         &self,
         feature: crate::features::HtmlMediaElementSetSinkId,
@@ -28,10 +28,7 @@ impl HtmlMediaElement {
 impl MediaDevices {
     /// `MediaDevices.selectAudioOutput`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.MediaDevices.selectAudioOutput`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "selectAudioOutput", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "selectAudioOutput", throws, promise))]
     pub fn select_audio_output(
         &self,
         feature: crate::features::MediaDevicesSelectAudioOutput,
@@ -42,10 +39,7 @@ impl MediaDevices {
 
     /// `MediaDevices.selectAudioOutput`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.MediaDevices.selectAudioOutput`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "selectAudioOutput", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "selectAudioOutput", throws, promise))]
     pub fn select_audio_output_with_options(
         &self,
         feature: crate::features::MediaDevicesSelectAudioOutput,
@@ -57,9 +51,9 @@ impl MediaDevices {
 }
 
 /// The dictionary `AudioOutputOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AudioOutputOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "deviceId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "deviceId"))]
     pub device_id: Option<String>,
 }

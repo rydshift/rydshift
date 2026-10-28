@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `GravitySensor`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.GravitySensor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct GravitySensor {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct GravitySensor {
 
 impl GravitySensor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "GravitySensor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "GravitySensor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl GravitySensor {
 
 /// Proof that the scope has `XRAnchor`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRAnchor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrAnchor {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct XrAnchor {
 
 impl XrAnchor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRAnchor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRAnchor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl XrAnchor {
 
 /// Proof that the scope has `XRAnchorSet`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRAnchorSet`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct XrAnchorSet {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct XrAnchorSet {
 
 impl XrAnchorSet {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "XRAnchorSet"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "XRAnchorSet"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl XrAnchorSet {
 
 /// Proof that the scope has `AnimationTrigger`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.AnimationTrigger`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AnimationTrigger {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct AnimationTrigger {
 
 impl AnimationTrigger {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "AnimationTrigger"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "AnimationTrigger"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl AnimationTrigger {
 
 /// Proof that the scope has `AudioSession`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioSession`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AudioSession {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct AudioSession {
 
 impl AudioSession {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "AudioSession"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "AudioSession"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl AudioSession {
 
 /// Proof that the scope has `BackgroundFetchManager`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchManager`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BackgroundFetchManager {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct BackgroundFetchManager {
 
 impl BackgroundFetchManager {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "BackgroundFetchManager"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "BackgroundFetchManager"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl BackgroundFetchManager {
 
 /// Proof that the scope has `BackgroundFetchRegistration`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchRegistration`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BackgroundFetchRegistration {
     _detected: (),
@@ -109,10 +109,7 @@ pub struct BackgroundFetchRegistration {
 
 impl BackgroundFetchRegistration {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_global = "BackgroundFetchRegistration")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "BackgroundFetchRegistration"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +117,7 @@ impl BackgroundFetchRegistration {
 
 /// Proof that the scope has `BackgroundFetchRecord`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchRecord`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BackgroundFetchRecord {
     _detected: (),
@@ -128,7 +125,7 @@ pub struct BackgroundFetchRecord {
 
 impl BackgroundFetchRecord {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "BackgroundFetchRecord"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "BackgroundFetchRecord"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +133,7 @@ impl BackgroundFetchRecord {
 
 /// Proof that the scope has `BackgroundFetchEvent`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BackgroundFetchEvent {
     _detected: (),
@@ -144,7 +141,7 @@ pub struct BackgroundFetchEvent {
 
 impl BackgroundFetchEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "BackgroundFetchEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "BackgroundFetchEvent"))]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +149,7 @@ impl BackgroundFetchEvent {
 
 /// Proof that the scope has `BackgroundFetchUpdateUIEvent`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchUpdateUIEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BackgroundFetchUpdateUiEvent {
     _detected: (),
@@ -162,7 +159,7 @@ impl BackgroundFetchUpdateUiEvent {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "BackgroundFetchUpdateUIEvent")
+        rydshift::web(detect_global = "BackgroundFetchUpdateUIEvent")
     )]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
@@ -171,7 +168,7 @@ impl BackgroundFetchUpdateUiEvent {
 
 /// Proof that the scope has `SyncManager`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncManager`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SyncManager {
     _detected: (),
@@ -179,7 +176,7 @@ pub struct SyncManager {
 
 impl SyncManager {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "SyncManager"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "SyncManager"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -187,7 +184,7 @@ impl SyncManager {
 
 /// Proof that the scope has `SyncEvent`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SyncEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SyncEvent {
     _detected: (),
@@ -195,7 +192,7 @@ pub struct SyncEvent {
 
 impl SyncEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "SyncEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "SyncEvent"))]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
     }

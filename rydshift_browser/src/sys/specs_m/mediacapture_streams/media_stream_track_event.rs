@@ -5,7 +5,7 @@
 
 /// `MediaStreamTrackEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaStreamTrackEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaStreamTrackEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaStreamTrackEvent"))]
 pub struct MediaStreamTrackEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct MediaStreamTrackEvent {
 impl std::ops::Deref for MediaStreamTrackEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for MediaStreamTrackEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaStreamTrackEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for MediaStreamTrackEvent {
 impl Eq for MediaStreamTrackEvent {}
 
 impl Handle for MediaStreamTrackEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaStreamTrackEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaStreamTrackEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaStreamTrackEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,10 +53,7 @@ impl Interface for MediaStreamTrackEvent {
 impl MediaStreamTrackEvent {
     /// `new MediaStreamTrackEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(constructor = "MediaStreamTrackEvent", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaStreamTrackEvent", throws))]
     pub fn new(
         scope: &Window,
         type_: &str,
@@ -68,7 +65,7 @@ impl MediaStreamTrackEvent {
 
     /// `MediaStreamTrackEvent.track`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "track"))]
     pub fn track(&self) -> MediaStreamTrack {
         match self.absent {}
     }
@@ -76,7 +73,7 @@ impl MediaStreamTrackEvent {
 
 /// `OverconstrainedError`: [MDN](https://developer.mozilla.org/docs/Web/API/OverconstrainedError).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OverconstrainedError`).
-#[cfg_attr(rydshift, rydshift::host(interface = "OverconstrainedError"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OverconstrainedError"))]
 pub struct OverconstrainedError {
     pub(in crate::sys) parent: DomException,
 }
@@ -84,21 +81,21 @@ pub struct OverconstrainedError {
 impl std::ops::Deref for OverconstrainedError {
     type Target = DomException;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &DomException {
         &self.parent
     }
 }
 
 impl Clone for OverconstrainedError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OverconstrainedError {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -108,14 +105,14 @@ impl PartialEq for OverconstrainedError {
 impl Eq for OverconstrainedError {}
 
 impl Handle for OverconstrainedError {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for OverconstrainedError {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OverconstrainedError"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OverconstrainedError"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -124,7 +121,7 @@ impl Interface for OverconstrainedError {
 impl OverconstrainedError {
     /// `new OverconstrainedError(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OverconstrainedError.OverconstrainedError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "OverconstrainedError"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "OverconstrainedError"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::OverconstrainedError,
@@ -136,7 +133,7 @@ impl OverconstrainedError {
 
     /// `new OverconstrainedError(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OverconstrainedError.OverconstrainedError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "OverconstrainedError"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "OverconstrainedError"))]
     pub fn new_with_message(
         scope: &Window,
         feature: crate::features::OverconstrainedError,
@@ -149,7 +146,7 @@ impl OverconstrainedError {
 
     /// `OverconstrainedError.constraint`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OverconstrainedError.constraint`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "constraint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "constraint"))]
     pub fn constraint(&self, feature: crate::features::OverconstrainedErrorConstraint) -> String {
         let _ = feature;
         match self.absent {}
@@ -158,7 +155,7 @@ impl OverconstrainedError {
 
 /// `MediaDevices`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaDevices).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaDevices"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaDevices"))]
 pub struct MediaDevices {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -166,21 +163,21 @@ pub struct MediaDevices {
 impl std::ops::Deref for MediaDevices {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for MediaDevices {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaDevices {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -190,14 +187,14 @@ impl PartialEq for MediaDevices {
 impl Eq for MediaDevices {}
 
 impl Handle for MediaDevices {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaDevices {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaDevices"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaDevices"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

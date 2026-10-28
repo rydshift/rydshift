@@ -5,7 +5,7 @@
 
 /// `XMLHttpRequestEventTarget`: [MDN](https://developer.mozilla.org/docs/Web/API/XMLHttpRequestEventTarget).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "XMLHttpRequestEventTarget"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XMLHttpRequestEventTarget"))]
 pub struct XmlHttpRequestEventTarget {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct XmlHttpRequestEventTarget {
 impl std::ops::Deref for XmlHttpRequestEventTarget {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for XmlHttpRequestEventTarget {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XmlHttpRequestEventTarget {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for XmlHttpRequestEventTarget {
 impl Eq for XmlHttpRequestEventTarget {}
 
 impl Handle for XmlHttpRequestEventTarget {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XmlHttpRequestEventTarget {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XMLHttpRequestEventTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XMLHttpRequestEventTarget"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -52,7 +52,7 @@ impl Interface for XmlHttpRequestEventTarget {
 
 /// `XMLHttpRequestUpload`: [MDN](https://developer.mozilla.org/docs/Web/API/XMLHttpRequestUpload).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "XMLHttpRequestUpload"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XMLHttpRequestUpload"))]
 pub struct XmlHttpRequestUpload {
     pub(in crate::sys) parent: XmlHttpRequestEventTarget,
 }
@@ -60,21 +60,21 @@ pub struct XmlHttpRequestUpload {
 impl std::ops::Deref for XmlHttpRequestUpload {
     type Target = XmlHttpRequestEventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &XmlHttpRequestEventTarget {
         &self.parent
     }
 }
 
 impl Clone for XmlHttpRequestUpload {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XmlHttpRequestUpload {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -84,14 +84,14 @@ impl PartialEq for XmlHttpRequestUpload {
 impl Eq for XmlHttpRequestUpload {}
 
 impl Handle for XmlHttpRequestUpload {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XmlHttpRequestUpload {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XMLHttpRequestUpload"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XMLHttpRequestUpload"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -99,7 +99,7 @@ impl Interface for XmlHttpRequestUpload {
 
 /// `XMLHttpRequest`: [MDN](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "XMLHttpRequest"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XMLHttpRequest"))]
 pub struct XmlHttpRequest {
     pub(in crate::sys) parent: XmlHttpRequestEventTarget,
 }
@@ -107,21 +107,21 @@ pub struct XmlHttpRequest {
 impl std::ops::Deref for XmlHttpRequest {
     type Target = XmlHttpRequestEventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &XmlHttpRequestEventTarget {
         &self.parent
     }
 }
 
 impl Clone for XmlHttpRequest {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XmlHttpRequest {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -131,14 +131,14 @@ impl PartialEq for XmlHttpRequest {
 impl Eq for XmlHttpRequest {}
 
 impl Handle for XmlHttpRequest {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XmlHttpRequest {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XMLHttpRequest"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XMLHttpRequest"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

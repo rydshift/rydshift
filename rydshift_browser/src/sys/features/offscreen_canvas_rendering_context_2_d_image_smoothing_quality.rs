@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.imageSmoothingQuality`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.imageSmoothingQuality`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DImageSmoothingQuality {
     _detected: (),
@@ -15,7 +15,7 @@ impl OffscreenCanvasRenderingContext2DImageSmoothingQuality {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.imageSmoothingQuality")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.imageSmoothingQuality")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl OffscreenCanvasRenderingContext2DImageSmoothingQuality {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.filter`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.filter`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DFilter {
     _detected: (),
@@ -34,7 +34,7 @@ impl OffscreenCanvasRenderingContext2DFilter {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.filter")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.filter")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -43,7 +43,7 @@ impl OffscreenCanvasRenderingContext2DFilter {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.lang`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.lang`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DLang {
     _detected: (),
@@ -53,7 +53,7 @@ impl OffscreenCanvasRenderingContext2DLang {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.lang")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.lang")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -62,7 +62,7 @@ impl OffscreenCanvasRenderingContext2DLang {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.font`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.font`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DFont {
     _detected: (),
@@ -72,7 +72,7 @@ impl OffscreenCanvasRenderingContext2DFont {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.font")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.font")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -81,7 +81,7 @@ impl OffscreenCanvasRenderingContext2DFont {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.letterSpacing`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.letterSpacing`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DLetterSpacing {
     _detected: (),
@@ -91,7 +91,7 @@ impl OffscreenCanvasRenderingContext2DLetterSpacing {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.letterSpacing")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.letterSpacing")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -100,7 +100,7 @@ impl OffscreenCanvasRenderingContext2DLetterSpacing {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.fontKerning`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontKerning`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DFontKerning {
     _detected: (),
@@ -110,7 +110,7 @@ impl OffscreenCanvasRenderingContext2DFontKerning {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.fontKerning")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.fontKerning")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -119,7 +119,7 @@ impl OffscreenCanvasRenderingContext2DFontKerning {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.fontStretch`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontStretch`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DFontStretch {
     _detected: (),
@@ -129,7 +129,7 @@ impl OffscreenCanvasRenderingContext2DFontStretch {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.fontStretch")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.fontStretch")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -138,7 +138,7 @@ impl OffscreenCanvasRenderingContext2DFontStretch {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.fontVariantCaps`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.fontVariantCaps`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DFontVariantCaps {
     _detected: (),
@@ -148,7 +148,7 @@ impl OffscreenCanvasRenderingContext2DFontVariantCaps {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.fontVariantCaps")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.fontVariantCaps")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -157,7 +157,7 @@ impl OffscreenCanvasRenderingContext2DFontVariantCaps {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.textRendering`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.textRendering`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DTextRendering {
     _detected: (),
@@ -167,7 +167,7 @@ impl OffscreenCanvasRenderingContext2DTextRendering {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.textRendering")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.textRendering")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}

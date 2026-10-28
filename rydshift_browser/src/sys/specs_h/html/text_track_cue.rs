@@ -5,7 +5,7 @@
 
 /// `TextTrackCue`: [MDN](https://developer.mozilla.org/docs/Web/API/TextTrackCue).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "TextTrackCue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TextTrackCue"))]
 pub struct TextTrackCue {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct TextTrackCue {
 impl std::ops::Deref for TextTrackCue {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for TextTrackCue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TextTrackCue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for TextTrackCue {
 impl Eq for TextTrackCue {}
 
 impl Handle for TextTrackCue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TextTrackCue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TextTrackCue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TextTrackCue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for TextTrackCue {
 impl TextTrackCue {
     /// `TextTrackCue.track`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "track"))]
     pub fn track(&self) -> Option<TextTrack> {
         match self.absent {}
     }
 
     /// `TextTrackCue.id`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `TextTrackCue.id`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "id"))]
     pub fn set_id(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -75,14 +75,14 @@ impl TextTrackCue {
 
     /// `TextTrackCue.startTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "startTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "startTime"))]
     pub fn start_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextTrackCue.startTime`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "startTime"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "startTime"))]
     pub fn set_start_time(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -90,14 +90,14 @@ impl TextTrackCue {
 
     /// `TextTrackCue.endTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "endTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "endTime"))]
     pub fn end_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextTrackCue.endTime`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "endTime"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "endTime"))]
     pub fn set_end_time(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -105,14 +105,14 @@ impl TextTrackCue {
 
     /// `TextTrackCue.pauseOnExit`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pauseOnExit"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pauseOnExit"))]
     pub fn pause_on_exit(&self) -> bool {
         match self.absent {}
     }
 
     /// `TextTrackCue.pauseOnExit`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "pauseOnExit"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "pauseOnExit"))]
     pub fn set_pause_on_exit(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -120,7 +120,7 @@ impl TextTrackCue {
 
     /// `TextTrackCue.onenter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onenter"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onenter"))]
     pub fn onenter(&self) -> JsValue {
         match self.absent {}
     }
@@ -129,7 +129,7 @@ impl TextTrackCue {
 impl TextTrackCue {
     /// `TextTrackCue.onenter`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onenter"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onenter"))]
     pub fn set_onenter(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -137,14 +137,14 @@ impl TextTrackCue {
 
     /// `TextTrackCue.onexit`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onexit"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onexit"))]
     pub fn onexit(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `TextTrackCue.onexit`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onexit"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onexit"))]
     pub fn set_onexit(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -153,20 +153,20 @@ impl TextTrackCue {
 
 /// `TimeRanges`: [MDN](https://developer.mozilla.org/docs/Web/API/TimeRanges).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "TimeRanges"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TimeRanges"))]
 pub struct TimeRanges {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for TimeRanges {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TimeRanges {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -176,14 +176,14 @@ impl PartialEq for TimeRanges {
 impl Eq for TimeRanges {}
 
 impl Handle for TimeRanges {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TimeRanges {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TimeRanges"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TimeRanges"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -192,14 +192,14 @@ impl Interface for TimeRanges {
 impl TimeRanges {
     /// `TimeRanges.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `TimeRanges.start`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "start", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "start", throws))]
     pub fn start(&self, index: u32) -> Result<f64, IndexSizeError> {
         let _ = index;
         match self.absent {}
@@ -207,7 +207,7 @@ impl TimeRanges {
 
     /// `TimeRanges.end`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "end", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "end", throws))]
     pub fn end(&self, index: u32) -> Result<f64, IndexSizeError> {
         let _ = index;
         match self.absent {}

@@ -6,14 +6,14 @@
 impl CssPositionTryDescriptors {
     /// `CSSPositionTryDescriptors.marginInlineEnd`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginInlineEnd`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginInlineEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginInlineEnd"))]
     pub fn margin_inline_end(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginInlineEnd`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginInlineEnd`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginInlineEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginInlineEnd"))]
     pub fn set_margin_inline_end(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.inset`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.inset`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inset"))]
     pub fn inset(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.inset`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.inset`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "inset"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "inset"))]
     pub fn set_inset(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.insetBlock`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetBlock`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "insetBlock"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "insetBlock"))]
     pub fn inset_block(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.insetBlock`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetBlock`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "insetBlock"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "insetBlock"))]
     pub fn set_inset_block(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.insetBlockStart`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetBlockStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "insetBlockStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "insetBlockStart"))]
     pub fn inset_block_start(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.insetBlockStart`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetBlockStart`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "insetBlockStart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "insetBlockStart"))]
     pub fn set_inset_block_start(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.insetBlockEnd`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetBlockEnd`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "insetBlockEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "insetBlockEnd"))]
     pub fn inset_block_end(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.insetBlockEnd`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetBlockEnd`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "insetBlockEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "insetBlockEnd"))]
     pub fn set_inset_block_end(&self, value: &str) {
         let _ = value;
         match self.absent {}

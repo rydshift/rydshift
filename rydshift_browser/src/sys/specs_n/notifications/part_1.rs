@@ -6,14 +6,14 @@
 impl Notification {
     /// `Notification.onerror`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Notification.onerror`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl Notification {
 
     /// `Notification.onclose`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.close_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onclose"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onclose"))]
     pub fn onclose(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Notification.onclose`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.close_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclose"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onclose"))]
     pub fn set_onclose(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,7 +36,7 @@ impl Notification {
 
     /// `Notification.title`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.title`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "title"))]
     pub fn title(&self, feature: crate::features::NotificationTitle) -> String {
         let _ = feature;
         match self.absent {}
@@ -44,7 +44,7 @@ impl Notification {
 
     /// `Notification.dir`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.dir`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "dir"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dir"))]
     pub fn dir(&self, feature: crate::features::NotificationDir) -> NotificationDirection {
         let _ = feature;
         match self.absent {}
@@ -52,7 +52,7 @@ impl Notification {
 
     /// `Notification.lang`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.lang`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "lang"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lang"))]
     pub fn lang(&self, feature: crate::features::NotificationLang) -> String {
         let _ = feature;
         match self.absent {}
@@ -60,7 +60,7 @@ impl Notification {
 
     /// `Notification.body`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.body`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "body"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "body"))]
     pub fn body(&self, feature: crate::features::NotificationBody) -> String {
         let _ = feature;
         match self.absent {}
@@ -68,7 +68,7 @@ impl Notification {
 
     /// `Notification.navigate`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.Notification.navigate`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "navigate"))]
     pub fn navigate(&self, feature: crate::features::NotificationNavigate) -> String {
         let _ = feature;
         match self.absent {}
@@ -76,7 +76,7 @@ impl Notification {
 
     /// `Notification.tag`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Notification.tag`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "tag"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tag"))]
     pub fn tag(&self, feature: crate::features::NotificationTag) -> String {
         let _ = feature;
         match self.absent {}

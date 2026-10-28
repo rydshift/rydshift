@@ -6,35 +6,35 @@
 impl EditContext {
     /// `EditContext.selectionEnd`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.selectionEnd`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectionEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "selectionEnd"))]
     pub fn selection_end(&self) -> u32 {
         match self.absent {}
     }
 
     /// `EditContext.characterBoundsRangeStart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.characterBoundsRangeStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "characterBoundsRangeStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "characterBoundsRangeStart"))]
     pub fn character_bounds_range_start(&self) -> u32 {
         match self.absent {}
     }
 
     /// `EditContext.characterBounds`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.characterBounds`).
-    #[cfg_attr(rydshift, rydshift::host(method = "characterBounds"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "characterBounds"))]
     pub fn character_bounds(&self) -> Vec<DomRect> {
         match self.absent {}
     }
 
     /// `EditContext.ontextupdate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.textupdate_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontextupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontextupdate"))]
     pub fn ontextupdate(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `EditContext.ontextupdate`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.textupdate_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontextupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontextupdate"))]
     pub fn set_ontextupdate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -42,14 +42,14 @@ impl EditContext {
 
     /// `EditContext.ontextformatupdate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.textformatupdate_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ontextformatupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ontextformatupdate"))]
     pub fn ontextformatupdate(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `EditContext.ontextformatupdate`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.textformatupdate_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ontextformatupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ontextformatupdate"))]
     pub fn set_ontextformatupdate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -57,14 +57,14 @@ impl EditContext {
 
     /// `EditContext.oncharacterboundsupdate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.characterboundsupdate_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncharacterboundsupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncharacterboundsupdate"))]
     pub fn oncharacterboundsupdate(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `EditContext.oncharacterboundsupdate`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.characterboundsupdate_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncharacterboundsupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncharacterboundsupdate"))]
     pub fn set_oncharacterboundsupdate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -72,7 +72,7 @@ impl EditContext {
 
     /// `EditContext.oncompositionstart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.compositionstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncompositionstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncompositionstart"))]
     pub fn oncompositionstart(&self) -> JsValue {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl EditContext {
 impl EditContext {
     /// `EditContext.oncompositionstart`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.compositionstart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncompositionstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncompositionstart"))]
     pub fn set_oncompositionstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -89,14 +89,14 @@ impl EditContext {
 
     /// `EditContext.oncompositionend`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.compositionend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncompositionend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncompositionend"))]
     pub fn oncompositionend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `EditContext.oncompositionend`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.EditContext.compositionend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncompositionend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncompositionend"))]
     pub fn set_oncompositionend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -105,7 +105,7 @@ impl EditContext {
 
 /// `TextUpdateEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/TextUpdateEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.TextUpdateEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TextUpdateEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TextUpdateEvent"))]
 pub struct TextUpdateEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -113,21 +113,21 @@ pub struct TextUpdateEvent {
 impl std::ops::Deref for TextUpdateEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for TextUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TextUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -137,14 +137,14 @@ impl PartialEq for TextUpdateEvent {
 impl Eq for TextUpdateEvent {}
 
 impl Handle for TextUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TextUpdateEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TextUpdateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TextUpdateEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

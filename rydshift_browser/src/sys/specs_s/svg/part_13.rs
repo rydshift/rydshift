@@ -6,28 +6,28 @@
 impl SvgTransformList {
     /// `SVGTransformList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `SVGTransformList.numberOfItems`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "numberOfItems"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "numberOfItems"))]
     pub fn number_of_items(&self) -> u32 {
         match self.absent {}
     }
 
     /// `SVGTransformList.clear`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clear", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear", throws))]
     pub fn clear(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `SVGTransformList.initialize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "initialize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initialize", throws))]
     pub fn initialize(&self, new_item: &SvgTransform) -> Result<SvgTransform, JsError> {
         let _ = new_item;
         match self.absent {}
@@ -35,7 +35,7 @@ impl SvgTransformList {
 
     /// `SVGTransformList.getItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getItem", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getItem", throws))]
     pub fn get_item(&self, index: u32) -> Result<SvgTransform, JsError> {
         let _ = index;
         match self.absent {}
@@ -43,7 +43,7 @@ impl SvgTransformList {
 
     /// `SVGTransformList.insertItemBefore`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertItemBefore", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertItemBefore", throws))]
     pub fn insert_item_before(
         &self,
         new_item: &SvgTransform,
@@ -55,7 +55,7 @@ impl SvgTransformList {
 
     /// `SVGTransformList.replaceItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "replaceItem", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "replaceItem", throws))]
     pub fn replace_item(
         &self,
         new_item: &SvgTransform,
@@ -67,7 +67,7 @@ impl SvgTransformList {
 
     /// `SVGTransformList.removeItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeItem", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeItem", throws))]
     pub fn remove_item(&self, index: u32) -> Result<SvgTransform, JsError> {
         let _ = index;
         match self.absent {}
@@ -75,7 +75,7 @@ impl SvgTransformList {
 
     /// `SVGTransformList.appendItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "appendItem", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "appendItem", throws))]
     pub fn append_item(&self, new_item: &SvgTransform) -> Result<SvgTransform, JsError> {
         let _ = new_item;
         match self.absent {}
@@ -83,7 +83,7 @@ impl SvgTransformList {
 
     /// `SVGTransformList.createSVGTransformFromMatrix`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createSVGTransformFromMatrix"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createSVGTransformFromMatrix"))]
     pub fn create_svg_transform_from_matrix(&self) -> SvgTransform {
         match self.absent {}
     }
@@ -92,7 +92,7 @@ impl SvgTransformList {
 impl SvgTransformList {
     /// `SVGTransformList.createSVGTransformFromMatrix`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createSVGTransformFromMatrix"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createSVGTransformFromMatrix"))]
     pub fn create_svg_transform_from_matrix_with_matrix(
         &self,
         matrix: &DomMatrix2DInit,
@@ -103,7 +103,7 @@ impl SvgTransformList {
 
     /// `SVGTransformList.consolidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "consolidate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "consolidate", throws))]
     pub fn consolidate(&self) -> Result<Option<SvgTransform>, JsError> {
         match self.absent {}
     }
@@ -111,20 +111,20 @@ impl SvgTransformList {
 
 /// `SVGAnimatedTransformList`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedTransformList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedTransformList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedTransformList"))]
 pub struct SvgAnimatedTransformList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedTransformList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedTransformList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -134,14 +134,14 @@ impl PartialEq for SvgAnimatedTransformList {
 impl Eq for SvgAnimatedTransformList {}
 
 impl Handle for SvgAnimatedTransformList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedTransformList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedTransformList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedTransformList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -150,14 +150,14 @@ impl Interface for SvgAnimatedTransformList {
 impl SvgAnimatedTransformList {
     /// `SVGAnimatedTransformList.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> SvgTransformList {
         match self.absent {}
     }
 
     /// `SVGAnimatedTransformList.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> SvgTransformList {
         match self.absent {}
     }
@@ -165,20 +165,20 @@ impl SvgAnimatedTransformList {
 
 /// `SVGPreserveAspectRatio`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGPreserveAspectRatio).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGPreserveAspectRatio"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGPreserveAspectRatio"))]
 pub struct SvgPreserveAspectRatio {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgPreserveAspectRatio {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgPreserveAspectRatio {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -188,14 +188,14 @@ impl PartialEq for SvgPreserveAspectRatio {
 impl Eq for SvgPreserveAspectRatio {}
 
 impl Handle for SvgPreserveAspectRatio {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgPreserveAspectRatio {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGPreserveAspectRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGPreserveAspectRatio"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

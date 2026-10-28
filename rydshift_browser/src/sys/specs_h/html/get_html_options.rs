@@ -4,196 +4,196 @@
 // again; never edit it.
 
 /// The dictionary `GetHTMLOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GetHtmlOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "serializableShadowRoots"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "serializableShadowRoots"))]
     pub serializable_shadow_roots: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "shadowRoots"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shadowRoots"))]
     pub shadow_roots: Option<Vec<ShadowRoot>>,
 }
 
 /// The dictionary `ShowPopoverOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ShowPopoverOptions {
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "source"))]
     pub source: Option<HtmlElement>,
 }
 
 /// The dictionary `TogglePopoverOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TogglePopoverOptions {
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "source"))]
     pub source: Option<HtmlElement>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "force"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "force"))]
     pub force: Option<bool>,
 }
 
 /// The enumeration `CanPlayTypeResult`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanPlayTypeResult {
-    #[cfg_attr(rydshift, rydshift::host(value = ""))]
+    #[cfg_attr(rydshift, rydshift::web(value = ""))]
     Empty,
-    #[cfg_attr(rydshift, rydshift::host(value = "maybe"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "maybe"))]
     Maybe,
-    #[cfg_attr(rydshift, rydshift::host(value = "probably"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "probably"))]
     Probably,
 }
 
 /// The enumeration `TextTrackKind`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum TextTrackKind {
-    #[cfg_attr(rydshift, rydshift::host(value = "subtitles"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "subtitles"))]
     Subtitles,
-    #[cfg_attr(rydshift, rydshift::host(value = "captions"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "captions"))]
     Captions,
-    #[cfg_attr(rydshift, rydshift::host(value = "descriptions"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "descriptions"))]
     Descriptions,
-    #[cfg_attr(rydshift, rydshift::host(value = "chapters"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "chapters"))]
     Chapters,
-    #[cfg_attr(rydshift, rydshift::host(value = "metadata"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "metadata"))]
     Metadata,
 }
 
 /// The enumeration `TextTrackMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum TextTrackMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "disabled"))]
     Disabled,
-    #[cfg_attr(rydshift, rydshift::host(value = "hidden"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "hidden"))]
     Hidden,
-    #[cfg_attr(rydshift, rydshift::host(value = "showing"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "showing"))]
     Showing,
 }
 
 /// The dictionary `TrackEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TrackEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "track"))]
     pub track: Option<Option<VideoTrackOrAudioTrackOrTextTrack>>,
 }
 
 /// The enumeration `SelectionMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SelectionMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "select"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "select"))]
     Select,
-    #[cfg_attr(rydshift, rydshift::host(value = "start"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "start"))]
     Start,
-    #[cfg_attr(rydshift, rydshift::host(value = "end"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "end"))]
     End,
-    #[cfg_attr(rydshift, rydshift::host(value = "preserve"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "preserve"))]
     Preserve,
 }
 
 /// The dictionary `SubmitEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SubmitEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "submitter"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "submitter"))]
     pub submitter: Option<Option<HtmlElement>>,
 }
 
 /// The dictionary `FormDataEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct FormDataEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "formData"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "formData"))]
     pub form_data: FormData,
 }
 
 /// The dictionary `AssignedNodesOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AssignedNodesOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "flatten"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "flatten"))]
     pub flatten: Option<bool>,
 }
 
 /// The dictionary `CanvasRenderingContext2DSettings`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CanvasRenderingContext2DSettings {
-    #[cfg_attr(rydshift, rydshift::host(member = "alpha"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "alpha"))]
     pub alpha: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "desynchronized"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "desynchronized"))]
     pub desynchronized: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorSpace"))]
     pub color_space: Option<PredefinedColorSpace>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorType"))]
     pub color_type: Option<CanvasColorType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "willReadFrequently"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "willReadFrequently"))]
     pub will_read_frequently: Option<bool>,
 }
 
 /// The enumeration `ImageSmoothingQuality`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ImageSmoothingQuality {
-    #[cfg_attr(rydshift, rydshift::host(value = "low"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "low"))]
     Low,
-    #[cfg_attr(rydshift, rydshift::host(value = "medium"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "medium"))]
     Medium,
-    #[cfg_attr(rydshift, rydshift::host(value = "high"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "high"))]
     High,
 }
 
 /// The enumeration `CanvasFillRule`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasFillRule {
-    #[cfg_attr(rydshift, rydshift::host(value = "nonzero"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "nonzero"))]
     Nonzero,
-    #[cfg_attr(rydshift, rydshift::host(value = "evenodd"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "evenodd"))]
     Evenodd,
 }
 
 /// The dictionary `ImageDataSettings`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ImageDataSettings {
-    #[cfg_attr(rydshift, rydshift::host(member = "colorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorSpace"))]
     pub color_space: Option<PredefinedColorSpace>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pixelFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pixelFormat"))]
     pub pixel_format: Option<ImageDataPixelFormat>,
 }
 
 /// The enumeration `CanvasLineCap`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasLineCap {
-    #[cfg_attr(rydshift, rydshift::host(value = "butt"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "butt"))]
     Butt,
-    #[cfg_attr(rydshift, rydshift::host(value = "round"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "round"))]
     Round,
-    #[cfg_attr(rydshift, rydshift::host(value = "square"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "square"))]
     Square,
 }

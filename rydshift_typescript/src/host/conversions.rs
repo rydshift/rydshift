@@ -3,7 +3,7 @@
 //! arrows written here are typed by where they are passed.
 
 use oxc_ast::ast::{Expression as JsExpression, LogicalOperator};
-use rydshift_ir::host::{Conversion, ExceptionTest, Exceptions};
+use rydshift_ir::host::web::{Conversion, ExceptionTest, Exceptions};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;

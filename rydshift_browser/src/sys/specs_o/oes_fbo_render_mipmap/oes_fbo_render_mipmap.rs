@@ -5,20 +5,20 @@
 
 /// `OES_fbo_render_mipmap`: [MDN](https://developer.mozilla.org/docs/Web/API/OES_fbo_render_mipmap).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OES_fbo_render_mipmap"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OES_fbo_render_mipmap"))]
 pub struct OesFboRenderMipmap {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for OesFboRenderMipmap {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OesFboRenderMipmap {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for OesFboRenderMipmap {
 impl Eq for OesFboRenderMipmap {}
 
 impl Handle for OesFboRenderMipmap {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

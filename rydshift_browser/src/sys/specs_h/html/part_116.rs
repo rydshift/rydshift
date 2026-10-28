@@ -6,7 +6,7 @@
 impl OffscreenCanvasRenderingContext2D {
     /// `OffscreenCanvasRenderingContext2D.font`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.font`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "font"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "font"))]
     pub fn font(&self, feature: crate::features::OffscreenCanvasRenderingContext2DFont) -> String {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.font`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.font`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "font"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "font"))]
     pub fn set_font(
         &self,
         feature: crate::features::OffscreenCanvasRenderingContext2DFont,
@@ -26,14 +26,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.textAlign`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "textAlign"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "textAlign"))]
     pub fn text_align(&self) -> CanvasTextAlign {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.textAlign`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "textAlign"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "textAlign"))]
     pub fn set_text_align(&self, value: CanvasTextAlign) {
         let _ = value;
         match self.absent {}
@@ -41,14 +41,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.textBaseline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "textBaseline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "textBaseline"))]
     pub fn text_baseline(&self) -> CanvasTextBaseline {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.textBaseline`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "textBaseline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "textBaseline"))]
     pub fn set_text_baseline(&self, value: CanvasTextBaseline) {
         let _ = value;
         match self.absent {}
@@ -56,14 +56,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.direction`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "direction"))]
     pub fn direction(&self) -> CanvasDirection {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.direction`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "direction"))]
     pub fn set_direction(&self, value: CanvasDirection) {
         let _ = value;
         match self.absent {}
@@ -71,7 +71,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.letterSpacing`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.letterSpacing`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "letterSpacing"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "letterSpacing"))]
     pub fn letter_spacing(
         &self,
         feature: crate::features::OffscreenCanvasRenderingContext2DLetterSpacing,
@@ -82,7 +82,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.letterSpacing`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.letterSpacing`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "letterSpacing"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "letterSpacing"))]
     pub fn set_letter_spacing(
         &self,
         feature: crate::features::OffscreenCanvasRenderingContext2DLetterSpacing,

@@ -5,20 +5,20 @@
 
 /// `DOMPointReadOnly`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMPointReadOnly"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DOMPointReadOnly"))]
 pub struct DomPointReadOnly {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DomPointReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DomPointReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for DomPointReadOnly {
 impl Eq for DomPointReadOnly {}
 
 impl Handle for DomPointReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DomPointReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMPointReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMPointReadOnly"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for DomPointReadOnly {
 impl DomPointReadOnly {
     /// `new DOMPointReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMPointReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMPointReadOnly"))]
     pub fn new(scope: &Global) -> DomPointReadOnly {
         match scope.absent {}
     }
 
     /// `new DOMPointReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMPointReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMPointReadOnly"))]
     pub fn new_with_x(scope: &Global, x: f64) -> DomPointReadOnly {
         let _ = x;
         match scope.absent {}
@@ -59,7 +59,7 @@ impl DomPointReadOnly {
 
     /// `new DOMPointReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMPointReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMPointReadOnly"))]
     pub fn new_with_x_and_y(scope: &Global, x: f64, y: f64) -> DomPointReadOnly {
         let _ = (x, y);
         match scope.absent {}
@@ -67,7 +67,7 @@ impl DomPointReadOnly {
 
     /// `new DOMPointReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMPointReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMPointReadOnly"))]
     pub fn new_with_x_and_y_and_z(scope: &Global, x: f64, y: f64, z: f64) -> DomPointReadOnly {
         let _ = (x, y, z);
         match scope.absent {}
@@ -75,7 +75,7 @@ impl DomPointReadOnly {
 
     /// `new DOMPointReadOnly(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMPointReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMPointReadOnly"))]
     pub fn new_with_x_and_y_and_z_and_w(
         scope: &Global,
         x: f64,
@@ -89,14 +89,14 @@ impl DomPointReadOnly {
 
     /// `DOMPointReadOnly.fromPoint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMPointReadOnly.fromPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMPointReadOnly.fromPoint"))]
     pub fn from_point(scope: &Global) -> DomPointReadOnly {
         match scope.absent {}
     }
 
     /// `DOMPointReadOnly.fromPoint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMPointReadOnly.fromPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMPointReadOnly.fromPoint"))]
     pub fn from_point_with_other(scope: &Global, other: &DomPointInit) -> DomPointReadOnly {
         let _ = other;
         match scope.absent {}
@@ -104,21 +104,21 @@ impl DomPointReadOnly {
 
     /// `DOMPointReadOnly.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMPointReadOnly.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMPointReadOnly.z`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "z"))]
     pub fn z(&self) -> f64 {
         match self.absent {}
     }
@@ -127,21 +127,21 @@ impl DomPointReadOnly {
 impl DomPointReadOnly {
     /// `DOMPointReadOnly.w`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "w"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "w"))]
     pub fn w(&self) -> f64 {
         match self.absent {}
     }
 
     /// `DOMPointReadOnly.matrixTransform`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matrixTransform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "matrixTransform"))]
     pub fn matrix_transform(&self) -> DomPoint {
         match self.absent {}
     }
 
     /// `DOMPointReadOnly.matrixTransform`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matrixTransform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "matrixTransform"))]
     pub fn matrix_transform_with_matrix(&self, matrix: &DomMatrixInit) -> DomPoint {
         let _ = matrix;
         match self.absent {}
@@ -149,7 +149,7 @@ impl DomPointReadOnly {
 
     /// `DOMPointReadOnly.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -157,7 +157,7 @@ impl DomPointReadOnly {
 
 /// `DOMPoint`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMPoint).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMPoint"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DOMPoint"))]
 pub struct DomPoint {
     pub(in crate::sys) parent: DomPointReadOnly,
 }
@@ -165,21 +165,21 @@ pub struct DomPoint {
 impl std::ops::Deref for DomPoint {
     type Target = DomPointReadOnly;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &DomPointReadOnly {
         &self.parent
     }
 }
 
 impl Clone for DomPoint {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DomPoint {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -189,14 +189,14 @@ impl PartialEq for DomPoint {
 impl Eq for DomPoint {}
 
 impl Handle for DomPoint {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DomPoint {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMPoint"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

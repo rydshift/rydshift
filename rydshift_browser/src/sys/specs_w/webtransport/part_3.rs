@@ -8,7 +8,7 @@ impl WebTransport {
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.WebTransport.anticipatedConcurrentIncomingBidirectionalStreams`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(setter = "anticipatedConcurrentIncomingBidirectionalStreams")
+        rydshift::web(setter = "anticipatedConcurrentIncomingBidirectionalStreams")
     )]
     pub fn set_anticipated_concurrent_incoming_bidirectional_streams(
         &self,
@@ -21,7 +21,7 @@ impl WebTransport {
 
     /// `WebTransport.protocol`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.protocol`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "protocol"))]
     pub fn protocol(&self, feature: crate::features::WebTransportProtocol) -> String {
         let _ = feature;
         match self.absent {}
@@ -29,14 +29,14 @@ impl WebTransport {
 
     /// `WebTransport.closed`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.closed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "closed", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "closed", throws, promise))]
     pub fn closed(&self) -> Promised<Result<WebTransportCloseInfo, JsError>> {
         match self.absent {}
     }
 
     /// `WebTransport.draining`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.draining`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "draining", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "draining", throws, promise))]
     pub fn draining(
         &self,
         feature: crate::features::WebTransportDraining,
@@ -47,14 +47,14 @@ impl WebTransport {
 
     /// `WebTransport.close`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close(&self) -> Result<(), WebTransportCloseError> {
         match self.absent {}
     }
 
     /// `WebTransport.close`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close_with_close_info(
         &self,
         close_info: &WebTransportCloseInfo,
@@ -65,7 +65,7 @@ impl WebTransport {
 
     /// `WebTransport.datagrams`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.datagrams`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "datagrams"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "datagrams"))]
     pub fn datagrams(&self) -> WebTransportDatagramDuplexStream {
         match self.absent {}
     }
@@ -74,7 +74,7 @@ impl WebTransport {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.createBidirectionalStream`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "createBidirectionalStream", throws, promise)
+        rydshift::web(method = "createBidirectionalStream", throws, promise)
     )]
     pub fn create_bidirectional_stream(
         &self,
@@ -86,7 +86,7 @@ impl WebTransport {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.createBidirectionalStream`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "createBidirectionalStream", throws, promise)
+        rydshift::web(method = "createBidirectionalStream", throws, promise)
     )]
     pub fn create_bidirectional_stream_with_options(
         &self,
@@ -98,7 +98,7 @@ impl WebTransport {
 
     /// `WebTransport.incomingBidirectionalStreams`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.incomingBidirectionalStreams`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "incomingBidirectionalStreams"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "incomingBidirectionalStreams"))]
     pub fn incoming_bidirectional_streams(&self) -> ReadableStream {
         match self.absent {}
     }
@@ -109,7 +109,7 @@ impl WebTransport {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WebTransport.createUnidirectionalStream`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "createUnidirectionalStream", throws, promise)
+        rydshift::web(method = "createUnidirectionalStream", throws, promise)
     )]
     pub fn create_unidirectional_stream(
         &self,
@@ -123,7 +123,7 @@ impl WebTransport {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WebTransport.createUnidirectionalStream`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "createUnidirectionalStream", throws, promise)
+        rydshift::web(method = "createUnidirectionalStream", throws, promise)
     )]
     pub fn create_unidirectional_stream_with_options(
         &self,
@@ -136,14 +136,14 @@ impl WebTransport {
 
     /// `WebTransport.incomingUnidirectionalStreams`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.incomingUnidirectionalStreams`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "incomingUnidirectionalStreams"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "incomingUnidirectionalStreams"))]
     pub fn incoming_unidirectional_streams(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `WebTransport.createSendGroup`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.createSendGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createSendGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createSendGroup"))]
     pub fn create_send_group(
         &self,
         feature: crate::features::WebTransportCreateSendGroup,
@@ -156,7 +156,7 @@ impl WebTransport {
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.WebTransport.supportsReliableOnly_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_getter = "WebTransport.supportsReliableOnly")
+        rydshift::web(static_getter = "WebTransport.supportsReliableOnly")
     )]
     pub fn supports_reliable_only(
         scope: &Global,

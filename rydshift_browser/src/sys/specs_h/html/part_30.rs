@@ -6,14 +6,14 @@
 impl HtmlBodyElement {
     /// `HTMLBodyElement.text`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.text`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "text"))]
     pub fn text(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.text`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.text`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "text"))]
     pub fn set_text(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.link`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.link`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "link"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "link"))]
     pub fn link(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.link`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.link`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "link"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "link"))]
     pub fn set_link(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.vLink`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.vLink`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vLink"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vLink"))]
     pub fn v_link(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.vLink`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.vLink`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "vLink"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "vLink"))]
     pub fn set_v_link(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.aLink`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.aLink`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "aLink"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "aLink"))]
     pub fn a_link(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.aLink`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.aLink`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "aLink"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "aLink"))]
     pub fn set_a_link(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.bgColor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.bgColor`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "bgColor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bgColor"))]
     pub fn bg_color(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.bgColor`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.bgColor`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "bgColor"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "bgColor"))]
     pub fn set_bg_color(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlBodyElement {
 impl HtmlBodyElement {
     /// `HTMLBodyElement.background`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.background`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "background"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "background"))]
     pub fn background(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.background`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLBodyElement.background`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "background"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "background"))]
     pub fn set_background(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.onafterprint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onafterprint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onafterprint"))]
     pub fn onafterprint(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.onafterprint`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onafterprint"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onafterprint"))]
     pub fn set_onafterprint(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.onbeforeprint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeprint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeprint"))]
     pub fn onbeforeprint(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.onbeforeprint`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeprint"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeprint"))]
     pub fn set_onbeforeprint(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -128,7 +128,7 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.onbeforeunload`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeunload"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeunload"))]
     pub fn onbeforeunload(
         &self,
         feature: crate::features::HtmlBodyElementOnbeforeunload,
@@ -139,7 +139,7 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.onbeforeunload`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeunload"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeunload"))]
     pub fn set_onbeforeunload(
         &self,
         feature: crate::features::HtmlBodyElementOnbeforeunload,
@@ -151,14 +151,14 @@ impl HtmlBodyElement {
 
     /// `HTMLBodyElement.onhashchange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onhashchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onhashchange"))]
     pub fn onhashchange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLBodyElement.onhashchange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onhashchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onhashchange"))]
     pub fn set_onhashchange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

@@ -5,7 +5,7 @@
 
 /// `PaymentRequestEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PaymentRequestEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PaymentRequestEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PaymentRequestEvent"))]
 pub struct PaymentRequestEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -13,21 +13,21 @@ pub struct PaymentRequestEvent {
 impl std::ops::Deref for PaymentRequestEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for PaymentRequestEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PaymentRequestEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for PaymentRequestEvent {
 impl Eq for PaymentRequestEvent {}
 
 impl Handle for PaymentRequestEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PaymentRequestEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PaymentRequestEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PaymentRequestEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for PaymentRequestEvent {
 impl PaymentRequestEvent {
     /// `new PaymentRequestEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.PaymentRequestEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PaymentRequestEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PaymentRequestEvent"))]
     pub fn new(
         scope: &WorkerGlobalScope,
         feature: crate::features::PaymentRequestEvent,
@@ -65,7 +65,7 @@ impl PaymentRequestEvent {
 
     /// `new PaymentRequestEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.PaymentRequestEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PaymentRequestEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PaymentRequestEvent"))]
     pub fn new_with_event_init_dict(
         scope: &WorkerGlobalScope,
         feature: crate::features::PaymentRequestEvent,
@@ -78,49 +78,49 @@ impl PaymentRequestEvent {
 
     /// `PaymentRequestEvent.topOrigin`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.topOrigin`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "topOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "topOrigin"))]
     pub fn top_origin(&self) -> String {
         match self.absent {}
     }
 
     /// `PaymentRequestEvent.paymentRequestOrigin`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.paymentRequestOrigin`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paymentRequestOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paymentRequestOrigin"))]
     pub fn payment_request_origin(&self) -> String {
         match self.absent {}
     }
 
     /// `PaymentRequestEvent.paymentRequestId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.paymentRequestId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paymentRequestId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paymentRequestId"))]
     pub fn payment_request_id(&self) -> String {
         match self.absent {}
     }
 
     /// `PaymentRequestEvent.methodData`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.methodData`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "methodData"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "methodData"))]
     pub fn method_data(&self) -> Vec<PaymentMethodData> {
         match self.absent {}
     }
 
     /// `PaymentRequestEvent.total`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.total`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "total"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "total"))]
     pub fn total(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `PaymentRequestEvent.modifiers`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.modifiers`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "modifiers"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "modifiers"))]
     pub fn modifiers(&self) -> Vec<PaymentDetailsModifier> {
         match self.absent {}
     }
 
     /// `PaymentRequestEvent.paymentOptions`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.paymentOptions`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "paymentOptions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "paymentOptions"))]
     pub fn payment_options(
         &self,
         feature: crate::features::PaymentRequestEventPaymentOptions,
@@ -131,7 +131,7 @@ impl PaymentRequestEvent {
 
     /// `PaymentRequestEvent.shippingOptions`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PaymentRequestEvent.shippingOptions`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "shippingOptions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shippingOptions"))]
     pub fn shipping_options(
         &self,
         feature: crate::features::PaymentRequestEventShippingOptions,

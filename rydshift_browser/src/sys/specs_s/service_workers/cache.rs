@@ -5,20 +5,20 @@
 
 /// `Cache`: [MDN](https://developer.mozilla.org/docs/Web/API/Cache).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Cache"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Cache"))]
 pub struct Cache {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Cache {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Cache {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for Cache {
 impl Eq for Cache {}
 
 impl Handle for Cache {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Cache {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Cache"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Cache"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for Cache {
 impl Cache {
     /// `Cache.match`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "match", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "match", throws, promise))]
     pub fn match_(&self, request: RequestInfo) -> Promised<Result<Option<Response>, JsError>> {
         let _ = request;
         match self.absent {}
@@ -52,7 +52,7 @@ impl Cache {
 
     /// `Cache.match`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "match", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "match", throws, promise))]
     pub fn match_with_options(
         &self,
         request: RequestInfo,
@@ -64,14 +64,14 @@ impl Cache {
 
     /// `Cache.matchAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matchAll", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "matchAll", throws, promise))]
     pub fn match_all(&self) -> Promised<Result<Vec<Response>, JsError>> {
         match self.absent {}
     }
 
     /// `Cache.matchAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matchAll", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "matchAll", throws, promise))]
     pub fn match_all_with_request(
         &self,
         request: RequestInfo,
@@ -82,7 +82,7 @@ impl Cache {
 
     /// `Cache.matchAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "matchAll", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "matchAll", throws, promise))]
     pub fn match_all_with_request_and_options(
         &self,
         request: RequestInfo,
@@ -94,7 +94,7 @@ impl Cache {
 
     /// `Cache.add`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add", throws, promise))]
     pub fn add(&self, request: RequestInfo) -> Promised<Result<(), JsError>> {
         let _ = request;
         match self.absent {}
@@ -102,7 +102,7 @@ impl Cache {
 
     /// `Cache.addAll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addAll", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addAll", throws, promise))]
     pub fn add_all(&self, requests: &[RequestInfo]) -> Promised<Result<(), JsError>> {
         let _ = requests;
         match self.absent {}
@@ -110,7 +110,7 @@ impl Cache {
 
     /// `Cache.put`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "put", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "put", throws, promise))]
     pub fn put(&self, request: RequestInfo, response: &Response) -> Promised<Result<(), JsError>> {
         let _ = (request, response);
         match self.absent {}
@@ -118,7 +118,7 @@ impl Cache {
 
     /// `Cache.delete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "delete", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete", throws, promise))]
     pub fn delete(&self, request: RequestInfo) -> Promised<Result<bool, JsError>> {
         let _ = request;
         match self.absent {}
@@ -126,7 +126,7 @@ impl Cache {
 
     /// `Cache.delete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "delete", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete", throws, promise))]
     pub fn delete_with_options(
         &self,
         request: RequestInfo,
@@ -140,14 +140,14 @@ impl Cache {
 impl Cache {
     /// `Cache.keys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "keys", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys", throws, promise))]
     pub fn keys(&self) -> Promised<Result<Vec<Request>, JsError>> {
         match self.absent {}
     }
 
     /// `Cache.keys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "keys", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys", throws, promise))]
     pub fn keys_with_request(
         &self,
         request: RequestInfo,
@@ -158,7 +158,7 @@ impl Cache {
 
     /// `Cache.keys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "keys", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys", throws, promise))]
     pub fn keys_with_request_and_options(
         &self,
         request: RequestInfo,
@@ -171,20 +171,20 @@ impl Cache {
 
 /// `CacheStorage`: [MDN](https://developer.mozilla.org/docs/Web/API/CacheStorage).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CacheStorage"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CacheStorage"))]
 pub struct CacheStorage {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CacheStorage {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CacheStorage {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -194,14 +194,14 @@ impl PartialEq for CacheStorage {
 impl Eq for CacheStorage {}
 
 impl Handle for CacheStorage {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CacheStorage {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CacheStorage"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CacheStorage"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -4,7 +4,7 @@
 // again; never edit it.
 
 /// A `DOMException` named `WrongDocumentError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "WrongDocumentError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "WrongDocumentError"))]
 pub struct WrongDocumentError(pub DomException);
 
 impl From<WrongDocumentError> for crate::Error {
@@ -14,7 +14,7 @@ impl From<WrongDocumentError> for crate::Error {
 }
 
 /// A `DOMException` named `QuotaExceededError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "QuotaExceededError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "QuotaExceededError"))]
 pub struct QuotaExceededErrorException(pub DomException);
 
 impl From<QuotaExceededErrorException> for crate::Error {
@@ -24,7 +24,7 @@ impl From<QuotaExceededErrorException> for crate::Error {
 }
 
 /// A `DOMException` named `EncodingError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "EncodingError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "EncodingError"))]
 pub struct EncodingError(pub DomException);
 
 impl From<EncodingError> for crate::Error {
@@ -34,7 +34,7 @@ impl From<EncodingError> for crate::Error {
 }
 
 /// A `DOMException` named `DataCloneError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "DataCloneError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "DataCloneError"))]
 pub struct DataCloneError(pub DomException);
 
 impl From<DataCloneError> for crate::Error {
@@ -44,7 +44,7 @@ impl From<DataCloneError> for crate::Error {
 }
 
 /// A `DOMException` named `NotReadableError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "NotReadableError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "NotReadableError"))]
 pub struct NotReadableError(pub DomException);
 
 impl From<NotReadableError> for crate::Error {
@@ -54,7 +54,7 @@ impl From<NotReadableError> for crate::Error {
 }
 
 /// A `DOMException` named `AbortError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "AbortError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "AbortError"))]
 pub struct AbortError(pub DomException);
 
 impl From<AbortError> for crate::Error {
@@ -64,7 +64,7 @@ impl From<AbortError> for crate::Error {
 }
 
 /// A `DOMException` named `OperationError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "OperationError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "OperationError"))]
 pub struct OperationError(pub DomException);
 
 impl From<OperationError> for crate::Error {
@@ -74,7 +74,7 @@ impl From<OperationError> for crate::Error {
 }
 
 /// A `DOMException` named `NetworkError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "NetworkError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "NetworkError"))]
 pub struct NetworkError(pub DomException);
 
 impl From<NetworkError> for crate::Error {
@@ -84,7 +84,7 @@ impl From<NetworkError> for crate::Error {
 }
 
 /// A `DOMException` named `TypeMismatchError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "TypeMismatchError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "TypeMismatchError"))]
 pub struct TypeMismatchError(pub DomException);
 
 impl From<TypeMismatchError> for crate::Error {
@@ -94,11 +94,11 @@ impl From<TypeMismatchError> for crate::Error {
 }
 
 /// What `FileReaderSyncReadAsArrayBuffer` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FileReaderSyncReadAsArrayBufferError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -112,11 +112,11 @@ impl From<FileReaderSyncReadAsArrayBufferError> for crate::Error {
 }
 
 /// What `FileReaderSyncReadAsBinaryString` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FileReaderSyncReadAsBinaryStringError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -130,11 +130,11 @@ impl From<FileReaderSyncReadAsBinaryStringError> for crate::Error {
 }
 
 /// What `FileReaderSyncReadAsText` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FileReaderSyncReadAsTextError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -148,11 +148,11 @@ impl From<FileReaderSyncReadAsTextError> for crate::Error {
 }
 
 /// What `FileReaderSyncReadAsDataUrl` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum FileReaderSyncReadAsDataUrlError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
 }
 
@@ -166,11 +166,11 @@ impl From<FileReaderSyncReadAsDataUrlError> for crate::Error {
 }
 
 /// What `IdbFactoryOpen` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbFactoryOpenError {
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
 }
 
@@ -184,15 +184,15 @@ impl From<IdbFactoryOpenError> for crate::Error {
 }
 
 /// What `IdbDatabaseTransaction` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum IdbDatabaseTransactionError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidAccessError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidAccessError"))]
     InvalidAccess(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
 }
 

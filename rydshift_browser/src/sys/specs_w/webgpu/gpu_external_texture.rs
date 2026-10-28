@@ -5,20 +5,20 @@
 
 /// `GPUExternalTexture`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUExternalTexture).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUExternalTexture`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUExternalTexture"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUExternalTexture"))]
 pub struct GpuExternalTexture {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuExternalTexture {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuExternalTexture {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for GpuExternalTexture {
 impl Eq for GpuExternalTexture {}
 
 impl Handle for GpuExternalTexture {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuExternalTexture {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUExternalTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUExternalTexture"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for GpuExternalTexture {
 impl GpuExternalTexture {
     /// `GPUExternalTexture.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUExternalTexture.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUExternalTexture.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUExternalTexture.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -60,20 +60,20 @@ impl GpuExternalTexture {
 
 /// `GPUSampler`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUSampler).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSampler`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUSampler"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUSampler"))]
 pub struct GpuSampler {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuSampler {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuSampler {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -83,14 +83,14 @@ impl PartialEq for GpuSampler {
 impl Eq for GpuSampler {}
 
 impl Handle for GpuSampler {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuSampler {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUSampler"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUSampler"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -99,14 +99,14 @@ impl Interface for GpuSampler {
 impl GpuSampler {
     /// `GPUSampler.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSampler.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUSampler.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSampler.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -115,20 +115,20 @@ impl GpuSampler {
 
 /// `GPUBindGroupLayout`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUBindGroupLayout).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBindGroupLayout`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUBindGroupLayout"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUBindGroupLayout"))]
 pub struct GpuBindGroupLayout {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuBindGroupLayout {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuBindGroupLayout {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -138,14 +138,14 @@ impl PartialEq for GpuBindGroupLayout {
 impl Eq for GpuBindGroupLayout {}
 
 impl Handle for GpuBindGroupLayout {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuBindGroupLayout {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUBindGroupLayout"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUBindGroupLayout"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -154,14 +154,14 @@ impl Interface for GpuBindGroupLayout {
 impl GpuBindGroupLayout {
     /// `GPUBindGroupLayout.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBindGroupLayout.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUBindGroupLayout.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUBindGroupLayout.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}

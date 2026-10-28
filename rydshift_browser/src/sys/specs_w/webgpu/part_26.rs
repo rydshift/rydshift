@@ -6,7 +6,7 @@
 impl GpuQueue {
     /// `GPUQueue.submit`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.submit`).
-    #[cfg_attr(rydshift, rydshift::host(method = "submit"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "submit"))]
     pub fn submit(&self, command_buffers: &[GpuCommandBuffer]) {
         let _ = command_buffers;
         match self.absent {}
@@ -16,7 +16,7 @@ impl GpuQueue {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.onSubmittedWorkDone`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "onSubmittedWorkDone", throws, promise)
+        rydshift::web(method = "onSubmittedWorkDone", throws, promise)
     )]
     pub fn on_submitted_work_done(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
@@ -24,7 +24,7 @@ impl GpuQueue {
 
     /// `GPUQueue.writeBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.writeBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "writeBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "writeBuffer", throws))]
     pub fn write_buffer(
         &self,
         buffer: &GpuBuffer,
@@ -37,7 +37,7 @@ impl GpuQueue {
 
     /// `GPUQueue.writeBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.writeBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "writeBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "writeBuffer", throws))]
     pub fn write_buffer_with_data_offset(
         &self,
         buffer: &GpuBuffer,
@@ -51,7 +51,7 @@ impl GpuQueue {
 
     /// `GPUQueue.writeBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.writeBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "writeBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "writeBuffer", throws))]
     pub fn write_buffer_with_data_offset_and_size(
         &self,
         buffer: &GpuBuffer,
@@ -66,7 +66,7 @@ impl GpuQueue {
 
     /// `GPUQueue.writeTexture`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.writeTexture`).
-    #[cfg_attr(rydshift, rydshift::host(method = "writeTexture", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "writeTexture", throws))]
     pub fn write_texture(
         &self,
         destination: &GpuTexelCopyTextureInfo,
@@ -80,10 +80,7 @@ impl GpuQueue {
 
     /// `GPUQueue.copyExternalImageToTexture`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.copyExternalImageToTexture`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "copyExternalImageToTexture", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyExternalImageToTexture", throws))]
     pub fn copy_external_image_to_texture(
         &self,
         source: &GpuCopyExternalImageSourceInfo,
@@ -96,14 +93,14 @@ impl GpuQueue {
 
     /// `GPUQueue.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUQueue.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQueue.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -112,20 +109,20 @@ impl GpuQueue {
 
 /// `GPUQuerySet`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUQuerySet).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUQuerySet`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUQuerySet"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUQuerySet"))]
 pub struct GpuQuerySet {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuQuerySet {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuQuerySet {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -135,14 +132,14 @@ impl PartialEq for GpuQuerySet {
 impl Eq for GpuQuerySet {}
 
 impl Handle for GpuQuerySet {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuQuerySet {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUQuerySet"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUQuerySet"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -4,7 +4,7 @@
 // again; never edit it.
 
 /// The arguments of `WebGlRenderingContext::compressed_tex_sub_image_2_d`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextCompressedTexSubImage2DArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -17,7 +17,7 @@ pub struct WebGlRenderingContextCompressedTexSubImage2DArguments<'a> {
 }
 
 /// The arguments of `WebGlRenderingContext::read_pixels`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextReadPixelsArguments<'a> {
     pub x: i32,
     pub y: i32,
@@ -29,7 +29,7 @@ pub struct WebGlRenderingContextReadPixelsArguments<'a> {
 }
 
 /// The arguments of `WebGlRenderingContext::tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextTexImage2DWidthHeightBorderPixelsArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -43,7 +43,7 @@ pub struct WebGlRenderingContextTexImage2DWidthHeightBorderPixelsArguments<'a> {
 }
 
 /// The arguments of `WebGlRenderingContext::tex_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextTexImage2DSourceArguments {
     pub target: u32,
     pub level: i32,
@@ -54,7 +54,7 @@ pub struct WebGlRenderingContextTexImage2DSourceArguments {
 }
 
 /// The arguments of `WebGlRenderingContext::tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextTexSubImage2DWidthHeightPixelsArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -68,7 +68,7 @@ pub struct WebGlRenderingContextTexSubImage2DWidthHeightPixelsArguments<'a> {
 }
 
 /// The arguments of `WebGlRenderingContext::tex_sub_image_2_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextTexSubImage2DSourceArguments {
     pub target: u32,
     pub level: i32,
@@ -82,28 +82,28 @@ pub struct WebGlRenderingContextTexSubImage2DSourceArguments {
 impl WebGlRenderingContext {
     /// `WebGLRenderingContext.canvas`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "canvas"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "canvas"))]
     pub fn canvas(&self) -> HtmlCanvasElementOrOffscreenCanvas {
         match self.absent {}
     }
 
     /// `WebGLRenderingContext.drawingBufferWidth`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "drawingBufferWidth"))]
     pub fn drawing_buffer_width(&self) -> i32 {
         match self.absent {}
     }
 
     /// `WebGLRenderingContext.drawingBufferHeight`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "drawingBufferHeight"))]
     pub fn drawing_buffer_height(&self) -> i32 {
         match self.absent {}
     }
 
     /// `WebGLRenderingContext.drawingBufferFormat`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGLRenderingContext.drawingBufferFormat`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "drawingBufferFormat"))]
     pub fn drawing_buffer_format(
         &self,
         feature: crate::features::WebGlRenderingContextDrawingBufferFormat,
@@ -114,7 +114,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.drawingBufferColorSpace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.drawingBufferColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "drawingBufferColorSpace"))]
     pub fn drawing_buffer_color_space(
         &self,
         feature: crate::features::WebGlRenderingContextDrawingBufferColorSpace,
@@ -125,7 +125,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.drawingBufferColorSpace`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGLRenderingContext.drawingBufferColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "drawingBufferColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "drawingBufferColorSpace"))]
     pub fn set_drawing_buffer_color_space(
         &self,
         feature: crate::features::WebGlRenderingContextDrawingBufferColorSpace,
@@ -137,7 +137,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.unpackColorSpace`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WebGLRenderingContext.unpackColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "unpackColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "unpackColorSpace"))]
     pub fn unpack_color_space(
         &self,
         feature: crate::features::WebGlRenderingContextUnpackColorSpace,
@@ -148,7 +148,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.unpackColorSpace`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WebGLRenderingContext.unpackColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "unpackColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "unpackColorSpace"))]
     pub fn set_unpack_color_space(
         &self,
         feature: crate::features::WebGlRenderingContextUnpackColorSpace,
@@ -160,14 +160,14 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getContextAttributes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getContextAttributes"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getContextAttributes"))]
     pub fn get_context_attributes(&self) -> Option<WebGlContextAttributes> {
         match self.absent {}
     }
 
     /// `WebGLRenderingContext.isContextLost`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isContextLost"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isContextLost"))]
     pub fn is_context_lost(&self) -> bool {
         match self.absent {}
     }

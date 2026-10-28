@@ -6,7 +6,7 @@
 impl VttCue {
     /// `VTTCue.lineAlign`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.VTTCue.lineAlign`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineAlign"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lineAlign"))]
     pub fn set_line_align(
         &self,
         feature: crate::features::VttCueLineAlign,
@@ -18,14 +18,14 @@ impl VttCue {
 
     /// `VTTCue.position`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "position"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "position"))]
     pub fn position(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `VTTCue.position`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "position"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "position"))]
     pub fn set_position(&self, value: LineAndPositionSetting) {
         let _ = value;
         match self.absent {}
@@ -33,7 +33,7 @@ impl VttCue {
 
     /// `VTTCue.positionAlign`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.VTTCue.positionAlign`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "positionAlign"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "positionAlign"))]
     pub fn position_align(
         &self,
         feature: crate::features::VttCuePositionAlign,
@@ -44,7 +44,7 @@ impl VttCue {
 
     /// `VTTCue.positionAlign`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.VTTCue.positionAlign`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "positionAlign"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "positionAlign"))]
     pub fn set_position_align(
         &self,
         feature: crate::features::VttCuePositionAlign,
@@ -56,14 +56,14 @@ impl VttCue {
 
     /// `VTTCue.size`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VTTCue.size`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "size"))]
     pub fn set_size(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -71,14 +71,14 @@ impl VttCue {
 
     /// `VTTCue.align`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "align"))]
     pub fn align(&self) -> AlignSetting {
         match self.absent {}
     }
 
     /// `VTTCue.align`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, value: AlignSetting) {
         let _ = value;
         match self.absent {}
@@ -86,7 +86,7 @@ impl VttCue {
 
     /// `VTTCue.text`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "text"))]
     pub fn text(&self) -> String {
         match self.absent {}
     }
@@ -95,7 +95,7 @@ impl VttCue {
 impl VttCue {
     /// `VTTCue.text`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "text"))]
     pub fn set_text(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -103,7 +103,7 @@ impl VttCue {
 
     /// `VTTCue.getCueAsHTML`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getCueAsHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getCueAsHTML"))]
     pub fn get_cue_as_html(&self) -> DocumentFragment {
         match self.absent {}
     }
@@ -111,20 +111,20 @@ impl VttCue {
 
 /// `VTTRegion`: [MDN](https://developer.mozilla.org/docs/Web/API/VTTRegion).
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.VTTRegion`).
-#[cfg_attr(rydshift, rydshift::host(interface = "VTTRegion"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "VTTRegion"))]
 pub struct VttRegion {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for VttRegion {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for VttRegion {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -134,14 +134,14 @@ impl PartialEq for VttRegion {
 impl Eq for VttRegion {}
 
 impl Handle for VttRegion {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for VttRegion {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VTTRegion"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VTTRegion"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,21 +6,21 @@
 impl Document {
     /// `Document.styleSheets`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "styleSheets"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "styleSheets"))]
     pub fn style_sheets(&self) -> StyleSheetList {
         match self.absent {}
     }
 
     /// `Document.adoptedStyleSheets`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "adoptedStyleSheets", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "adoptedStyleSheets", throws))]
     pub fn adopted_style_sheets(&self) -> Result<Vec<CssStyleSheet>, NotAllowedError> {
         match self.absent {}
     }
 
     /// `Document.adoptedStyleSheets`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "adoptedStyleSheets", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "adoptedStyleSheets", throws))]
     pub fn set_adopted_style_sheets(&self, value: &[CssStyleSheet]) -> Result<(), NotAllowedError> {
         let _ = value;
         match self.absent {}
@@ -30,21 +30,21 @@ impl Document {
 impl ShadowRoot {
     /// `ShadowRoot.styleSheets`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "styleSheets"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "styleSheets"))]
     pub fn style_sheets(&self) -> StyleSheetList {
         match self.absent {}
     }
 
     /// `ShadowRoot.adoptedStyleSheets`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "adoptedStyleSheets", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "adoptedStyleSheets", throws))]
     pub fn adopted_style_sheets(&self) -> Result<Vec<CssStyleSheet>, NotAllowedError> {
         match self.absent {}
     }
 
     /// `ShadowRoot.adoptedStyleSheets`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "adoptedStyleSheets", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "adoptedStyleSheets", throws))]
     pub fn set_adopted_style_sheets(&self, value: &[CssStyleSheet]) -> Result<(), NotAllowedError> {
         let _ = value;
         match self.absent {}
@@ -54,7 +54,7 @@ impl ShadowRoot {
 impl ProcessingInstruction {
     /// `ProcessingInstruction.sheet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sheet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sheet"))]
     pub fn sheet(&self) -> Option<CssStyleSheet> {
         match self.absent {}
     }
@@ -63,7 +63,7 @@ impl ProcessingInstruction {
 impl HtmlElement {
     /// `HTMLElement.style`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "style"))]
     pub fn style(&self) -> CssStyleDeclaration {
         match self.absent {}
     }
@@ -72,7 +72,7 @@ impl HtmlElement {
 impl HtmlLinkElement {
     /// `HTMLLinkElement.sheet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sheet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sheet"))]
     pub fn sheet(&self) -> Option<CssStyleSheet> {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl HtmlLinkElement {
 impl HtmlStyleElement {
     /// `HTMLStyleElement.sheet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sheet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sheet"))]
     pub fn sheet(&self) -> Option<CssStyleSheet> {
         match self.absent {}
     }
@@ -90,7 +90,7 @@ impl HtmlStyleElement {
 impl Window {
     /// `Window.getComputedStyle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getComputedStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getComputedStyle"))]
     pub fn get_computed_style(&self, elt: &Element) -> CssStyleDeclaration {
         let _ = elt;
         match self.absent {}
@@ -98,7 +98,7 @@ impl Window {
 
     /// `Window.getComputedStyle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getComputedStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getComputedStyle"))]
     pub fn get_computed_style_with_pseudo_elt(
         &self,
         elt: &Element,
@@ -112,21 +112,21 @@ impl Window {
 impl MathMlElement {
     /// `MathMLElement.style`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "style"))]
     pub fn style(&self) -> CssStyleDeclaration {
         match self.absent {}
     }
 }
 
 /// The dictionary `CSSStyleSheetInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CssStyleSheetInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "baseURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "baseURL"))]
     pub base_url:
         Option<crate::Detected<crate::features::CssStyleSheetInitBaseUrl, Option<String>>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "media"))]
     pub media: Option<MediaListOrString>,
-    #[cfg_attr(rydshift, rydshift::host(member = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "disabled"))]
     pub disabled: Option<bool>,
 }

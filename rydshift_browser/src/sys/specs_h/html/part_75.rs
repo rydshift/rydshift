@@ -6,7 +6,7 @@
 impl HtmlInputElement {
     /// `HTMLInputElement.files`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "files"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "files"))]
     pub fn set_files(&self, value: Option<&FileList>) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.formAction`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formAction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "formAction"))]
     pub fn form_action(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.formAction`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formAction"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "formAction"))]
     pub fn set_form_action(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.formEnctype`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formEnctype"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "formEnctype"))]
     pub fn form_enctype(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.formEnctype`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formEnctype"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "formEnctype"))]
     pub fn set_form_enctype(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.formMethod`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formMethod"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "formMethod"))]
     pub fn form_method(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.formMethod`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formMethod"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "formMethod"))]
     pub fn set_form_method(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -59,14 +59,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.formNoValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formNoValidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "formNoValidate"))]
     pub fn form_no_validate(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLInputElement.formNoValidate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formNoValidate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "formNoValidate"))]
     pub fn set_form_no_validate(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -74,7 +74,7 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.formTarget`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "formTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "formTarget"))]
     pub fn form_target(&self) -> String {
         match self.absent {}
     }
@@ -83,7 +83,7 @@ impl HtmlInputElement {
 impl HtmlInputElement {
     /// `HTMLInputElement.formTarget`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "formTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "formTarget"))]
     pub fn set_form_target(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -91,14 +91,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLInputElement.height`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "height"))]
     pub fn set_height(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -106,14 +106,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.indeterminate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "indeterminate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "indeterminate"))]
     pub fn indeterminate(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLInputElement.indeterminate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "indeterminate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "indeterminate"))]
     pub fn set_indeterminate(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -121,21 +121,21 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.list`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "list"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "list"))]
     pub fn list(&self) -> Option<HtmlDataListElement> {
         match self.absent {}
     }
 
     /// `HTMLInputElement.max`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "max"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "max"))]
     pub fn max(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.max`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "max"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "max"))]
     pub fn set_max(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -143,14 +143,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.maxLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxLength"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxLength"))]
     pub fn max_length(&self) -> i32 {
         match self.absent {}
     }
 
     /// `HTMLInputElement.maxLength`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "maxLength"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "maxLength"))]
     pub fn set_max_length(&self, value: i32) {
         let _ = value;
         match self.absent {}

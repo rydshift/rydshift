@@ -5,20 +5,20 @@
 
 /// `URL`: [MDN](https://developer.mozilla.org/docs/Web/API/URL).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "URL"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "URL"))]
 pub struct Url {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Url {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Url {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for Url {
 impl Eq for Url {}
 
 impl Handle for Url {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Url {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "URL"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "URL"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for Url {
 impl Url {
     /// `new URL(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "URL", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "URL", throws))]
     pub fn new(scope: &Global, url: &str) -> Result<Url, TypeError> {
         let _ = url;
         match scope.absent {}
@@ -52,7 +52,7 @@ impl Url {
 
     /// `new URL(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "URL", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "URL", throws))]
     pub fn new_with_base(scope: &Global, url: &str, base: &str) -> Result<Url, TypeError> {
         let _ = (url, base);
         match scope.absent {}
@@ -60,7 +60,7 @@ impl Url {
 
     /// `URL.parse`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.URL.parse_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "URL.parse", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "URL.parse", throws))]
     pub fn parse(
         scope: &Global,
         feature: crate::features::UrlParse,
@@ -72,7 +72,7 @@ impl Url {
 
     /// `URL.parse`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.URL.parse_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "URL.parse", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "URL.parse", throws))]
     pub fn parse_with_base(
         scope: &Global,
         feature: crate::features::UrlParse,
@@ -85,7 +85,7 @@ impl Url {
 
     /// `URL.canParse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "URL.canParse"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "URL.canParse"))]
     pub fn can_parse(scope: &Global, url: &str) -> bool {
         let _ = url;
         match scope.absent {}
@@ -93,7 +93,7 @@ impl Url {
 
     /// `URL.canParse`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "URL.canParse"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "URL.canParse"))]
     pub fn can_parse_with_base(scope: &Global, url: &str, base: &str) -> bool {
         let _ = (url, base);
         match scope.absent {}
@@ -101,14 +101,14 @@ impl Url {
 
     /// `URL.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.href`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "href", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "href", throws))]
     pub fn set_href(&self, value: &str) -> Result<(), TypeError> {
         let _ = value;
         match self.absent {}
@@ -116,14 +116,14 @@ impl Url {
 
     /// `URL.origin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "origin"))]
     pub fn origin(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.protocol`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "protocol"))]
     pub fn protocol(&self) -> String {
         match self.absent {}
     }
@@ -132,7 +132,7 @@ impl Url {
 impl Url {
     /// `URL.protocol`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "protocol"))]
     pub fn set_protocol(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -140,14 +140,14 @@ impl Url {
 
     /// `URL.username`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "username"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "username"))]
     pub fn username(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.username`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "username"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "username"))]
     pub fn set_username(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -155,14 +155,14 @@ impl Url {
 
     /// `URL.password`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "password"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "password"))]
     pub fn password(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.password`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "password"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "password"))]
     pub fn set_password(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -170,14 +170,14 @@ impl Url {
 
     /// `URL.host`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "host"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "host"))]
     pub fn host(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.host`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "host"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "host"))]
     pub fn set_host(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -185,14 +185,14 @@ impl Url {
 
     /// `URL.hostname`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hostname"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hostname"))]
     pub fn hostname(&self) -> String {
         match self.absent {}
     }
 
     /// `URL.hostname`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "hostname"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hostname"))]
     pub fn set_hostname(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -200,7 +200,7 @@ impl Url {
 
     /// `URL.port`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "port"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "port"))]
     pub fn port(&self) -> String {
         match self.absent {}
     }

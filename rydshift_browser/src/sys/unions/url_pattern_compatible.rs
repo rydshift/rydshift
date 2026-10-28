@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// One of the platform's types the union `UrlPatternCompatible` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UrlPatternCompatible {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     UrlPatternInit(Box<UrlPatternInit>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "URLPattern"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "URLPattern"))]
     UrlPattern(UrlPattern),
 }
 
@@ -39,19 +39,19 @@ impl From<UrlPattern> for UrlPatternCompatible {
 }
 
 /// One of the platform's types the union `GpuBindingResource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum GpuBindingResource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUSampler"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUSampler"))]
     GpuSampler(GpuSampler),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUTexture"))]
     GpuTexture(GpuTexture),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUTextureView"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUTextureView"))]
     GpuTextureView(GpuTextureView),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUBuffer"))]
     GpuBuffer(GpuBuffer),
     GpuBufferBinding(Box<GpuBufferBinding>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUExternalTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUExternalTexture"))]
     GpuExternalTexture(GpuExternalTexture),
 }
 
@@ -92,12 +92,12 @@ impl From<GpuExternalTexture> for GpuBindingResource {
 }
 
 /// One of the platform's types the union `GpuTextureOrGpuTextureView` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum GpuTextureOrGpuTextureView {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUTexture"))]
     GpuTexture(GpuTexture),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUTextureView"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUTextureView"))]
     GpuTextureView(GpuTextureView),
 }
 

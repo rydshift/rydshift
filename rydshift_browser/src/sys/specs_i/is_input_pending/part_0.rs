@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.scheduling`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.scheduling`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scheduling"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scheduling"))]
     pub fn scheduling(&self, feature: crate::features::NavigatorScheduling) -> Scheduling {
         let _ = feature;
         match self.absent {}
@@ -15,20 +15,20 @@ impl Navigator {
 
 /// `Scheduling`: [MDN](https://developer.mozilla.org/docs/Web/API/Scheduling).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Scheduling`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Scheduling"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Scheduling"))]
 pub struct Scheduling {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Scheduling {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Scheduling {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -38,14 +38,14 @@ impl PartialEq for Scheduling {
 impl Eq for Scheduling {}
 
 impl Handle for Scheduling {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Scheduling {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Scheduling"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Scheduling"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -54,14 +54,14 @@ impl Interface for Scheduling {
 impl Scheduling {
     /// `Scheduling.isInputPending`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Scheduling.isInputPending`).
-    #[cfg_attr(rydshift, rydshift::host(method = "isInputPending"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isInputPending"))]
     pub fn is_input_pending(&self) -> bool {
         match self.absent {}
     }
 
     /// `Scheduling.isInputPending`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Scheduling.isInputPending`).
-    #[cfg_attr(rydshift, rydshift::host(method = "isInputPending"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isInputPending"))]
     pub fn is_input_pending_with_is_input_pending_options(
         &self,
         is_input_pending_options: &IsInputPendingOptions,
@@ -72,9 +72,9 @@ impl Scheduling {
 }
 
 /// The dictionary `IsInputPendingOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct IsInputPendingOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "includeContinuous"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "includeContinuous"))]
     pub include_continuous: Option<bool>,
 }

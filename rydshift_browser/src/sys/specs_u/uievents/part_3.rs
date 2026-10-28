@@ -6,7 +6,7 @@
 impl KeyboardEvent {
     /// `KeyboardEvent.isComposing`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.KeyboardEvent.isComposing`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "isComposing"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isComposing"))]
     pub fn is_composing(&self, feature: crate::features::KeyboardEventIsComposing) -> bool {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.getModifierState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getModifierState"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getModifierState"))]
     pub fn get_modifier_state(&self, key_arg: &str) -> bool {
         let _ = key_arg;
         match self.absent {}
@@ -22,7 +22,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -34,7 +34,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -47,7 +47,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg_and_cancelable_arg(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -61,7 +61,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -76,7 +76,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_key_arg(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -99,7 +99,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_key_arg_and_location_arg(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -111,7 +111,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_key_arg_and_location_arg_and_ctrl_key(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -123,7 +123,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_key_arg_and_location_arg_and_ctrl_key_and_alt_key(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -137,7 +137,7 @@ impl KeyboardEvent {
 impl KeyboardEvent {
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_key_arg_and_location_arg_and_ctrl_key_and_alt_key_and_shift_key(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -149,7 +149,7 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.initKeyboardEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.initKeyboardEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initKeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initKeyboardEvent", throws))]
     pub fn init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_key_arg_and_location_arg_and_ctrl_key_and_alt_key_and_shift_key_and_meta_key(
         &self,
         feature: crate::features::KeyboardEventInitKeyboardEvent,
@@ -161,14 +161,14 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.charCode`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.charCode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "charCode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "charCode"))]
     pub fn char_code(&self) -> u32 {
         match self.absent {}
     }
 
     /// `KeyboardEvent.keyCode`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.keyCode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "keyCode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "keyCode"))]
     pub fn key_code(&self) -> u32 {
         match self.absent {}
     }

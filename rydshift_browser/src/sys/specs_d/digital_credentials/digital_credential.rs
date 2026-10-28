@@ -5,7 +5,7 @@
 
 /// `DigitalCredential`: [MDN](https://developer.mozilla.org/docs/Web/API/DigitalCredential).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DigitalCredential`).
-#[cfg_attr(rydshift, rydshift::host(interface = "DigitalCredential"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DigitalCredential"))]
 pub struct DigitalCredential {
     pub(in crate::sys) parent: Credential,
 }
@@ -13,21 +13,21 @@ pub struct DigitalCredential {
 impl std::ops::Deref for DigitalCredential {
     type Target = Credential;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Credential {
         &self.parent
     }
 }
 
 impl Clone for DigitalCredential {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DigitalCredential {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for DigitalCredential {
 impl Eq for DigitalCredential {}
 
 impl Handle for DigitalCredential {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DigitalCredential {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DigitalCredential"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DigitalCredential"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for DigitalCredential {
 impl DigitalCredential {
     /// `DigitalCredential.toJSON`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DigitalCredential.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `DigitalCredential.protocol`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DigitalCredential.protocol`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "protocol"))]
     pub fn protocol(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `DigitalCredential.data`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DigitalCredential.data`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> JsValue {
         match self.absent {}
     }
@@ -76,7 +76,7 @@ impl DigitalCredential {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.DigitalCredential.userAgentAllowsProtocol_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "DigitalCredential.userAgentAllowsProtocol")
+        rydshift::web(static_method = "DigitalCredential.userAgentAllowsProtocol")
     )]
     pub fn user_agent_allows_protocol(
         scope: &Window,
@@ -89,59 +89,59 @@ impl DigitalCredential {
 }
 
 /// The enumeration `DigitalCredentialPresentationProtocol`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum DigitalCredentialPresentationProtocol {
-    #[cfg_attr(rydshift, rydshift::host(value = "openid4vp-v1-unsigned"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "openid4vp-v1-unsigned"))]
     Openid4VpV1Unsigned,
-    #[cfg_attr(rydshift, rydshift::host(value = "openid4vp-v1-signed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "openid4vp-v1-signed"))]
     Openid4VpV1Signed,
-    #[cfg_attr(rydshift, rydshift::host(value = "openid4vp-v1-multisigned"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "openid4vp-v1-multisigned"))]
     Openid4VpV1Multisigned,
-    #[cfg_attr(rydshift, rydshift::host(value = "org-iso-mdoc"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "org-iso-mdoc"))]
     OrgIsoMdoc,
 }
 
 /// The enumeration `DigitalCredentialIssuanceProtocol`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum DigitalCredentialIssuanceProtocol {
-    #[cfg_attr(rydshift, rydshift::host(value = "openid4vci-v1"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "openid4vci-v1"))]
     Openid4VciV1,
 }
 
 /// The dictionary `DigitalCredentialRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct DigitalCredentialRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "requests"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requests"))]
     pub requests: Vec<DigitalCredentialGetRequest>,
 }
 
 /// The dictionary `DigitalCredentialCreationOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct DigitalCredentialCreationOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "requests"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requests"))]
     pub requests: Vec<DigitalCredentialCreateRequest>,
 }
 
 /// The dictionary `DigitalCredentialGetRequest`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct DigitalCredentialGetRequest {
-    #[cfg_attr(rydshift, rydshift::host(member = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "protocol"))]
     pub protocol: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: JsValue,
 }
 
 /// The dictionary `DigitalCredentialCreateRequest`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct DigitalCredentialCreateRequest {
-    #[cfg_attr(rydshift, rydshift::host(member = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "protocol"))]
     pub protocol: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: JsValue,
 }

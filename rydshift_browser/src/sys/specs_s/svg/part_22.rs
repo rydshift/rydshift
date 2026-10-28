@@ -6,28 +6,28 @@
 impl SvgLinearGradientElement {
     /// `SVGLinearGradientElement.x1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x1"))]
     pub fn x_1(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGLinearGradientElement.y1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y1"))]
     pub fn y_1(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGLinearGradientElement.x2`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x2"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x2"))]
     pub fn x_2(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGLinearGradientElement.y2`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y2"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y2"))]
     pub fn y_2(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
@@ -35,7 +35,7 @@ impl SvgLinearGradientElement {
 
 /// `SVGRadialGradientElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGRadialGradientElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGRadialGradientElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGRadialGradientElement"))]
 pub struct SvgRadialGradientElement {
     pub(in crate::sys) parent: SvgGradientElement,
 }
@@ -43,21 +43,21 @@ pub struct SvgRadialGradientElement {
 impl std::ops::Deref for SvgRadialGradientElement {
     type Target = SvgGradientElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgGradientElement {
         &self.parent
     }
 }
 
 impl Clone for SvgRadialGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgRadialGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -67,14 +67,14 @@ impl PartialEq for SvgRadialGradientElement {
 impl Eq for SvgRadialGradientElement {}
 
 impl Handle for SvgRadialGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgRadialGradientElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGRadialGradientElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGRadialGradientElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -83,42 +83,42 @@ impl Interface for SvgRadialGradientElement {
 impl SvgRadialGradientElement {
     /// `SVGRadialGradientElement.cx`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cx"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cx"))]
     pub fn cx(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRadialGradientElement.cy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cy"))]
     pub fn cy(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRadialGradientElement.r`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "r"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "r"))]
     pub fn r(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRadialGradientElement.fx`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fx"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fx"))]
     pub fn fx(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRadialGradientElement.fy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fy"))]
     pub fn fy(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGRadialGradientElement.fr`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fr"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fr"))]
     pub fn fr(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
@@ -126,7 +126,7 @@ impl SvgRadialGradientElement {
 
 /// `SVGStopElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGStopElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGStopElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGStopElement"))]
 pub struct SvgStopElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -134,21 +134,21 @@ pub struct SvgStopElement {
 impl std::ops::Deref for SvgStopElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgStopElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgStopElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -158,14 +158,14 @@ impl PartialEq for SvgStopElement {
 impl Eq for SvgStopElement {}
 
 impl Handle for SvgStopElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgStopElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGStopElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGStopElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -174,7 +174,7 @@ impl Interface for SvgStopElement {
 impl SvgStopElement {
     /// `SVGStopElement.offset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "offset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "offset"))]
     pub fn offset(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }

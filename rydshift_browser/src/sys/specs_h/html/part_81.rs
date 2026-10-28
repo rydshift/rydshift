@@ -6,7 +6,7 @@
 impl HtmlButtonElement {
     /// `HTMLButtonElement.type`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl HtmlButtonElement {
 
     /// `HTMLButtonElement.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLButtonElement.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value"))]
     pub fn set_value(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -29,42 +29,42 @@ impl HtmlButtonElement {
 
     /// `HTMLButtonElement.willValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "willValidate"))]
     pub fn will_validate(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLButtonElement.validity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validity"))]
     pub fn validity(&self) -> ValidityState {
         match self.absent {}
     }
 
     /// `HTMLButtonElement.validationMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validationMessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validationMessage"))]
     pub fn validation_message(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLButtonElement.checkValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "checkValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "checkValidity"))]
     pub fn check_validity(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLButtonElement.reportValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reportValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reportValidity"))]
     pub fn report_validity(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLButtonElement.setCustomValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setCustomValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setCustomValidity"))]
     pub fn set_custom_validity(&self, error: &str) {
         let _ = error;
         match self.absent {}
@@ -72,7 +72,7 @@ impl HtmlButtonElement {
 
     /// `HTMLButtonElement.labels`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "labels"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "labels"))]
     pub fn labels(&self) -> NodeList {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl HtmlButtonElement {
 impl HtmlButtonElement {
     /// `HTMLButtonElement.popoverTargetElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "popoverTargetElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "popoverTargetElement"))]
     pub fn popover_target_element(
         &self,
         feature: crate::features::HtmlButtonElementPopoverTargetElement,
@@ -92,7 +92,7 @@ impl HtmlButtonElement {
 
     /// `HTMLButtonElement.popoverTargetElement`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetElement`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "popoverTargetElement"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "popoverTargetElement"))]
     pub fn set_popover_target_element(
         &self,
         feature: crate::features::HtmlButtonElementPopoverTargetElement,
@@ -104,7 +104,7 @@ impl HtmlButtonElement {
 
     /// `HTMLButtonElement.popoverTargetAction`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetAction`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "popoverTargetAction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "popoverTargetAction"))]
     pub fn popover_target_action(
         &self,
         feature: crate::features::HtmlButtonElementPopoverTargetAction,
@@ -115,7 +115,7 @@ impl HtmlButtonElement {
 
     /// `HTMLButtonElement.popoverTargetAction`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLButtonElement.popoverTargetAction`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "popoverTargetAction"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "popoverTargetAction"))]
     pub fn set_popover_target_action(
         &self,
         feature: crate::features::HtmlButtonElementPopoverTargetAction,
@@ -128,7 +128,7 @@ impl HtmlButtonElement {
 
 /// `HTMLSelectElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLSelectElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLSelectElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLSelectElement"))]
 pub struct HtmlSelectElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -136,21 +136,21 @@ pub struct HtmlSelectElement {
 impl std::ops::Deref for HtmlSelectElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlSelectElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlSelectElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -160,14 +160,14 @@ impl PartialEq for HtmlSelectElement {
 impl Eq for HtmlSelectElement {}
 
 impl Handle for HtmlSelectElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlSelectElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLSelectElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLSelectElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,7 +6,7 @@
 impl AudioData {
     /// `new AudioData(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.AudioData`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "AudioData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "AudioData", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::AudioData,
@@ -18,49 +18,49 @@ impl AudioData {
 
     /// `AudioData.format`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.format`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "format"))]
     pub fn format(&self) -> Option<AudioSampleFormat> {
         match self.absent {}
     }
 
     /// `AudioData.sampleRate`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.sampleRate`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sampleRate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sampleRate"))]
     pub fn sample_rate(&self) -> f32 {
         match self.absent {}
     }
 
     /// `AudioData.numberOfFrames`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.numberOfFrames`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "numberOfFrames"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "numberOfFrames"))]
     pub fn number_of_frames(&self) -> u32 {
         match self.absent {}
     }
 
     /// `AudioData.numberOfChannels`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.numberOfChannels`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "numberOfChannels"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "numberOfChannels"))]
     pub fn number_of_channels(&self) -> u32 {
         match self.absent {}
     }
 
     /// `AudioData.duration`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.duration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(&self) -> u64 {
         match self.absent {}
     }
 
     /// `AudioData.timestamp`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.timestamp`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "timestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timestamp"))]
     pub fn timestamp(&self) -> i64 {
         match self.absent {}
     }
 
     /// `AudioData.allocationSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.allocationSize`).
-    #[cfg_attr(rydshift, rydshift::host(method = "allocationSize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "allocationSize", throws))]
     pub fn allocation_size(
         &self,
         options: &AudioDataCopyToOptions,
@@ -71,7 +71,7 @@ impl AudioData {
 
     /// `AudioData.copyTo`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.copyTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "copyTo", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyTo", throws))]
     pub fn copy_to(
         &self,
         destination: &[u8],
@@ -83,7 +83,7 @@ impl AudioData {
 
     /// `AudioData.clone`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.clone`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clone", throws))]
     pub fn clone_audio_data(&self) -> Result<AudioData, InvalidStateError> {
         match self.absent {}
     }
@@ -92,7 +92,7 @@ impl AudioData {
 impl AudioData {
     /// `AudioData.close`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioData.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
@@ -100,20 +100,20 @@ impl AudioData {
 
 /// `VideoFrame`: [MDN](https://developer.mozilla.org/docs/Web/API/VideoFrame).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame`).
-#[cfg_attr(rydshift, rydshift::host(interface = "VideoFrame"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "VideoFrame"))]
 pub struct VideoFrame {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for VideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for VideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -123,14 +123,14 @@ impl PartialEq for VideoFrame {
 impl Eq for VideoFrame {}
 
 impl Handle for VideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for VideoFrame {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoFrame"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

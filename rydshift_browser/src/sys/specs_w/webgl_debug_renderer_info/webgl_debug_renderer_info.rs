@@ -5,20 +5,20 @@
 
 /// `WEBGL_debug_renderer_info`: [MDN](https://developer.mozilla.org/docs/Web/API/WEBGL_debug_renderer_info).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WEBGL_debug_renderer_info"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WEBGL_debug_renderer_info"))]
 pub struct WebglDebugRendererInfo {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglDebugRendererInfo {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglDebugRendererInfo {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for WebglDebugRendererInfo {
 impl Eq for WebglDebugRendererInfo {}
 
 impl Handle for WebglDebugRendererInfo {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

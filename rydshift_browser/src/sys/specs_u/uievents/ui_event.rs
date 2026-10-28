@@ -5,7 +5,7 @@
 
 /// `UIEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/UIEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "UIEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "UIEvent"))]
 pub struct UiEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct UiEvent {
 impl std::ops::Deref for UiEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for UiEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UiEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for UiEvent {
 impl Eq for UiEvent {}
 
 impl Handle for UiEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UiEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "UIEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "UIEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for UiEvent {
 impl UiEvent {
     /// `new UIEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "UIEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "UIEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<UiEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl UiEvent {
 
     /// `new UIEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "UIEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "UIEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -73,21 +73,21 @@ impl UiEvent {
 
     /// `UIEvent.view`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "view"))]
     pub fn view(&self) -> Option<Window> {
         match self.absent {}
     }
 
     /// `UIEvent.detail`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "detail"))]
     pub fn detail(&self) -> i32 {
         match self.absent {}
     }
 
     /// `UIEvent.initUIEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.UIEvent.initUIEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initUIEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initUIEvent"))]
     pub fn init_ui_event(&self, type_arg: &str) {
         let _ = type_arg;
         match self.absent {}
@@ -95,7 +95,7 @@ impl UiEvent {
 
     /// `UIEvent.initUIEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.UIEvent.initUIEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initUIEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initUIEvent"))]
     pub fn init_ui_event_with_bubbles_arg(&self, type_arg: &str, bubbles_arg: bool) {
         let _ = (type_arg, bubbles_arg);
         match self.absent {}
@@ -103,7 +103,7 @@ impl UiEvent {
 
     /// `UIEvent.initUIEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.UIEvent.initUIEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initUIEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initUIEvent"))]
     pub fn init_ui_event_with_bubbles_arg_and_cancelable_arg(
         &self,
         type_arg: &str,
@@ -116,7 +116,7 @@ impl UiEvent {
 
     /// `UIEvent.initUIEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.UIEvent.initUIEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initUIEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initUIEvent"))]
     pub fn init_ui_event_with_bubbles_arg_and_cancelable_arg_and_view_arg(
         &self,
         type_arg: &str,
@@ -130,7 +130,7 @@ impl UiEvent {
 
     /// `UIEvent.initUIEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.UIEvent.initUIEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initUIEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initUIEvent"))]
     pub fn init_ui_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg(
         &self,
         type_arg: &str,
@@ -145,7 +145,7 @@ impl UiEvent {
 
     /// `UIEvent.which`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.UIEvent.which`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "which"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "which"))]
     pub fn which(&self, feature: crate::features::UiEventWhich) -> u32 {
         let _ = feature;
         match self.absent {}
@@ -154,7 +154,7 @@ impl UiEvent {
 
 /// `FocusEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/FocusEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FocusEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FocusEvent"))]
 pub struct FocusEvent {
     pub(in crate::sys) parent: UiEvent,
 }
@@ -162,21 +162,21 @@ pub struct FocusEvent {
 impl std::ops::Deref for FocusEvent {
     type Target = UiEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &UiEvent {
         &self.parent
     }
 }
 
 impl Clone for FocusEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FocusEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -186,14 +186,14 @@ impl PartialEq for FocusEvent {
 impl Eq for FocusEvent {}
 
 impl Handle for FocusEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FocusEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FocusEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FocusEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

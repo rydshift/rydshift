@@ -6,14 +6,14 @@
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearInterval"))]
     pub fn clear_interval(&self) {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearInterval"))]
     pub fn clear_interval_with_id(&self, id: i32) {
         let _ = id;
         match self.absent {}
@@ -21,7 +21,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.queueMicrotask`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "queueMicrotask"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queueMicrotask"))]
     pub fn queue_microtask(&self, callback: &JsFunction) {
         let _ = callback;
         match self.absent {}
@@ -29,10 +29,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source(
         &self,
         image: ImageBitmapSource,
@@ -43,10 +40,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_image_bitmap_options(
         &self,
         image: ImageBitmapSource,
@@ -58,10 +52,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long(
         &self,
         image: ImageBitmapSource,
@@ -76,10 +67,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long_and_image_bitmap_options(
         &self,
         image: ImageBitmapSource,
@@ -95,7 +83,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.structuredClone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "structuredClone", throws))]
     pub fn structured_clone(&self, value: &JsValue) -> Result<JsValue, DataCloneError> {
         let _ = value;
         match self.absent {}
@@ -103,7 +91,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.structuredClone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "structuredClone", throws))]
     pub fn structured_clone_with_options(
         &self,
         value: &JsValue,
@@ -116,7 +104,7 @@ impl WorkerGlobalScope {
 
 /// `DedicatedWorkerGlobalScope`: [MDN](https://developer.mozilla.org/docs/Web/API/DedicatedWorkerGlobalScope).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DedicatedWorkerGlobalScope"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DedicatedWorkerGlobalScope"))]
 pub struct DedicatedWorkerGlobalScope {
     pub(in crate::sys) parent: WorkerGlobalScope,
 }
@@ -124,21 +112,21 @@ pub struct DedicatedWorkerGlobalScope {
 impl std::ops::Deref for DedicatedWorkerGlobalScope {
     type Target = WorkerGlobalScope;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WorkerGlobalScope {
         &self.parent
     }
 }
 
 impl Clone for DedicatedWorkerGlobalScope {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DedicatedWorkerGlobalScope {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -148,14 +136,14 @@ impl PartialEq for DedicatedWorkerGlobalScope {
 impl Eq for DedicatedWorkerGlobalScope {}
 
 impl Handle for DedicatedWorkerGlobalScope {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DedicatedWorkerGlobalScope {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DedicatedWorkerGlobalScope"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DedicatedWorkerGlobalScope"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -5,20 +5,20 @@
 
 /// `SVGAnimatedLengthList`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedLengthList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedLengthList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedLengthList"))]
 pub struct SvgAnimatedLengthList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedLengthList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedLengthList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for SvgAnimatedLengthList {
 impl Eq for SvgAnimatedLengthList {}
 
 impl Handle for SvgAnimatedLengthList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedLengthList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedLengthList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedLengthList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for SvgAnimatedLengthList {
 impl SvgAnimatedLengthList {
     /// `SVGAnimatedLengthList.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> SvgLengthList {
         match self.absent {}
     }
 
     /// `SVGAnimatedLengthList.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> SvgLengthList {
         match self.absent {}
     }
@@ -59,20 +59,20 @@ impl SvgAnimatedLengthList {
 
 /// `SVGUnitTypes`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGUnitTypes).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGUnitTypes"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGUnitTypes"))]
 pub struct SvgUnitTypes {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgUnitTypes {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgUnitTypes {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -82,14 +82,14 @@ impl PartialEq for SvgUnitTypes {
 impl Eq for SvgUnitTypes {}
 
 impl Handle for SvgUnitTypes {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgUnitTypes {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGUnitTypes"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGUnitTypes"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -108,7 +108,7 @@ impl SvgUnitTypes {
 
 /// `SVGSVGElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGSVGElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGSVGElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGSVGElement"))]
 pub struct SvgsvgElement {
     pub(in crate::sys) parent: SvgGraphicsElement,
 }
@@ -116,21 +116,21 @@ pub struct SvgsvgElement {
 impl std::ops::Deref for SvgsvgElement {
     type Target = SvgGraphicsElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgGraphicsElement {
         &self.parent
     }
 }
 
 impl Clone for SvgsvgElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgsvgElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -140,14 +140,14 @@ impl PartialEq for SvgsvgElement {
 impl Eq for SvgsvgElement {}
 
 impl Handle for SvgsvgElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgsvgElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGSVGElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGSVGElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

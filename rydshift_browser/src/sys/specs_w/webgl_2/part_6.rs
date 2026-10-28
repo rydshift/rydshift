@@ -6,7 +6,7 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.renderbufferStorageMultisample`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "renderbufferStorageMultisample"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "renderbufferStorageMultisample"))]
     pub fn renderbuffer_storage_multisample(
         &self,
         target: u32,
@@ -21,7 +21,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texStorage2D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texStorage2D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texStorage2D"))]
     pub fn tex_storage_2_d(
         &self,
         target: u32,
@@ -36,7 +36,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texStorage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texStorage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texStorage3D"))]
     pub fn tex_storage_3_d(
         &self,
         target: u32,
@@ -52,7 +52,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage3D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage3D", throws))]
     pub fn tex_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_g_lintptr(
         &self,
         arguments: WebGl2RenderingContextTexImage3DPboOffsetArguments,
@@ -63,7 +63,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage3D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage3D", throws))]
     pub fn tex_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source(
         &self,
         arguments: WebGl2RenderingContextTexImage3DSourceArguments,
@@ -74,7 +74,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage3D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage3D", throws))]
     pub fn tex_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view(
         &self,
         arguments: WebGl2RenderingContextTexImage3DSrcDataArguments<'_>,
@@ -85,7 +85,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texImage3D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texImage3D", throws))]
     pub fn tex_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view_and_unsigned_long_long(
         &self,
         arguments: WebGl2RenderingContextTexImage3DSrcDataSrcOffsetArguments<'_>,
@@ -96,7 +96,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage3D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage3D", throws))]
     pub fn tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_g_lintptr(
         &self,
         arguments: WebGl2RenderingContextTexSubImage3DPboOffsetArguments,
@@ -107,7 +107,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage3D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage3D", throws))]
     pub fn tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_tex_image_source(
         &self,
         arguments: WebGl2RenderingContextTexSubImage3DSourceArguments,
@@ -118,7 +118,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.texSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage3D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage3D", throws))]
     pub fn tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view(
         &self,
         arguments: WebGl2RenderingContextTexSubImage3DSrcDataArguments<'_>,

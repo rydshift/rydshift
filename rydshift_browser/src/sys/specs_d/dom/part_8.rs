@@ -8,7 +8,7 @@ impl Document {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "createProcessingInstruction", throws)
+        rydshift::web(method = "createProcessingInstruction", throws)
     )]
     pub fn create_processing_instruction(
         &self,
@@ -21,7 +21,7 @@ impl Document {
 
     /// `Document.importNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "importNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "importNode", throws))]
     pub fn import_node(&self, node: &Node) -> Result<Node, DocumentImportNodeError> {
         let _ = node;
         match self.absent {}
@@ -29,7 +29,7 @@ impl Document {
 
     /// `Document.importNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "importNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "importNode", throws))]
     pub fn import_node_with_options(
         &self,
         node: &Node,
@@ -41,7 +41,7 @@ impl Document {
 
     /// `Document.adoptNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "adoptNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "adoptNode", throws))]
     pub fn adopt_node(&self, node: &Node) -> Result<Node, DocumentAdoptNodeError> {
         let _ = node;
         match self.absent {}
@@ -49,7 +49,7 @@ impl Document {
 
     /// `Document.createAttribute`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createAttribute", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createAttribute", throws))]
     pub fn create_attribute(&self, local_name: &str) -> Result<Attr, InvalidCharacterError> {
         let _ = local_name;
         match self.absent {}
@@ -57,7 +57,7 @@ impl Document {
 
     /// `Document.createAttributeNS`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createAttributeNS", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createAttributeNS", throws))]
     pub fn create_attribute_ns(
         &self,
         namespace: Option<&str>,
@@ -69,7 +69,7 @@ impl Document {
 
     /// `Document.createEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.createEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createEvent", throws))]
     pub fn create_event(&self, interface: &str) -> Result<Event, NotSupportedError> {
         let _ = interface;
         match self.absent {}
@@ -77,14 +77,14 @@ impl Document {
 
     /// `Document.createRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createRange", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createRange", throws))]
     pub fn create_range(&self) -> Result<Range, JsError> {
         match self.absent {}
     }
 
     /// `Document.createNodeIterator`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createNodeIterator"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createNodeIterator"))]
     pub fn create_node_iterator(&self, root: &Node) -> NodeIterator {
         let _ = root;
         match self.absent {}
@@ -92,7 +92,7 @@ impl Document {
 
     /// `Document.createNodeIterator`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createNodeIterator"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createNodeIterator"))]
     pub fn create_node_iterator_with_what_to_show(
         &self,
         root: &Node,
@@ -106,7 +106,7 @@ impl Document {
 impl Document {
     /// `Document.createNodeIterator`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createNodeIterator"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createNodeIterator"))]
     pub fn create_node_iterator_with_what_to_show_and_filter(
         &self,
         root: &Node,
@@ -119,7 +119,7 @@ impl Document {
 
     /// `Document.createTreeWalker`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createTreeWalker"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createTreeWalker"))]
     pub fn create_tree_walker(&self, root: &Node) -> TreeWalker {
         let _ = root;
         match self.absent {}
@@ -127,7 +127,7 @@ impl Document {
 
     /// `Document.createTreeWalker`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createTreeWalker"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createTreeWalker"))]
     pub fn create_tree_walker_with_what_to_show(
         &self,
         root: &Node,
@@ -139,7 +139,7 @@ impl Document {
 
     /// `Document.createTreeWalker`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createTreeWalker"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createTreeWalker"))]
     pub fn create_tree_walker_with_what_to_show_and_filter(
         &self,
         root: &Node,
@@ -152,7 +152,7 @@ impl Document {
 
     /// `Document.getElementById`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getElementById"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getElementById"))]
     pub fn get_element_by_id(&self, element_id: &str) -> Option<Element> {
         let _ = element_id;
         match self.absent {}
@@ -160,7 +160,7 @@ impl Document {
 
     /// `Document.customElementRegistry`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Document.customElementRegistry`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "customElementRegistry"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "customElementRegistry"))]
     pub fn custom_element_registry(
         &self,
         feature: crate::features::DocumentCustomElementRegistry,
@@ -171,28 +171,28 @@ impl Document {
 
     /// `Document.children`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "children"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "children"))]
     pub fn children(&self) -> HtmlCollection {
         match self.absent {}
     }
 
     /// `Document.firstElementChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "firstElementChild"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "firstElementChild"))]
     pub fn first_element_child(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `Document.lastElementChild`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lastElementChild"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lastElementChild"))]
     pub fn last_element_child(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `Document.childElementCount`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "childElementCount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "childElementCount"))]
     pub fn child_element_count(&self) -> u32 {
         match self.absent {}
     }

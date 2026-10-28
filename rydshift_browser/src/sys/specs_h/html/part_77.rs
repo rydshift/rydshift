@@ -6,14 +6,14 @@
 impl HtmlInputElement {
     /// `HTMLInputElement.step`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "step"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "step"))]
     pub fn step(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.step`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "step"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "step"))]
     pub fn set_step(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.type`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.defaultValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "defaultValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "defaultValue"))]
     pub fn default_value(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.defaultValue`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "defaultValue"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "defaultValue"))]
     pub fn set_default_value(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLInputElement.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value"))]
     pub fn set_value(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.valueAsDate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsDate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "valueAsDate", throws))]
     pub fn value_as_date(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `HTMLInputElement.valueAsDate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsDate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "valueAsDate", throws))]
     pub fn set_value_as_date(&self, value: &JsValue) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlInputElement {
 impl HtmlInputElement {
     /// `HTMLInputElement.valueAsNumber`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "valueAsNumber"))]
     pub fn value_as_number(&self) -> f64 {
         match self.absent {}
     }
 
     /// `HTMLInputElement.valueAsNumber`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "valueAsNumber"))]
     pub fn set_value_as_number(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLInputElement.width`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -113,7 +113,7 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.stepUp`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepUp`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stepUp"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stepUp"))]
     pub fn step_up(&self, feature: crate::features::HtmlInputElementStepUp) {
         let _ = feature;
         match self.absent {}
@@ -121,7 +121,7 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.stepUp`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepUp`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stepUp"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stepUp"))]
     pub fn step_up_with_n(&self, feature: crate::features::HtmlInputElementStepUp, n: i32) {
         let _ = (feature, n);
         match self.absent {}
@@ -129,7 +129,7 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.stepDown`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepDown`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stepDown", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stepDown", throws))]
     pub fn step_down(
         &self,
         feature: crate::features::HtmlInputElementStepDown,
@@ -140,7 +140,7 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.stepDown`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.stepDown`).
-    #[cfg_attr(rydshift, rydshift::host(method = "stepDown", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stepDown", throws))]
     pub fn step_down_with_n(
         &self,
         feature: crate::features::HtmlInputElementStepDown,
@@ -152,14 +152,14 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.willValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "willValidate"))]
     pub fn will_validate(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLInputElement.validity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validity"))]
     pub fn validity(&self) -> ValidityState {
         match self.absent {}
     }

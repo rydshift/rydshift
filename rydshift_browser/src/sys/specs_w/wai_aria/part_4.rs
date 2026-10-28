@@ -6,14 +6,14 @@
 impl Element {
     /// `Element.ariaPosInSet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaPosInSet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaPosInSet"))]
     pub fn aria_pos_in_set(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaPosInSet`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaPosInSet"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaPosInSet"))]
     pub fn set_aria_pos_in_set(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl Element {
 
     /// `Element.ariaPressed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaPressed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaPressed"))]
     pub fn aria_pressed(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaPressed`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaPressed"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaPressed"))]
     pub fn set_aria_pressed(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl Element {
 
     /// `Element.ariaReadOnly`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaReadOnly"))]
     pub fn aria_read_only(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaReadOnly`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaReadOnly"))]
     pub fn set_aria_read_only(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl Element {
 
     /// `Element.ariaRelevant`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaRelevant"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaRelevant"))]
     pub fn aria_relevant(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaRelevant`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaRelevant"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaRelevant"))]
     pub fn set_aria_relevant(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl Element {
 
     /// `Element.ariaRequired`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaRequired"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaRequired"))]
     pub fn aria_required(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaRequired`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaRequired"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaRequired"))]
     pub fn set_aria_required(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl Element {
 impl Element {
     /// `Element.ariaRoleDescription`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaRoleDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaRoleDescription"))]
     pub fn aria_role_description(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaRoleDescription`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaRoleDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaRoleDescription"))]
     pub fn set_aria_role_description(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl Element {
 
     /// `Element.ariaRowCount`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaRowCount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaRowCount"))]
     pub fn aria_row_count(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaRowCount`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaRowCount"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaRowCount"))]
     pub fn set_aria_row_count(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl Element {
 
     /// `Element.ariaRowIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaRowIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaRowIndex"))]
     pub fn aria_row_index(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaRowIndex`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaRowIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaRowIndex"))]
     pub fn set_aria_row_index(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -128,7 +128,7 @@ impl Element {
 
     /// `Element.ariaRowIndexText`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaRowIndexText`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaRowIndexText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaRowIndexText"))]
     pub fn aria_row_index_text(
         &self,
         feature: crate::features::ElementAriaRowIndexText,
@@ -139,7 +139,7 @@ impl Element {
 
     /// `Element.ariaRowIndexText`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaRowIndexText`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaRowIndexText"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaRowIndexText"))]
     pub fn set_aria_row_index_text(
         &self,
         feature: crate::features::ElementAriaRowIndexText,
@@ -151,14 +151,14 @@ impl Element {
 
     /// `Element.ariaRowSpan`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaRowSpan"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaRowSpan"))]
     pub fn aria_row_span(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `Element.ariaRowSpan`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaRowSpan"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaRowSpan"))]
     pub fn set_aria_row_span(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}

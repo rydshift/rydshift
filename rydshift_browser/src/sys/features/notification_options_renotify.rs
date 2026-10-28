@@ -5,7 +5,7 @@
 
 /// Proof that the scope takes `NotificationOptions.renotify`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.showNotification.options_renotify_parameter`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NotificationOptionsRenotify {
     _detected: (),
@@ -15,7 +15,7 @@ impl NotificationOptionsRenotify {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             detect_arguments = r#"[{"call":{"Method":{"member":"showNotification"}},"leading":[{"Text":""}],"route":[{"member":"renotify","before":[["actions","Undefined"],["badge","Undefined"],["body","Undefined"],["data","Undefined"],["dir","Undefined"],["icon","Undefined"],["image","Undefined"],["lang","Undefined"],["navigate","Undefined"]]}],"value":null,"trailing":0}]"#
         )
     )]
@@ -26,7 +26,7 @@ impl NotificationOptionsRenotify {
 
 /// Proof that the scope takes `NotificationOptions.requireInteraction`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.showNotification.options_requireInteraction_parameter`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NotificationOptionsRequireInteraction {
     _detected: (),
@@ -36,7 +36,7 @@ impl NotificationOptionsRequireInteraction {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             detect_arguments = r#"[{"call":{"Method":{"member":"showNotification"}},"leading":[{"Text":""}],"route":[{"member":"requireInteraction","before":[["actions","Undefined"],["badge","Undefined"],["body","Undefined"],["data","Undefined"],["dir","Undefined"],["icon","Undefined"],["image","Undefined"],["lang","Undefined"],["navigate","Undefined"],["renotify","Undefined"]]}],"value":null,"trailing":0}]"#
         )
     )]
@@ -47,7 +47,7 @@ impl NotificationOptionsRequireInteraction {
 
 /// Proof that the scope takes `USBDeviceRequestOptions.exclusionFilters`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USB.requestDevice.options_exclusionFilters_parameter`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UsbDeviceRequestOptionsExclusionFilters {
     _detected: (),
@@ -57,7 +57,7 @@ impl UsbDeviceRequestOptionsExclusionFilters {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             detect_arguments = r#"[{"call":{"Method":{"member":"requestDevice"}},"leading":[],"route":[{"member":"exclusionFilters","before":[]}],"value":null,"trailing":0}]"#
         )
     )]
@@ -68,7 +68,7 @@ impl UsbDeviceRequestOptionsExclusionFilters {
 
 /// Proof that the scope takes `AudioEncoderConfig.bitrateMode`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.configure.bitrateMode`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AudioEncoderConfigBitrateMode {
     _detected: (),
@@ -78,7 +78,7 @@ impl AudioEncoderConfigBitrateMode {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             detect_arguments = r#"[{"call":{"Method":{"member":"configure"}},"leading":[],"route":[{"member":"bitrateMode","before":[["aac","Undefined"],["bitrate","Undefined"]]}],"value":null,"trailing":0}]"#
         )
     )]
@@ -89,7 +89,7 @@ impl AudioEncoderConfigBitrateMode {
 
 /// Proof that the scope takes `AudioEncoderConfig.opus`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioEncoder.configure.opus`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AudioEncoderConfigOpus {
     _detected: (),
@@ -99,7 +99,7 @@ impl AudioEncoderConfigOpus {
     /// The token, if `target`'s engine takes it there.
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             detect_arguments = r#"[{"call":{"Method":{"member":"configure"}},"leading":[],"route":[{"member":"opus","before":[["aac","Undefined"],["bitrate","Undefined"],["bitrateMode","Undefined"],["codec",{"Text":""}],["flac","Undefined"],["numberOfChannels","Zero"]]}],"value":null,"trailing":0}]"#
         )
     )]

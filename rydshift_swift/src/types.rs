@@ -444,7 +444,10 @@ impl SwiftCodegen<'_> {
             Type::Std(std_type, _) => {
                 return self.unsupported(span, &format!("the standard library's `{std_type:?}`"));
             }
-            Type::Host(_) => return self.unsupported(span, "a type of the platform"),
+            Type::Host(host) => {
+                self.unreached(span, host.platform());
+                return None;
+            }
         })
     }
 

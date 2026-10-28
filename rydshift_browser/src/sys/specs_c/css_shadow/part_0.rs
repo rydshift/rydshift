@@ -6,7 +6,7 @@
 impl Element {
     /// `Element.part`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "part"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "part"))]
     pub fn part(&self) -> DomTokenList {
         match self.absent {}
     }

@@ -5,7 +5,7 @@
 
 /// `LanguageModel`: [MDN](https://developer.mozilla.org/docs/Web/API/LanguageModel).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel`).
-#[cfg_attr(rydshift, rydshift::host(interface = "LanguageModel"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "LanguageModel"))]
 pub struct LanguageModel {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct LanguageModel {
 impl std::ops::Deref for LanguageModel {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for LanguageModel {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for LanguageModel {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for LanguageModel {
 impl Eq for LanguageModel {}
 
 impl Handle for LanguageModel {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for LanguageModel {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "LanguageModel"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "LanguageModel"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -55,7 +55,7 @@ impl LanguageModel {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.create_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "LanguageModel.create", throws, promise)
+        rydshift::web(static_method = "LanguageModel.create", throws, promise)
     )]
     pub fn create(
         scope: &Window,
@@ -69,7 +69,7 @@ impl LanguageModel {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.create_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "LanguageModel.create", throws, promise)
+        rydshift::web(static_method = "LanguageModel.create", throws, promise)
     )]
     pub fn create_with_options(
         scope: &Window,
@@ -84,7 +84,7 @@ impl LanguageModel {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.availability_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "LanguageModel.availability", throws, promise)
+        rydshift::web(static_method = "LanguageModel.availability", throws, promise)
     )]
     pub fn availability(
         scope: &Window,
@@ -98,7 +98,7 @@ impl LanguageModel {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.availability_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "LanguageModel.availability", throws, promise)
+        rydshift::web(static_method = "LanguageModel.availability", throws, promise)
     )]
     pub fn availability_with_options(
         scope: &Window,
@@ -111,7 +111,7 @@ impl LanguageModel {
 
     /// `LanguageModel.prompt`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.prompt`).
-    #[cfg_attr(rydshift, rydshift::host(method = "prompt", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "prompt", throws, promise))]
     pub fn prompt(
         &self,
         input: LanguageModelPrompt,
@@ -122,7 +122,7 @@ impl LanguageModel {
 
     /// `LanguageModel.prompt`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.prompt`).
-    #[cfg_attr(rydshift, rydshift::host(method = "prompt", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "prompt", throws, promise))]
     pub fn prompt_with_options(
         &self,
         input: LanguageModelPrompt,
@@ -134,7 +134,7 @@ impl LanguageModel {
 
     /// `LanguageModel.promptStreaming`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.promptStreaming`).
-    #[cfg_attr(rydshift, rydshift::host(method = "promptStreaming", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "promptStreaming", throws))]
     pub fn prompt_streaming(&self, input: LanguageModelPrompt) -> Result<ReadableStream, JsError> {
         let _ = input;
         match self.absent {}
@@ -142,7 +142,7 @@ impl LanguageModel {
 
     /// `LanguageModel.promptStreaming`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.promptStreaming`).
-    #[cfg_attr(rydshift, rydshift::host(method = "promptStreaming", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "promptStreaming", throws))]
     pub fn prompt_streaming_with_options(
         &self,
         input: LanguageModelPrompt,
@@ -154,7 +154,7 @@ impl LanguageModel {
 
     /// `LanguageModel.append`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.append`).
-    #[cfg_attr(rydshift, rydshift::host(method = "append", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "append", throws, promise))]
     pub fn append(&self, input: LanguageModelPrompt) -> Promised<Result<(), JsError>> {
         let _ = input;
         match self.absent {}
@@ -162,7 +162,7 @@ impl LanguageModel {
 
     /// `LanguageModel.append`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.append`).
-    #[cfg_attr(rydshift, rydshift::host(method = "append", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "append", throws, promise))]
     pub fn append_with_options(
         &self,
         input: LanguageModelPrompt,

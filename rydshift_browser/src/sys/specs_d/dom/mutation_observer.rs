@@ -5,20 +5,20 @@
 
 /// `MutationObserver`: [MDN](https://developer.mozilla.org/docs/Web/API/MutationObserver).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MutationObserver"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MutationObserver"))]
 pub struct MutationObserver {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MutationObserver {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MutationObserver {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for MutationObserver {
 impl Eq for MutationObserver {}
 
 impl Handle for MutationObserver {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MutationObserver {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MutationObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MutationObserver"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for MutationObserver {
 impl MutationObserver {
     /// `new MutationObserver(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MutationObserver", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MutationObserver", throws))]
     pub fn new(scope: &Window, callback: &JsFunction) -> Result<MutationObserver, JsError> {
         let _ = callback;
         match scope.absent {}
@@ -52,7 +52,7 @@ impl MutationObserver {
 
     /// `MutationObserver.observe`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "observe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe", throws))]
     pub fn observe(&self, target: &Node) -> Result<(), JsError> {
         let _ = target;
         match self.absent {}
@@ -60,7 +60,7 @@ impl MutationObserver {
 
     /// `MutationObserver.observe`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "observe", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe", throws))]
     pub fn observe_with_options(
         &self,
         target: &Node,
@@ -72,14 +72,14 @@ impl MutationObserver {
 
     /// `MutationObserver.disconnect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "disconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "disconnect"))]
     pub fn disconnect(&self) {
         match self.absent {}
     }
 
     /// `MutationObserver.takeRecords`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "takeRecords"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "takeRecords"))]
     pub fn take_records(&self) -> Vec<MutationRecord> {
         match self.absent {}
     }
@@ -87,20 +87,20 @@ impl MutationObserver {
 
 /// `MutationRecord`: [MDN](https://developer.mozilla.org/docs/Web/API/MutationRecord).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MutationRecord"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MutationRecord"))]
 pub struct MutationRecord {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MutationRecord {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MutationRecord {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -110,14 +110,14 @@ impl PartialEq for MutationRecord {
 impl Eq for MutationRecord {}
 
 impl Handle for MutationRecord {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MutationRecord {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MutationRecord"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MutationRecord"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -126,63 +126,63 @@ impl Interface for MutationRecord {
 impl MutationRecord {
     /// `MutationRecord.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `MutationRecord.target`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self) -> Node {
         match self.absent {}
     }
 
     /// `MutationRecord.addedNodes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "addedNodes"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "addedNodes"))]
     pub fn added_nodes(&self) -> NodeList {
         match self.absent {}
     }
 
     /// `MutationRecord.removedNodes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "removedNodes"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "removedNodes"))]
     pub fn removed_nodes(&self) -> NodeList {
         match self.absent {}
     }
 
     /// `MutationRecord.previousSibling`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "previousSibling"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "previousSibling"))]
     pub fn previous_sibling(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `MutationRecord.nextSibling`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nextSibling"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nextSibling"))]
     pub fn next_sibling(&self) -> Option<Node> {
         match self.absent {}
     }
 
     /// `MutationRecord.attributeName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "attributeName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "attributeName"))]
     pub fn attribute_name(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `MutationRecord.attributeNamespace`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "attributeNamespace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "attributeNamespace"))]
     pub fn attribute_namespace(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `MutationRecord.oldValue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oldValue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oldValue"))]
     pub fn old_value(&self) -> Option<String> {
         match self.absent {}
     }

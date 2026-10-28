@@ -6,7 +6,7 @@
 impl Document {
     /// `Document.onmouseleave`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseleave"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmouseleave"))]
     pub fn set_onmouseleave(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl Document {
 
     /// `Document.onmousemove`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmousemove"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmousemove"))]
     pub fn onmousemove(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Document.onmousemove`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmousemove"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmousemove"))]
     pub fn set_onmousemove(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl Document {
 
     /// `Document.onmouseout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseout"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmouseout"))]
     pub fn onmouseout(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Document.onmouseout`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseout"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmouseout"))]
     pub fn set_onmouseout(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl Document {
 
     /// `Document.onmouseover`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseover"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmouseover"))]
     pub fn onmouseover(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Document.onmouseover`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseover"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmouseover"))]
     pub fn set_onmouseover(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -59,14 +59,14 @@ impl Document {
 
     /// `Document.onmouseup`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseup"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmouseup"))]
     pub fn onmouseup(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Document.onmouseup`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseup"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmouseup"))]
     pub fn set_onmouseup(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -74,7 +74,7 @@ impl Document {
 
     /// `Document.onpaste`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpaste"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpaste"))]
     pub fn onpaste(&self) -> JsValue {
         match self.absent {}
     }
@@ -83,7 +83,7 @@ impl Document {
 impl Document {
     /// `Document.onpaste`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpaste"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpaste"))]
     pub fn set_onpaste(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -91,14 +91,14 @@ impl Document {
 
     /// `Document.onscroll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscroll"))]
     pub fn onscroll(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Document.onscroll`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscroll"))]
     pub fn set_onscroll(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -106,7 +106,7 @@ impl Document {
 
     /// `Document.onscrollend`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscrollend"))]
     pub fn onscrollend(&self, feature: crate::features::DocumentOnscrollend) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -114,7 +114,7 @@ impl Document {
 
     /// `Document.onscrollend`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscrollend"))]
     pub fn set_onscrollend(
         &self,
         feature: crate::features::DocumentOnscrollend,
@@ -126,14 +126,14 @@ impl Document {
 
     /// `Document.onsecuritypolicyviolation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsecuritypolicyviolation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsecuritypolicyviolation"))]
     pub fn onsecuritypolicyviolation(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Document.onsecuritypolicyviolation`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsecuritypolicyviolation"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsecuritypolicyviolation"))]
     pub fn set_onsecuritypolicyviolation(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -141,7 +141,7 @@ impl Document {
 
     /// `Document.onwheel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onwheel"))]
     pub fn onwheel(&self, feature: crate::features::DocumentOnwheel) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -149,7 +149,7 @@ impl Document {
 
     /// `Document.onwheel`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onwheel"))]
     pub fn set_onwheel(
         &self,
         feature: crate::features::DocumentOnwheel,

@@ -4,7 +4,7 @@
 // again; never edit it.
 
 /// The arguments of `CanvasRenderingContext2D::draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct CanvasRenderingContext2DDrawImageArguments {
     pub image: CanvasImageSource,
     pub sx: f64,
@@ -18,7 +18,7 @@ pub struct CanvasRenderingContext2DDrawImageArguments {
 }
 
 /// The arguments of `CanvasRenderingContext2D::put_image_data_with_image_data_and_long_and_long_and_long_and_long_and_long_and_long`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct CanvasRenderingContext2DPutImageDataArguments<'a> {
     pub image_data: &'a ImageData,
     pub dx: i32,
@@ -30,7 +30,7 @@ pub struct CanvasRenderingContext2DPutImageDataArguments<'a> {
 }
 
 /// The arguments of `CanvasRenderingContext2D::ellipse`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct CanvasRenderingContext2DEllipseArguments {
     pub x: f64,
     pub y: f64,
@@ -42,7 +42,7 @@ pub struct CanvasRenderingContext2DEllipseArguments {
 }
 
 /// The arguments of `CanvasRenderingContext2D::ellipse_with_counterclockwise`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct CanvasRenderingContext2DEllipseCounterclockwiseArguments {
     pub x: f64,
     pub y: f64,
@@ -57,42 +57,42 @@ pub struct CanvasRenderingContext2DEllipseCounterclockwiseArguments {
 impl CanvasRenderingContext2D {
     /// `CanvasRenderingContext2D.canvas`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "canvas"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "canvas"))]
     pub fn canvas(&self) -> HtmlCanvasElement {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.getContextAttributes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getContextAttributes"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getContextAttributes"))]
     pub fn get_context_attributes(&self) -> CanvasRenderingContext2DSettings {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.save`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "save"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "save"))]
     pub fn save(&self) {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.restore`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "restore"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "restore"))]
     pub fn restore(&self) {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.reset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reset"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reset"))]
     pub fn reset(&self) {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.isContextLost`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.isContextLost`).
-    #[cfg_attr(rydshift, rydshift::host(method = "isContextLost"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isContextLost"))]
     pub fn is_context_lost(
         &self,
         feature: crate::features::CanvasRenderingContext2DIsContextLost,
@@ -103,7 +103,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.scale`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "scale"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scale"))]
     pub fn scale(&self, x: f64, y: f64) {
         let _ = (x, y);
         match self.absent {}
@@ -111,7 +111,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.rotate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "rotate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "rotate"))]
     pub fn rotate(&self, angle: f64) {
         let _ = angle;
         match self.absent {}
@@ -119,7 +119,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.translate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "translate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "translate"))]
     pub fn translate(&self, x: f64, y: f64) {
         let _ = (x, y);
         match self.absent {}
@@ -127,7 +127,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.transform`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "transform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "transform"))]
     pub fn transform(&self, a: f64, b: f64, c: f64, d: f64, e: f64, f: f64) {
         let _ = (a, b, c, d, e, f);
         match self.absent {}

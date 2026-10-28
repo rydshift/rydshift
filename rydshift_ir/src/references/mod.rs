@@ -8,7 +8,8 @@ use crate::call::TraitId;
 use crate::call::{Call, CallItem, Proof, ProofSource};
 use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind, MatchArm};
-use crate::host::Conversion;
+use crate::host::HostCall;
+use crate::host::web::Conversion;
 use crate::item::{Code, Item};
 use crate::symbol::SymbolId;
 
@@ -436,13 +437,15 @@ fn expressions_symbols(expressions: &[Expression], symbols: &mut dyn References)
 fn call_item_symbols(item: &CallItem, symbols: &mut dyn References) {
     match item {
         CallItem::Function(symbol) => symbols.symbol(*symbol),
-        CallItem::Host(host) => {
-            for operand in &host.operands {
-                if let Conversion::Entry(entry) = operand {
-                    symbols.symbol(entry.entry);
+        CallItem::Host(host) => match host.as_ref() {
+            HostCall::Web(web) => {
+                for operand in &web.operands {
+                    if let Conversion::Entry(entry) = operand {
+                        symbols.symbol(entry.entry);
+                    }
                 }
             }
-        }
+        },
         CallItem::TraitMethod { .. } | CallItem::Std(_) => {}
     }
 }

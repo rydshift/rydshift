@@ -6,28 +6,28 @@
 impl PictureInPictureWindow {
     /// `PictureInPictureWindow.width`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureWindow.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> i32 {
         match self.absent {}
     }
 
     /// `PictureInPictureWindow.height`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureWindow.height`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> i32 {
         match self.absent {}
     }
 
     /// `PictureInPictureWindow.onresize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureWindow.resize_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onresize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onresize"))]
     pub fn onresize(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `PictureInPictureWindow.onresize`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureWindow.resize_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onresize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onresize"))]
     pub fn set_onresize(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,7 +36,7 @@ impl PictureInPictureWindow {
 
 /// `PictureInPictureEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PictureInPictureEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PictureInPictureEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PictureInPictureEvent"))]
 pub struct PictureInPictureEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -44,21 +44,21 @@ pub struct PictureInPictureEvent {
 impl std::ops::Deref for PictureInPictureEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for PictureInPictureEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PictureInPictureEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -68,14 +68,14 @@ impl PartialEq for PictureInPictureEvent {
 impl Eq for PictureInPictureEvent {}
 
 impl Handle for PictureInPictureEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PictureInPictureEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PictureInPictureEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PictureInPictureEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -84,10 +84,7 @@ impl Interface for PictureInPictureEvent {
 impl PictureInPictureEvent {
     /// `new PictureInPictureEvent(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureEvent.PictureInPictureEvent`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(constructor = "PictureInPictureEvent", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PictureInPictureEvent", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::PictureInPictureEvent,
@@ -100,22 +97,22 @@ impl PictureInPictureEvent {
 
     /// `PictureInPictureEvent.pictureInPictureWindow`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PictureInPictureEvent.pictureInPictureWindow`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pictureInPictureWindow"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pictureInPictureWindow"))]
     pub fn picture_in_picture_window(&self) -> PictureInPictureWindow {
         match self.absent {}
     }
 }
 
 /// The dictionary `PictureInPictureEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PictureInPictureEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pictureInPictureWindow"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pictureInPictureWindow"))]
     pub picture_in_picture_window: PictureInPictureWindow,
 }

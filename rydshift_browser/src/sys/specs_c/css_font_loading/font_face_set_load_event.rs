@@ -5,7 +5,7 @@
 
 /// `FontFaceSetLoadEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/FontFaceSetLoadEvent).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSetLoadEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "FontFaceSetLoadEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FontFaceSetLoadEvent"))]
 pub struct FontFaceSetLoadEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct FontFaceSetLoadEvent {
 impl std::ops::Deref for FontFaceSetLoadEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for FontFaceSetLoadEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FontFaceSetLoadEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for FontFaceSetLoadEvent {
 impl Eq for FontFaceSetLoadEvent {}
 
 impl Handle for FontFaceSetLoadEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FontFaceSetLoadEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FontFaceSetLoadEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FontFaceSetLoadEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for FontFaceSetLoadEvent {
 impl FontFaceSetLoadEvent {
     /// `new FontFaceSetLoadEvent(..)`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSetLoadEvent.FontFaceSetLoadEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FontFaceSetLoadEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FontFaceSetLoadEvent", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::FontFaceSetLoadEvent,
@@ -65,7 +65,7 @@ impl FontFaceSetLoadEvent {
 
     /// `new FontFaceSetLoadEvent(..)`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSetLoadEvent.FontFaceSetLoadEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "FontFaceSetLoadEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "FontFaceSetLoadEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Global,
         feature: crate::features::FontFaceSetLoadEvent,
@@ -78,7 +78,7 @@ impl FontFaceSetLoadEvent {
 
     /// `FontFaceSetLoadEvent.fontfaces`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSetLoadEvent.fontfaces`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontfaces"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontfaces"))]
     pub fn fontfaces(&self) -> Vec<FontFace> {
         match self.absent {}
     }
@@ -86,7 +86,7 @@ impl FontFaceSetLoadEvent {
 
 /// `FontFaceSet`: [MDN](https://developer.mozilla.org/docs/Web/API/FontFaceSet).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FontFaceSet"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FontFaceSet"))]
 pub struct FontFaceSet {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -94,21 +94,21 @@ pub struct FontFaceSet {
 impl std::ops::Deref for FontFaceSet {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for FontFaceSet {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FontFaceSet {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -118,14 +118,14 @@ impl PartialEq for FontFaceSet {
 impl Eq for FontFaceSet {}
 
 impl Handle for FontFaceSet {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FontFaceSet {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FontFaceSet"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FontFaceSet"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

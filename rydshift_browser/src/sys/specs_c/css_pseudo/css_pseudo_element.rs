@@ -5,20 +5,20 @@
 
 /// `CSSPseudoElement`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSPseudoElement).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSPseudoElement`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSPseudoElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSPseudoElement"))]
 pub struct CssPseudoElement {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CssPseudoElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssPseudoElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for CssPseudoElement {
 impl Eq for CssPseudoElement {}
 
 impl Handle for CssPseudoElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssPseudoElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSPseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSPseudoElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,28 +44,28 @@ impl Interface for CssPseudoElement {
 impl CssPseudoElement {
     /// `CSSPseudoElement.type`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSPseudoElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPseudoElement.element`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSPseudoElement.element`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "element"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "element"))]
     pub fn element(&self) -> Element {
         match self.absent {}
     }
 
     /// `CSSPseudoElement.parent`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSPseudoElement.parent`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "parent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "parent"))]
     pub fn parent(&self) -> ElementOrCssPseudoElement {
         match self.absent {}
     }
 
     /// `CSSPseudoElement.pseudo`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSPseudoElement.pseudo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "pseudo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pseudo"))]
     pub fn pseudo(&self, type_: &str) -> Option<CssPseudoElement> {
         let _ = type_;
         match self.absent {}
@@ -75,7 +75,7 @@ impl CssPseudoElement {
 impl Element {
     /// `Element.pseudo`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.pseudo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "pseudo"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pseudo"))]
     pub fn pseudo(
         &self,
         feature: crate::features::ElementPseudo,

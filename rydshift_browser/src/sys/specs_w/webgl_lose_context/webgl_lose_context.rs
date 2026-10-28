@@ -5,20 +5,20 @@
 
 /// `WEBGL_lose_context`: [MDN](https://developer.mozilla.org/docs/Web/API/WEBGL_lose_context).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WEBGL_lose_context"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WEBGL_lose_context"))]
 pub struct WebglLoseContext {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglLoseContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglLoseContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for WebglLoseContext {
 impl Eq for WebglLoseContext {}
 
 impl Handle for WebglLoseContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -37,14 +37,14 @@ impl Handle for WebglLoseContext {
 impl WebglLoseContext {
     /// `WEBGL_lose_context.loseContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "loseContext"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "loseContext"))]
     pub fn lose_context(&self) {
         match self.absent {}
     }
 
     /// `WEBGL_lose_context.restoreContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "restoreContext"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "restoreContext"))]
     pub fn restore_context(&self) {
         match self.absent {}
     }

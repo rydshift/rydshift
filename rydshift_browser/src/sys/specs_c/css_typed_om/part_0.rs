@@ -6,7 +6,7 @@
 impl SvgElement {
     /// `SVGElement.attributeStyleMap`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.SVGElement.attributeStyleMap`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "attributeStyleMap"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "attributeStyleMap"))]
     pub fn attribute_style_map(
         &self,
         feature: crate::features::SvgElementAttributeStyleMap,
@@ -18,20 +18,20 @@ impl SvgElement {
 
 /// `CSSStyleValue`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSStyleValue).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSStyleValue`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSStyleValue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSStyleValue"))]
 pub struct CssStyleValue {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CssStyleValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssStyleValue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -41,14 +41,14 @@ impl PartialEq for CssStyleValue {
 impl Eq for CssStyleValue {}
 
 impl Handle for CssStyleValue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssStyleValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSStyleValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSStyleValue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -57,7 +57,7 @@ impl Interface for CssStyleValue {
 impl CssStyleValue {
     /// `CSSStyleValue.parse`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSStyleValue.parse_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "CSSStyleValue.parse"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "CSSStyleValue.parse"))]
     pub fn parse(
         scope: &Global,
         feature: crate::features::CssStyleValue,
@@ -70,7 +70,7 @@ impl CssStyleValue {
 
     /// `CSSStyleValue.parseAll`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSStyleValue.parseAll_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "CSSStyleValue.parseAll"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "CSSStyleValue.parseAll"))]
     pub fn parse_all(
         scope: &Global,
         feature: crate::features::CssStyleValue,
@@ -84,20 +84,20 @@ impl CssStyleValue {
 
 /// `StylePropertyMapReadOnly`: [MDN](https://developer.mozilla.org/docs/Web/API/StylePropertyMapReadOnly).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly`).
-#[cfg_attr(rydshift, rydshift::host(interface = "StylePropertyMapReadOnly"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "StylePropertyMapReadOnly"))]
 pub struct StylePropertyMapReadOnly {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for StylePropertyMapReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for StylePropertyMapReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -107,14 +107,14 @@ impl PartialEq for StylePropertyMapReadOnly {
 impl Eq for StylePropertyMapReadOnly {}
 
 impl Handle for StylePropertyMapReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for StylePropertyMapReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StylePropertyMapReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "StylePropertyMapReadOnly"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -123,28 +123,28 @@ impl Interface for StylePropertyMapReadOnly {
 impl StylePropertyMapReadOnly {
     /// `StylePropertyMapReadOnly.entries`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly.entries`).
-    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "entries"))]
     pub fn entries(&self) -> Vec<(String, Vec<CssStyleValue>)> {
         match self.absent {}
     }
 
     /// `StylePropertyMapReadOnly.keys`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly.keys`).
-    #[cfg_attr(rydshift, rydshift::host(method = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys"))]
     pub fn keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `StylePropertyMapReadOnly.values`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<Vec<CssStyleValue>> {
         match self.absent {}
     }
 
     /// `StylePropertyMapReadOnly.get`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly.get`).
-    #[cfg_attr(rydshift, rydshift::host(method = "get", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get", throws))]
     pub fn get(&self, property: &str) -> Result<Option<CssStyleValue>, TypeError> {
         let _ = property;
         match self.absent {}
@@ -152,7 +152,7 @@ impl StylePropertyMapReadOnly {
 
     /// `StylePropertyMapReadOnly.getAll`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly.getAll`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAll", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAll", throws))]
     pub fn get_all(&self, property: &str) -> Result<Vec<CssStyleValue>, TypeError> {
         let _ = property;
         match self.absent {}
@@ -160,7 +160,7 @@ impl StylePropertyMapReadOnly {
 
     /// `StylePropertyMapReadOnly.has`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has", throws))]
     pub fn has(&self, property: &str) -> Result<bool, TypeError> {
         let _ = property;
         match self.absent {}
@@ -168,7 +168,7 @@ impl StylePropertyMapReadOnly {
 
     /// `StylePropertyMapReadOnly.size`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }

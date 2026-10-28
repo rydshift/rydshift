@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `CanvasRenderingContext2D.fontStretch`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.fontStretch`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CanvasRenderingContext2DFontStretch {
     _detected: (),
@@ -15,7 +15,7 @@ impl CanvasRenderingContext2DFontStretch {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "CanvasRenderingContext2D.fontStretch")
+        rydshift::web(detect_member = "CanvasRenderingContext2D.fontStretch")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl CanvasRenderingContext2DFontStretch {
 
 /// Proof that the scope has `CanvasRenderingContext2D.fontVariantCaps`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.fontVariantCaps`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CanvasRenderingContext2DFontVariantCaps {
     _detected: (),
@@ -34,7 +34,7 @@ impl CanvasRenderingContext2DFontVariantCaps {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "CanvasRenderingContext2D.fontVariantCaps")
+        rydshift::web(detect_member = "CanvasRenderingContext2D.fontVariantCaps")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -43,7 +43,7 @@ impl CanvasRenderingContext2DFontVariantCaps {
 
 /// Proof that the scope has `CanvasRenderingContext2D.textRendering`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.textRendering`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CanvasRenderingContext2DTextRendering {
     _detected: (),
@@ -53,7 +53,7 @@ impl CanvasRenderingContext2DTextRendering {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "CanvasRenderingContext2D.textRendering")
+        rydshift::web(detect_member = "CanvasRenderingContext2D.textRendering")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -62,7 +62,7 @@ impl CanvasRenderingContext2DTextRendering {
 
 /// Proof that the scope has `CanvasRenderingContext2D.wordSpacing`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CanvasRenderingContext2D.wordSpacing`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CanvasRenderingContext2DWordSpacing {
     _detected: (),
@@ -72,7 +72,7 @@ impl CanvasRenderingContext2DWordSpacing {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "CanvasRenderingContext2D.wordSpacing")
+        rydshift::web(detect_member = "CanvasRenderingContext2D.wordSpacing")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -81,7 +81,7 @@ impl CanvasRenderingContext2DWordSpacing {
 
 /// Proof that the scope has `TextMetrics.emHeightAscent`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.TextMetrics.emHeightAscent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct TextMetricsEmHeightAscent {
     _detected: (),
@@ -89,7 +89,7 @@ pub struct TextMetricsEmHeightAscent {
 
 impl TextMetricsEmHeightAscent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "TextMetrics.emHeightAscent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "TextMetrics.emHeightAscent"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -97,7 +97,7 @@ impl TextMetricsEmHeightAscent {
 
 /// Proof that the scope has `TextMetrics.emHeightDescent`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.TextMetrics.emHeightDescent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct TextMetricsEmHeightDescent {
     _detected: (),
@@ -105,10 +105,7 @@ pub struct TextMetricsEmHeightDescent {
 
 impl TextMetricsEmHeightDescent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "TextMetrics.emHeightDescent")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "TextMetrics.emHeightDescent"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -116,7 +113,7 @@ impl TextMetricsEmHeightDescent {
 
 /// Proof that the scope has `OffscreenCanvas.oncontextlost`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextlost_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasOncontextlost {
     _detected: (),
@@ -126,7 +123,7 @@ impl OffscreenCanvasOncontextlost {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvas.oncontextlost")
+        rydshift::web(detect_member = "OffscreenCanvas.oncontextlost")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -135,7 +132,7 @@ impl OffscreenCanvasOncontextlost {
 
 /// Proof that the scope has `OffscreenCanvas.oncontextrestored`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextrestored_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasOncontextrestored {
     _detected: (),
@@ -145,7 +142,7 @@ impl OffscreenCanvasOncontextrestored {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvas.oncontextrestored")
+        rydshift::web(detect_member = "OffscreenCanvas.oncontextrestored")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -154,7 +151,7 @@ impl OffscreenCanvasOncontextrestored {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.getContextAttributes`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.getContextAttributes`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DGetContextAttributes {
     _detected: (),
@@ -164,7 +161,7 @@ impl OffscreenCanvasRenderingContext2DGetContextAttributes {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.getContextAttributes")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.getContextAttributes")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -173,7 +170,7 @@ impl OffscreenCanvasRenderingContext2DGetContextAttributes {
 
 /// Proof that the scope has `OffscreenCanvasRenderingContext2D.isContextLost`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.isContextLost`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OffscreenCanvasRenderingContext2DIsContextLost {
     _detected: (),
@@ -183,7 +180,7 @@ impl OffscreenCanvasRenderingContext2DIsContextLost {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "OffscreenCanvasRenderingContext2D.isContextLost")
+        rydshift::web(detect_member = "OffscreenCanvasRenderingContext2D.isContextLost")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}

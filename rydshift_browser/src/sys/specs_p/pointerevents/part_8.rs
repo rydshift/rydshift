@@ -6,7 +6,7 @@
 impl MouseEvent {
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -29,7 +29,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -41,7 +41,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -53,7 +53,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -65,7 +65,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -77,7 +77,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -89,7 +89,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -101,7 +101,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg_and_shift_key_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -113,7 +113,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg_and_shift_key_arg_and_meta_key_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -125,7 +125,7 @@ impl MouseEvent {
 
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg_and_shift_key_arg_and_meta_key_arg_and_button_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,
@@ -139,7 +139,7 @@ impl MouseEvent {
 impl MouseEvent {
     /// `MouseEvent.initMouseEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MouseEvent.initMouseEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initMouseEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initMouseEvent"))]
     pub fn init_mouse_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_detail_arg_and_screen_x_arg_and_screen_y_arg_and_client_x_arg_and_client_y_arg_and_ctrl_key_arg_and_alt_key_arg_and_shift_key_arg_and_meta_key_arg_and_button_arg_and_related_target_arg(
         &self,
         feature: crate::features::MouseEventInitMouseEvent,

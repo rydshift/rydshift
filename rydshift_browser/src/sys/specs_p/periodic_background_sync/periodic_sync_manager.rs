@@ -5,20 +5,20 @@
 
 /// `PeriodicSyncManager`: [MDN](https://developer.mozilla.org/docs/Web/API/PeriodicSyncManager).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PeriodicSyncManager`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PeriodicSyncManager"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PeriodicSyncManager"))]
 pub struct PeriodicSyncManager {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PeriodicSyncManager {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PeriodicSyncManager {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for PeriodicSyncManager {
 impl Eq for PeriodicSyncManager {}
 
 impl Handle for PeriodicSyncManager {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PeriodicSyncManager {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PeriodicSyncManager"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PeriodicSyncManager"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for PeriodicSyncManager {
 impl PeriodicSyncManager {
     /// `PeriodicSyncManager.register`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PeriodicSyncManager.register`).
-    #[cfg_attr(rydshift, rydshift::host(method = "register", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "register", throws, promise))]
     pub fn register(&self, tag: &str) -> Promised<Result<(), JsError>> {
         let _ = tag;
         match self.absent {}
@@ -52,7 +52,7 @@ impl PeriodicSyncManager {
 
     /// `PeriodicSyncManager.register`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PeriodicSyncManager.register`).
-    #[cfg_attr(rydshift, rydshift::host(method = "register", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "register", throws, promise))]
     pub fn register_with_options(
         &self,
         tag: &str,
@@ -64,14 +64,14 @@ impl PeriodicSyncManager {
 
     /// `PeriodicSyncManager.getTags`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PeriodicSyncManager.getTags`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getTags", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTags", promise))]
     pub fn get_tags(&self) -> Promised<Vec<String>> {
         match self.absent {}
     }
 
     /// `PeriodicSyncManager.unregister`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PeriodicSyncManager.unregister`).
-    #[cfg_attr(rydshift, rydshift::host(method = "unregister", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unregister", promise))]
     pub fn unregister(&self, tag: &str) -> Promised<()> {
         let _ = tag;
         match self.absent {}
@@ -80,7 +80,7 @@ impl PeriodicSyncManager {
 
 /// `PeriodicSyncEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PeriodicSyncEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PeriodicSyncEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PeriodicSyncEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PeriodicSyncEvent"))]
 pub struct PeriodicSyncEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -88,21 +88,21 @@ pub struct PeriodicSyncEvent {
 impl std::ops::Deref for PeriodicSyncEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for PeriodicSyncEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PeriodicSyncEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -112,14 +112,14 @@ impl PartialEq for PeriodicSyncEvent {
 impl Eq for PeriodicSyncEvent {}
 
 impl Handle for PeriodicSyncEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PeriodicSyncEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PeriodicSyncEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PeriodicSyncEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -128,7 +128,7 @@ impl Interface for PeriodicSyncEvent {
 impl PeriodicSyncEvent {
     /// `new PeriodicSyncEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PeriodicSyncEvent.PeriodicSyncEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PeriodicSyncEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PeriodicSyncEvent"))]
     pub fn new(
         scope: &WorkerGlobalScope,
         feature: crate::features::PeriodicSyncEvent,
@@ -141,7 +141,7 @@ impl PeriodicSyncEvent {
 
     /// `PeriodicSyncEvent.tag`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PeriodicSyncEvent.tag`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "tag"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tag"))]
     pub fn tag(&self) -> String {
         match self.absent {}
     }
@@ -150,7 +150,7 @@ impl PeriodicSyncEvent {
 impl ServiceWorkerRegistration {
     /// `ServiceWorkerRegistration.periodicSync`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.periodicSync`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "periodicSync"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "periodicSync"))]
     pub fn periodic_sync(
         &self,
         feature: crate::features::ServiceWorkerRegistrationPeriodicSync,
@@ -163,7 +163,7 @@ impl ServiceWorkerRegistration {
 impl ServiceWorkerGlobalScope {
     /// `ServiceWorkerGlobalScope.onperiodicsync`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.periodicsync_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onperiodicsync"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onperiodicsync"))]
     pub fn onperiodicsync(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnperiodicsync,
@@ -174,7 +174,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onperiodicsync`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.periodicsync_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onperiodicsync"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onperiodicsync"))]
     pub fn set_onperiodicsync(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnperiodicsync,
@@ -186,9 +186,9 @@ impl ServiceWorkerGlobalScope {
 }
 
 /// The dictionary `BackgroundSyncOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct BackgroundSyncOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "minInterval"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "minInterval"))]
     pub min_interval: Option<u64>,
 }

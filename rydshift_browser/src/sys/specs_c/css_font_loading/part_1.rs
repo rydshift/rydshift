@@ -6,14 +6,14 @@
 impl FontFace {
     /// `FontFace.unicodeRange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "unicodeRange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "unicodeRange"))]
     pub fn unicode_range(&self) -> String {
         match self.absent {}
     }
 
     /// `FontFace.unicodeRange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "unicodeRange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "unicodeRange"))]
     pub fn set_unicode_range(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,7 +21,7 @@ impl FontFace {
 
     /// `FontFace.featureSettings`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FontFace.featureSettings`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "featureSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "featureSettings"))]
     pub fn feature_settings(&self, feature: crate::features::FontFaceFeatureSettings) -> String {
         let _ = feature;
         match self.absent {}
@@ -29,7 +29,7 @@ impl FontFace {
 
     /// `FontFace.featureSettings`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FontFace.featureSettings`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "featureSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "featureSettings"))]
     pub fn set_feature_settings(
         &self,
         feature: crate::features::FontFaceFeatureSettings,
@@ -41,7 +41,7 @@ impl FontFace {
 
     /// `FontFace.variationSettings`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.variationSettings`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "variationSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "variationSettings"))]
     pub fn variation_settings(
         &self,
         feature: crate::features::FontFaceVariationSettings,
@@ -52,7 +52,7 @@ impl FontFace {
 
     /// `FontFace.variationSettings`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.variationSettings`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "variationSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "variationSettings"))]
     pub fn set_variation_settings(
         &self,
         feature: crate::features::FontFaceVariationSettings,
@@ -64,14 +64,14 @@ impl FontFace {
 
     /// `FontFace.display`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "display"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "display"))]
     pub fn display(&self) -> String {
         match self.absent {}
     }
 
     /// `FontFace.display`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "display"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "display"))]
     pub fn set_display(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -79,7 +79,7 @@ impl FontFace {
 
     /// `FontFace.ascentOverride`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.ascentOverride`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ascentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ascentOverride"))]
     pub fn ascent_override(&self, feature: crate::features::FontFaceAscentOverride) -> String {
         let _ = feature;
         match self.absent {}
@@ -87,7 +87,7 @@ impl FontFace {
 
     /// `FontFace.ascentOverride`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.ascentOverride`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ascentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ascentOverride"))]
     pub fn set_ascent_override(
         &self,
         feature: crate::features::FontFaceAscentOverride,
@@ -101,7 +101,7 @@ impl FontFace {
 impl FontFace {
     /// `FontFace.descentOverride`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.descentOverride`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "descentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "descentOverride"))]
     pub fn descent_override(&self, feature: crate::features::FontFaceDescentOverride) -> String {
         let _ = feature;
         match self.absent {}
@@ -109,7 +109,7 @@ impl FontFace {
 
     /// `FontFace.descentOverride`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.descentOverride`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "descentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "descentOverride"))]
     pub fn set_descent_override(
         &self,
         feature: crate::features::FontFaceDescentOverride,
@@ -121,7 +121,7 @@ impl FontFace {
 
     /// `FontFace.lineGapOverride`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.lineGapOverride`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineGapOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lineGapOverride"))]
     pub fn line_gap_override(&self, feature: crate::features::FontFaceLineGapOverride) -> String {
         let _ = feature;
         match self.absent {}
@@ -129,7 +129,7 @@ impl FontFace {
 
     /// `FontFace.lineGapOverride`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.lineGapOverride`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineGapOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lineGapOverride"))]
     pub fn set_line_gap_override(
         &self,
         feature: crate::features::FontFaceLineGapOverride,
@@ -141,21 +141,21 @@ impl FontFace {
 
     /// `FontFace.status`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "status"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "status"))]
     pub fn status(&self) -> FontFaceLoadStatus {
         match self.absent {}
     }
 
     /// `FontFace.load`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "load", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "load", promise))]
     pub fn load(&self) -> Promised<FontFace> {
         match self.absent {}
     }
 
     /// `FontFace.loaded`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "loaded", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "loaded", throws, promise))]
     pub fn loaded(&self) -> Promised<Result<FontFace, JsError>> {
         match self.absent {}
     }

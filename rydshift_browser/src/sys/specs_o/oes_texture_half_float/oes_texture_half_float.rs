@@ -5,20 +5,20 @@
 
 /// `OES_texture_half_float`: [MDN](https://developer.mozilla.org/docs/Web/API/OES_texture_half_float).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OES_texture_half_float"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OES_texture_half_float"))]
 pub struct OesTextureHalfFloat {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for OesTextureHalfFloat {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OesTextureHalfFloat {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for OesTextureHalfFloat {
 impl Eq for OesTextureHalfFloat {}
 
 impl Handle for OesTextureHalfFloat {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

@@ -6,14 +6,14 @@
 impl Performance {
     /// `Performance.getEntries`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getEntries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getEntries"))]
     pub fn get_entries(&self) -> Vec<PerformanceEntry> {
         match self.absent {}
     }
 
     /// `Performance.getEntriesByType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getEntriesByType"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getEntriesByType"))]
     pub fn get_entries_by_type(&self, type_: &str) -> Vec<PerformanceEntry> {
         let _ = type_;
         match self.absent {}
@@ -21,7 +21,7 @@ impl Performance {
 
     /// `Performance.getEntriesByName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getEntriesByName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getEntriesByName"))]
     pub fn get_entries_by_name(&self, name: &str) -> Vec<PerformanceEntry> {
         let _ = name;
         match self.absent {}
@@ -29,7 +29,7 @@ impl Performance {
 
     /// `Performance.getEntriesByName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getEntriesByName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getEntriesByName"))]
     pub fn get_entries_by_name_with_type(&self, name: &str, type_: &str) -> Vec<PerformanceEntry> {
         let _ = (name, type_);
         match self.absent {}
@@ -38,20 +38,20 @@ impl Performance {
 
 /// `PerformanceEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceEntry).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceEntry"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceEntry"))]
 pub struct PerformanceEntry {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PerformanceEntry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceEntry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -61,14 +61,14 @@ impl PartialEq for PerformanceEntry {
 impl Eq for PerformanceEntry {}
 
 impl Handle for PerformanceEntry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceEntry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceEntry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -77,35 +77,35 @@ impl Interface for PerformanceEntry {
 impl PerformanceEntry {
     /// `PerformanceEntry.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `PerformanceEntry.entryType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "entryType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "entryType"))]
     pub fn entry_type(&self) -> String {
         match self.absent {}
     }
 
     /// `PerformanceEntry.startTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "startTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "startTime"))]
     pub fn start_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceEntry.duration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceEntry.navigationId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceEntry.navigationId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigationId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "navigationId"))]
     pub fn navigation_id(&self, feature: crate::features::PerformanceEntryNavigationId) -> u64 {
         let _ = feature;
         match self.absent {}
@@ -113,7 +113,7 @@ impl PerformanceEntry {
 
     /// `PerformanceEntry.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -121,20 +121,20 @@ impl PerformanceEntry {
 
 /// `PerformanceObserver`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceObserver).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceObserver"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceObserver"))]
 pub struct PerformanceObserver {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PerformanceObserver {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceObserver {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -144,14 +144,14 @@ impl PartialEq for PerformanceObserver {
 impl Eq for PerformanceObserver {}
 
 impl Handle for PerformanceObserver {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceObserver {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceObserver"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -160,7 +160,7 @@ impl Interface for PerformanceObserver {
 impl PerformanceObserver {
     /// `new PerformanceObserver(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PerformanceObserver", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PerformanceObserver", throws))]
     pub fn new(scope: &Global, callback: &JsFunction) -> Result<PerformanceObserver, JsError> {
         let _ = callback;
         match scope.absent {}
@@ -168,14 +168,14 @@ impl PerformanceObserver {
 
     /// `PerformanceObserver.observe`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "observe"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe"))]
     pub fn observe(&self) {
         match self.absent {}
     }
 
     /// `PerformanceObserver.observe`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "observe"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe"))]
     pub fn observe_with_options(&self, options: &PerformanceObserverInit) {
         let _ = options;
         match self.absent {}
@@ -183,14 +183,14 @@ impl PerformanceObserver {
 
     /// `PerformanceObserver.disconnect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "disconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "disconnect"))]
     pub fn disconnect(&self) {
         match self.absent {}
     }
 
     /// `PerformanceObserver.takeRecords`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "takeRecords"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "takeRecords"))]
     pub fn take_records(&self) -> Vec<PerformanceEntry> {
         match self.absent {}
     }
@@ -199,7 +199,7 @@ impl PerformanceObserver {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_getter = "PerformanceObserver.supportedEntryTypes")
+        rydshift::web(static_getter = "PerformanceObserver.supportedEntryTypes")
     )]
     pub fn supported_entry_types(scope: &Global) -> Vec<String> {
         match scope.absent {}

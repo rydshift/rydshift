@@ -4,211 +4,211 @@
 // again; never edit it.
 
 /// The dictionary `MediaTrackConstraints`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MediaTrackConstraints {
-    #[cfg_attr(rydshift, rydshift::host(member = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "width"))]
     pub width: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "height"))]
     pub height: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "aspectRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "aspectRatio"))]
     pub aspect_ratio: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "frameRate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frameRate"))]
     pub frame_rate: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "facingMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "facingMode"))]
     pub facing_mode: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "resizeMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "resizeMode"))]
     pub resize_mode: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sampleRate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sampleRate"))]
     pub sample_rate: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sampleSize"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sampleSize"))]
     pub sample_size: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "echoCancellation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "echoCancellation"))]
     pub echo_cancellation: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "autoGainControl"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "autoGainControl"))]
     pub auto_gain_control: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "noiseSuppression"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "noiseSuppression"))]
     pub noise_suppression: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "latency"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "latency"))]
     pub latency: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "channelCount"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "channelCount"))]
     pub channel_count: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "deviceId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "deviceId"))]
     pub device_id: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "groupId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "groupId"))]
     pub group_id: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "backgroundBlur"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "backgroundBlur"))]
     pub background_blur: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "whiteBalanceMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "whiteBalanceMode"))]
     pub white_balance_mode: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exposureMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exposureMode"))]
     pub exposure_mode: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "focusMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "focusMode"))]
     pub focus_mode: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pointsOfInterest"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pointsOfInterest"))]
     pub points_of_interest: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exposureCompensation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exposureCompensation"))]
     pub exposure_compensation: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exposureTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exposureTime"))]
     pub exposure_time: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorTemperature"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorTemperature"))]
     pub color_temperature: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "iso"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iso"))]
     pub iso: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "brightness"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "brightness"))]
     pub brightness: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "contrast"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "contrast"))]
     pub contrast: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "saturation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "saturation"))]
     pub saturation: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sharpness"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sharpness"))]
     pub sharpness: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "focusDistance"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "focusDistance"))]
     pub focus_distance: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pan"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pan"))]
     pub pan: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "tilt"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "tilt"))]
     pub tilt: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "zoom"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "zoom"))]
     pub zoom: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "torch"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "torch"))]
     pub torch: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "gestureReactions"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "gestureReactions"))]
     pub gesture_reactions: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "faceFraming"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "faceFraming"))]
     pub face_framing: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "eyeGazeCorrection"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "eyeGazeCorrection"))]
     pub eye_gaze_correction: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "voiceIsolation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "voiceIsolation"))]
     pub voice_isolation: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "humanFaceDetectionMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "humanFaceDetectionMode"))]
     pub human_face_detection_mode: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "backgroundSegmentationMask"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "backgroundSegmentationMask"))]
     pub background_segmentation_mask: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "displaySurface"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "displaySurface"))]
     pub display_surface: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "logicalSurface"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "logicalSurface"))]
     pub logical_surface: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cursor"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cursor"))]
     pub cursor: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "restrictOwnAudio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "restrictOwnAudio"))]
     pub restrict_own_audio: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "suppressLocalAudioPlayback"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "suppressLocalAudioPlayback"))]
     pub suppress_local_audio_playback: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "advanced"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "advanced"))]
     pub advanced: Option<Vec<MediaTrackConstraintSet>>,
 }
 
 /// The dictionary `MediaTrackSettings`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MediaTrackSettings {
-    #[cfg_attr(rydshift, rydshift::host(member = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "width"))]
     pub width: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "height"))]
     pub height: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "aspectRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "aspectRatio"))]
     pub aspect_ratio: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "frameRate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frameRate"))]
     pub frame_rate: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "facingMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "facingMode"))]
     pub facing_mode: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "resizeMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "resizeMode"))]
     pub resize_mode: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sampleRate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sampleRate"))]
     pub sample_rate: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sampleSize"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sampleSize"))]
     pub sample_size: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "echoCancellation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "echoCancellation"))]
     pub echo_cancellation: Option<BooleanOrString>,
-    #[cfg_attr(rydshift, rydshift::host(member = "autoGainControl"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "autoGainControl"))]
     pub auto_gain_control: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "noiseSuppression"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "noiseSuppression"))]
     pub noise_suppression: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "latency"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "latency"))]
     pub latency: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "channelCount"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "channelCount"))]
     pub channel_count: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "deviceId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "deviceId"))]
     pub device_id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "groupId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "groupId"))]
     pub group_id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "backgroundBlur"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "backgroundBlur"))]
     pub background_blur: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "whiteBalanceMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "whiteBalanceMode"))]
     pub white_balance_mode: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exposureMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exposureMode"))]
     pub exposure_mode: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "focusMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "focusMode"))]
     pub focus_mode: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pointsOfInterest"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pointsOfInterest"))]
     pub points_of_interest: Option<Vec<Point2D>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exposureCompensation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exposureCompensation"))]
     pub exposure_compensation: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exposureTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exposureTime"))]
     pub exposure_time: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorTemperature"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorTemperature"))]
     pub color_temperature: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "iso"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iso"))]
     pub iso: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "brightness"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "brightness"))]
     pub brightness: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "contrast"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "contrast"))]
     pub contrast: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "saturation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "saturation"))]
     pub saturation: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sharpness"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sharpness"))]
     pub sharpness: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "focusDistance"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "focusDistance"))]
     pub focus_distance: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pan"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pan"))]
     pub pan: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "tilt"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "tilt"))]
     pub tilt: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "zoom"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "zoom"))]
     pub zoom: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "torch"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "torch"))]
     pub torch: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "powerEfficient"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "powerEfficient"))]
     pub power_efficient: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "powerEfficientPixelFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "powerEfficientPixelFormat"))]
     pub power_efficient_pixel_format: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "gestureReactions"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "gestureReactions"))]
     pub gesture_reactions: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "faceFraming"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "faceFraming"))]
     pub face_framing: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "eyeGazeCorrection"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "eyeGazeCorrection"))]
     pub eye_gaze_correction: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "voiceIsolation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "voiceIsolation"))]
     pub voice_isolation: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "humanFaceDetectionMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "humanFaceDetectionMode"))]
     pub human_face_detection_mode: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "backgroundSegmentationMask"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "backgroundSegmentationMask"))]
     pub background_segmentation_mask: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "displaySurface"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "displaySurface"))]
     pub display_surface: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "logicalSurface"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "logicalSurface"))]
     pub logical_surface: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cursor"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cursor"))]
     pub cursor: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "restrictOwnAudio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "restrictOwnAudio"))]
     pub restrict_own_audio: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "suppressLocalAudioPlayback"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "suppressLocalAudioPlayback"))]
     pub suppress_local_audio_playback: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "screenPixelRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "screenPixelRatio"))]
     pub screen_pixel_ratio: Option<f64>,
 }
 
 /// The dictionary `MediaStreamTrackEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct MediaStreamTrackEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "track"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "track"))]
     pub track: MediaStreamTrack,
 }

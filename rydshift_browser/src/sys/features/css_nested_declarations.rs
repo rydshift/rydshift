@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `CSSNestedDeclarations`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSNestedDeclarations`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssNestedDeclarations {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct CssNestedDeclarations {
 
 impl CssNestedDeclarations {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSNestedDeclarations"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSNestedDeclarations"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl CssNestedDeclarations {
 
 /// Proof that the scope has `CSSPropertyRule`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPropertyRule`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssPropertyRule {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct CssPropertyRule {
 
 impl CssPropertyRule {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSPropertyRule"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSPropertyRule"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl CssPropertyRule {
 
 /// Proof that the scope has `CSSPseudoElement`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSPseudoElement`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssPseudoElement {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct CssPseudoElement {
 
 impl CssPseudoElement {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSPseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSPseudoElement"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl CssPseudoElement {
 
 /// Proof that the scope has `SnapEvent`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.SnapEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SnapEvent {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct SnapEvent {
 
 impl SnapEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "SnapEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "SnapEvent"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl SnapEvent {
 
 /// Proof that the scope has `TransitionEvent.animation`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TransitionEvent.animation`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct TransitionEventAnimation {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct TransitionEventAnimation {
 
 impl TransitionEventAnimation {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "TransitionEvent.animation"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "TransitionEvent.animation"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl TransitionEventAnimation {
 
 /// Proof that the scope has `CSSStartingStyleRule`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStartingStyleRule`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssStartingStyleRule {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct CssStartingStyleRule {
 
 impl CssStartingStyleRule {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSStartingStyleRule"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSStartingStyleRule"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl CssStartingStyleRule {
 
 /// Proof that the scope has `CSSStyleValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSStyleValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssStyleValue {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct CssStyleValue {
 
 impl CssStyleValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSStyleValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSStyleValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl CssStyleValue {
 
 /// Proof that the scope has `StylePropertyMapReadOnly`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMapReadOnly`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct StylePropertyMapReadOnly {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct StylePropertyMapReadOnly {
 
 impl StylePropertyMapReadOnly {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "StylePropertyMapReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "StylePropertyMapReadOnly"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl StylePropertyMapReadOnly {
 
 /// Proof that the scope has `StylePropertyMap`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.StylePropertyMap`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct StylePropertyMap {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct StylePropertyMap {
 
 impl StylePropertyMap {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "StylePropertyMap"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "StylePropertyMap"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl StylePropertyMap {
 
 /// Proof that the scope has `CSSUnparsedValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSUnparsedValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssUnparsedValue {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct CssUnparsedValue {
 
 impl CssUnparsedValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSUnparsedValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSUnparsedValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -165,7 +165,7 @@ impl CssUnparsedValue {
 
 /// Proof that the scope has `CSSVariableReferenceValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSVariableReferenceValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssVariableReferenceValue {
     _detected: (),
@@ -173,7 +173,7 @@ pub struct CssVariableReferenceValue {
 
 impl CssVariableReferenceValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSVariableReferenceValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSVariableReferenceValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }

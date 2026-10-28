@@ -6,7 +6,7 @@
 impl SourceBuffer {
     /// `SourceBuffer.appendWindowStart`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.appendWindowStart`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "appendWindowStart", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "appendWindowStart", throws))]
     pub fn set_append_window_start(
         &self,
         feature: crate::features::SourceBufferAppendWindowStart,
@@ -18,7 +18,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.appendWindowEnd`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.appendWindowEnd`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "appendWindowEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "appendWindowEnd"))]
     pub fn append_window_end(&self, feature: crate::features::SourceBufferAppendWindowEnd) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -26,7 +26,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.appendWindowEnd`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.appendWindowEnd`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "appendWindowEnd", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "appendWindowEnd", throws))]
     pub fn set_append_window_end(
         &self,
         feature: crate::features::SourceBufferAppendWindowEnd,
@@ -38,7 +38,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onupdatestart`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.updatestart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onupdatestart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onupdatestart"))]
     pub fn onupdatestart(&self, feature: crate::features::SourceBufferOnupdatestart) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -46,7 +46,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onupdatestart`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.updatestart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onupdatestart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onupdatestart"))]
     pub fn set_onupdatestart(
         &self,
         feature: crate::features::SourceBufferOnupdatestart,
@@ -58,7 +58,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onupdate`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.update_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onupdate"))]
     pub fn onupdate(&self, feature: crate::features::SourceBufferOnupdate) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -66,7 +66,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onupdate`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.update_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onupdate"))]
     pub fn set_onupdate(
         &self,
         feature: crate::features::SourceBufferOnupdate,
@@ -78,7 +78,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onupdateend`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.updateend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onupdateend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onupdateend"))]
     pub fn onupdateend(&self, feature: crate::features::SourceBufferOnupdateend) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -86,7 +86,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onupdateend`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.updateend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onupdateend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onupdateend"))]
     pub fn set_onupdateend(
         &self,
         feature: crate::features::SourceBufferOnupdateend,
@@ -98,7 +98,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onerror`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self, feature: crate::features::SourceBufferOnerror) -> JsValue {
         let _ = feature;
         match self.absent {}

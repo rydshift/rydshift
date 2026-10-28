@@ -6,7 +6,7 @@
 impl XrSession {
     /// `XRSession.environmentBlendMode`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.environmentBlendMode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "environmentBlendMode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "environmentBlendMode"))]
     pub fn environment_blend_mode(
         &self,
         feature: crate::features::XrSessionEnvironmentBlendMode,
@@ -17,7 +17,7 @@ impl XrSession {
 
     /// `XRSession.interactionMode`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.interactionMode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interactionMode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interactionMode"))]
     pub fn interaction_mode(
         &self,
         feature: crate::features::XrSessionInteractionMode,
@@ -30,7 +30,7 @@ impl XrSession {
 impl XrView {
     /// `XRView.isFirstPersonObserver`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRView.isFirstPersonObserver`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "isFirstPersonObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isFirstPersonObserver"))]
     pub fn is_first_person_observer(
         &self,
         feature: crate::features::XrViewIsFirstPersonObserver,
@@ -41,23 +41,23 @@ impl XrView {
 }
 
 /// The enumeration `XREnvironmentBlendMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum XrEnvironmentBlendMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "opaque"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "opaque"))]
     Opaque,
-    #[cfg_attr(rydshift, rydshift::host(value = "alpha-blend"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "alpha-blend"))]
     AlphaBlend,
-    #[cfg_attr(rydshift, rydshift::host(value = "additive"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "additive"))]
     Additive,
 }
 
 /// The enumeration `XRInteractionMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum XrInteractionMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "screen-space"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "screen-space"))]
     ScreenSpace,
-    #[cfg_attr(rydshift, rydshift::host(value = "world-space"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "world-space"))]
     WorldSpace,
 }

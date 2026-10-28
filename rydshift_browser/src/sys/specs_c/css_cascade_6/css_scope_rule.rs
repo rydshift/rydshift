@@ -5,7 +5,7 @@
 
 /// `CSSScopeRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSScopeRule).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSScopeRule`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSScopeRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSScopeRule"))]
 pub struct CssScopeRule {
     pub(in crate::sys) parent: CssGroupingRule,
 }
@@ -13,21 +13,21 @@ pub struct CssScopeRule {
 impl std::ops::Deref for CssScopeRule {
     type Target = CssGroupingRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssGroupingRule {
         &self.parent
     }
 }
 
 impl Clone for CssScopeRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssScopeRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssScopeRule {
 impl Eq for CssScopeRule {}
 
 impl Handle for CssScopeRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssScopeRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSScopeRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSScopeRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for CssScopeRule {
 impl CssScopeRule {
     /// `CSSScopeRule.start`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSScopeRule.start`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "start"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "start"))]
     pub fn start(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `CSSScopeRule.end`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSScopeRule.end`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "end"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "end"))]
     pub fn end(&self) -> Option<String> {
         match self.absent {}
     }

@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// The enumeration `RemotePlaybackState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RemotePlaybackState {
-    #[cfg_attr(rydshift, rydshift::host(value = "connecting"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "connecting"))]
     Connecting,
-    #[cfg_attr(rydshift, rydshift::host(value = "connected"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "connected"))]
     Connected,
-    #[cfg_attr(rydshift, rydshift::host(value = "disconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "disconnected"))]
     Disconnected,
 }

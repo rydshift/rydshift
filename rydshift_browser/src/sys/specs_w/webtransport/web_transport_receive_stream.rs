@@ -5,7 +5,7 @@
 
 /// `WebTransportReceiveStream`: [MDN](https://developer.mozilla.org/docs/Web/API/WebTransportReceiveStream).
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportReceiveStream`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WebTransportReceiveStream"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebTransportReceiveStream"))]
 pub struct WebTransportReceiveStream {
     pub(in crate::sys) parent: ReadableStream,
 }
@@ -13,21 +13,21 @@ pub struct WebTransportReceiveStream {
 impl std::ops::Deref for WebTransportReceiveStream {
     type Target = ReadableStream;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ReadableStream {
         &self.parent
     }
 }
 
 impl Clone for WebTransportReceiveStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebTransportReceiveStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for WebTransportReceiveStream {
 impl Eq for WebTransportReceiveStream {}
 
 impl Handle for WebTransportReceiveStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebTransportReceiveStream {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebTransportReceiveStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebTransportReceiveStream"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for WebTransportReceiveStream {
 impl WebTransportReceiveStream {
     /// `WebTransportReceiveStream.getStats`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportReceiveStream.getStats`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getStats", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getStats", throws, promise))]
     pub fn get_stats(&self) -> Promised<Result<WebTransportReceiveStreamStats, JsError>> {
         match self.absent {}
     }
@@ -61,23 +61,20 @@ impl WebTransportReceiveStream {
 
 /// `WebTransportBidirectionalStream`: [MDN](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportBidirectionalStream`).
-#[cfg_attr(
-    rydshift,
-    rydshift::host(interface = "WebTransportBidirectionalStream")
-)]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebTransportBidirectionalStream"))]
 pub struct WebTransportBidirectionalStream {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebTransportBidirectionalStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebTransportBidirectionalStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -87,7 +84,7 @@ impl PartialEq for WebTransportBidirectionalStream {
 impl Eq for WebTransportBidirectionalStream {}
 
 impl Handle for WebTransportBidirectionalStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -96,7 +93,7 @@ impl Handle for WebTransportBidirectionalStream {
 impl Interface for WebTransportBidirectionalStream {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "WebTransportBidirectionalStream")
+        rydshift::web(instance_of = "WebTransportBidirectionalStream")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -106,14 +103,14 @@ impl Interface for WebTransportBidirectionalStream {
 impl WebTransportBidirectionalStream {
     /// `WebTransportBidirectionalStream.readable`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportBidirectionalStream.readable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable"))]
     pub fn readable(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `WebTransportBidirectionalStream.writable`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportBidirectionalStream.writable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writable"))]
     pub fn writable(&self) -> WritableStream {
         match self.absent {}
     }
@@ -121,7 +118,7 @@ impl WebTransportBidirectionalStream {
 
 /// `WebTransportError`: [MDN](https://developer.mozilla.org/docs/Web/API/WebTransportError).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportError`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WebTransportError"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebTransportError"))]
 pub struct WebTransportError {
     pub(in crate::sys) parent: DomException,
 }
@@ -129,21 +126,21 @@ pub struct WebTransportError {
 impl std::ops::Deref for WebTransportError {
     type Target = DomException;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &DomException {
         &self.parent
     }
 }
 
 impl Clone for WebTransportError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebTransportError {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -153,14 +150,14 @@ impl PartialEq for WebTransportError {
 impl Eq for WebTransportError {}
 
 impl Handle for WebTransportError {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebTransportError {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebTransportError"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebTransportError"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

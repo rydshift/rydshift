@@ -6,42 +6,42 @@
 impl XrProjectionLayer {
     /// `XRProjectionLayer.textureWidth`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer.textureWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "textureWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "textureWidth"))]
     pub fn texture_width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `XRProjectionLayer.textureHeight`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer.textureHeight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "textureHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "textureHeight"))]
     pub fn texture_height(&self) -> u32 {
         match self.absent {}
     }
 
     /// `XRProjectionLayer.textureArrayLength`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer.textureArrayLength`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "textureArrayLength"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "textureArrayLength"))]
     pub fn texture_array_length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `XRProjectionLayer.ignoreDepthValues`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer.ignoreDepthValues`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ignoreDepthValues"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ignoreDepthValues"))]
     pub fn ignore_depth_values(&self) -> bool {
         match self.absent {}
     }
 
     /// `XRProjectionLayer.fixedFoveation`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer.fixedFoveation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fixedFoveation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fixedFoveation"))]
     pub fn fixed_foveation(&self) -> Option<f32> {
         match self.absent {}
     }
 
     /// `XRProjectionLayer.fixedFoveation`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer.fixedFoveation`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fixedFoveation"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fixedFoveation"))]
     pub fn set_fixed_foveation(&self, value: Option<f32>) {
         let _ = value;
         match self.absent {}
@@ -49,14 +49,14 @@ impl XrProjectionLayer {
 
     /// `XRProjectionLayer.deltaPose`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer.deltaPose`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "deltaPose"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "deltaPose"))]
     pub fn delta_pose(&self) -> Option<XrRigidTransform> {
         match self.absent {}
     }
 
     /// `XRProjectionLayer.deltaPose`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRProjectionLayer.deltaPose`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "deltaPose"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "deltaPose"))]
     pub fn set_delta_pose(&self, value: Option<&XrRigidTransform>) {
         let _ = value;
         match self.absent {}
@@ -65,7 +65,7 @@ impl XrProjectionLayer {
 
 /// `XRQuadLayer`: [MDN](https://developer.mozilla.org/docs/Web/API/XRQuadLayer).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRQuadLayer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRQuadLayer"))]
 pub struct XrQuadLayer {
     pub(in crate::sys) parent: XrCompositionLayer,
 }
@@ -73,21 +73,21 @@ pub struct XrQuadLayer {
 impl std::ops::Deref for XrQuadLayer {
     type Target = XrCompositionLayer;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &XrCompositionLayer {
         &self.parent
     }
 }
 
 impl Clone for XrQuadLayer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrQuadLayer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -97,14 +97,14 @@ impl PartialEq for XrQuadLayer {
 impl Eq for XrQuadLayer {}
 
 impl Handle for XrQuadLayer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrQuadLayer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRQuadLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRQuadLayer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -113,14 +113,14 @@ impl Interface for XrQuadLayer {
 impl XrQuadLayer {
     /// `XRQuadLayer.space`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.space`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "space"))]
     pub fn space(&self) -> XrSpace {
         match self.absent {}
     }
 
     /// `XRQuadLayer.space`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.space`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "space"))]
     pub fn set_space(&self, value: &XrSpace) {
         let _ = value;
         match self.absent {}
@@ -128,14 +128,14 @@ impl XrQuadLayer {
 
     /// `XRQuadLayer.transform`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.transform`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "transform"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "transform"))]
     pub fn transform(&self) -> XrRigidTransform {
         match self.absent {}
     }
 
     /// `XRQuadLayer.transform`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.transform`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "transform"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "transform"))]
     pub fn set_transform(&self, value: &XrRigidTransform) {
         let _ = value;
         match self.absent {}
@@ -143,14 +143,14 @@ impl XrQuadLayer {
 
     /// `XRQuadLayer.width`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> f32 {
         match self.absent {}
     }
 
     /// `XRQuadLayer.width`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.width`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: f32) {
         let _ = value;
         match self.absent {}
@@ -158,14 +158,14 @@ impl XrQuadLayer {
 
     /// `XRQuadLayer.height`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.height`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> f32 {
         match self.absent {}
     }
 
     /// `XRQuadLayer.height`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.height`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "height"))]
     pub fn set_height(&self, value: f32) {
         let _ = value;
         match self.absent {}
@@ -173,14 +173,14 @@ impl XrQuadLayer {
 
     /// `XRQuadLayer.onredraw`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.redraw_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onredraw"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onredraw"))]
     pub fn onredraw(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRQuadLayer.onredraw`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRQuadLayer.redraw_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onredraw"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onredraw"))]
     pub fn set_onredraw(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

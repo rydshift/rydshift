@@ -4,15 +4,15 @@
 // again; never edit it.
 
 /// The enumeration `PressureState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PressureState {
-    #[cfg_attr(rydshift, rydshift::host(value = "nominal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "nominal"))]
     Nominal,
-    #[cfg_attr(rydshift, rydshift::host(value = "fair"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "fair"))]
     Fair,
-    #[cfg_attr(rydshift, rydshift::host(value = "serious"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "serious"))]
     Serious,
-    #[cfg_attr(rydshift, rydshift::host(value = "critical"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "critical"))]
     Critical,
 }

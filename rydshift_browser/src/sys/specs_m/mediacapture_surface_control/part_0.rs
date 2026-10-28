@@ -6,7 +6,7 @@
 impl CaptureController {
     /// `CaptureController.getSupportedZoomLevels`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CaptureController.getSupportedZoomLevels`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getSupportedZoomLevels", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSupportedZoomLevels", throws))]
     pub fn get_supported_zoom_levels(
         &self,
         feature: crate::features::CaptureControllerGetSupportedZoomLevels,
@@ -17,7 +17,7 @@ impl CaptureController {
 
     /// `CaptureController.zoomLevel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CaptureController.zoomLevel`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "zoomLevel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "zoomLevel"))]
     pub fn zoom_level(&self, feature: crate::features::CaptureControllerZoomLevel) -> Option<i32> {
         let _ = feature;
         match self.absent {}
@@ -25,10 +25,7 @@ impl CaptureController {
 
     /// `CaptureController.increaseZoomLevel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CaptureController.increaseZoomLevel`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "increaseZoomLevel", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "increaseZoomLevel", throws, promise))]
     pub fn increase_zoom_level(
         &self,
         feature: crate::features::CaptureControllerIncreaseZoomLevel,
@@ -39,10 +36,7 @@ impl CaptureController {
 
     /// `CaptureController.decreaseZoomLevel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CaptureController.decreaseZoomLevel`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "decreaseZoomLevel", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "decreaseZoomLevel", throws, promise))]
     pub fn decrease_zoom_level(
         &self,
         feature: crate::features::CaptureControllerDecreaseZoomLevel,
@@ -53,7 +47,7 @@ impl CaptureController {
 
     /// `CaptureController.resetZoomLevel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CaptureController.resetZoomLevel`).
-    #[cfg_attr(rydshift, rydshift::host(method = "resetZoomLevel", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "resetZoomLevel", throws, promise))]
     pub fn reset_zoom_level(
         &self,
         feature: crate::features::CaptureControllerResetZoomLevel,
@@ -64,7 +58,7 @@ impl CaptureController {
 
     /// `CaptureController.onzoomlevelchange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CaptureController.zoomlevelchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onzoomlevelchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onzoomlevelchange"))]
     pub fn onzoomlevelchange(
         &self,
         feature: crate::features::CaptureControllerOnzoomlevelchange,
@@ -75,7 +69,7 @@ impl CaptureController {
 
     /// `CaptureController.onzoomlevelchange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CaptureController.zoomlevelchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onzoomlevelchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onzoomlevelchange"))]
     pub fn set_onzoomlevelchange(
         &self,
         feature: crate::features::CaptureControllerOnzoomlevelchange,
@@ -87,7 +81,7 @@ impl CaptureController {
 
     /// `CaptureController.forwardWheel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CaptureController.forwardWheel`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forwardWheel", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "forwardWheel", throws, promise))]
     pub fn forward_wheel(
         &self,
         feature: crate::features::CaptureControllerForwardWheel,

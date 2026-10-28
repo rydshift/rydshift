@@ -6,7 +6,7 @@
 impl HtmliFrameElement {
     /// `HTMLIFrameElement.csp`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.csp`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "csp"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "csp"))]
     pub fn csp(&self, feature: crate::features::HtmliFrameElementCsp) -> String {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.csp`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.csp`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "csp"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "csp"))]
     pub fn set_csp(&self, feature: crate::features::HtmliFrameElementCsp, value: &str) {
         let _ = (feature, value);
         match self.absent {}

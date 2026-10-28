@@ -6,7 +6,7 @@
 impl CssStyleSheet {
     /// `CSSStyleSheet.addRule`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.addRule`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addRule", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addRule", throws))]
     pub fn add_rule(
         &self,
         feature: crate::features::CssStyleSheetAddRule,
@@ -17,7 +17,7 @@ impl CssStyleSheet {
 
     /// `CSSStyleSheet.addRule`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.addRule`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addRule", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addRule", throws))]
     pub fn add_rule_with_selector(
         &self,
         feature: crate::features::CssStyleSheetAddRule,
@@ -29,7 +29,7 @@ impl CssStyleSheet {
 
     /// `CSSStyleSheet.addRule`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.addRule`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addRule", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addRule", throws))]
     pub fn add_rule_with_selector_and_style(
         &self,
         feature: crate::features::CssStyleSheetAddRule,
@@ -42,7 +42,7 @@ impl CssStyleSheet {
 
     /// `CSSStyleSheet.addRule`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.addRule`).
-    #[cfg_attr(rydshift, rydshift::host(method = "addRule", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addRule", throws))]
     pub fn add_rule_with_selector_and_style_and_index(
         &self,
         feature: crate::features::CssStyleSheetAddRule,
@@ -56,7 +56,7 @@ impl CssStyleSheet {
 
     /// `CSSStyleSheet.removeRule`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.removeRule`).
-    #[cfg_attr(rydshift, rydshift::host(method = "removeRule"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeRule"))]
     pub fn remove_rule(&self, feature: crate::features::CssStyleSheetRemoveRule) {
         let _ = feature;
         match self.absent {}
@@ -64,7 +64,7 @@ impl CssStyleSheet {
 
     /// `CSSStyleSheet.removeRule`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSStyleSheet.removeRule`).
-    #[cfg_attr(rydshift, rydshift::host(method = "removeRule"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeRule"))]
     pub fn remove_rule_with_index(
         &self,
         feature: crate::features::CssStyleSheetRemoveRule,
@@ -77,20 +77,20 @@ impl CssStyleSheet {
 
 /// `StyleSheetList`: [MDN](https://developer.mozilla.org/docs/Web/API/StyleSheetList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "StyleSheetList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "StyleSheetList"))]
 pub struct StyleSheetList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for StyleSheetList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for StyleSheetList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -100,14 +100,14 @@ impl PartialEq for StyleSheetList {
 impl Eq for StyleSheetList {}
 
 impl Handle for StyleSheetList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for StyleSheetList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StyleSheetList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "StyleSheetList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -116,7 +116,7 @@ impl Interface for StyleSheetList {
 impl StyleSheetList {
     /// `StyleSheetList.item`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, index: u32) -> Option<CssStyleSheet> {
         let _ = index;
         match self.absent {}
@@ -124,7 +124,7 @@ impl StyleSheetList {
 
     /// `StyleSheetList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
@@ -132,20 +132,20 @@ impl StyleSheetList {
 
 /// `CSSRuleList`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSRuleList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSRuleList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSRuleList"))]
 pub struct CssRuleList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CssRuleList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssRuleList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -155,14 +155,14 @@ impl PartialEq for CssRuleList {
 impl Eq for CssRuleList {}
 
 impl Handle for CssRuleList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssRuleList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSRuleList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSRuleList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -171,7 +171,7 @@ impl Interface for CssRuleList {
 impl CssRuleList {
     /// `CSSRuleList.item`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, index: u32) -> Option<CssRule> {
         let _ = index;
         match self.absent {}
@@ -179,7 +179,7 @@ impl CssRuleList {
 
     /// `CSSRuleList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }

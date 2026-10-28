@@ -6,7 +6,7 @@
 impl ElementInternals {
     /// `ElementInternals.ariaColIndexText`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ElementInternals.ariaColIndexText`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaColIndexText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaColIndexText"))]
     pub fn aria_col_index_text(
         &self,
         feature: crate::features::ElementInternalsAriaColIndexText,
@@ -17,7 +17,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaColIndexText`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ElementInternals.ariaColIndexText`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaColIndexText"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaColIndexText"))]
     pub fn set_aria_col_index_text(
         &self,
         feature: crate::features::ElementInternalsAriaColIndexText,
@@ -29,14 +29,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaColSpan`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaColSpan"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaColSpan"))]
     pub fn aria_col_span(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaColSpan`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaColSpan"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaColSpan"))]
     pub fn set_aria_col_span(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -44,7 +44,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaControlsElements`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaControlsElements`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaControlsElements"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaControlsElements"))]
     pub fn aria_controls_elements(
         &self,
         feature: crate::features::ElementInternalsAriaControlsElements,
@@ -55,7 +55,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaControlsElements`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaControlsElements`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaControlsElements"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaControlsElements"))]
     pub fn set_aria_controls_elements(
         &self,
         feature: crate::features::ElementInternalsAriaControlsElements,
@@ -67,14 +67,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaCurrent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaCurrent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaCurrent"))]
     pub fn aria_current(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaCurrent`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaCurrent"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaCurrent"))]
     pub fn set_aria_current(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -82,7 +82,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaDescribedByElements`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaDescribedByElements`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaDescribedByElements"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaDescribedByElements"))]
     pub fn aria_described_by_elements(
         &self,
         feature: crate::features::ElementInternalsAriaDescribedByElements,
@@ -93,7 +93,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaDescribedByElements`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaDescribedByElements`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaDescribedByElements"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaDescribedByElements"))]
     pub fn set_aria_described_by_elements(
         &self,
         feature: crate::features::ElementInternalsAriaDescribedByElements,

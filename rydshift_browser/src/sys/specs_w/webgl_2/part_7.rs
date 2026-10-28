@@ -6,7 +6,7 @@
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.texSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "texSubImage3D", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "texSubImage3D", throws))]
     pub fn tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_array_buffer_view_and_unsigned_long_long(
         &self,
         arguments: WebGl2RenderingContextTexSubImage3DSrcDataSrcOffsetArguments<'_>,
@@ -17,7 +17,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.copyTexSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "copyTexSubImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "copyTexSubImage3D"))]
     pub fn copy_tex_sub_image_3_d(
         &self,
         arguments: WebGl2RenderingContextCopyTexSubImage3DArguments,
@@ -28,7 +28,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage3D"))]
     pub fn compressed_tex_image_3_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lsizei_and_g_lintptr(
         &self,
         arguments: WebGl2RenderingContextCompressedTexImage3DImageSizeOffsetArguments,
@@ -39,7 +39,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage3D"))]
     pub fn compressed_tex_image_3_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view(
         &self,
         arguments: WebGl2RenderingContextCompressedTexImage3DSrcDataArguments<'_>,
@@ -50,7 +50,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage3D"))]
     pub fn compressed_tex_image_3_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view_and_unsigned_long_long(
         &self,
         arguments: WebGl2RenderingContextCompressedTexImage3DSrcDataSrcOffsetArguments<'_>,
@@ -61,7 +61,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexImage3D"))]
     pub fn compressed_tex_image_3_d_with_g_lenum_and_g_lint_and_g_lenum_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_array_buffer_view_and_unsigned_long_long_and_g_luint(
         &self,
         arguments: WebGl2RenderingContextCompressedTexImage3DSrcDataSrcOffsetSrcLengthOverrideArguments<'_>,
@@ -72,7 +72,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage3D"))]
     pub fn compressed_tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lsizei_and_g_lintptr(
         &self,
         arguments: WebGl2RenderingContextCompressedTexSubImage3DImageSizeOffsetArguments,
@@ -83,7 +83,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage3D"))]
     pub fn compressed_tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_array_buffer_view(
         &self,
         arguments: WebGl2RenderingContextCompressedTexSubImage3DSrcDataArguments<'_>,
@@ -94,7 +94,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage3D"))]
     pub fn compressed_tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_array_buffer_view_and_unsigned_long_long(
         &self,
         arguments: WebGl2RenderingContextCompressedTexSubImage3DSrcDataSrcOffsetArguments<'_>,
@@ -105,7 +105,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.compressedTexSubImage3D`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "compressedTexSubImage3D"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "compressedTexSubImage3D"))]
     pub fn compressed_tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_array_buffer_view_and_unsigned_long_long_and_g_luint(
         &self,
         arguments: WebGl2RenderingContextCompressedTexSubImage3DSrcDataSrcOffsetSrcLengthOverrideArguments<'_>,
@@ -118,7 +118,7 @@ impl WebGl2RenderingContext {
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.getFragDataLocation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFragDataLocation"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFragDataLocation"))]
     pub fn get_frag_data_location(&self, program: &WebGlProgram, name: &str) -> i32 {
         let _ = (program, name);
         match self.absent {}
@@ -126,7 +126,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform1ui`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1ui"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform1ui"))]
     pub fn uniform_1_ui(&self, location: Option<&WebGlUniformLocation>, v_0: u32) {
         let _ = (location, v_0);
         match self.absent {}
@@ -134,7 +134,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform2ui`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2ui"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform2ui"))]
     pub fn uniform_2_ui(&self, location: Option<&WebGlUniformLocation>, v_0: u32, v_1: u32) {
         let _ = (location, v_0, v_1);
         match self.absent {}
@@ -142,7 +142,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform3ui`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform3ui"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform3ui"))]
     pub fn uniform_3_ui(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -156,7 +156,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform4ui`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform4ui"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform4ui"))]
     pub fn uniform_4_ui(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -171,7 +171,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform1uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform1uiv"))]
     pub fn uniform_1_uiv(&self, location: Option<&WebGlUniformLocation>, data: Uint32List) {
         let _ = (location, data);
         match self.absent {}
@@ -179,7 +179,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform1uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform1uiv"))]
     pub fn uniform_1_uiv_with_src_offset(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -192,7 +192,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform1uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform1uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform1uiv"))]
     pub fn uniform_1_uiv_with_src_offset_and_src_length(
         &self,
         location: Option<&WebGlUniformLocation>,
@@ -206,7 +206,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform2uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform2uiv"))]
     pub fn uniform_2_uiv(&self, location: Option<&WebGlUniformLocation>, data: Uint32List) {
         let _ = (location, data);
         match self.absent {}
@@ -214,7 +214,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.uniform2uiv`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "uniform2uiv"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "uniform2uiv"))]
     pub fn uniform_2_uiv_with_src_offset(
         &self,
         location: Option<&WebGlUniformLocation>,

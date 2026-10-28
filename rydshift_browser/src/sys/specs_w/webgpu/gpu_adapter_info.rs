@@ -5,20 +5,20 @@
 
 /// `GPUAdapterInfo`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUAdapterInfo).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUAdapterInfo`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUAdapterInfo"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUAdapterInfo"))]
 pub struct GpuAdapterInfo {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuAdapterInfo {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuAdapterInfo {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for GpuAdapterInfo {
 impl Eq for GpuAdapterInfo {}
 
 impl Handle for GpuAdapterInfo {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuAdapterInfo {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUAdapterInfo"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUAdapterInfo"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,35 +44,35 @@ impl Interface for GpuAdapterInfo {
 impl GpuAdapterInfo {
     /// `GPUAdapterInfo.vendor`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUAdapterInfo.vendor`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vendor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vendor"))]
     pub fn vendor(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUAdapterInfo.architecture`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUAdapterInfo.architecture`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "architecture"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "architecture"))]
     pub fn architecture(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUAdapterInfo.device`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUAdapterInfo.device`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "device"))]
     pub fn device(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUAdapterInfo.description`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUAdapterInfo.description`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "description"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "description"))]
     pub fn description(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUAdapterInfo.subgroupMinSize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPUAdapterInfo.subgroupMinSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "subgroupMinSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "subgroupMinSize"))]
     pub fn subgroup_min_size(
         &self,
         feature: crate::features::GpuAdapterInfoSubgroupMinSize,
@@ -83,7 +83,7 @@ impl GpuAdapterInfo {
 
     /// `GPUAdapterInfo.subgroupMaxSize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPUAdapterInfo.subgroupMaxSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "subgroupMaxSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "subgroupMaxSize"))]
     pub fn subgroup_max_size(
         &self,
         feature: crate::features::GpuAdapterInfoSubgroupMaxSize,
@@ -94,7 +94,7 @@ impl GpuAdapterInfo {
 
     /// `GPUAdapterInfo.isFallbackAdapter`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUAdapterInfo.isFallbackAdapter`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "isFallbackAdapter"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isFallbackAdapter"))]
     pub fn is_fallback_adapter(
         &self,
         feature: crate::features::GpuAdapterInfoIsFallbackAdapter,
@@ -106,20 +106,20 @@ impl GpuAdapterInfo {
 
 /// `GPU`: [MDN](https://developer.mozilla.org/docs/Web/API/GPU).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPU`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPU"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPU"))]
 pub struct Gpu {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Gpu {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Gpu {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -129,14 +129,14 @@ impl PartialEq for Gpu {
 impl Eq for Gpu {}
 
 impl Handle for Gpu {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Gpu {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPU"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPU"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -145,14 +145,14 @@ impl Interface for Gpu {
 impl Gpu {
     /// `GPU.requestAdapter`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPU.requestAdapter`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestAdapter", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestAdapter", throws, promise))]
     pub fn request_adapter(&self) -> Promised<Result<Option<GpuAdapter>, JsError>> {
         match self.absent {}
     }
 
     /// `GPU.requestAdapter`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPU.requestAdapter`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestAdapter", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestAdapter", throws, promise))]
     pub fn request_adapter_with_options(
         &self,
         options: &GpuRequestAdapterOptions,
@@ -163,14 +163,14 @@ impl Gpu {
 
     /// `GPU.getPreferredCanvasFormat`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPU.getPreferredCanvasFormat`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getPreferredCanvasFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPreferredCanvasFormat"))]
     pub fn get_preferred_canvas_format(&self) -> GpuTextureFormat {
         match self.absent {}
     }
 
     /// `GPU.wgslLanguageFeatures`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPU.wgslLanguageFeatures`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "wgslLanguageFeatures"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "wgslLanguageFeatures"))]
     pub fn wgsl_language_features(&self) -> WgslLanguageFeatures {
         match self.absent {}
     }

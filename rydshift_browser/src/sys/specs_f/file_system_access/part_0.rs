@@ -6,7 +6,7 @@
 impl FileSystemHandle {
     /// `FileSystemHandle.queryPermission`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FileSystemHandle.queryPermission`).
-    #[cfg_attr(rydshift, rydshift::host(method = "queryPermission", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queryPermission", promise))]
     pub fn query_permission(
         &self,
         feature: crate::features::FileSystemHandleQueryPermission,
@@ -17,7 +17,7 @@ impl FileSystemHandle {
 
     /// `FileSystemHandle.queryPermission`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FileSystemHandle.queryPermission`).
-    #[cfg_attr(rydshift, rydshift::host(method = "queryPermission", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queryPermission", promise))]
     pub fn query_permission_with_descriptor(
         &self,
         feature: crate::features::FileSystemHandleQueryPermission,
@@ -29,10 +29,7 @@ impl FileSystemHandle {
 
     /// `FileSystemHandle.requestPermission`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FileSystemHandle.requestPermission`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestPermission", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestPermission", throws, promise))]
     pub fn request_permission(
         &self,
         feature: crate::features::FileSystemHandleRequestPermission,
@@ -43,10 +40,7 @@ impl FileSystemHandle {
 
     /// `FileSystemHandle.requestPermission`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FileSystemHandle.requestPermission`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestPermission", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestPermission", throws, promise))]
     pub fn request_permission_with_descriptor(
         &self,
         feature: crate::features::FileSystemHandleRequestPermission,
@@ -60,7 +54,7 @@ impl FileSystemHandle {
 impl DataTransferItem {
     /// `DataTransferItem.getAsFileSystemHandle`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.DataTransferItem.getAsFileSystemHandle`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAsFileSystemHandle", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAsFileSystemHandle", promise))]
     pub fn get_as_file_system_handle(
         &self,
         feature: crate::features::DataTransferItemGetAsFileSystemHandle,
@@ -75,7 +69,7 @@ impl Window {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.showOpenFilePicker`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "showOpenFilePicker", throws, promise)
+        rydshift::web(method = "showOpenFilePicker", throws, promise)
     )]
     pub fn show_open_file_picker(
         &self,
@@ -89,7 +83,7 @@ impl Window {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.showOpenFilePicker`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "showOpenFilePicker", throws, promise)
+        rydshift::web(method = "showOpenFilePicker", throws, promise)
     )]
     pub fn show_open_file_picker_with_options(
         &self,
@@ -104,7 +98,7 @@ impl Window {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.showSaveFilePicker`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "showSaveFilePicker", throws, promise)
+        rydshift::web(method = "showSaveFilePicker", throws, promise)
     )]
     pub fn show_save_file_picker(
         &self,
@@ -118,7 +112,7 @@ impl Window {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.showSaveFilePicker`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "showSaveFilePicker", throws, promise)
+        rydshift::web(method = "showSaveFilePicker", throws, promise)
     )]
     pub fn show_save_file_picker_with_options(
         &self,
@@ -133,7 +127,7 @@ impl Window {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.showDirectoryPicker`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "showDirectoryPicker", throws, promise)
+        rydshift::web(method = "showDirectoryPicker", throws, promise)
     )]
     pub fn show_directory_picker(
         &self,
@@ -147,7 +141,7 @@ impl Window {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.showDirectoryPicker`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "showDirectoryPicker", throws, promise)
+        rydshift::web(method = "showDirectoryPicker", throws, promise)
     )]
     pub fn show_directory_picker_with_options(
         &self,
@@ -160,53 +154,53 @@ impl Window {
 }
 
 /// The dictionary `FileSystemHandlePermissionDescriptor`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FileSystemHandlePermissionDescriptor {
-    #[cfg_attr(rydshift, rydshift::host(member = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mode"))]
     pub mode: Option<FileSystemPermissionMode>,
 }
 
 /// The dictionary `OpenFilePickerOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct OpenFilePickerOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "types"))]
     pub types: Option<Vec<FilePickerAcceptType>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "excludeAcceptAllOption"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "excludeAcceptAllOption"))]
     pub exclude_accept_all_option: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "startIn"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "startIn"))]
     pub start_in: Option<StartInDirectory>,
-    #[cfg_attr(rydshift, rydshift::host(member = "multiple"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "multiple"))]
     pub multiple: Option<bool>,
 }
 
 /// The dictionary `SaveFilePickerOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SaveFilePickerOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "types"))]
     pub types: Option<Vec<FilePickerAcceptType>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "excludeAcceptAllOption"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "excludeAcceptAllOption"))]
     pub exclude_accept_all_option: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "startIn"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "startIn"))]
     pub start_in: Option<StartInDirectory>,
-    #[cfg_attr(rydshift, rydshift::host(member = "suggestedName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "suggestedName"))]
     pub suggested_name: Option<Option<String>>,
 }
 
 /// The dictionary `DirectoryPickerOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct DirectoryPickerOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "startIn"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "startIn"))]
     pub start_in: Option<StartInDirectory>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mode"))]
     pub mode: Option<FileSystemPermissionMode>,
 }

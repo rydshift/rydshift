@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `EventCounts`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.EventCounts`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct EventCounts {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct EventCounts {
 
 impl EventCounts {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "EventCounts"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "EventCounts"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl EventCounts {
 
 /// Proof that the scope has `EyeDropper`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.EyeDropper`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct EyeDropper {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct EyeDropper {
 
 impl EyeDropper {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "EyeDropper"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "EyeDropper"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl EyeDropper {
 
 /// Proof that the scope has `IdentityCredential`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityCredential {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct IdentityCredential {
 
 impl IdentityCredential {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "IdentityCredential"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "IdentityCredential"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl IdentityCredential {
 
 /// Proof that the scope has `IdentityCredential.disconnect`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential.disconnect_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityCredentialDisconnect {
     _detected: (),
@@ -63,7 +63,7 @@ impl IdentityCredentialDisconnect {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_static = "IdentityCredential.disconnect")
+        rydshift::web(detect_static = "IdentityCredential.disconnect")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -72,7 +72,7 @@ impl IdentityCredentialDisconnect {
 
 /// Proof that the scope has `IdentityCredential.isAutoSelected`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential.isAutoSelected`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityCredentialIsAutoSelected {
     _detected: (),
@@ -82,7 +82,7 @@ impl IdentityCredentialIsAutoSelected {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "IdentityCredential.isAutoSelected")
+        rydshift::web(detect_member = "IdentityCredential.isAutoSelected")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -91,7 +91,7 @@ impl IdentityCredentialIsAutoSelected {
 
 /// Proof that the scope has `IdentityCredential.configURL`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredential.configURL`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityCredentialConfigUrl {
     _detected: (),
@@ -101,7 +101,7 @@ impl IdentityCredentialConfigUrl {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "IdentityCredential.configURL")
+        rydshift::web(detect_member = "IdentityCredential.configURL")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -110,7 +110,7 @@ impl IdentityCredentialConfigUrl {
 
 /// Proof that the scope has `IdentityCredentialError`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredentialError`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityCredentialError {
     _detected: (),
@@ -118,7 +118,7 @@ pub struct IdentityCredentialError {
 
 impl IdentityCredentialError {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "IdentityCredentialError"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "IdentityCredentialError"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -126,7 +126,7 @@ impl IdentityCredentialError {
 
 /// Proof that the scope has `IdentityCredentialError.error`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityCredentialError.error`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityCredentialErrorError {
     _detected: (),
@@ -136,7 +136,7 @@ impl IdentityCredentialErrorError {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "IdentityCredentialError.error")
+        rydshift::web(detect_member = "IdentityCredentialError.error")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -145,7 +145,7 @@ impl IdentityCredentialErrorError {
 
 /// Proof that the scope has `IdentityProvider`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityProvider`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityProvider {
     _detected: (),
@@ -153,7 +153,7 @@ pub struct IdentityProvider {
 
 impl IdentityProvider {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "IdentityProvider"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "IdentityProvider"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -161,7 +161,7 @@ impl IdentityProvider {
 
 /// Proof that the scope has `IdentityProvider.close`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityProvider.close_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityProviderClose {
     _detected: (),
@@ -169,7 +169,7 @@ pub struct IdentityProviderClose {
 
 impl IdentityProviderClose {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "IdentityProvider.close"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "IdentityProvider.close"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -177,7 +177,7 @@ impl IdentityProviderClose {
 
 /// Proof that the scope has `IdentityProvider.resolve`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.IdentityProvider.resolve_static`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdentityProviderResolve {
     _detected: (),
@@ -185,7 +185,7 @@ pub struct IdentityProviderResolve {
 
 impl IdentityProviderResolve {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_static = "IdentityProvider.resolve"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_static = "IdentityProvider.resolve"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -193,7 +193,7 @@ impl IdentityProviderResolve {
 
 /// Proof that the scope has `HTMLFencedFrameElement`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLFencedFrameElement`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlFencedFrameElement {
     _detected: (),
@@ -201,7 +201,7 @@ pub struct HtmlFencedFrameElement {
 
 impl HtmlFencedFrameElement {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "HTMLFencedFrameElement"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "HTMLFencedFrameElement"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

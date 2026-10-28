@@ -36,7 +36,7 @@ resolver = "3"
 [workspace.lints.rust]
 unsafe_code = "forbid"
 # rydshift compiles every crate it analyses with `--cfg rydshift`, under which a crate's host
-# bindings are attributes (`#[cfg_attr(rydshift, rydshift::host(..))]`).
+# bindings are attributes (`#[cfg_attr(rydshift, rydshift::web(..))]`).
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }
 
 [workspace.lints.clippy]

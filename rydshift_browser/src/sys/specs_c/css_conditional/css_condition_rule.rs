@@ -5,7 +5,7 @@
 
 /// `CSSConditionRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSConditionRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSConditionRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSConditionRule"))]
 pub struct CssConditionRule {
     pub(in crate::sys) parent: CssGroupingRule,
 }
@@ -13,21 +13,21 @@ pub struct CssConditionRule {
 impl std::ops::Deref for CssConditionRule {
     type Target = CssGroupingRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssGroupingRule {
         &self.parent
     }
 }
 
 impl Clone for CssConditionRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssConditionRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssConditionRule {
 impl Eq for CssConditionRule {}
 
 impl Handle for CssConditionRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssConditionRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSConditionRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSConditionRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for CssConditionRule {
 impl CssConditionRule {
     /// `CSSConditionRule.conditionText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "conditionText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "conditionText"))]
     pub fn condition_text(&self) -> String {
         match self.absent {}
     }
@@ -61,7 +61,7 @@ impl CssConditionRule {
 
 /// `CSSMediaRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSMediaRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSMediaRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSMediaRule"))]
 pub struct CssMediaRule {
     pub(in crate::sys) parent: CssConditionRule,
 }
@@ -69,21 +69,21 @@ pub struct CssMediaRule {
 impl std::ops::Deref for CssMediaRule {
     type Target = CssConditionRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssConditionRule {
         &self.parent
     }
 }
 
 impl Clone for CssMediaRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssMediaRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -93,14 +93,14 @@ impl PartialEq for CssMediaRule {
 impl Eq for CssMediaRule {}
 
 impl Handle for CssMediaRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssMediaRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSMediaRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSMediaRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -109,7 +109,7 @@ impl Interface for CssMediaRule {
 impl CssMediaRule {
     /// `CSSMediaRule.media`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "media"))]
     pub fn media(&self) -> MediaList {
         match self.absent {}
     }
@@ -117,7 +117,7 @@ impl CssMediaRule {
 
 /// `CSSSupportsRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSSupportsRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSSupportsRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSSupportsRule"))]
 pub struct CssSupportsRule {
     pub(in crate::sys) parent: CssConditionRule,
 }
@@ -125,21 +125,21 @@ pub struct CssSupportsRule {
 impl std::ops::Deref for CssSupportsRule {
     type Target = CssConditionRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssConditionRule {
         &self.parent
     }
 }
 
 impl Clone for CssSupportsRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssSupportsRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -149,14 +149,14 @@ impl PartialEq for CssSupportsRule {
 impl Eq for CssSupportsRule {}
 
 impl Handle for CssSupportsRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssSupportsRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSSupportsRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSSupportsRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

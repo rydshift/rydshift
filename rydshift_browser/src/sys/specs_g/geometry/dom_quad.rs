@@ -5,20 +5,20 @@
 
 /// `DOMQuad`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMQuad"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DOMQuad"))]
 pub struct DomQuad {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DomQuad {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DomQuad {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for DomQuad {
 impl Eq for DomQuad {}
 
 impl Handle for DomQuad {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DomQuad {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMQuad"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMQuad"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for DomQuad {
 impl DomQuad {
     /// `new DOMQuad(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMQuad"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMQuad"))]
     pub fn new(scope: &Global) -> DomQuad {
         match scope.absent {}
     }
 
     /// `new DOMQuad(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMQuad"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMQuad"))]
     pub fn new_with_p_1(scope: &Global, p_1: &DomPointInit) -> DomQuad {
         let _ = p_1;
         match scope.absent {}
@@ -59,7 +59,7 @@ impl DomQuad {
 
     /// `new DOMQuad(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMQuad"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMQuad"))]
     pub fn new_with_p_1_and_p_2(scope: &Global, p_1: &DomPointInit, p_2: &DomPointInit) -> DomQuad {
         let _ = (p_1, p_2);
         match scope.absent {}
@@ -67,7 +67,7 @@ impl DomQuad {
 
     /// `new DOMQuad(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMQuad"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMQuad"))]
     pub fn new_with_p_1_and_p_2_and_p_3(
         scope: &Global,
         p_1: &DomPointInit,
@@ -80,7 +80,7 @@ impl DomQuad {
 
     /// `new DOMQuad(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DOMQuad"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DOMQuad"))]
     pub fn new_with_p_1_and_p_2_and_p_3_and_p_4(
         scope: &Global,
         p_1: &DomPointInit,
@@ -94,14 +94,14 @@ impl DomQuad {
 
     /// `DOMQuad.fromRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMQuad.fromRect"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMQuad.fromRect"))]
     pub fn from_rect(scope: &Global) -> DomQuad {
         match scope.absent {}
     }
 
     /// `DOMQuad.fromRect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMQuad.fromRect"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMQuad.fromRect"))]
     pub fn from_rect_with_other(scope: &Global, other: &DomRectInit) -> DomQuad {
         let _ = other;
         match scope.absent {}
@@ -109,14 +109,14 @@ impl DomQuad {
 
     /// `DOMQuad.fromQuad`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMQuad.fromQuad"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMQuad.fromQuad"))]
     pub fn from_quad(scope: &Global) -> DomQuad {
         match scope.absent {}
     }
 
     /// `DOMQuad.fromQuad`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "DOMQuad.fromQuad"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "DOMQuad.fromQuad"))]
     pub fn from_quad_with_other(scope: &Global, other: &DomQuadInit) -> DomQuad {
         let _ = other;
         match scope.absent {}
@@ -124,7 +124,7 @@ impl DomQuad {
 
     /// `DOMQuad.p1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "p1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "p1"))]
     pub fn p_1(&self) -> DomPoint {
         match self.absent {}
     }
@@ -133,35 +133,35 @@ impl DomQuad {
 impl DomQuad {
     /// `DOMQuad.p2`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "p2"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "p2"))]
     pub fn p_2(&self) -> DomPoint {
         match self.absent {}
     }
 
     /// `DOMQuad.p3`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "p3"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "p3"))]
     pub fn p_3(&self) -> DomPoint {
         match self.absent {}
     }
 
     /// `DOMQuad.p4`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "p4"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "p4"))]
     pub fn p_4(&self) -> DomPoint {
         match self.absent {}
     }
 
     /// `DOMQuad.getBounds`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getBounds"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getBounds"))]
     pub fn get_bounds(&self) -> DomRect {
         match self.absent {}
     }
 
     /// `DOMQuad.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -169,20 +169,20 @@ impl DomQuad {
 
 /// `DOMMatrixReadOnly`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMMatrixReadOnly"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DOMMatrixReadOnly"))]
 pub struct DomMatrixReadOnly {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DomMatrixReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DomMatrixReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -192,14 +192,14 @@ impl PartialEq for DomMatrixReadOnly {
 impl Eq for DomMatrixReadOnly {}
 
 impl Handle for DomMatrixReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DomMatrixReadOnly {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMMatrixReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMMatrixReadOnly"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

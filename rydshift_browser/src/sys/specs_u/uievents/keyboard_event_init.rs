@@ -4,85 +4,85 @@
 // again; never edit it.
 
 /// The dictionary `KeyboardEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct KeyboardEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "view"))]
     pub view: Option<Option<Window>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "which"))]
     pub which: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ctrlKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ctrlKey"))]
     pub ctrl_key: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "shiftKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shiftKey"))]
     pub shift_key: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "altKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "altKey"))]
     pub alt_key: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "metaKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "metaKey"))]
     pub meta_key: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierAltGraph"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierAltGraph"))]
     pub modifier_alt_graph: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierCapsLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierCapsLock"))]
     pub modifier_caps_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierFn"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierFn"))]
     pub modifier_fn: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierFnLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierFnLock"))]
     pub modifier_fn_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierHyper"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierHyper"))]
     pub modifier_hyper: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierNumLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierNumLock"))]
     pub modifier_num_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierScrollLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierScrollLock"))]
     pub modifier_scroll_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierSuper"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierSuper"))]
     pub modifier_super: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierSymbol"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierSymbol"))]
     pub modifier_symbol: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "modifierSymbolLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "modifierSymbolLock"))]
     pub modifier_symbol_lock: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "key"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "key"))]
     pub key: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "code"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "code"))]
     pub code: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "location"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "location"))]
     pub location: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "repeat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "repeat"))]
     pub repeat: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isComposing"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isComposing"))]
     pub is_composing: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "charCode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "charCode"))]
     pub char_code: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "keyCode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "keyCode"))]
     pub key_code: Option<u32>,
 }
 
 /// The dictionary `CompositionEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CompositionEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "view"))]
     pub view: Option<Option<Window>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "detail"))]
     pub detail: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sourceCapabilities"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sourceCapabilities"))]
     pub source_capabilities: Option<Option<InputDeviceCapabilities>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "which"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "which"))]
     pub which: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: Option<String>,
 }

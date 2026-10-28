@@ -5,7 +5,7 @@
 
 /// `SVGTextPathElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGTextPathElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGTextPathElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGTextPathElement"))]
 pub struct SvgTextPathElement {
     pub(in crate::sys) parent: SvgTextContentElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgTextPathElement {
 impl std::ops::Deref for SvgTextPathElement {
     type Target = SvgTextContentElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgTextContentElement {
         &self.parent
     }
 }
 
 impl Clone for SvgTextPathElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgTextPathElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SvgTextPathElement {
 impl Eq for SvgTextPathElement {}
 
 impl Handle for SvgTextPathElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgTextPathElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGTextPathElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGTextPathElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,28 +53,28 @@ impl Interface for SvgTextPathElement {
 impl SvgTextPathElement {
     /// `SVGTextPathElement.startOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "startOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "startOffset"))]
     pub fn start_offset(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGTextPathElement.method`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "method"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "method"))]
     pub fn method(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGTextPathElement.spacing`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "spacing"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "spacing"))]
     pub fn spacing(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGTextPathElement.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -102,7 +102,7 @@ impl SvgTextPathElement {
 
 /// `SVGImageElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGImageElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGImageElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGImageElement"))]
 pub struct SvgImageElement {
     pub(in crate::sys) parent: SvgGraphicsElement,
 }
@@ -110,21 +110,21 @@ pub struct SvgImageElement {
 impl std::ops::Deref for SvgImageElement {
     type Target = SvgGraphicsElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgGraphicsElement {
         &self.parent
     }
 }
 
 impl Clone for SvgImageElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgImageElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -134,14 +134,14 @@ impl PartialEq for SvgImageElement {
 impl Eq for SvgImageElement {}
 
 impl Handle for SvgImageElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgImageElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGImageElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGImageElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -150,49 +150,49 @@ impl Interface for SvgImageElement {
 impl SvgImageElement {
     /// `SVGImageElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGImageElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGImageElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGImageElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGImageElement.preserveAspectRatio`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "preserveAspectRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "preserveAspectRatio"))]
     pub fn preserve_aspect_ratio(&self) -> SvgAnimatedPreserveAspectRatio {
         match self.absent {}
     }
 
     /// `SVGImageElement.crossOrigin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crossOrigin"))]
     pub fn cross_origin(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `SVGImageElement.crossOrigin`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "crossOrigin"))]
     pub fn set_cross_origin(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -200,7 +200,7 @@ impl SvgImageElement {
 
     /// `SVGImageElement.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> SvgAnimatedString {
         match self.absent {}
     }

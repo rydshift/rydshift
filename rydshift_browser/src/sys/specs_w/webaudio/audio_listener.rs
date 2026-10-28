@@ -5,20 +5,20 @@
 
 /// `AudioListener`: [MDN](https://developer.mozilla.org/docs/Web/API/AudioListener).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AudioListener"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AudioListener"))]
 pub struct AudioListener {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AudioListener {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AudioListener {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for AudioListener {
 impl Eq for AudioListener {}
 
 impl Handle for AudioListener {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AudioListener {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioListener"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioListener"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for AudioListener {
 impl AudioListener {
     /// `AudioListener.positionX`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.positionX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "positionX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "positionX"))]
     pub fn position_x(&self, feature: crate::features::AudioListenerPositionX) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -52,7 +52,7 @@ impl AudioListener {
 
     /// `AudioListener.positionY`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.positionY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "positionY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "positionY"))]
     pub fn position_y(&self, feature: crate::features::AudioListenerPositionY) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -60,7 +60,7 @@ impl AudioListener {
 
     /// `AudioListener.positionZ`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.positionZ`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "positionZ"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "positionZ"))]
     pub fn position_z(&self, feature: crate::features::AudioListenerPositionZ) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -68,7 +68,7 @@ impl AudioListener {
 
     /// `AudioListener.forwardX`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.forwardX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "forwardX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "forwardX"))]
     pub fn forward_x(&self, feature: crate::features::AudioListenerForwardX) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -76,7 +76,7 @@ impl AudioListener {
 
     /// `AudioListener.forwardY`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.forwardY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "forwardY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "forwardY"))]
     pub fn forward_y(&self, feature: crate::features::AudioListenerForwardY) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -84,7 +84,7 @@ impl AudioListener {
 
     /// `AudioListener.forwardZ`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.forwardZ`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "forwardZ"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "forwardZ"))]
     pub fn forward_z(&self, feature: crate::features::AudioListenerForwardZ) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -92,7 +92,7 @@ impl AudioListener {
 
     /// `AudioListener.upX`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.upX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "upX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "upX"))]
     pub fn up_x(&self, feature: crate::features::AudioListenerUpX) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -100,7 +100,7 @@ impl AudioListener {
 
     /// `AudioListener.upY`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.upY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "upY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "upY"))]
     pub fn up_y(&self, feature: crate::features::AudioListenerUpY) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -108,7 +108,7 @@ impl AudioListener {
 
     /// `AudioListener.upZ`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.AudioListener.upZ`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "upZ"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "upZ"))]
     pub fn up_z(&self, feature: crate::features::AudioListenerUpZ) -> AudioParam {
         let _ = feature;
         match self.absent {}
@@ -116,7 +116,7 @@ impl AudioListener {
 
     /// `AudioListener.setPosition`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioListener.setPosition`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setPosition"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPosition"))]
     pub fn set_position(&self, x: f32, y: f32, z: f32) {
         let _ = (x, y, z);
         match self.absent {}
@@ -126,7 +126,7 @@ impl AudioListener {
 impl AudioListener {
     /// `AudioListener.setOrientation`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.AudioListener.setOrientation`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setOrientation"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setOrientation"))]
     pub fn set_orientation(&self, x: f32, y: f32, z: f32, x_up: f32, y_up: f32, z_up: f32) {
         let _ = (x, y, z, x_up, y_up, z_up);
         match self.absent {}

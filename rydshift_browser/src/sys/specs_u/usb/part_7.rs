@@ -6,10 +6,7 @@
 impl UsbAlternateInterface {
     /// `new USBAlternateInterface(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBAlternateInterface.USBAlternateInterface`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(constructor = "USBAlternateInterface", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "USBAlternateInterface", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::UsbAlternateInterface,
@@ -22,42 +19,42 @@ impl UsbAlternateInterface {
 
     /// `USBAlternateInterface.alternateSetting`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBAlternateInterface.alternateSetting`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "alternateSetting"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "alternateSetting"))]
     pub fn alternate_setting(&self) -> u8 {
         match self.absent {}
     }
 
     /// `USBAlternateInterface.interfaceClass`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBAlternateInterface.interfaceClass`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interfaceClass"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interfaceClass"))]
     pub fn interface_class(&self) -> u8 {
         match self.absent {}
     }
 
     /// `USBAlternateInterface.interfaceSubclass`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBAlternateInterface.interfaceSubclass`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interfaceSubclass"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interfaceSubclass"))]
     pub fn interface_subclass(&self) -> u8 {
         match self.absent {}
     }
 
     /// `USBAlternateInterface.interfaceProtocol`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBAlternateInterface.interfaceProtocol`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interfaceProtocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interfaceProtocol"))]
     pub fn interface_protocol(&self) -> u8 {
         match self.absent {}
     }
 
     /// `USBAlternateInterface.interfaceName`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBAlternateInterface.interfaceName`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "interfaceName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "interfaceName"))]
     pub fn interface_name(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `USBAlternateInterface.endpoints`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBAlternateInterface.endpoints`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "endpoints"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "endpoints"))]
     pub fn endpoints(&self) -> Vec<UsbEndpoint> {
         match self.absent {}
     }
@@ -65,20 +62,20 @@ impl UsbAlternateInterface {
 
 /// `USBEndpoint`: [MDN](https://developer.mozilla.org/docs/Web/API/USBEndpoint).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USBEndpoint`).
-#[cfg_attr(rydshift, rydshift::host(interface = "USBEndpoint"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "USBEndpoint"))]
 pub struct UsbEndpoint {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UsbEndpoint {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UsbEndpoint {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -88,14 +85,14 @@ impl PartialEq for UsbEndpoint {
 impl Eq for UsbEndpoint {}
 
 impl Handle for UsbEndpoint {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UsbEndpoint {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "USBEndpoint"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "USBEndpoint"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -104,7 +101,7 @@ impl Interface for UsbEndpoint {
 impl UsbEndpoint {
     /// `new USBEndpoint(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBEndpoint.USBEndpoint`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "USBEndpoint", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "USBEndpoint", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::UsbEndpoint,
@@ -118,40 +115,40 @@ impl UsbEndpoint {
 
     /// `USBEndpoint.endpointNumber`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBEndpoint.endpointNumber`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "endpointNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "endpointNumber"))]
     pub fn endpoint_number(&self) -> u8 {
         match self.absent {}
     }
 
     /// `USBEndpoint.direction`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBEndpoint.direction`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "direction"))]
     pub fn direction(&self) -> UsbDirection {
         match self.absent {}
     }
 
     /// `USBEndpoint.type`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBEndpoint.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> UsbEndpointType {
         match self.absent {}
     }
 
     /// `USBEndpoint.packetSize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBEndpoint.packetSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "packetSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "packetSize"))]
     pub fn packet_size(&self) -> u32 {
         match self.absent {}
     }
 }
 
 /// The dictionary `USBDeviceRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct UsbDeviceRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "filters"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "filters"))]
     pub filters: Vec<UsbDeviceFilter>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exclusionFilters"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exclusionFilters"))]
     pub exclusion_filters: Option<
         crate::Detected<
             crate::features::UsbDeviceRequestOptionsExclusionFilters,
@@ -161,27 +158,27 @@ pub struct UsbDeviceRequestOptions {
 }
 
 /// The dictionary `USBConnectionEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct UsbConnectionEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "device"))]
     pub device: UsbDevice,
 }
 
 /// The enumeration `USBTransferStatus`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum UsbTransferStatus {
-    #[cfg_attr(rydshift, rydshift::host(value = "ok"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ok"))]
     Ok,
-    #[cfg_attr(rydshift, rydshift::host(value = "stall"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "stall"))]
     Stall,
-    #[cfg_attr(rydshift, rydshift::host(value = "babble"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "babble"))]
     Babble,
 }

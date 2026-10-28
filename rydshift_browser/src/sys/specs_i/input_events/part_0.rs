@@ -6,14 +6,14 @@
 impl InputEvent {
     /// `InputEvent.dataTransfer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dataTransfer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dataTransfer"))]
     pub fn data_transfer(&self) -> Option<DataTransfer> {
         match self.absent {}
     }
 
     /// `InputEvent.getTargetRanges`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTargetRanges"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTargetRanges"))]
     pub fn get_target_ranges(&self) -> Vec<StaticRange> {
         match self.absent {}
     }

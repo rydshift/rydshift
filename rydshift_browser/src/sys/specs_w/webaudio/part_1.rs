@@ -6,7 +6,7 @@
 impl BaseAudioContext {
     /// `BaseAudioContext.createDelay`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createDelay", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createDelay", throws))]
     pub fn create_delay_with_max_delay_time(
         &self,
         max_delay_time: f64,
@@ -17,21 +17,21 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createDynamicsCompressor`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createDynamicsCompressor", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createDynamicsCompressor", throws))]
     pub fn create_dynamics_compressor(&self) -> Result<DynamicsCompressorNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createGain`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createGain", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createGain", throws))]
     pub fn create_gain(&self) -> Result<GainNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createIIRFilter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createIIRFilter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createIIRFilter", throws))]
     pub fn create_iir_filter(
         &self,
         feedforward: &[f64],
@@ -43,21 +43,21 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createOscillator`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createOscillator", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createOscillator", throws))]
     pub fn create_oscillator(&self) -> Result<OscillatorNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createPanner`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createPanner", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createPanner", throws))]
     pub fn create_panner(&self) -> Result<PannerNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createPeriodicWave`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createPeriodicWave", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createPeriodicWave", throws))]
     pub fn create_periodic_wave(
         &self,
         real: &[f32],
@@ -69,7 +69,7 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createPeriodicWave`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createPeriodicWave", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createPeriodicWave", throws))]
     pub fn create_periodic_wave_with_constraints(
         &self,
         real: &[f32],
@@ -82,14 +82,14 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createScriptProcessor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.BaseAudioContext.createScriptProcessor`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createScriptProcessor", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createScriptProcessor", throws))]
     pub fn create_script_processor(&self) -> Result<ScriptProcessorNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createScriptProcessor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.BaseAudioContext.createScriptProcessor`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createScriptProcessor", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createScriptProcessor", throws))]
     pub fn create_script_processor_with_buffer_size(
         &self,
         buffer_size: u32,
@@ -102,7 +102,7 @@ impl BaseAudioContext {
 impl BaseAudioContext {
     /// `BaseAudioContext.createScriptProcessor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.BaseAudioContext.createScriptProcessor`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createScriptProcessor", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createScriptProcessor", throws))]
     pub fn create_script_processor_with_buffer_size_and_number_of_input_channels(
         &self,
         buffer_size: u32,
@@ -114,7 +114,7 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createScriptProcessor`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.BaseAudioContext.createScriptProcessor`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createScriptProcessor", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createScriptProcessor", throws))]
     pub fn create_script_processor_with_buffer_size_and_number_of_input_channels_and_number_of_output_channels(
         &self,
         buffer_size: u32,
@@ -131,21 +131,21 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.createStereoPanner`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createStereoPanner", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createStereoPanner", throws))]
     pub fn create_stereo_panner(&self) -> Result<StereoPannerNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.createWaveShaper`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createWaveShaper", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createWaveShaper", throws))]
     pub fn create_wave_shaper(&self) -> Result<WaveShaperNode, JsError> {
         match self.absent {}
     }
 
     /// `BaseAudioContext.decodeAudioData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "decodeAudioData", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decodeAudioData", throws, promise))]
     pub fn decode_audio_data(
         &self,
         audio_data: &JsValue,
@@ -156,7 +156,7 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.decodeAudioData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "decodeAudioData", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decodeAudioData", throws, promise))]
     pub fn decode_audio_data_with_success_callback(
         &self,
         audio_data: &JsValue,
@@ -168,7 +168,7 @@ impl BaseAudioContext {
 
     /// `BaseAudioContext.decodeAudioData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "decodeAudioData", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decodeAudioData", throws, promise))]
     pub fn decode_audio_data_with_success_callback_and_error_callback(
         &self,
         audio_data: &JsValue,

@@ -6,7 +6,7 @@
 impl SourceBuffer {
     /// `SourceBuffer.onerror`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(
         &self,
         feature: crate::features::SourceBufferOnerror,
@@ -18,7 +18,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onabort`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.abort_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onabort"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onabort"))]
     pub fn onabort(&self, feature: crate::features::SourceBufferOnabort) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -26,7 +26,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.onabort`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.abort_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onabort"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onabort"))]
     pub fn set_onabort(
         &self,
         feature: crate::features::SourceBufferOnabort,
@@ -38,7 +38,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.appendBuffer`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.appendBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "appendBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "appendBuffer"))]
     pub fn append_buffer(&self, feature: crate::features::SourceBufferAppendBuffer, data: &[u8]) {
         let _ = (feature, data);
         match self.absent {}
@@ -46,14 +46,14 @@ impl SourceBuffer {
 
     /// `SourceBuffer.abort`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.abort`).
-    #[cfg_attr(rydshift, rydshift::host(method = "abort", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort", throws))]
     pub fn abort(&self) -> Result<(), SourceBufferAbortError> {
         match self.absent {}
     }
 
     /// `SourceBuffer.changeType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.changeType`).
-    #[cfg_attr(rydshift, rydshift::host(method = "changeType", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "changeType", throws))]
     pub fn change_type(
         &self,
         feature: crate::features::SourceBufferChangeType,
@@ -65,7 +65,7 @@ impl SourceBuffer {
 
     /// `SourceBuffer.remove`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBuffer.remove`).
-    #[cfg_attr(rydshift, rydshift::host(method = "remove", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "remove", throws))]
     pub fn remove(
         &self,
         feature: crate::features::SourceBufferRemove,
@@ -79,7 +79,7 @@ impl SourceBuffer {
 
 /// `SourceBufferList`: [MDN](https://developer.mozilla.org/docs/Web/API/SourceBufferList).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SourceBufferList`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SourceBufferList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SourceBufferList"))]
 pub struct SourceBufferList {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -87,21 +87,21 @@ pub struct SourceBufferList {
 impl std::ops::Deref for SourceBufferList {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for SourceBufferList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SourceBufferList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -111,14 +111,14 @@ impl PartialEq for SourceBufferList {
 impl Eq for SourceBufferList {}
 
 impl Handle for SourceBufferList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SourceBufferList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SourceBufferList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SourceBufferList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

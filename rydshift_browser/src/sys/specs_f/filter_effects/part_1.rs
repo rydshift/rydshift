@@ -58,7 +58,7 @@ impl SvgfeBlendElement {
 
 /// `SVGFEColorMatrixElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEColorMatrixElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEColorMatrixElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEColorMatrixElement"))]
 pub struct SvgfeColorMatrixElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -66,21 +66,21 @@ pub struct SvgfeColorMatrixElement {
 impl std::ops::Deref for SvgfeColorMatrixElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeColorMatrixElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeColorMatrixElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -90,14 +90,14 @@ impl PartialEq for SvgfeColorMatrixElement {
 impl Eq for SvgfeColorMatrixElement {}
 
 impl Handle for SvgfeColorMatrixElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeColorMatrixElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEColorMatrixElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEColorMatrixElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -106,56 +106,56 @@ impl Interface for SvgfeColorMatrixElement {
 impl SvgfeColorMatrixElement {
     /// `SVGFEColorMatrixElement.in1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in1"))]
     pub fn in_1(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFEColorMatrixElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGFEColorMatrixElement.values`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "values"))]
     pub fn values(&self) -> SvgAnimatedNumberList {
         match self.absent {}
     }
 
     /// `SVGFEColorMatrixElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEColorMatrixElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEColorMatrixElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEColorMatrixElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEColorMatrixElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }

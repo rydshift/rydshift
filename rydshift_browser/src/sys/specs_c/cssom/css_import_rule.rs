@@ -5,7 +5,7 @@
 
 /// `CSSImportRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSImportRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSImportRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSImportRule"))]
 pub struct CssImportRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -13,21 +13,21 @@ pub struct CssImportRule {
 impl std::ops::Deref for CssImportRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssImportRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssImportRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssImportRule {
 impl Eq for CssImportRule {}
 
 impl Handle for CssImportRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssImportRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSImportRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSImportRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,35 +53,35 @@ impl Interface for CssImportRule {
 impl CssImportRule {
     /// `CSSImportRule.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSImportRule.media`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "media"))]
     pub fn media(&self) -> MediaList {
         match self.absent {}
     }
 
     /// `CSSImportRule.styleSheet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "styleSheet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "styleSheet"))]
     pub fn style_sheet(&self) -> Option<CssStyleSheet> {
         match self.absent {}
     }
 
     /// `CSSImportRule.layerName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "layerName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "layerName"))]
     pub fn layer_name(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `CSSImportRule.supportsText`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSImportRule.supportsText`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "supportsText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "supportsText"))]
     pub fn supports_text(
         &self,
         feature: crate::features::CssImportRuleSupportsText,
@@ -93,7 +93,7 @@ impl CssImportRule {
 
 /// `CSSGroupingRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSGroupingRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSGroupingRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSGroupingRule"))]
 pub struct CssGroupingRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -101,21 +101,21 @@ pub struct CssGroupingRule {
 impl std::ops::Deref for CssGroupingRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssGroupingRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssGroupingRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -125,14 +125,14 @@ impl PartialEq for CssGroupingRule {
 impl Eq for CssGroupingRule {}
 
 impl Handle for CssGroupingRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssGroupingRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSGroupingRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSGroupingRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -141,14 +141,14 @@ impl Interface for CssGroupingRule {
 impl CssGroupingRule {
     /// `CSSGroupingRule.cssRules`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cssRules"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cssRules"))]
     pub fn css_rules(&self) -> CssRuleList {
         match self.absent {}
     }
 
     /// `CSSGroupingRule.insertRule`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertRule", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertRule", throws))]
     pub fn insert_rule(&self, rule: &str) -> Result<u32, JsError> {
         let _ = rule;
         match self.absent {}
@@ -156,7 +156,7 @@ impl CssGroupingRule {
 
     /// `CSSGroupingRule.insertRule`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "insertRule", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertRule", throws))]
     pub fn insert_rule_with_index(&self, rule: &str, index: u32) -> Result<u32, JsError> {
         let _ = (rule, index);
         match self.absent {}
@@ -164,7 +164,7 @@ impl CssGroupingRule {
 
     /// `CSSGroupingRule.deleteRule`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteRule", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteRule", throws))]
     pub fn delete_rule(&self, index: u32) -> Result<(), JsError> {
         let _ = index;
         match self.absent {}

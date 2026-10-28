@@ -5,7 +5,7 @@
 
 /// `ToggleEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/ToggleEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ToggleEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ToggleEvent"))]
 pub struct ToggleEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct ToggleEvent {
 impl std::ops::Deref for ToggleEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for ToggleEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ToggleEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for ToggleEvent {
 impl Eq for ToggleEvent {}
 
 impl Handle for ToggleEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ToggleEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ToggleEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ToggleEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for ToggleEvent {
 impl ToggleEvent {
     /// `new ToggleEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ToggleEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ToggleEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<ToggleEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl ToggleEvent {
 
     /// `new ToggleEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ToggleEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ToggleEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -73,21 +73,21 @@ impl ToggleEvent {
 
     /// `ToggleEvent.oldState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oldState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oldState"))]
     pub fn old_state(&self) -> String {
         match self.absent {}
     }
 
     /// `ToggleEvent.newState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "newState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "newState"))]
     pub fn new_state(&self) -> String {
         match self.absent {}
     }
 
     /// `ToggleEvent.source`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ToggleEvent.source`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "source"))]
     pub fn source(&self, feature: crate::features::ToggleEventSource) -> Option<Element> {
         let _ = feature;
         match self.absent {}
@@ -96,7 +96,7 @@ impl ToggleEvent {
 
 /// `CommandEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/CommandEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CommandEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CommandEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CommandEvent"))]
 pub struct CommandEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -104,21 +104,21 @@ pub struct CommandEvent {
 impl std::ops::Deref for CommandEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for CommandEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CommandEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -128,14 +128,14 @@ impl PartialEq for CommandEvent {
 impl Eq for CommandEvent {}
 
 impl Handle for CommandEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CommandEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CommandEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CommandEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -144,7 +144,7 @@ impl Interface for CommandEvent {
 impl CommandEvent {
     /// `new CommandEvent(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CommandEvent.CommandEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CommandEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CommandEvent", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::CommandEvent,
@@ -156,7 +156,7 @@ impl CommandEvent {
 
     /// `new CommandEvent(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CommandEvent.CommandEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CommandEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CommandEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         feature: crate::features::CommandEvent,
@@ -169,14 +169,14 @@ impl CommandEvent {
 
     /// `CommandEvent.source`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CommandEvent.source`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "source"))]
     pub fn source(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `CommandEvent.command`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CommandEvent.command`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "command"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "command"))]
     pub fn command(&self) -> String {
         match self.absent {}
     }

@@ -3,7 +3,7 @@
 //! to learn, stopped before it runs.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::host::{ArgumentProbe, Detection, ProbeValue, ProbedCall};
+use rydshift_ir::host::web::{ArgumentProbe, Detection, ProbeValue, ProbedCall};
 
 use super::super::TsCodegen;
 use super::BrowserFunction;

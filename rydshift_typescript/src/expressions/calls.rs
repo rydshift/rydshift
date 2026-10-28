@@ -7,6 +7,7 @@ use rydshift_ir::call::{
 };
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
+use rydshift_ir::host::HostCall;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -99,7 +100,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => called,
                 }
             }
-            CallItem::Host(host) => self.host_call(host, &call.proofs, &arguments, output, span),
+            CallItem::Host(host) => match host.as_ref() {
+                HostCall::Web(web) => self.host_call(web, &call.proofs, &arguments, output, span),
+            },
             CallItem::Std(item) => {
                 let called = self.std_call(
                     StdCall {

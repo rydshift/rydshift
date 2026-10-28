@@ -5,20 +5,20 @@
 
 /// `MediaKeySystemAccess`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaKeySystemAccess).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaKeySystemAccess"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaKeySystemAccess"))]
 pub struct MediaKeySystemAccess {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MediaKeySystemAccess {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaKeySystemAccess {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for MediaKeySystemAccess {
 impl Eq for MediaKeySystemAccess {}
 
 impl Handle for MediaKeySystemAccess {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaKeySystemAccess {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaKeySystemAccess"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaKeySystemAccess"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,21 +44,21 @@ impl Interface for MediaKeySystemAccess {
 impl MediaKeySystemAccess {
     /// `MediaKeySystemAccess.keySystem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "keySystem"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "keySystem"))]
     pub fn key_system(&self) -> String {
         match self.absent {}
     }
 
     /// `MediaKeySystemAccess.getConfiguration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getConfiguration"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getConfiguration"))]
     pub fn get_configuration(&self) -> MediaKeySystemConfiguration {
         match self.absent {}
     }
 
     /// `MediaKeySystemAccess.createMediaKeys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createMediaKeys", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createMediaKeys", throws, promise))]
     pub fn create_media_keys(&self) -> Promised<Result<MediaKeys, JsError>> {
         match self.absent {}
     }
@@ -66,20 +66,20 @@ impl MediaKeySystemAccess {
 
 /// `MediaKeys`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaKeys).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaKeys"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaKeys"))]
 pub struct MediaKeys {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MediaKeys {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaKeys {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -89,14 +89,14 @@ impl PartialEq for MediaKeys {
 impl Eq for MediaKeys {}
 
 impl Handle for MediaKeys {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaKeys {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaKeys"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaKeys"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -105,14 +105,14 @@ impl Interface for MediaKeys {
 impl MediaKeys {
     /// `MediaKeys.createSession`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createSession", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createSession", throws))]
     pub fn create_session(&self) -> Result<MediaKeySession, JsError> {
         match self.absent {}
     }
 
     /// `MediaKeys.createSession`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createSession", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createSession", throws))]
     pub fn create_session_with_session_type(
         &self,
         session_type: MediaKeySessionType,
@@ -125,7 +125,7 @@ impl MediaKeys {
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MediaKeys.getStatusForPolicy`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getStatusForPolicy", throws, promise)
+        rydshift::web(method = "getStatusForPolicy", throws, promise)
     )]
     pub fn get_status_for_policy(
         &self,
@@ -139,7 +139,7 @@ impl MediaKeys {
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.MediaKeys.getStatusForPolicy`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getStatusForPolicy", throws, promise)
+        rydshift::web(method = "getStatusForPolicy", throws, promise)
     )]
     pub fn get_status_for_policy_with_policy(
         &self,
@@ -154,7 +154,7 @@ impl MediaKeys {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "setServerCertificate", throws, promise)
+        rydshift::web(method = "setServerCertificate", throws, promise)
     )]
     pub fn set_server_certificate(
         &self,
@@ -167,7 +167,7 @@ impl MediaKeys {
 
 /// `MediaKeySession`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaKeySession).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaKeySession"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaKeySession"))]
 pub struct MediaKeySession {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -175,21 +175,21 @@ pub struct MediaKeySession {
 impl std::ops::Deref for MediaKeySession {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for MediaKeySession {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaKeySession {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -199,14 +199,14 @@ impl PartialEq for MediaKeySession {
 impl Eq for MediaKeySession {}
 
 impl Handle for MediaKeySession {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaKeySession {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaKeySession"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaKeySession"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

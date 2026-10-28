@@ -6,7 +6,7 @@
 impl SubtleCrypto {
     /// `SubtleCrypto.encrypt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "encrypt", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "encrypt", throws, promise))]
     pub fn encrypt(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -19,7 +19,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.decrypt`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "decrypt", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decrypt", throws, promise))]
     pub fn decrypt(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -32,7 +32,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.sign`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "sign", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "sign", throws, promise))]
     pub fn sign(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -45,7 +45,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.verify`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "verify", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "verify", throws, promise))]
     pub fn verify(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -59,7 +59,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.digest`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "digest", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "digest", throws, promise))]
     pub fn digest(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -71,7 +71,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.generateKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "generateKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "generateKey", throws, promise))]
     pub fn generate_key(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -84,7 +84,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.deriveKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deriveKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deriveKey", throws, promise))]
     pub fn derive_key(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -105,7 +105,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.deriveBits`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deriveBits", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deriveBits", throws, promise))]
     pub fn derive_bits(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -117,7 +117,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.deriveBits`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deriveBits", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deriveBits", throws, promise))]
     pub fn derive_bits_with_length(
         &self,
         algorithm: AlgorithmIdentifier,
@@ -130,7 +130,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.importKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "importKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "importKey", throws, promise))]
     pub fn import_key(
         &self,
         format: KeyFormat,
@@ -147,7 +147,7 @@ impl SubtleCrypto {
 impl SubtleCrypto {
     /// `SubtleCrypto.exportKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "exportKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "exportKey", throws, promise))]
     pub fn export_key(
         &self,
         format: KeyFormat,
@@ -159,7 +159,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.wrapKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "wrapKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "wrapKey", throws, promise))]
     pub fn wrap_key(
         &self,
         format: KeyFormat,
@@ -173,7 +173,7 @@ impl SubtleCrypto {
 
     /// `SubtleCrypto.unwrapKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "unwrapKey", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unwrapKey", throws, promise))]
     pub fn unwrap_key(
         &self,
         arguments: SubtleCryptoUnwrapKeyArguments<'_>,
@@ -186,30 +186,30 @@ impl SubtleCrypto {
 impl Global {
     /// `Global.crypto`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crypto", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crypto", throws))]
     pub fn crypto(&self) -> Result<Crypto, JsError> {
         match self.absent {}
     }
 }
 
 /// The enumeration `KeyType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum KeyType {
-    #[cfg_attr(rydshift, rydshift::host(value = "public"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "public"))]
     Public,
-    #[cfg_attr(rydshift, rydshift::host(value = "private"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "private"))]
     Private,
-    #[cfg_attr(rydshift, rydshift::host(value = "secret"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "secret"))]
     Secret,
 }
 
 /// The dictionary `CryptoKeyPair`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CryptoKeyPair {
-    #[cfg_attr(rydshift, rydshift::host(member = "publicKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "publicKey"))]
     pub public_key: Option<CryptoKey>,
-    #[cfg_attr(rydshift, rydshift::host(member = "privateKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "privateKey"))]
     pub private_key: Option<CryptoKey>,
 }

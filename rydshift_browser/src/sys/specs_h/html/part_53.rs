@@ -6,21 +6,21 @@
 impl HtmlMediaElement {
     /// `HTMLMediaElement.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "error"))]
     pub fn error(&self) -> Option<MediaError> {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.src`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "src"))]
     pub fn src(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.src`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "src"))]
     pub fn set_src(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -28,7 +28,7 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.srcObject`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.srcObject`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "srcObject"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "srcObject"))]
     pub fn src_object(
         &self,
         feature: crate::features::HtmlMediaElementSrcObject,
@@ -39,7 +39,7 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.srcObject`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.srcObject`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "srcObject", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "srcObject", throws))]
     pub fn set_src_object(
         &self,
         feature: crate::features::HtmlMediaElementSrcObject,
@@ -51,21 +51,21 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.currentSrc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentSrc"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentSrc"))]
     pub fn current_src(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.crossOrigin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crossOrigin"))]
     pub fn cross_origin(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.crossOrigin`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "crossOrigin"))]
     pub fn set_cross_origin(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -73,14 +73,14 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.networkState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "networkState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "networkState"))]
     pub fn network_state(&self) -> u16 {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.preload`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "preload"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "preload"))]
     pub fn preload(&self) -> String {
         match self.absent {}
     }
@@ -89,7 +89,7 @@ impl HtmlMediaElement {
 impl HtmlMediaElement {
     /// `HTMLMediaElement.preload`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "preload"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "preload"))]
     pub fn set_preload(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -97,21 +97,21 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.buffered`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "buffered"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "buffered"))]
     pub fn buffered(&self) -> TimeRanges {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.load`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "load", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "load", throws))]
     pub fn load(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.canPlayType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "canPlayType"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "canPlayType"))]
     pub fn can_play_type(&self, type_: &str) -> CanPlayTypeResult {
         let _ = type_;
         match self.absent {}
@@ -119,28 +119,28 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.readyState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readyState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readyState"))]
     pub fn ready_state(&self) -> u16 {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.seeking`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "seeking"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "seeking"))]
     pub fn seeking(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.currentTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentTime"))]
     pub fn current_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `HTMLMediaElement.currentTime`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "currentTime"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "currentTime"))]
     pub fn set_current_time(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -148,7 +148,7 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.fastSeek`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.fastSeek`).
-    #[cfg_attr(rydshift, rydshift::host(method = "fastSeek", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "fastSeek", throws))]
     pub fn fast_seek(
         &self,
         feature: crate::features::HtmlMediaElementFastSeek,
@@ -160,7 +160,7 @@ impl HtmlMediaElement {
 
     /// `HTMLMediaElement.duration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "duration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "duration"))]
     pub fn duration(&self) -> f64 {
         match self.absent {}
     }

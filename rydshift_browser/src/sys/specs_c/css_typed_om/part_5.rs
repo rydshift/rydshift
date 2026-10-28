@@ -6,7 +6,7 @@
 impl CssMathSum {
     /// `new CSSMathSum(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSMathSum.CSSMathSum`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMathSum", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMathSum", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssMathSum,
@@ -18,7 +18,7 @@ impl CssMathSum {
 
     /// `CSSMathSum.values`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathSum.values`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "values"))]
     pub fn values(&self) -> CssNumericArray {
         match self.absent {}
     }
@@ -26,7 +26,7 @@ impl CssMathSum {
 
 /// `CSSMathProduct`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSMathProduct).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathProduct`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSMathProduct"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSMathProduct"))]
 pub struct CssMathProduct {
     pub(in crate::sys) parent: CssMathValue,
 }
@@ -34,21 +34,21 @@ pub struct CssMathProduct {
 impl std::ops::Deref for CssMathProduct {
     type Target = CssMathValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssMathValue {
         &self.parent
     }
 }
 
 impl Clone for CssMathProduct {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssMathProduct {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -58,14 +58,14 @@ impl PartialEq for CssMathProduct {
 impl Eq for CssMathProduct {}
 
 impl Handle for CssMathProduct {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssMathProduct {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSMathProduct"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSMathProduct"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -74,7 +74,7 @@ impl Interface for CssMathProduct {
 impl CssMathProduct {
     /// `new CSSMathProduct(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CSSMathProduct.CSSMathProduct`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMathProduct"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMathProduct"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssMathProduct,
@@ -86,7 +86,7 @@ impl CssMathProduct {
 
     /// `CSSMathProduct.values`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathProduct.values`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "values"))]
     pub fn values(&self) -> CssNumericArray {
         match self.absent {}
     }
@@ -94,7 +94,7 @@ impl CssMathProduct {
 
 /// `CSSMathNegate`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSMathNegate).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathNegate`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSMathNegate"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSMathNegate"))]
 pub struct CssMathNegate {
     pub(in crate::sys) parent: CssMathValue,
 }
@@ -102,21 +102,21 @@ pub struct CssMathNegate {
 impl std::ops::Deref for CssMathNegate {
     type Target = CssMathValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssMathValue {
         &self.parent
     }
 }
 
 impl Clone for CssMathNegate {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssMathNegate {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -126,14 +126,14 @@ impl PartialEq for CssMathNegate {
 impl Eq for CssMathNegate {}
 
 impl Handle for CssMathNegate {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssMathNegate {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSMathNegate"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSMathNegate"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -142,7 +142,7 @@ impl Interface for CssMathNegate {
 impl CssMathNegate {
     /// `new CSSMathNegate(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathNegate.CSSMathNegate`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMathNegate"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMathNegate"))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssMathNegate,
@@ -154,7 +154,7 @@ impl CssMathNegate {
 
     /// `CSSMathNegate.value`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathNegate.value`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> CssNumericValue {
         match self.absent {}
     }

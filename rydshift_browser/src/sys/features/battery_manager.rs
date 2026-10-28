@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `BatteryManager`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BatteryManager`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BatteryManager {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct BatteryManager {
 
 impl BatteryManager {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "BatteryManager"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "BatteryManager"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl BatteryManager {
 
 /// Proof that the scope has `BatteryManager.chargingTime`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BatteryManager.chargingTime`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BatteryManagerChargingTime {
     _detected: (),
@@ -29,10 +29,7 @@ pub struct BatteryManagerChargingTime {
 
 impl BatteryManagerChargingTime {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "BatteryManager.chargingTime")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "BatteryManager.chargingTime"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -40,7 +37,7 @@ impl BatteryManagerChargingTime {
 
 /// Proof that the scope has `BatteryManager.dischargingTime`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BatteryManager.dischargingTime`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BatteryManagerDischargingTime {
     _detected: (),
@@ -50,7 +47,7 @@ impl BatteryManagerDischargingTime {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "BatteryManager.dischargingTime")
+        rydshift::web(detect_member = "BatteryManager.dischargingTime")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -59,7 +56,7 @@ impl BatteryManagerDischargingTime {
 
 /// Proof that the scope has `Bluetooth`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Bluetooth`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Bluetooth {
     _detected: (),
@@ -67,7 +64,7 @@ pub struct Bluetooth {
 
 impl Bluetooth {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Bluetooth"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "Bluetooth"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -75,7 +72,7 @@ impl Bluetooth {
 
 /// Proof that the scope has `Bluetooth.getAvailability`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Bluetooth.getAvailability`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BluetoothGetAvailability {
     _detected: (),
@@ -83,7 +80,7 @@ pub struct BluetoothGetAvailability {
 
 impl BluetoothGetAvailability {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Bluetooth.getAvailability"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Bluetooth.getAvailability"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -91,7 +88,7 @@ impl BluetoothGetAvailability {
 
 /// Proof that the scope has `BluetoothDevice`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothDevice`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BluetoothDevice {
     _detected: (),
@@ -99,7 +96,7 @@ pub struct BluetoothDevice {
 
 impl BluetoothDevice {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "BluetoothDevice"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "BluetoothDevice"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -107,7 +104,7 @@ impl BluetoothDevice {
 
 /// Proof that the scope has `BluetoothRemoteGATTServer`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTServer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BluetoothRemoteGattServer {
     _detected: (),
@@ -115,7 +112,7 @@ pub struct BluetoothRemoteGattServer {
 
 impl BluetoothRemoteGattServer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "BluetoothRemoteGATTServer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "BluetoothRemoteGATTServer"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -123,7 +120,7 @@ impl BluetoothRemoteGattServer {
 
 /// Proof that the scope has `BluetoothRemoteGATTService`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTService`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BluetoothRemoteGattService {
     _detected: (),
@@ -131,7 +128,7 @@ pub struct BluetoothRemoteGattService {
 
 impl BluetoothRemoteGattService {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "BluetoothRemoteGATTService"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "BluetoothRemoteGATTService"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -139,7 +136,7 @@ impl BluetoothRemoteGattService {
 
 /// Proof that the scope has `BluetoothRemoteGATTCharacteristic`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BluetoothRemoteGattCharacteristic {
     _detected: (),
@@ -149,7 +146,7 @@ impl BluetoothRemoteGattCharacteristic {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "BluetoothRemoteGATTCharacteristic")
+        rydshift::web(detect_global = "BluetoothRemoteGATTCharacteristic")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -158,7 +155,7 @@ impl BluetoothRemoteGattCharacteristic {
 
 /// Proof that the scope has `BluetoothRemoteGATTCharacteristic.getDescriptor`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.getDescriptor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BluetoothRemoteGattCharacteristicGetDescriptor {
     _detected: (),
@@ -168,7 +165,7 @@ impl BluetoothRemoteGattCharacteristicGetDescriptor {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "BluetoothRemoteGATTCharacteristic.getDescriptor")
+        rydshift::web(detect_member = "BluetoothRemoteGATTCharacteristic.getDescriptor")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -177,7 +174,7 @@ impl BluetoothRemoteGattCharacteristicGetDescriptor {
 
 /// Proof that the scope has `BluetoothRemoteGATTCharacteristic.getDescriptors`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.getDescriptors`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct BluetoothRemoteGattCharacteristicGetDescriptors {
     _detected: (),
@@ -187,7 +184,7 @@ impl BluetoothRemoteGattCharacteristicGetDescriptors {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "BluetoothRemoteGATTCharacteristic.getDescriptors")
+        rydshift::web(detect_member = "BluetoothRemoteGATTCharacteristic.getDescriptors")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}

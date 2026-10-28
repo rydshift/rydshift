@@ -6,7 +6,7 @@
 impl HtmlVideoElement {
     /// `HTMLVideoElement.getVideoPlaybackQuality`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getVideoPlaybackQuality"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getVideoPlaybackQuality"))]
     pub fn get_video_playback_quality(&self) -> VideoPlaybackQuality {
         match self.absent {}
     }
@@ -14,20 +14,20 @@ impl HtmlVideoElement {
 
 /// `VideoPlaybackQuality`: [MDN](https://developer.mozilla.org/docs/Web/API/VideoPlaybackQuality).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "VideoPlaybackQuality"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "VideoPlaybackQuality"))]
 pub struct VideoPlaybackQuality {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for VideoPlaybackQuality {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for VideoPlaybackQuality {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for VideoPlaybackQuality {
 impl Eq for VideoPlaybackQuality {}
 
 impl Handle for VideoPlaybackQuality {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for VideoPlaybackQuality {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoPlaybackQuality"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoPlaybackQuality"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,28 +53,28 @@ impl Interface for VideoPlaybackQuality {
 impl VideoPlaybackQuality {
     /// `VideoPlaybackQuality.creationTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "creationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "creationTime"))]
     pub fn creation_time(&self) -> f64 {
         match self.absent {}
     }
 
     /// `VideoPlaybackQuality.droppedVideoFrames`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "droppedVideoFrames"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "droppedVideoFrames"))]
     pub fn dropped_video_frames(&self) -> u32 {
         match self.absent {}
     }
 
     /// `VideoPlaybackQuality.totalVideoFrames`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "totalVideoFrames"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "totalVideoFrames"))]
     pub fn total_video_frames(&self) -> u32 {
         match self.absent {}
     }
 
     /// `VideoPlaybackQuality.corruptedVideoFrames`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.VideoPlaybackQuality.corruptedVideoFrames`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "corruptedVideoFrames"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "corruptedVideoFrames"))]
     pub fn corrupted_video_frames(
         &self,
         feature: crate::features::VideoPlaybackQualityCorruptedVideoFrames,

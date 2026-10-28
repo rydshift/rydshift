@@ -5,7 +5,7 @@
 
 /// `HIDInputReportEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/HIDInputReportEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDInputReportEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HIDInputReportEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HIDInputReportEvent"))]
 pub struct HidInputReportEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct HidInputReportEvent {
 impl std::ops::Deref for HidInputReportEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for HidInputReportEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HidInputReportEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HidInputReportEvent {
 impl Eq for HidInputReportEvent {}
 
 impl Handle for HidInputReportEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HidInputReportEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HIDInputReportEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HIDInputReportEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for HidInputReportEvent {
 impl HidInputReportEvent {
     /// `HIDInputReportEvent.device`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDInputReportEvent.device`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "device"))]
     pub fn device(&self) -> HidDevice {
         match self.absent {}
     }
 
     /// `HIDInputReportEvent.reportId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDInputReportEvent.reportId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "reportId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "reportId"))]
     pub fn report_id(&self) -> u8 {
         match self.absent {}
     }
 
     /// `HIDInputReportEvent.data`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDInputReportEvent.data`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> Vec<u8> {
         match self.absent {}
     }
@@ -76,7 +76,7 @@ impl HidInputReportEvent {
 impl Navigator {
     /// `Navigator.hid`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.hid`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hid"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hid"))]
     pub fn hid(&self, feature: crate::features::NavigatorHid) -> Hid {
         let _ = feature;
         match self.absent {}
@@ -86,7 +86,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.hid`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WorkerNavigator.hid`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hid"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hid"))]
     pub fn hid(&self, feature: crate::features::WorkerNavigatorHid) -> Hid {
         let _ = feature;
         match self.absent {}
@@ -94,118 +94,118 @@ impl WorkerNavigator {
 }
 
 /// The dictionary `HIDDeviceRequestOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct HidDeviceRequestOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "filters"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "filters"))]
     pub filters: Vec<HidDeviceFilter>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exclusionFilters"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exclusionFilters"))]
     pub exclusion_filters: Option<Vec<HidDeviceFilter>>,
 }
 
 /// The dictionary `HIDCollectionInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HidCollectionInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "usagePage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usagePage"))]
     pub usage_page: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usage"))]
     pub usage: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<u8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "inputReports"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "inputReports"))]
     pub input_reports: Option<Vec<HidReportInfo>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "outputReports"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "outputReports"))]
     pub output_reports: Option<Vec<HidReportInfo>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "featureReports"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "featureReports"))]
     pub feature_reports: Option<Vec<HidReportInfo>>,
 }
 
 /// The dictionary `HIDConnectionEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct HidConnectionEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "device"))]
     pub device: HidDevice,
 }
 
 /// The dictionary `HIDReportInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HidReportInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "reportId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "reportId"))]
     pub report_id: Option<u8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "items"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "items"))]
     pub items: Option<Vec<HidReportItem>>,
 }
 
 /// The dictionary `HIDReportItem`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HidReportItem {
-    #[cfg_attr(rydshift, rydshift::host(member = "isAbsolute"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isAbsolute"))]
     pub is_absolute: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isArray"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isArray"))]
     pub is_array: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isBufferedBytes"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isBufferedBytes"))]
     pub is_buffered_bytes: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isConstant"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isConstant"))]
     pub is_constant: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isLinear"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isLinear"))]
     pub is_linear: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isRange"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isRange"))]
     pub is_range: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isVolatile"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isVolatile"))]
     pub is_volatile: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hasNull"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "hasNull"))]
     pub has_null: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hasPreferredState"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "hasPreferredState"))]
     pub has_preferred_state: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "wrap"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "wrap"))]
     pub wrap: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usages"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usages"))]
     pub usages: Option<Vec<u32>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usageMinimum"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usageMinimum"))]
     pub usage_minimum: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usageMaximum"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usageMaximum"))]
     pub usage_maximum: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "reportSize"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "reportSize"))]
     pub report_size: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "reportCount"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "reportCount"))]
     pub report_count: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "unitExponent"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unitExponent"))]
     pub unit_exponent: Option<i8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "unitSystem"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unitSystem"))]
     pub unit_system: Option<HidUnitSystem>,
-    #[cfg_attr(rydshift, rydshift::host(member = "unitFactorLengthExponent"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unitFactorLengthExponent"))]
     pub unit_factor_length_exponent: Option<i8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "unitFactorMassExponent"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unitFactorMassExponent"))]
     pub unit_factor_mass_exponent: Option<i8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "unitFactorTimeExponent"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unitFactorTimeExponent"))]
     pub unit_factor_time_exponent: Option<i8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "unitFactorTemperatureExponent"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unitFactorTemperatureExponent"))]
     pub unit_factor_temperature_exponent: Option<i8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "unitFactorCurrentExponent"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unitFactorCurrentExponent"))]
     pub unit_factor_current_exponent: Option<i8>,
     #[cfg_attr(
         rydshift,
-        rydshift::host(member = "unitFactorLuminousIntensityExponent")
+        rydshift::web(member = "unitFactorLuminousIntensityExponent")
     )]
     pub unit_factor_luminous_intensity_exponent: Option<i8>,
-    #[cfg_attr(rydshift, rydshift::host(member = "logicalMinimum"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "logicalMinimum"))]
     pub logical_minimum: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "logicalMaximum"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "logicalMaximum"))]
     pub logical_maximum: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "physicalMinimum"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "physicalMinimum"))]
     pub physical_minimum: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "physicalMaximum"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "physicalMaximum"))]
     pub physical_maximum: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "strings"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "strings"))]
     pub strings: Option<Vec<String>>,
 }

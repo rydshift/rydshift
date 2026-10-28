@@ -6,6 +6,7 @@
 
 use super::call::TraitId;
 use super::generics::{GenericParamId, TraitRef};
+use super::host::HostType;
 use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
@@ -95,38 +96,8 @@ pub enum Type {
     Adt(SymbolId, Vec<Type>),
     /// A type of the standard library, with its type arguments.
     Std(StdType, Vec<Type>),
-    /// A type the host platform provides: a struct a crate declares with
-    /// `#[rydshift::host(..)]`, whose values are the platform's own. Nothing of the crate
-    /// drops one.
+    /// A type a platform provides.
     Host(HostType),
-}
-
-/// What a host type is on the platform.
-#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
-pub enum HostType {
-    /// An object of an interface, by the platform's name for it: `Element`.
-    Interface(String),
-    /// Any value of the platform.
-    Value,
-    /// A function of the platform, which a callback is.
-    Function,
-    /// A class of the runtime's that stands for the platform, over Rust types: the future of a
-    /// promise over what it settles to, a worker over the messages it is sent and sends.
-    Runtime {
-        class: HostClass,
-        arguments: Vec<Type>,
-    },
-}
-
-/// A class of the runtime's that a host type is.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum HostClass {
-    /// The platform's promise, as a future that settles to its argument.
-    Promise,
-    /// A worker the program spawned, sent its first argument and sending its second.
-    Worker,
-    /// A worker's own side: sent its first argument, sending its second.
-    WorkerScope,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
@@ -239,8 +210,8 @@ impl Type {
                     argument.collect_parameters(found);
                 }
             }
-            Type::Host(HostType::Runtime { arguments, .. }) => {
-                for argument in arguments {
+            Type::Host(host) => {
+                for argument in host.arguments() {
                     argument.collect_parameters(found);
                 }
             }
@@ -250,8 +221,7 @@ impl Type {
             | Type::Char
             | Type::Str
             | Type::Int(_)
-            | Type::Float(_)
-            | Type::Host(_) => {}
+            | Type::Float(_) => {}
         }
     }
 
@@ -267,17 +237,14 @@ impl Type {
                 parts.iter().all(Type::is_one_type)
             }
             Type::TraitObject(object) => object.associated.iter().all(|(_, ty)| ty.is_one_type()),
-            Type::Host(HostType::Runtime { arguments, .. }) => {
-                arguments.iter().all(Type::is_one_type)
-            }
+            Type::Host(host) => host.arguments().iter().all(Type::is_one_type),
             Type::Unit
             | Type::Never
             | Type::Bool
             | Type::Char
             | Type::Str
             | Type::Int(_)
-            | Type::Float(_)
-            | Type::Host(_) => true,
+            | Type::Float(_) => true,
         }
     }
 
@@ -424,9 +391,7 @@ impl Type {
             Type::Adt(_, arguments) | Type::Std(_, arguments) => {
                 arguments.iter().any(Type::contains_trait_object)
             }
-            Type::Host(HostType::Runtime { arguments, .. }) => {
-                arguments.iter().any(Type::contains_trait_object)
-            }
+            Type::Host(host) => host.arguments().iter().any(Type::contains_trait_object),
             Type::Unit
             | Type::Never
             | Type::Bool
@@ -434,8 +399,7 @@ impl Type {
             | Type::Str
             | Type::Int(_)
             | Type::Float(_)
-            | Type::Parameter(_)
-            | Type::Host(_) => false,
+            | Type::Parameter(_) => false,
         }
     }
 }

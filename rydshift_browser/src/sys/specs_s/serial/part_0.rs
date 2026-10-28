@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.serial`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Navigator.serial`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "serial"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "serial"))]
     pub fn serial(&self, feature: crate::features::NavigatorSerial) -> Serial {
         let _ = feature;
         match self.absent {}
@@ -16,7 +16,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.serial`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WorkerNavigator.serial`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "serial"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "serial"))]
     pub fn serial(&self, feature: crate::features::WorkerNavigatorSerial) -> Serial {
         let _ = feature;
         match self.absent {}
@@ -25,7 +25,7 @@ impl WorkerNavigator {
 
 /// `Serial`: [MDN](https://developer.mozilla.org/docs/Web/API/Serial).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Serial`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Serial"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Serial"))]
 pub struct Serial {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -33,21 +33,21 @@ pub struct Serial {
 impl std::ops::Deref for Serial {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for Serial {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Serial {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -57,14 +57,14 @@ impl PartialEq for Serial {
 impl Eq for Serial {}
 
 impl Handle for Serial {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Serial {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Serial"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Serial"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -73,21 +73,21 @@ impl Interface for Serial {
 impl Serial {
     /// `Serial.getPorts`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Serial.getPorts`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getPorts", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPorts", throws, promise))]
     pub fn get_ports(&self) -> Promised<Result<Vec<SerialPort>, JsError>> {
         match self.absent {}
     }
 
     /// `Serial.requestPort`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Serial.requestPort`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestPort", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestPort", throws, promise))]
     pub fn request_port(&self) -> Promised<Result<SerialPort, JsError>> {
         match self.absent {}
     }
 
     /// `Serial.requestPort`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Serial.requestPort`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestPort", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestPort", throws, promise))]
     pub fn request_port_with_options(
         &self,
         options: &SerialPortRequestOptions,
@@ -99,7 +99,7 @@ impl Serial {
 
 /// `SerialPort`: [MDN](https://developer.mozilla.org/docs/Web/API/SerialPort).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.SerialPort`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SerialPort"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SerialPort"))]
 pub struct SerialPort {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -107,21 +107,21 @@ pub struct SerialPort {
 impl std::ops::Deref for SerialPort {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for SerialPort {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SerialPort {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -131,14 +131,14 @@ impl PartialEq for SerialPort {
 impl Eq for SerialPort {}
 
 impl Handle for SerialPort {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SerialPort {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SerialPort"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SerialPort"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

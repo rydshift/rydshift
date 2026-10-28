@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.share`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigator.share`).
-    #[cfg_attr(rydshift, rydshift::host(method = "share", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "share", throws, promise))]
     pub fn share(&self, feature: crate::features::NavigatorShare) -> Promised<Result<(), JsError>> {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Navigator {
 
     /// `Navigator.share`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigator.share`).
-    #[cfg_attr(rydshift, rydshift::host(method = "share", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "share", throws, promise))]
     pub fn share_with_data(
         &self,
         feature: crate::features::NavigatorShare,
@@ -26,7 +26,7 @@ impl Navigator {
 
     /// `Navigator.canShare`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigator.canShare`).
-    #[cfg_attr(rydshift, rydshift::host(method = "canShare"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "canShare"))]
     pub fn can_share(&self, feature: crate::features::NavigatorCanShare) -> bool {
         let _ = feature;
         match self.absent {}
@@ -34,7 +34,7 @@ impl Navigator {
 
     /// `Navigator.canShare`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigator.canShare`).
-    #[cfg_attr(rydshift, rydshift::host(method = "canShare"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "canShare"))]
     pub fn can_share_with_data(
         &self,
         feature: crate::features::NavigatorCanShare,
@@ -46,15 +46,15 @@ impl Navigator {
 }
 
 /// The dictionary `ShareData`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ShareData {
-    #[cfg_attr(rydshift, rydshift::host(member = "files"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "files"))]
     pub files: Option<crate::Detected<crate::features::ShareDataFiles, Vec<File>>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "title"))]
     pub title: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "text"))]
     pub text: Option<crate::Detected<crate::features::ShareDataText, String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "url"))]
     pub url: Option<String>,
 }

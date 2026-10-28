@@ -5,7 +5,7 @@
 
 /// `Animation`: [MDN](https://developer.mozilla.org/docs/Web/API/Animation).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Animation"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Animation"))]
 pub struct Animation {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct Animation {
 impl std::ops::Deref for Animation {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for Animation {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Animation {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for Animation {
 impl Eq for Animation {}
 
 impl Handle for Animation {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Animation {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Animation"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Animation"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for Animation {
 impl Animation {
     /// `new Animation(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Animation", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Animation", throws))]
     pub fn new(scope: &Window) -> Result<Animation, JsError> {
         match scope.absent {}
     }
 
     /// `new Animation(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Animation", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Animation", throws))]
     pub fn new_with_effect(
         scope: &Window,
         effect: Option<&AnimationEffect>,
@@ -71,7 +71,7 @@ impl Animation {
 
     /// `new Animation(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Animation", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Animation", throws))]
     pub fn new_with_effect_and_timeline(
         scope: &Window,
         effect: Option<&AnimationEffect>,
@@ -83,14 +83,14 @@ impl Animation {
 
     /// `Animation.id`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> String {
         match self.absent {}
     }
 
     /// `Animation.id`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "id"))]
     pub fn set_id(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl Animation {
 
     /// `Animation.effect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "effect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "effect"))]
     pub fn effect(&self) -> Option<AnimationEffect> {
         match self.absent {}
     }
 
     /// `Animation.effect`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "effect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "effect"))]
     pub fn set_effect(&self, value: Option<&AnimationEffect>) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl Animation {
 
     /// `Animation.timeline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timeline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timeline"))]
     pub fn timeline(&self) -> Option<AnimationTimeline> {
         match self.absent {}
     }
 
     /// `Animation.timeline`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "timeline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "timeline"))]
     pub fn set_timeline(&self, value: Option<&AnimationTimeline>) {
         let _ = value;
         match self.absent {}
@@ -128,7 +128,7 @@ impl Animation {
 
     /// `Animation.playbackRate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "playbackRate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "playbackRate"))]
     pub fn playback_rate(&self) -> f64 {
         match self.absent {}
     }
@@ -137,7 +137,7 @@ impl Animation {
 impl Animation {
     /// `Animation.playbackRate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "playbackRate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "playbackRate"))]
     pub fn set_playback_rate(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -145,49 +145,49 @@ impl Animation {
 
     /// `Animation.playState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "playState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "playState"))]
     pub fn play_state(&self) -> AnimationPlayState {
         match self.absent {}
     }
 
     /// `Animation.replaceState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "replaceState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "replaceState"))]
     pub fn replace_state(&self) -> AnimationReplaceState {
         match self.absent {}
     }
 
     /// `Animation.pending`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pending"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pending"))]
     pub fn pending(&self) -> bool {
         match self.absent {}
     }
 
     /// `Animation.ready`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ready", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ready", throws, promise))]
     pub fn ready(&self) -> Promised<Result<Animation, JsError>> {
         match self.absent {}
     }
 
     /// `Animation.finished`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "finished", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "finished", throws, promise))]
     pub fn finished(&self) -> Promised<Result<Animation, JsError>> {
         match self.absent {}
     }
 
     /// `Animation.onfinish`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfinish"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfinish"))]
     pub fn onfinish(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Animation.onfinish`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfinish"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfinish"))]
     pub fn set_onfinish(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -195,14 +195,14 @@ impl Animation {
 
     /// `Animation.oncancel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncancel"))]
     pub fn oncancel(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Animation.oncancel`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncancel"))]
     pub fn set_oncancel(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

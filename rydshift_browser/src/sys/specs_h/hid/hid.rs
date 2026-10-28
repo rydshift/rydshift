@@ -5,7 +5,7 @@
 
 /// `HID`: [MDN](https://developer.mozilla.org/docs/Web/API/HID).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HID`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HID"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HID"))]
 pub struct Hid {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct Hid {
 impl std::ops::Deref for Hid {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for Hid {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Hid {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for Hid {
 impl Eq for Hid {}
 
 impl Handle for Hid {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Hid {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HID"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HID"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for Hid {
 impl Hid {
     /// `HID.onconnect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HID.connect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onconnect"))]
     pub fn onconnect(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HID.onconnect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HID.connect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onconnect"))]
     pub fn set_onconnect(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl Hid {
 
     /// `HID.ondisconnect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HID.disconnect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondisconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondisconnect"))]
     pub fn ondisconnect(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HID.ondisconnect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HID.disconnect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondisconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondisconnect"))]
     pub fn set_ondisconnect(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl Hid {
 
     /// `HID.getDevices`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HID.getDevices`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getDevices", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDevices", throws, promise))]
     pub fn get_devices(&self) -> Promised<Result<Vec<HidDevice>, JsError>> {
         match self.absent {}
     }
 
     /// `HID.requestDevice`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HID.requestDevice`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestDevice", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestDevice", throws, promise))]
     pub fn request_device(
         &self,
         options: &HidDeviceRequestOptions,
@@ -102,7 +102,7 @@ impl Hid {
 
 /// `HIDDevice`: [MDN](https://developer.mozilla.org/docs/Web/API/HIDDevice).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HIDDevice"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HIDDevice"))]
 pub struct HidDevice {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -110,21 +110,21 @@ pub struct HidDevice {
 impl std::ops::Deref for HidDevice {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for HidDevice {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HidDevice {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -134,14 +134,14 @@ impl PartialEq for HidDevice {
 impl Eq for HidDevice {}
 
 impl Handle for HidDevice {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HidDevice {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HIDDevice"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HIDDevice"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

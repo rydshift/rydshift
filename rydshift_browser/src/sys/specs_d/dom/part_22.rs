@@ -6,14 +6,14 @@
 impl TreeWalker {
     /// `TreeWalker.previousNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "previousNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "previousNode", throws))]
     pub fn previous_node(&self) -> Result<Option<Node>, TreeWalkerPreviousNodeError> {
         match self.absent {}
     }
 
     /// `TreeWalker.nextNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "nextNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "nextNode", throws))]
     pub fn next_node(&self) -> Result<Option<Node>, TreeWalkerNextNodeError> {
         match self.absent {}
     }
@@ -21,20 +21,20 @@ impl TreeWalker {
 
 /// `DOMTokenList`: [MDN](https://developer.mozilla.org/docs/Web/API/DOMTokenList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DOMTokenList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DOMTokenList"))]
 pub struct DomTokenList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DomTokenList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DomTokenList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -44,14 +44,14 @@ impl PartialEq for DomTokenList {
 impl Eq for DomTokenList {}
 
 impl Handle for DomTokenList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DomTokenList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMTokenList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMTokenList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -60,14 +60,14 @@ impl Interface for DomTokenList {
 impl DomTokenList {
     /// `DOMTokenList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `DOMTokenList.item`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, index: u32) -> Option<String> {
         let _ = index;
         match self.absent {}
@@ -75,7 +75,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.contains`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "contains"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "contains"))]
     pub fn contains(&self, token: &str) -> bool {
         let _ = token;
         match self.absent {}
@@ -83,7 +83,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.add`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add", throws, variadic))]
     pub fn add(&self, tokens: &[&str]) -> Result<(), DomTokenListAddError> {
         let _ = tokens;
         match self.absent {}
@@ -91,7 +91,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.remove`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "remove", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "remove", throws, variadic))]
     pub fn remove(&self, tokens: &[&str]) -> Result<(), DomTokenListRemoveError> {
         let _ = tokens;
         match self.absent {}
@@ -99,7 +99,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.toggle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toggle", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toggle", throws))]
     pub fn toggle(&self, token: &str) -> Result<bool, DomTokenListToggleError> {
         let _ = token;
         match self.absent {}
@@ -107,7 +107,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.toggle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toggle", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toggle", throws))]
     pub fn toggle_with_force(
         &self,
         token: &str,
@@ -119,7 +119,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.replace`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "replace", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "replace", throws))]
     pub fn replace(&self, token: &str, new_token: &str) -> Result<bool, DomTokenListReplaceError> {
         let _ = (token, new_token);
         match self.absent {}
@@ -127,7 +127,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.supports`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "supports", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "supports", throws))]
     pub fn supports(&self, token: &str) -> Result<bool, JsError> {
         let _ = token;
         match self.absent {}
@@ -135,7 +135,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> String {
         match self.absent {}
     }
@@ -144,7 +144,7 @@ impl DomTokenList {
 impl DomTokenList {
     /// `DOMTokenList.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value"))]
     pub fn set_value(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -152,7 +152,7 @@ impl DomTokenList {
 
     /// `DOMTokenList.values`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<String> {
         match self.absent {}
     }
@@ -160,20 +160,20 @@ impl DomTokenList {
 
 /// `XPathResult`: [MDN](https://developer.mozilla.org/docs/Web/API/XPathResult).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "XPathResult"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XPathResult"))]
 pub struct XPathResult {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XPathResult {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XPathResult {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -183,14 +183,14 @@ impl PartialEq for XPathResult {
 impl Eq for XPathResult {}
 
 impl Handle for XPathResult {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XPathResult {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XPathResult"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XPathResult"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

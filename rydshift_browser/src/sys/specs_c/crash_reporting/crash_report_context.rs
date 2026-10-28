@@ -5,20 +5,20 @@
 
 /// `CrashReportContext`: [MDN](https://developer.mozilla.org/docs/Web/API/CrashReportContext).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CrashReportContext`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CrashReportContext"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CrashReportContext"))]
 pub struct CrashReportContext {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CrashReportContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CrashReportContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for CrashReportContext {
 impl Eq for CrashReportContext {}
 
 impl Handle for CrashReportContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CrashReportContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CrashReportContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CrashReportContext"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for CrashReportContext {
 impl CrashReportContext {
     /// `CrashReportContext.initialize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CrashReportContext.initialize`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initialize", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initialize", throws, promise))]
     pub fn initialize(&self, length: u64) -> Promised<Result<(), JsError>> {
         let _ = length;
         match self.absent {}
@@ -52,7 +52,7 @@ impl CrashReportContext {
 
     /// `CrashReportContext.set`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CrashReportContext.set`).
-    #[cfg_attr(rydshift, rydshift::host(method = "set", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "set", throws))]
     pub fn set(&self, key: &str, value: &str) -> Result<(), CrashReportContextSetError> {
         let _ = (key, value);
         match self.absent {}
@@ -60,7 +60,7 @@ impl CrashReportContext {
 
     /// `CrashReportContext.delete`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.CrashReportContext.delete`).
-    #[cfg_attr(rydshift, rydshift::host(method = "delete", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete", throws))]
     pub fn delete(&self, key: &str) -> Result<(), CrashReportContextDeleteError> {
         let _ = key;
         match self.absent {}
@@ -70,7 +70,7 @@ impl CrashReportContext {
 impl Window {
     /// `Window.crashReport`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.crashReport`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "crashReport"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crashReport"))]
     pub fn crash_report(&self, feature: crate::features::WindowCrashReport) -> CrashReportContext {
         let _ = feature;
         match self.absent {}

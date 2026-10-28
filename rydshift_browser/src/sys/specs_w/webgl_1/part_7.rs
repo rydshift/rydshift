@@ -8,7 +8,7 @@ impl WebGlRenderingContext {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getFramebufferAttachmentParameter", throws)
+        rydshift::web(method = "getFramebufferAttachmentParameter", throws)
     )]
     pub fn get_framebuffer_attachment_parameter(
         &self,
@@ -22,7 +22,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getProgramParameter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getProgramParameter"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getProgramParameter"))]
     pub fn get_program_parameter(&self, program: &WebGlProgram, pname: u32) -> JsValue {
         let _ = (program, pname);
         match self.absent {}
@@ -30,7 +30,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getProgramInfoLog`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getProgramInfoLog"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getProgramInfoLog"))]
     pub fn get_program_info_log(&self, program: &WebGlProgram) -> Option<String> {
         let _ = program;
         match self.absent {}
@@ -38,7 +38,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getRenderbufferParameter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getRenderbufferParameter"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getRenderbufferParameter"))]
     pub fn get_renderbuffer_parameter(&self, target: u32, pname: u32) -> JsValue {
         let _ = (target, pname);
         match self.absent {}
@@ -46,7 +46,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getShaderParameter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getShaderParameter"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getShaderParameter"))]
     pub fn get_shader_parameter(&self, shader: &WebGlShader, pname: u32) -> JsValue {
         let _ = (shader, pname);
         match self.absent {}
@@ -54,7 +54,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getShaderPrecisionFormat`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getShaderPrecisionFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getShaderPrecisionFormat"))]
     pub fn get_shader_precision_format(
         &self,
         shadertype: u32,
@@ -66,7 +66,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getShaderInfoLog`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getShaderInfoLog"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getShaderInfoLog"))]
     pub fn get_shader_info_log(&self, shader: &WebGlShader) -> Option<String> {
         let _ = shader;
         match self.absent {}
@@ -74,7 +74,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getShaderSource`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getShaderSource"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getShaderSource"))]
     pub fn get_shader_source(&self, shader: &WebGlShader) -> Option<String> {
         let _ = shader;
         match self.absent {}
@@ -82,7 +82,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getTexParameter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTexParameter"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTexParameter"))]
     pub fn get_tex_parameter(&self, target: u32, pname: u32) -> JsValue {
         let _ = (target, pname);
         match self.absent {}
@@ -90,7 +90,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getUniform`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getUniform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getUniform"))]
     pub fn get_uniform(&self, program: &WebGlProgram, location: &WebGlUniformLocation) -> JsValue {
         let _ = (program, location);
         match self.absent {}
@@ -100,7 +100,7 @@ impl WebGlRenderingContext {
 impl WebGlRenderingContext {
     /// `WebGLRenderingContext.getUniformLocation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getUniformLocation"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getUniformLocation"))]
     pub fn get_uniform_location(
         &self,
         program: &WebGlProgram,
@@ -112,7 +112,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getVertexAttrib`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getVertexAttrib", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getVertexAttrib", throws))]
     pub fn get_vertex_attrib(&self, index: u32, pname: u32) -> Result<JsValue, JsError> {
         let _ = (index, pname);
         match self.absent {}
@@ -120,7 +120,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.getVertexAttribOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getVertexAttribOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getVertexAttribOffset"))]
     pub fn get_vertex_attrib_offset(&self, index: u32, pname: u32) -> i64 {
         let _ = (index, pname);
         match self.absent {}
@@ -128,7 +128,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.hint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "hint"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hint"))]
     pub fn hint(&self, target: u32, mode: u32) {
         let _ = (target, mode);
         match self.absent {}
@@ -136,7 +136,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.isBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isBuffer"))]
     pub fn is_buffer(&self, buffer: Option<&WebGlBuffer>) -> bool {
         let _ = buffer;
         match self.absent {}
@@ -144,7 +144,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.isEnabled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isEnabled"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isEnabled"))]
     pub fn is_enabled(&self, cap: u32) -> bool {
         let _ = cap;
         match self.absent {}
@@ -152,7 +152,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.isFramebuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isFramebuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isFramebuffer"))]
     pub fn is_framebuffer(&self, framebuffer: Option<&WebGlFramebuffer>) -> bool {
         let _ = framebuffer;
         match self.absent {}
@@ -160,7 +160,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.isProgram`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isProgram"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isProgram"))]
     pub fn is_program(&self, program: Option<&WebGlProgram>) -> bool {
         let _ = program;
         match self.absent {}
@@ -168,7 +168,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.isRenderbuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isRenderbuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isRenderbuffer"))]
     pub fn is_renderbuffer(&self, renderbuffer: Option<&WebGlRenderbuffer>) -> bool {
         let _ = renderbuffer;
         match self.absent {}
@@ -176,7 +176,7 @@ impl WebGlRenderingContext {
 
     /// `WebGLRenderingContext.isShader`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isShader"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isShader"))]
     pub fn is_shader(&self, shader: Option<&WebGlShader>) -> bool {
         let _ = shader;
         match self.absent {}

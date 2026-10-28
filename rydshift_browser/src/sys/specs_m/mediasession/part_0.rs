@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.mediaSession`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mediaSession"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mediaSession"))]
     pub fn media_session(&self) -> JsValue {
         match self.absent {}
     }
@@ -14,20 +14,20 @@ impl Navigator {
 
 /// `MediaSession`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaSession).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSession`).
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaSession"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaSession"))]
 pub struct MediaSession {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MediaSession {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaSession {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for MediaSession {
 impl Eq for MediaSession {}
 
 impl Handle for MediaSession {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaSession {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaSession"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaSession"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for MediaSession {
 impl MediaSession {
     /// `MediaSession.metadata`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSession.metadata`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "metadata"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "metadata"))]
     pub fn metadata(&self) -> Option<MediaMetadata> {
         match self.absent {}
     }
 
     /// `MediaSession.metadata`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSession.metadata`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "metadata", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "metadata", throws))]
     pub fn set_metadata(&self, value: Option<&MediaMetadata>) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl MediaSession {
 
     /// `MediaSession.playbackState`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSession.playbackState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "playbackState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "playbackState"))]
     pub fn playback_state(&self) -> MediaSessionPlaybackState {
         match self.absent {}
     }
 
     /// `MediaSession.playbackState`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSession.playbackState`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "playbackState"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "playbackState"))]
     pub fn set_playback_state(&self, value: MediaSessionPlaybackState) {
         let _ = value;
         match self.absent {}
@@ -83,7 +83,7 @@ impl MediaSession {
 
     /// `MediaSession.setActionHandler`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSession.setActionHandler`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setActionHandler"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setActionHandler"))]
     pub fn set_action_handler(&self, action: MediaSessionAction, handler: Option<&JsFunction>) {
         let _ = (action, handler);
         match self.absent {}
@@ -91,7 +91,7 @@ impl MediaSession {
 
     /// `MediaSession.setPositionState`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSession.setPositionState`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setPositionState"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPositionState"))]
     pub fn set_position_state(&self, feature: crate::features::MediaSessionSetPositionState) {
         let _ = feature;
         match self.absent {}
@@ -99,7 +99,7 @@ impl MediaSession {
 
     /// `MediaSession.setPositionState`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSession.setPositionState`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setPositionState"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPositionState"))]
     pub fn set_position_state_with_state(
         &self,
         feature: crate::features::MediaSessionSetPositionState,
@@ -113,7 +113,7 @@ impl MediaSession {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.MediaSession.setMicrophoneActive`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "setMicrophoneActive", throws, promise)
+        rydshift::web(method = "setMicrophoneActive", throws, promise)
     )]
     pub fn set_microphone_active(
         &self,
@@ -126,7 +126,7 @@ impl MediaSession {
 
     /// `MediaSession.setCameraActive`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.MediaSession.setCameraActive`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setCameraActive", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setCameraActive", throws, promise))]
     pub fn set_camera_active(
         &self,
         feature: crate::features::MediaSessionSetCameraActive,
@@ -140,7 +140,7 @@ impl MediaSession {
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.MediaSession.setScreenshareActive`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "setScreenshareActive", throws, promise)
+        rydshift::web(method = "setScreenshareActive", throws, promise)
     )]
     pub fn set_screenshare_active(
         &self,

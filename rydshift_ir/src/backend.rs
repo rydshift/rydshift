@@ -14,6 +14,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::Crate;
+use crate::host::HostPlatform;
 use crate::island::manifest::Manifest;
 use crate::need::Need;
 use crate::symbol::{SpanId, SymbolId};
@@ -72,6 +73,8 @@ pub struct Capabilities {
     /// The needs the language expresses itself.
     pub expresses: BTreeSet<Need>,
     pub islands: IslandSupport,
+    /// The platforms whose bindings its output calls.
+    pub hosts: BTreeSet<HostPlatform>,
     /// The decisions of how its output is written, which the driver reads from every scope
     /// beside its own.
     pub decisions: Vec<Declared>,

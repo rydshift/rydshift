@@ -5,7 +5,7 @@
 
 /// `ClipboardEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/ClipboardEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ClipboardEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ClipboardEvent"))]
 pub struct ClipboardEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct ClipboardEvent {
 impl std::ops::Deref for ClipboardEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for ClipboardEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ClipboardEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for ClipboardEvent {
 impl Eq for ClipboardEvent {}
 
 impl Handle for ClipboardEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ClipboardEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ClipboardEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ClipboardEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for ClipboardEvent {
 impl ClipboardEvent {
     /// `new ClipboardEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ClipboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ClipboardEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<ClipboardEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl ClipboardEvent {
 
     /// `new ClipboardEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ClipboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ClipboardEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -73,7 +73,7 @@ impl ClipboardEvent {
 
     /// `ClipboardEvent.clipboardData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "clipboardData"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "clipboardData"))]
     pub fn clipboard_data(&self) -> Option<DataTransfer> {
         match self.absent {}
     }
@@ -81,7 +81,7 @@ impl ClipboardEvent {
 
 /// `ClipboardChangeEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/ClipboardChangeEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ClipboardChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ClipboardChangeEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ClipboardChangeEvent"))]
 pub struct ClipboardChangeEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -89,21 +89,21 @@ pub struct ClipboardChangeEvent {
 impl std::ops::Deref for ClipboardChangeEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for ClipboardChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ClipboardChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -113,14 +113,14 @@ impl PartialEq for ClipboardChangeEvent {
 impl Eq for ClipboardChangeEvent {}
 
 impl Handle for ClipboardChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ClipboardChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ClipboardChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ClipboardChangeEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -129,7 +129,7 @@ impl Interface for ClipboardChangeEvent {
 impl ClipboardChangeEvent {
     /// `new ClipboardChangeEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ClipboardChangeEvent.ClipboardChangeEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ClipboardChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ClipboardChangeEvent"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::ClipboardChangeEvent,
@@ -141,7 +141,7 @@ impl ClipboardChangeEvent {
 
     /// `new ClipboardChangeEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ClipboardChangeEvent.ClipboardChangeEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ClipboardChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ClipboardChangeEvent"))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         feature: crate::features::ClipboardChangeEvent,
@@ -154,14 +154,14 @@ impl ClipboardChangeEvent {
 
     /// `ClipboardChangeEvent.types`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ClipboardChangeEvent.types`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "types"))]
     pub fn types(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `ClipboardChangeEvent.changeId`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ClipboardChangeEvent.changeId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "changeId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "changeId"))]
     pub fn change_id(&self) -> JsValue {
         match self.absent {}
     }
@@ -169,20 +169,20 @@ impl ClipboardChangeEvent {
 
 /// `ClipboardItem`: [MDN](https://developer.mozilla.org/docs/Web/API/ClipboardItem).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ClipboardItem`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ClipboardItem"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ClipboardItem"))]
 pub struct ClipboardItem {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ClipboardItem {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ClipboardItem {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -192,14 +192,14 @@ impl PartialEq for ClipboardItem {
 impl Eq for ClipboardItem {}
 
 impl Handle for ClipboardItem {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ClipboardItem {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ClipboardItem"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ClipboardItem"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

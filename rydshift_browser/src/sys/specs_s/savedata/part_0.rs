@@ -6,7 +6,7 @@
 impl NetworkInformation {
     /// `NetworkInformation.saveData`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NetworkInformation.saveData`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "saveData"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "saveData"))]
     pub fn save_data(&self, feature: crate::features::NetworkInformationSaveData) -> bool {
         let _ = feature;
         match self.absent {}

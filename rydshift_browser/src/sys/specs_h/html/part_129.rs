@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.onclick`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onclick"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onclick"))]
     pub fn set_onclick(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Window {
 
     /// `Window.oncontextmenu`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextmenu"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncontextmenu"))]
     pub fn oncontextmenu(&self, feature: crate::features::WindowOncontextmenu) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -22,7 +22,7 @@ impl Window {
 
     /// `Window.oncontextmenu`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextmenu"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncontextmenu"))]
     pub fn set_oncontextmenu(
         &self,
         feature: crate::features::WindowOncontextmenu,
@@ -34,14 +34,14 @@ impl Window {
 
     /// `Window.oncopy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncopy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncopy"))]
     pub fn oncopy(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.oncopy`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncopy"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncopy"))]
     pub fn set_oncopy(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -49,14 +49,14 @@ impl Window {
 
     /// `Window.oncut`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncut"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncut"))]
     pub fn oncut(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.oncut`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncut"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncut"))]
     pub fn set_oncut(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -64,14 +64,14 @@ impl Window {
 
     /// `Window.ondblclick`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondblclick"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondblclick"))]
     pub fn ondblclick(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ondblclick`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondblclick"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondblclick"))]
     pub fn set_ondblclick(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -79,7 +79,7 @@ impl Window {
 
     /// `Window.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
@@ -88,7 +88,7 @@ impl Window {
 impl Window {
     /// `Window.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -96,14 +96,14 @@ impl Window {
 
     /// `Window.onfocus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfocus"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfocus"))]
     pub fn onfocus(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onfocus`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfocus"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfocus"))]
     pub fn set_onfocus(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -111,14 +111,14 @@ impl Window {
 
     /// `Window.oninput`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oninput"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oninput"))]
     pub fn oninput(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.oninput`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oninput"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oninput"))]
     pub fn set_oninput(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -126,14 +126,14 @@ impl Window {
 
     /// `Window.onkeydown`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onkeydown"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onkeydown"))]
     pub fn onkeydown(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onkeydown`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onkeydown"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onkeydown"))]
     pub fn set_onkeydown(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -141,7 +141,7 @@ impl Window {
 
     /// `Window.onkeypress`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onkeypress"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onkeypress"))]
     pub fn onkeypress(&self, feature: crate::features::WindowOnkeypress) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -149,7 +149,7 @@ impl Window {
 
     /// `Window.onkeypress`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onkeypress"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onkeypress"))]
     pub fn set_onkeypress(
         &self,
         feature: crate::features::WindowOnkeypress,
@@ -161,7 +161,7 @@ impl Window {
 
     /// `Window.onkeyup`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onkeyup"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onkeyup"))]
     pub fn onkeyup(&self) -> JsValue {
         match self.absent {}
     }

@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// What `HtmlOptionsCollectionSetLength` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlOptionsCollectionSetLengthError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -24,11 +24,11 @@ impl From<HtmlOptionsCollectionSetLengthError> for crate::Error {
 }
 
 /// What `HtmlOptionsCollectionAdd` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlOptionsCollectionAddError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -42,15 +42,15 @@ impl From<HtmlOptionsCollectionAddError> for crate::Error {
 }
 
 /// What `HtmlElementSetOuterText` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlElementSetOuterTextError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NoModificationAllowedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NoModificationAllowedError"))]
     NoModificationAllowed(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -66,11 +66,11 @@ impl From<HtmlElementSetOuterTextError> for crate::Error {
 }
 
 /// What `HtmlElementShowPopover` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlElementShowPopoverError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
 }
 
@@ -84,11 +84,11 @@ impl From<HtmlElementShowPopoverError> for crate::Error {
 }
 
 /// What `HtmlElementTogglePopover` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlElementTogglePopoverError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
 }
 
@@ -102,13 +102,13 @@ impl From<HtmlElementTogglePopoverError> for crate::Error {
 }
 
 /// What `HtmlTableSectionElementInsertRow` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlTableSectionElementInsertRowError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -125,13 +125,13 @@ impl From<HtmlTableSectionElementInsertRowError> for crate::Error {
 }
 
 /// What `HtmlTableRowElementInsertCell` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlTableRowElementInsertCellError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -146,11 +146,11 @@ impl From<HtmlTableRowElementInsertCellError> for crate::Error {
 }
 
 /// What `HtmlInputElementSetRangeText` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlInputElementSetRangeTextError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -164,15 +164,15 @@ impl From<HtmlInputElementSetRangeTextError> for crate::Error {
 }
 
 /// What `HtmlInputElementShowPicker` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlInputElementShowPickerError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotAllowedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotAllowedError"))]
     NotAllowed(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
 }
 
@@ -188,13 +188,13 @@ impl From<HtmlInputElementShowPickerError> for crate::Error {
 }
 
 /// What `HtmlSelectElementSetValue` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlSelectElementSetValueError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
 }
 

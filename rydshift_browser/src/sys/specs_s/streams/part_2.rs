@@ -8,7 +8,7 @@ impl ReadableStreamByobReader {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReadableStreamBYOBReader.ReadableStreamBYOBReader`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "ReadableStreamBYOBReader", throws)
+        rydshift::web(constructor = "ReadableStreamBYOBReader", throws)
     )]
     pub fn new(
         scope: &Global,
@@ -21,7 +21,7 @@ impl ReadableStreamByobReader {
 
     /// `ReadableStreamBYOBReader.read`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReadableStreamBYOBReader.read`).
-    #[cfg_attr(rydshift, rydshift::host(method = "read", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "read", throws, promise))]
     pub fn read(&self, view: &[u8]) -> Promised<Result<ReadableStreamReadResult, JsError>> {
         let _ = view;
         match self.absent {}
@@ -29,7 +29,7 @@ impl ReadableStreamByobReader {
 
     /// `ReadableStreamBYOBReader.read`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReadableStreamBYOBReader.read`).
-    #[cfg_attr(rydshift, rydshift::host(method = "read", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "read", throws, promise))]
     pub fn read_with_options(
         &self,
         view: &[u8],
@@ -41,28 +41,28 @@ impl ReadableStreamByobReader {
 
     /// `ReadableStreamBYOBReader.releaseLock`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReadableStreamBYOBReader.releaseLock`).
-    #[cfg_attr(rydshift, rydshift::host(method = "releaseLock"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "releaseLock"))]
     pub fn release_lock(&self) {
         match self.absent {}
     }
 
     /// `ReadableStreamBYOBReader.closed`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReadableStreamBYOBReader.closed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "closed", promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "closed", promise))]
     pub fn closed(&self) -> Promised<()> {
         match self.absent {}
     }
 
     /// `ReadableStreamBYOBReader.cancel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReadableStreamBYOBReader.cancel`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancel", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancel", throws, promise))]
     pub fn cancel(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `ReadableStreamBYOBReader.cancel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ReadableStreamBYOBReader.cancel`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancel", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancel", throws, promise))]
     pub fn cancel_with_reason(&self, reason: &JsValue) -> Promised<Result<(), JsError>> {
         let _ = reason;
         match self.absent {}
@@ -71,23 +71,20 @@ impl ReadableStreamByobReader {
 
 /// `ReadableStreamDefaultController`: [MDN](https://developer.mozilla.org/docs/Web/API/ReadableStreamDefaultController).
 /// Baseline widely available.
-#[cfg_attr(
-    rydshift,
-    rydshift::host(interface = "ReadableStreamDefaultController")
-)]
+#[cfg_attr(rydshift, rydshift::web(interface = "ReadableStreamDefaultController"))]
 pub struct ReadableStreamDefaultController {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ReadableStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ReadableStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -97,7 +94,7 @@ impl PartialEq for ReadableStreamDefaultController {
 impl Eq for ReadableStreamDefaultController {}
 
 impl Handle for ReadableStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -106,7 +103,7 @@ impl Handle for ReadableStreamDefaultController {
 impl Interface for ReadableStreamDefaultController {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "ReadableStreamDefaultController")
+        rydshift::web(instance_of = "ReadableStreamDefaultController")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -116,28 +113,28 @@ impl Interface for ReadableStreamDefaultController {
 impl ReadableStreamDefaultController {
     /// `ReadableStreamDefaultController.desiredSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "desiredSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "desiredSize"))]
     pub fn desired_size(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `ReadableStreamDefaultController.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close(&self) -> Result<(), TypeError> {
         match self.absent {}
     }
 
     /// `ReadableStreamDefaultController.enqueue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "enqueue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "enqueue", throws))]
     pub fn enqueue(&self) -> Result<(), ReadableStreamDefaultControllerEnqueueError> {
         match self.absent {}
     }
 
     /// `ReadableStreamDefaultController.enqueue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "enqueue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "enqueue", throws))]
     pub fn enqueue_with_chunk(
         &self,
         chunk: &JsValue,
@@ -148,14 +145,14 @@ impl ReadableStreamDefaultController {
 
     /// `ReadableStreamDefaultController.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "error"))]
     pub fn error(&self) {
         match self.absent {}
     }
 
     /// `ReadableStreamDefaultController.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "error"))]
     pub fn error_with_e(&self, e: &JsValue) {
         let _ = e;
         match self.absent {}

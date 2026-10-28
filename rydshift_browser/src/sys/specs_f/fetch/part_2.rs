@@ -6,28 +6,28 @@
 impl Request {
     /// `Request.bodyUsed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "bodyUsed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bodyUsed"))]
     pub fn body_used(&self) -> bool {
         match self.absent {}
     }
 
     /// `Request.arrayBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arrayBuffer", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "arrayBuffer", throws, promise))]
     pub fn array_buffer(&self) -> Promised<Result<Vec<u8>, JsError>> {
         match self.absent {}
     }
 
     /// `Request.blob`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blob", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blob", throws, promise))]
     pub fn blob(&self) -> Promised<Result<Blob, JsError>> {
         match self.absent {}
     }
 
     /// `Request.bytes`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Request.bytes`).
-    #[cfg_attr(rydshift, rydshift::host(method = "bytes", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bytes", throws, promise))]
     pub fn bytes(
         &self,
         feature: crate::features::RequestBytes,
@@ -38,7 +38,7 @@ impl Request {
 
     /// `Request.formData`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Request.formData`).
-    #[cfg_attr(rydshift, rydshift::host(method = "formData", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "formData", throws, promise))]
     pub fn form_data(
         &self,
         feature: crate::features::RequestFormData,
@@ -49,21 +49,21 @@ impl Request {
 
     /// `Request.json`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "json", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "json", throws, promise))]
     pub fn json(&self) -> Promised<Result<JsValue, JsError>> {
         match self.absent {}
     }
 
     /// `Request.text`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "text", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "text", throws, promise))]
     pub fn text(&self) -> Promised<Result<String, JsError>> {
         match self.absent {}
     }
 
     /// `Request.textStream`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Request.textStream`).
-    #[cfg_attr(rydshift, rydshift::host(method = "textStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "textStream", throws))]
     pub fn text_stream(
         &self,
         feature: crate::features::RequestTextStream,
@@ -75,20 +75,20 @@ impl Request {
 
 /// `Response`: [MDN](https://developer.mozilla.org/docs/Web/API/Response).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Response"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Response"))]
 pub struct Response {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Response {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Response {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -98,14 +98,14 @@ impl PartialEq for Response {
 impl Eq for Response {}
 
 impl Handle for Response {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Response {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Response"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Response"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -114,14 +114,14 @@ impl Interface for Response {
 impl Response {
     /// `new Response(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Response", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Response", throws))]
     pub fn new(scope: &Global) -> Result<Response, ResponseConstructorError> {
         match scope.absent {}
     }
 
     /// `new Response(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Response", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Response", throws))]
     pub fn new_with_body(
         scope: &Global,
         body: Option<BodyInit>,
@@ -132,7 +132,7 @@ impl Response {
 
     /// `new Response(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Response", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Response", throws))]
     pub fn new_with_body_and_init(
         scope: &Global,
         body: Option<BodyInit>,
@@ -144,14 +144,14 @@ impl Response {
 
     /// `Response.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Response.error"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "Response.error"))]
     pub fn error(scope: &Global) -> Response {
         match scope.absent {}
     }
 
     /// `Response.redirect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Response.redirect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "Response.redirect", throws))]
     pub fn redirect(scope: &Global, url: &str) -> Result<Response, ResponseRedirectError> {
         let _ = url;
         match scope.absent {}
@@ -159,7 +159,7 @@ impl Response {
 
     /// `Response.redirect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Response.redirect", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "Response.redirect", throws))]
     pub fn redirect_with_status(
         scope: &Global,
         url: &str,
@@ -171,7 +171,7 @@ impl Response {
 
     /// `Response.json`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Response.json", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "Response.json", throws))]
     pub fn json_with_any(scope: &Global, data: &JsValue) -> Result<Response, ResponseJsonError> {
         let _ = data;
         match scope.absent {}
@@ -179,7 +179,7 @@ impl Response {
 
     /// `Response.json`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(static_method = "Response.json", throws))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "Response.json", throws))]
     pub fn json_with_any_and_response_init(
         scope: &Global,
         data: &JsValue,
@@ -191,14 +191,14 @@ impl Response {
 
     /// `Response.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> ResponseType {
         match self.absent {}
     }
 
     /// `Response.url`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "url"))]
     pub fn url(&self) -> String {
         match self.absent {}
     }

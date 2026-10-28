@@ -5,20 +5,20 @@
 
 /// `CSSRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSRule"))]
 pub struct CssRule {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CssRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for CssRule {
 impl Eq for CssRule {}
 
 impl Handle for CssRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for CssRule {
 impl CssRule {
     /// `CSSRule.cssText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "cssText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cssText"))]
     pub fn css_text(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSRule.cssText`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "cssText"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "cssText"))]
     pub fn set_css_text(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -59,21 +59,21 @@ impl CssRule {
 
     /// `CSSRule.parentRule`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "parentRule"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "parentRule"))]
     pub fn parent_rule(&self) -> Option<CssRule> {
         match self.absent {}
     }
 
     /// `CSSRule.parentStyleSheet`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "parentStyleSheet"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "parentStyleSheet"))]
     pub fn parent_style_sheet(&self) -> Option<CssStyleSheet> {
         match self.absent {}
     }
 
     /// `CSSRule.type`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSRule.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> u16 {
         match self.absent {}
     }
@@ -107,7 +107,7 @@ impl CssRule {
 
 /// `CSSStyleRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSStyleRule).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSStyleRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSStyleRule"))]
 pub struct CssStyleRule {
     pub(in crate::sys) parent: CssGroupingRule,
 }
@@ -115,21 +115,21 @@ pub struct CssStyleRule {
 impl std::ops::Deref for CssStyleRule {
     type Target = CssGroupingRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssGroupingRule {
         &self.parent
     }
 }
 
 impl Clone for CssStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -139,14 +139,14 @@ impl PartialEq for CssStyleRule {
 impl Eq for CssStyleRule {}
 
 impl Handle for CssStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssStyleRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSStyleRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSStyleRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -155,14 +155,14 @@ impl Interface for CssStyleRule {
 impl CssStyleRule {
     /// `CSSStyleRule.selectorText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectorText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "selectorText"))]
     pub fn selector_text(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSStyleRule.selectorText`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "selectorText"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "selectorText"))]
     pub fn set_selector_text(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -170,7 +170,7 @@ impl CssStyleRule {
 
     /// `CSSStyleRule.style`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "style"))]
     pub fn style(&self) -> CssStyleDeclaration {
         match self.absent {}
     }

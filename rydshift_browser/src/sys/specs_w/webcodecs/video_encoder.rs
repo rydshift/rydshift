@@ -5,7 +5,7 @@
 
 /// `VideoEncoder`: [MDN](https://developer.mozilla.org/docs/Web/API/VideoEncoder).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder`).
-#[cfg_attr(rydshift, rydshift::host(interface = "VideoEncoder"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "VideoEncoder"))]
 pub struct VideoEncoder {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct VideoEncoder {
 impl std::ops::Deref for VideoEncoder {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for VideoEncoder {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for VideoEncoder {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for VideoEncoder {
 impl Eq for VideoEncoder {}
 
 impl Handle for VideoEncoder {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for VideoEncoder {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoEncoder"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoEncoder"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for VideoEncoder {
 impl VideoEncoder {
     /// `new VideoEncoder(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.VideoEncoder`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "VideoEncoder", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "VideoEncoder", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::VideoEncoder,
@@ -65,21 +65,21 @@ impl VideoEncoder {
 
     /// `VideoEncoder.state`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.state`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> CodecState {
         match self.absent {}
     }
 
     /// `VideoEncoder.encodeQueueSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.encodeQueueSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "encodeQueueSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "encodeQueueSize"))]
     pub fn encode_queue_size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `VideoEncoder.ondequeue`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.dequeue_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondequeue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondequeue"))]
     pub fn ondequeue(&self, feature: crate::features::VideoEncoderOndequeue) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -87,7 +87,7 @@ impl VideoEncoder {
 
     /// `VideoEncoder.ondequeue`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.dequeue_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondequeue"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondequeue"))]
     pub fn set_ondequeue(
         &self,
         feature: crate::features::VideoEncoderOndequeue,
@@ -99,7 +99,7 @@ impl VideoEncoder {
 
     /// `VideoEncoder.configure`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.configure`).
-    #[cfg_attr(rydshift, rydshift::host(method = "configure", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "configure", throws))]
     pub fn configure(&self, config: &VideoEncoderConfig) -> Result<(), VideoEncoderConfigureError> {
         let _ = config;
         match self.absent {}
@@ -107,7 +107,7 @@ impl VideoEncoder {
 
     /// `VideoEncoder.encode`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.encode`).
-    #[cfg_attr(rydshift, rydshift::host(method = "encode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "encode", throws))]
     pub fn encode(&self, frame: &VideoFrame) -> Result<(), VideoEncoderEncodeError> {
         let _ = frame;
         match self.absent {}
@@ -115,7 +115,7 @@ impl VideoEncoder {
 
     /// `VideoEncoder.encode`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.encode`).
-    #[cfg_attr(rydshift, rydshift::host(method = "encode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "encode", throws))]
     pub fn encode_with_options(
         &self,
         frame: &VideoFrame,
@@ -127,14 +127,14 @@ impl VideoEncoder {
 
     /// `VideoEncoder.flush`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.flush`).
-    #[cfg_attr(rydshift, rydshift::host(method = "flush", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "flush", throws, promise))]
     pub fn flush(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `VideoEncoder.reset`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.reset`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reset", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reset", throws))]
     pub fn reset(&self) -> Result<(), JsError> {
         match self.absent {}
     }
@@ -143,7 +143,7 @@ impl VideoEncoder {
 impl VideoEncoder {
     /// `VideoEncoder.close`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close(&self) -> Result<(), JsError> {
         match self.absent {}
     }
@@ -152,7 +152,7 @@ impl VideoEncoder {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoEncoder.isConfigSupported_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "VideoEncoder.isConfigSupported", throws, promise)
+        rydshift::web(static_method = "VideoEncoder.isConfigSupported", throws, promise)
     )]
     pub fn is_config_supported(
         scope: &Global,

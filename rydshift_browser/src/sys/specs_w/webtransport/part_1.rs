@@ -6,7 +6,7 @@
 impl WebTransportDatagramDuplexStream {
     /// `WebTransportDatagramDuplexStream.createWritable`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.createWritable`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createWritable", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createWritable", throws))]
     pub fn create_writable(
         &self,
         feature: crate::features::WebTransportDatagramDuplexStreamCreateWritable,
@@ -17,7 +17,7 @@ impl WebTransportDatagramDuplexStream {
 
     /// `WebTransportDatagramDuplexStream.createWritable`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.createWritable`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createWritable", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createWritable", throws))]
     pub fn create_writable_with_options(
         &self,
         feature: crate::features::WebTransportDatagramDuplexStreamCreateWritable,
@@ -29,28 +29,28 @@ impl WebTransportDatagramDuplexStream {
 
     /// `WebTransportDatagramDuplexStream.readable`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.readable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable"))]
     pub fn readable(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `WebTransportDatagramDuplexStream.maxDatagramSize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.maxDatagramSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxDatagramSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxDatagramSize"))]
     pub fn max_datagram_size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `WebTransportDatagramDuplexStream.incomingMaxAge`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.incomingMaxAge`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "incomingMaxAge"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "incomingMaxAge"))]
     pub fn incoming_max_age(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `WebTransportDatagramDuplexStream.incomingMaxAge`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.incomingMaxAge`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "incomingMaxAge", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "incomingMaxAge", throws))]
     pub fn set_incoming_max_age(&self, value: Option<f64>) -> Result<(), RangeError> {
         let _ = value;
         match self.absent {}
@@ -58,14 +58,14 @@ impl WebTransportDatagramDuplexStream {
 
     /// `WebTransportDatagramDuplexStream.outgoingMaxAge`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.outgoingMaxAge`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "outgoingMaxAge"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "outgoingMaxAge"))]
     pub fn outgoing_max_age(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `WebTransportDatagramDuplexStream.outgoingMaxAge`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.outgoingMaxAge`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "outgoingMaxAge"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "outgoingMaxAge"))]
     pub fn set_outgoing_max_age(&self, value: Option<f64>) {
         let _ = value;
         match self.absent {}
@@ -73,7 +73,7 @@ impl WebTransportDatagramDuplexStream {
 
     /// `WebTransportDatagramDuplexStream.incomingMaxBufferedDatagrams`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.incomingMaxBufferedDatagrams`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "incomingMaxBufferedDatagrams"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "incomingMaxBufferedDatagrams"))]
     pub fn incoming_max_buffered_datagrams(
         &self,
         feature: crate::features::WebTransportDatagramDuplexStreamIncomingMaxBufferedDatagrams,
@@ -84,7 +84,7 @@ impl WebTransportDatagramDuplexStream {
 
     /// `WebTransportDatagramDuplexStream.incomingMaxBufferedDatagrams`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.incomingMaxBufferedDatagrams`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "incomingMaxBufferedDatagrams"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "incomingMaxBufferedDatagrams"))]
     pub fn set_incoming_max_buffered_datagrams(
         &self,
         feature: crate::features::WebTransportDatagramDuplexStreamIncomingMaxBufferedDatagrams,
@@ -98,7 +98,7 @@ impl WebTransportDatagramDuplexStream {
 impl WebTransportDatagramDuplexStream {
     /// `WebTransportDatagramDuplexStream.outgoingMaxBufferedDatagrams`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.outgoingMaxBufferedDatagrams`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "outgoingMaxBufferedDatagrams"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "outgoingMaxBufferedDatagrams"))]
     pub fn outgoing_max_buffered_datagrams(
         &self,
         feature: crate::features::WebTransportDatagramDuplexStreamOutgoingMaxBufferedDatagrams,
@@ -109,7 +109,7 @@ impl WebTransportDatagramDuplexStream {
 
     /// `WebTransportDatagramDuplexStream.outgoingMaxBufferedDatagrams`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WebTransportDatagramDuplexStream.outgoingMaxBufferedDatagrams`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "outgoingMaxBufferedDatagrams"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "outgoingMaxBufferedDatagrams"))]
     pub fn set_outgoing_max_buffered_datagrams(
         &self,
         feature: crate::features::WebTransportDatagramDuplexStreamOutgoingMaxBufferedDatagrams,
@@ -122,20 +122,20 @@ impl WebTransportDatagramDuplexStream {
 
 /// `WebTransport`: [MDN](https://developer.mozilla.org/docs/Web/API/WebTransport).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WebTransport"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebTransport"))]
 pub struct WebTransport {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebTransport {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebTransport {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -145,14 +145,14 @@ impl PartialEq for WebTransport {
 impl Eq for WebTransport {}
 
 impl Handle for WebTransport {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebTransport {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebTransport"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebTransport"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

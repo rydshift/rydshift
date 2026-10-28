@@ -6,7 +6,7 @@
 impl GpuComputePassEncoder {
     /// `GPUComputePassEncoder.insertDebugMarker`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.insertDebugMarker`).
-    #[cfg_attr(rydshift, rydshift::host(method = "insertDebugMarker"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "insertDebugMarker"))]
     pub fn insert_debug_marker(&self, marker_label: &str) {
         let _ = marker_label;
         match self.absent {}
@@ -14,7 +14,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group(
         &self,
         index: u32,
@@ -26,7 +26,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group_and_gpu_buffer_dynamic_offset_sequence(
         &self,
         index: u32,
@@ -39,7 +39,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.setBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.setBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setBindGroup", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBindGroup", throws))]
     pub fn set_bind_group_with_gpu_index_32_and_gpu_bind_group_and_uint_32_array_and_gpu_size_64_and_gpu_size_32(
         &self,
         index: u32,
@@ -60,7 +60,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.setImmediates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPUComputePassEncoder.setImmediates`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setImmediates", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setImmediates", throws))]
     pub fn set_immediates(
         &self,
         feature: crate::features::GpuComputePassEncoderSetImmediates,
@@ -73,7 +73,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.setImmediates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPUComputePassEncoder.setImmediates`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setImmediates", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setImmediates", throws))]
     pub fn set_immediates_with_data_offset(
         &self,
         feature: crate::features::GpuComputePassEncoderSetImmediates,
@@ -87,7 +87,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.setImmediates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPUComputePassEncoder.setImmediates`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setImmediates", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setImmediates", throws))]
     pub fn set_immediates_with_data_offset_and_data_size(
         &self,
         feature: crate::features::GpuComputePassEncoderSetImmediates,
@@ -103,20 +103,20 @@ impl GpuComputePassEncoder {
 
 /// `GPURenderPassEncoder`: [MDN](https://developer.mozilla.org/docs/Web/API/GPURenderPassEncoder).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPURenderPassEncoder`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPURenderPassEncoder"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPURenderPassEncoder"))]
 pub struct GpuRenderPassEncoder {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuRenderPassEncoder {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuRenderPassEncoder {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -126,14 +126,14 @@ impl PartialEq for GpuRenderPassEncoder {
 impl Eq for GpuRenderPassEncoder {}
 
 impl Handle for GpuRenderPassEncoder {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuRenderPassEncoder {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPURenderPassEncoder"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPURenderPassEncoder"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,9 +6,10 @@ use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{Expr, ExprKind, Pat, PatKind, Thir};
 use rustc_middle::ty::{Instance, InstanceKind, Ty, TyCtxt, TyKind, TypingEnv};
-use rustc_span::{Span, Symbol};
+use rustc_span::Span;
 use rydshift_ir::need::Need;
 
+use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
 
 /// The needs of having a value of type `ty`: what the type is made of, through its type
@@ -138,8 +139,7 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         let TyKind::FnDef(function, arguments) = ty.kind() else {
             return None;
         };
-        let path = [Symbol::intern("rydshift"), Symbol::intern("host")];
-        let is_binding = |def: DefId| self.tcx.get_attrs_by_path(def, &path).next().is_some();
+        let is_binding = |def: DefId| has_host_attribute(self.tcx, def);
         if is_binding(*function) {
             return Some(*function);
         }

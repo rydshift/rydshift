@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `IDBIndex.getAllRecords`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IDBIndex.getAllRecords`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdbIndexGetAllRecords {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct IdbIndexGetAllRecords {
 
 impl IdbIndexGetAllRecords {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "IDBIndex.getAllRecords"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "IDBIndex.getAllRecords"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl IdbIndexGetAllRecords {
 
 /// Proof that the scope has `IDBRecord`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IDBRecord`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdbRecord {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct IdbRecord {
 
 impl IdbRecord {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "IDBRecord"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "IDBRecord"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl IdbRecord {
 
 /// Proof that the scope has `IDBTransaction.durability`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.IDBTransaction.durability`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct IdbTransactionDurability {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct IdbTransactionDurability {
 
 impl IdbTransactionDurability {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "IDBTransaction.durability"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "IDBTransaction.durability"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl IdbTransactionDurability {
 
 /// Proof that the scope has `KHR_parallel_shader_compile`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.KHR_parallel_shader_compile`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct KhrParallelShaderCompile {
     _detected: (),
@@ -61,10 +61,7 @@ pub struct KhrParallelShaderCompile {
 
 impl KhrParallelShaderCompile {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_global = "KHR_parallel_shader_compile")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "KHR_parallel_shader_compile"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -72,7 +69,7 @@ impl KhrParallelShaderCompile {
 
 /// Proof that the scope has `OVR_multiview2`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.OVR_multiview2`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct OvrMultiview2 {
     _detected: (),
@@ -80,7 +77,7 @@ pub struct OvrMultiview2 {
 
 impl OvrMultiview2 {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "OVR_multiview2"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "OVR_multiview2"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -88,7 +85,7 @@ impl OvrMultiview2 {
 
 /// Proof that the scope has `SVGElement.onanimationcancel`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Element.animationcancel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnanimationcancel {
     _detected: (),
@@ -98,7 +95,7 @@ impl SvgElementOnanimationcancel {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "SVGElement.onanimationcancel")
+        rydshift::web(detect_member = "SVGElement.onanimationcancel")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -107,7 +104,7 @@ impl SvgElementOnanimationcancel {
 
 /// Proof that the scope has `SVGElement.onauxclick`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnauxclick {
     _detected: (),
@@ -115,7 +112,7 @@ pub struct SvgElementOnauxclick {
 
 impl SvgElementOnauxclick {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.onauxclick"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -123,7 +120,7 @@ impl SvgElementOnauxclick {
 
 /// Proof that the scope has `SVGElement.onbeforematch`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnbeforematch {
     _detected: (),
@@ -131,7 +128,7 @@ pub struct SvgElementOnbeforematch {
 
 impl SvgElementOnbeforematch {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.onbeforematch"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.onbeforematch"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -139,7 +136,7 @@ impl SvgElementOnbeforematch {
 
 /// Proof that the scope has `SVGElement.oncontextmenu`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOncontextmenu {
     _detected: (),
@@ -147,7 +144,7 @@ pub struct SvgElementOncontextmenu {
 
 impl SvgElementOncontextmenu {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.oncontextmenu"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.oncontextmenu"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -155,7 +152,7 @@ impl SvgElementOncontextmenu {
 
 /// Proof that the scope has `SVGElement.onkeypress`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnkeypress {
     _detected: (),
@@ -163,7 +160,7 @@ pub struct SvgElementOnkeypress {
 
 impl SvgElementOnkeypress {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.onkeypress"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.onkeypress"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -171,7 +168,7 @@ impl SvgElementOnkeypress {
 
 /// Proof that the scope has `SVGElement.onscrollend`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnscrollend {
     _detected: (),
@@ -179,7 +176,7 @@ pub struct SvgElementOnscrollend {
 
 impl SvgElementOnscrollend {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.onscrollend"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

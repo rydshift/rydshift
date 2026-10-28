@@ -4,7 +4,7 @@
 use super::{References, proofs_symbols};
 use crate::call::TraitId;
 use crate::pattern::{BindingRead, Pattern};
-use crate::types::{AssociatedTypeId, HostType, Type};
+use crate::types::{AssociatedTypeId, Type};
 
 pub(super) fn pattern_symbols(pattern: &Pattern, symbols: &mut dyn References) {
     match pattern {
@@ -112,8 +112,8 @@ pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
                 symbols.symbol(*symbol);
             }
         }
-        Type::Host(HostType::Runtime { arguments, .. }) => {
-            for argument in arguments {
+        Type::Host(host) => {
+            for argument in host.arguments() {
                 type_symbols(argument, symbols);
             }
         }
@@ -124,7 +124,6 @@ pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
         | Type::Str
         | Type::Int(_)
         | Type::Float(_)
-        | Type::Parameter(_)
-        | Type::Host(_) => {}
+        | Type::Parameter(_) => {}
     }
 }

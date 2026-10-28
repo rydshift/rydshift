@@ -6,7 +6,7 @@
 impl CanvasRenderingContext2D {
     /// `CanvasRenderingContext2D.drawImage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "drawImage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawImage", throws))]
     pub fn draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double(
         &self,
         arguments: CanvasRenderingContext2DDrawImageArguments,
@@ -17,7 +17,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.createImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageData", throws))]
     pub fn create_image_data_with_long_and_long(
         &self,
         sw: i32,
@@ -29,7 +29,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.createImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageData", throws))]
     pub fn create_image_data_with_long_and_long_and_image_data_settings(
         &self,
         sw: i32,
@@ -42,7 +42,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.createImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createImageData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageData", throws))]
     pub fn create_image_data_with_image_data(
         &self,
         image_data: &ImageData,
@@ -53,7 +53,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.getImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getImageData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getImageData", throws))]
     pub fn get_image_data(
         &self,
         sx: i32,
@@ -67,7 +67,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.getImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getImageData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getImageData", throws))]
     pub fn get_image_data_with_settings(
         &self,
         sx: i32,
@@ -82,7 +82,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.putImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "putImageData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "putImageData", throws))]
     pub fn put_image_data_with_image_data_and_long_and_long(
         &self,
         image_data: &ImageData,
@@ -95,7 +95,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.putImageData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "putImageData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "putImageData", throws))]
     pub fn put_image_data_with_image_data_and_long_and_long_and_long_and_long_and_long_and_long(
         &self,
         arguments: CanvasRenderingContext2DPutImageDataArguments<'_>,
@@ -106,14 +106,14 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.lineWidth`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lineWidth"))]
     pub fn line_width(&self) -> f64 {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.lineWidth`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lineWidth"))]
     pub fn set_line_width(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -123,14 +123,14 @@ impl CanvasRenderingContext2D {
 impl CanvasRenderingContext2D {
     /// `CanvasRenderingContext2D.lineCap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineCap"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lineCap"))]
     pub fn line_cap(&self) -> CanvasLineCap {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.lineCap`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineCap"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lineCap"))]
     pub fn set_line_cap(&self, value: CanvasLineCap) {
         let _ = value;
         match self.absent {}
@@ -138,14 +138,14 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.lineJoin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineJoin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lineJoin"))]
     pub fn line_join(&self) -> CanvasLineJoin {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.lineJoin`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineJoin"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lineJoin"))]
     pub fn set_line_join(&self, value: CanvasLineJoin) {
         let _ = value;
         match self.absent {}
@@ -153,14 +153,14 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.miterLimit`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "miterLimit"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "miterLimit"))]
     pub fn miter_limit(&self) -> f64 {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.miterLimit`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "miterLimit"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "miterLimit"))]
     pub fn set_miter_limit(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -168,7 +168,7 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.setLineDash`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setLineDash"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setLineDash"))]
     pub fn set_line_dash(&self, segments: &[f64]) {
         let _ = segments;
         match self.absent {}
@@ -176,21 +176,21 @@ impl CanvasRenderingContext2D {
 
     /// `CanvasRenderingContext2D.getLineDash`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getLineDash"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getLineDash"))]
     pub fn get_line_dash(&self) -> Vec<f64> {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.lineDashOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lineDashOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lineDashOffset"))]
     pub fn line_dash_offset(&self) -> f64 {
         match self.absent {}
     }
 
     /// `CanvasRenderingContext2D.lineDashOffset`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "lineDashOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lineDashOffset"))]
     pub fn set_line_dash_offset(&self, value: f64) {
         let _ = value;
         match self.absent {}

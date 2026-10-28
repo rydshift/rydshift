@@ -6,14 +6,14 @@
 impl SvgAnimatedEnumeration {
     /// `SVGAnimatedEnumeration.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> u16 {
         match self.absent {}
     }
 
     /// `SVGAnimatedEnumeration.baseVal`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "baseVal"))]
     pub fn set_base_val(&self, value: u16) {
         let _ = value;
         match self.absent {}
@@ -21,7 +21,7 @@ impl SvgAnimatedEnumeration {
 
     /// `SVGAnimatedEnumeration.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> u16 {
         match self.absent {}
     }
@@ -29,20 +29,20 @@ impl SvgAnimatedEnumeration {
 
 /// `SVGAnimatedInteger`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedInteger).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedInteger"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedInteger"))]
 pub struct SvgAnimatedInteger {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedInteger {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedInteger {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -52,14 +52,14 @@ impl PartialEq for SvgAnimatedInteger {
 impl Eq for SvgAnimatedInteger {}
 
 impl Handle for SvgAnimatedInteger {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedInteger {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedInteger"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedInteger"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -68,14 +68,14 @@ impl Interface for SvgAnimatedInteger {
 impl SvgAnimatedInteger {
     /// `SVGAnimatedInteger.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> i32 {
         match self.absent {}
     }
 
     /// `SVGAnimatedInteger.baseVal`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "baseVal"))]
     pub fn set_base_val(&self, value: i32) {
         let _ = value;
         match self.absent {}
@@ -83,7 +83,7 @@ impl SvgAnimatedInteger {
 
     /// `SVGAnimatedInteger.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> i32 {
         match self.absent {}
     }
@@ -91,20 +91,20 @@ impl SvgAnimatedInteger {
 
 /// `SVGAnimatedNumber`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedNumber).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedNumber"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedNumber"))]
 pub struct SvgAnimatedNumber {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedNumber {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedNumber {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -114,14 +114,14 @@ impl PartialEq for SvgAnimatedNumber {
 impl Eq for SvgAnimatedNumber {}
 
 impl Handle for SvgAnimatedNumber {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedNumber {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedNumber"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -130,14 +130,14 @@ impl Interface for SvgAnimatedNumber {
 impl SvgAnimatedNumber {
     /// `SVGAnimatedNumber.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> f32 {
         match self.absent {}
     }
 
     /// `SVGAnimatedNumber.baseVal`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "baseVal"))]
     pub fn set_base_val(&self, value: f32) {
         let _ = value;
         match self.absent {}
@@ -145,7 +145,7 @@ impl SvgAnimatedNumber {
 
     /// `SVGAnimatedNumber.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> f32 {
         match self.absent {}
     }
@@ -153,20 +153,20 @@ impl SvgAnimatedNumber {
 
 /// `SVGAnimatedLength`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGAnimatedLength).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGAnimatedLength"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGAnimatedLength"))]
 pub struct SvgAnimatedLength {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgAnimatedLength {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgAnimatedLength {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -176,14 +176,14 @@ impl PartialEq for SvgAnimatedLength {
 impl Eq for SvgAnimatedLength {}
 
 impl Handle for SvgAnimatedLength {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgAnimatedLength {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGAnimatedLength"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGAnimatedLength"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -192,14 +192,14 @@ impl Interface for SvgAnimatedLength {
 impl SvgAnimatedLength {
     /// `SVGAnimatedLength.baseVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseVal"))]
     pub fn base_val(&self) -> SvgLength {
         match self.absent {}
     }
 
     /// `SVGAnimatedLength.animVal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "animVal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "animVal"))]
     pub fn anim_val(&self) -> SvgLength {
         match self.absent {}
     }

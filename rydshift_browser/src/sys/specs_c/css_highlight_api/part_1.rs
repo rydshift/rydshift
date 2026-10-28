@@ -6,14 +6,14 @@
 impl HighlightRegistry {
     /// `HighlightRegistry.size`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HighlightRegistry.get`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.get`).
-    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get"))]
     pub fn get(&self, key: &str) -> Option<Highlight> {
         let _ = key;
         match self.absent {}
@@ -21,7 +21,7 @@ impl HighlightRegistry {
 
     /// `HighlightRegistry.has`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, key: &str) -> bool {
         let _ = key;
         match self.absent {}
@@ -29,28 +29,28 @@ impl HighlightRegistry {
 
     /// `HighlightRegistry.entries`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.entries`).
-    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "entries"))]
     pub fn entries(&self) -> Vec<(String, Highlight)> {
         match self.absent {}
     }
 
     /// `HighlightRegistry.keys`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.keys`).
-    #[cfg_attr(rydshift, rydshift::host(method = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys"))]
     pub fn keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `HighlightRegistry.values`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<Highlight> {
         match self.absent {}
     }
 
     /// `HighlightRegistry.set`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.set`).
-    #[cfg_attr(rydshift, rydshift::host(method = "set"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "set"))]
     pub fn set(&self, key: &str, value: &Highlight) -> HighlightRegistry {
         let _ = (key, value);
         match self.absent {}
@@ -58,7 +58,7 @@ impl HighlightRegistry {
 
     /// `HighlightRegistry.delete`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.delete`).
-    #[cfg_attr(rydshift, rydshift::host(method = "delete"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete"))]
     pub fn delete(&self, key: &str) -> bool {
         let _ = key;
         match self.absent {}
@@ -66,14 +66,14 @@ impl HighlightRegistry {
 
     /// `HighlightRegistry.clear`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HighlightRegistry.clear`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear"))]
     pub fn clear(&self) {
         match self.absent {}
     }
 
     /// `HighlightRegistry.highlightsFromPoint`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.HighlightRegistry.highlightsFromPoint`).
-    #[cfg_attr(rydshift, rydshift::host(method = "highlightsFromPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "highlightsFromPoint"))]
     pub fn highlights_from_point(
         &self,
         feature: crate::features::HighlightRegistryHighlightsFromPoint,
@@ -88,7 +88,7 @@ impl HighlightRegistry {
 impl HighlightRegistry {
     /// `HighlightRegistry.highlightsFromPoint`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.HighlightRegistry.highlightsFromPoint`).
-    #[cfg_attr(rydshift, rydshift::host(method = "highlightsFromPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "highlightsFromPoint"))]
     pub fn highlights_from_point_with_options(
         &self,
         feature: crate::features::HighlightRegistryHighlightsFromPoint,
@@ -102,31 +102,31 @@ impl HighlightRegistry {
 }
 
 /// The enumeration `HighlightType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum HighlightType {
-    #[cfg_attr(rydshift, rydshift::host(value = "highlight"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "highlight"))]
     Highlight,
-    #[cfg_attr(rydshift, rydshift::host(value = "spelling-error"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "spelling-error"))]
     SpellingError,
-    #[cfg_attr(rydshift, rydshift::host(value = "grammar-error"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "grammar-error"))]
     GrammarError,
 }
 
 /// The dictionary `HighlightHitResult`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HighlightHitResult {
-    #[cfg_attr(rydshift, rydshift::host(member = "highlight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "highlight"))]
     pub highlight: Option<Highlight>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ranges"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ranges"))]
     pub ranges: Option<Vec<AbstractRange>>,
 }
 
 /// The dictionary `HighlightsFromPointOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HighlightsFromPointOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "shadowRoots"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shadowRoots"))]
     pub shadow_roots: Option<Vec<ShadowRoot>>,
 }

@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `ContentVisibilityAutoStateChangeEvent`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ContentVisibilityAutoStateChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ContentVisibilityAutoStateChangeEvent {
     _detected: (),
@@ -15,7 +15,7 @@ impl ContentVisibilityAutoStateChangeEvent {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_global = "ContentVisibilityAutoStateChangeEvent")
+        rydshift::web(detect_global = "ContentVisibilityAutoStateChangeEvent")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl ContentVisibilityAutoStateChangeEvent {
 
 /// Proof that the scope has `FontFace.featureSettings`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FontFace.featureSettings`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceFeatureSettings {
     _detected: (),
@@ -32,7 +32,7 @@ pub struct FontFaceFeatureSettings {
 
 impl FontFaceFeatureSettings {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "FontFace.featureSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "FontFace.featureSettings"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -40,7 +40,7 @@ impl FontFaceFeatureSettings {
 
 /// Proof that the scope has `FontFace.variationSettings`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.variationSettings`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceVariationSettings {
     _detected: (),
@@ -48,7 +48,7 @@ pub struct FontFaceVariationSettings {
 
 impl FontFaceVariationSettings {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "FontFace.variationSettings"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "FontFace.variationSettings"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -56,7 +56,7 @@ impl FontFaceVariationSettings {
 
 /// Proof that the scope has `FontFace.ascentOverride`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.ascentOverride`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceAscentOverride {
     _detected: (),
@@ -64,7 +64,7 @@ pub struct FontFaceAscentOverride {
 
 impl FontFaceAscentOverride {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "FontFace.ascentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "FontFace.ascentOverride"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -72,7 +72,7 @@ impl FontFaceAscentOverride {
 
 /// Proof that the scope has `FontFace.descentOverride`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.descentOverride`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceDescentOverride {
     _detected: (),
@@ -80,7 +80,7 @@ pub struct FontFaceDescentOverride {
 
 impl FontFaceDescentOverride {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "FontFace.descentOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "FontFace.descentOverride"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -88,7 +88,7 @@ impl FontFaceDescentOverride {
 
 /// Proof that the scope has `FontFace.lineGapOverride`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFace.lineGapOverride`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceLineGapOverride {
     _detected: (),
@@ -96,7 +96,7 @@ pub struct FontFaceLineGapOverride {
 
 impl FontFaceLineGapOverride {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "FontFace.lineGapOverride"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "FontFace.lineGapOverride"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -104,7 +104,7 @@ impl FontFaceLineGapOverride {
 
 /// Proof that the scope has `FontFaceSetLoadEvent`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSetLoadEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceSetLoadEvent {
     _detected: (),
@@ -112,7 +112,7 @@ pub struct FontFaceSetLoadEvent {
 
 impl FontFaceSetLoadEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "FontFaceSetLoadEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "FontFaceSetLoadEvent"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +120,7 @@ impl FontFaceSetLoadEvent {
 
 /// Proof that the scope has `FontFaceSet.values`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.FontFaceSet.values`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceSetValues {
     _detected: (),
@@ -128,7 +128,7 @@ pub struct FontFaceSetValues {
 
 impl FontFaceSetValues {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "FontFaceSet.values"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "FontFaceSet.values"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +136,7 @@ impl FontFaceSetValues {
 
 /// Proof that the scope has `FontFaceSet.onloading`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FontFaceSet.loading_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceSetOnloading {
     _detected: (),
@@ -144,7 +144,7 @@ pub struct FontFaceSetOnloading {
 
 impl FontFaceSetOnloading {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "FontFaceSet.onloading"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "FontFaceSet.onloading"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +152,7 @@ impl FontFaceSetOnloading {
 
 /// Proof that the scope has `FontFaceSet.onloadingdone`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.FontFaceSet.loadingdone_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct FontFaceSetOnloadingdone {
     _detected: (),
@@ -160,7 +160,7 @@ pub struct FontFaceSetOnloadingdone {
 
 impl FontFaceSetOnloadingdone {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "FontFaceSet.onloadingdone"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "FontFaceSet.onloadingdone"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }

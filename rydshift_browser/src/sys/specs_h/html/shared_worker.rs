@@ -5,7 +5,7 @@
 
 /// `SharedWorker`: [MDN](https://developer.mozilla.org/docs/Web/API/SharedWorker).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SharedWorker`).
-#[cfg_attr(rydshift, rydshift::host(interface = "SharedWorker"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SharedWorker"))]
 pub struct SharedWorker {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct SharedWorker {
 impl std::ops::Deref for SharedWorker {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for SharedWorker {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SharedWorker {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SharedWorker {
 impl Eq for SharedWorker {}
 
 impl Handle for SharedWorker {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SharedWorker {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SharedWorker"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SharedWorker"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for SharedWorker {
 impl SharedWorker {
     /// `new SharedWorker(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SharedWorker.SharedWorker`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "SharedWorker", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "SharedWorker", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::SharedWorker,
@@ -65,7 +65,7 @@ impl SharedWorker {
 
     /// `new SharedWorker(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SharedWorker.SharedWorker`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "SharedWorker", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "SharedWorker", throws))]
     pub fn new_with_options(
         scope: &Window,
         feature: crate::features::SharedWorker,
@@ -78,21 +78,21 @@ impl SharedWorker {
 
     /// `SharedWorker.port`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SharedWorker.port`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "port"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "port"))]
     pub fn port(&self) -> MessagePort {
         match self.absent {}
     }
 
     /// `SharedWorker.onerror`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SharedWorker.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SharedWorker.onerror`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SharedWorker.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -101,20 +101,20 @@ impl SharedWorker {
 
 /// `WorkerNavigator`: [MDN](https://developer.mozilla.org/docs/Web/API/WorkerNavigator).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WorkerNavigator"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WorkerNavigator"))]
 pub struct WorkerNavigator {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WorkerNavigator {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WorkerNavigator {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -124,14 +124,14 @@ impl PartialEq for WorkerNavigator {
 impl Eq for WorkerNavigator {}
 
 impl Handle for WorkerNavigator {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WorkerNavigator {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WorkerNavigator"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WorkerNavigator"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

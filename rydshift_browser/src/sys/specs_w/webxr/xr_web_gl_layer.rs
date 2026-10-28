@@ -5,7 +5,7 @@
 
 /// `XRWebGLLayer`: [MDN](https://developer.mozilla.org/docs/Web/API/XRWebGLLayer).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRWebGLLayer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRWebGLLayer"))]
 pub struct XrWebGlLayer {
     pub(in crate::sys) parent: XrLayer,
 }
@@ -13,21 +13,21 @@ pub struct XrWebGlLayer {
 impl std::ops::Deref for XrWebGlLayer {
     type Target = XrLayer;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &XrLayer {
         &self.parent
     }
 }
 
 impl Clone for XrWebGlLayer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrWebGlLayer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for XrWebGlLayer {
 impl Eq for XrWebGlLayer {}
 
 impl Handle for XrWebGlLayer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrWebGlLayer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRWebGLLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRWebGLLayer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for XrWebGlLayer {
 impl XrWebGlLayer {
     /// `new XRWebGLLayer(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.XRWebGLLayer`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XRWebGLLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XRWebGLLayer", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::XrWebGlLayer,
@@ -66,7 +66,7 @@ impl XrWebGlLayer {
 
     /// `new XRWebGLLayer(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.XRWebGLLayer`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "XRWebGLLayer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "XRWebGLLayer", throws))]
     pub fn new_with_layer_init(
         scope: &Window,
         feature: crate::features::XrWebGlLayer,
@@ -80,42 +80,42 @@ impl XrWebGlLayer {
 
     /// `XRWebGLLayer.antialias`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.antialias`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "antialias"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "antialias"))]
     pub fn antialias(&self) -> bool {
         match self.absent {}
     }
 
     /// `XRWebGLLayer.ignoreDepthValues`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.ignoreDepthValues`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ignoreDepthValues"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ignoreDepthValues"))]
     pub fn ignore_depth_values(&self) -> bool {
         match self.absent {}
     }
 
     /// `XRWebGLLayer.framebuffer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.framebuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "framebuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "framebuffer"))]
     pub fn framebuffer(&self) -> Option<WebGlFramebuffer> {
         match self.absent {}
     }
 
     /// `XRWebGLLayer.framebufferWidth`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.framebufferWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "framebufferWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "framebufferWidth"))]
     pub fn framebuffer_width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `XRWebGLLayer.framebufferHeight`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.framebufferHeight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "framebufferHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "framebufferHeight"))]
     pub fn framebuffer_height(&self) -> u32 {
         match self.absent {}
     }
 
     /// `XRWebGLLayer.getViewport`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.getViewport`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getViewport", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getViewport", throws))]
     pub fn get_viewport(
         &self,
         view: &XrView,
@@ -128,7 +128,7 @@ impl XrWebGlLayer {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLLayer.getNativeFramebufferScaleFactor_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "XRWebGLLayer.getNativeFramebufferScaleFactor")
+        rydshift::web(static_method = "XRWebGLLayer.getNativeFramebufferScaleFactor")
     )]
     pub fn get_native_framebuffer_scale_factor(
         scope: &Window,
@@ -142,7 +142,7 @@ impl XrWebGlLayer {
 
 /// `XRSessionEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/XRSessionEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSessionEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRSessionEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRSessionEvent"))]
 pub struct XrSessionEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -150,21 +150,21 @@ pub struct XrSessionEvent {
 impl std::ops::Deref for XrSessionEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for XrSessionEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrSessionEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -174,14 +174,14 @@ impl PartialEq for XrSessionEvent {
 impl Eq for XrSessionEvent {}
 
 impl Handle for XrSessionEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrSessionEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRSessionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRSessionEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

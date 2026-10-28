@@ -6,42 +6,42 @@
 impl SvgfeTileElement {
     /// `SVGFETileElement.in1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in1"))]
     pub fn in_1(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFETileElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFETileElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFETileElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFETileElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFETileElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -49,7 +49,7 @@ impl SvgfeTileElement {
 
 /// `SVGFETurbulenceElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFETurbulenceElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFETurbulenceElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFETurbulenceElement"))]
 pub struct SvgfeTurbulenceElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -57,21 +57,21 @@ pub struct SvgfeTurbulenceElement {
 impl std::ops::Deref for SvgfeTurbulenceElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeTurbulenceElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeTurbulenceElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -81,14 +81,14 @@ impl PartialEq for SvgfeTurbulenceElement {
 impl Eq for SvgfeTurbulenceElement {}
 
 impl Handle for SvgfeTurbulenceElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeTurbulenceElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFETurbulenceElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFETurbulenceElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -97,70 +97,70 @@ impl Interface for SvgfeTurbulenceElement {
 impl SvgfeTurbulenceElement {
     /// `SVGFETurbulenceElement.baseFrequencyX`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseFrequencyX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseFrequencyX"))]
     pub fn base_frequency_x(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.baseFrequencyY`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseFrequencyY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseFrequencyY"))]
     pub fn base_frequency_y(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.numOctaves`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "numOctaves"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "numOctaves"))]
     pub fn num_octaves(&self) -> SvgAnimatedInteger {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.seed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "seed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "seed"))]
     pub fn seed(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.stitchTiles`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "stitchTiles"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "stitchTiles"))]
     pub fn stitch_tiles(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFETurbulenceElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
@@ -169,7 +169,7 @@ impl SvgfeTurbulenceElement {
 impl SvgfeTurbulenceElement {
     /// `SVGFETurbulenceElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }

@@ -6,14 +6,14 @@
 impl CssPositionTryDescriptors {
     /// `CSSPositionTryDescriptors.margin`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.margin`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "margin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "margin"))]
     pub fn margin(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.margin`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.margin`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "margin"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "margin"))]
     pub fn set_margin(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.marginTop`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginTop`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginTop"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginTop"))]
     pub fn margin_top(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginTop`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginTop`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginTop"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginTop"))]
     pub fn set_margin_top(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.marginRight`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginRight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginRight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginRight"))]
     pub fn margin_right(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginRight`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginRight`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginRight"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginRight"))]
     pub fn set_margin_right(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.marginBottom`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginBottom`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginBottom"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginBottom"))]
     pub fn margin_bottom(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginBottom`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginBottom`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginBottom"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginBottom"))]
     pub fn set_margin_bottom(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.marginLeft`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginLeft`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginLeft"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginLeft"))]
     pub fn margin_left(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginLeft`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginLeft`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginLeft"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginLeft"))]
     pub fn set_margin_left(&self, value: &str) {
         let _ = value;
         match self.absent {}

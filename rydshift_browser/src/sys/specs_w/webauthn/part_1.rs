@@ -8,7 +8,7 @@ impl PublicKeyCredential {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PublicKeyCredential.signalUnknownCredential_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PublicKeyCredential.signalUnknownCredential",
             throws,
             promise
@@ -27,7 +27,7 @@ impl PublicKeyCredential {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PublicKeyCredential.signalAllAcceptedCredentials_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PublicKeyCredential.signalAllAcceptedCredentials",
             throws,
             promise
@@ -46,7 +46,7 @@ impl PublicKeyCredential {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.PublicKeyCredential.signalCurrentUserDetails_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(
+        rydshift::web(
             static_method = "PublicKeyCredential.signalCurrentUserDetails",
             throws,
             promise
@@ -64,20 +64,20 @@ impl PublicKeyCredential {
 
 /// `AuthenticatorResponse`: [MDN](https://developer.mozilla.org/docs/Web/API/AuthenticatorResponse).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AuthenticatorResponse"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AuthenticatorResponse"))]
 pub struct AuthenticatorResponse {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AuthenticatorResponse {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AuthenticatorResponse {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -87,14 +87,14 @@ impl PartialEq for AuthenticatorResponse {
 impl Eq for AuthenticatorResponse {}
 
 impl Handle for AuthenticatorResponse {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AuthenticatorResponse {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AuthenticatorResponse"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AuthenticatorResponse"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -103,7 +103,7 @@ impl Interface for AuthenticatorResponse {
 impl AuthenticatorResponse {
     /// `AuthenticatorResponse.clientDataJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "clientDataJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "clientDataJSON"))]
     pub fn client_data_json(&self) -> Vec<u8> {
         match self.absent {}
     }
@@ -113,7 +113,7 @@ impl AuthenticatorResponse {
 /// Baseline widely available.
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "AuthenticatorAttestationResponse")
+    rydshift::web(interface = "AuthenticatorAttestationResponse")
 )]
 pub struct AuthenticatorAttestationResponse {
     pub(in crate::sys) parent: AuthenticatorResponse,
@@ -122,21 +122,21 @@ pub struct AuthenticatorAttestationResponse {
 impl std::ops::Deref for AuthenticatorAttestationResponse {
     type Target = AuthenticatorResponse;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AuthenticatorResponse {
         &self.parent
     }
 }
 
 impl Clone for AuthenticatorAttestationResponse {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AuthenticatorAttestationResponse {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -146,7 +146,7 @@ impl PartialEq for AuthenticatorAttestationResponse {
 impl Eq for AuthenticatorAttestationResponse {}
 
 impl Handle for AuthenticatorAttestationResponse {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -155,7 +155,7 @@ impl Handle for AuthenticatorAttestationResponse {
 impl Interface for AuthenticatorAttestationResponse {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "AuthenticatorAttestationResponse")
+        rydshift::web(instance_of = "AuthenticatorAttestationResponse")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -165,35 +165,35 @@ impl Interface for AuthenticatorAttestationResponse {
 impl AuthenticatorAttestationResponse {
     /// `AuthenticatorAttestationResponse.attestationObject`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "attestationObject"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "attestationObject"))]
     pub fn attestation_object(&self) -> Vec<u8> {
         match self.absent {}
     }
 
     /// `AuthenticatorAttestationResponse.getTransports`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTransports"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTransports"))]
     pub fn get_transports(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `AuthenticatorAttestationResponse.getAuthenticatorData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAuthenticatorData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAuthenticatorData", throws))]
     pub fn get_authenticator_data(&self) -> Result<Vec<u8>, JsError> {
         match self.absent {}
     }
 
     /// `AuthenticatorAttestationResponse.getPublicKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getPublicKey", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPublicKey", throws))]
     pub fn get_public_key(&self) -> Result<Option<Vec<u8>>, JsError> {
         match self.absent {}
     }
 
     /// `AuthenticatorAttestationResponse.getPublicKeyAlgorithm`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getPublicKeyAlgorithm", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPublicKeyAlgorithm", throws))]
     pub fn get_public_key_algorithm(&self) -> Result<i32, JsError> {
         match self.absent {}
     }

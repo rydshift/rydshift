@@ -5,20 +5,20 @@
 
 /// `PermissionsPolicy`: [MDN](https://developer.mozilla.org/docs/Web/API/PermissionsPolicy).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PermissionsPolicy`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PermissionsPolicy"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PermissionsPolicy"))]
 pub struct PermissionsPolicy {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PermissionsPolicy {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PermissionsPolicy {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for PermissionsPolicy {
 impl Eq for PermissionsPolicy {}
 
 impl Handle for PermissionsPolicy {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PermissionsPolicy {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PermissionsPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PermissionsPolicy"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for PermissionsPolicy {
 impl PermissionsPolicy {
     /// `PermissionsPolicy.allowsFeature`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PermissionsPolicy.allowsFeature`).
-    #[cfg_attr(rydshift, rydshift::host(method = "allowsFeature"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "allowsFeature"))]
     pub fn allows_feature(&self, feature: &str) -> bool {
         let _ = feature;
         match self.absent {}
@@ -52,7 +52,7 @@ impl PermissionsPolicy {
 
     /// `PermissionsPolicy.allowsFeature`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PermissionsPolicy.allowsFeature`).
-    #[cfg_attr(rydshift, rydshift::host(method = "allowsFeature"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "allowsFeature"))]
     pub fn allows_feature_with_origin(&self, feature: &str, origin: &str) -> bool {
         let _ = (feature, origin);
         match self.absent {}
@@ -60,21 +60,21 @@ impl PermissionsPolicy {
 
     /// `PermissionsPolicy.features`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PermissionsPolicy.features`).
-    #[cfg_attr(rydshift, rydshift::host(method = "features"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "features"))]
     pub fn features(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `PermissionsPolicy.allowedFeatures`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PermissionsPolicy.allowedFeatures`).
-    #[cfg_attr(rydshift, rydshift::host(method = "allowedFeatures"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "allowedFeatures"))]
     pub fn allowed_features(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `PermissionsPolicy.getAllowlistForFeature`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PermissionsPolicy.getAllowlistForFeature`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAllowlistForFeature"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAllowlistForFeature"))]
     pub fn get_allowlist_for_feature(&self, feature: &str) -> Vec<String> {
         let _ = feature;
         match self.absent {}

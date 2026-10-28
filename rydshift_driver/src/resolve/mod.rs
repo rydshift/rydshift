@@ -12,12 +12,13 @@ mod expr;
 mod for_loops;
 pub mod format;
 mod generics;
-mod host;
+pub(crate) mod host;
 mod items;
 mod layouts;
 mod literals;
 mod paths;
 mod reporting;
+pub mod resolution;
 mod selection;
 pub mod spans;
 mod target;
@@ -27,7 +28,6 @@ mod types;
 use std::cell::{Cell, Ref, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 
-use body::proofs::bounds::termination;
 use deferred::{Deferred, Errors};
 use layouts::{LayoutDemands, LayoutNeed};
 use rustc_data_structures::fx::FxHashMap;
@@ -37,34 +37,16 @@ use rustc_middle::ty::{TyCtxt, TypingEnv};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::Representation;
 use rydshift_ir::crossing::{IntegerSites, StdCallee};
-use rydshift_ir::decisions::Decisions;
 use rydshift_ir::island::classification::Hosting;
-use rydshift_ir::island::home::{IslandHome, has_island_functions};
+use rydshift_ir::island::home::has_island_functions;
 use rydshift_ir::island::select::Export;
 use rydshift_ir::item::Item;
 use rydshift_ir::link::{Failure, ItemKey, ItemPath, Library, PortableNeed};
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::symbol::{CrateKey, ModuleId, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::translation::{Settings, Translation};
-use rydshift_ir::{Crate, CrateKind, Entry, Linked, Module, Origin, TargetFamily};
+use rydshift_ir::{Linked, Origin};
 use spans::SpanTable;
-
-/// What resolving a crate produces: the modules that resolved completely, and whether any
-/// did not.
-pub struct Resolution {
-    pub krate: Crate,
-    pub spans: SpanTable,
-    pub failure: Option<ErrorGuaranteed>,
-    /// The key of each item of the crate, by which the crates that use it find it.
-    pub keys: Vec<(ItemKey, SymbolId)>,
-    /// What cannot be translated in a dependency, kept with its items.
-    pub failures: Vec<Failure>,
-    /// The items that cannot be translated, and every item declared in one.
-    pub absent: Vec<ItemPath>,
-    /// The types each function and impl of the crate needs the layouts of, for the crates
-    /// that call them.
-    pub needs: Vec<(SymbolId, Vec<PortableNeed>)>,
-}
 
 pub struct Resolver<'tcx> {
     pub tcx: TyCtxt<'tcx>,
@@ -108,7 +90,9 @@ pub struct Resolver<'tcx> {
     linked_needs: FxHashMap<SymbolId, Vec<PortableNeed>>,
     /// Those rebuilt here, or what of them cannot be.
     rebuilt_needs: RefCell<FxHashMap<DefId, Result<Vec<LayoutNeed<'tcx>>, String>>>,
-    /// What `#[rydshift::host(..)]` says of each item read so far.
+    /// The platforms whose bindings the back end reaches, which selection says.
+    reach: host::Reach,
+    /// What a platform's attribute says of each item read so far.
     host_items: RefCell<FxHashMap<DefId, Option<host::HostItem>>>,
     /// What `[translation]` decides of the crate.
     translation: Translation,
@@ -166,6 +150,12 @@ impl<'tcx> Resolver<'tcx> {
         self.set_aside = set_aside;
         self.islands = islands;
         self.opaque = opaque;
+        self
+    }
+
+    /// The resolver, told which platforms the back end reaches.
+    pub fn reaching(mut self, reach: host::Reach) -> Self {
+        self.reach = reach;
         self
     }
 
@@ -339,6 +329,10 @@ pub fn declare_crate(
     let resolver = Resolver {
         tcx,
         set_aside: BTreeSet::new(),
+        reach: host::Reach {
+            backend: String::new(),
+            hosts: BTreeSet::new(),
+        },
         islands: BTreeMap::new(),
         opaque: BTreeMap::new(),
         spans: RefCell::new(SpanTable::new(own)),
@@ -372,121 +366,4 @@ pub fn declare_crate(
     }
     resolver.current.set(None);
     (resolver, module_defs)
-}
-
-/// Resolves the items the crate translates.
-pub fn resolve_crate<'tcx>(
-    resolver: Resolver<'tcx>,
-    module_defs: &[LocalDefId],
-    origin: Origin,
-) -> Resolution {
-    let tcx = resolver.tcx;
-    let root = CRATE_DEF_ID;
-    resolver.read_host_attributes();
-    resolver.read_translation();
-    let mut modules: Vec<Module> = Vec::new();
-    for module in module_defs {
-        let Some(id) = resolver.module_of(*module) else {
-            continue;
-        };
-        resolver.current.set(Some(id));
-        modules.push(Module {
-            id,
-            path: module_path(tcx, *module),
-            items: items::resolve_items(&resolver, *module),
-        });
-    }
-    resolver.current.set(resolver.module_of(root));
-    let crate_wide = resolver.crate_decided();
-    let items: Vec<_> = resolver
-        .symbol_ids
-        .borrow()
-        .iter()
-        .filter_map(|(def, symbol)| {
-            Some((*symbol, resolver.decided_at(def.as_local()?, &crate_wide)?))
-        })
-        .collect();
-    let decisions = Decisions::new(crate_wide, items);
-    let kind = match tcx.entry_fn(()) {
-        Some((main, _)) => {
-            let symbol = resolver.symbol_of(main);
-            if symbol.is_none() {
-                resolver.error(
-                    tcx.def_span(main),
-                    "rydshift: the entry function is not an item",
-                );
-            }
-            // Either failure is reported where `main` is.
-            let entry = symbol
-                .zip(termination(&resolver, main))
-                .map(|(symbol, termination)| Entry {
-                    symbol,
-                    termination,
-                });
-            CrateKind::Binary { entry }
-        }
-        None => CrateKind::Library,
-    };
-    let settled = resolver.settle_layouts();
-    let failures = match resolver.errors {
-        Errors::Deferred => resolver.settle_failures(&mut modules),
-        Errors::Reported => {
-            resolver.reject_linked_failures(&modules);
-            Vec::new()
-        }
-    };
-    resolver.leave_out_dependents(&modules);
-    let failed = resolver.failed_modules.borrow().clone();
-    modules.retain(|module| !failed.contains(&module.id));
-    let keys = resolver
-        .symbol_ids
-        .borrow()
-        .iter()
-        .map(|(def_id, symbol)| (item_key(tcx, *def_id), *symbol))
-        .collect();
-    let failed: BTreeSet<SymbolId> = failures
-        .iter()
-        .flat_map(|failure| failure.symbols.iter().copied())
-        .collect();
-    let absent = resolver
-        .symbol_ids
-        .borrow()
-        .iter()
-        .filter(|(_, symbol)| failed.contains(symbol))
-        .map(|(def_id, _)| item_path(tcx, *def_id))
-        .collect();
-    Resolution {
-        failure: resolver.failure.get(),
-        keys,
-        failures,
-        absent,
-        needs: settled.needs,
-        krate: Crate {
-            name: tcx.crate_name(LOCAL_CRATE).to_string(),
-            key: local_crate_key(tcx),
-            origin,
-            island: IslandHome::None,
-            kind,
-            decisions,
-            program: resolver.program(),
-            integer_sites: resolver.integer_sites.take().into_iter().collect(),
-            target_family: if tcx
-                .sess
-                .target
-                .families
-                .iter()
-                .any(|family| family == "unix")
-            {
-                TargetFamily::Unix
-            } else {
-                TargetFamily::Other
-            },
-            table_group: target::table_group(tcx),
-            modules,
-            linked: resolver.linked_crates,
-            symbols: resolver.symbols.into_inner(),
-            layouts: settled.layouts,
-        },
-        spans: resolver.spans.into_inner(),
-    }
 }

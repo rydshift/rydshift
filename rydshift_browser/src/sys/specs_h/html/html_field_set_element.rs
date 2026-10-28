@@ -5,7 +5,7 @@
 
 /// `HTMLFieldSetElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLFieldSetElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLFieldSetElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLFieldSetElement"))]
 pub struct HtmlFieldSetElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlFieldSetElement {
 impl std::ops::Deref for HtmlFieldSetElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlFieldSetElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlFieldSetElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlFieldSetElement {
 impl Eq for HtmlFieldSetElement {}
 
 impl Handle for HtmlFieldSetElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlFieldSetElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLFieldSetElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLFieldSetElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlFieldSetElement {
 impl HtmlFieldSetElement {
     /// `HTMLFieldSetElement.disabled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "disabled"))]
     pub fn disabled(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.disabled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "disabled"))]
     pub fn set_disabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -68,21 +68,21 @@ impl HtmlFieldSetElement {
 
     /// `HTMLFieldSetElement.form`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "form"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "form"))]
     pub fn form(&self) -> Option<HtmlFormElement> {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.name`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "name"))]
     pub fn set_name(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -90,35 +90,35 @@ impl HtmlFieldSetElement {
 
     /// `HTMLFieldSetElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.elements`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "elements"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "elements"))]
     pub fn elements(&self) -> HtmlCollection {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.willValidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "willValidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "willValidate"))]
     pub fn will_validate(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.validity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validity"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validity"))]
     pub fn validity(&self) -> ValidityState {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.validationMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "validationMessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "validationMessage"))]
     pub fn validation_message(&self) -> String {
         match self.absent {}
     }
@@ -127,21 +127,21 @@ impl HtmlFieldSetElement {
 impl HtmlFieldSetElement {
     /// `HTMLFieldSetElement.checkValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "checkValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "checkValidity"))]
     pub fn check_validity(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.reportValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "reportValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reportValidity"))]
     pub fn report_validity(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLFieldSetElement.setCustomValidity`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setCustomValidity"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setCustomValidity"))]
     pub fn set_custom_validity(&self, error: &str) {
         let _ = error;
         match self.absent {}
@@ -150,7 +150,7 @@ impl HtmlFieldSetElement {
 
 /// `HTMLLegendElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLLegendElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLLegendElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLLegendElement"))]
 pub struct HtmlLegendElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -158,21 +158,21 @@ pub struct HtmlLegendElement {
 impl std::ops::Deref for HtmlLegendElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlLegendElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlLegendElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -182,14 +182,14 @@ impl PartialEq for HtmlLegendElement {
 impl Eq for HtmlLegendElement {}
 
 impl Handle for HtmlLegendElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlLegendElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLLegendElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLLegendElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

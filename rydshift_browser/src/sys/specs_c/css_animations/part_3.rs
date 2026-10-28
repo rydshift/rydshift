@@ -6,14 +6,14 @@
 impl MathMlElement {
     /// `MathMLElement.onanimationstart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onanimationstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onanimationstart"))]
     pub fn onanimationstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.onanimationstart`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onanimationstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onanimationstart"))]
     pub fn set_onanimationstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl MathMlElement {
 
     /// `MathMLElement.onanimationiteration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onanimationiteration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onanimationiteration"))]
     pub fn onanimationiteration(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.onanimationiteration`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onanimationiteration"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onanimationiteration"))]
     pub fn set_onanimationiteration(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl MathMlElement {
 
     /// `MathMLElement.onanimationend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onanimationend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onanimationend"))]
     pub fn onanimationend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MathMLElement.onanimationend`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onanimationend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onanimationend"))]
     pub fn set_onanimationend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -51,7 +51,7 @@ impl MathMlElement {
 
     /// `MathMLElement.onanimationcancel`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Element.animationcancel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onanimationcancel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onanimationcancel"))]
     pub fn onanimationcancel(
         &self,
         feature: crate::features::MathMlElementOnanimationcancel,
@@ -62,7 +62,7 @@ impl MathMlElement {
 
     /// `MathMLElement.onanimationcancel`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Element.animationcancel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onanimationcancel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onanimationcancel"))]
     pub fn set_onanimationcancel(
         &self,
         feature: crate::features::MathMlElementOnanimationcancel,
@@ -74,21 +74,21 @@ impl MathMlElement {
 }
 
 /// The dictionary `AnimationEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AnimationEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "animationName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "animationName"))]
     pub animation_name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "elapsedTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "elapsedTime"))]
     pub elapsed_time: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pseudoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pseudoElement"))]
     pub pseudo_element: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "animation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "animation"))]
     pub animation: Option<Option<CssAnimation>>,
 }

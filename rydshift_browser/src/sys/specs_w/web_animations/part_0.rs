@@ -6,14 +6,14 @@
 impl Document {
     /// `Document.timeline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timeline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timeline"))]
     pub fn timeline(&self) -> DocumentTimeline {
         match self.absent {}
     }
 
     /// `Document.getAnimations`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAnimations"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAnimations"))]
     pub fn get_animations(&self) -> Vec<Animation> {
         match self.absent {}
     }
@@ -22,7 +22,7 @@ impl Document {
 impl ShadowRoot {
     /// `ShadowRoot.getAnimations`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAnimations"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAnimations"))]
     pub fn get_animations(&self) -> Vec<Animation> {
         match self.absent {}
     }
@@ -31,7 +31,7 @@ impl ShadowRoot {
 impl Element {
     /// `Element.animate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "animate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "animate", throws))]
     pub fn animate(&self, keyframes: &JsValue) -> Result<Animation, JsError> {
         let _ = keyframes;
         match self.absent {}
@@ -39,7 +39,7 @@ impl Element {
 
     /// `Element.animate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "animate", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "animate", throws))]
     pub fn animate_with_options(
         &self,
         keyframes: &JsValue,
@@ -51,14 +51,14 @@ impl Element {
 
     /// `Element.getAnimations`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAnimations", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAnimations", throws))]
     pub fn get_animations(&self) -> Result<Vec<Animation>, SyntaxError> {
         match self.absent {}
     }
 
     /// `Element.getAnimations`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getAnimations", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAnimations", throws))]
     pub fn get_animations_with_options(
         &self,
         options: &GetAnimationsOptions,
@@ -70,20 +70,20 @@ impl Element {
 
 /// `AnimationTimeline`: [MDN](https://developer.mozilla.org/docs/Web/API/AnimationTimeline).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AnimationTimeline"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AnimationTimeline"))]
 pub struct AnimationTimeline {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AnimationTimeline {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AnimationTimeline {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -93,14 +93,14 @@ impl PartialEq for AnimationTimeline {
 impl Eq for AnimationTimeline {}
 
 impl Handle for AnimationTimeline {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AnimationTimeline {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AnimationTimeline"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AnimationTimeline"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -108,7 +108,7 @@ impl Interface for AnimationTimeline {
 
 /// `DocumentTimeline`: [MDN](https://developer.mozilla.org/docs/Web/API/DocumentTimeline).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DocumentTimeline"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DocumentTimeline"))]
 pub struct DocumentTimeline {
     pub(in crate::sys) parent: AnimationTimeline,
 }
@@ -116,21 +116,21 @@ pub struct DocumentTimeline {
 impl std::ops::Deref for DocumentTimeline {
     type Target = AnimationTimeline;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AnimationTimeline {
         &self.parent
     }
 }
 
 impl Clone for DocumentTimeline {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DocumentTimeline {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -140,14 +140,14 @@ impl PartialEq for DocumentTimeline {
 impl Eq for DocumentTimeline {}
 
 impl Handle for DocumentTimeline {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DocumentTimeline {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DocumentTimeline"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DocumentTimeline"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -156,14 +156,14 @@ impl Interface for DocumentTimeline {
 impl DocumentTimeline {
     /// `new DocumentTimeline(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DocumentTimeline", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DocumentTimeline", throws))]
     pub fn new(scope: &Window) -> Result<DocumentTimeline, JsError> {
         match scope.absent {}
     }
 
     /// `new DocumentTimeline(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DocumentTimeline", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DocumentTimeline", throws))]
     pub fn new_with_options(
         scope: &Window,
         options: &DocumentTimelineOptions,

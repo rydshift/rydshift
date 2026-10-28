@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// What `HtmlOptionElementSetSelected` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlOptionElementSetSelectedError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
     NotSupported(DomException),
 }
 
@@ -25,11 +25,11 @@ impl From<HtmlOptionElementSetSelectedError> for crate::Error {
 }
 
 /// What `HtmlTextAreaElementSetRangeText` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum HtmlTextAreaElementSetRangeTextError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -43,11 +43,11 @@ impl From<HtmlTextAreaElementSetRangeTextError> for crate::Error {
 }
 
 /// What `CanvasRenderingContext2DCreatePattern` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CanvasRenderingContext2DCreatePatternError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
 }
 
@@ -63,15 +63,15 @@ impl From<CanvasRenderingContext2DCreatePatternError> for crate::Error {
 }
 
 /// What `CanvasRenderingContext2DCreateImageData` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CanvasRenderingContext2DCreateImageDataError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
 }
 
@@ -91,17 +91,17 @@ impl From<CanvasRenderingContext2DCreateImageDataError> for crate::Error {
 }
 
 /// What `CanvasRenderingContext2DGetImageData` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CanvasRenderingContext2DGetImageDataError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
     Security(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
 }
 
@@ -120,11 +120,11 @@ impl From<CanvasRenderingContext2DGetImageDataError> for crate::Error {
 }
 
 /// What `CanvasGradientAddColorStop` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CanvasGradientAddColorStopError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
 }
 
@@ -138,11 +138,11 @@ impl From<CanvasGradientAddColorStopError> for crate::Error {
 }
 
 /// What `OffscreenCanvasRenderingContext2DCreatePattern` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum OffscreenCanvasRenderingContext2DCreatePatternError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
     Syntax(DomException),
 }
 
@@ -160,15 +160,15 @@ impl From<OffscreenCanvasRenderingContext2DCreatePatternError> for crate::Error 
 }
 
 /// What `OffscreenCanvasRenderingContext2DCreateImageData` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum OffscreenCanvasRenderingContext2DCreateImageDataError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
-    #[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
     Type(JsError),
-    #[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+    #[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
     Range(JsError),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
     InvalidState(DomException),
 }
 

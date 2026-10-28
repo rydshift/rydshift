@@ -6,7 +6,7 @@
 impl HtmlElement {
     /// `HTMLElement.writingSuggestions`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLElement.writingSuggestions`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "writingSuggestions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writingSuggestions"))]
     pub fn writing_suggestions(
         &self,
         feature: crate::features::HtmlElementWritingSuggestions,
@@ -17,7 +17,7 @@ impl HtmlElement {
 
     /// `HTMLElement.writingSuggestions`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLElement.writingSuggestions`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "writingSuggestions"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "writingSuggestions"))]
     pub fn set_writing_suggestions(
         &self,
         feature: crate::features::HtmlElementWritingSuggestions,
@@ -29,7 +29,7 @@ impl HtmlElement {
 
     /// `HTMLElement.autocapitalize`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.autocapitalize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "autocapitalize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "autocapitalize"))]
     pub fn autocapitalize(&self, feature: crate::features::HtmlElementAutocapitalize) -> String {
         let _ = feature;
         match self.absent {}
@@ -37,7 +37,7 @@ impl HtmlElement {
 
     /// `HTMLElement.autocapitalize`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.autocapitalize`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "autocapitalize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "autocapitalize"))]
     pub fn set_autocapitalize(
         &self,
         feature: crate::features::HtmlElementAutocapitalize,
@@ -49,7 +49,7 @@ impl HtmlElement {
 
     /// `HTMLElement.autocorrect`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.autocorrect`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "autocorrect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "autocorrect"))]
     pub fn autocorrect(&self, feature: crate::features::HtmlElementAutocorrect) -> bool {
         let _ = feature;
         match self.absent {}
@@ -57,7 +57,7 @@ impl HtmlElement {
 
     /// `HTMLElement.autocorrect`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.autocorrect`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "autocorrect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "autocorrect"))]
     pub fn set_autocorrect(&self, feature: crate::features::HtmlElementAutocorrect, value: bool) {
         let _ = (feature, value);
         match self.absent {}
@@ -65,14 +65,14 @@ impl HtmlElement {
 
     /// `HTMLElement.innerText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "innerText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "innerText"))]
     pub fn inner_text(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLElement.innerText`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "innerText"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "innerText"))]
     pub fn set_inner_text(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -80,14 +80,14 @@ impl HtmlElement {
 
     /// `HTMLElement.outerText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "outerText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "outerText"))]
     pub fn outer_text(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLElement.outerText`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "outerText", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "outerText", throws))]
     pub fn set_outer_text(&self, value: &str) -> Result<(), HtmlElementSetOuterTextError> {
         let _ = value;
         match self.absent {}

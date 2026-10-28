@@ -4,12 +4,12 @@
 // again; never edit it.
 
 /// One of the platform's types the union `StringOrAudioSinkInfo` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrAudioSinkInfo {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioSinkInfo"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioSinkInfo"))]
     AudioSinkInfo(AudioSinkInfo),
 }
 
@@ -32,10 +32,10 @@ impl From<AudioSinkInfo> for StringOrAudioSinkInfo {
 }
 
 /// One of the platform's types the union `StringOrAudioSinkOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrAudioSinkOptions {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     AudioSinkOptions(Box<AudioSinkOptions>),
 }
@@ -59,11 +59,11 @@ impl From<AudioSinkOptions> for StringOrAudioSinkOptions {
 }
 
 /// One of the platform's types the union `AlgorithmIdentifier` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum AlgorithmIdentifier {
     Object(JsValue),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -86,7 +86,7 @@ impl From<&str> for AlgorithmIdentifier {
 }
 
 /// One of the platform's types the union `BufferSourceOrJsonWebKey` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BufferSourceOrJsonWebKey {
     BufferSource(Vec<u8>),
@@ -106,11 +106,11 @@ impl From<JsonWebKey> for BufferSourceOrJsonWebKey {
 }
 
 /// One of the platform's types the union `Float32List` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum Float32List {
     Float32Array(JsValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     GLfloatSequence(Vec<f32>),
 }
 
@@ -127,22 +127,22 @@ impl From<Vec<f32>> for Float32List {
 }
 
 /// One of the platform's types the union `TexImageSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum TexImageSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageBitmap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageBitmap"))]
     ImageBitmap(ImageBitmap),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageData"))]
     ImageData(ImageData),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLImageElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLImageElement"))]
     HtmlImageElement(HtmlImageElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLCanvasElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLCanvasElement"))]
     HtmlCanvasElement(HtmlCanvasElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLVideoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLVideoElement"))]
     HtmlVideoElement(HtmlVideoElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OffscreenCanvas"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OffscreenCanvas"))]
     OffscreenCanvas(OffscreenCanvas),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoFrame"))]
     VideoFrame(VideoFrame),
 }
 
@@ -189,11 +189,11 @@ impl From<VideoFrame> for TexImageSource {
 }
 
 /// One of the platform's types the union `Int32List` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum Int32List {
     Int32Array(JsValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     GLintSequence(Vec<i32>),
 }
 

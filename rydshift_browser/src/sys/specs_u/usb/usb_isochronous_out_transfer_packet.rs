@@ -5,23 +5,20 @@
 
 /// `USBIsochronousOutTransferPacket`: [MDN](https://developer.mozilla.org/docs/Web/API/USBIsochronousOutTransferPacket).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USBIsochronousOutTransferPacket`).
-#[cfg_attr(
-    rydshift,
-    rydshift::host(interface = "USBIsochronousOutTransferPacket")
-)]
+#[cfg_attr(rydshift, rydshift::web(interface = "USBIsochronousOutTransferPacket"))]
 pub struct UsbIsochronousOutTransferPacket {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UsbIsochronousOutTransferPacket {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UsbIsochronousOutTransferPacket {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -31,7 +28,7 @@ impl PartialEq for UsbIsochronousOutTransferPacket {
 impl Eq for UsbIsochronousOutTransferPacket {}
 
 impl Handle for UsbIsochronousOutTransferPacket {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -40,7 +37,7 @@ impl Handle for UsbIsochronousOutTransferPacket {
 impl Interface for UsbIsochronousOutTransferPacket {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "USBIsochronousOutTransferPacket")
+        rydshift::web(instance_of = "USBIsochronousOutTransferPacket")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -52,7 +49,7 @@ impl UsbIsochronousOutTransferPacket {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBIsochronousOutTransferPacket.USBIsochronousOutTransferPacket`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "USBIsochronousOutTransferPacket", throws)
+        rydshift::web(constructor = "USBIsochronousOutTransferPacket", throws)
     )]
     pub fn new(
         scope: &Global,
@@ -67,7 +64,7 @@ impl UsbIsochronousOutTransferPacket {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBIsochronousOutTransferPacket.USBIsochronousOutTransferPacket`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "USBIsochronousOutTransferPacket", throws)
+        rydshift::web(constructor = "USBIsochronousOutTransferPacket", throws)
     )]
     pub fn new_with_bytes_written(
         scope: &Global,
@@ -81,14 +78,14 @@ impl UsbIsochronousOutTransferPacket {
 
     /// `USBIsochronousOutTransferPacket.bytesWritten`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBIsochronousOutTransferPacket.bytesWritten`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "bytesWritten"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bytesWritten"))]
     pub fn bytes_written(&self) -> u32 {
         match self.absent {}
     }
 
     /// `USBIsochronousOutTransferPacket.status`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBIsochronousOutTransferPacket.status`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "status"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "status"))]
     pub fn status(&self) -> UsbTransferStatus {
         match self.absent {}
     }
@@ -96,23 +93,20 @@ impl UsbIsochronousOutTransferPacket {
 
 /// `USBIsochronousOutTransferResult`: [MDN](https://developer.mozilla.org/docs/Web/API/USBIsochronousOutTransferResult).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USBIsochronousOutTransferResult`).
-#[cfg_attr(
-    rydshift,
-    rydshift::host(interface = "USBIsochronousOutTransferResult")
-)]
+#[cfg_attr(rydshift, rydshift::web(interface = "USBIsochronousOutTransferResult"))]
 pub struct UsbIsochronousOutTransferResult {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UsbIsochronousOutTransferResult {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UsbIsochronousOutTransferResult {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -122,7 +116,7 @@ impl PartialEq for UsbIsochronousOutTransferResult {
 impl Eq for UsbIsochronousOutTransferResult {}
 
 impl Handle for UsbIsochronousOutTransferResult {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -131,7 +125,7 @@ impl Handle for UsbIsochronousOutTransferResult {
 impl Interface for UsbIsochronousOutTransferResult {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "USBIsochronousOutTransferResult")
+        rydshift::web(instance_of = "USBIsochronousOutTransferResult")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -143,7 +137,7 @@ impl UsbIsochronousOutTransferResult {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBIsochronousOutTransferResult.USBIsochronousOutTransferResult`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "USBIsochronousOutTransferResult", throws)
+        rydshift::web(constructor = "USBIsochronousOutTransferResult", throws)
     )]
     pub fn new(
         scope: &Global,
@@ -156,7 +150,7 @@ impl UsbIsochronousOutTransferResult {
 
     /// `USBIsochronousOutTransferResult.packets`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBIsochronousOutTransferResult.packets`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "packets"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "packets"))]
     pub fn packets(&self) -> Vec<UsbIsochronousOutTransferPacket> {
         match self.absent {}
     }
@@ -164,20 +158,20 @@ impl UsbIsochronousOutTransferResult {
 
 /// `USBDevice`: [MDN](https://developer.mozilla.org/docs/Web/API/USBDevice).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice`).
-#[cfg_attr(rydshift, rydshift::host(interface = "USBDevice"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "USBDevice"))]
 pub struct UsbDevice {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UsbDevice {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UsbDevice {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -187,14 +181,14 @@ impl PartialEq for UsbDevice {
 impl Eq for UsbDevice {}
 
 impl Handle for UsbDevice {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UsbDevice {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "USBDevice"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "USBDevice"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

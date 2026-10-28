@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Clipboard.write`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Clipboard.write`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ClipboardWrite {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct ClipboardWrite {
 
 impl ClipboardWrite {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Clipboard.write"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Clipboard.write"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl ClipboardWrite {
 
 /// Proof that the scope has `PressureObserver`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureObserver`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct PressureObserver {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct PressureObserver {
 
 impl PressureObserver {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "PressureObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "PressureObserver"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl PressureObserver {
 
 /// Proof that the scope has `PressureRecord`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PressureRecord`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct PressureRecord {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct PressureRecord {
 
 impl PressureRecord {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "PressureRecord"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "PressureRecord"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl PressureRecord {
 
 /// Proof that the scope has `ContactAddress`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactAddress`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ContactAddress {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct ContactAddress {
 
 impl ContactAddress {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "ContactAddress"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "ContactAddress"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl ContactAddress {
 
 /// Proof that the scope has `ContactsManager`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ContactsManager`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ContactsManager {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct ContactsManager {
 
 impl ContactsManager {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "ContactsManager"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "ContactsManager"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl ContactsManager {
 
 /// Proof that the scope has `ContentIndex`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ContentIndex`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ContentIndex {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct ContentIndex {
 
 impl ContentIndex {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "ContentIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "ContentIndex"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl ContentIndex {
 
 /// Proof that the scope has `ContentIndexEvent`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.ContentIndexEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ContentIndexEvent {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct ContentIndexEvent {
 
 impl ContentIndexEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "ContentIndexEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "ContentIndexEvent"))]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl ContentIndexEvent {
 
 /// Proof that the scope has `CookieStore`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieStore`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CookieStore {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct CookieStore {
 
 impl CookieStore {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CookieStore"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CookieStore"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl CookieStore {
 
 /// Proof that the scope has `CookieStoreManager`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.CookieStoreManager`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CookieStoreManager {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct CookieStoreManager {
 
 impl CookieStoreManager {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CookieStoreManager"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CookieStoreManager"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl CookieStoreManager {
 
 /// Proof that the scope has `CookieChangeEvent`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CookieChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CookieChangeEvent {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct CookieChangeEvent {
 
 impl CookieChangeEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CookieChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CookieChangeEvent"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -165,7 +165,7 @@ impl CookieChangeEvent {
 
 /// Proof that the scope has `ExtendableCookieChangeEvent`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ExtendableCookieChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ExtendableCookieChangeEvent {
     _detected: (),
@@ -173,10 +173,7 @@ pub struct ExtendableCookieChangeEvent {
 
 impl ExtendableCookieChangeEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_global = "ExtendableCookieChangeEvent")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "ExtendableCookieChangeEvent"))]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
     }
@@ -184,7 +181,7 @@ impl ExtendableCookieChangeEvent {
 
 /// Proof that the scope has `CrashReportContext`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.CrashReportContext`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CrashReportContext {
     _detected: (),
@@ -192,7 +189,7 @@ pub struct CrashReportContext {
 
 impl CrashReportContext {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CrashReportContext"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CrashReportContext"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

@@ -6,7 +6,7 @@
 impl Global {
     /// `Global.clearTimeout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearTimeout"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearTimeout"))]
     pub fn clear_timeout_with_id(&self, id: i32) {
         let _ = id;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Global {
 
     /// `Global.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setInterval", throws))]
     pub fn set_interval(&self, handler: TimerHandler) -> Result<i32, JsError> {
         let _ = handler;
         match self.absent {}
@@ -22,7 +22,7 @@ impl Global {
 
     /// `Global.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setInterval", throws))]
     pub fn set_interval_with_timeout(
         &self,
         handler: TimerHandler,
@@ -34,7 +34,7 @@ impl Global {
 
     /// `Global.setInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setInterval", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setInterval", throws, variadic))]
     pub fn set_interval_with_timeout_and_arguments(
         &self,
         handler: TimerHandler,
@@ -47,14 +47,14 @@ impl Global {
 
     /// `Global.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearInterval"))]
     pub fn clear_interval(&self) {
         match self.absent {}
     }
 
     /// `Global.clearInterval`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearInterval"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearInterval"))]
     pub fn clear_interval_with_id(&self, id: i32) {
         let _ = id;
         match self.absent {}
@@ -62,7 +62,7 @@ impl Global {
 
     /// `Global.queueMicrotask`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "queueMicrotask"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queueMicrotask"))]
     pub fn queue_microtask(&self, callback: &JsFunction) {
         let _ = callback;
         match self.absent {}
@@ -70,10 +70,7 @@ impl Global {
 
     /// `Global.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source(
         &self,
         image: ImageBitmapSource,
@@ -84,10 +81,7 @@ impl Global {
 
     /// `Global.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_image_bitmap_options(
         &self,
         image: ImageBitmapSource,
@@ -99,10 +93,7 @@ impl Global {
 
     /// `Global.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long(
         &self,
         image: ImageBitmapSource,
@@ -119,10 +110,7 @@ impl Global {
 impl Global {
     /// `Global.createImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "createImageBitmap", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "createImageBitmap", throws, promise))]
     pub fn create_image_bitmap_with_image_bitmap_source_and_long_and_long_and_long_and_long_and_image_bitmap_options(
         &self,
         image: ImageBitmapSource,
@@ -138,7 +126,7 @@ impl Global {
 
     /// `Global.structuredClone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "structuredClone", throws))]
     pub fn structured_clone(&self, value: &JsValue) -> Result<JsValue, DataCloneError> {
         let _ = value;
         match self.absent {}
@@ -146,7 +134,7 @@ impl Global {
 
     /// `Global.structuredClone`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "structuredClone", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "structuredClone", throws))]
     pub fn structured_clone_with_options(
         &self,
         value: &JsValue,
@@ -158,63 +146,63 @@ impl Global {
 }
 
 /// The dictionary `FocusOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FocusOptions {
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "preventScroll"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "preventScroll"))]
     pub prevent_scroll: Option<bool>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "focusVisible"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "focusVisible"))]
     pub focus_visible: Option<bool>,
 }
 
 /// The dictionary `ParseHTMLUnsafeOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ParseHtmlUnsafeOptions {
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "sanitizer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sanitizer"))]
     pub sanitizer: Option<SanitizerOrSanitizerConfigOrSanitizerPresets>,
 }
 
 /// The dictionary `SetHTMLOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SetHtmlOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "sanitizer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sanitizer"))]
     pub sanitizer: Option<SanitizerOrSanitizerConfigOrSanitizerPresets>,
 }
 
 /// The enumeration `DocumentReadyState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum DocumentReadyState {
-    #[cfg_attr(rydshift, rydshift::host(value = "loading"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "loading"))]
     Loading,
-    #[cfg_attr(rydshift, rydshift::host(value = "interactive"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "interactive"))]
     Interactive,
-    #[cfg_attr(rydshift, rydshift::host(value = "complete"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "complete"))]
     Complete,
 }
 
 /// The enumeration `DocumentVisibilityState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum DocumentVisibilityState {
-    #[cfg_attr(rydshift, rydshift::host(value = "visible"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "visible"))]
     Visible,
-    #[cfg_attr(rydshift, rydshift::host(value = "hidden"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "hidden"))]
     Hidden,
 }
 
 /// The dictionary `SetHTMLUnsafeOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct SetHtmlUnsafeOptions {
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "sanitizer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sanitizer"))]
     pub sanitizer: Option<SanitizerOrSanitizerConfigOrSanitizerPresets>,
-    #[cfg_attr(rydshift, rydshift::host(member = "runScripts"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "runScripts"))]
     pub run_scripts: Option<bool>,
 }

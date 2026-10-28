@@ -6,7 +6,7 @@
 impl Gamepad {
     /// `Gamepad.hand`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.Gamepad.hand`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hand"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hand"))]
     pub fn hand(&self, feature: crate::features::GamepadHand) -> GamepadHand {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Gamepad {
 
     /// `Gamepad.hapticActuators`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.Gamepad.hapticActuators`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hapticActuators"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hapticActuators"))]
     pub fn haptic_actuators(
         &self,
         feature: crate::features::GamepadHapticActuators,
@@ -25,7 +25,7 @@ impl Gamepad {
 
     /// `Gamepad.pose`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.Gamepad.pose`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pose"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pose"))]
     pub fn pose(&self, feature: crate::features::GamepadPose) -> Option<GamepadPose> {
         let _ = feature;
         match self.absent {}
@@ -35,7 +35,7 @@ impl Gamepad {
 impl GamepadHapticActuator {
     /// `GamepadHapticActuator.pulse`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadHapticActuator.pulse`).
-    #[cfg_attr(rydshift, rydshift::host(method = "pulse", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pulse", throws, promise))]
     pub fn pulse(
         &self,
         feature: crate::features::GamepadHapticActuatorPulse,
@@ -49,20 +49,20 @@ impl GamepadHapticActuator {
 
 /// `GamepadPose`: [MDN](https://developer.mozilla.org/docs/Web/API/GamepadPose).
 /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GamepadPose"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GamepadPose"))]
 pub struct GamepadPose {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GamepadPose {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GamepadPose {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -72,14 +72,14 @@ impl PartialEq for GamepadPose {
 impl Eq for GamepadPose {}
 
 impl Handle for GamepadPose {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GamepadPose {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GamepadPose"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GamepadPose"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -88,69 +88,69 @@ impl Interface for GamepadPose {
 impl GamepadPose {
     /// `GamepadPose.hasOrientation`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose.hasOrientation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hasOrientation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hasOrientation"))]
     pub fn has_orientation(&self) -> bool {
         match self.absent {}
     }
 
     /// `GamepadPose.hasPosition`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose.hasPosition`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hasPosition"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hasPosition"))]
     pub fn has_position(&self) -> bool {
         match self.absent {}
     }
 
     /// `GamepadPose.position`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose.position`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "position", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "position", throws))]
     pub fn position(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `GamepadPose.linearVelocity`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose.linearVelocity`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "linearVelocity", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "linearVelocity", throws))]
     pub fn linear_velocity(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `GamepadPose.linearAcceleration`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose.linearAcceleration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "linearAcceleration", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "linearAcceleration", throws))]
     pub fn linear_acceleration(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `GamepadPose.orientation`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose.orientation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "orientation", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "orientation", throws))]
     pub fn orientation(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `GamepadPose.angularVelocity`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose.angularVelocity`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "angularVelocity", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "angularVelocity", throws))]
     pub fn angular_velocity(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `GamepadPose.angularAcceleration`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.GamepadPose.angularAcceleration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "angularAcceleration", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "angularAcceleration", throws))]
     pub fn angular_acceleration(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 }
 
 /// The enumeration `GamepadHand`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GamepadHand {
-    #[cfg_attr(rydshift, rydshift::host(value = ""))]
+    #[cfg_attr(rydshift, rydshift::web(value = ""))]
     Empty,
-    #[cfg_attr(rydshift, rydshift::host(value = "left"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "left"))]
     Left,
-    #[cfg_attr(rydshift, rydshift::host(value = "right"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "right"))]
     Right,
 }

@@ -19,7 +19,7 @@ impl KeyboardEvent {
 
 /// `CompositionEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/CompositionEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CompositionEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CompositionEvent"))]
 pub struct CompositionEvent {
     pub(in crate::sys) parent: UiEvent,
 }
@@ -27,21 +27,21 @@ pub struct CompositionEvent {
 impl std::ops::Deref for CompositionEvent {
     type Target = UiEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &UiEvent {
         &self.parent
     }
 }
 
 impl Clone for CompositionEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CompositionEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -51,14 +51,14 @@ impl PartialEq for CompositionEvent {
 impl Eq for CompositionEvent {}
 
 impl Handle for CompositionEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CompositionEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CompositionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CompositionEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -67,7 +67,7 @@ impl Interface for CompositionEvent {
 impl CompositionEvent {
     /// `new CompositionEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CompositionEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CompositionEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<CompositionEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -75,7 +75,7 @@ impl CompositionEvent {
 
     /// `new CompositionEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CompositionEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CompositionEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -87,14 +87,14 @@ impl CompositionEvent {
 
     /// `CompositionEvent.data`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> String {
         match self.absent {}
     }
 
     /// `CompositionEvent.initCompositionEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CompositionEvent.initCompositionEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initCompositionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initCompositionEvent"))]
     pub fn init_composition_event(&self, type_arg: &str) {
         let _ = type_arg;
         match self.absent {}
@@ -102,7 +102,7 @@ impl CompositionEvent {
 
     /// `CompositionEvent.initCompositionEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CompositionEvent.initCompositionEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initCompositionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initCompositionEvent"))]
     pub fn init_composition_event_with_bubbles_arg(&self, type_arg: &str, bubbles_arg: bool) {
         let _ = (type_arg, bubbles_arg);
         match self.absent {}
@@ -110,7 +110,7 @@ impl CompositionEvent {
 
     /// `CompositionEvent.initCompositionEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CompositionEvent.initCompositionEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initCompositionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initCompositionEvent"))]
     pub fn init_composition_event_with_bubbles_arg_and_cancelable_arg(
         &self,
         type_arg: &str,
@@ -124,7 +124,7 @@ impl CompositionEvent {
 
 /// `TextEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/TextEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TextEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TextEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TextEvent"))]
 pub struct TextEvent {
     pub(in crate::sys) parent: UiEvent,
 }
@@ -132,21 +132,21 @@ pub struct TextEvent {
 impl std::ops::Deref for TextEvent {
     type Target = UiEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &UiEvent {
         &self.parent
     }
 }
 
 impl Clone for TextEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TextEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -156,14 +156,14 @@ impl PartialEq for TextEvent {
 impl Eq for TextEvent {}
 
 impl Handle for TextEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TextEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TextEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TextEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

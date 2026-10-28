@@ -6,7 +6,7 @@
 impl ImageDecoder {
     /// `new ImageDecoder(..)`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.ImageDecoder`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ImageDecoder", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ImageDecoder", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::ImageDecoder,
@@ -18,42 +18,42 @@ impl ImageDecoder {
 
     /// `ImageDecoder.type`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `ImageDecoder.complete`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.complete`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "complete"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "complete"))]
     pub fn complete(&self) -> bool {
         match self.absent {}
     }
 
     /// `ImageDecoder.completed`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.completed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "completed", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "completed", throws, promise))]
     pub fn completed(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `ImageDecoder.tracks`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.tracks`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "tracks"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "tracks"))]
     pub fn tracks(&self) -> ImageTrackList {
         match self.absent {}
     }
 
     /// `ImageDecoder.decode`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.decode`).
-    #[cfg_attr(rydshift, rydshift::host(method = "decode", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decode", throws, promise))]
     pub fn decode(&self) -> Promised<Result<ImageDecodeResult, JsError>> {
         match self.absent {}
     }
 
     /// `ImageDecoder.decode`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.decode`).
-    #[cfg_attr(rydshift, rydshift::host(method = "decode", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decode", throws, promise))]
     pub fn decode_with_options(
         &self,
         options: &ImageDecodeOptions,
@@ -64,14 +64,14 @@ impl ImageDecoder {
 
     /// `ImageDecoder.reset`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.reset`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reset"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reset"))]
     pub fn reset(&self) {
         match self.absent {}
     }
 
     /// `ImageDecoder.close`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
@@ -80,7 +80,7 @@ impl ImageDecoder {
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder.isTypeSupported_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "ImageDecoder.isTypeSupported", throws, promise)
+        rydshift::web(static_method = "ImageDecoder.isTypeSupported", throws, promise)
     )]
     pub fn is_type_supported(
         scope: &Global,
@@ -94,20 +94,20 @@ impl ImageDecoder {
 
 /// `ImageTrackList`: [MDN](https://developer.mozilla.org/docs/Web/API/ImageTrackList).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageTrackList`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ImageTrackList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ImageTrackList"))]
 pub struct ImageTrackList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ImageTrackList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ImageTrackList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -117,14 +117,14 @@ impl PartialEq for ImageTrackList {
 impl Eq for ImageTrackList {}
 
 impl Handle for ImageTrackList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ImageTrackList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageTrackList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageTrackList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -133,28 +133,28 @@ impl Interface for ImageTrackList {
 impl ImageTrackList {
     /// `ImageTrackList.ready`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageTrackList.ready`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ready", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ready", throws, promise))]
     pub fn ready(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `ImageTrackList.length`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageTrackList.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `ImageTrackList.selectedIndex`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageTrackList.selectedIndex`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectedIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "selectedIndex"))]
     pub fn selected_index(&self) -> i32 {
         match self.absent {}
     }
 
     /// `ImageTrackList.selectedTrack`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageTrackList.selectedTrack`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "selectedTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "selectedTrack"))]
     pub fn selected_track(&self) -> Option<ImageTrack> {
         match self.absent {}
     }

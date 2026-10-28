@@ -5,7 +5,7 @@
 
 /// `MediaKeyMessageEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaKeyMessageEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaKeyMessageEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaKeyMessageEvent"))]
 pub struct MediaKeyMessageEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct MediaKeyMessageEvent {
 impl std::ops::Deref for MediaKeyMessageEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for MediaKeyMessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaKeyMessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for MediaKeyMessageEvent {
 impl Eq for MediaKeyMessageEvent {}
 
 impl Handle for MediaKeyMessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaKeyMessageEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaKeyMessageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaKeyMessageEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for MediaKeyMessageEvent {
 impl MediaKeyMessageEvent {
     /// `new MediaKeyMessageEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaKeyMessageEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaKeyMessageEvent", throws))]
     pub fn new(
         scope: &Window,
         type_: &str,
@@ -65,14 +65,14 @@ impl MediaKeyMessageEvent {
 
     /// `MediaKeyMessageEvent.messageType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "messageType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "messageType"))]
     pub fn message_type(&self) -> MediaKeyMessageType {
         match self.absent {}
     }
 
     /// `MediaKeyMessageEvent.message`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "message", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "message", throws))]
     pub fn message(&self) -> Result<Vec<u8>, JsError> {
         match self.absent {}
     }
@@ -80,7 +80,7 @@ impl MediaKeyMessageEvent {
 
 /// `MediaEncryptedEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaEncryptedEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaEncryptedEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaEncryptedEvent"))]
 pub struct MediaEncryptedEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -88,21 +88,21 @@ pub struct MediaEncryptedEvent {
 impl std::ops::Deref for MediaEncryptedEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for MediaEncryptedEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaEncryptedEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -112,14 +112,14 @@ impl PartialEq for MediaEncryptedEvent {
 impl Eq for MediaEncryptedEvent {}
 
 impl Handle for MediaEncryptedEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaEncryptedEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaEncryptedEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaEncryptedEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -128,7 +128,7 @@ impl Interface for MediaEncryptedEvent {
 impl MediaEncryptedEvent {
     /// `new MediaEncryptedEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaEncryptedEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaEncryptedEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<MediaEncryptedEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -136,7 +136,7 @@ impl MediaEncryptedEvent {
 
     /// `new MediaEncryptedEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaEncryptedEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaEncryptedEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -148,14 +148,14 @@ impl MediaEncryptedEvent {
 
     /// `MediaEncryptedEvent.initDataType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "initDataType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "initDataType"))]
     pub fn init_data_type(&self) -> String {
         match self.absent {}
     }
 
     /// `MediaEncryptedEvent.initData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "initData", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "initData", throws))]
     pub fn init_data(&self) -> Result<Option<Vec<u8>>, JsError> {
         match self.absent {}
     }

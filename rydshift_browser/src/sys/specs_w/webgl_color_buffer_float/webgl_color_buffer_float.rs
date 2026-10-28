@@ -5,20 +5,20 @@
 
 /// `WEBGL_color_buffer_float`: [MDN](https://developer.mozilla.org/docs/Web/API/WEBGL_color_buffer_float).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WEBGL_color_buffer_float"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WEBGL_color_buffer_float"))]
 pub struct WebglColorBufferFloat {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglColorBufferFloat {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglColorBufferFloat {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for WebglColorBufferFloat {
 impl Eq for WebglColorBufferFloat {}
 
 impl Handle for WebglColorBufferFloat {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

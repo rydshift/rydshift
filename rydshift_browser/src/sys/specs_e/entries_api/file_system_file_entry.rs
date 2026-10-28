@@ -5,7 +5,7 @@
 
 /// `FileSystemFileEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/FileSystemFileEntry).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FileSystemFileEntry"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FileSystemFileEntry"))]
 pub struct FileSystemFileEntry {
     pub(in crate::sys) parent: FileSystemEntry,
 }
@@ -13,21 +13,21 @@ pub struct FileSystemFileEntry {
 impl std::ops::Deref for FileSystemFileEntry {
     type Target = FileSystemEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &FileSystemEntry {
         &self.parent
     }
 }
 
 impl Clone for FileSystemFileEntry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FileSystemFileEntry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for FileSystemFileEntry {
 impl Eq for FileSystemFileEntry {}
 
 impl Handle for FileSystemFileEntry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FileSystemFileEntry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FileSystemFileEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FileSystemFileEntry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for FileSystemFileEntry {
 impl FileSystemFileEntry {
     /// `FileSystemFileEntry.file`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "file"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "file"))]
     pub fn file(&self, success_callback: &JsFunction) {
         let _ = success_callback;
         match self.absent {}
@@ -61,7 +61,7 @@ impl FileSystemFileEntry {
 
     /// `FileSystemFileEntry.file`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "file"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "file"))]
     pub fn file_with_error_callback(
         &self,
         success_callback: &JsFunction,
@@ -74,20 +74,20 @@ impl FileSystemFileEntry {
 
 /// `FileSystem`: [MDN](https://developer.mozilla.org/docs/Web/API/FileSystem).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FileSystem"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FileSystem"))]
 pub struct FileSystem {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for FileSystem {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FileSystem {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -97,14 +97,14 @@ impl PartialEq for FileSystem {
 impl Eq for FileSystem {}
 
 impl Handle for FileSystem {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FileSystem {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FileSystem"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FileSystem"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -113,14 +113,14 @@ impl Interface for FileSystem {
 impl FileSystem {
     /// `FileSystem.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `FileSystem.root`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "root"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "root"))]
     pub fn root(&self) -> FileSystemDirectoryEntry {
         match self.absent {}
     }
@@ -129,7 +129,7 @@ impl FileSystem {
 impl HtmlInputElement {
     /// `HTMLInputElement.webkitdirectory`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.webkitdirectory`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "webkitdirectory"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "webkitdirectory"))]
     pub fn webkitdirectory(
         &self,
         feature: crate::features::HtmlInputElementWebkitdirectory,
@@ -140,7 +140,7 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.webkitdirectory`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.webkitdirectory`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "webkitdirectory"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "webkitdirectory"))]
     pub fn set_webkitdirectory(
         &self,
         feature: crate::features::HtmlInputElementWebkitdirectory,
@@ -152,7 +152,7 @@ impl HtmlInputElement {
 
     /// `HTMLInputElement.webkitEntries`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLInputElement.webkitEntries`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "webkitEntries"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "webkitEntries"))]
     pub fn webkit_entries(
         &self,
         feature: crate::features::HtmlInputElementWebkitEntries,
@@ -165,7 +165,7 @@ impl HtmlInputElement {
 impl DataTransferItem {
     /// `DataTransferItem.webkitGetAsEntry`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DataTransferItem.webkitGetAsEntry`).
-    #[cfg_attr(rydshift, rydshift::host(method = "webkitGetAsEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "webkitGetAsEntry"))]
     pub fn webkit_get_as_entry(
         &self,
         feature: crate::features::DataTransferItemWebkitGetAsEntry,
@@ -176,11 +176,11 @@ impl DataTransferItem {
 }
 
 /// The dictionary `FileSystemFlags`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FileSystemFlags {
-    #[cfg_attr(rydshift, rydshift::host(member = "create"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "create"))]
     pub create: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "exclusive"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "exclusive"))]
     pub exclusive: Option<bool>,
 }

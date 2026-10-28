@@ -6,7 +6,7 @@
 impl HtmlMediaElement {
     /// `HTMLMediaElement.captureStream`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.HTMLMediaElement.captureStream`).
-    #[cfg_attr(rydshift, rydshift::host(method = "captureStream"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "captureStream"))]
     pub fn capture_stream(
         &self,
         feature: crate::features::HtmlMediaElementCaptureStream,
@@ -19,14 +19,14 @@ impl HtmlMediaElement {
 impl HtmlCanvasElement {
     /// `HTMLCanvasElement.captureStream`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "captureStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "captureStream", throws))]
     pub fn capture_stream(&self) -> Result<MediaStream, JsError> {
         match self.absent {}
     }
 
     /// `HTMLCanvasElement.captureStream`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "captureStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "captureStream", throws))]
     pub fn capture_stream_with_frame_request_rate(
         &self,
         frame_request_rate: f64,
@@ -38,7 +38,7 @@ impl HtmlCanvasElement {
 
 /// `CanvasCaptureMediaStreamTrack`: [MDN](https://developer.mozilla.org/docs/Web/API/CanvasCaptureMediaStreamTrack).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CanvasCaptureMediaStreamTrack`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CanvasCaptureMediaStreamTrack"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CanvasCaptureMediaStreamTrack"))]
 pub struct CanvasCaptureMediaStreamTrack {
     pub(in crate::sys) parent: MediaStreamTrack,
 }
@@ -46,21 +46,21 @@ pub struct CanvasCaptureMediaStreamTrack {
 impl std::ops::Deref for CanvasCaptureMediaStreamTrack {
     type Target = MediaStreamTrack;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &MediaStreamTrack {
         &self.parent
     }
 }
 
 impl Clone for CanvasCaptureMediaStreamTrack {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CanvasCaptureMediaStreamTrack {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -70,17 +70,14 @@ impl PartialEq for CanvasCaptureMediaStreamTrack {
 impl Eq for CanvasCaptureMediaStreamTrack {}
 
 impl Handle for CanvasCaptureMediaStreamTrack {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CanvasCaptureMediaStreamTrack {
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(instance_of = "CanvasCaptureMediaStreamTrack")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CanvasCaptureMediaStreamTrack"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -89,14 +86,14 @@ impl Interface for CanvasCaptureMediaStreamTrack {
 impl CanvasCaptureMediaStreamTrack {
     /// `CanvasCaptureMediaStreamTrack.canvas`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CanvasCaptureMediaStreamTrack.canvas`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "canvas"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "canvas"))]
     pub fn canvas(&self) -> HtmlCanvasElement {
         match self.absent {}
     }
 
     /// `CanvasCaptureMediaStreamTrack.requestFrame`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CanvasCaptureMediaStreamTrack.requestFrame`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestFrame"))]
     pub fn request_frame(&self) {
         match self.absent {}
     }

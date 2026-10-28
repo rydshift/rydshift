@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `SVGElement.onwheel`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnwheel {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct SvgElementOnwheel {
 
 impl SvgElementOnwheel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.onwheel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl SvgElementOnwheel {
 
 /// Proof that the scope has `SVGElement.onpointerrawupdate`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.pointerrawupdate_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnpointerrawupdate {
     _detected: (),
@@ -31,7 +31,7 @@ impl SvgElementOnpointerrawupdate {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "SVGElement.onpointerrawupdate")
+        rydshift::web(detect_member = "SVGElement.onpointerrawupdate")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -40,7 +40,7 @@ impl SvgElementOnpointerrawupdate {
 
 /// Proof that the scope has `SVGElement.onselectstart`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Node.selectstart_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnselectstart {
     _detected: (),
@@ -48,7 +48,7 @@ pub struct SvgElementOnselectstart {
 
 impl SvgElementOnselectstart {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.onselectstart"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.onselectstart"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -56,7 +56,7 @@ impl SvgElementOnselectstart {
 
 /// Proof that the scope has `SVGElement.ontouchstart`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOntouchstart {
     _detected: (),
@@ -64,7 +64,7 @@ pub struct SvgElementOntouchstart {
 
 impl SvgElementOntouchstart {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.ontouchstart"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.ontouchstart"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -72,7 +72,7 @@ impl SvgElementOntouchstart {
 
 /// Proof that the scope has `SVGElement.ontouchend`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOntouchend {
     _detected: (),
@@ -80,7 +80,7 @@ pub struct SvgElementOntouchend {
 
 impl SvgElementOntouchend {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.ontouchend"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.ontouchend"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -88,7 +88,7 @@ impl SvgElementOntouchend {
 
 /// Proof that the scope has `SVGElement.ontouchmove`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOntouchmove {
     _detected: (),
@@ -96,7 +96,7 @@ pub struct SvgElementOntouchmove {
 
 impl SvgElementOntouchmove {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.ontouchmove"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.ontouchmove"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -104,7 +104,7 @@ impl SvgElementOntouchmove {
 
 /// Proof that the scope has `SVGElement.ontouchcancel`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOntouchcancel {
     _detected: (),
@@ -112,7 +112,7 @@ pub struct SvgElementOntouchcancel {
 
 impl SvgElementOntouchcancel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "SVGElement.ontouchcancel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.ontouchcancel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +120,7 @@ impl SvgElementOntouchcancel {
 
 /// Proof that the scope has `SVGElement.onbeforexrselect`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementOnbeforexrselect {
     _detected: (),
@@ -128,10 +128,7 @@ pub struct SvgElementOnbeforexrselect {
 
 impl SvgElementOnbeforexrselect {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "SVGElement.onbeforexrselect")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "SVGElement.onbeforexrselect"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -139,7 +136,7 @@ impl SvgElementOnbeforexrselect {
 
 /// Proof that the scope has `SVGElement.attributeStyleMap`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.SVGElement.attributeStyleMap`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgElementAttributeStyleMap {
     _detected: (),
@@ -149,7 +146,7 @@ impl SvgElementAttributeStyleMap {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "SVGElement.attributeStyleMap")
+        rydshift::web(detect_member = "SVGElement.attributeStyleMap")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -158,7 +155,7 @@ impl SvgElementAttributeStyleMap {
 
 /// Proof that the scope has `SVGSVGElement.getIntersectionList`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.SVGSVGElement.getIntersectionList`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct SvgsvgElementGetIntersectionList {
     _detected: (),
@@ -168,7 +165,7 @@ impl SvgsvgElementGetIntersectionList {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "SVGSVGElement.getIntersectionList")
+        rydshift::web(detect_member = "SVGSVGElement.getIntersectionList")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}

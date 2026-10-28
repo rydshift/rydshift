@@ -6,14 +6,14 @@
 impl BackgroundFetchRecord {
     /// `BackgroundFetchRecord.request`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchRecord.request`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "request"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "request"))]
     pub fn request(&self) -> Request {
         match self.absent {}
     }
 
     /// `BackgroundFetchRecord.responseReady`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchRecord.responseReady`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "responseReady", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "responseReady", throws, promise))]
     pub fn response_ready(&self) -> Promised<Result<Response, JsError>> {
         match self.absent {}
     }
@@ -21,7 +21,7 @@ impl BackgroundFetchRecord {
 
 /// `BackgroundFetchEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/BackgroundFetchEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "BackgroundFetchEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BackgroundFetchEvent"))]
 pub struct BackgroundFetchEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -29,21 +29,21 @@ pub struct BackgroundFetchEvent {
 impl std::ops::Deref for BackgroundFetchEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for BackgroundFetchEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BackgroundFetchEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -53,14 +53,14 @@ impl PartialEq for BackgroundFetchEvent {
 impl Eq for BackgroundFetchEvent {}
 
 impl Handle for BackgroundFetchEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for BackgroundFetchEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BackgroundFetchEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "BackgroundFetchEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -69,7 +69,7 @@ impl Interface for BackgroundFetchEvent {
 impl BackgroundFetchEvent {
     /// `new BackgroundFetchEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchEvent.BackgroundFetchEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BackgroundFetchEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BackgroundFetchEvent"))]
     pub fn new(
         scope: &WorkerGlobalScope,
         feature: crate::features::BackgroundFetchEvent,
@@ -82,7 +82,7 @@ impl BackgroundFetchEvent {
 
     /// `BackgroundFetchEvent.registration`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchEvent.registration`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "registration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "registration"))]
     pub fn registration(&self) -> BackgroundFetchRegistration {
         match self.absent {}
     }
@@ -90,7 +90,7 @@ impl BackgroundFetchEvent {
 
 /// `BackgroundFetchUpdateUIEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/BackgroundFetchUpdateUIEvent).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchUpdateUIEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "BackgroundFetchUpdateUIEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BackgroundFetchUpdateUIEvent"))]
 pub struct BackgroundFetchUpdateUiEvent {
     pub(in crate::sys) parent: BackgroundFetchEvent,
 }
@@ -98,21 +98,21 @@ pub struct BackgroundFetchUpdateUiEvent {
 impl std::ops::Deref for BackgroundFetchUpdateUiEvent {
     type Target = BackgroundFetchEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &BackgroundFetchEvent {
         &self.parent
     }
 }
 
 impl Clone for BackgroundFetchUpdateUiEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BackgroundFetchUpdateUiEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -122,14 +122,14 @@ impl PartialEq for BackgroundFetchUpdateUiEvent {
 impl Eq for BackgroundFetchUpdateUiEvent {}
 
 impl Handle for BackgroundFetchUpdateUiEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for BackgroundFetchUpdateUiEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BackgroundFetchUpdateUIEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "BackgroundFetchUpdateUIEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -138,7 +138,7 @@ impl Interface for BackgroundFetchUpdateUiEvent {
 impl BackgroundFetchUpdateUiEvent {
     /// `new BackgroundFetchUpdateUIEvent(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchUpdateUIEvent.BackgroundFetchUpdateUIEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BackgroundFetchUpdateUIEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BackgroundFetchUpdateUIEvent"))]
     pub fn new(
         scope: &WorkerGlobalScope,
         feature: crate::features::BackgroundFetchUpdateUiEvent,
@@ -151,14 +151,14 @@ impl BackgroundFetchUpdateUiEvent {
 
     /// `BackgroundFetchUpdateUIEvent.updateUI`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchUpdateUIEvent.updateUI`).
-    #[cfg_attr(rydshift, rydshift::host(method = "updateUI", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "updateUI", throws, promise))]
     pub fn update_ui(&self) -> Promised<Result<(), InvalidStateError>> {
         match self.absent {}
     }
 
     /// `BackgroundFetchUpdateUIEvent.updateUI`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BackgroundFetchUpdateUIEvent.updateUI`).
-    #[cfg_attr(rydshift, rydshift::host(method = "updateUI", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "updateUI", throws, promise))]
     pub fn update_ui_with_options(
         &self,
         options: &BackgroundFetchUiOptions,
@@ -171,7 +171,7 @@ impl BackgroundFetchUpdateUiEvent {
 impl ServiceWorkerRegistration {
     /// `ServiceWorkerRegistration.backgroundFetch`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.ServiceWorkerRegistration.backgroundFetch`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "backgroundFetch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "backgroundFetch"))]
     pub fn background_fetch(
         &self,
         feature: crate::features::ServiceWorkerRegistrationBackgroundFetch,

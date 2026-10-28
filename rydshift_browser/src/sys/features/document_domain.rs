@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Document.domain`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.domain`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentDomain {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct DocumentDomain {
 
 impl DocumentDomain {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.domain"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.domain"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl DocumentDomain {
 
 /// Proof that the scope has `Document.write`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.write`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentWrite {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct DocumentWrite {
 
 impl DocumentWrite {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.write"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.write"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl DocumentWrite {
 
 /// Proof that the scope has `Document.writeln`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.writeln`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentWriteln {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct DocumentWriteln {
 
 impl DocumentWriteln {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.writeln"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.writeln"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl DocumentWriteln {
 
 /// Proof that the scope has `Document.execCommand`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.execCommand`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentExecCommand {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct DocumentExecCommand {
 
 impl DocumentExecCommand {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.execCommand"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.execCommand"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl DocumentExecCommand {
 
 /// Proof that the scope has `Document.queryCommandEnabled`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.queryCommandEnabled`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentQueryCommandEnabled {
     _detected: (),
@@ -79,7 +79,7 @@ impl DocumentQueryCommandEnabled {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Document.queryCommandEnabled")
+        rydshift::web(detect_member = "Document.queryCommandEnabled")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -88,7 +88,7 @@ impl DocumentQueryCommandEnabled {
 
 /// Proof that the scope has `Document.queryCommandIndeterm`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.queryCommandIndeterm`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentQueryCommandIndeterm {
     _detected: (),
@@ -98,7 +98,7 @@ impl DocumentQueryCommandIndeterm {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Document.queryCommandIndeterm")
+        rydshift::web(detect_member = "Document.queryCommandIndeterm")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -107,7 +107,7 @@ impl DocumentQueryCommandIndeterm {
 
 /// Proof that the scope has `Document.queryCommandState`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.queryCommandState`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentQueryCommandState {
     _detected: (),
@@ -115,7 +115,7 @@ pub struct DocumentQueryCommandState {
 
 impl DocumentQueryCommandState {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.queryCommandState"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.queryCommandState"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -123,7 +123,7 @@ impl DocumentQueryCommandState {
 
 /// Proof that the scope has `Document.queryCommandSupported`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.queryCommandSupported`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentQueryCommandSupported {
     _detected: (),
@@ -133,7 +133,7 @@ impl DocumentQueryCommandSupported {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Document.queryCommandSupported")
+        rydshift::web(detect_member = "Document.queryCommandSupported")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -142,7 +142,7 @@ impl DocumentQueryCommandSupported {
 
 /// Proof that the scope has `Document.queryCommandValue`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.queryCommandValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentQueryCommandValue {
     _detected: (),
@@ -150,7 +150,7 @@ pub struct DocumentQueryCommandValue {
 
 impl DocumentQueryCommandValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.queryCommandValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.queryCommandValue"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -158,7 +158,7 @@ impl DocumentQueryCommandValue {
 
 /// Proof that the scope has `Document.fgColor`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fgColor`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentFgColor {
     _detected: (),
@@ -166,7 +166,7 @@ pub struct DocumentFgColor {
 
 impl DocumentFgColor {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.fgColor"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.fgColor"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

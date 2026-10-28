@@ -4,11 +4,11 @@
 // again; never edit it.
 
 /// What `ElementAfter` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementAfterError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -22,11 +22,11 @@ impl From<ElementAfterError> for crate::Error {
 }
 
 /// What `ElementReplaceWith` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ElementReplaceWithError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -40,11 +40,11 @@ impl From<ElementReplaceWithError> for crate::Error {
 }
 
 /// What `CharacterDataBefore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CharacterDataBeforeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -58,11 +58,11 @@ impl From<CharacterDataBeforeError> for crate::Error {
 }
 
 /// What `CharacterDataAfter` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CharacterDataAfterError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -76,11 +76,11 @@ impl From<CharacterDataAfterError> for crate::Error {
 }
 
 /// What `CharacterDataReplaceWith` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum CharacterDataReplaceWithError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
     HierarchyRequest(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
     NotFound(DomException),
 }
 
@@ -94,11 +94,11 @@ impl From<CharacterDataReplaceWithError> for crate::Error {
 }
 
 /// What `ProcessingInstructionSetAttribute` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ProcessingInstructionSetAttributeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
     InvalidCharacter(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -114,11 +114,11 @@ impl From<ProcessingInstructionSetAttributeError> for crate::Error {
 }
 
 /// What `ProcessingInstructionToggleAttribute` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum ProcessingInstructionToggleAttributeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
     InvalidCharacter(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -134,11 +134,11 @@ impl From<ProcessingInstructionToggleAttributeError> for crate::Error {
 }
 
 /// What `RangeSetStartBefore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RangeSetStartBeforeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -152,11 +152,11 @@ impl From<RangeSetStartBeforeError> for crate::Error {
 }
 
 /// What `RangeSetStartAfter` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RangeSetStartAfterError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -170,11 +170,11 @@ impl From<RangeSetStartAfterError> for crate::Error {
 }
 
 /// What `RangeSetEndBefore` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RangeSetEndBeforeError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 
@@ -188,11 +188,11 @@ impl From<RangeSetEndBeforeError> for crate::Error {
 }
 
 /// What `RangeSetEndAfter` throws.
-#[cfg_attr(rydshift, rydshift::host(exceptions))]
+#[cfg_attr(rydshift, rydshift::web(exceptions))]
 pub enum RangeSetEndAfterError {
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
     InvalidNodeType(DomException),
-    #[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+    #[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
     IndexSize(DomException),
 }
 

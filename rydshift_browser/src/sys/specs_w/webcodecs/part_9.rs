@@ -6,7 +6,7 @@
 impl VideoColorSpace {
     /// `new VideoColorSpace(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoColorSpace.VideoColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "VideoColorSpace", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "VideoColorSpace", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::VideoColorSpace,
@@ -17,7 +17,7 @@ impl VideoColorSpace {
 
     /// `new VideoColorSpace(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoColorSpace.VideoColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "VideoColorSpace", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "VideoColorSpace", throws))]
     pub fn new_with_init(
         scope: &Global,
         feature: crate::features::VideoColorSpace,
@@ -29,35 +29,35 @@ impl VideoColorSpace {
 
     /// `VideoColorSpace.primaries`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoColorSpace.primaries`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "primaries"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "primaries"))]
     pub fn primaries(&self) -> Option<VideoColorPrimaries> {
         match self.absent {}
     }
 
     /// `VideoColorSpace.transfer`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoColorSpace.transfer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "transfer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "transfer"))]
     pub fn transfer(&self) -> Option<VideoTransferCharacteristics> {
         match self.absent {}
     }
 
     /// `VideoColorSpace.matrix`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoColorSpace.matrix`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "matrix"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "matrix"))]
     pub fn matrix(&self) -> Option<VideoMatrixCoefficients> {
         match self.absent {}
     }
 
     /// `VideoColorSpace.fullRange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoColorSpace.fullRange`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fullRange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fullRange"))]
     pub fn full_range(&self) -> Option<bool> {
         match self.absent {}
     }
 
     /// `VideoColorSpace.toJSON`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoColorSpace.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> VideoColorSpaceInit {
         match self.absent {}
     }
@@ -65,20 +65,20 @@ impl VideoColorSpace {
 
 /// `ImageDecoder`: [MDN](https://developer.mozilla.org/docs/Web/API/ImageDecoder).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ImageDecoder`).
-#[cfg_attr(rydshift, rydshift::host(interface = "ImageDecoder"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ImageDecoder"))]
 pub struct ImageDecoder {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ImageDecoder {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ImageDecoder {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -88,14 +88,14 @@ impl PartialEq for ImageDecoder {
 impl Eq for ImageDecoder {}
 
 impl Handle for ImageDecoder {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ImageDecoder {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageDecoder"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageDecoder"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -5,20 +5,20 @@
 
 /// `PerformanceTimingConfidence`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceTimingConfidence).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceTimingConfidence`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceTimingConfidence"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceTimingConfidence"))]
 pub struct PerformanceTimingConfidence {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PerformanceTimingConfidence {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceTimingConfidence {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for PerformanceTimingConfidence {
 impl Eq for PerformanceTimingConfidence {}
 
 impl Handle for PerformanceTimingConfidence {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceTimingConfidence {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceTimingConfidence"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceTimingConfidence"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,21 +44,21 @@ impl Interface for PerformanceTimingConfidence {
 impl PerformanceTimingConfidence {
     /// `PerformanceTimingConfidence.randomizedTriggerRate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceTimingConfidence.randomizedTriggerRate`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "randomizedTriggerRate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "randomizedTriggerRate"))]
     pub fn randomized_trigger_rate(&self) -> f64 {
         match self.absent {}
     }
 
     /// `PerformanceTimingConfidence.value`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceTimingConfidence.value`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> PerformanceTimingConfidenceValue {
         match self.absent {}
     }
 
     /// `PerformanceTimingConfidence.toJSON`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PerformanceTimingConfidence.toJSON`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -66,20 +66,20 @@ impl PerformanceTimingConfidence {
 
 /// `PerformanceTiming`: [MDN](https://developer.mozilla.org/docs/Web/API/PerformanceTiming).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PerformanceTiming`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PerformanceTiming"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PerformanceTiming"))]
 pub struct PerformanceTiming {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PerformanceTiming {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PerformanceTiming {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -89,14 +89,14 @@ impl PartialEq for PerformanceTiming {
 impl Eq for PerformanceTiming {}
 
 impl Handle for PerformanceTiming {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PerformanceTiming {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PerformanceTiming"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PerformanceTiming"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

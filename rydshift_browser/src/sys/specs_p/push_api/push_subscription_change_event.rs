@@ -5,7 +5,7 @@
 
 /// `PushSubscriptionChangeEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PushSubscriptionChangeEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushSubscriptionChangeEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PushSubscriptionChangeEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PushSubscriptionChangeEvent"))]
 pub struct PushSubscriptionChangeEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -13,21 +13,21 @@ pub struct PushSubscriptionChangeEvent {
 impl std::ops::Deref for PushSubscriptionChangeEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for PushSubscriptionChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PushSubscriptionChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for PushSubscriptionChangeEvent {
 impl Eq for PushSubscriptionChangeEvent {}
 
 impl Handle for PushSubscriptionChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PushSubscriptionChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PushSubscriptionChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PushSubscriptionChangeEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for PushSubscriptionChangeEvent {
 impl PushSubscriptionChangeEvent {
     /// `new PushSubscriptionChangeEvent(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushSubscriptionChangeEvent.PushSubscriptionChangeEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PushSubscriptionChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PushSubscriptionChangeEvent"))]
     pub fn new(
         scope: &WorkerGlobalScope,
         feature: crate::features::PushSubscriptionChangeEvent,
@@ -65,7 +65,7 @@ impl PushSubscriptionChangeEvent {
 
     /// `new PushSubscriptionChangeEvent(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushSubscriptionChangeEvent.PushSubscriptionChangeEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PushSubscriptionChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PushSubscriptionChangeEvent"))]
     pub fn new_with_event_init_dict(
         scope: &WorkerGlobalScope,
         feature: crate::features::PushSubscriptionChangeEvent,
@@ -78,14 +78,14 @@ impl PushSubscriptionChangeEvent {
 
     /// `PushSubscriptionChangeEvent.newSubscription`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushSubscriptionChangeEvent.newSubscription`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "newSubscription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "newSubscription"))]
     pub fn new_subscription(&self) -> Option<PushSubscription> {
         match self.absent {}
     }
 
     /// `PushSubscriptionChangeEvent.oldSubscription`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushSubscriptionChangeEvent.oldSubscription`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oldSubscription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oldSubscription"))]
     pub fn old_subscription(&self) -> Option<PushSubscription> {
         match self.absent {}
     }
@@ -94,7 +94,7 @@ impl PushSubscriptionChangeEvent {
 impl ServiceWorkerRegistration {
     /// `ServiceWorkerRegistration.pushManager`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pushManager", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pushManager", throws))]
     pub fn push_manager(&self) -> Result<PushManager, JsError> {
         match self.absent {}
     }
@@ -103,14 +103,14 @@ impl ServiceWorkerRegistration {
 impl ServiceWorkerGlobalScope {
     /// `ServiceWorkerGlobalScope.onpush`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpush"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpush"))]
     pub fn onpush(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ServiceWorkerGlobalScope.onpush`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpush"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpush"))]
     pub fn set_onpush(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -118,7 +118,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onpushsubscriptionchange`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.pushsubscriptionchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpushsubscriptionchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpushsubscriptionchange"))]
     pub fn onpushsubscriptionchange(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnpushsubscriptionchange,
@@ -129,7 +129,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onpushsubscriptionchange`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.pushsubscriptionchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpushsubscriptionchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpushsubscriptionchange"))]
     pub fn set_onpushsubscriptionchange(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnpushsubscriptionchange,
@@ -141,49 +141,49 @@ impl ServiceWorkerGlobalScope {
 }
 
 /// The dictionary `PushSubscriptionOptionsInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PushSubscriptionOptionsInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "userVisibleOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "userVisibleOnly"))]
     pub user_visible_only: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "applicationServerKey"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "applicationServerKey"))]
     pub application_server_key: Option<Option<BufferSourceOrString>>,
 }
 
 /// The enumeration `PushEncryptionKeyName`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PushEncryptionKeyName {
-    #[cfg_attr(rydshift, rydshift::host(value = "p256dh"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "p256dh"))]
     P256Dh,
-    #[cfg_attr(rydshift, rydshift::host(value = "auth"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auth"))]
     Auth,
 }
 
 /// The dictionary `PushSubscriptionJSON`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PushSubscriptionJson {
-    #[cfg_attr(rydshift, rydshift::host(member = "endpoint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "endpoint"))]
     pub endpoint: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "expirationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "expirationTime"))]
     pub expiration_time: Option<Option<u64>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "keys"))]
     pub keys: Option<PushSubscriptionKeys>,
 }
 
 /// The dictionary `PushEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct PushEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: Option<Option<PushMessageDataInit>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "notification"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "notification"))]
     pub notification: Option<Option<Notification>>,
 }

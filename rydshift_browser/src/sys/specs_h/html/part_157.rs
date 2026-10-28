@@ -6,7 +6,7 @@
 impl BroadcastChannel {
     /// `new BroadcastChannel(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BroadcastChannel", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BroadcastChannel", throws))]
     pub fn new(scope: &Global, name: &str) -> Result<BroadcastChannel, JsError> {
         let _ = name;
         match scope.absent {}
@@ -14,14 +14,14 @@ impl BroadcastChannel {
 
     /// `BroadcastChannel.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `BroadcastChannel.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message(&self, message: &JsValue) -> Result<(), InvalidStateError> {
         let _ = message;
         match self.absent {}
@@ -29,21 +29,21 @@ impl BroadcastChannel {
 
     /// `BroadcastChannel.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
 
     /// `BroadcastChannel.onmessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessage"))]
     pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `BroadcastChannel.onmessage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessage"))]
     pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl BroadcastChannel {
 
     /// `BroadcastChannel.onmessageerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessageerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessageerror"))]
     pub fn onmessageerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `BroadcastChannel.onmessageerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessageerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessageerror"))]
     pub fn set_onmessageerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -67,7 +67,7 @@ impl BroadcastChannel {
 
 /// `WorkerGlobalScope`: [MDN](https://developer.mozilla.org/docs/Web/API/WorkerGlobalScope).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WorkerGlobalScope"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WorkerGlobalScope"))]
 pub struct WorkerGlobalScope {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -75,21 +75,21 @@ pub struct WorkerGlobalScope {
 impl std::ops::Deref for WorkerGlobalScope {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for WorkerGlobalScope {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WorkerGlobalScope {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -99,7 +99,7 @@ impl PartialEq for WorkerGlobalScope {
 impl Eq for WorkerGlobalScope {}
 
 impl Handle for WorkerGlobalScope {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -107,14 +107,14 @@ impl Handle for WorkerGlobalScope {
 
 impl WorkerGlobalScope {
     /// The scope as what every global scope has.
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     pub fn as_global(&self) -> &Global {
         match self.absent {}
     }
 }
 
 impl Interface for WorkerGlobalScope {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WorkerGlobalScope"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WorkerGlobalScope"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -123,28 +123,28 @@ impl Interface for WorkerGlobalScope {
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.self`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "self"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "self"))]
     pub fn self_(&self) -> WorkerGlobalScope {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.location`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "location"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "location"))]
     pub fn location(&self) -> WorkerLocation {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.navigator`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigator"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "navigator"))]
     pub fn navigator(&self) -> WorkerNavigator {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.importScripts`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "importScripts", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "importScripts", throws, variadic))]
     pub fn import_scripts(&self, urls: &[TrustedScriptUrlOrString]) -> Result<(), JsError> {
         let _ = urls;
         match self.absent {}
@@ -152,14 +152,14 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `WorkerGlobalScope.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -167,7 +167,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.onlanguagechange`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WorkerGlobalScope.languagechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onlanguagechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onlanguagechange"))]
     pub fn onlanguagechange(
         &self,
         feature: crate::features::WorkerGlobalScopeOnlanguagechange,
@@ -178,7 +178,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.onlanguagechange`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WorkerGlobalScope.languagechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onlanguagechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onlanguagechange"))]
     pub fn set_onlanguagechange(
         &self,
         feature: crate::features::WorkerGlobalScopeOnlanguagechange,
@@ -190,7 +190,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.onoffline`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WorkerGlobalScope.offline_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onoffline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onoffline"))]
     pub fn onoffline(&self, feature: crate::features::WorkerGlobalScopeOnoffline) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -198,7 +198,7 @@ impl WorkerGlobalScope {
 
     /// `WorkerGlobalScope.onoffline`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WorkerGlobalScope.offline_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onoffline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onoffline"))]
     pub fn set_onoffline(
         &self,
         feature: crate::features::WorkerGlobalScopeOnoffline,

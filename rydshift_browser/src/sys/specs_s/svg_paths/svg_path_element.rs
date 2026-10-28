@@ -5,7 +5,7 @@
 
 /// `SVGPathElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGPathElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGPathElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGPathElement"))]
 pub struct SvgPathElement {
     pub(in crate::sys) parent: SvgGeometryElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgPathElement {
 impl std::ops::Deref for SvgPathElement {
     type Target = SvgGeometryElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgGeometryElement {
         &self.parent
     }
 }
 
 impl Clone for SvgPathElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgPathElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SvgPathElement {
 impl Eq for SvgPathElement {}
 
 impl Handle for SvgPathElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgPathElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGPathElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGPathElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for SvgPathElement {
 impl SvgPathElement {
     /// `SVGPathElement.pathLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pathLength"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pathLength"))]
     pub fn path_length(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGPathElement.getTotalLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTotalLength"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTotalLength"))]
     pub fn get_total_length(&self) -> f32 {
         match self.absent {}
     }
 
     /// `SVGPathElement.getPointAtLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getPointAtLength"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPointAtLength"))]
     pub fn get_point_at_length(&self, distance: f32) -> DomPoint {
         let _ = distance;
         match self.absent {}

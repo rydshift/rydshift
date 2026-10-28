@@ -5,20 +5,20 @@
 
 /// `RTCRtpTransceiver`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCRtpTransceiver"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCRtpTransceiver"))]
 pub struct RtcRtpTransceiver {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for RtcRtpTransceiver {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcRtpTransceiver {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for RtcRtpTransceiver {
 impl Eq for RtcRtpTransceiver {}
 
 impl Handle for RtcRtpTransceiver {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcRtpTransceiver {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCRtpTransceiver"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCRtpTransceiver"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,35 +44,35 @@ impl Interface for RtcRtpTransceiver {
 impl RtcRtpTransceiver {
     /// `RTCRtpTransceiver.mid`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mid"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mid"))]
     pub fn mid(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `RTCRtpTransceiver.sender`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "sender"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sender"))]
     pub fn sender(&self) -> RtcRtpSender {
         match self.absent {}
     }
 
     /// `RTCRtpTransceiver.receiver`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "receiver"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "receiver"))]
     pub fn receiver(&self) -> RtcRtpReceiver {
         match self.absent {}
     }
 
     /// `RTCRtpTransceiver.direction`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "direction"))]
     pub fn direction(&self) -> RtcRtpTransceiverDirection {
         match self.absent {}
     }
 
     /// `RTCRtpTransceiver.direction`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "direction", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "direction", throws))]
     pub fn set_direction(
         &self,
         value: RtcRtpTransceiverDirection,
@@ -83,21 +83,21 @@ impl RtcRtpTransceiver {
 
     /// `RTCRtpTransceiver.currentDirection`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentDirection"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentDirection"))]
     pub fn current_direction(&self) -> Option<RtcRtpTransceiverDirection> {
         match self.absent {}
     }
 
     /// `RTCRtpTransceiver.stop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stop", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stop", throws))]
     pub fn stop(&self) -> Result<(), InvalidStateError> {
         match self.absent {}
     }
 
     /// `RTCRtpTransceiver.setCodecPreferences`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpTransceiver.setCodecPreferences`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setCodecPreferences"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setCodecPreferences"))]
     pub fn set_codec_preferences(
         &self,
         feature: crate::features::RtcRtpTransceiverSetCodecPreferences,
@@ -110,7 +110,7 @@ impl RtcRtpTransceiver {
 
 /// `RTCDtlsTransport`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCDtlsTransport"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCDtlsTransport"))]
 pub struct RtcDtlsTransport {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -118,21 +118,21 @@ pub struct RtcDtlsTransport {
 impl std::ops::Deref for RtcDtlsTransport {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for RtcDtlsTransport {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcDtlsTransport {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -142,14 +142,14 @@ impl PartialEq for RtcDtlsTransport {
 impl Eq for RtcDtlsTransport {}
 
 impl Handle for RtcDtlsTransport {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcDtlsTransport {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCDtlsTransport"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCDtlsTransport"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

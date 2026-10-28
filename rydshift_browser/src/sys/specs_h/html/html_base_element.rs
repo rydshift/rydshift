@@ -5,7 +5,7 @@
 
 /// `HTMLBaseElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLBaseElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLBaseElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLBaseElement"))]
 pub struct HtmlBaseElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlBaseElement {
 impl std::ops::Deref for HtmlBaseElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlBaseElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlBaseElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlBaseElement {
 impl Eq for HtmlBaseElement {}
 
 impl Handle for HtmlBaseElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlBaseElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLBaseElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLBaseElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlBaseElement {
 impl HtmlBaseElement {
     /// `HTMLBaseElement.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLBaseElement.href`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "href"))]
     pub fn set_href(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl HtmlBaseElement {
 
     /// `HTMLBaseElement.target`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLBaseElement.target`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "target"))]
     pub fn set_target(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -84,7 +84,7 @@ impl HtmlBaseElement {
 
 /// `HTMLLinkElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLLinkElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLLinkElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLLinkElement"))]
 pub struct HtmlLinkElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -92,21 +92,21 @@ pub struct HtmlLinkElement {
 impl std::ops::Deref for HtmlLinkElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlLinkElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlLinkElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -116,14 +116,14 @@ impl PartialEq for HtmlLinkElement {
 impl Eq for HtmlLinkElement {}
 
 impl Handle for HtmlLinkElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlLinkElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLLinkElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLLinkElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -132,14 +132,14 @@ impl Interface for HtmlLinkElement {
 impl HtmlLinkElement {
     /// `HTMLLinkElement.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLLinkElement.href`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "href"))]
     pub fn set_href(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -147,14 +147,14 @@ impl HtmlLinkElement {
 
     /// `HTMLLinkElement.crossOrigin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crossOrigin"))]
     pub fn cross_origin(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `HTMLLinkElement.crossOrigin`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "crossOrigin"))]
     pub fn set_cross_origin(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -162,14 +162,14 @@ impl HtmlLinkElement {
 
     /// `HTMLLinkElement.rel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rel"))]
     pub fn rel(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLLinkElement.rel`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "rel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "rel"))]
     pub fn set_rel(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -177,14 +177,14 @@ impl HtmlLinkElement {
 
     /// `HTMLLinkElement.as`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "as"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "as"))]
     pub fn as_(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLLinkElement.as`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "as"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "as"))]
     pub fn set_as_(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -192,14 +192,14 @@ impl HtmlLinkElement {
 
     /// `HTMLLinkElement.relList`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "relList"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "relList"))]
     pub fn rel_list(&self) -> DomTokenList {
         match self.absent {}
     }
 
     /// `HTMLLinkElement.media`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "media"))]
     pub fn media(&self) -> String {
         match self.absent {}
     }

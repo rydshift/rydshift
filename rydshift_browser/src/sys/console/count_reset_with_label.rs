@@ -5,7 +5,7 @@
 
 /// `console.countReset`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.countReset"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.countReset"))]
 pub fn count_reset_with_label(scope: &Global, label: &str) {
     let _ = label;
     match scope.absent {}
@@ -13,7 +13,7 @@ pub fn count_reset_with_label(scope: &Global, label: &str) {
 
 /// `console.group`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.group", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.group", variadic))]
 pub fn group(scope: &Global, data: &[JsValue]) {
     let _ = data;
     match scope.absent {}
@@ -23,7 +23,7 @@ pub fn group(scope: &Global, data: &[JsValue]) {
 /// Baseline widely available.
 #[cfg_attr(
     rydshift,
-    rydshift::host(namespace = "console.groupCollapsed", variadic)
+    rydshift::web(namespace = "console.groupCollapsed", variadic)
 )]
 pub fn group_collapsed(scope: &Global, data: &[JsValue]) {
     let _ = data;
@@ -32,21 +32,21 @@ pub fn group_collapsed(scope: &Global, data: &[JsValue]) {
 
 /// `console.groupEnd`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.groupEnd"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.groupEnd"))]
 pub fn group_end(scope: &Global) {
     match scope.absent {}
 }
 
 /// `console.time`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.time"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.time"))]
 pub fn time(scope: &Global) {
     match scope.absent {}
 }
 
 /// `console.time`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.time"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.time"))]
 pub fn time_with_label(scope: &Global, label: &str) {
     let _ = label;
     match scope.absent {}
@@ -54,14 +54,14 @@ pub fn time_with_label(scope: &Global, label: &str) {
 
 /// `console.timeLog`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.timeLog"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.timeLog"))]
 pub fn time_log(scope: &Global) {
     match scope.absent {}
 }
 
 /// `console.timeLog`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.timeLog"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.timeLog"))]
 pub fn time_log_with_label(scope: &Global, label: &str) {
     let _ = label;
     match scope.absent {}
@@ -69,7 +69,7 @@ pub fn time_log_with_label(scope: &Global, label: &str) {
 
 /// `console.timeLog`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.timeLog", variadic))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.timeLog", variadic))]
 pub fn time_log_with_label_and_data(scope: &Global, label: &str, data: &[JsValue]) {
     let _ = (label, data);
     match scope.absent {}
@@ -77,13 +77,13 @@ pub fn time_log_with_label_and_data(scope: &Global, label: &str, data: &[JsValue
 
 /// `console.timeEnd`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.timeEnd"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.timeEnd"))]
 pub fn time_end(scope: &Global) {
     match scope.absent {}
 }
 /// `console.timeEnd`.
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(namespace = "console.timeEnd"))]
+#[cfg_attr(rydshift, rydshift::web(namespace = "console.timeEnd"))]
 pub fn time_end_with_label(scope: &Global, label: &str) {
     let _ = label;
     match scope.absent {}

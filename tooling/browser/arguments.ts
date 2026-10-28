@@ -51,7 +51,7 @@ export function folded(owner: string, functions: readonly RustFunction[]): { rea
 		const generics = borrows ? "<'a>" : "";
 		structs.push({
 			name,
-			text: `/// The arguments of \`${owner}::${function_.name}\`, each by its name.\n#[cfg_attr(rydshift, rydshift::host(arguments))]\npub struct ${name}${generics} {\n${fields}}\n\n`,
+			text: `/// The arguments of \`${owner}::${function_.name}\`, each by its name.\n#[cfg_attr(rydshift, rydshift::web(arguments))]\npub struct ${name}${generics} {\n${fields}}\n\n`,
 		});
 		return {
 			...function_,

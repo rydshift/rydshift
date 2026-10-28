@@ -4,193 +4,193 @@
 // again; never edit it.
 
 /// The enumeration `GPUFeatureName`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuFeatureName {
-    #[cfg_attr(rydshift, rydshift::host(value = "atomic-vec2u-min-max"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "atomic-vec2u-min-max"))]
     AtomicVec2UMinMax,
-    #[cfg_attr(rydshift, rydshift::host(value = "core-features-and-limits"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "core-features-and-limits"))]
     CoreFeaturesAndLimits,
-    #[cfg_attr(rydshift, rydshift::host(value = "depth-clip-control"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "depth-clip-control"))]
     DepthClipControl,
-    #[cfg_attr(rydshift, rydshift::host(value = "depth32float-stencil8"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "depth32float-stencil8"))]
     Depth32FloatStencil8,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-compression-bc"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-compression-bc"))]
     TextureCompressionBc,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-compression-bc-sliced-3d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-compression-bc-sliced-3d"))]
     TextureCompressionBcSliced3D,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-compression-etc2"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-compression-etc2"))]
     TextureCompressionEtc2,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-compression-astc"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-compression-astc"))]
     TextureCompressionAstc,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-compression-astc-sliced-3d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-compression-astc-sliced-3d"))]
     TextureCompressionAstcSliced3D,
-    #[cfg_attr(rydshift, rydshift::host(value = "timestamp-query"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "timestamp-query"))]
     TimestampQuery,
-    #[cfg_attr(rydshift, rydshift::host(value = "indirect-first-instance"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "indirect-first-instance"))]
     IndirectFirstInstance,
-    #[cfg_attr(rydshift, rydshift::host(value = "shader-f16"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "shader-f16"))]
     ShaderF16,
-    #[cfg_attr(rydshift, rydshift::host(value = "rg11b10ufloat-renderable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "rg11b10ufloat-renderable"))]
     Rg11B10UfloatRenderable,
-    #[cfg_attr(rydshift, rydshift::host(value = "bgra8unorm-storage"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "bgra8unorm-storage"))]
     Bgra8UnormStorage,
-    #[cfg_attr(rydshift, rydshift::host(value = "float32-filterable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "float32-filterable"))]
     Float32Filterable,
-    #[cfg_attr(rydshift, rydshift::host(value = "float32-blendable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "float32-blendable"))]
     Float32Blendable,
-    #[cfg_attr(rydshift, rydshift::host(value = "clip-distances"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "clip-distances"))]
     ClipDistances,
-    #[cfg_attr(rydshift, rydshift::host(value = "dual-source-blending"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "dual-source-blending"))]
     DualSourceBlending,
-    #[cfg_attr(rydshift, rydshift::host(value = "subgroups"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "subgroups"))]
     Subgroups,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-formats-tier1"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-formats-tier1"))]
     TextureFormatsTier1,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-formats-tier2"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-formats-tier2"))]
     TextureFormatsTier2,
-    #[cfg_attr(rydshift, rydshift::host(value = "primitive-index"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "primitive-index"))]
     PrimitiveIndex,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-component-swizzle"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-component-swizzle"))]
     TextureComponentSwizzle,
-    #[cfg_attr(rydshift, rydshift::host(value = "subgroup-size-control"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "subgroup-size-control"))]
     SubgroupSizeControl,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-compression-unaligned"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-compression-unaligned"))]
     TextureCompressionUnaligned,
 }
 
 /// The dictionary `GPUQueueDescriptor`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuQueueDescriptor {
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: Option<String>,
 }
 
 /// The enumeration `GPUAddressMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuAddressMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "clamp-to-edge"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "clamp-to-edge"))]
     ClampToEdge,
-    #[cfg_attr(rydshift, rydshift::host(value = "repeat"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "repeat"))]
     Repeat,
-    #[cfg_attr(rydshift, rydshift::host(value = "mirror-repeat"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "mirror-repeat"))]
     MirrorRepeat,
 }
 
 /// The enumeration `GPUFilterMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuFilterMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "nearest"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "nearest"))]
     Nearest,
-    #[cfg_attr(rydshift, rydshift::host(value = "linear"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "linear"))]
     Linear,
 }
 
 /// The enumeration `GPUMipmapFilterMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuMipmapFilterMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "nearest"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "nearest"))]
     Nearest,
-    #[cfg_attr(rydshift, rydshift::host(value = "linear"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "linear"))]
     Linear,
 }
 
 /// The enumeration `GPUCompareFunction`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuCompareFunction {
-    #[cfg_attr(rydshift, rydshift::host(value = "never"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "never"))]
     Never,
-    #[cfg_attr(rydshift, rydshift::host(value = "less"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "less"))]
     Less,
-    #[cfg_attr(rydshift, rydshift::host(value = "equal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "equal"))]
     Equal,
-    #[cfg_attr(rydshift, rydshift::host(value = "less-equal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "less-equal"))]
     LessEqual,
-    #[cfg_attr(rydshift, rydshift::host(value = "greater"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "greater"))]
     Greater,
-    #[cfg_attr(rydshift, rydshift::host(value = "not-equal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "not-equal"))]
     NotEqual,
-    #[cfg_attr(rydshift, rydshift::host(value = "greater-equal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "greater-equal"))]
     GreaterEqual,
-    #[cfg_attr(rydshift, rydshift::host(value = "always"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "always"))]
     Always,
 }
 
 /// The dictionary `GPUBindGroupLayoutEntry`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuBindGroupLayoutEntry {
-    #[cfg_attr(rydshift, rydshift::host(member = "binding"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "binding"))]
     pub binding: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "visibility"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "visibility"))]
     pub visibility: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "buffer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "buffer"))]
     pub buffer: Option<GpuBufferBindingLayout>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sampler"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sampler"))]
     pub sampler: Option<GpuSamplerBindingLayout>,
-    #[cfg_attr(rydshift, rydshift::host(member = "texture"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "texture"))]
     pub texture: Option<GpuTextureBindingLayout>,
-    #[cfg_attr(rydshift, rydshift::host(member = "storageTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "storageTexture"))]
     pub storage_texture: Option<GpuStorageTextureBindingLayout>,
-    #[cfg_attr(rydshift, rydshift::host(member = "externalTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "externalTexture"))]
     pub external_texture: Option<GpuExternalTextureBindingLayout>,
 }
 
 /// The dictionary `GPUBindGroupEntry`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuBindGroupEntry {
-    #[cfg_attr(rydshift, rydshift::host(member = "binding"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "binding"))]
     pub binding: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "resource"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "resource"))]
     pub resource: GpuBindingResource,
 }
 
 /// The dictionary `GPUShaderModuleCompilationHint`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuShaderModuleCompilationHint {
-    #[cfg_attr(rydshift, rydshift::host(member = "entryPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "entryPoint"))]
     pub entry_point: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "layout"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "layout"))]
     pub layout: Option<GpuPipelineLayoutOrGpuAutoLayoutMode>,
 }
 
 /// The enumeration `GPUAutoLayoutMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuAutoLayoutMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
 }
 
 /// The dictionary `GPUProgrammableStage`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuProgrammableStage {
-    #[cfg_attr(rydshift, rydshift::host(member = "module"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "module"))]
     pub module: GpuShaderModule,
-    #[cfg_attr(rydshift, rydshift::host(member = "entryPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "entryPoint"))]
     pub entry_point: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "constants"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "constants"))]
     pub constants: Option<Vec<(String, f64)>>,
 }
 
 /// The dictionary `GPUVertexState`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuVertexState {
-    #[cfg_attr(rydshift, rydshift::host(member = "module"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "module"))]
     pub module: GpuShaderModule,
-    #[cfg_attr(rydshift, rydshift::host(member = "entryPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "entryPoint"))]
     pub entry_point: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "constants"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "constants"))]
     pub constants: Option<Vec<(String, f64)>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "buffers"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "buffers"))]
     pub buffers: Option<Vec<Option<GpuVertexBufferLayout>>>,
 }

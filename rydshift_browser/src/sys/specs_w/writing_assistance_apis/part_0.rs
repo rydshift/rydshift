@@ -6,7 +6,7 @@
 impl LanguageModel {
     /// `LanguageModel.destroy`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageModel.destroy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "destroy"))]
     pub fn destroy(&self) {
         match self.absent {}
     }
@@ -15,7 +15,7 @@ impl LanguageModel {
 impl Translator {
     /// `Translator.destroy`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.destroy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "destroy"))]
     pub fn destroy(&self) {
         match self.absent {}
     }
@@ -24,7 +24,7 @@ impl Translator {
 impl LanguageDetector {
     /// `LanguageDetector.destroy`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector.destroy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "destroy"))]
     pub fn destroy(&self) {
         match self.absent {}
     }
@@ -32,20 +32,20 @@ impl LanguageDetector {
 
 /// `Summarizer`: [MDN](https://developer.mozilla.org/docs/Web/API/Summarizer).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Summarizer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Summarizer"))]
 pub struct Summarizer {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Summarizer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Summarizer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -55,14 +55,14 @@ impl PartialEq for Summarizer {
 impl Eq for Summarizer {}
 
 impl Handle for Summarizer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Summarizer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Summarizer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Summarizer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -73,7 +73,7 @@ impl Summarizer {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.create_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Summarizer.create", throws, promise)
+        rydshift::web(static_method = "Summarizer.create", throws, promise)
     )]
     pub fn create(
         scope: &Window,
@@ -87,7 +87,7 @@ impl Summarizer {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.create_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Summarizer.create", throws, promise)
+        rydshift::web(static_method = "Summarizer.create", throws, promise)
     )]
     pub fn create_with_options(
         scope: &Window,
@@ -102,7 +102,7 @@ impl Summarizer {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.availability_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Summarizer.availability", throws, promise)
+        rydshift::web(static_method = "Summarizer.availability", throws, promise)
     )]
     pub fn availability(
         scope: &Window,
@@ -116,7 +116,7 @@ impl Summarizer {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.availability_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Summarizer.availability", throws, promise)
+        rydshift::web(static_method = "Summarizer.availability", throws, promise)
     )]
     pub fn availability_with_options(
         scope: &Window,
@@ -129,7 +129,7 @@ impl Summarizer {
 
     /// `Summarizer.summarize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.summarize`).
-    #[cfg_attr(rydshift, rydshift::host(method = "summarize", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "summarize", throws, promise))]
     pub fn summarize(&self, input: &str) -> Promised<Result<String, JsError>> {
         let _ = input;
         match self.absent {}
@@ -137,7 +137,7 @@ impl Summarizer {
 
     /// `Summarizer.summarize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.summarize`).
-    #[cfg_attr(rydshift, rydshift::host(method = "summarize", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "summarize", throws, promise))]
     pub fn summarize_with_options(
         &self,
         input: &str,
@@ -149,7 +149,7 @@ impl Summarizer {
 
     /// `Summarizer.summarizeStreaming`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.summarizeStreaming`).
-    #[cfg_attr(rydshift, rydshift::host(method = "summarizeStreaming", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "summarizeStreaming", throws))]
     pub fn summarize_streaming(&self, input: &str) -> Result<ReadableStream, JsError> {
         let _ = input;
         match self.absent {}
@@ -157,7 +157,7 @@ impl Summarizer {
 
     /// `Summarizer.summarizeStreaming`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.summarizeStreaming`).
-    #[cfg_attr(rydshift, rydshift::host(method = "summarizeStreaming", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "summarizeStreaming", throws))]
     pub fn summarize_streaming_with_options(
         &self,
         input: &str,
@@ -169,14 +169,14 @@ impl Summarizer {
 
     /// `Summarizer.sharedContext`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.sharedContext`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sharedContext"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sharedContext"))]
     pub fn shared_context(&self) -> String {
         match self.absent {}
     }
 
     /// `Summarizer.type`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Summarizer.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> SummarizerType {
         match self.absent {}
     }

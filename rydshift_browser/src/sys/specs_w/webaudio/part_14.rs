@@ -6,7 +6,7 @@
 impl ChannelSplitterNode {
     /// `new ChannelSplitterNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ChannelSplitterNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ChannelSplitterNode", throws))]
     pub fn new(scope: &Window, context: &BaseAudioContext) -> Result<ChannelSplitterNode, JsError> {
         let _ = context;
         match scope.absent {}
@@ -14,7 +14,7 @@ impl ChannelSplitterNode {
 
     /// `new ChannelSplitterNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ChannelSplitterNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ChannelSplitterNode", throws))]
     pub fn new_with_options(
         scope: &Window,
         context: &BaseAudioContext,
@@ -27,7 +27,7 @@ impl ChannelSplitterNode {
 
 /// `ConstantSourceNode`: [MDN](https://developer.mozilla.org/docs/Web/API/ConstantSourceNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ConstantSourceNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ConstantSourceNode"))]
 pub struct ConstantSourceNode {
     pub(in crate::sys) parent: AudioScheduledSourceNode,
 }
@@ -35,21 +35,21 @@ pub struct ConstantSourceNode {
 impl std::ops::Deref for ConstantSourceNode {
     type Target = AudioScheduledSourceNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioScheduledSourceNode {
         &self.parent
     }
 }
 
 impl Clone for ConstantSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ConstantSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -59,14 +59,14 @@ impl PartialEq for ConstantSourceNode {
 impl Eq for ConstantSourceNode {}
 
 impl Handle for ConstantSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ConstantSourceNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ConstantSourceNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ConstantSourceNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -75,7 +75,7 @@ impl Interface for ConstantSourceNode {
 impl ConstantSourceNode {
     /// `new ConstantSourceNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ConstantSourceNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ConstantSourceNode", throws))]
     pub fn new(scope: &Window, context: &BaseAudioContext) -> Result<ConstantSourceNode, JsError> {
         let _ = context;
         match scope.absent {}
@@ -83,7 +83,7 @@ impl ConstantSourceNode {
 
     /// `new ConstantSourceNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ConstantSourceNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ConstantSourceNode", throws))]
     pub fn new_with_options(
         scope: &Window,
         context: &BaseAudioContext,
@@ -95,7 +95,7 @@ impl ConstantSourceNode {
 
     /// `ConstantSourceNode.offset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "offset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "offset"))]
     pub fn offset(&self) -> AudioParam {
         match self.absent {}
     }
@@ -103,7 +103,7 @@ impl ConstantSourceNode {
 
 /// `ConvolverNode`: [MDN](https://developer.mozilla.org/docs/Web/API/ConvolverNode).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ConvolverNode"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ConvolverNode"))]
 pub struct ConvolverNode {
     pub(in crate::sys) parent: AudioNode,
 }
@@ -111,21 +111,21 @@ pub struct ConvolverNode {
 impl std::ops::Deref for ConvolverNode {
     type Target = AudioNode;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AudioNode {
         &self.parent
     }
 }
 
 impl Clone for ConvolverNode {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ConvolverNode {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -135,14 +135,14 @@ impl PartialEq for ConvolverNode {
 impl Eq for ConvolverNode {}
 
 impl Handle for ConvolverNode {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ConvolverNode {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ConvolverNode"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ConvolverNode"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -151,7 +151,7 @@ impl Interface for ConvolverNode {
 impl ConvolverNode {
     /// `new ConvolverNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ConvolverNode"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ConvolverNode"))]
     pub fn new(scope: &Window, context: &BaseAudioContext) -> ConvolverNode {
         let _ = context;
         match scope.absent {}
@@ -159,7 +159,7 @@ impl ConvolverNode {
 
     /// `new ConvolverNode(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ConvolverNode"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ConvolverNode"))]
     pub fn new_with_options(
         scope: &Window,
         context: &BaseAudioContext,
@@ -171,14 +171,14 @@ impl ConvolverNode {
 
     /// `ConvolverNode.buffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "buffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "buffer"))]
     pub fn buffer(&self) -> Option<AudioBuffer> {
         match self.absent {}
     }
 
     /// `ConvolverNode.buffer`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "buffer"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "buffer"))]
     pub fn set_buffer(&self, value: Option<&AudioBuffer>) {
         let _ = value;
         match self.absent {}
@@ -186,14 +186,14 @@ impl ConvolverNode {
 
     /// `ConvolverNode.normalize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "normalize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "normalize"))]
     pub fn normalize(&self) -> bool {
         match self.absent {}
     }
 
     /// `ConvolverNode.normalize`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "normalize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "normalize"))]
     pub fn set_normalize(&self, value: bool) {
         let _ = value;
         match self.absent {}

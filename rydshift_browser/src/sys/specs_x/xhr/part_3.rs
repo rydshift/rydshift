@@ -6,7 +6,7 @@
 impl FormData {
     /// `FormData.set`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "set"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "set"))]
     pub fn set_with_str_and_str(&self, name: &str, value: &str) {
         let _ = (name, value);
         match self.absent {}
@@ -14,7 +14,7 @@ impl FormData {
 
     /// `FormData.set`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "set"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "set"))]
     pub fn set_with_str_and_blob(&self, name: &str, blob_value: &Blob) {
         let _ = (name, blob_value);
         match self.absent {}
@@ -22,7 +22,7 @@ impl FormData {
 
     /// `FormData.set`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "set"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "set"))]
     pub fn set_with_str_and_blob_and_str(&self, name: &str, blob_value: &Blob, filename: &str) {
         let _ = (name, blob_value, filename);
         match self.absent {}
@@ -30,21 +30,21 @@ impl FormData {
 
     /// `FormData.entries`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "entries"))]
     pub fn entries(&self) -> Vec<(String, FormDataEntryValue)> {
         match self.absent {}
     }
 
     /// `FormData.keys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys"))]
     pub fn keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `FormData.values`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<FormDataEntryValue> {
         match self.absent {}
     }
@@ -52,7 +52,7 @@ impl FormData {
 
 /// `ProgressEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/ProgressEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ProgressEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ProgressEvent"))]
 pub struct ProgressEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -60,21 +60,21 @@ pub struct ProgressEvent {
 impl std::ops::Deref for ProgressEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for ProgressEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ProgressEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -84,14 +84,14 @@ impl PartialEq for ProgressEvent {
 impl Eq for ProgressEvent {}
 
 impl Handle for ProgressEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ProgressEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ProgressEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ProgressEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -100,7 +100,7 @@ impl Interface for ProgressEvent {
 impl ProgressEvent {
     /// `new ProgressEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ProgressEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ProgressEvent", throws))]
     pub fn new(scope: &Global, type_: &str) -> Result<ProgressEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -108,7 +108,7 @@ impl ProgressEvent {
 
     /// `new ProgressEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ProgressEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ProgressEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Global,
         type_: &str,
@@ -120,58 +120,58 @@ impl ProgressEvent {
 
     /// `ProgressEvent.lengthComputable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "lengthComputable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lengthComputable"))]
     pub fn length_computable(&self) -> bool {
         match self.absent {}
     }
 
     /// `ProgressEvent.loaded`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "loaded"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "loaded"))]
     pub fn loaded(&self) -> f64 {
         match self.absent {}
     }
 
     /// `ProgressEvent.total`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "total"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "total"))]
     pub fn total(&self) -> f64 {
         match self.absent {}
     }
 }
 
 /// The enumeration `XMLHttpRequestResponseType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum XmlHttpRequestResponseType {
-    #[cfg_attr(rydshift, rydshift::host(value = ""))]
+    #[cfg_attr(rydshift, rydshift::web(value = ""))]
     Empty,
-    #[cfg_attr(rydshift, rydshift::host(value = "arraybuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "arraybuffer"))]
     Arraybuffer,
-    #[cfg_attr(rydshift, rydshift::host(value = "blob"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "blob"))]
     Blob,
-    #[cfg_attr(rydshift, rydshift::host(value = "document"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "document"))]
     Document,
-    #[cfg_attr(rydshift, rydshift::host(value = "json"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "json"))]
     Json,
-    #[cfg_attr(rydshift, rydshift::host(value = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "text"))]
     Text,
 }
 
 /// The dictionary `ProgressEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ProgressEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "lengthComputable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "lengthComputable"))]
     pub length_computable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "loaded"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "loaded"))]
     pub loaded: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "total"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "total"))]
     pub total: Option<f64>,
 }

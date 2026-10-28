@@ -4,207 +4,207 @@
 // again; never edit it.
 
 /// The enumeration `CanvasLineJoin`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasLineJoin {
-    #[cfg_attr(rydshift, rydshift::host(value = "round"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "round"))]
     Round,
-    #[cfg_attr(rydshift, rydshift::host(value = "bevel"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "bevel"))]
     Bevel,
-    #[cfg_attr(rydshift, rydshift::host(value = "miter"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "miter"))]
     Miter,
 }
 
 /// The enumeration `CanvasTextAlign`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasTextAlign {
-    #[cfg_attr(rydshift, rydshift::host(value = "start"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "start"))]
     Start,
-    #[cfg_attr(rydshift, rydshift::host(value = "end"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "end"))]
     End,
-    #[cfg_attr(rydshift, rydshift::host(value = "left"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "left"))]
     Left,
-    #[cfg_attr(rydshift, rydshift::host(value = "right"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "right"))]
     Right,
-    #[cfg_attr(rydshift, rydshift::host(value = "center"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "center"))]
     Center,
 }
 
 /// The enumeration `CanvasTextBaseline`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasTextBaseline {
-    #[cfg_attr(rydshift, rydshift::host(value = "top"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "top"))]
     Top,
-    #[cfg_attr(rydshift, rydshift::host(value = "hanging"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "hanging"))]
     Hanging,
-    #[cfg_attr(rydshift, rydshift::host(value = "middle"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "middle"))]
     Middle,
-    #[cfg_attr(rydshift, rydshift::host(value = "alphabetic"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "alphabetic"))]
     Alphabetic,
-    #[cfg_attr(rydshift, rydshift::host(value = "ideographic"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ideographic"))]
     Ideographic,
-    #[cfg_attr(rydshift, rydshift::host(value = "bottom"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "bottom"))]
     Bottom,
 }
 
 /// The enumeration `CanvasDirection`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasDirection {
-    #[cfg_attr(rydshift, rydshift::host(value = "ltr"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ltr"))]
     Ltr,
-    #[cfg_attr(rydshift, rydshift::host(value = "rtl"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "rtl"))]
     Rtl,
-    #[cfg_attr(rydshift, rydshift::host(value = "inherit"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "inherit"))]
     Inherit,
 }
 
 /// The enumeration `CanvasFontKerning`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasFontKerning {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
-    #[cfg_attr(rydshift, rydshift::host(value = "normal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "normal"))]
     Normal,
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
 }
 
 /// The enumeration `CanvasFontStretch`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasFontStretch {
-    #[cfg_attr(rydshift, rydshift::host(value = "ultra-condensed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ultra-condensed"))]
     UltraCondensed,
-    #[cfg_attr(rydshift, rydshift::host(value = "extra-condensed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "extra-condensed"))]
     ExtraCondensed,
-    #[cfg_attr(rydshift, rydshift::host(value = "condensed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "condensed"))]
     Condensed,
-    #[cfg_attr(rydshift, rydshift::host(value = "semi-condensed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "semi-condensed"))]
     SemiCondensed,
-    #[cfg_attr(rydshift, rydshift::host(value = "normal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "normal"))]
     Normal,
-    #[cfg_attr(rydshift, rydshift::host(value = "semi-expanded"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "semi-expanded"))]
     SemiExpanded,
-    #[cfg_attr(rydshift, rydshift::host(value = "expanded"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "expanded"))]
     Expanded,
-    #[cfg_attr(rydshift, rydshift::host(value = "extra-expanded"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "extra-expanded"))]
     ExtraExpanded,
-    #[cfg_attr(rydshift, rydshift::host(value = "ultra-expanded"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ultra-expanded"))]
     UltraExpanded,
 }
 
 /// The enumeration `CanvasFontVariantCaps`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasFontVariantCaps {
-    #[cfg_attr(rydshift, rydshift::host(value = "normal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "normal"))]
     Normal,
-    #[cfg_attr(rydshift, rydshift::host(value = "small-caps"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "small-caps"))]
     SmallCaps,
-    #[cfg_attr(rydshift, rydshift::host(value = "all-small-caps"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "all-small-caps"))]
     AllSmallCaps,
-    #[cfg_attr(rydshift, rydshift::host(value = "petite-caps"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "petite-caps"))]
     PetiteCaps,
-    #[cfg_attr(rydshift, rydshift::host(value = "all-petite-caps"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "all-petite-caps"))]
     AllPetiteCaps,
-    #[cfg_attr(rydshift, rydshift::host(value = "unicase"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unicase"))]
     Unicase,
-    #[cfg_attr(rydshift, rydshift::host(value = "titling-caps"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "titling-caps"))]
     TitlingCaps,
 }
 
 /// The enumeration `CanvasTextRendering`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum CanvasTextRendering {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
-    #[cfg_attr(rydshift, rydshift::host(value = "optimizeSpeed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "optimizeSpeed"))]
     OptimizeSpeed,
-    #[cfg_attr(rydshift, rydshift::host(value = "optimizeLegibility"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "optimizeLegibility"))]
     OptimizeLegibility,
-    #[cfg_attr(rydshift, rydshift::host(value = "geometricPrecision"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "geometricPrecision"))]
     GeometricPrecision,
 }
 
 /// The enumeration `OffscreenRenderingContextId`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum OffscreenRenderingContextId {
-    #[cfg_attr(rydshift, rydshift::host(value = "2d"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "2d"))]
     Value2D,
-    #[cfg_attr(rydshift, rydshift::host(value = "bitmaprenderer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "bitmaprenderer"))]
     Bitmaprenderer,
-    #[cfg_attr(rydshift, rydshift::host(value = "webgl"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "webgl"))]
     Webgl,
-    #[cfg_attr(rydshift, rydshift::host(value = "webgl2"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "webgl2"))]
     Webgl2,
-    #[cfg_attr(rydshift, rydshift::host(value = "webgpu"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "webgpu"))]
     Webgpu,
 }
 
 /// The dictionary `ImageEncodeOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ImageEncodeOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "quality"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "quality"))]
     pub quality: Option<f64>,
 }
 
 /// The dictionary `ElementDefinitionOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ElementDefinitionOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "extends"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "extends"))]
     pub extends: Option<String>,
 }
 
 /// The dictionary `ValidityStateFlags`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ValidityStateFlags {
-    #[cfg_attr(rydshift, rydshift::host(member = "valueMissing"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "valueMissing"))]
     pub value_missing: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "typeMismatch"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "typeMismatch"))]
     pub type_mismatch: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "patternMismatch"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "patternMismatch"))]
     pub pattern_mismatch: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "tooLong"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "tooLong"))]
     pub too_long: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "tooShort"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "tooShort"))]
     pub too_short: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rangeUnderflow"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rangeUnderflow"))]
     pub range_underflow: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rangeOverflow"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rangeOverflow"))]
     pub range_overflow: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stepMismatch"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stepMismatch"))]
     pub step_mismatch: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "badInput"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "badInput"))]
     pub bad_input: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "customError"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "customError"))]
     pub custom_error: Option<bool>,
 }
 
 /// The dictionary `ToggleEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ToggleEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "oldState"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "oldState"))]
     pub old_state: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "newState"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "newState"))]
     pub new_state: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "source"))]
     pub source: Option<Option<Element>>,
 }

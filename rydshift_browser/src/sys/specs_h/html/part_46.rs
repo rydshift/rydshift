@@ -6,7 +6,7 @@
 impl HtmliFrameElement {
     /// `HTMLIFrameElement.allowFullscreen`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.allowFullscreen`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "allowFullscreen"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "allowFullscreen"))]
     pub fn set_allow_fullscreen(
         &self,
         feature: crate::features::HtmliFrameElementAllowFullscreen,
@@ -18,14 +18,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.width`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -33,14 +33,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.height`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "height"))]
     pub fn set_height(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -48,14 +48,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.referrerPolicy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "referrerPolicy"))]
     pub fn referrer_policy(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.referrerPolicy`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "referrerPolicy"))]
     pub fn set_referrer_policy(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -63,14 +63,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.loading`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "loading"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "loading"))]
     pub fn loading(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.loading`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "loading"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "loading"))]
     pub fn set_loading(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -78,7 +78,7 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.contentDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "contentDocument"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "contentDocument"))]
     pub fn content_document(&self) -> Option<Document> {
         match self.absent {}
     }
@@ -87,21 +87,21 @@ impl HtmliFrameElement {
 impl HtmliFrameElement {
     /// `HTMLIFrameElement.getSVGDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getSVGDocument", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSVGDocument", throws))]
     pub fn get_svg_document(&self) -> Result<Option<Document>, JsError> {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.align`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "align"))]
     pub fn align(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.align`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -109,14 +109,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.scrolling`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.scrolling`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrolling"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scrolling"))]
     pub fn scrolling(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.scrolling`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.scrolling`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "scrolling"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "scrolling"))]
     pub fn set_scrolling(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -124,14 +124,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.frameBorder`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.frameBorder`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "frameBorder"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "frameBorder"))]
     pub fn frame_border(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.frameBorder`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.frameBorder`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "frameBorder"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "frameBorder"))]
     pub fn set_frame_border(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -139,14 +139,14 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.longDesc`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.longDesc`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "longDesc"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "longDesc"))]
     pub fn long_desc(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLIFrameElement.longDesc`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.longDesc`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "longDesc"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "longDesc"))]
     pub fn set_long_desc(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -154,7 +154,7 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.marginHeight`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.marginHeight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginHeight"))]
     pub fn margin_height(&self) -> String {
         match self.absent {}
     }

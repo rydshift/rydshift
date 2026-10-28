@@ -5,7 +5,7 @@
 
 /// `Gyroscope`: [MDN](https://developer.mozilla.org/docs/Web/API/Gyroscope).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Gyroscope`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Gyroscope"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Gyroscope"))]
 pub struct Gyroscope {
     pub(in crate::sys) parent: Sensor,
 }
@@ -13,21 +13,21 @@ pub struct Gyroscope {
 impl std::ops::Deref for Gyroscope {
     type Target = Sensor;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Sensor {
         &self.parent
     }
 }
 
 impl Clone for Gyroscope {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Gyroscope {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for Gyroscope {
 impl Eq for Gyroscope {}
 
 impl Handle for Gyroscope {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Gyroscope {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Gyroscope"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Gyroscope"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for Gyroscope {
 impl Gyroscope {
     /// `new Gyroscope(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Gyroscope.Gyroscope`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Gyroscope"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Gyroscope"))]
     pub fn new(scope: &Window, feature: crate::features::Gyroscope) -> Gyroscope {
         let _ = feature;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl Gyroscope {
 
     /// `new Gyroscope(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Gyroscope.Gyroscope`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Gyroscope"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Gyroscope"))]
     pub fn new_with_sensor_options(
         scope: &Window,
         feature: crate::features::Gyroscope,
@@ -73,42 +73,42 @@ impl Gyroscope {
 
     /// `Gyroscope.x`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Gyroscope.x`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `Gyroscope.y`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Gyroscope.y`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `Gyroscope.z`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Gyroscope.z`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "z"))]
     pub fn z(&self) -> Option<f64> {
         match self.absent {}
     }
 }
 
 /// The dictionary `GyroscopeSensorOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GyroscopeSensorOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "frequency"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frequency"))]
     pub frequency: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referenceFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referenceFrame"))]
     pub reference_frame: Option<GyroscopeLocalCoordinateSystem>,
 }
 
 /// The enumeration `GyroscopeLocalCoordinateSystem`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GyroscopeLocalCoordinateSystem {
-    #[cfg_attr(rydshift, rydshift::host(value = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "device"))]
     Device,
-    #[cfg_attr(rydshift, rydshift::host(value = "screen"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "screen"))]
     Screen,
 }

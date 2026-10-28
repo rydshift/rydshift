@@ -5,7 +5,7 @@
 
 /// `SVGFECompositeElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFECompositeElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFECompositeElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFECompositeElement"))]
 pub struct SvgfeCompositeElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgfeCompositeElement {
 impl std::ops::Deref for SvgfeCompositeElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeCompositeElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeCompositeElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SvgfeCompositeElement {
 impl Eq for SvgfeCompositeElement {}
 
 impl Handle for SvgfeCompositeElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeCompositeElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFECompositeElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFECompositeElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,70 +53,70 @@ impl Interface for SvgfeCompositeElement {
 impl SvgfeCompositeElement {
     /// `SVGFECompositeElement.in1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in1"))]
     pub fn in_1(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.in2`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in2"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in2"))]
     pub fn in_2(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.operator`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "operator"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "operator"))]
     pub fn operator(&self) -> SvgAnimatedEnumeration {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.k1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "k1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "k1"))]
     pub fn k_1(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.k2`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "k2"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "k2"))]
     pub fn k_2(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.k3`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "k3"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "k3"))]
     pub fn k_3(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.k4`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "k4"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "k4"))]
     pub fn k_4(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
@@ -125,14 +125,14 @@ impl SvgfeCompositeElement {
 impl SvgfeCompositeElement {
     /// `SVGFECompositeElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFECompositeElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -163,7 +163,7 @@ impl SvgfeCompositeElement {
 
 /// `SVGFEConvolveMatrixElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEConvolveMatrixElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEConvolveMatrixElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEConvolveMatrixElement"))]
 pub struct SvgfeConvolveMatrixElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -171,21 +171,21 @@ pub struct SvgfeConvolveMatrixElement {
 impl std::ops::Deref for SvgfeConvolveMatrixElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeConvolveMatrixElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeConvolveMatrixElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -195,14 +195,14 @@ impl PartialEq for SvgfeConvolveMatrixElement {
 impl Eq for SvgfeConvolveMatrixElement {}
 
 impl Handle for SvgfeConvolveMatrixElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeConvolveMatrixElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEConvolveMatrixElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEConvolveMatrixElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

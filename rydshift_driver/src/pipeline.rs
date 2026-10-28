@@ -32,8 +32,10 @@ use rydshift_ir::{Crate, CrateKind, Linked, LinkedLocations, Origin};
 
 use crate::resolve::classify::classify;
 use crate::resolve::deferred::Errors;
+use crate::resolve::host::Reach;
+use crate::resolve::resolution::resolve_crate;
 use crate::resolve::spans::SpanTable;
-use crate::resolve::{Resolver, declare_crate, resolve_crate};
+use crate::resolve::{Resolver, declare_crate};
 
 /// A crate rustc has parsed, expanded and type-checked.
 pub struct Analyzed<'tcx> {
@@ -144,11 +146,13 @@ impl<'tcx> Classified<'tcx> {
             self.resolver.reject(rejection);
         }
         Selected {
-            resolver: self.resolver.setting_aside(
-                selection.set_aside,
-                selection.islands,
-                selection.opaque,
-            ),
+            resolver: self
+                .resolver
+                .setting_aside(selection.set_aside, selection.islands, selection.opaque)
+                .reaching(Reach {
+                    backend: capabilities.name.clone(),
+                    hosts: capabilities.hosts.clone(),
+                }),
             modules: self.modules,
             island: selection.build,
             hosts: self.classification.session.hosts,

@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `HTMLElement.hidePopover`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.hidePopover`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementHidePopover {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct HtmlElementHidePopover {
 
 impl HtmlElementHidePopover {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.hidePopover"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.hidePopover"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl HtmlElementHidePopover {
 
 /// Proof that the scope has `HTMLElement.togglePopover`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.togglePopover`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementTogglePopover {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct HtmlElementTogglePopover {
 
 impl HtmlElementTogglePopover {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.togglePopover"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.togglePopover"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl HtmlElementTogglePopover {
 
 /// Proof that the scope has `HTMLElement.popover`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.popover`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementPopover {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct HtmlElementPopover {
 
 impl HtmlElementPopover {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.popover"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.popover"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl HtmlElementPopover {
 
 /// Proof that the scope has `HTMLElement.editContext`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLElement.editContext`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementEditContext {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct HtmlElementEditContext {
 
 impl HtmlElementEditContext {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.editContext"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.editContext"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl HtmlElementEditContext {
 
 /// Proof that the scope has `HTMLElement.attributeStyleMap`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLElement.attributeStyleMap`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementAttributeStyleMap {
     _detected: (),
@@ -79,7 +79,7 @@ impl HtmlElementAttributeStyleMap {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLElement.attributeStyleMap")
+        rydshift::web(detect_member = "HTMLElement.attributeStyleMap")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -88,7 +88,7 @@ impl HtmlElementAttributeStyleMap {
 
 /// Proof that the scope has `HTMLElement.onanimationcancel`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Element.animationcancel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnanimationcancel {
     _detected: (),
@@ -98,7 +98,7 @@ impl HtmlElementOnanimationcancel {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLElement.onanimationcancel")
+        rydshift::web(detect_member = "HTMLElement.onanimationcancel")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -107,7 +107,7 @@ impl HtmlElementOnanimationcancel {
 
 /// Proof that the scope has `HTMLElement.onauxclick`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnauxclick {
     _detected: (),
@@ -115,7 +115,7 @@ pub struct HtmlElementOnauxclick {
 
 impl HtmlElementOnauxclick {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.onauxclick"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -123,7 +123,7 @@ impl HtmlElementOnauxclick {
 
 /// Proof that the scope has `HTMLElement.onbeforematch`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnbeforematch {
     _detected: (),
@@ -131,7 +131,7 @@ pub struct HtmlElementOnbeforematch {
 
 impl HtmlElementOnbeforematch {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onbeforematch"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.onbeforematch"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -139,7 +139,7 @@ impl HtmlElementOnbeforematch {
 
 /// Proof that the scope has `HTMLElement.onbeforetoggle`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.beforetoggle_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOnbeforetoggle {
     _detected: (),
@@ -147,7 +147,7 @@ pub struct HtmlElementOnbeforetoggle {
 
 impl HtmlElementOnbeforetoggle {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.onbeforetoggle"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.onbeforetoggle"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -155,7 +155,7 @@ impl HtmlElementOnbeforetoggle {
 
 /// Proof that the scope has `HTMLElement.oncommand`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.command_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlElementOncommand {
     _detected: (),
@@ -163,7 +163,7 @@ pub struct HtmlElementOncommand {
 
 impl HtmlElementOncommand {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLElement.oncommand"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLElement.oncommand"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

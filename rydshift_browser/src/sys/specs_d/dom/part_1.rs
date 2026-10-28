@@ -6,14 +6,14 @@
 impl Event {
     /// `Event.timeStamp`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timeStamp"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timeStamp"))]
     pub fn time_stamp(&self) -> f64 {
         match self.absent {}
     }
 
     /// `Event.initEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.initEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initEvent"))]
     pub fn init_event(&self, feature: crate::features::EventInitEvent, type_: &str) {
         let _ = (feature, type_);
         match self.absent {}
@@ -21,7 +21,7 @@ impl Event {
 
     /// `Event.initEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.initEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initEvent"))]
     pub fn init_event_with_bubbles(
         &self,
         feature: crate::features::EventInitEvent,
@@ -34,7 +34,7 @@ impl Event {
 
     /// `Event.initEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Event.initEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initEvent"))]
     pub fn init_event_with_bubbles_and_cancelable(
         &self,
         feature: crate::features::EventInitEvent,
@@ -63,7 +63,7 @@ impl Event {
 
 /// `CustomEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/CustomEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CustomEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CustomEvent"))]
 pub struct CustomEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -71,21 +71,21 @@ pub struct CustomEvent {
 impl std::ops::Deref for CustomEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for CustomEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CustomEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -95,14 +95,14 @@ impl PartialEq for CustomEvent {
 impl Eq for CustomEvent {}
 
 impl Handle for CustomEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CustomEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CustomEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CustomEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -111,7 +111,7 @@ impl Interface for CustomEvent {
 impl CustomEvent {
     /// `new CustomEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CustomEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CustomEvent", throws))]
     pub fn new(scope: &Global, type_: &str) -> Result<CustomEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -119,7 +119,7 @@ impl CustomEvent {
 
     /// `new CustomEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CustomEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CustomEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Global,
         type_: &str,
@@ -131,14 +131,14 @@ impl CustomEvent {
 
     /// `CustomEvent.detail`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "detail"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "detail"))]
     pub fn detail(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `CustomEvent.initCustomEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomEvent.initCustomEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initCustomEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initCustomEvent"))]
     pub fn init_custom_event(&self, type_: &str) {
         let _ = type_;
         match self.absent {}
@@ -146,7 +146,7 @@ impl CustomEvent {
 
     /// `CustomEvent.initCustomEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomEvent.initCustomEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initCustomEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initCustomEvent"))]
     pub fn init_custom_event_with_bubbles(&self, type_: &str, bubbles: bool) {
         let _ = (type_, bubbles);
         match self.absent {}
@@ -154,7 +154,7 @@ impl CustomEvent {
 
     /// `CustomEvent.initCustomEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomEvent.initCustomEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initCustomEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initCustomEvent"))]
     pub fn init_custom_event_with_bubbles_and_cancelable(
         &self,
         type_: &str,
@@ -167,7 +167,7 @@ impl CustomEvent {
 
     /// `CustomEvent.initCustomEvent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CustomEvent.initCustomEvent`).
-    #[cfg_attr(rydshift, rydshift::host(method = "initCustomEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "initCustomEvent"))]
     pub fn init_custom_event_with_bubbles_and_cancelable_and_detail(
         &self,
         type_: &str,

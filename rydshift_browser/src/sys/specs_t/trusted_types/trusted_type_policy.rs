@@ -5,20 +5,20 @@
 
 /// `TrustedTypePolicy`: [MDN](https://developer.mozilla.org/docs/Web/API/TrustedTypePolicy).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicy`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TrustedTypePolicy"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TrustedTypePolicy"))]
 pub struct TrustedTypePolicy {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for TrustedTypePolicy {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TrustedTypePolicy {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for TrustedTypePolicy {
 impl Eq for TrustedTypePolicy {}
 
 impl Handle for TrustedTypePolicy {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TrustedTypePolicy {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedTypePolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedTypePolicy"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for TrustedTypePolicy {
 impl TrustedTypePolicy {
     /// `TrustedTypePolicy.name`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicy.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `TrustedTypePolicy.createHTML`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicy.createHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createHTML", variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createHTML", variadic))]
     pub fn create_html(&self, input: &str, arguments: &[JsValue]) -> TrustedHtml {
         let _ = (input, arguments);
         match self.absent {}
@@ -59,7 +59,7 @@ impl TrustedTypePolicy {
 
     /// `TrustedTypePolicy.createScript`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicy.createScript`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createScript", variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createScript", variadic))]
     pub fn create_script(&self, input: &str, arguments: &[JsValue]) -> TrustedScript {
         let _ = (input, arguments);
         match self.absent {}
@@ -67,7 +67,7 @@ impl TrustedTypePolicy {
 
     /// `TrustedTypePolicy.createScriptURL`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicy.createScriptURL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createScriptURL", variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createScriptURL", variadic))]
     pub fn create_script_url(&self, input: &str, arguments: &[JsValue]) -> TrustedScriptUrl {
         let _ = (input, arguments);
         match self.absent {}
@@ -77,7 +77,7 @@ impl TrustedTypePolicy {
 impl Global {
     /// `Global.trustedTypes`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.trustedTypes`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "trustedTypes"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "trustedTypes"))]
     pub fn trusted_types(
         &self,
         feature: crate::features::GlobalTrustedTypes,
@@ -88,13 +88,13 @@ impl Global {
 }
 
 /// The dictionary `TrustedTypePolicyOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct TrustedTypePolicyOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "createHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "createHTML"))]
     pub create_html: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "createScript"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "createScript"))]
     pub create_script: Option<JsFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "createScriptURL"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "createScriptURL"))]
     pub create_script_url: Option<JsFunction>,
 }

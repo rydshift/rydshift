@@ -6,7 +6,7 @@
 impl HtmlAnchorElement {
     /// `HTMLAnchorElement.attributionSourceId`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLAnchorElement.attributionSourceId`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "attributionSourceId"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "attributionSourceId"))]
     pub fn attribution_source_id(
         &self,
         feature: crate::features::HtmlAnchorElementAttributionSourceId,
@@ -17,7 +17,7 @@ impl HtmlAnchorElement {
 
     /// `HTMLAnchorElement.attributionSourceId`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLAnchorElement.attributionSourceId`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "attributionSourceId"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "attributionSourceId"))]
     pub fn set_attribution_source_id(
         &self,
         feature: crate::features::HtmlAnchorElementAttributionSourceId,

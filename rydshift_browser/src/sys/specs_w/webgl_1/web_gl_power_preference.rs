@@ -4,13 +4,13 @@
 // again; never edit it.
 
 /// The enumeration `WebGLPowerPreference`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum WebGlPowerPreference {
-    #[cfg_attr(rydshift, rydshift::host(value = "default"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "default"))]
     Default,
-    #[cfg_attr(rydshift, rydshift::host(value = "low-power"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "low-power"))]
     LowPower,
-    #[cfg_attr(rydshift, rydshift::host(value = "high-performance"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "high-performance"))]
     HighPerformance,
 }

@@ -6,7 +6,7 @@
 impl HtmlObjectElement {
     /// `HTMLObjectElement.standby`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.standby`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "standby"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "standby"))]
     pub fn set_standby(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.vspace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vspace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vspace"))]
     pub fn vspace(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLObjectElement.vspace`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "vspace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "vspace"))]
     pub fn set_vspace(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.codeBase`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeBase`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "codeBase"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "codeBase"))]
     pub fn code_base(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLObjectElement.codeBase`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeBase`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "codeBase"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "codeBase"))]
     pub fn set_code_base(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.codeType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "codeType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "codeType"))]
     pub fn code_type(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLObjectElement.codeType`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.codeType`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "codeType"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "codeType"))]
     pub fn set_code_type(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -59,14 +59,14 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.useMap`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.useMap`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "useMap"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "useMap"))]
     pub fn use_map(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLObjectElement.useMap`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.useMap`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "useMap"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "useMap"))]
     pub fn set_use_map(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -74,7 +74,7 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.border`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.border`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "border"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "border"))]
     pub fn border(&self) -> String {
         match self.absent {}
     }
@@ -83,7 +83,7 @@ impl HtmlObjectElement {
 impl HtmlObjectElement {
     /// `HTMLObjectElement.border`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.border`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "border"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "border"))]
     pub fn set_border(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -92,7 +92,7 @@ impl HtmlObjectElement {
 
 /// `HTMLVideoElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLVideoElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLVideoElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLVideoElement"))]
 pub struct HtmlVideoElement {
     pub(in crate::sys) parent: HtmlMediaElement,
 }
@@ -100,21 +100,21 @@ pub struct HtmlVideoElement {
 impl std::ops::Deref for HtmlVideoElement {
     type Target = HtmlMediaElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlMediaElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlVideoElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlVideoElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -124,14 +124,14 @@ impl PartialEq for HtmlVideoElement {
 impl Eq for HtmlVideoElement {}
 
 impl Handle for HtmlVideoElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlVideoElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLVideoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLVideoElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

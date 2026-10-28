@@ -6,7 +6,7 @@
 impl VideoFrame {
     /// `new VideoFrame(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.VideoFrame`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "VideoFrame", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "VideoFrame", throws))]
     pub fn new_with_canvas_image_source(
         scope: &Global,
         feature: crate::features::VideoFrame,
@@ -18,7 +18,7 @@ impl VideoFrame {
 
     /// `new VideoFrame(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.VideoFrame`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "VideoFrame", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "VideoFrame", throws))]
     pub fn new_with_canvas_image_source_and_video_frame_init(
         scope: &Global,
         feature: crate::features::VideoFrame,
@@ -31,7 +31,7 @@ impl VideoFrame {
 
     /// `new VideoFrame(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.VideoFrame`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "VideoFrame", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "VideoFrame", throws))]
     pub fn new_with_allow_shared_buffer_source_and_video_frame_buffer_init(
         scope: &Global,
         feature: crate::features::VideoFrame,
@@ -44,42 +44,42 @@ impl VideoFrame {
 
     /// `VideoFrame.format`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.format`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "format"))]
     pub fn format(&self) -> Option<VideoPixelFormat> {
         match self.absent {}
     }
 
     /// `VideoFrame.codedWidth`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.codedWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "codedWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "codedWidth"))]
     pub fn coded_width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `VideoFrame.codedHeight`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.codedHeight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "codedHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "codedHeight"))]
     pub fn coded_height(&self) -> u32 {
         match self.absent {}
     }
 
     /// `VideoFrame.codedRect`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.codedRect`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "codedRect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "codedRect"))]
     pub fn coded_rect(&self) -> Option<DomRectReadOnly> {
         match self.absent {}
     }
 
     /// `VideoFrame.visibleRect`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.VideoFrame.visibleRect`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "visibleRect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "visibleRect"))]
     pub fn visible_rect(&self) -> Option<DomRectReadOnly> {
         match self.absent {}
     }
 
     /// `VideoFrame.rotation`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.VideoFrame.rotation`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rotation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rotation"))]
     pub fn rotation(&self, feature: crate::features::VideoFrameRotation) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -87,7 +87,7 @@ impl VideoFrame {
 
     /// `VideoFrame.flip`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.VideoFrame.flip`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "flip"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "flip"))]
     pub fn flip(&self, feature: crate::features::VideoFrameFlip) -> bool {
         let _ = feature;
         match self.absent {}

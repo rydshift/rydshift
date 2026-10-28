@@ -6,14 +6,14 @@
 impl Comment {
     /// `new Comment(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Comment", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Comment", throws))]
     pub fn new(scope: &Window) -> Result<Comment, JsError> {
         match scope.absent {}
     }
 
     /// `new Comment(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Comment", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Comment", throws))]
     pub fn new_with_data(scope: &Window, data: &str) -> Result<Comment, JsError> {
         let _ = data;
         match scope.absent {}
@@ -22,20 +22,20 @@ impl Comment {
 
 /// `AbstractRange`: [MDN](https://developer.mozilla.org/docs/Web/API/AbstractRange).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "AbstractRange"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "AbstractRange"))]
 pub struct AbstractRange {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for AbstractRange {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for AbstractRange {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -45,14 +45,14 @@ impl PartialEq for AbstractRange {
 impl Eq for AbstractRange {}
 
 impl Handle for AbstractRange {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for AbstractRange {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AbstractRange"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AbstractRange"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -61,35 +61,35 @@ impl Interface for AbstractRange {
 impl AbstractRange {
     /// `AbstractRange.startContainer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "startContainer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "startContainer"))]
     pub fn start_container(&self) -> Node {
         match self.absent {}
     }
 
     /// `AbstractRange.startOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "startOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "startOffset"))]
     pub fn start_offset(&self) -> u32 {
         match self.absent {}
     }
 
     /// `AbstractRange.endContainer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "endContainer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "endContainer"))]
     pub fn end_container(&self) -> Node {
         match self.absent {}
     }
 
     /// `AbstractRange.endOffset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "endOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "endOffset"))]
     pub fn end_offset(&self) -> u32 {
         match self.absent {}
     }
 
     /// `AbstractRange.collapsed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "collapsed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "collapsed"))]
     pub fn collapsed(&self) -> bool {
         match self.absent {}
     }
@@ -97,7 +97,7 @@ impl AbstractRange {
 
 /// `StaticRange`: [MDN](https://developer.mozilla.org/docs/Web/API/StaticRange).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "StaticRange"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "StaticRange"))]
 pub struct StaticRange {
     pub(in crate::sys) parent: AbstractRange,
 }
@@ -105,21 +105,21 @@ pub struct StaticRange {
 impl std::ops::Deref for StaticRange {
     type Target = AbstractRange;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AbstractRange {
         &self.parent
     }
 }
 
 impl Clone for StaticRange {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for StaticRange {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -129,14 +129,14 @@ impl PartialEq for StaticRange {
 impl Eq for StaticRange {}
 
 impl Handle for StaticRange {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for StaticRange {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StaticRange"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "StaticRange"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -145,7 +145,7 @@ impl Interface for StaticRange {
 impl StaticRange {
     /// `new StaticRange(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "StaticRange", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "StaticRange", throws))]
     pub fn new(
         scope: &Window,
         init: &StaticRangeInit,
@@ -157,7 +157,7 @@ impl StaticRange {
 
 /// `Range`: [MDN](https://developer.mozilla.org/docs/Web/API/Range).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Range"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Range"))]
 pub struct Range {
     pub(in crate::sys) parent: AbstractRange,
 }
@@ -165,21 +165,21 @@ pub struct Range {
 impl std::ops::Deref for Range {
     type Target = AbstractRange;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AbstractRange {
         &self.parent
     }
 }
 
 impl Clone for Range {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Range {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -189,14 +189,14 @@ impl PartialEq for Range {
 impl Eq for Range {}
 
 impl Handle for Range {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Range {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Range"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Range"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

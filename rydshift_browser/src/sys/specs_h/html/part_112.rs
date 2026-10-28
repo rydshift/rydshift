@@ -6,7 +6,7 @@
 impl OffscreenCanvasRenderingContext2D {
     /// `OffscreenCanvasRenderingContext2D.imageSmoothingEnabled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "imageSmoothingEnabled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "imageSmoothingEnabled"))]
     pub fn set_image_smoothing_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -14,7 +14,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.imageSmoothingQuality`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.imageSmoothingQuality`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "imageSmoothingQuality"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "imageSmoothingQuality"))]
     pub fn image_smoothing_quality(
         &self,
         feature: crate::features::OffscreenCanvasRenderingContext2DImageSmoothingQuality,
@@ -25,7 +25,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.imageSmoothingQuality`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.imageSmoothingQuality`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "imageSmoothingQuality"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "imageSmoothingQuality"))]
     pub fn set_image_smoothing_quality(
         &self,
         feature: crate::features::OffscreenCanvasRenderingContext2DImageSmoothingQuality,
@@ -37,14 +37,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.strokeStyle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "strokeStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "strokeStyle"))]
     pub fn stroke_style(&self) -> StringOrCanvasGradientOrCanvasPattern {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.strokeStyle`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "strokeStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "strokeStyle"))]
     pub fn set_stroke_style(&self, value: StringOrCanvasGradientOrCanvasPattern) {
         let _ = value;
         match self.absent {}
@@ -52,14 +52,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.fillStyle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fillStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fillStyle"))]
     pub fn fill_style(&self) -> StringOrCanvasGradientOrCanvasPattern {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.fillStyle`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "fillStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fillStyle"))]
     pub fn set_fill_style(&self, value: StringOrCanvasGradientOrCanvasPattern) {
         let _ = value;
         match self.absent {}
@@ -67,7 +67,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.createLinearGradient`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createLinearGradient"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createLinearGradient"))]
     pub fn create_linear_gradient(&self, x_0: f64, y_0: f64, x_1: f64, y_1: f64) -> CanvasGradient {
         let _ = (x_0, y_0, x_1, y_1);
         match self.absent {}
@@ -75,7 +75,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.createRadialGradient`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createRadialGradient", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createRadialGradient", throws))]
     pub fn create_radial_gradient(
         &self,
         x_0: f64,
@@ -91,7 +91,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.createConicGradient`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createConicGradient"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createConicGradient"))]
     pub fn create_conic_gradient(&self, start_angle: f64, x: f64, y: f64) -> CanvasGradient {
         let _ = (start_angle, x, y);
         match self.absent {}
@@ -101,7 +101,7 @@ impl OffscreenCanvasRenderingContext2D {
 impl OffscreenCanvasRenderingContext2D {
     /// `OffscreenCanvasRenderingContext2D.createPattern`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "createPattern", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createPattern", throws))]
     pub fn create_pattern(
         &self,
         image: CanvasImageSource,
@@ -113,14 +113,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.shadowOffsetX`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowOffsetX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowOffsetX"))]
     pub fn shadow_offset_x(&self) -> f64 {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.shadowOffsetX`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowOffsetX"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowOffsetX"))]
     pub fn set_shadow_offset_x(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -128,14 +128,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.shadowOffsetY`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowOffsetY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowOffsetY"))]
     pub fn shadow_offset_y(&self) -> f64 {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.shadowOffsetY`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowOffsetY"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowOffsetY"))]
     pub fn set_shadow_offset_y(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -143,14 +143,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.shadowBlur`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowBlur"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowBlur"))]
     pub fn shadow_blur(&self) -> f64 {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.shadowBlur`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowBlur"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowBlur"))]
     pub fn set_shadow_blur(&self, value: f64) {
         let _ = value;
         match self.absent {}
@@ -158,14 +158,14 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.shadowColor`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowColor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowColor"))]
     pub fn shadow_color(&self) -> String {
         match self.absent {}
     }
 
     /// `OffscreenCanvasRenderingContext2D.shadowColor`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowColor"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowColor"))]
     pub fn set_shadow_color(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -173,7 +173,7 @@ impl OffscreenCanvasRenderingContext2D {
 
     /// `OffscreenCanvasRenderingContext2D.filter`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvasRenderingContext2D.filter`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "filter"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "filter"))]
     pub fn filter(
         &self,
         feature: crate::features::OffscreenCanvasRenderingContext2DFilter,

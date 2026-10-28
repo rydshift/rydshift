@@ -8,7 +8,7 @@ impl UsbDevice {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.selectConfiguration`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "selectConfiguration", throws, promise)
+        rydshift::web(method = "selectConfiguration", throws, promise)
     )]
     pub fn select_configuration(&self, configuration_value: u8) -> Promised<Result<(), JsError>> {
         let _ = configuration_value;
@@ -17,7 +17,7 @@ impl UsbDevice {
 
     /// `USBDevice.claimInterface`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.claimInterface`).
-    #[cfg_attr(rydshift, rydshift::host(method = "claimInterface", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "claimInterface", throws, promise))]
     pub fn claim_interface(&self, interface_number: u8) -> Promised<Result<(), JsError>> {
         let _ = interface_number;
         match self.absent {}
@@ -25,7 +25,7 @@ impl UsbDevice {
 
     /// `USBDevice.releaseInterface`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.releaseInterface`).
-    #[cfg_attr(rydshift, rydshift::host(method = "releaseInterface", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "releaseInterface", throws, promise))]
     pub fn release_interface(&self, interface_number: u8) -> Promised<Result<(), JsError>> {
         let _ = interface_number;
         match self.absent {}
@@ -35,7 +35,7 @@ impl UsbDevice {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.selectAlternateInterface`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "selectAlternateInterface", throws, promise)
+        rydshift::web(method = "selectAlternateInterface", throws, promise)
     )]
     pub fn select_alternate_interface(
         &self,
@@ -48,10 +48,7 @@ impl UsbDevice {
 
     /// `USBDevice.controlTransferIn`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.controlTransferIn`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "controlTransferIn", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "controlTransferIn", throws, promise))]
     pub fn control_transfer_in(
         &self,
         setup: &UsbControlTransferParameters,
@@ -65,7 +62,7 @@ impl UsbDevice {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.controlTransferOut`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "controlTransferOut", throws, promise)
+        rydshift::web(method = "controlTransferOut", throws, promise)
     )]
     pub fn control_transfer_out(
         &self,
@@ -79,7 +76,7 @@ impl UsbDevice {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.controlTransferOut`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "controlTransferOut", throws, promise)
+        rydshift::web(method = "controlTransferOut", throws, promise)
     )]
     pub fn control_transfer_out_with_data(
         &self,
@@ -92,7 +89,7 @@ impl UsbDevice {
 
     /// `USBDevice.clearHalt`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.clearHalt`).
-    #[cfg_attr(rydshift, rydshift::host(method = "clearHalt", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearHalt", throws, promise))]
     pub fn clear_halt(
         &self,
         direction: UsbDirection,
@@ -104,7 +101,7 @@ impl UsbDevice {
 
     /// `USBDevice.transferIn`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.transferIn`).
-    #[cfg_attr(rydshift, rydshift::host(method = "transferIn", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "transferIn", throws, promise))]
     pub fn transfer_in(
         &self,
         endpoint_number: u8,
@@ -116,7 +113,7 @@ impl UsbDevice {
 
     /// `USBDevice.transferOut`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.transferOut`).
-    #[cfg_attr(rydshift, rydshift::host(method = "transferOut", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "transferOut", throws, promise))]
     pub fn transfer_out(
         &self,
         endpoint_number: u8,
@@ -132,7 +129,7 @@ impl UsbDevice {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.isochronousTransferIn`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "isochronousTransferIn", throws, promise)
+        rydshift::web(method = "isochronousTransferIn", throws, promise)
     )]
     pub fn isochronous_transfer_in(
         &self,
@@ -147,7 +144,7 @@ impl UsbDevice {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.isochronousTransferOut`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "isochronousTransferOut", throws, promise)
+        rydshift::web(method = "isochronousTransferOut", throws, promise)
     )]
     pub fn isochronous_transfer_out(
         &self,
@@ -161,7 +158,7 @@ impl UsbDevice {
 
     /// `USBDevice.reset`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.USBDevice.reset`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reset", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reset", throws, promise))]
     pub fn reset(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
@@ -169,20 +166,20 @@ impl UsbDevice {
 
 /// `USBConfiguration`: [MDN](https://developer.mozilla.org/docs/Web/API/USBConfiguration).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.USBConfiguration`).
-#[cfg_attr(rydshift, rydshift::host(interface = "USBConfiguration"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "USBConfiguration"))]
 pub struct UsbConfiguration {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for UsbConfiguration {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for UsbConfiguration {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -192,14 +189,14 @@ impl PartialEq for UsbConfiguration {
 impl Eq for UsbConfiguration {}
 
 impl Handle for UsbConfiguration {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for UsbConfiguration {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "USBConfiguration"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "USBConfiguration"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

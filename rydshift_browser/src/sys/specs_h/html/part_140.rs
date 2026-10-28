@@ -6,21 +6,21 @@
 impl NavigationTransition {
     /// `NavigationTransition.navigationType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationTransition.navigationType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigationType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "navigationType"))]
     pub fn navigation_type(&self) -> NavigationType {
         match self.absent {}
     }
 
     /// `NavigationTransition.from`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationTransition.from`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "from"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "from"))]
     pub fn from(&self) -> NavigationHistoryEntry {
         match self.absent {}
     }
 
     /// `NavigationTransition.to`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.NavigationTransition.to`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "to"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "to"))]
     pub fn to(&self, feature: crate::features::NavigationTransitionTo) -> NavigationDestination {
         let _ = feature;
         match self.absent {}
@@ -28,7 +28,7 @@ impl NavigationTransition {
 
     /// `NavigationTransition.committed`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NavigationTransition.committed`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "committed", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "committed", throws, promise))]
     pub fn committed(
         &self,
         feature: crate::features::NavigationTransitionCommitted,
@@ -39,7 +39,7 @@ impl NavigationTransition {
 
     /// `NavigationTransition.finished`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationTransition.finished`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "finished", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "finished", throws, promise))]
     pub fn finished(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
@@ -47,20 +47,20 @@ impl NavigationTransition {
 
 /// `NavigationActivation`: [MDN](https://developer.mozilla.org/docs/Web/API/NavigationActivation).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationActivation`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NavigationActivation"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NavigationActivation"))]
 pub struct NavigationActivation {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for NavigationActivation {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NavigationActivation {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -70,14 +70,14 @@ impl PartialEq for NavigationActivation {
 impl Eq for NavigationActivation {}
 
 impl Handle for NavigationActivation {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NavigationActivation {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NavigationActivation"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NavigationActivation"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -86,21 +86,21 @@ impl Interface for NavigationActivation {
 impl NavigationActivation {
     /// `NavigationActivation.from`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationActivation.from`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "from"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "from"))]
     pub fn from(&self) -> Option<NavigationHistoryEntry> {
         match self.absent {}
     }
 
     /// `NavigationActivation.entry`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationActivation.entry`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "entry"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "entry"))]
     pub fn entry(&self) -> NavigationHistoryEntry {
         match self.absent {}
     }
 
     /// `NavigationActivation.navigationType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigationActivation.navigationType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigationType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "navigationType"))]
     pub fn navigation_type(&self) -> NavigationType {
         match self.absent {}
     }
@@ -108,7 +108,7 @@ impl NavigationActivation {
 
 /// `NavigateEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/NavigateEvent).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent`).
-#[cfg_attr(rydshift, rydshift::host(interface = "NavigateEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NavigateEvent"))]
 pub struct NavigateEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -116,21 +116,21 @@ pub struct NavigateEvent {
 impl std::ops::Deref for NavigateEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for NavigateEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NavigateEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -140,14 +140,14 @@ impl PartialEq for NavigateEvent {
 impl Eq for NavigateEvent {}
 
 impl Handle for NavigateEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NavigateEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NavigateEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NavigateEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -6,28 +6,28 @@
 impl HtmlImageElement {
     /// `HTMLImageElement.complete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "complete"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "complete"))]
     pub fn complete(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLImageElement.currentSrc`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentSrc"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentSrc"))]
     pub fn current_src(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLImageElement.referrerPolicy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "referrerPolicy"))]
     pub fn referrer_policy(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLImageElement.referrerPolicy`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "referrerPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "referrerPolicy"))]
     pub fn set_referrer_policy(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -35,14 +35,14 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.decoding`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "decoding"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "decoding"))]
     pub fn decoding(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLImageElement.decoding`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "decoding"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "decoding"))]
     pub fn set_decoding(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -50,14 +50,14 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.loading`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "loading"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "loading"))]
     pub fn loading(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLImageElement.loading`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "loading"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "loading"))]
     pub fn set_loading(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -65,7 +65,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.fetchPriority`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.fetchPriority`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fetchPriority"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fetchPriority"))]
     pub fn fetch_priority(
         &self,
         feature: crate::features::HtmlImageElementFetchPriority,
@@ -76,7 +76,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.fetchPriority`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.fetchPriority`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fetchPriority"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fetchPriority"))]
     pub fn set_fetch_priority(
         &self,
         feature: crate::features::HtmlImageElementFetchPriority,
@@ -90,14 +90,14 @@ impl HtmlImageElement {
 impl HtmlImageElement {
     /// `HTMLImageElement.decode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "decode", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "decode", throws, promise))]
     pub fn decode(&self) -> Promised<Result<(), EncodingError>> {
         match self.absent {}
     }
 
     /// `HTMLImageElement.name`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self, feature: crate::features::HtmlImageElementName) -> String {
         let _ = feature;
         match self.absent {}
@@ -105,7 +105,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.name`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.name`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "name"))]
     pub fn set_name(&self, feature: crate::features::HtmlImageElementName, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -113,7 +113,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.lowsrc`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.lowsrc`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "lowsrc"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lowsrc"))]
     pub fn lowsrc(&self, feature: crate::features::HtmlImageElementLowsrc) -> String {
         let _ = feature;
         match self.absent {}
@@ -121,7 +121,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.lowsrc`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.lowsrc`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "lowsrc"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "lowsrc"))]
     pub fn set_lowsrc(&self, feature: crate::features::HtmlImageElementLowsrc, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -129,7 +129,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.align`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "align"))]
     pub fn align(&self, feature: crate::features::HtmlImageElementAlign) -> String {
         let _ = feature;
         match self.absent {}
@@ -137,7 +137,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.align`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, feature: crate::features::HtmlImageElementAlign, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -145,7 +145,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.hspace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.hspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hspace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hspace"))]
     pub fn hspace(&self, feature: crate::features::HtmlImageElementHspace) -> u32 {
         let _ = feature;
         match self.absent {}
@@ -153,7 +153,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.hspace`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.hspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "hspace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hspace"))]
     pub fn set_hspace(&self, feature: crate::features::HtmlImageElementHspace, value: u32) {
         let _ = (feature, value);
         match self.absent {}
@@ -161,7 +161,7 @@ impl HtmlImageElement {
 
     /// `HTMLImageElement.vspace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.vspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vspace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vspace"))]
     pub fn vspace(&self, feature: crate::features::HtmlImageElementVspace) -> u32 {
         let _ = feature;
         match self.absent {}

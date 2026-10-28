@@ -5,7 +5,7 @@
 
 /// `Performance`: [MDN](https://developer.mozilla.org/docs/Web/API/Performance).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Performance"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Performance"))]
 pub struct Performance {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct Performance {
 impl std::ops::Deref for Performance {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for Performance {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Performance {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for Performance {
 impl Eq for Performance {}
 
 impl Handle for Performance {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Performance {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Performance"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Performance"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,21 +53,21 @@ impl Interface for Performance {
 impl Performance {
     /// `Performance.now`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "now"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "now"))]
     pub fn now(&self) -> f64 {
         match self.absent {}
     }
 
     /// `Performance.timeOrigin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "timeOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timeOrigin"))]
     pub fn time_origin(&self) -> f64 {
         match self.absent {}
     }
 
     /// `Performance.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> JsValue {
         match self.absent {}
     }
@@ -76,7 +76,7 @@ impl Performance {
 impl Window {
     /// `Window.performance`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "performance"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "performance"))]
     pub fn performance(&self) -> Performance {
         match self.absent {}
     }
@@ -85,7 +85,7 @@ impl Window {
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.performance`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "performance"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "performance"))]
     pub fn performance(&self) -> Performance {
         match self.absent {}
     }
@@ -94,7 +94,7 @@ impl WorkerGlobalScope {
 impl Global {
     /// `Global.performance`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "performance"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "performance"))]
     pub fn performance(&self) -> Performance {
         match self.absent {}
     }

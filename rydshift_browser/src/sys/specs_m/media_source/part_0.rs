@@ -6,7 +6,7 @@
 impl AudioTrack {
     /// `AudioTrack.sourceBuffer`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.AudioTrack.sourceBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sourceBuffer"))]
     pub fn source_buffer(
         &self,
         feature: crate::features::AudioTrackSourceBuffer,
@@ -19,7 +19,7 @@ impl AudioTrack {
 impl VideoTrack {
     /// `VideoTrack.sourceBuffer`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.VideoTrack.sourceBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sourceBuffer"))]
     pub fn source_buffer(
         &self,
         feature: crate::features::VideoTrackSourceBuffer,
@@ -32,7 +32,7 @@ impl VideoTrack {
 impl TextTrack {
     /// `TextTrack.sourceBuffer`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.TextTrack.sourceBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sourceBuffer"))]
     pub fn source_buffer(
         &self,
         feature: crate::features::TextTrackSourceBuffer,
@@ -44,7 +44,7 @@ impl TextTrack {
 
 /// `MediaSource`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaSource).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MediaSource`).
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaSource"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaSource"))]
 pub struct MediaSource {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -52,21 +52,21 @@ pub struct MediaSource {
 impl std::ops::Deref for MediaSource {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for MediaSource {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaSource {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -76,14 +76,14 @@ impl PartialEq for MediaSource {
 impl Eq for MediaSource {}
 
 impl Handle for MediaSource {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaSource"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaSource"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

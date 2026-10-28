@@ -4,105 +4,105 @@
 // again; never edit it.
 
 /// The dictionary `FetchEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct FetchEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "request"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "request"))]
     pub request: Request,
-    #[cfg_attr(rydshift, rydshift::host(member = "clientId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clientId"))]
     pub client_id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "resultingClientId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "resultingClientId"))]
     pub resulting_client_id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "replacesClientId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "replacesClientId"))]
     pub replaces_client_id: Option<String>,
 }
 
 /// The dictionary `ExtendableMessageEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ExtendableMessageEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "data"))]
     pub data: Option<JsValue>,
-    #[cfg_attr(rydshift, rydshift::host(member = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "origin"))]
     pub origin: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "lastEventId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "lastEventId"))]
     pub last_event_id: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "source"))]
     pub source: Option<Option<ClientOrServiceWorkerOrMessagePort>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ports"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ports"))]
     pub ports: Option<Vec<MessagePort>>,
 }
 
 /// The dictionary `MultiCacheQueryOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MultiCacheQueryOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "ignoreSearch"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ignoreSearch"))]
     pub ignore_search: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ignoreMethod"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ignoreMethod"))]
     pub ignore_method: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ignoreVary"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ignoreVary"))]
     pub ignore_vary: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cacheName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cacheName"))]
     pub cache_name: Option<String>,
 }
 
 /// The dictionary `RouterCondition`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RouterCondition {
-    #[cfg_attr(rydshift, rydshift::host(member = "urlPattern"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "urlPattern"))]
     pub url_pattern: Option<UrlPatternCompatible>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requestMethod"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestMethod"))]
     pub request_method: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requestMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestMode"))]
     pub request_mode: Option<RequestMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requestDestination"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requestDestination"))]
     pub request_destination: Option<RequestDestination>,
-    #[cfg_attr(rydshift, rydshift::host(member = "runningStatus"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "runningStatus"))]
     pub running_status: Option<RunningStatus>,
 }
 
 /// The dictionary `RouterSourceDict`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RouterSourceDict {
-    #[cfg_attr(rydshift, rydshift::host(member = "cacheName"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cacheName"))]
     pub cache_name: Option<String>,
 }
 
 /// The enumeration `RouterSourceEnum`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RouterSourceEnum {
-    #[cfg_attr(rydshift, rydshift::host(value = "cache"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "cache"))]
     Cache,
-    #[cfg_attr(rydshift, rydshift::host(value = "fetch-event"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "fetch-event"))]
     FetchEvent,
-    #[cfg_attr(rydshift, rydshift::host(value = "network"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "network"))]
     Network,
-    #[cfg_attr(rydshift, rydshift::host(value = "race-network-and-fetch-handler"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "race-network-and-fetch-handler"))]
     RaceNetworkAndFetchHandler,
 }
 
 /// The enumeration `RunningStatus`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RunningStatus {
-    #[cfg_attr(rydshift, rydshift::host(value = "running"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "running"))]
     Running,
-    #[cfg_attr(rydshift, rydshift::host(value = "not-running"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "not-running"))]
     NotRunning,
 }

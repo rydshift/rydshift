@@ -5,7 +5,7 @@
 
 /// `CSSMathClamp`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSMathClamp).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathClamp`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSMathClamp"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSMathClamp"))]
 pub struct CssMathClamp {
     pub(in crate::sys) parent: CssMathValue,
 }
@@ -13,21 +13,21 @@ pub struct CssMathClamp {
 impl std::ops::Deref for CssMathClamp {
     type Target = CssMathValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssMathValue {
         &self.parent
     }
 }
 
 impl Clone for CssMathClamp {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssMathClamp {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssMathClamp {
 impl Eq for CssMathClamp {}
 
 impl Handle for CssMathClamp {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssMathClamp {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSMathClamp"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSMathClamp"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for CssMathClamp {
 impl CssMathClamp {
     /// `new CSSMathClamp(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathClamp.CSSMathClamp`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "CSSMathClamp", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "CSSMathClamp", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::CssMathClamp,
@@ -67,21 +67,21 @@ impl CssMathClamp {
 
     /// `CSSMathClamp.lower`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathClamp.lower`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "lower"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "lower"))]
     pub fn lower(&self) -> CssNumericValue {
         match self.absent {}
     }
 
     /// `CSSMathClamp.value`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathClamp.value`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> CssNumericValue {
         match self.absent {}
     }
 
     /// `CSSMathClamp.upper`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathClamp.upper`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "upper"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "upper"))]
     pub fn upper(&self) -> CssNumericValue {
         match self.absent {}
     }
@@ -89,20 +89,20 @@ impl CssMathClamp {
 
 /// `CSSNumericArray`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSNumericArray).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericArray`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSNumericArray"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSNumericArray"))]
 pub struct CssNumericArray {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CssNumericArray {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssNumericArray {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -112,14 +112,14 @@ impl PartialEq for CssNumericArray {
 impl Eq for CssNumericArray {}
 
 impl Handle for CssNumericArray {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssNumericArray {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSNumericArray"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSNumericArray"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -128,14 +128,14 @@ impl Interface for CssNumericArray {
 impl CssNumericArray {
     /// `CSSNumericArray.values`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericArray.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<CssNumericValue> {
         match self.absent {}
     }
 
     /// `CSSNumericArray.length`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericArray.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
@@ -143,7 +143,7 @@ impl CssNumericArray {
 
 /// `CSSTransformValue`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSTransformValue).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTransformValue`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSTransformValue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSTransformValue"))]
 pub struct CssTransformValue {
     pub(in crate::sys) parent: CssStyleValue,
 }
@@ -151,21 +151,21 @@ pub struct CssTransformValue {
 impl std::ops::Deref for CssTransformValue {
     type Target = CssStyleValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssStyleValue {
         &self.parent
     }
 }
 
 impl Clone for CssTransformValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssTransformValue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -175,14 +175,14 @@ impl PartialEq for CssTransformValue {
 impl Eq for CssTransformValue {}
 
 impl Handle for CssTransformValue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssTransformValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSTransformValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSTransformValue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

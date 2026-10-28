@@ -6,14 +6,14 @@
 impl HtmlElement {
     /// `HTMLElement.ondblclick`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondblclick"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondblclick"))]
     pub fn ondblclick(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ondblclick`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondblclick"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondblclick"))]
     pub fn set_ondblclick(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ondrag`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondrag"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondrag"))]
     pub fn ondrag(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ondrag`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondrag"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondrag"))]
     pub fn set_ondrag(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ondragend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondragend"))]
     pub fn ondragend(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ondragend`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondragend"))]
     pub fn set_ondragend(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ondragenter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragenter"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondragenter"))]
     pub fn ondragenter(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ondragenter`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragenter"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondragenter"))]
     pub fn set_ondragenter(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ondragleave`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragleave"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondragleave"))]
     pub fn ondragleave(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ondragleave`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragleave"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondragleave"))]
     pub fn set_ondragleave(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlElement {
 impl HtmlElement {
     /// `HTMLElement.ondragover`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragover"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondragover"))]
     pub fn ondragover(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ondragover`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragover"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondragover"))]
     pub fn set_ondragover(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ondragstart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondragstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondragstart"))]
     pub fn ondragstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ondragstart`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondragstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondragstart"))]
     pub fn set_ondragstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl HtmlElement {
 
     /// `HTMLElement.ondrop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondrop"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondrop"))]
     pub fn ondrop(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.ondrop`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ondrop"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ondrop"))]
     pub fn set_ondrop(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -128,14 +128,14 @@ impl HtmlElement {
 
     /// `HTMLElement.onerror`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.onerror`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -143,14 +143,14 @@ impl HtmlElement {
 
     /// `HTMLElement.onfocus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfocus"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfocus"))]
     pub fn onfocus(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLElement.onfocus`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfocus"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfocus"))]
     pub fn set_onfocus(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

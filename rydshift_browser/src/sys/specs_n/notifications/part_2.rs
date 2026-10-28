@@ -6,7 +6,7 @@
 impl Notification {
     /// `Notification.image`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Notification.image`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "image"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "image"))]
     pub fn image(&self, feature: crate::features::NotificationImage) -> String {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Notification {
 
     /// `Notification.icon`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Notification.icon`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "icon"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "icon"))]
     pub fn icon(&self, feature: crate::features::NotificationIcon) -> String {
         let _ = feature;
         match self.absent {}
@@ -22,7 +22,7 @@ impl Notification {
 
     /// `Notification.badge`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Notification.badge`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "badge"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "badge"))]
     pub fn badge(&self, feature: crate::features::NotificationBadge) -> String {
         let _ = feature;
         match self.absent {}
@@ -30,7 +30,7 @@ impl Notification {
 
     /// `Notification.vibrate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Notification.vibrate`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "vibrate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "vibrate"))]
     pub fn vibrate(&self, feature: crate::features::NotificationVibrate) -> Vec<u32> {
         let _ = feature;
         match self.absent {}
@@ -38,7 +38,7 @@ impl Notification {
 
     /// `Notification.timestamp`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Notification.timestamp`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "timestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "timestamp"))]
     pub fn timestamp(&self, feature: crate::features::NotificationTimestamp) -> u64 {
         let _ = feature;
         match self.absent {}
@@ -46,7 +46,7 @@ impl Notification {
 
     /// `Notification.renotify`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Notification.renotify`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "renotify"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "renotify"))]
     pub fn renotify(&self, feature: crate::features::NotificationRenotify) -> bool {
         let _ = feature;
         match self.absent {}
@@ -54,7 +54,7 @@ impl Notification {
 
     /// `Notification.silent`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.silent`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "silent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "silent"))]
     pub fn silent(&self, feature: crate::features::NotificationSilent) -> Option<bool> {
         let _ = feature;
         match self.absent {}
@@ -62,7 +62,7 @@ impl Notification {
 
     /// `Notification.requireInteraction`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Notification.requireInteraction`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "requireInteraction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "requireInteraction"))]
     pub fn require_interaction(
         &self,
         feature: crate::features::NotificationRequireInteraction,
@@ -73,7 +73,7 @@ impl Notification {
 
     /// `Notification.data`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.data`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self, feature: crate::features::NotificationData) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -81,7 +81,7 @@ impl Notification {
 
     /// `Notification.actions`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Notification.actions`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "actions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "actions"))]
     pub fn actions(
         &self,
         feature: crate::features::NotificationActions,
@@ -94,7 +94,7 @@ impl Notification {
 impl Notification {
     /// `Notification.close`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Notification.close`).
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
@@ -102,7 +102,7 @@ impl Notification {
 
 /// `NotificationEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/NotificationEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "NotificationEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "NotificationEvent"))]
 pub struct NotificationEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -110,21 +110,21 @@ pub struct NotificationEvent {
 impl std::ops::Deref for NotificationEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for NotificationEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for NotificationEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -134,14 +134,14 @@ impl PartialEq for NotificationEvent {
 impl Eq for NotificationEvent {}
 
 impl Handle for NotificationEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for NotificationEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "NotificationEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "NotificationEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -150,7 +150,7 @@ impl Interface for NotificationEvent {
 impl NotificationEvent {
     /// `new NotificationEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "NotificationEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "NotificationEvent", throws))]
     pub fn new(
         scope: &WorkerGlobalScope,
         type_: &str,
@@ -162,7 +162,7 @@ impl NotificationEvent {
 
     /// `NotificationEvent.notification`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NotificationEvent.notification`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "notification"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "notification"))]
     pub fn notification(
         &self,
         feature: crate::features::NotificationEventNotification,
@@ -173,7 +173,7 @@ impl NotificationEvent {
 
     /// `NotificationEvent.action`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.NotificationEvent.action`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "action"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "action"))]
     pub fn action(&self, feature: crate::features::NotificationEventAction) -> String {
         let _ = feature;
         match self.absent {}

@@ -5,20 +5,20 @@
 
 /// `OES_standard_derivatives`: [MDN](https://developer.mozilla.org/docs/Web/API/OES_standard_derivatives).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "OES_standard_derivatives"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "OES_standard_derivatives"))]
 pub struct OesStandardDerivatives {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for OesStandardDerivatives {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OesStandardDerivatives {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for OesStandardDerivatives {
 impl Eq for OesStandardDerivatives {}
 
 impl Handle for OesStandardDerivatives {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

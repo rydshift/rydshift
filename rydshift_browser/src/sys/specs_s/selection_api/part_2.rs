@@ -6,14 +6,14 @@
 impl Selection {
     /// `Selection.collapseToEnd`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "collapseToEnd", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "collapseToEnd", throws))]
     pub fn collapse_to_end(&self) -> Result<(), JsError> {
         match self.absent {}
     }
 
     /// `Selection.extend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "extend", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "extend", throws))]
     pub fn extend(&self, node: &Node) -> Result<(), SelectionExtendError> {
         let _ = node;
         match self.absent {}
@@ -21,7 +21,7 @@ impl Selection {
 
     /// `Selection.extend`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "extend", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "extend", throws))]
     pub fn extend_with_offset(&self, node: &Node, offset: u32) -> Result<(), SelectionExtendError> {
         let _ = (node, offset);
         match self.absent {}
@@ -29,7 +29,7 @@ impl Selection {
 
     /// `Selection.setBaseAndExtent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setBaseAndExtent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setBaseAndExtent", throws))]
     pub fn set_base_and_extent(
         &self,
         anchor_node: &Node,
@@ -43,7 +43,7 @@ impl Selection {
 
     /// `Selection.selectAllChildren`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "selectAllChildren", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "selectAllChildren", throws))]
     pub fn select_all_children(&self, node: &Node) -> Result<(), InvalidNodeTypeError> {
         let _ = node;
         match self.absent {}
@@ -51,14 +51,14 @@ impl Selection {
 
     /// `Selection.modify`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "modify"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "modify"))]
     pub fn modify(&self) {
         match self.absent {}
     }
 
     /// `Selection.modify`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "modify"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "modify"))]
     pub fn modify_with_alter(&self, alter: &str) {
         let _ = alter;
         match self.absent {}
@@ -66,7 +66,7 @@ impl Selection {
 
     /// `Selection.modify`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "modify"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "modify"))]
     pub fn modify_with_alter_and_direction(&self, alter: &str, direction: &str) {
         let _ = (alter, direction);
         match self.absent {}
@@ -74,7 +74,7 @@ impl Selection {
 
     /// `Selection.modify`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "modify"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "modify"))]
     pub fn modify_with_alter_and_direction_and_granularity(
         &self,
         alter: &str,
@@ -87,7 +87,7 @@ impl Selection {
 
     /// `Selection.deleteFromDocument`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteFromDocument", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteFromDocument", throws))]
     pub fn delete_from_document(&self) -> Result<(), JsError> {
         match self.absent {}
     }
@@ -96,7 +96,7 @@ impl Selection {
 impl Selection {
     /// `Selection.containsNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "containsNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "containsNode", throws))]
     pub fn contains_node(&self, node: &Node) -> Result<bool, JsError> {
         let _ = node;
         match self.absent {}
@@ -104,7 +104,7 @@ impl Selection {
 
     /// `Selection.containsNode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "containsNode", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "containsNode", throws))]
     pub fn contains_node_with_allow_partial_containment(
         &self,
         node: &Node,
@@ -116,9 +116,9 @@ impl Selection {
 }
 
 /// The dictionary `GetComposedRangesOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GetComposedRangesOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "shadowRoots"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "shadowRoots"))]
     pub shadow_roots: Option<Vec<ShadowRoot>>,
 }

@@ -5,7 +5,7 @@
 
 /// `HTMLHtmlElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLHtmlElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLHtmlElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLHtmlElement"))]
 pub struct HtmlHtmlElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlHtmlElement {
 impl std::ops::Deref for HtmlHtmlElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlHtmlElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlHtmlElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlHtmlElement {
 impl Eq for HtmlHtmlElement {}
 
 impl Handle for HtmlHtmlElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlHtmlElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLHtmlElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLHtmlElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlHtmlElement {
 impl HtmlHtmlElement {
     /// `HTMLHtmlElement.version`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLHtmlElement.version`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "version"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "version"))]
     pub fn version(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLHtmlElement.version`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLHtmlElement.version`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "version"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "version"))]
     pub fn set_version(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -69,7 +69,7 @@ impl HtmlHtmlElement {
 
 /// `HTMLHeadElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLHeadElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLHeadElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLHeadElement"))]
 pub struct HtmlHeadElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -77,21 +77,21 @@ pub struct HtmlHeadElement {
 impl std::ops::Deref for HtmlHeadElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlHeadElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlHeadElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -101,14 +101,14 @@ impl PartialEq for HtmlHeadElement {
 impl Eq for HtmlHeadElement {}
 
 impl Handle for HtmlHeadElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlHeadElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLHeadElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLHeadElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -116,7 +116,7 @@ impl Interface for HtmlHeadElement {
 
 /// `HTMLTitleElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLTitleElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLTitleElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLTitleElement"))]
 pub struct HtmlTitleElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -124,21 +124,21 @@ pub struct HtmlTitleElement {
 impl std::ops::Deref for HtmlTitleElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlTitleElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlTitleElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -148,14 +148,14 @@ impl PartialEq for HtmlTitleElement {
 impl Eq for HtmlTitleElement {}
 
 impl Handle for HtmlTitleElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlTitleElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLTitleElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLTitleElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -164,14 +164,14 @@ impl Interface for HtmlTitleElement {
 impl HtmlTitleElement {
     /// `HTMLTitleElement.text`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "text", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "text", throws))]
     pub fn text(&self) -> Result<String, JsError> {
         match self.absent {}
     }
 
     /// `HTMLTitleElement.text`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "text", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "text", throws))]
     pub fn set_text(&self, value: &str) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}

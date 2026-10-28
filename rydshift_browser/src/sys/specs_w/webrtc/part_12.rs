@@ -6,42 +6,42 @@
 impl RtcSctpTransport {
     /// `RTCSctpTransport.transport`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "transport"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "transport"))]
     pub fn transport(&self) -> RtcDtlsTransport {
         match self.absent {}
     }
 
     /// `RTCSctpTransport.state`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> RtcSctpTransportState {
         match self.absent {}
     }
 
     /// `RTCSctpTransport.maxMessageSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxMessageSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxMessageSize"))]
     pub fn max_message_size(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `RTCSctpTransport.maxChannels`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxChannels"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxChannels"))]
     pub fn max_channels(&self) -> Option<u16> {
         match self.absent {}
     }
 
     /// `RTCSctpTransport.onstatechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstatechange"))]
     pub fn onstatechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCSctpTransport.onstatechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstatechange"))]
     pub fn set_onstatechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -50,7 +50,7 @@ impl RtcSctpTransport {
 
 /// `RTCDataChannel`: [MDN](https://developer.mozilla.org/docs/Web/API/RTCDataChannel).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "RTCDataChannel"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "RTCDataChannel"))]
 pub struct RtcDataChannel {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -58,21 +58,21 @@ pub struct RtcDataChannel {
 impl std::ops::Deref for RtcDataChannel {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for RtcDataChannel {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for RtcDataChannel {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -82,14 +82,14 @@ impl PartialEq for RtcDataChannel {
 impl Eq for RtcDataChannel {}
 
 impl Handle for RtcDataChannel {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for RtcDataChannel {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "RTCDataChannel"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "RTCDataChannel"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -98,70 +98,70 @@ impl Interface for RtcDataChannel {
 impl RtcDataChannel {
     /// `RTCDataChannel.label`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `RTCDataChannel.ordered`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ordered"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ordered"))]
     pub fn ordered(&self) -> bool {
         match self.absent {}
     }
 
     /// `RTCDataChannel.maxPacketLifeTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxPacketLifeTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxPacketLifeTime"))]
     pub fn max_packet_life_time(&self) -> Option<u16> {
         match self.absent {}
     }
 
     /// `RTCDataChannel.maxRetransmits`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxRetransmits"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxRetransmits"))]
     pub fn max_retransmits(&self) -> Option<u16> {
         match self.absent {}
     }
 
     /// `RTCDataChannel.protocol`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "protocol"))]
     pub fn protocol(&self) -> String {
         match self.absent {}
     }
 
     /// `RTCDataChannel.negotiated`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "negotiated"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "negotiated"))]
     pub fn negotiated(&self) -> bool {
         match self.absent {}
     }
 
     /// `RTCDataChannel.id`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "id"))]
     pub fn id(&self) -> Option<u16> {
         match self.absent {}
     }
 
     /// `RTCDataChannel.readyState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readyState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readyState"))]
     pub fn ready_state(&self) -> RtcDataChannelState {
         match self.absent {}
     }
 
     /// `RTCDataChannel.bufferedAmount`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "bufferedAmount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bufferedAmount"))]
     pub fn buffered_amount(&self) -> u32 {
         match self.absent {}
     }
 
     /// `RTCDataChannel.bufferedAmountLowThreshold`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "bufferedAmountLowThreshold"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "bufferedAmountLowThreshold"))]
     pub fn buffered_amount_low_threshold(&self) -> u32 {
         match self.absent {}
     }

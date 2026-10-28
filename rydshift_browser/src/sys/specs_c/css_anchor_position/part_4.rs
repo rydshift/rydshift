@@ -6,14 +6,14 @@
 impl CssPositionTryDescriptors {
     /// `CSSPositionTryDescriptors.insetInline`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetInline`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "insetInline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "insetInline"))]
     pub fn inset_inline(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.insetInline`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetInline`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "insetInline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "insetInline"))]
     pub fn set_inset_inline(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.insetInlineStart`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetInlineStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "insetInlineStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "insetInlineStart"))]
     pub fn inset_inline_start(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.insetInlineStart`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetInlineStart`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "insetInlineStart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "insetInlineStart"))]
     pub fn set_inset_inline_start(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.insetInlineEnd`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetInlineEnd`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "insetInlineEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "insetInlineEnd"))]
     pub fn inset_inline_end(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.insetInlineEnd`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.insetInlineEnd`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "insetInlineEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "insetInlineEnd"))]
     pub fn set_inset_inline_end(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.top`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.top`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "top"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "top"))]
     pub fn top(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.top`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.top`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "top"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "top"))]
     pub fn set_top(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.left`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.left`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "left"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "left"))]
     pub fn left(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.left`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.left`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "left"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "left"))]
     pub fn set_left(&self, value: &str) {
         let _ = value;
         match self.absent {}

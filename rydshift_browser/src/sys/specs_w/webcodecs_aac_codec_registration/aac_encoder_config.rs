@@ -4,19 +4,19 @@
 // again; never edit it.
 
 /// The dictionary `AacEncoderConfig`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AacEncoderConfig {
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: Option<AacBitstreamFormat>,
 }
 
 /// The enumeration `AacBitstreamFormat`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AacBitstreamFormat {
-    #[cfg_attr(rydshift, rydshift::host(value = "aac"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "aac"))]
     Aac,
-    #[cfg_attr(rydshift, rydshift::host(value = "adts"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "adts"))]
     Adts,
 }

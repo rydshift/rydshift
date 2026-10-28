@@ -5,20 +5,20 @@
 
 /// `IDBRecord`: [MDN](https://developer.mozilla.org/docs/Web/API/IDBRecord).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IDBRecord`).
-#[cfg_attr(rydshift, rydshift::host(interface = "IDBRecord"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IDBRecord"))]
 pub struct IdbRecord {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for IdbRecord {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdbRecord {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for IdbRecord {
 impl Eq for IdbRecord {}
 
 impl Handle for IdbRecord {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdbRecord {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBRecord"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBRecord"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,21 +44,21 @@ impl Interface for IdbRecord {
 impl IdbRecord {
     /// `IDBRecord.key`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IDBRecord.key`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "key"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "key"))]
     pub fn key(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `IDBRecord.primaryKey`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IDBRecord.primaryKey`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "primaryKey"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "primaryKey"))]
     pub fn primary_key(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `IDBRecord.value`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.IDBRecord.value`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> JsValue {
         match self.absent {}
     }
@@ -66,20 +66,20 @@ impl IdbRecord {
 
 /// `IDBCursor`: [MDN](https://developer.mozilla.org/docs/Web/API/IDBCursor).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "IDBCursor"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IDBCursor"))]
 pub struct IdbCursor {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for IdbCursor {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdbCursor {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -89,14 +89,14 @@ impl PartialEq for IdbCursor {
 impl Eq for IdbCursor {}
 
 impl Handle for IdbCursor {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdbCursor {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBCursor"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBCursor"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -105,42 +105,42 @@ impl Interface for IdbCursor {
 impl IdbCursor {
     /// `IDBCursor.source`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "source"))]
     pub fn source(&self) -> IdbObjectStoreOrIdbIndex {
         match self.absent {}
     }
 
     /// `IDBCursor.direction`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "direction"))]
     pub fn direction(&self) -> IdbCursorDirection {
         match self.absent {}
     }
 
     /// `IDBCursor.key`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "key", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "key", throws))]
     pub fn key(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `IDBCursor.primaryKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "primaryKey", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "primaryKey", throws))]
     pub fn primary_key(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `IDBCursor.request`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "request"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "request"))]
     pub fn request(&self) -> IdbRequest {
         match self.absent {}
     }
 
     /// `IDBCursor.advance`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "advance", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "advance", throws))]
     pub fn advance(&self, count: u32) -> Result<(), IdbCursorAdvanceError> {
         let _ = count;
         match self.absent {}
@@ -148,14 +148,14 @@ impl IdbCursor {
 
     /// `IDBCursor.continue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "continue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "continue", throws))]
     pub fn continue_(&self) -> Result<(), IdbCursorContinueError> {
         match self.absent {}
     }
 
     /// `IDBCursor.continue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "continue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "continue", throws))]
     pub fn continue_with_key(&self, key: &JsValue) -> Result<(), IdbCursorContinueError> {
         let _ = key;
         match self.absent {}
@@ -163,7 +163,7 @@ impl IdbCursor {
 
     /// `IDBCursor.continuePrimaryKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "continuePrimaryKey", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "continuePrimaryKey", throws))]
     pub fn continue_primary_key(
         &self,
         key: &JsValue,
@@ -175,7 +175,7 @@ impl IdbCursor {
 
     /// `IDBCursor.update`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "update", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "update", throws))]
     pub fn update(&self, value: &JsValue) -> Result<IdbRequest, IdbCursorUpdateError> {
         let _ = value;
         match self.absent {}
@@ -185,7 +185,7 @@ impl IdbCursor {
 impl IdbCursor {
     /// `IDBCursor.delete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "delete", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete", throws))]
     pub fn delete(&self) -> Result<IdbRequest, IdbCursorDeleteError> {
         match self.absent {}
     }

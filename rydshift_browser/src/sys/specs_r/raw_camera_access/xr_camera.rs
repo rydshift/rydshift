@@ -5,20 +5,20 @@
 
 /// `XRCamera`: [MDN](https://developer.mozilla.org/docs/Web/API/XRCamera).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCamera`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRCamera"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRCamera"))]
 pub struct XrCamera {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrCamera {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrCamera {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for XrCamera {
 impl Eq for XrCamera {}
 
 impl Handle for XrCamera {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrCamera {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRCamera"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRCamera"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for XrCamera {
 impl XrCamera {
     /// `XRCamera.width`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCamera.width`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `XRCamera.height`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRCamera.height`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> u32 {
         match self.absent {}
     }
@@ -60,7 +60,7 @@ impl XrCamera {
 impl XrView {
     /// `XRView.camera`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRView.camera`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "camera"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "camera"))]
     pub fn camera(&self, feature: crate::features::XrViewCamera) -> Option<XrCamera> {
         let _ = feature;
         match self.absent {}
@@ -70,7 +70,7 @@ impl XrView {
 impl XrWebGlBinding {
     /// `XRWebGLBinding.getCameraImage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding.getCameraImage`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getCameraImage"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getCameraImage"))]
     pub fn get_camera_image(
         &self,
         feature: crate::features::XrWebGlBindingGetCameraImage,

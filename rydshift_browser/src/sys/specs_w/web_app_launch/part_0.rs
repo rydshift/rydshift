@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.launchQueue`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.launchQueue`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "launchQueue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "launchQueue"))]
     pub fn launch_queue(&self, feature: crate::features::WindowLaunchQueue) -> LaunchQueue {
         let _ = feature;
         match self.absent {}
@@ -15,20 +15,20 @@ impl Window {
 
 /// `LaunchParams`: [MDN](https://developer.mozilla.org/docs/Web/API/LaunchParams).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.LaunchParams`).
-#[cfg_attr(rydshift, rydshift::host(interface = "LaunchParams"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "LaunchParams"))]
 pub struct LaunchParams {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for LaunchParams {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for LaunchParams {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -38,14 +38,14 @@ impl PartialEq for LaunchParams {
 impl Eq for LaunchParams {}
 
 impl Handle for LaunchParams {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for LaunchParams {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "LaunchParams"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "LaunchParams"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -54,7 +54,7 @@ impl Interface for LaunchParams {
 impl LaunchParams {
     /// `LaunchParams.targetURL`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LaunchParams.targetURL`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "targetURL"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "targetURL"))]
     pub fn target_url(&self, feature: crate::features::LaunchParamsTargetUrl) -> Option<String> {
         let _ = feature;
         match self.absent {}
@@ -62,7 +62,7 @@ impl LaunchParams {
 
     /// `LaunchParams.files`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LaunchParams.files`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "files"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "files"))]
     pub fn files(&self) -> Vec<FileSystemHandle> {
         match self.absent {}
     }
@@ -70,20 +70,20 @@ impl LaunchParams {
 
 /// `LaunchQueue`: [MDN](https://developer.mozilla.org/docs/Web/API/LaunchQueue).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.LaunchQueue`).
-#[cfg_attr(rydshift, rydshift::host(interface = "LaunchQueue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "LaunchQueue"))]
 pub struct LaunchQueue {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for LaunchQueue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for LaunchQueue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -93,14 +93,14 @@ impl PartialEq for LaunchQueue {
 impl Eq for LaunchQueue {}
 
 impl Handle for LaunchQueue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for LaunchQueue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "LaunchQueue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "LaunchQueue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -109,7 +109,7 @@ impl Interface for LaunchQueue {
 impl LaunchQueue {
     /// `LaunchQueue.setConsumer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.LaunchQueue.setConsumer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setConsumer"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setConsumer"))]
     pub fn set_consumer(&self, consumer: &JsFunction) {
         let _ = consumer;
         match self.absent {}

@@ -5,20 +5,20 @@
 
 /// `WritableStream`: [MDN](https://developer.mozilla.org/docs/Web/API/WritableStream).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WritableStream"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WritableStream"))]
 pub struct WritableStream {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WritableStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WritableStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for WritableStream {
 impl Eq for WritableStream {}
 
 impl Handle for WritableStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WritableStream {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WritableStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WritableStream"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for WritableStream {
 impl WritableStream {
     /// `new WritableStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WritableStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WritableStream", throws))]
     pub fn new(scope: &Global) -> Result<WritableStream, JsError> {
         match scope.absent {}
     }
 
     /// `new WritableStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WritableStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WritableStream", throws))]
     pub fn new_with_underlying_sink(
         scope: &Global,
         underlying_sink: &JsValue,
@@ -62,7 +62,7 @@ impl WritableStream {
 
     /// `new WritableStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WritableStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WritableStream", throws))]
     pub fn new_with_underlying_sink_and_strategy(
         scope: &Global,
         underlying_sink: &JsValue,
@@ -74,21 +74,21 @@ impl WritableStream {
 
     /// `WritableStream.locked`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "locked"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "locked"))]
     pub fn locked(&self) -> bool {
         match self.absent {}
     }
 
     /// `WritableStream.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "abort", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort", throws, promise))]
     pub fn abort(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `WritableStream.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "abort", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort", throws, promise))]
     pub fn abort_with_reason(&self, reason: &JsValue) -> Promised<Result<(), JsError>> {
         let _ = reason;
         match self.absent {}
@@ -96,14 +96,14 @@ impl WritableStream {
 
     /// `WritableStream.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws, promise))]
     pub fn close(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `WritableStream.getWriter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getWriter", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getWriter", throws))]
     pub fn get_writer(&self) -> Result<WritableStreamDefaultWriter, WritableStreamGetWriterError> {
         match self.absent {}
     }
@@ -111,20 +111,20 @@ impl WritableStream {
 
 /// `WritableStreamDefaultWriter`: [MDN](https://developer.mozilla.org/docs/Web/API/WritableStreamDefaultWriter).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WritableStreamDefaultWriter"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WritableStreamDefaultWriter"))]
 pub struct WritableStreamDefaultWriter {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WritableStreamDefaultWriter {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WritableStreamDefaultWriter {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -134,14 +134,14 @@ impl PartialEq for WritableStreamDefaultWriter {
 impl Eq for WritableStreamDefaultWriter {}
 
 impl Handle for WritableStreamDefaultWriter {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WritableStreamDefaultWriter {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WritableStreamDefaultWriter"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WritableStreamDefaultWriter"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

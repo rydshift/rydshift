@@ -6,21 +6,21 @@
 impl PresentationConnectionList {
     /// `PresentationConnectionList.connections`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnectionList.connections`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "connections"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "connections"))]
     pub fn connections(&self) -> Vec<PresentationConnection> {
         match self.absent {}
     }
 
     /// `PresentationConnectionList.onconnectionavailable`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnectionList.connectionavailable_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onconnectionavailable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onconnectionavailable"))]
     pub fn onconnectionavailable(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `PresentationConnectionList.onconnectionavailable`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.PresentationConnectionList.connectionavailable_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onconnectionavailable"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onconnectionavailable"))]
     pub fn set_onconnectionavailable(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -28,57 +28,57 @@ impl PresentationConnectionList {
 }
 
 /// The dictionary `PresentationConnectionAvailableEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PresentationConnectionAvailableEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "connection"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "connection"))]
     pub connection: PresentationConnection,
 }
 
 /// The enumeration `PresentationConnectionState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PresentationConnectionState {
-    #[cfg_attr(rydshift, rydshift::host(value = "connecting"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "connecting"))]
     Connecting,
-    #[cfg_attr(rydshift, rydshift::host(value = "connected"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "connected"))]
     Connected,
-    #[cfg_attr(rydshift, rydshift::host(value = "closed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "closed"))]
     Closed,
-    #[cfg_attr(rydshift, rydshift::host(value = "terminated"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "terminated"))]
     Terminated,
 }
 
 /// The dictionary `PresentationConnectionCloseEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct PresentationConnectionCloseEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "reason"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "reason"))]
     pub reason: PresentationConnectionCloseReason,
-    #[cfg_attr(rydshift, rydshift::host(member = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "message"))]
     pub message: Option<String>,
 }
 
 /// The enumeration `PresentationConnectionCloseReason`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PresentationConnectionCloseReason {
-    #[cfg_attr(rydshift, rydshift::host(value = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "error"))]
     Error,
-    #[cfg_attr(rydshift, rydshift::host(value = "closed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "closed"))]
     Closed,
-    #[cfg_attr(rydshift, rydshift::host(value = "wentaway"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "wentaway"))]
     Wentaway,
 }

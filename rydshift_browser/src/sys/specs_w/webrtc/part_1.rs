@@ -6,42 +6,42 @@
 impl RtcPeerConnection {
     /// `RTCPeerConnection.connectionState`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "connectionState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "connectionState"))]
     pub fn connection_state(&self) -> RtcPeerConnectionState {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.canTrickleIceCandidates`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "canTrickleIceCandidates"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "canTrickleIceCandidates"))]
     pub fn can_trickle_ice_candidates(&self) -> Option<bool> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.restartIce`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "restartIce"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "restartIce"))]
     pub fn restart_ice(&self) {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.getConfiguration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getConfiguration"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getConfiguration"))]
     pub fn get_configuration(&self) -> RtcConfiguration {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.setConfiguration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setConfiguration", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setConfiguration", throws))]
     pub fn set_configuration(&self) -> Result<(), InvalidStateError> {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.setConfiguration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setConfiguration", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setConfiguration", throws))]
     pub fn set_configuration_with_configuration(
         &self,
         configuration: &RtcConfiguration,
@@ -52,21 +52,21 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close"))]
     pub fn close(&self) {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.onnegotiationneeded`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onnegotiationneeded"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onnegotiationneeded"))]
     pub fn onnegotiationneeded(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.onnegotiationneeded`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onnegotiationneeded"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onnegotiationneeded"))]
     pub fn set_onnegotiationneeded(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -74,7 +74,7 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.onicecandidate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onicecandidate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onicecandidate"))]
     pub fn onicecandidate(&self) -> JsValue {
         match self.absent {}
     }
@@ -83,7 +83,7 @@ impl RtcPeerConnection {
 impl RtcPeerConnection {
     /// `RTCPeerConnection.onicecandidate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onicecandidate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onicecandidate"))]
     pub fn set_onicecandidate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -91,7 +91,7 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.onicecandidateerror`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnection.icecandidateerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onicecandidateerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onicecandidateerror"))]
     pub fn onicecandidateerror(
         &self,
         feature: crate::features::RtcPeerConnectionOnicecandidateerror,
@@ -102,7 +102,7 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.onicecandidateerror`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCPeerConnection.icecandidateerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onicecandidateerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onicecandidateerror"))]
     pub fn set_onicecandidateerror(
         &self,
         feature: crate::features::RtcPeerConnectionOnicecandidateerror,
@@ -114,14 +114,14 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.onsignalingstatechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsignalingstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsignalingstatechange"))]
     pub fn onsignalingstatechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.onsignalingstatechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsignalingstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsignalingstatechange"))]
     pub fn set_onsignalingstatechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -129,14 +129,14 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.oniceconnectionstatechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oniceconnectionstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oniceconnectionstatechange"))]
     pub fn oniceconnectionstatechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.oniceconnectionstatechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oniceconnectionstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oniceconnectionstatechange"))]
     pub fn set_oniceconnectionstatechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -144,14 +144,14 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.onicegatheringstatechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onicegatheringstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onicegatheringstatechange"))]
     pub fn onicegatheringstatechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `RTCPeerConnection.onicegatheringstatechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onicegatheringstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onicegatheringstatechange"))]
     pub fn set_onicegatheringstatechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -159,7 +159,7 @@ impl RtcPeerConnection {
 
     /// `RTCPeerConnection.onconnectionstatechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onconnectionstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onconnectionstatechange"))]
     pub fn onconnectionstatechange(&self) -> JsValue {
         match self.absent {}
     }

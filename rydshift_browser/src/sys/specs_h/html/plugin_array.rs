@@ -5,20 +5,20 @@
 
 /// `PluginArray`: [MDN](https://developer.mozilla.org/docs/Web/API/PluginArray).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PluginArray`).
-#[cfg_attr(rydshift, rydshift::host(interface = "PluginArray"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PluginArray"))]
 pub struct PluginArray {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PluginArray {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PluginArray {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for PluginArray {
 impl Eq for PluginArray {}
 
 impl Handle for PluginArray {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PluginArray {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PluginArray"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PluginArray"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,21 +44,21 @@ impl Interface for PluginArray {
 impl PluginArray {
     /// `PluginArray.refresh`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PluginArray.refresh`).
-    #[cfg_attr(rydshift, rydshift::host(method = "refresh"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "refresh"))]
     pub fn refresh(&self) {
         match self.absent {}
     }
 
     /// `PluginArray.length`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PluginArray.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `PluginArray.item`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PluginArray.item`).
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, feature: crate::features::PluginArrayItem, index: u32) -> Option<Plugin> {
         let _ = (feature, index);
         match self.absent {}
@@ -66,7 +66,7 @@ impl PluginArray {
 
     /// `PluginArray.namedItem`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PluginArray.namedItem`).
-    #[cfg_attr(rydshift, rydshift::host(method = "namedItem"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "namedItem"))]
     pub fn named_item(
         &self,
         feature: crate::features::PluginArrayNamedItem,
@@ -79,20 +79,20 @@ impl PluginArray {
 
 /// `MimeTypeArray`: [MDN](https://developer.mozilla.org/docs/Web/API/MimeTypeArray).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MimeTypeArray`).
-#[cfg_attr(rydshift, rydshift::host(interface = "MimeTypeArray"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MimeTypeArray"))]
 pub struct MimeTypeArray {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for MimeTypeArray {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MimeTypeArray {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -102,14 +102,14 @@ impl PartialEq for MimeTypeArray {
 impl Eq for MimeTypeArray {}
 
 impl Handle for MimeTypeArray {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MimeTypeArray {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MimeTypeArray"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MimeTypeArray"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -118,14 +118,14 @@ impl Interface for MimeTypeArray {
 impl MimeTypeArray {
     /// `MimeTypeArray.length`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MimeTypeArray.length`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `MimeTypeArray.item`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MimeTypeArray.item`).
-    #[cfg_attr(rydshift, rydshift::host(method = "item"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "item"))]
     pub fn item(&self, feature: crate::features::MimeTypeArrayItem, index: u32) -> JsValue {
         let _ = (feature, index);
         match self.absent {}
@@ -133,7 +133,7 @@ impl MimeTypeArray {
 
     /// `MimeTypeArray.namedItem`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.MimeTypeArray.namedItem`).
-    #[cfg_attr(rydshift, rydshift::host(method = "namedItem"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "namedItem"))]
     pub fn named_item(
         &self,
         feature: crate::features::MimeTypeArrayNamedItem,

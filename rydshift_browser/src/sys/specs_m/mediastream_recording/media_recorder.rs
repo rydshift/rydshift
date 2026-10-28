@@ -5,7 +5,7 @@
 
 /// `MediaRecorder`: [MDN](https://developer.mozilla.org/docs/Web/API/MediaRecorder).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "MediaRecorder"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "MediaRecorder"))]
 pub struct MediaRecorder {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -13,21 +13,21 @@ pub struct MediaRecorder {
 impl std::ops::Deref for MediaRecorder {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for MediaRecorder {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for MediaRecorder {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for MediaRecorder {
 impl Eq for MediaRecorder {}
 
 impl Handle for MediaRecorder {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for MediaRecorder {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaRecorder"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaRecorder"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for MediaRecorder {
 impl MediaRecorder {
     /// `new MediaRecorder(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaRecorder", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaRecorder", throws))]
     pub fn new(scope: &Window, stream: &MediaStream) -> Result<MediaRecorder, NotSupportedError> {
         let _ = stream;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl MediaRecorder {
 
     /// `new MediaRecorder(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "MediaRecorder", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "MediaRecorder", throws))]
     pub fn new_with_options(
         scope: &Window,
         stream: &MediaStream,
@@ -73,35 +73,35 @@ impl MediaRecorder {
 
     /// `MediaRecorder.stream`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "stream"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "stream"))]
     pub fn stream(&self) -> MediaStream {
         match self.absent {}
     }
 
     /// `MediaRecorder.mimeType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mimeType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mimeType"))]
     pub fn mime_type(&self) -> String {
         match self.absent {}
     }
 
     /// `MediaRecorder.state`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> RecordingState {
         match self.absent {}
     }
 
     /// `MediaRecorder.onstart`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstart"))]
     pub fn onstart(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MediaRecorder.onstart`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstart"))]
     pub fn set_onstart(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -109,14 +109,14 @@ impl MediaRecorder {
 
     /// `MediaRecorder.onstop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstop"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstop"))]
     pub fn onstop(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `MediaRecorder.onstop`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstop"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstop"))]
     pub fn set_onstop(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -124,7 +124,7 @@ impl MediaRecorder {
 
     /// `MediaRecorder.ondataavailable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ondataavailable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ondataavailable"))]
     pub fn ondataavailable(&self) -> JsValue {
         match self.absent {}
     }

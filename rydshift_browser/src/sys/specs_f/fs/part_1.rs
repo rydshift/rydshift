@@ -6,7 +6,7 @@
 impl FileSystemDirectoryHandle {
     /// `FileSystemDirectoryHandle.getFileHandle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFileHandle", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFileHandle", throws, promise))]
     pub fn get_file_handle(&self, name: &str) -> Promised<Result<FileSystemFileHandle, JsError>> {
         let _ = name;
         match self.absent {}
@@ -14,7 +14,7 @@ impl FileSystemDirectoryHandle {
 
     /// `FileSystemDirectoryHandle.getFileHandle`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getFileHandle", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getFileHandle", throws, promise))]
     pub fn get_file_handle_with_options(
         &self,
         name: &str,
@@ -28,7 +28,7 @@ impl FileSystemDirectoryHandle {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getDirectoryHandle", throws, promise)
+        rydshift::web(method = "getDirectoryHandle", throws, promise)
     )]
     pub fn get_directory_handle(
         &self,
@@ -42,7 +42,7 @@ impl FileSystemDirectoryHandle {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getDirectoryHandle", throws, promise)
+        rydshift::web(method = "getDirectoryHandle", throws, promise)
     )]
     pub fn get_directory_handle_with_options(
         &self,
@@ -55,7 +55,7 @@ impl FileSystemDirectoryHandle {
 
     /// `FileSystemDirectoryHandle.removeEntry`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeEntry", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeEntry", throws, promise))]
     pub fn remove_entry(&self, name: &str) -> Promised<Result<(), JsError>> {
         let _ = name;
         match self.absent {}
@@ -63,7 +63,7 @@ impl FileSystemDirectoryHandle {
 
     /// `FileSystemDirectoryHandle.removeEntry`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeEntry", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeEntry", throws, promise))]
     pub fn remove_entry_with_options(
         &self,
         name: &str,
@@ -75,7 +75,7 @@ impl FileSystemDirectoryHandle {
 
     /// `FileSystemDirectoryHandle.resolve`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "resolve", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "resolve", throws, promise))]
     pub fn resolve(
         &self,
         possible_descendant: &FileSystemHandle,
@@ -87,7 +87,7 @@ impl FileSystemDirectoryHandle {
 
 /// `FileSystemWritableFileStream`: [MDN](https://developer.mozilla.org/docs/Web/API/FileSystemWritableFileStream).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FileSystemWritableFileStream`).
-#[cfg_attr(rydshift, rydshift::host(interface = "FileSystemWritableFileStream"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FileSystemWritableFileStream"))]
 pub struct FileSystemWritableFileStream {
     pub(in crate::sys) parent: WritableStream,
 }
@@ -95,21 +95,21 @@ pub struct FileSystemWritableFileStream {
 impl std::ops::Deref for FileSystemWritableFileStream {
     type Target = WritableStream;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WritableStream {
         &self.parent
     }
 }
 
 impl Clone for FileSystemWritableFileStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FileSystemWritableFileStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -119,14 +119,14 @@ impl PartialEq for FileSystemWritableFileStream {
 impl Eq for FileSystemWritableFileStream {}
 
 impl Handle for FileSystemWritableFileStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FileSystemWritableFileStream {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FileSystemWritableFileStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FileSystemWritableFileStream"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -135,7 +135,7 @@ impl Interface for FileSystemWritableFileStream {
 impl FileSystemWritableFileStream {
     /// `FileSystemWritableFileStream.write`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FileSystemWritableFileStream.write`).
-    #[cfg_attr(rydshift, rydshift::host(method = "write", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", throws, promise))]
     pub fn write(&self, data: FileSystemWriteChunkType) -> Promised<Result<(), JsError>> {
         let _ = data;
         match self.absent {}
@@ -143,7 +143,7 @@ impl FileSystemWritableFileStream {
 
     /// `FileSystemWritableFileStream.seek`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FileSystemWritableFileStream.seek`).
-    #[cfg_attr(rydshift, rydshift::host(method = "seek", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "seek", throws, promise))]
     pub fn seek(&self, position: u64) -> Promised<Result<(), JsError>> {
         let _ = position;
         match self.absent {}
@@ -151,7 +151,7 @@ impl FileSystemWritableFileStream {
 
     /// `FileSystemWritableFileStream.truncate`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.FileSystemWritableFileStream.truncate`).
-    #[cfg_attr(rydshift, rydshift::host(method = "truncate", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "truncate", throws, promise))]
     pub fn truncate(&self, size: u64) -> Promised<Result<(), JsError>> {
         let _ = size;
         match self.absent {}
@@ -160,20 +160,20 @@ impl FileSystemWritableFileStream {
 
 /// `FileSystemSyncAccessHandle`: [MDN](https://developer.mozilla.org/docs/Web/API/FileSystemSyncAccessHandle).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FileSystemSyncAccessHandle"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FileSystemSyncAccessHandle"))]
 pub struct FileSystemSyncAccessHandle {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for FileSystemSyncAccessHandle {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FileSystemSyncAccessHandle {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -183,14 +183,14 @@ impl PartialEq for FileSystemSyncAccessHandle {
 impl Eq for FileSystemSyncAccessHandle {}
 
 impl Handle for FileSystemSyncAccessHandle {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FileSystemSyncAccessHandle {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FileSystemSyncAccessHandle"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FileSystemSyncAccessHandle"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

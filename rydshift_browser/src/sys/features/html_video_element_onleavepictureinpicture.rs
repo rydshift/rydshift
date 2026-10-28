@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `HTMLVideoElement.onleavepictureinpicture`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.leavepictureinpicture_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlVideoElementOnleavepictureinpicture {
     _detected: (),
@@ -15,7 +15,7 @@ impl HtmlVideoElementOnleavepictureinpicture {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLVideoElement.onleavepictureinpicture")
+        rydshift::web(detect_member = "HTMLVideoElement.onleavepictureinpicture")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl HtmlVideoElementOnleavepictureinpicture {
 
 /// Proof that the scope has `HTMLVideoElement.disablePictureInPicture`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.disablePictureInPicture`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlVideoElementDisablePictureInPicture {
     _detected: (),
@@ -34,7 +34,7 @@ impl HtmlVideoElementDisablePictureInPicture {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLVideoElement.disablePictureInPicture")
+        rydshift::web(detect_member = "HTMLVideoElement.disablePictureInPicture")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -43,7 +43,7 @@ impl HtmlVideoElementDisablePictureInPicture {
 
 /// Proof that the scope has `HTMLVideoElement.requestVideoFrameCallback`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.requestVideoFrameCallback`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlVideoElementRequestVideoFrameCallback {
     _detected: (),
@@ -53,7 +53,7 @@ impl HtmlVideoElementRequestVideoFrameCallback {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLVideoElement.requestVideoFrameCallback")
+        rydshift::web(detect_member = "HTMLVideoElement.requestVideoFrameCallback")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -62,7 +62,7 @@ impl HtmlVideoElementRequestVideoFrameCallback {
 
 /// Proof that the scope has `HTMLVideoElement.cancelVideoFrameCallback`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.cancelVideoFrameCallback`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlVideoElementCancelVideoFrameCallback {
     _detected: (),
@@ -72,7 +72,7 @@ impl HtmlVideoElementCancelVideoFrameCallback {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLVideoElement.cancelVideoFrameCallback")
+        rydshift::web(detect_member = "HTMLVideoElement.cancelVideoFrameCallback")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -81,7 +81,7 @@ impl HtmlVideoElementCancelVideoFrameCallback {
 
 /// Proof that the scope has `HTMLMediaElement.srcObject`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.srcObject`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementSrcObject {
     _detected: (),
@@ -89,7 +89,7 @@ pub struct HtmlMediaElementSrcObject {
 
 impl HtmlMediaElementSrcObject {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLMediaElement.srcObject"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLMediaElement.srcObject"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -97,7 +97,7 @@ impl HtmlMediaElementSrcObject {
 
 /// Proof that the scope has `HTMLMediaElement.fastSeek`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.fastSeek`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementFastSeek {
     _detected: (),
@@ -105,7 +105,7 @@ pub struct HtmlMediaElementFastSeek {
 
 impl HtmlMediaElementFastSeek {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLMediaElement.fastSeek"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLMediaElement.fastSeek"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -113,7 +113,7 @@ impl HtmlMediaElementFastSeek {
 
 /// Proof that the scope has `HTMLMediaElement.getStartDate`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.getStartDate`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementGetStartDate {
     _detected: (),
@@ -123,7 +123,7 @@ impl HtmlMediaElementGetStartDate {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLMediaElement.getStartDate")
+        rydshift::web(detect_member = "HTMLMediaElement.getStartDate")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -132,7 +132,7 @@ impl HtmlMediaElementGetStartDate {
 
 /// Proof that the scope has `HTMLMediaElement.volume`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.volume`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementVolume {
     _detected: (),
@@ -140,7 +140,7 @@ pub struct HtmlMediaElementVolume {
 
 impl HtmlMediaElementVolume {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLMediaElement.volume"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLMediaElement.volume"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -148,7 +148,7 @@ impl HtmlMediaElementVolume {
 
 /// Proof that the scope has `HTMLMediaElement.loading`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLMediaElement.loading`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementLoading {
     _detected: (),
@@ -156,7 +156,7 @@ pub struct HtmlMediaElementLoading {
 
 impl HtmlMediaElementLoading {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLMediaElement.loading"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLMediaElement.loading"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -164,7 +164,7 @@ impl HtmlMediaElementLoading {
 
 /// Proof that the scope has `HTMLMediaElement.audioTracks`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.HTMLMediaElement.audioTracks`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlMediaElementAudioTracks {
     _detected: (),
@@ -174,7 +174,7 @@ impl HtmlMediaElementAudioTracks {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLMediaElement.audioTracks")
+        rydshift::web(detect_member = "HTMLMediaElement.audioTracks")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}

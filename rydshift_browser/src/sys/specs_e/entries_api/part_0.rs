@@ -6,7 +6,7 @@
 impl File {
     /// `File.webkitRelativePath`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.File.webkitRelativePath`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "webkitRelativePath"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "webkitRelativePath"))]
     pub fn webkit_relative_path(&self, feature: crate::features::FileWebkitRelativePath) -> String {
         let _ = feature;
         match self.absent {}
@@ -15,20 +15,20 @@ impl File {
 
 /// `FileSystemEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/FileSystemEntry).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FileSystemEntry"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FileSystemEntry"))]
 pub struct FileSystemEntry {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for FileSystemEntry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FileSystemEntry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -38,14 +38,14 @@ impl PartialEq for FileSystemEntry {
 impl Eq for FileSystemEntry {}
 
 impl Handle for FileSystemEntry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FileSystemEntry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FileSystemEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FileSystemEntry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -54,49 +54,49 @@ impl Interface for FileSystemEntry {
 impl FileSystemEntry {
     /// `FileSystemEntry.isFile`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isFile"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isFile"))]
     pub fn is_file(&self) -> bool {
         match self.absent {}
     }
 
     /// `FileSystemEntry.isDirectory`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "isDirectory"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "isDirectory"))]
     pub fn is_directory(&self) -> bool {
         match self.absent {}
     }
 
     /// `FileSystemEntry.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `FileSystemEntry.fullPath`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fullPath"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fullPath"))]
     pub fn full_path(&self) -> String {
         match self.absent {}
     }
 
     /// `FileSystemEntry.filesystem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "filesystem"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "filesystem"))]
     pub fn filesystem(&self) -> FileSystem {
         match self.absent {}
     }
 
     /// `FileSystemEntry.getParent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getParent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getParent"))]
     pub fn get_parent(&self) {
         match self.absent {}
     }
 
     /// `FileSystemEntry.getParent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getParent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getParent"))]
     pub fn get_parent_with_success_callback(&self, success_callback: &JsFunction) {
         let _ = success_callback;
         match self.absent {}
@@ -104,7 +104,7 @@ impl FileSystemEntry {
 
     /// `FileSystemEntry.getParent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getParent"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getParent"))]
     pub fn get_parent_with_success_callback_and_error_callback(
         &self,
         success_callback: &JsFunction,
@@ -117,7 +117,7 @@ impl FileSystemEntry {
 
 /// `FileSystemDirectoryEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/FileSystemDirectoryEntry).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "FileSystemDirectoryEntry"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FileSystemDirectoryEntry"))]
 pub struct FileSystemDirectoryEntry {
     pub(in crate::sys) parent: FileSystemEntry,
 }
@@ -125,21 +125,21 @@ pub struct FileSystemDirectoryEntry {
 impl std::ops::Deref for FileSystemDirectoryEntry {
     type Target = FileSystemEntry;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &FileSystemEntry {
         &self.parent
     }
 }
 
 impl Clone for FileSystemDirectoryEntry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FileSystemDirectoryEntry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -149,14 +149,14 @@ impl PartialEq for FileSystemDirectoryEntry {
 impl Eq for FileSystemDirectoryEntry {}
 
 impl Handle for FileSystemDirectoryEntry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FileSystemDirectoryEntry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FileSystemDirectoryEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FileSystemDirectoryEntry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

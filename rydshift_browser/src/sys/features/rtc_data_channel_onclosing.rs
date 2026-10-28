@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `RTCDataChannel.onclosing`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCDataChannel.closing_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcDataChannelOnclosing {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct RtcDataChannelOnclosing {
 
 impl RtcDataChannelOnclosing {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCDataChannel.onclosing"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCDataChannel.onclosing"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl RtcDataChannelOnclosing {
 
 /// Proof that the scope has `RTCDataChannel.priority`.
 /// Shipped by WebKit, not by every engine (browser-compat-data `api.RTCDataChannel.priority`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcDataChannelPriority {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct RtcDataChannelPriority {
 
 impl RtcDataChannelPriority {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "RTCDataChannel.priority"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCDataChannel.priority"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl RtcDataChannelPriority {
 
 /// Proof that the scope has `RTCDTMFSender.canInsertDTMF`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCDTMFSender.canInsertDTMF`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcdtmfSenderCanInsertDtmf {
     _detected: (),
@@ -45,10 +45,7 @@ pub struct RtcdtmfSenderCanInsertDtmf {
 
 impl RtcdtmfSenderCanInsertDtmf {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "RTCDTMFSender.canInsertDTMF")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "RTCDTMFSender.canInsertDTMF"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -56,7 +53,7 @@ impl RtcdtmfSenderCanInsertDtmf {
 
 /// Proof that the scope has `RTCError`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCError`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcError {
     _detected: (),
@@ -64,7 +61,7 @@ pub struct RtcError {
 
 impl RtcError {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "RTCError"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "RTCError"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -72,7 +69,7 @@ impl RtcError {
 
 /// Proof that the scope has `RTCError.httpRequestStatusCode`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.RTCError.httpRequestStatusCode`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcErrorHttpRequestStatusCode {
     _detected: (),
@@ -82,7 +79,7 @@ impl RtcErrorHttpRequestStatusCode {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "RTCError.httpRequestStatusCode")
+        rydshift::web(detect_member = "RTCError.httpRequestStatusCode")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -91,7 +88,7 @@ impl RtcErrorHttpRequestStatusCode {
 
 /// Proof that the scope has `RTCErrorEvent`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCErrorEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcErrorEvent {
     _detected: (),
@@ -99,7 +96,7 @@ pub struct RtcErrorEvent {
 
 impl RtcErrorEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "RTCErrorEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "RTCErrorEvent"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -107,7 +104,7 @@ impl RtcErrorEvent {
 
 /// Proof that the scope has `RTCRtpScriptTransform`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransform`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcRtpScriptTransform {
     _detected: (),
@@ -115,7 +112,7 @@ pub struct RtcRtpScriptTransform {
 
 impl RtcRtpScriptTransform {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "RTCRtpScriptTransform"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "RTCRtpScriptTransform"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -123,7 +120,7 @@ impl RtcRtpScriptTransform {
 
 /// Proof that the scope has `RTCRtpScriptTransformer`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcRtpScriptTransformer {
     _detected: (),
@@ -131,7 +128,7 @@ pub struct RtcRtpScriptTransformer {
 
 impl RtcRtpScriptTransformer {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "RTCRtpScriptTransformer"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "RTCRtpScriptTransformer"))]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
     }
@@ -139,7 +136,7 @@ impl RtcRtpScriptTransformer {
 
 /// Proof that the scope has `RTCRtpScriptTransformer.generateKeyFrame`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.RTCRtpScriptTransformer.generateKeyFrame`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcRtpScriptTransformerGenerateKeyFrame {
     _detected: (),
@@ -149,7 +146,7 @@ impl RtcRtpScriptTransformerGenerateKeyFrame {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "RTCRtpScriptTransformer.generateKeyFrame")
+        rydshift::web(detect_member = "RTCRtpScriptTransformer.generateKeyFrame")
     )]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
@@ -158,7 +155,7 @@ impl RtcRtpScriptTransformerGenerateKeyFrame {
 
 /// Proof that the scope has `RTCTransformEvent`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCTransformEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct RtcTransformEvent {
     _detected: (),
@@ -166,7 +163,7 @@ pub struct RtcTransformEvent {
 
 impl RtcTransformEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "RTCTransformEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "RTCTransformEvent"))]
     pub fn detect(scope: &crate::sys::WorkerGlobalScope) -> Option<Self> {
         match scope.absent {}
     }

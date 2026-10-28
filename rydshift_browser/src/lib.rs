@@ -1,7 +1,7 @@
 //! The browser, for Rust that rydshift translates to TypeScript.
 //!
 //! Every item is ordinary Rust. What it is on the platform is an attribute only rydshift reads,
-//! `#[cfg_attr(rydshift, rydshift::host(..))]`, and a call of it becomes the platform's own
+//! `#[cfg_attr(rydshift, rydshift::web(..))]`, and a call of it becomes the platform's own
 //! operation in the generated code. Built without rydshift there is no platform: `global()` and
 //! `window()` are `None`, and no value of the platform's types exists, so nothing reached from
 //! one runs.
@@ -29,13 +29,13 @@ use sys::{Document, DomException, Global, Window};
 
 /// The global object of the scope the program runs in, a window's or a worker's: `None`
 /// without a browser.
-#[cfg_attr(rydshift, rydshift::host(global = "globalThis"))]
+#[cfg_attr(rydshift, rydshift::web(global = "globalThis"))]
 pub fn global() -> Option<Global> {
     None
 }
 
 /// The window the program runs in: `None` in a worker, and without a browser.
-#[cfg_attr(rydshift, rydshift::host(global = "window"))]
+#[cfg_attr(rydshift, rydshift::web(global = "window"))]
 pub fn window() -> Option<Window> {
     None
 }

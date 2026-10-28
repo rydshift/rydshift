@@ -5,20 +5,20 @@
 
 /// `WebGLActiveInfo`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLActiveInfo).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLActiveInfo"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLActiveInfo"))]
 pub struct WebGlActiveInfo {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebGlActiveInfo {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlActiveInfo {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for WebGlActiveInfo {
 impl Eq for WebGlActiveInfo {}
 
 impl Handle for WebGlActiveInfo {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlActiveInfo {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLActiveInfo"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLActiveInfo"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,21 +44,21 @@ impl Interface for WebGlActiveInfo {
 impl WebGlActiveInfo {
     /// `WebGLActiveInfo.size`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> i32 {
         match self.absent {}
     }
 
     /// `WebGLActiveInfo.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> u32 {
         match self.absent {}
     }
 
     /// `WebGLActiveInfo.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
@@ -66,20 +66,20 @@ impl WebGlActiveInfo {
 
 /// `WebGLShaderPrecisionFormat`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLShaderPrecisionFormat).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLShaderPrecisionFormat"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLShaderPrecisionFormat"))]
 pub struct WebGlShaderPrecisionFormat {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebGlShaderPrecisionFormat {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlShaderPrecisionFormat {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -89,14 +89,14 @@ impl PartialEq for WebGlShaderPrecisionFormat {
 impl Eq for WebGlShaderPrecisionFormat {}
 
 impl Handle for WebGlShaderPrecisionFormat {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlShaderPrecisionFormat {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLShaderPrecisionFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLShaderPrecisionFormat"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -105,21 +105,21 @@ impl Interface for WebGlShaderPrecisionFormat {
 impl WebGlShaderPrecisionFormat {
     /// `WebGLShaderPrecisionFormat.rangeMin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rangeMin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rangeMin"))]
     pub fn range_min(&self) -> i32 {
         match self.absent {}
     }
 
     /// `WebGLShaderPrecisionFormat.rangeMax`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rangeMax"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rangeMax"))]
     pub fn range_max(&self) -> i32 {
         match self.absent {}
     }
 
     /// `WebGLShaderPrecisionFormat.precision`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "precision"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "precision"))]
     pub fn precision(&self) -> i32 {
         match self.absent {}
     }
@@ -127,20 +127,20 @@ impl WebGlShaderPrecisionFormat {
 
 /// `WebGLRenderingContext`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLRenderingContext"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLRenderingContext"))]
 pub struct WebGlRenderingContext {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebGlRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -150,21 +150,21 @@ impl PartialEq for WebGlRenderingContext {
 impl Eq for WebGlRenderingContext {}
 
 impl Handle for WebGlRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlRenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLRenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLRenderingContext"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
 }
 
 /// The arguments of `WebGlRenderingContext::copy_tex_image_2_d`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextCopyTexImage2DArguments {
     pub target: u32,
     pub level: i32,
@@ -177,7 +177,7 @@ pub struct WebGlRenderingContextCopyTexImage2DArguments {
 }
 
 /// The arguments of `WebGlRenderingContext::copy_tex_sub_image_2_d`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextCopyTexSubImage2DArguments {
     pub target: u32,
     pub level: i32,
@@ -190,7 +190,7 @@ pub struct WebGlRenderingContextCopyTexSubImage2DArguments {
 }
 
 /// The arguments of `WebGlRenderingContext::compressed_tex_image_2_d`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGlRenderingContextCompressedTexImage2DArguments<'a> {
     pub target: u32,
     pub level: i32,

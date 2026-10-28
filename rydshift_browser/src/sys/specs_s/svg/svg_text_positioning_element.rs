@@ -5,7 +5,7 @@
 
 /// `SVGTextPositioningElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGTextPositioningElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGTextPositioningElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGTextPositioningElement"))]
 pub struct SvgTextPositioningElement {
     pub(in crate::sys) parent: SvgTextContentElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgTextPositioningElement {
 impl std::ops::Deref for SvgTextPositioningElement {
     type Target = SvgTextContentElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgTextContentElement {
         &self.parent
     }
 }
 
 impl Clone for SvgTextPositioningElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgTextPositioningElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SvgTextPositioningElement {
 impl Eq for SvgTextPositioningElement {}
 
 impl Handle for SvgTextPositioningElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgTextPositioningElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGTextPositioningElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGTextPositioningElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,35 +53,35 @@ impl Interface for SvgTextPositioningElement {
 impl SvgTextPositioningElement {
     /// `SVGTextPositioningElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLengthList {
         match self.absent {}
     }
 
     /// `SVGTextPositioningElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLengthList {
         match self.absent {}
     }
 
     /// `SVGTextPositioningElement.dx`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dx"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dx"))]
     pub fn dx(&self) -> SvgAnimatedLengthList {
         match self.absent {}
     }
 
     /// `SVGTextPositioningElement.dy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dy"))]
     pub fn dy(&self) -> SvgAnimatedLengthList {
         match self.absent {}
     }
 
     /// `SVGTextPositioningElement.rotate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rotate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rotate"))]
     pub fn rotate(&self) -> SvgAnimatedNumberList {
         match self.absent {}
     }
@@ -89,7 +89,7 @@ impl SvgTextPositioningElement {
 
 /// `SVGTextElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGTextElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGTextElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGTextElement"))]
 pub struct SvgTextElement {
     pub(in crate::sys) parent: SvgTextPositioningElement,
 }
@@ -97,21 +97,21 @@ pub struct SvgTextElement {
 impl std::ops::Deref for SvgTextElement {
     type Target = SvgTextPositioningElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgTextPositioningElement {
         &self.parent
     }
 }
 
 impl Clone for SvgTextElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgTextElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -121,14 +121,14 @@ impl PartialEq for SvgTextElement {
 impl Eq for SvgTextElement {}
 
 impl Handle for SvgTextElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgTextElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGTextElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGTextElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -136,7 +136,7 @@ impl Interface for SvgTextElement {
 
 /// `SVGTSpanElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGTSpanElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGTSpanElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGTSpanElement"))]
 pub struct SvgtSpanElement {
     pub(in crate::sys) parent: SvgTextPositioningElement,
 }
@@ -144,21 +144,21 @@ pub struct SvgtSpanElement {
 impl std::ops::Deref for SvgtSpanElement {
     type Target = SvgTextPositioningElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgTextPositioningElement {
         &self.parent
     }
 }
 
 impl Clone for SvgtSpanElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgtSpanElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -168,14 +168,14 @@ impl PartialEq for SvgtSpanElement {
 impl Eq for SvgtSpanElement {}
 
 impl Handle for SvgtSpanElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgtSpanElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGTSpanElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGTSpanElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

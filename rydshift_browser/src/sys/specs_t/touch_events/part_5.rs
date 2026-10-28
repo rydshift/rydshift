@@ -6,7 +6,7 @@
 impl Touch {
     /// `new Touch(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.Touch`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Touch", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Touch", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::Touch,
@@ -18,7 +18,7 @@ impl Touch {
 
     /// `Touch.identifier`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.identifier`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "identifier"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "identifier"))]
     pub fn identifier(&self, feature: crate::features::TouchIdentifier) -> i32 {
         let _ = feature;
         match self.absent {}
@@ -26,7 +26,7 @@ impl Touch {
 
     /// `Touch.target`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.target`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "target"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "target"))]
     pub fn target(&self, feature: crate::features::TouchTarget) -> EventTarget {
         let _ = feature;
         match self.absent {}
@@ -34,7 +34,7 @@ impl Touch {
 
     /// `Touch.screenX`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.screenX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "screenX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "screenX"))]
     pub fn screen_x(&self, feature: crate::features::TouchScreenX) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -42,7 +42,7 @@ impl Touch {
 
     /// `Touch.screenY`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.screenY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "screenY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "screenY"))]
     pub fn screen_y(&self, feature: crate::features::TouchScreenY) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -50,7 +50,7 @@ impl Touch {
 
     /// `Touch.clientX`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.clientX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "clientX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "clientX"))]
     pub fn client_x(&self, feature: crate::features::TouchClientX) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -58,7 +58,7 @@ impl Touch {
 
     /// `Touch.clientY`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.clientY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "clientY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "clientY"))]
     pub fn client_y(&self, feature: crate::features::TouchClientY) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -66,7 +66,7 @@ impl Touch {
 
     /// `Touch.pageX`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.pageX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pageX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pageX"))]
     pub fn page_x(&self, feature: crate::features::TouchPageX) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -74,7 +74,7 @@ impl Touch {
 
     /// `Touch.pageY`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.pageY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "pageY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pageY"))]
     pub fn page_y(&self, feature: crate::features::TouchPageY) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -82,7 +82,7 @@ impl Touch {
 
     /// `Touch.radiusX`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.radiusX`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "radiusX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "radiusX"))]
     pub fn radius_x(&self, feature: crate::features::TouchRadiusX) -> f32 {
         let _ = feature;
         match self.absent {}
@@ -92,7 +92,7 @@ impl Touch {
 impl Touch {
     /// `Touch.radiusY`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.radiusY`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "radiusY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "radiusY"))]
     pub fn radius_y(&self, feature: crate::features::TouchRadiusY) -> f32 {
         let _ = feature;
         match self.absent {}
@@ -100,7 +100,7 @@ impl Touch {
 
     /// `Touch.rotationAngle`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.rotationAngle`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rotationAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rotationAngle"))]
     pub fn rotation_angle(&self, feature: crate::features::TouchRotationAngle) -> f32 {
         let _ = feature;
         match self.absent {}
@@ -108,7 +108,7 @@ impl Touch {
 
     /// `Touch.force`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Touch.force`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "force"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "force"))]
     pub fn force(&self, feature: crate::features::TouchForce) -> f32 {
         let _ = feature;
         match self.absent {}
@@ -116,7 +116,7 @@ impl Touch {
 
     /// `Touch.altitudeAngle`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.Touch.altitudeAngle`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "altitudeAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "altitudeAngle"))]
     pub fn altitude_angle(&self, feature: crate::features::TouchAltitudeAngle) -> f32 {
         let _ = feature;
         match self.absent {}
@@ -124,7 +124,7 @@ impl Touch {
 
     /// `Touch.azimuthAngle`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.Touch.azimuthAngle`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "azimuthAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "azimuthAngle"))]
     pub fn azimuth_angle(&self, feature: crate::features::TouchAzimuthAngle) -> f32 {
         let _ = feature;
         match self.absent {}
@@ -132,7 +132,7 @@ impl Touch {
 
     /// `Touch.touchType`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.Touch.touchType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "touchType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "touchType"))]
     pub fn touch_type(&self, feature: crate::features::TouchTouchType) -> TouchType {
         let _ = feature;
         match self.absent {}

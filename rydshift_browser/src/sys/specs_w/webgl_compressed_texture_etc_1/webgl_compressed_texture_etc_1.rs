@@ -5,20 +5,20 @@
 
 /// `WEBGL_compressed_texture_etc1`: [MDN](https://developer.mozilla.org/docs/Web/API/WEBGL_compressed_texture_etc1).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WEBGL_compressed_texture_etc1"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WEBGL_compressed_texture_etc1"))]
 pub struct WebglCompressedTextureEtc1 {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglCompressedTextureEtc1 {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglCompressedTextureEtc1 {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for WebglCompressedTextureEtc1 {
 impl Eq for WebglCompressedTextureEtc1 {}
 
 impl Handle for WebglCompressedTextureEtc1 {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

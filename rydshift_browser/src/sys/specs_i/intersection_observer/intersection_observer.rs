@@ -5,20 +5,20 @@
 
 /// `IntersectionObserver`: [MDN](https://developer.mozilla.org/docs/Web/API/IntersectionObserver).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "IntersectionObserver"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IntersectionObserver"))]
 pub struct IntersectionObserver {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for IntersectionObserver {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IntersectionObserver {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for IntersectionObserver {
 impl Eq for IntersectionObserver {}
 
 impl Handle for IntersectionObserver {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IntersectionObserver {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IntersectionObserver"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IntersectionObserver"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for IntersectionObserver {
 impl IntersectionObserver {
     /// `new IntersectionObserver(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "IntersectionObserver", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IntersectionObserver", throws))]
     pub fn new(scope: &Window, callback: &JsFunction) -> Result<IntersectionObserver, JsError> {
         let _ = callback;
         match scope.absent {}
@@ -52,7 +52,7 @@ impl IntersectionObserver {
 
     /// `new IntersectionObserver(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "IntersectionObserver", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IntersectionObserver", throws))]
     pub fn new_with_options(
         scope: &Window,
         callback: &JsFunction,
@@ -64,21 +64,21 @@ impl IntersectionObserver {
 
     /// `IntersectionObserver.root`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "root"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "root"))]
     pub fn root(&self) -> Option<ElementOrDocument> {
         match self.absent {}
     }
 
     /// `IntersectionObserver.rootMargin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "rootMargin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rootMargin"))]
     pub fn root_margin(&self) -> String {
         match self.absent {}
     }
 
     /// `IntersectionObserver.scrollMargin`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.IntersectionObserver.scrollMargin`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scrollMargin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scrollMargin"))]
     pub fn scroll_margin(
         &self,
         feature: crate::features::IntersectionObserverScrollMargin,
@@ -89,14 +89,14 @@ impl IntersectionObserver {
 
     /// `IntersectionObserver.thresholds`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "thresholds"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "thresholds"))]
     pub fn thresholds(&self) -> Vec<f64> {
         match self.absent {}
     }
 
     /// `IntersectionObserver.delay`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IntersectionObserver.delay`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "delay"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "delay"))]
     pub fn delay(&self, feature: crate::features::IntersectionObserverDelay) -> i32 {
         let _ = feature;
         match self.absent {}
@@ -104,7 +104,7 @@ impl IntersectionObserver {
 
     /// `IntersectionObserver.trackVisibility`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.IntersectionObserver.trackVisibility`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "trackVisibility"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "trackVisibility"))]
     pub fn track_visibility(
         &self,
         feature: crate::features::IntersectionObserverTrackVisibility,
@@ -115,7 +115,7 @@ impl IntersectionObserver {
 
     /// `IntersectionObserver.observe`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "observe"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "observe"))]
     pub fn observe(&self, target: &Element) {
         let _ = target;
         match self.absent {}
@@ -123,7 +123,7 @@ impl IntersectionObserver {
 
     /// `IntersectionObserver.unobserve`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "unobserve"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unobserve"))]
     pub fn unobserve(&self, target: &Element) {
         let _ = target;
         match self.absent {}
@@ -133,14 +133,14 @@ impl IntersectionObserver {
 impl IntersectionObserver {
     /// `IntersectionObserver.disconnect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "disconnect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "disconnect"))]
     pub fn disconnect(&self) {
         match self.absent {}
     }
 
     /// `IntersectionObserver.takeRecords`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "takeRecords"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "takeRecords"))]
     pub fn take_records(&self) -> Vec<IntersectionObserverEntry> {
         match self.absent {}
     }
@@ -148,20 +148,20 @@ impl IntersectionObserver {
 
 /// `IntersectionObserverEntry`: [MDN](https://developer.mozilla.org/docs/Web/API/IntersectionObserverEntry).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "IntersectionObserverEntry"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IntersectionObserverEntry"))]
 pub struct IntersectionObserverEntry {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for IntersectionObserverEntry {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IntersectionObserverEntry {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -171,14 +171,14 @@ impl PartialEq for IntersectionObserverEntry {
 impl Eq for IntersectionObserverEntry {}
 
 impl Handle for IntersectionObserverEntry {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IntersectionObserverEntry {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IntersectionObserverEntry"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IntersectionObserverEntry"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

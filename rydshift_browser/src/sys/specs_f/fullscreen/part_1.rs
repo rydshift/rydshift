@@ -6,10 +6,7 @@
 impl Element {
     /// `Element.requestFullscreen`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.requestFullscreen`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestFullscreen", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestFullscreen", throws, promise))]
     pub fn request_fullscreen(
         &self,
         feature: crate::features::ElementRequestFullscreen,
@@ -20,10 +17,7 @@ impl Element {
 
     /// `Element.requestFullscreen`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.requestFullscreen`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "requestFullscreen", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestFullscreen", throws, promise))]
     pub fn request_fullscreen_with_options(
         &self,
         feature: crate::features::ElementRequestFullscreen,
@@ -35,7 +29,7 @@ impl Element {
 
     /// `Element.onfullscreenchange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.fullscreenchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfullscreenchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfullscreenchange"))]
     pub fn onfullscreenchange(
         &self,
         feature: crate::features::ElementOnfullscreenchange,
@@ -46,7 +40,7 @@ impl Element {
 
     /// `Element.onfullscreenchange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.fullscreenchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfullscreenchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfullscreenchange"))]
     pub fn set_onfullscreenchange(
         &self,
         feature: crate::features::ElementOnfullscreenchange,
@@ -58,7 +52,7 @@ impl Element {
 
     /// `Element.onfullscreenerror`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.fullscreenerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfullscreenerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfullscreenerror"))]
     pub fn onfullscreenerror(&self, feature: crate::features::ElementOnfullscreenerror) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -66,7 +60,7 @@ impl Element {
 
     /// `Element.onfullscreenerror`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.fullscreenerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfullscreenerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfullscreenerror"))]
     pub fn set_onfullscreenerror(
         &self,
         feature: crate::features::ElementOnfullscreenerror,
@@ -78,35 +72,35 @@ impl Element {
 }
 
 /// The dictionary `FullscreenOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct FullscreenOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "keyboardLock"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "keyboardLock"))]
     pub keyboard_lock: Option<FullscreenKeyboardLock>,
-    #[cfg_attr(rydshift, rydshift::host(member = "navigationUI"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "navigationUI"))]
     pub navigation_ui: Option<FullscreenNavigationUi>,
-    #[cfg_attr(rydshift, rydshift::host(member = "screen"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "screen"))]
     pub screen: Option<ScreenDetailed>,
 }
 
 /// The enumeration `FullscreenKeyboardLock`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FullscreenKeyboardLock {
-    #[cfg_attr(rydshift, rydshift::host(value = "browser"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "browser"))]
     Browser,
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
 }
 
 /// The enumeration `FullscreenNavigationUI`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FullscreenNavigationUi {
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
-    #[cfg_attr(rydshift, rydshift::host(value = "show"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "show"))]
     Show,
-    #[cfg_attr(rydshift, rydshift::host(value = "hide"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "hide"))]
     Hide,
 }

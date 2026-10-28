@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.queryLocalFonts`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.queryLocalFonts`).
-    #[cfg_attr(rydshift, rydshift::host(method = "queryLocalFonts", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queryLocalFonts", throws, promise))]
     pub fn query_local_fonts(
         &self,
         feature: crate::features::WindowQueryLocalFonts,
@@ -17,7 +17,7 @@ impl Window {
 
     /// `Window.queryLocalFonts`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.queryLocalFonts`).
-    #[cfg_attr(rydshift, rydshift::host(method = "queryLocalFonts", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queryLocalFonts", throws, promise))]
     pub fn query_local_fonts_with_options(
         &self,
         feature: crate::features::WindowQueryLocalFonts,
@@ -30,20 +30,20 @@ impl Window {
 
 /// `FontData`: [MDN](https://developer.mozilla.org/docs/Web/API/FontData).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.FontData`).
-#[cfg_attr(rydshift, rydshift::host(interface = "FontData"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "FontData"))]
 pub struct FontData {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for FontData {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for FontData {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -53,14 +53,14 @@ impl PartialEq for FontData {
 impl Eq for FontData {}
 
 impl Handle for FontData {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for FontData {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "FontData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "FontData"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -69,44 +69,44 @@ impl Interface for FontData {
 impl FontData {
     /// `FontData.blob`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FontData.blob`).
-    #[cfg_attr(rydshift, rydshift::host(method = "blob", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blob", promise))]
     pub fn blob(&self) -> Promised<Blob> {
         match self.absent {}
     }
 
     /// `FontData.postscriptName`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FontData.postscriptName`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "postscriptName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "postscriptName"))]
     pub fn postscript_name(&self) -> String {
         match self.absent {}
     }
 
     /// `FontData.fullName`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FontData.fullName`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fullName"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fullName"))]
     pub fn full_name(&self) -> String {
         match self.absent {}
     }
 
     /// `FontData.family`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FontData.family`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "family"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "family"))]
     pub fn family(&self) -> String {
         match self.absent {}
     }
 
     /// `FontData.style`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.FontData.style`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "style"))]
     pub fn style(&self) -> String {
         match self.absent {}
     }
 }
 
 /// The dictionary `QueryOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct QueryOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "postscriptNames"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "postscriptNames"))]
     pub postscript_names: Option<Vec<String>>,
 }

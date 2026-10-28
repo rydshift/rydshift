@@ -8,7 +8,8 @@ use oxc_ast::ast::{Expression as JsExpression, Program, Statement};
 use oxc_span::{SPAN, SourceType};
 use rydshift_ir::backend::{Items, OutputFile};
 use rydshift_ir::call::{Call, CallItem};
-use rydshift_ir::host::{Conversion, WorkerEntry};
+use rydshift_ir::host::HostCall;
+use rydshift_ir::host::web::{Conversion, WorkerEntry};
 use rydshift_ir::references::References;
 use rydshift_ir::references::item_symbols;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -58,7 +59,8 @@ impl References for WorkerEntries {
         let CallItem::Host(host) = &call.item else {
             return;
         };
-        for operand in &host.operands {
+        let HostCall::Web(web) = host.as_ref();
+        for operand in &web.operands {
             if let Conversion::Entry(entry) = operand
                 && !self.0.contains(entry)
             {

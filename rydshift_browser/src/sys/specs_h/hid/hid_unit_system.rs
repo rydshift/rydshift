@@ -4,35 +4,35 @@
 // again; never edit it.
 
 /// The enumeration `HIDUnitSystem`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum HidUnitSystem {
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
-    #[cfg_attr(rydshift, rydshift::host(value = "si-linear"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "si-linear"))]
     SiLinear,
-    #[cfg_attr(rydshift, rydshift::host(value = "si-rotation"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "si-rotation"))]
     SiRotation,
-    #[cfg_attr(rydshift, rydshift::host(value = "english-linear"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "english-linear"))]
     EnglishLinear,
-    #[cfg_attr(rydshift, rydshift::host(value = "english-rotation"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "english-rotation"))]
     EnglishRotation,
-    #[cfg_attr(rydshift, rydshift::host(value = "vendor-defined"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "vendor-defined"))]
     VendorDefined,
-    #[cfg_attr(rydshift, rydshift::host(value = "reserved"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "reserved"))]
     Reserved,
 }
 
 /// The dictionary `HIDDeviceFilter`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HidDeviceFilter {
-    #[cfg_attr(rydshift, rydshift::host(member = "vendorId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "vendorId"))]
     pub vendor_id: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "productId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "productId"))]
     pub product_id: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usagePage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usagePage"))]
     pub usage_page: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usage"))]
     pub usage: Option<u16>,
 }

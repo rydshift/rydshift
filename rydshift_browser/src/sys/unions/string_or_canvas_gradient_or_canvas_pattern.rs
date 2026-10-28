@@ -4,14 +4,14 @@
 // again; never edit it.
 
 /// One of the platform's types the union `StringOrCanvasGradientOrCanvasPattern` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrCanvasGradientOrCanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanvasGradient"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CanvasGradient"))]
     CanvasGradient(CanvasGradient),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanvasPattern"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CanvasPattern"))]
     CanvasPattern(CanvasPattern),
 }
 
@@ -40,22 +40,22 @@ impl From<CanvasPattern> for StringOrCanvasGradientOrCanvasPattern {
 }
 
 /// One of the platform's types the union `CanvasImageSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum CanvasImageSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLImageElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLImageElement"))]
     HtmlImageElement(HtmlImageElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGImageElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGImageElement"))]
     SvgImageElement(SvgImageElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLVideoElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLVideoElement"))]
     HtmlVideoElement(HtmlVideoElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLCanvasElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLCanvasElement"))]
     HtmlCanvasElement(HtmlCanvasElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageBitmap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageBitmap"))]
     ImageBitmap(ImageBitmap),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OffscreenCanvas"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OffscreenCanvas"))]
     OffscreenCanvas(OffscreenCanvas),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoFrame"))]
     VideoFrame(VideoFrame),
 }
 
@@ -102,10 +102,10 @@ impl From<VideoFrame> for CanvasImageSource {
 }
 
 /// One of the platform's types the union `UnrestrictedDoubleOrDomPointInit` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UnrestrictedDoubleOrDomPointInit {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnrestrictedDouble(f64),
     DomPointInit(Box<DomPointInit>),
 }
@@ -123,13 +123,13 @@ impl From<DomPointInit> for UnrestrictedDoubleOrDomPointInit {
 }
 
 /// One of the platform's types the union `UnrestrictedDoubleOrDomPointInitOrValueSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum UnrestrictedDoubleOrDomPointInitOrValueSequence {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnrestrictedDouble(f64),
     DomPointInit(Box<DomPointInit>),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     ValueSequence(Vec<UnrestrictedDoubleOrDomPointInit>),
 }
 
@@ -154,12 +154,12 @@ impl From<Vec<UnrestrictedDoubleOrDomPointInit>>
 }
 
 /// One of the platform's types the union `Path2DOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum Path2DOrString {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Path2D"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Path2D"))]
     Path2D(Path2D),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -182,12 +182,12 @@ impl From<&str> for Path2DOrString {
 }
 
 /// One of the platform's types the union `HtmlCanvasElementOrOffscreenCanvas` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum HtmlCanvasElementOrOffscreenCanvas {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLCanvasElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLCanvasElement"))]
     HtmlCanvasElement(HtmlCanvasElement),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "OffscreenCanvas"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "OffscreenCanvas"))]
     OffscreenCanvas(OffscreenCanvas),
 }
 

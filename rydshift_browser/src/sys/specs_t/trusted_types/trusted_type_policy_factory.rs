@@ -5,20 +5,20 @@
 
 /// `TrustedTypePolicyFactory`: [MDN](https://developer.mozilla.org/docs/Web/API/TrustedTypePolicyFactory).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TrustedTypePolicyFactory"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TrustedTypePolicyFactory"))]
 pub struct TrustedTypePolicyFactory {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for TrustedTypePolicyFactory {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TrustedTypePolicyFactory {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for TrustedTypePolicyFactory {
 impl Eq for TrustedTypePolicyFactory {}
 
 impl Handle for TrustedTypePolicyFactory {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TrustedTypePolicyFactory {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TrustedTypePolicyFactory"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TrustedTypePolicyFactory"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for TrustedTypePolicyFactory {
 impl TrustedTypePolicyFactory {
     /// `TrustedTypePolicyFactory.createPolicy`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.createPolicy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createPolicy"))]
     pub fn create_policy(&self, policy_name: &str) -> TrustedTypePolicy {
         let _ = policy_name;
         match self.absent {}
@@ -52,7 +52,7 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.createPolicy`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.createPolicy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createPolicy"))]
     pub fn create_policy_with_policy_options(
         &self,
         policy_name: &str,
@@ -64,7 +64,7 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.isHTML`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.isHTML`).
-    #[cfg_attr(rydshift, rydshift::host(method = "isHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isHTML"))]
     pub fn is_html(&self, value: &JsValue) -> bool {
         let _ = value;
         match self.absent {}
@@ -72,7 +72,7 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.isScript`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.isScript`).
-    #[cfg_attr(rydshift, rydshift::host(method = "isScript"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isScript"))]
     pub fn is_script(&self, value: &JsValue) -> bool {
         let _ = value;
         match self.absent {}
@@ -80,7 +80,7 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.isScriptURL`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.isScriptURL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "isScriptURL"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isScriptURL"))]
     pub fn is_script_url(&self, value: &JsValue) -> bool {
         let _ = value;
         match self.absent {}
@@ -88,21 +88,21 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.emptyHTML`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.emptyHTML`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "emptyHTML"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "emptyHTML"))]
     pub fn empty_html(&self) -> TrustedHtml {
         match self.absent {}
     }
 
     /// `TrustedTypePolicyFactory.emptyScript`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.emptyScript`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "emptyScript"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "emptyScript"))]
     pub fn empty_script(&self) -> TrustedScript {
         match self.absent {}
     }
 
     /// `TrustedTypePolicyFactory.getAttributeType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.getAttributeType`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttributeType"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttributeType"))]
     pub fn get_attribute_type(&self, tag_name: &str, attribute: &str) -> Option<String> {
         let _ = (tag_name, attribute);
         match self.absent {}
@@ -110,7 +110,7 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.getAttributeType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.getAttributeType`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttributeType"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttributeType"))]
     pub fn get_attribute_type_with_element_ns(
         &self,
         tag_name: &str,
@@ -123,7 +123,7 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.getAttributeType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.getAttributeType`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getAttributeType"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getAttributeType"))]
     pub fn get_attribute_type_with_element_ns_and_attr_ns(
         &self,
         tag_name: &str,
@@ -139,7 +139,7 @@ impl TrustedTypePolicyFactory {
 impl TrustedTypePolicyFactory {
     /// `TrustedTypePolicyFactory.getPropertyType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.getPropertyType`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getPropertyType"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPropertyType"))]
     pub fn get_property_type(&self, tag_name: &str, property: &str) -> Option<String> {
         let _ = (tag_name, property);
         match self.absent {}
@@ -147,7 +147,7 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.getPropertyType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.getPropertyType`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getPropertyType"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getPropertyType"))]
     pub fn get_property_type_with_element_ns(
         &self,
         tag_name: &str,
@@ -160,7 +160,7 @@ impl TrustedTypePolicyFactory {
 
     /// `TrustedTypePolicyFactory.defaultPolicy`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.TrustedTypePolicyFactory.defaultPolicy`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "defaultPolicy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "defaultPolicy"))]
     pub fn default_policy(&self) -> Option<TrustedTypePolicy> {
         match self.absent {}
     }

@@ -6,7 +6,7 @@
 impl RelativeOrientationSensor {
     /// `new RelativeOrientationSensor(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RelativeOrientationSensor.RelativeOrientationSensor`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RelativeOrientationSensor"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RelativeOrientationSensor"))]
     pub fn new(
         scope: &Window,
         feature: crate::features::RelativeOrientationSensor,
@@ -17,7 +17,7 @@ impl RelativeOrientationSensor {
 
     /// `new RelativeOrientationSensor(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RelativeOrientationSensor.RelativeOrientationSensor`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "RelativeOrientationSensor"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "RelativeOrientationSensor"))]
     pub fn new_with_sensor_options(
         scope: &Window,
         feature: crate::features::RelativeOrientationSensor,
@@ -29,21 +29,21 @@ impl RelativeOrientationSensor {
 }
 
 /// The dictionary `OrientationSensorOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct OrientationSensorOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "frequency"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frequency"))]
     pub frequency: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referenceFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referenceFrame"))]
     pub reference_frame: Option<OrientationSensorLocalCoordinateSystem>,
 }
 
 /// The enumeration `OrientationSensorLocalCoordinateSystem`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum OrientationSensorLocalCoordinateSystem {
-    #[cfg_attr(rydshift, rydshift::host(value = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "device"))]
     Device,
-    #[cfg_attr(rydshift, rydshift::host(value = "screen"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "screen"))]
     Screen,
 }

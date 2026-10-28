@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.gpu`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Navigator.gpu`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "gpu"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gpu"))]
     pub fn gpu(&self, feature: crate::features::NavigatorGpu) -> Gpu {
         let _ = feature;
         match self.absent {}
@@ -16,7 +16,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.gpu`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.WorkerNavigator.gpu`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "gpu"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gpu"))]
     pub fn gpu(&self, feature: crate::features::WorkerNavigatorGpu) -> Gpu {
         let _ = feature;
         match self.absent {}
@@ -25,20 +25,20 @@ impl WorkerNavigator {
 
 /// `GPUSupportedLimits`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUSupportedLimits).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUSupportedLimits"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUSupportedLimits"))]
 pub struct GpuSupportedLimits {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuSupportedLimits {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuSupportedLimits {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -48,14 +48,14 @@ impl PartialEq for GpuSupportedLimits {
 impl Eq for GpuSupportedLimits {}
 
 impl Handle for GpuSupportedLimits {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuSupportedLimits {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUSupportedLimits"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUSupportedLimits"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -64,49 +64,49 @@ impl Interface for GpuSupportedLimits {
 impl GpuSupportedLimits {
     /// `GPUSupportedLimits.maxTextureDimension1D`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxTextureDimension1D`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxTextureDimension1D"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxTextureDimension1D"))]
     pub fn max_texture_dimension_1_d(&self) -> u32 {
         match self.absent {}
     }
 
     /// `GPUSupportedLimits.maxTextureDimension2D`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxTextureDimension2D`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxTextureDimension2D"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxTextureDimension2D"))]
     pub fn max_texture_dimension_2_d(&self) -> u32 {
         match self.absent {}
     }
 
     /// `GPUSupportedLimits.maxTextureDimension3D`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxTextureDimension3D`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxTextureDimension3D"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxTextureDimension3D"))]
     pub fn max_texture_dimension_3_d(&self) -> u32 {
         match self.absent {}
     }
 
     /// `GPUSupportedLimits.maxTextureArrayLayers`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxTextureArrayLayers`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxTextureArrayLayers"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxTextureArrayLayers"))]
     pub fn max_texture_array_layers(&self) -> u32 {
         match self.absent {}
     }
 
     /// `GPUSupportedLimits.maxBindGroups`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxBindGroups`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxBindGroups"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxBindGroups"))]
     pub fn max_bind_groups(&self) -> u32 {
         match self.absent {}
     }
 
     /// `GPUSupportedLimits.maxBindGroupsPlusVertexBuffers`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxBindGroupsPlusVertexBuffers`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxBindGroupsPlusVertexBuffers"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxBindGroupsPlusVertexBuffers"))]
     pub fn max_bind_groups_plus_vertex_buffers(&self) -> u32 {
         match self.absent {}
     }
 
     /// `GPUSupportedLimits.maxImmediateSize`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxImmediateSize`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxImmediateSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxImmediateSize"))]
     pub fn max_immediate_size(
         &self,
         feature: crate::features::GpuSupportedLimitsMaxImmediateSize,
@@ -117,7 +117,7 @@ impl GpuSupportedLimits {
 
     /// `GPUSupportedLimits.maxBindingsPerBindGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxBindingsPerBindGroup`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxBindingsPerBindGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxBindingsPerBindGroup"))]
     pub fn max_bindings_per_bind_group(&self) -> u32 {
         match self.absent {}
     }
@@ -126,7 +126,7 @@ impl GpuSupportedLimits {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxDynamicUniformBuffersPerPipelineLayout`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(getter = "maxDynamicUniformBuffersPerPipelineLayout")
+        rydshift::web(getter = "maxDynamicUniformBuffersPerPipelineLayout")
     )]
     pub fn max_dynamic_uniform_buffers_per_pipeline_layout(&self) -> u32 {
         match self.absent {}
@@ -136,7 +136,7 @@ impl GpuSupportedLimits {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUSupportedLimits.maxDynamicStorageBuffersPerPipelineLayout`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(getter = "maxDynamicStorageBuffersPerPipelineLayout")
+        rydshift::web(getter = "maxDynamicStorageBuffersPerPipelineLayout")
     )]
     pub fn max_dynamic_storage_buffers_per_pipeline_layout(&self) -> u32 {
         match self.absent {}

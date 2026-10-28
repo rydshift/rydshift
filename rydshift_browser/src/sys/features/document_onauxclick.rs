@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Document.onauxclick`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOnauxclick {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct DocumentOnauxclick {
 
 impl DocumentOnauxclick {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.onauxclick"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl DocumentOnauxclick {
 
 /// Proof that the scope has `Document.onbeforematch`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.beforematch_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOnbeforematch {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct DocumentOnbeforematch {
 
 impl DocumentOnbeforematch {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.onbeforematch"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.onbeforematch"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl DocumentOnbeforematch {
 
 /// Proof that the scope has `Document.oncontextmenu`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.contextmenu_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOncontextmenu {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct DocumentOncontextmenu {
 
 impl DocumentOncontextmenu {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.oncontextmenu"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.oncontextmenu"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl DocumentOncontextmenu {
 
 /// Proof that the scope has `Document.onkeypress`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.keypress_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOnkeypress {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct DocumentOnkeypress {
 
 impl DocumentOnkeypress {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.onkeypress"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.onkeypress"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl DocumentOnkeypress {
 
 /// Proof that the scope has `Document.onscrollend`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.scrollend_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOnscrollend {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct DocumentOnscrollend {
 
 impl DocumentOnscrollend {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.onscrollend"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl DocumentOnscrollend {
 
 /// Proof that the scope has `Document.onwheel`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOnwheel {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct DocumentOnwheel {
 
 impl DocumentOnwheel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.onwheel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl DocumentOnwheel {
 
 /// Proof that the scope has `Document.onpointerrawupdate`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.pointerrawupdate_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOnpointerrawupdate {
     _detected: (),
@@ -109,10 +109,7 @@ pub struct DocumentOnpointerrawupdate {
 
 impl DocumentOnpointerrawupdate {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "Document.onpointerrawupdate")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.onpointerrawupdate"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +117,7 @@ impl DocumentOnpointerrawupdate {
 
 /// Proof that the scope has `Document.onselectstart`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Node.selectstart_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOnselectstart {
     _detected: (),
@@ -128,7 +125,7 @@ pub struct DocumentOnselectstart {
 
 impl DocumentOnselectstart {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.onselectstart"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.onselectstart"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +133,7 @@ impl DocumentOnselectstart {
 
 /// Proof that the scope has `Document.ontouchstart`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchstart_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOntouchstart {
     _detected: (),
@@ -144,7 +141,7 @@ pub struct DocumentOntouchstart {
 
 impl DocumentOntouchstart {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.ontouchstart"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.ontouchstart"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +149,7 @@ impl DocumentOntouchstart {
 
 /// Proof that the scope has `Document.ontouchend`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DocumentOntouchend {
     _detected: (),
@@ -160,7 +157,7 @@ pub struct DocumentOntouchend {
 
 impl DocumentOntouchend {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Document.ontouchend"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Document.ontouchend"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

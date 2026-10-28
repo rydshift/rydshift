@@ -6,7 +6,7 @@
 impl Document {
     /// `Document.fullscreenEnabled`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fullscreenEnabled`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fullscreenEnabled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fullscreenEnabled"))]
     pub fn fullscreen_enabled(&self, feature: crate::features::DocumentFullscreenEnabled) -> bool {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Document {
 
     /// `Document.fullscreen`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fullscreen`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fullscreen"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fullscreen"))]
     pub fn fullscreen(&self, feature: crate::features::DocumentFullscreen) -> bool {
         let _ = feature;
         match self.absent {}
@@ -22,7 +22,7 @@ impl Document {
 
     /// `Document.exitFullscreen`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.exitFullscreen`).
-    #[cfg_attr(rydshift, rydshift::host(method = "exitFullscreen", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "exitFullscreen", throws, promise))]
     pub fn exit_fullscreen(
         &self,
         feature: crate::features::DocumentExitFullscreen,
@@ -33,7 +33,7 @@ impl Document {
 
     /// `Document.onfullscreenchange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fullscreenchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfullscreenchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfullscreenchange"))]
     pub fn onfullscreenchange(
         &self,
         feature: crate::features::DocumentOnfullscreenchange,
@@ -44,7 +44,7 @@ impl Document {
 
     /// `Document.onfullscreenchange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fullscreenchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfullscreenchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfullscreenchange"))]
     pub fn set_onfullscreenchange(
         &self,
         feature: crate::features::DocumentOnfullscreenchange,
@@ -56,7 +56,7 @@ impl Document {
 
     /// `Document.onfullscreenerror`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fullscreenerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfullscreenerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfullscreenerror"))]
     pub fn onfullscreenerror(
         &self,
         feature: crate::features::DocumentOnfullscreenerror,
@@ -67,7 +67,7 @@ impl Document {
 
     /// `Document.onfullscreenerror`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fullscreenerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfullscreenerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfullscreenerror"))]
     pub fn set_onfullscreenerror(
         &self,
         feature: crate::features::DocumentOnfullscreenerror,
@@ -79,7 +79,7 @@ impl Document {
 
     /// `Document.fullscreenElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.fullscreenElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fullscreenElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fullscreenElement"))]
     pub fn fullscreen_element(
         &self,
         feature: crate::features::DocumentFullscreenElement,
@@ -92,7 +92,7 @@ impl Document {
 impl ShadowRoot {
     /// `ShadowRoot.fullscreenElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ShadowRoot.fullscreenElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fullscreenElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fullscreenElement"))]
     pub fn fullscreen_element(
         &self,
         feature: crate::features::ShadowRootFullscreenElement,

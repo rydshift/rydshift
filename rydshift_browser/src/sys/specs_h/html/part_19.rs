@@ -6,14 +6,14 @@
 impl HtmlElement {
     /// `HTMLElement.attachInternals`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "attachInternals", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "attachInternals", throws))]
     pub fn attach_internals(&self) -> Result<ElementInternals, NotSupportedError> {
         match self.absent {}
     }
 
     /// `HTMLElement.showPopover`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.showPopover`).
-    #[cfg_attr(rydshift, rydshift::host(method = "showPopover", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "showPopover", throws))]
     pub fn show_popover(
         &self,
         feature: crate::features::HtmlElementShowPopover,
@@ -24,7 +24,7 @@ impl HtmlElement {
 
     /// `HTMLElement.showPopover`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.showPopover`).
-    #[cfg_attr(rydshift, rydshift::host(method = "showPopover", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "showPopover", throws))]
     pub fn show_popover_with_options(
         &self,
         feature: crate::features::HtmlElementShowPopover,
@@ -36,7 +36,7 @@ impl HtmlElement {
 
     /// `HTMLElement.hidePopover`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.hidePopover`).
-    #[cfg_attr(rydshift, rydshift::host(method = "hidePopover"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hidePopover"))]
     pub fn hide_popover(&self, feature: crate::features::HtmlElementHidePopover) {
         let _ = feature;
         match self.absent {}
@@ -44,7 +44,7 @@ impl HtmlElement {
 
     /// `HTMLElement.togglePopover`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.togglePopover`).
-    #[cfg_attr(rydshift, rydshift::host(method = "togglePopover", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "togglePopover", throws))]
     pub fn toggle_popover(
         &self,
         feature: crate::features::HtmlElementTogglePopover,
@@ -55,7 +55,7 @@ impl HtmlElement {
 
     /// `HTMLElement.togglePopover`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.togglePopover`).
-    #[cfg_attr(rydshift, rydshift::host(method = "togglePopover", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "togglePopover", throws))]
     pub fn toggle_popover_with_options(
         &self,
         feature: crate::features::HtmlElementTogglePopover,
@@ -67,7 +67,7 @@ impl HtmlElement {
 
     /// `HTMLElement.popover`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.popover`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "popover"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "popover"))]
     pub fn popover(&self, feature: crate::features::HtmlElementPopover) -> Option<String> {
         let _ = feature;
         match self.absent {}
@@ -75,7 +75,7 @@ impl HtmlElement {
 
     /// `HTMLElement.popover`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLElement.popover`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "popover", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "popover", throws))]
     pub fn set_popover(
         &self,
         feature: crate::features::HtmlElementPopover,
@@ -87,7 +87,7 @@ impl HtmlElement {
 
     /// `HTMLElement.onauxclick`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onauxclick"))]
     pub fn onauxclick(&self, feature: crate::features::HtmlElementOnauxclick) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -95,7 +95,7 @@ impl HtmlElement {
 
     /// `HTMLElement.onauxclick`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.auxclick_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onauxclick"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onauxclick"))]
     pub fn set_onauxclick(
         &self,
         feature: crate::features::HtmlElementOnauxclick,

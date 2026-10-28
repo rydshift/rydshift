@@ -6,7 +6,7 @@
 impl HtmliFrameElement {
     /// `HTMLIFrameElement.credentialless`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.credentialless`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "credentialless"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "credentialless"))]
     pub fn credentialless(
         &self,
         feature: crate::features::HtmliFrameElementCredentialless,
@@ -17,7 +17,7 @@ impl HtmliFrameElement {
 
     /// `HTMLIFrameElement.credentialless`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.credentialless`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "credentialless"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "credentialless"))]
     pub fn set_credentialless(
         &self,
         feature: crate::features::HtmliFrameElementCredentialless,
@@ -31,7 +31,7 @@ impl HtmliFrameElement {
 impl Window {
     /// `Window.credentialless`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.credentialless`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "credentialless"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "credentialless"))]
     pub fn credentialless(&self, feature: crate::features::WindowCredentialless) -> bool {
         let _ = feature;
         match self.absent {}

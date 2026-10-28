@@ -6,7 +6,7 @@
 impl Window {
     /// `Window.caches`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "caches", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "caches", throws))]
     pub fn caches(&self) -> Result<CacheStorage, JsError> {
         match self.absent {}
     }
@@ -15,7 +15,7 @@ impl Window {
 impl Navigator {
     /// `Navigator.serviceWorker`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "serviceWorker"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "serviceWorker"))]
     pub fn service_worker(&self) -> ServiceWorkerContainer {
         match self.absent {}
     }
@@ -24,7 +24,7 @@ impl Navigator {
 impl WorkerGlobalScope {
     /// `WorkerGlobalScope.caches`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "caches", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "caches", throws))]
     pub fn caches(&self) -> Result<CacheStorage, JsError> {
         match self.absent {}
     }
@@ -33,7 +33,7 @@ impl WorkerGlobalScope {
 impl WorkerNavigator {
     /// `WorkerNavigator.serviceWorker`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WorkerNavigator.serviceWorker`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "serviceWorker"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "serviceWorker"))]
     pub fn service_worker(
         &self,
         feature: crate::features::WorkerNavigatorServiceWorker,
@@ -45,7 +45,7 @@ impl WorkerNavigator {
 
 /// `ServiceWorker`: [MDN](https://developer.mozilla.org/docs/Web/API/ServiceWorker).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ServiceWorker"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ServiceWorker"))]
 pub struct ServiceWorker {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -53,21 +53,21 @@ pub struct ServiceWorker {
 impl std::ops::Deref for ServiceWorker {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for ServiceWorker {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ServiceWorker {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -77,14 +77,14 @@ impl PartialEq for ServiceWorker {
 impl Eq for ServiceWorker {}
 
 impl Handle for ServiceWorker {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ServiceWorker {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ServiceWorker"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ServiceWorker"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -93,21 +93,21 @@ impl Interface for ServiceWorker {
 impl ServiceWorker {
     /// `ServiceWorker.scriptURL`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scriptURL"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scriptURL"))]
     pub fn script_url(&self) -> String {
         match self.absent {}
     }
 
     /// `ServiceWorker.state`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> ServiceWorkerState {
         match self.absent {}
     }
 
     /// `ServiceWorker.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_object_sequence(
         &self,
         message: &JsValue,
@@ -119,7 +119,7 @@ impl ServiceWorker {
 
     /// `ServiceWorker.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any(
         &self,
         message: &JsValue,
@@ -130,7 +130,7 @@ impl ServiceWorker {
 
     /// `ServiceWorker.postMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "postMessage", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "postMessage", throws))]
     pub fn post_message_with_any_and_structured_serialize_options(
         &self,
         message: &JsValue,
@@ -142,14 +142,14 @@ impl ServiceWorker {
 
     /// `ServiceWorker.onstatechange`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstatechange"))]
     pub fn onstatechange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ServiceWorker.onstatechange`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstatechange"))]
     pub fn set_onstatechange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -158,7 +158,7 @@ impl ServiceWorker {
 
 /// `ServiceWorkerRegistration`: [MDN](https://developer.mozilla.org/docs/Web/API/ServiceWorkerRegistration).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ServiceWorkerRegistration"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ServiceWorkerRegistration"))]
 pub struct ServiceWorkerRegistration {
     pub(in crate::sys) parent: EventTarget,
 }
@@ -166,21 +166,21 @@ pub struct ServiceWorkerRegistration {
 impl std::ops::Deref for ServiceWorkerRegistration {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for ServiceWorkerRegistration {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ServiceWorkerRegistration {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -190,14 +190,14 @@ impl PartialEq for ServiceWorkerRegistration {
 impl Eq for ServiceWorkerRegistration {}
 
 impl Handle for ServiceWorkerRegistration {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ServiceWorkerRegistration {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ServiceWorkerRegistration"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ServiceWorkerRegistration"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

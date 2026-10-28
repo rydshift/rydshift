@@ -6,14 +6,14 @@
 impl ElementInternals {
     /// `ElementInternals.ariaSelected`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaSelected"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaSelected"))]
     pub fn aria_selected(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaSelected`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaSelected"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaSelected"))]
     pub fn set_aria_selected(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaSetSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaSetSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaSetSize"))]
     pub fn aria_set_size(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaSetSize`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaSetSize"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaSetSize"))]
     pub fn set_aria_set_size(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaSort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaSort"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaSort"))]
     pub fn aria_sort(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaSort`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaSort"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaSort"))]
     pub fn set_aria_sort(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaValueMax`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaValueMax"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaValueMax"))]
     pub fn aria_value_max(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaValueMax`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaValueMax"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaValueMax"))]
     pub fn set_aria_value_max(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaValueMin`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaValueMin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaValueMin"))]
     pub fn aria_value_min(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaValueMin`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaValueMin"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaValueMin"))]
     pub fn set_aria_value_min(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl ElementInternals {
 impl ElementInternals {
     /// `ElementInternals.ariaValueNow`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaValueNow"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaValueNow"))]
     pub fn aria_value_now(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaValueNow`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaValueNow"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaValueNow"))]
     pub fn set_aria_value_now(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaValueText`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaValueText"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaValueText"))]
     pub fn aria_value_text(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaValueText`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaValueText"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaValueText"))]
     pub fn set_aria_value_text(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -113,19 +113,19 @@ impl ElementInternals {
 }
 
 /// The dictionary `AriaNotificationOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AriaNotificationOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "priority"))]
     pub priority: Option<AriaNotifyPriority>,
 }
 
 /// The enumeration `AriaNotifyPriority`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AriaNotifyPriority {
-    #[cfg_attr(rydshift, rydshift::host(value = "normal"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "normal"))]
     Normal,
-    #[cfg_attr(rydshift, rydshift::host(value = "high"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "high"))]
     High,
 }

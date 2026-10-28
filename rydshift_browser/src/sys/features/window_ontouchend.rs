@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Window.ontouchend`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchend_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOntouchend {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct WindowOntouchend {
 
 impl WindowOntouchend {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.ontouchend"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.ontouchend"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl WindowOntouchend {
 
 /// Proof that the scope has `Window.ontouchmove`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchmove_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOntouchmove {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct WindowOntouchmove {
 
 impl WindowOntouchmove {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.ontouchmove"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.ontouchmove"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl WindowOntouchmove {
 
 /// Proof that the scope has `Window.ontouchcancel`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.touchcancel_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOntouchcancel {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct WindowOntouchcancel {
 
 impl WindowOntouchcancel {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.ontouchcancel"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.ontouchcancel"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl WindowOntouchcancel {
 
 /// Proof that the scope has `Window.onbeforexrselect`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnbeforexrselect {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct WindowOnbeforexrselect {
 
 impl WindowOnbeforexrselect {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onbeforexrselect"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl WindowOnbeforexrselect {
 
 /// Proof that the scope has `Window.ongamepadconnected`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepadconnected_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOngamepadconnected {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct WindowOngamepadconnected {
 
 impl WindowOngamepadconnected {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.ongamepadconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.ongamepadconnected"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl WindowOngamepadconnected {
 
 /// Proof that the scope has `Window.ongamepaddisconnected`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.gamepaddisconnected_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOngamepaddisconnected {
     _detected: (),
@@ -95,7 +95,7 @@ impl WindowOngamepaddisconnected {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Window.ongamepaddisconnected")
+        rydshift::web(detect_member = "Window.ongamepaddisconnected")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -104,7 +104,7 @@ impl WindowOngamepaddisconnected {
 
 /// Proof that the scope has `Window.onbeforeunload`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnbeforeunload {
     _detected: (),
@@ -112,7 +112,7 @@ pub struct WindowOnbeforeunload {
 
 impl WindowOnbeforeunload {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onbeforeunload"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onbeforeunload"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -120,7 +120,7 @@ impl WindowOnbeforeunload {
 
 /// Proof that the scope has `Window.onpagereveal`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.Window.pagereveal_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnpagereveal {
     _detected: (),
@@ -128,7 +128,7 @@ pub struct WindowOnpagereveal {
 
 impl WindowOnpagereveal {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onpagereveal"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onpagereveal"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -136,7 +136,7 @@ impl WindowOnpagereveal {
 
 /// Proof that the scope has `Window.onpageswap`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Window.pageswap_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowOnpageswap {
     _detected: (),
@@ -144,7 +144,7 @@ pub struct WindowOnpageswap {
 
 impl WindowOnpageswap {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.onpageswap"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.onpageswap"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -152,7 +152,7 @@ impl WindowOnpageswap {
 
 /// Proof that the scope has `Window.scheduler`.
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.scheduler`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowScheduler {
     _detected: (),
@@ -160,7 +160,7 @@ pub struct WindowScheduler {
 
 impl WindowScheduler {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.scheduler"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.scheduler"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -168,7 +168,7 @@ impl WindowScheduler {
 
 /// Proof that the scope has `Window.trustedTypes`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.trustedTypes`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct WindowTrustedTypes {
     _detected: (),
@@ -176,7 +176,7 @@ pub struct WindowTrustedTypes {
 
 impl WindowTrustedTypes {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Window.trustedTypes"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Window.trustedTypes"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

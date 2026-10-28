@@ -5,7 +5,7 @@
 
 /// `SVGStyleElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGStyleElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGStyleElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGStyleElement"))]
 pub struct SvgStyleElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgStyleElement {
 impl std::ops::Deref for SvgStyleElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgStyleElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgStyleElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SvgStyleElement {
 impl Eq for SvgStyleElement {}
 
 impl Handle for SvgStyleElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgStyleElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGStyleElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGStyleElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for SvgStyleElement {
 impl SvgStyleElement {
     /// `SVGStyleElement.type`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGStyleElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `SVGStyleElement.type`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.SVGStyleElement.type`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl SvgStyleElement {
 
     /// `SVGStyleElement.media`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "media"))]
     pub fn media(&self) -> String {
         match self.absent {}
     }
 
     /// `SVGStyleElement.media`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "media"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "media"))]
     pub fn set_media(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl SvgStyleElement {
 
     /// `SVGStyleElement.title`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "title"))]
     pub fn title(&self) -> String {
         match self.absent {}
     }
 
     /// `SVGStyleElement.title`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "title"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "title"))]
     pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl SvgStyleElement {
 
     /// `SVGStyleElement.disabled`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "disabled"))]
     pub fn disabled(&self) -> bool {
         match self.absent {}
     }
 
     /// `SVGStyleElement.disabled`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "disabled"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "disabled"))]
     pub fn set_disabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -114,20 +114,20 @@ impl SvgStyleElement {
 
 /// `SVGTransform`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGTransform).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGTransform"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGTransform"))]
 pub struct SvgTransform {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgTransform {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgTransform {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -137,14 +137,14 @@ impl PartialEq for SvgTransform {
 impl Eq for SvgTransform {}
 
 impl Handle for SvgTransform {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgTransform {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGTransform"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGTransform"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

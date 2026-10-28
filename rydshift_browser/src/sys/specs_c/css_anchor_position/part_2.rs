@@ -6,14 +6,14 @@
 impl CssPositionTryDescriptors {
     /// `CSSPositionTryDescriptors.marginBlock`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginBlock`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginBlock"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginBlock"))]
     pub fn margin_block(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginBlock`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginBlock`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginBlock"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginBlock"))]
     pub fn set_margin_block(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.marginBlockStart`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginBlockStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginBlockStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginBlockStart"))]
     pub fn margin_block_start(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginBlockStart`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginBlockStart`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginBlockStart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginBlockStart"))]
     pub fn set_margin_block_start(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.marginBlockEnd`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginBlockEnd`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginBlockEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginBlockEnd"))]
     pub fn margin_block_end(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginBlockEnd`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginBlockEnd`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginBlockEnd"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginBlockEnd"))]
     pub fn set_margin_block_end(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.marginInline`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginInline`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginInline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginInline"))]
     pub fn margin_inline(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginInline`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginInline`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginInline"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginInline"))]
     pub fn set_margin_inline(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl CssPositionTryDescriptors {
 
     /// `CSSPositionTryDescriptors.marginInlineStart`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginInlineStart`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "marginInlineStart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "marginInlineStart"))]
     pub fn margin_inline_start(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryDescriptors.marginInlineStart`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors.marginInlineStart`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "marginInlineStart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "marginInlineStart"))]
     pub fn set_margin_inline_start(&self, value: &str) {
         let _ = value;
         match self.absent {}

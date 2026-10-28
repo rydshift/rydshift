@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `CSSKeywordValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSKeywordValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssKeywordValue {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct CssKeywordValue {
 
 impl CssKeywordValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSKeywordValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSKeywordValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl CssKeywordValue {
 
 /// Proof that the scope has `CSSNumericValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssNumericValue {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct CssNumericValue {
 
 impl CssNumericValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSNumericValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSNumericValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl CssNumericValue {
 
 /// Proof that the scope has `CSSUnitValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSUnitValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssUnitValue {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct CssUnitValue {
 
 impl CssUnitValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSUnitValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSUnitValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl CssUnitValue {
 
 /// Proof that the scope has `CSSMathValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMathValue {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct CssMathValue {
 
 impl CssMathValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMathValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMathValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl CssMathValue {
 
 /// Proof that the scope has `CSSMathSum`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathSum`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMathSum {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct CssMathSum {
 
 impl CssMathSum {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMathSum"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMathSum"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl CssMathSum {
 
 /// Proof that the scope has `CSSMathProduct`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathProduct`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMathProduct {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct CssMathProduct {
 
 impl CssMathProduct {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMathProduct"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMathProduct"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl CssMathProduct {
 
 /// Proof that the scope has `CSSMathNegate`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathNegate`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMathNegate {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct CssMathNegate {
 
 impl CssMathNegate {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMathNegate"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMathNegate"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl CssMathNegate {
 
 /// Proof that the scope has `CSSMathInvert`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathInvert`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMathInvert {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct CssMathInvert {
 
 impl CssMathInvert {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMathInvert"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMathInvert"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl CssMathInvert {
 
 /// Proof that the scope has `CSSMathMin`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathMin`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMathMin {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct CssMathMin {
 
 impl CssMathMin {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMathMin"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMathMin"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl CssMathMin {
 
 /// Proof that the scope has `CSSMathMax`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathMax`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMathMax {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct CssMathMax {
 
 impl CssMathMax {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMathMax"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMathMax"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -165,7 +165,7 @@ impl CssMathMax {
 
 /// Proof that the scope has `CSSMathClamp`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMathClamp`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMathClamp {
     _detected: (),
@@ -173,7 +173,7 @@ pub struct CssMathClamp {
 
 impl CssMathClamp {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMathClamp"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMathClamp"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -181,7 +181,7 @@ impl CssMathClamp {
 
 /// Proof that the scope has `CSSNumericArray`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericArray`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssNumericArray {
     _detected: (),
@@ -189,7 +189,7 @@ pub struct CssNumericArray {
 
 impl CssNumericArray {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSNumericArray"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSNumericArray"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }

@@ -6,7 +6,7 @@
 impl Worklet {
     /// `Worklet.addModule`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addModule", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addModule", throws, promise))]
     pub fn add_module(&self, module_url: &str) -> Promised<Result<(), JsError>> {
         let _ = module_url;
         match self.absent {}
@@ -14,7 +14,7 @@ impl Worklet {
 
     /// `Worklet.addModule`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addModule", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addModule", throws, promise))]
     pub fn add_module_with_options(
         &self,
         module_url: &str,
@@ -27,20 +27,20 @@ impl Worklet {
 
 /// `Storage`: [MDN](https://developer.mozilla.org/docs/Web/API/Storage).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Storage"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Storage"))]
 pub struct Storage {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Storage {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Storage {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -50,14 +50,14 @@ impl PartialEq for Storage {
 impl Eq for Storage {}
 
 impl Handle for Storage {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Storage {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Storage"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Storage"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -66,14 +66,14 @@ impl Interface for Storage {
 impl Storage {
     /// `Storage.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length", throws))]
     pub fn length(&self) -> Result<u32, JsError> {
         match self.absent {}
     }
 
     /// `Storage.key`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "key"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "key"))]
     pub fn key(&self, index: u32) -> Option<String> {
         let _ = index;
         match self.absent {}
@@ -81,7 +81,7 @@ impl Storage {
 
     /// `Storage.getItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getItem"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getItem"))]
     pub fn get_item(&self, key: &str) -> Option<String> {
         let _ = key;
         match self.absent {}
@@ -89,7 +89,7 @@ impl Storage {
 
     /// `Storage.setItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setItem", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setItem", throws))]
     pub fn set_item(&self, key: &str, value: &str) -> Result<(), QuotaExceededErrorException> {
         let _ = (key, value);
         match self.absent {}
@@ -97,7 +97,7 @@ impl Storage {
 
     /// `Storage.removeItem`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "removeItem"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "removeItem"))]
     pub fn remove_item(&self, key: &str) {
         let _ = key;
         match self.absent {}
@@ -105,7 +105,7 @@ impl Storage {
 
     /// `Storage.clear`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clear"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear"))]
     pub fn clear(&self) {
         match self.absent {}
     }
@@ -113,7 +113,7 @@ impl Storage {
 
 /// `StorageEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/StorageEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "StorageEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "StorageEvent"))]
 pub struct StorageEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -121,21 +121,21 @@ pub struct StorageEvent {
 impl std::ops::Deref for StorageEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for StorageEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for StorageEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -145,21 +145,21 @@ impl PartialEq for StorageEvent {
 impl Eq for StorageEvent {}
 
 impl Handle for StorageEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for StorageEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "StorageEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "StorageEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
 }
 
 /// The arguments of `StorageEvent::init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct StorageEventInitStorageEventArguments<'a> {
     pub type_: &'a str,
     pub bubbles: bool,
@@ -170,7 +170,7 @@ pub struct StorageEventInitStorageEventArguments<'a> {
 }
 
 /// The arguments of `StorageEvent::init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value_and_url`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct StorageEventInitStorageEventUrlArguments<'a> {
     pub type_: &'a str,
     pub bubbles: bool,
@@ -182,7 +182,7 @@ pub struct StorageEventInitStorageEventUrlArguments<'a> {
 }
 
 /// The arguments of `StorageEvent::init_storage_event_with_bubbles_and_cancelable_and_key_and_old_value_and_new_value_and_url_and_storage_area`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct StorageEventInitStorageEventUrlStorageAreaArguments<'a> {
     pub type_: &'a str,
     pub bubbles: bool,

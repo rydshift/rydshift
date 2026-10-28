@@ -5,20 +5,20 @@
 
 /// `WEBGL_draw_buffers`: [MDN](https://developer.mozilla.org/docs/Web/API/WEBGL_draw_buffers).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WEBGL_draw_buffers`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WEBGL_draw_buffers"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WEBGL_draw_buffers"))]
 pub struct WebglDrawBuffers {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebglDrawBuffers {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebglDrawBuffers {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for WebglDrawBuffers {
 impl Eq for WebglDrawBuffers {}
 
 impl Handle for WebglDrawBuffers {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -37,7 +37,7 @@ impl Handle for WebglDrawBuffers {
 impl WebglDrawBuffers {
     /// `WEBGL_draw_buffers.drawBuffersWEBGL`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WEBGL_draw_buffers.drawBuffersWEBGL`).
-    #[cfg_attr(rydshift, rydshift::host(method = "drawBuffersWEBGL"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "drawBuffersWEBGL"))]
     pub fn draw_buffers_webgl(&self, buffers: &[u32]) {
         let _ = buffers;
         match self.absent {}

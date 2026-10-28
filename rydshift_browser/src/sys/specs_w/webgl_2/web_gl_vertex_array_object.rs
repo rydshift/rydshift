@@ -5,7 +5,7 @@
 
 /// `WebGLVertexArrayObject`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLVertexArrayObject).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLVertexArrayObject"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLVertexArrayObject"))]
 pub struct WebGlVertexArrayObject {
     pub(in crate::sys) parent: WebGlObject,
 }
@@ -13,21 +13,21 @@ pub struct WebGlVertexArrayObject {
 impl std::ops::Deref for WebGlVertexArrayObject {
     type Target = WebGlObject;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WebGlObject {
         &self.parent
     }
 }
 
 impl Clone for WebGlVertexArrayObject {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlVertexArrayObject {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for WebGlVertexArrayObject {
 impl Eq for WebGlVertexArrayObject {}
 
 impl Handle for WebGlVertexArrayObject {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlVertexArrayObject {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLVertexArrayObject"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLVertexArrayObject"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -52,20 +52,20 @@ impl Interface for WebGlVertexArrayObject {
 
 /// `WebGL2RenderingContext`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGL2RenderingContext"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGL2RenderingContext"))]
 pub struct WebGl2RenderingContext {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebGl2RenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGl2RenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -75,21 +75,21 @@ impl PartialEq for WebGl2RenderingContext {
 impl Eq for WebGl2RenderingContext {}
 
 impl Handle for WebGl2RenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGl2RenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGL2RenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGL2RenderingContext"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
 }
 
 /// The arguments of `WebGl2RenderingContext::blit_framebuffer`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextBlitFramebufferArguments {
     pub src_x_0: i32,
     pub src_y_0: i32,
@@ -104,7 +104,7 @@ pub struct WebGl2RenderingContextBlitFramebufferArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_g_lintptr`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexImage3DPboOffsetArguments {
     pub target: u32,
     pub level: i32,
@@ -119,7 +119,7 @@ pub struct WebGl2RenderingContextTexImage3DPboOffsetArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_tex_image_source`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexImage3DSourceArguments {
     pub target: u32,
     pub level: i32,
@@ -134,7 +134,7 @@ pub struct WebGl2RenderingContextTexImage3DSourceArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexImage3DSrcDataArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -149,7 +149,7 @@ pub struct WebGl2RenderingContextTexImage3DSrcDataArguments<'a> {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lint_and_g_lenum_and_g_lenum_and_array_buffer_view_and_unsigned_long_long`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexImage3DSrcDataSrcOffsetArguments<'a> {
     pub target: u32,
     pub level: i32,
@@ -165,7 +165,7 @@ pub struct WebGl2RenderingContextTexImage3DSrcDataSrcOffsetArguments<'a> {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_g_lintptr`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexSubImage3DPboOffsetArguments {
     pub target: u32,
     pub level: i32,
@@ -181,7 +181,7 @@ pub struct WebGl2RenderingContextTexSubImage3DPboOffsetArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::tex_sub_image_3_d_with_g_lenum_and_g_lint_and_g_lint_and_g_lint_and_g_lint_and_g_lsizei_and_g_lsizei_and_g_lsizei_and_g_lenum_and_g_lenum_and_tex_image_source`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextTexSubImage3DSourceArguments {
     pub target: u32,
     pub level: i32,

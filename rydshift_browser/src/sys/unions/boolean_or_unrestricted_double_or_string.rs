@@ -4,14 +4,14 @@
 // again; never edit it.
 
 /// One of the platform's types the union `BooleanOrUnrestrictedDoubleOrString` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BooleanOrUnrestrictedDoubleOrString {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "boolean"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "boolean"))]
     Boolean(bool),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnrestrictedDouble(f64),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -40,11 +40,11 @@ impl From<&str> for BooleanOrUnrestrictedDoubleOrString {
 }
 
 /// One of the platform's types the union `TogglePopoverOptionsOrBoolean` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum TogglePopoverOptionsOrBoolean {
     TogglePopoverOptions(Box<TogglePopoverOptions>),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "boolean"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "boolean"))]
     Boolean(bool),
 }
 
@@ -61,14 +61,14 @@ impl From<bool> for TogglePopoverOptionsOrBoolean {
 }
 
 /// One of the platform's types the union `MediaProvider` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum MediaProvider {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaStream"))]
     MediaStream(MediaStream),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaSource"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaSource"))]
     MediaSource(MediaSource),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     Blob(Blob),
 }
 
@@ -91,14 +91,14 @@ impl From<Blob> for MediaProvider {
 }
 
 /// One of the platform's types the union `VideoTrackOrAudioTrackOrTextTrack` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum VideoTrackOrAudioTrackOrTextTrack {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "VideoTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "VideoTrack"))]
     VideoTrack(VideoTrack),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "AudioTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "AudioTrack"))]
     AudioTrack(AudioTrack),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TextTrack"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TextTrack"))]
     TextTrack(TextTrack),
 }
 
@@ -121,12 +121,12 @@ impl From<TextTrack> for VideoTrackOrAudioTrackOrTextTrack {
 }
 
 /// One of the platform's types the union `ElementOrText` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ElementOrText {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Element"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Element"))]
     Element(Element),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Text"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Text"))]
     Text(Text),
 }
 
@@ -143,18 +143,18 @@ impl From<Text> for ElementOrText {
 }
 
 /// One of the platform's types the union `RenderingContext` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum RenderingContext {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanvasRenderingContext2D"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CanvasRenderingContext2D"))]
     CanvasRenderingContext2D(CanvasRenderingContext2D),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ImageBitmapRenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ImageBitmapRenderingContext"))]
     ImageBitmapRenderingContext(ImageBitmapRenderingContext),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLRenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLRenderingContext"))]
     WebGlRenderingContext(WebGlRenderingContext),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGL2RenderingContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGL2RenderingContext"))]
     WebGl2RenderingContext(WebGl2RenderingContext),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUCanvasContext"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUCanvasContext"))]
     GpuCanvasContext(GpuCanvasContext),
 }
 

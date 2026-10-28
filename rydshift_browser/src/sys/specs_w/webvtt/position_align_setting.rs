@@ -4,41 +4,41 @@
 // again; never edit it.
 
 /// The enumeration `PositionAlignSetting`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum PositionAlignSetting {
-    #[cfg_attr(rydshift, rydshift::host(value = "line-left"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "line-left"))]
     LineLeft,
-    #[cfg_attr(rydshift, rydshift::host(value = "center"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "center"))]
     Center,
-    #[cfg_attr(rydshift, rydshift::host(value = "line-right"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "line-right"))]
     LineRight,
-    #[cfg_attr(rydshift, rydshift::host(value = "auto"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auto"))]
     Auto,
 }
 
 /// The enumeration `AlignSetting`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AlignSetting {
-    #[cfg_attr(rydshift, rydshift::host(value = "start"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "start"))]
     Start,
-    #[cfg_attr(rydshift, rydshift::host(value = "center"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "center"))]
     Center,
-    #[cfg_attr(rydshift, rydshift::host(value = "end"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "end"))]
     End,
-    #[cfg_attr(rydshift, rydshift::host(value = "left"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "left"))]
     Left,
-    #[cfg_attr(rydshift, rydshift::host(value = "right"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "right"))]
     Right,
 }
 
 /// The enumeration `ScrollSetting`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ScrollSetting {
-    #[cfg_attr(rydshift, rydshift::host(value = ""))]
+    #[cfg_attr(rydshift, rydshift::web(value = ""))]
     Empty,
-    #[cfg_attr(rydshift, rydshift::host(value = "up"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "up"))]
     Up,
 }

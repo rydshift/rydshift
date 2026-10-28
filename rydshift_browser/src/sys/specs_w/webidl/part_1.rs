@@ -81,11 +81,11 @@ impl DomException {
 }
 
 /// The dictionary `QuotaExceededErrorOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct QuotaExceededErrorOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "quota"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "quota"))]
     pub quota: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "requested"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "requested"))]
     pub requested: Option<f64>,
 }

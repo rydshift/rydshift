@@ -6,28 +6,28 @@
 impl PushSubscription {
     /// `PushSubscription.endpoint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "endpoint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "endpoint"))]
     pub fn endpoint(&self) -> String {
         match self.absent {}
     }
 
     /// `PushSubscription.expirationTime`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "expirationTime"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "expirationTime"))]
     pub fn expiration_time(&self) -> Option<u64> {
         match self.absent {}
     }
 
     /// `PushSubscription.options`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "options"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "options"))]
     pub fn options(&self) -> PushSubscriptionOptions {
         match self.absent {}
     }
 
     /// `PushSubscription.getKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getKey"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getKey"))]
     pub fn get_key(&self, name: PushEncryptionKeyName) -> Option<Vec<u8>> {
         let _ = name;
         match self.absent {}
@@ -35,14 +35,14 @@ impl PushSubscription {
 
     /// `PushSubscription.unsubscribe`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "unsubscribe", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "unsubscribe", throws, promise))]
     pub fn unsubscribe(&self) -> Promised<Result<bool, JsError>> {
         match self.absent {}
     }
 
     /// `PushSubscription.toJSON`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toJSON"))]
     pub fn to_json(&self) -> PushSubscriptionJson {
         match self.absent {}
     }
@@ -50,20 +50,20 @@ impl PushSubscription {
 
 /// `PushMessageData`: [MDN](https://developer.mozilla.org/docs/Web/API/PushMessageData).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PushMessageData"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PushMessageData"))]
 pub struct PushMessageData {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for PushMessageData {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PushMessageData {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -73,14 +73,14 @@ impl PartialEq for PushMessageData {
 impl Eq for PushMessageData {}
 
 impl Handle for PushMessageData {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PushMessageData {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PushMessageData"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PushMessageData"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -89,21 +89,21 @@ impl Interface for PushMessageData {
 impl PushMessageData {
     /// `PushMessageData.arrayBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arrayBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "arrayBuffer", throws))]
     pub fn array_buffer(&self) -> Result<Vec<u8>, JsError> {
         match self.absent {}
     }
 
     /// `PushMessageData.blob`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "blob", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "blob", throws))]
     pub fn blob(&self) -> Result<Blob, JsError> {
         match self.absent {}
     }
 
     /// `PushMessageData.bytes`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.PushMessageData.bytes`).
-    #[cfg_attr(rydshift, rydshift::host(method = "bytes"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bytes"))]
     pub fn bytes(&self, feature: crate::features::PushMessageDataBytes) -> Vec<u8> {
         let _ = feature;
         match self.absent {}
@@ -111,14 +111,14 @@ impl PushMessageData {
 
     /// `PushMessageData.json`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "json", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "json", throws))]
     pub fn json(&self) -> Result<JsValue, JsError> {
         match self.absent {}
     }
 
     /// `PushMessageData.text`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "text"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "text"))]
     pub fn text(&self) -> String {
         match self.absent {}
     }
@@ -126,7 +126,7 @@ impl PushMessageData {
 
 /// `PushEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/PushEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "PushEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "PushEvent"))]
 pub struct PushEvent {
     pub(in crate::sys) parent: ExtendableEvent,
 }
@@ -134,21 +134,21 @@ pub struct PushEvent {
 impl std::ops::Deref for PushEvent {
     type Target = ExtendableEvent;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &ExtendableEvent {
         &self.parent
     }
 }
 
 impl Clone for PushEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for PushEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -158,14 +158,14 @@ impl PartialEq for PushEvent {
 impl Eq for PushEvent {}
 
 impl Handle for PushEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for PushEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "PushEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "PushEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -174,7 +174,7 @@ impl Interface for PushEvent {
 impl PushEvent {
     /// `new PushEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PushEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PushEvent"))]
     pub fn new(scope: &WorkerGlobalScope, type_: &str) -> PushEvent {
         let _ = type_;
         match scope.absent {}
@@ -182,7 +182,7 @@ impl PushEvent {
 
     /// `new PushEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "PushEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "PushEvent"))]
     pub fn new_with_event_init_dict(
         scope: &WorkerGlobalScope,
         type_: &str,
@@ -194,14 +194,14 @@ impl PushEvent {
 
     /// `PushEvent.data`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "data"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "data"))]
     pub fn data(&self) -> Option<PushMessageData> {
         match self.absent {}
     }
 
     /// `PushEvent.notification`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.PushEvent.notification`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "notification"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "notification"))]
     pub fn notification(
         &self,
         feature: crate::features::PushEventNotification,

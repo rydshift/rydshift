@@ -5,20 +5,20 @@
 
 /// `EXT_texture_filter_anisotropic`: [MDN](https://developer.mozilla.org/docs/Web/API/EXT_texture_filter_anisotropic).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "EXT_texture_filter_anisotropic"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "EXT_texture_filter_anisotropic"))]
 pub struct ExtTextureFilterAnisotropic {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ExtTextureFilterAnisotropic {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ExtTextureFilterAnisotropic {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,7 +28,7 @@ impl PartialEq for ExtTextureFilterAnisotropic {
 impl Eq for ExtTextureFilterAnisotropic {}
 
 impl Handle for ExtTextureFilterAnisotropic {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }

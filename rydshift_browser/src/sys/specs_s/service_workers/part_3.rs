@@ -6,21 +6,21 @@
 impl ServiceWorkerGlobalScope {
     /// `ServiceWorkerGlobalScope.clients`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "clients"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "clients"))]
     pub fn clients(&self) -> Clients {
         match self.absent {}
     }
 
     /// `ServiceWorkerGlobalScope.registration`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "registration"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "registration"))]
     pub fn registration(&self) -> ServiceWorkerRegistration {
         match self.absent {}
     }
 
     /// `ServiceWorkerGlobalScope.serviceWorker`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.serviceWorker`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "serviceWorker"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "serviceWorker"))]
     pub fn service_worker(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeServiceWorker,
@@ -31,21 +31,21 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.skipWaiting`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "skipWaiting", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "skipWaiting", throws, promise))]
     pub fn skip_waiting(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `ServiceWorkerGlobalScope.oninstall`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oninstall"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oninstall"))]
     pub fn oninstall(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ServiceWorkerGlobalScope.oninstall`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "oninstall"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oninstall"))]
     pub fn set_oninstall(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -53,14 +53,14 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onactivate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onactivate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onactivate"))]
     pub fn onactivate(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ServiceWorkerGlobalScope.onactivate`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onactivate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onactivate"))]
     pub fn set_onactivate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onfetch`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onfetch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onfetch"))]
     pub fn onfetch(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ServiceWorkerGlobalScope.onfetch`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onfetch"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onfetch"))]
     pub fn set_onfetch(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -85,14 +85,14 @@ impl ServiceWorkerGlobalScope {
 impl ServiceWorkerGlobalScope {
     /// `ServiceWorkerGlobalScope.onmessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessage"))]
     pub fn onmessage(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `ServiceWorkerGlobalScope.onmessage`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessage"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessage"))]
     pub fn set_onmessage(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -100,7 +100,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onmessageerror`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.messageerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmessageerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmessageerror"))]
     pub fn onmessageerror(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnmessageerror,
@@ -111,7 +111,7 @@ impl ServiceWorkerGlobalScope {
 
     /// `ServiceWorkerGlobalScope.onmessageerror`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.ServiceWorkerGlobalScope.messageerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmessageerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmessageerror"))]
     pub fn set_onmessageerror(
         &self,
         feature: crate::features::ServiceWorkerGlobalScopeOnmessageerror,
@@ -124,20 +124,20 @@ impl ServiceWorkerGlobalScope {
 
 /// `Client`: [MDN](https://developer.mozilla.org/docs/Web/API/Client).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Client"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Client"))]
 pub struct Client {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Client {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Client {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -147,14 +147,14 @@ impl PartialEq for Client {
 impl Eq for Client {}
 
 impl Handle for Client {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Client {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Client"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Client"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

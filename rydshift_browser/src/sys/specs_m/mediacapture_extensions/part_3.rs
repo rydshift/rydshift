@@ -6,28 +6,28 @@
 impl HtmlUserMediaElement {
     /// `HTMLUserMediaElement.stream`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.stream`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "stream"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "stream"))]
     pub fn stream(&self) -> Option<MediaStream> {
         match self.absent {}
     }
 
     /// `HTMLUserMediaElement.error`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.error`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "error"))]
     pub fn error(&self) -> Option<DomException> {
         match self.absent {}
     }
 
     /// `HTMLUserMediaElement.setConstraints`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.setConstraints`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setConstraints"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setConstraints"))]
     pub fn set_constraints(&self) {
         match self.absent {}
     }
 
     /// `HTMLUserMediaElement.setConstraints`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.setConstraints`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setConstraints"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setConstraints"))]
     pub fn set_constraints_with_constraints(&self, constraints: &HtmlMediaStreamConstraints) {
         let _ = constraints;
         match self.absent {}
@@ -35,14 +35,14 @@ impl HtmlUserMediaElement {
 
     /// `HTMLUserMediaElement.onstream`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.stream_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstream"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstream"))]
     pub fn onstream(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLUserMediaElement.onstream`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.stream_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstream"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstream"))]
     pub fn set_onstream(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -50,14 +50,14 @@ impl HtmlUserMediaElement {
 
     /// `HTMLUserMediaElement.onerror`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onerror"))]
     pub fn onerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLUserMediaElement.onerror`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.error_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onerror"))]
     pub fn set_onerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -65,14 +65,14 @@ impl HtmlUserMediaElement {
 
     /// `HTMLUserMediaElement.oncancel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.cancel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncancel"))]
     pub fn oncancel(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLUserMediaElement.oncancel`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLUserMediaElement.cancel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncancel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncancel"))]
     pub fn set_oncancel(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -82,7 +82,7 @@ impl HtmlUserMediaElement {
 impl MediaStreamTrack {
     /// `MediaStreamTrack.stats`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.MediaStreamTrack.stats`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "stats"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "stats"))]
     pub fn stats(
         &self,
         feature: crate::features::MediaStreamTrackStats,
@@ -93,7 +93,7 @@ impl MediaStreamTrack {
 
     /// `MediaStreamTrack.onconfigurationchange`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.MediaStreamTrack.configurationchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onconfigurationchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onconfigurationchange"))]
     pub fn onconfigurationchange(
         &self,
         feature: crate::features::MediaStreamTrackOnconfigurationchange,
@@ -104,7 +104,7 @@ impl MediaStreamTrack {
 
     /// `MediaStreamTrack.onconfigurationchange`, written.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.MediaStreamTrack.configurationchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onconfigurationchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onconfigurationchange"))]
     pub fn set_onconfigurationchange(
         &self,
         feature: crate::features::MediaStreamTrackOnconfigurationchange,
@@ -116,71 +116,71 @@ impl MediaStreamTrack {
 }
 
 /// The dictionary `HTMLMediaStreamConstraints`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct HtmlMediaStreamConstraints {
-    #[cfg_attr(rydshift, rydshift::host(member = "video"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "video"))]
     pub video: Option<MediaTrackConstraintSet>,
-    #[cfg_attr(rydshift, rydshift::host(member = "audio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "audio"))]
     pub audio: Option<MediaTrackConstraintSet>,
 }
 
 /// The dictionary `Segment`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct Segment {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: SegmentType,
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: i32,
-    #[cfg_attr(rydshift, rydshift::host(member = "partOf"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "partOf"))]
     pub part_of: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "probability"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "probability"))]
     pub probability: f32,
-    #[cfg_attr(rydshift, rydshift::host(member = "centerPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "centerPoint"))]
     pub center_point: Option<Point2D>,
-    #[cfg_attr(rydshift, rydshift::host(member = "boundingBox"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "boundingBox"))]
     pub bounding_box: Option<DomRectInit>,
 }
 
 /// The dictionary `BackgroundBlur`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct BackgroundBlur {
-    #[cfg_attr(rydshift, rydshift::host(member = "enabled"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "enabled"))]
     pub enabled: bool,
 }
 
 /// The dictionary `MediaEffectInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct MediaEffectInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "enabled"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "enabled"))]
     pub enabled: bool,
 }
 
 /// The enumeration `SegmentType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum SegmentType {
-    #[cfg_attr(rydshift, rydshift::host(value = "human-face"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "human-face"))]
     HumanFace,
-    #[cfg_attr(rydshift, rydshift::host(value = "left-eye"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "left-eye"))]
     LeftEye,
-    #[cfg_attr(rydshift, rydshift::host(value = "right-eye"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "right-eye"))]
     RightEye,
-    #[cfg_attr(rydshift, rydshift::host(value = "eye"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "eye"))]
     Eye,
-    #[cfg_attr(rydshift, rydshift::host(value = "mouth"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "mouth"))]
     Mouth,
 }
 
 /// The enumeration `GetUserMediaSemantics`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GetUserMediaSemantics {
-    #[cfg_attr(rydshift, rydshift::host(value = "browser-chooses"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "browser-chooses"))]
     BrowserChooses,
-    #[cfg_attr(rydshift, rydshift::host(value = "user-chooses"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "user-chooses"))]
     UserChooses,
 }

@@ -4,7 +4,7 @@
 // again; never edit it.
 
 /// The arguments of `KeyboardEvent::init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_key_arg_and_location_arg_and_ctrl_key_and_alt_key_and_shift_key`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct KeyboardEventInitKeyboardEventCtrlKeyAltKeyShiftKeyArguments<'a> {
     pub type_arg: &'a str,
     pub bubbles_arg: bool,
@@ -18,7 +18,7 @@ pub struct KeyboardEventInitKeyboardEventCtrlKeyAltKeyShiftKeyArguments<'a> {
 }
 
 /// The arguments of `KeyboardEvent::init_keyboard_event_with_bubbles_arg_and_cancelable_arg_and_view_arg_and_key_arg_and_location_arg_and_ctrl_key_and_alt_key_and_shift_key_and_meta_key`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct KeyboardEventInitKeyboardEventCtrlKeyAltKeyShiftKeyMetaKeyArguments<'a> {
     pub type_arg: &'a str,
     pub bubbles_arg: bool,
@@ -35,7 +35,7 @@ pub struct KeyboardEventInitKeyboardEventCtrlKeyAltKeyShiftKeyMetaKeyArguments<'
 impl KeyboardEvent {
     /// `new KeyboardEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "KeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "KeyboardEvent", throws))]
     pub fn new(scope: &Window, type_: &str) -> Result<KeyboardEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -43,7 +43,7 @@ impl KeyboardEvent {
 
     /// `new KeyboardEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "KeyboardEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "KeyboardEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Window,
         type_: &str,
@@ -55,14 +55,14 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.key`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "key"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "key"))]
     pub fn key(&self) -> String {
         match self.absent {}
     }
 
     /// `KeyboardEvent.code`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.code`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "code"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "code"))]
     pub fn code(&self, feature: crate::features::KeyboardEventCode) -> String {
         let _ = feature;
         match self.absent {}
@@ -70,42 +70,42 @@ impl KeyboardEvent {
 
     /// `KeyboardEvent.location`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "location"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "location"))]
     pub fn location(&self) -> u32 {
         match self.absent {}
     }
 
     /// `KeyboardEvent.ctrlKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ctrlKey"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ctrlKey"))]
     pub fn ctrl_key(&self) -> bool {
         match self.absent {}
     }
 
     /// `KeyboardEvent.shiftKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shiftKey"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shiftKey"))]
     pub fn shift_key(&self) -> bool {
         match self.absent {}
     }
 
     /// `KeyboardEvent.altKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "altKey"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "altKey"))]
     pub fn alt_key(&self) -> bool {
         match self.absent {}
     }
 
     /// `KeyboardEvent.metaKey`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "metaKey"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "metaKey"))]
     pub fn meta_key(&self) -> bool {
         match self.absent {}
     }
 
     /// `KeyboardEvent.repeat`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.KeyboardEvent.repeat`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "repeat"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "repeat"))]
     pub fn repeat(&self, feature: crate::features::KeyboardEventRepeat) -> bool {
         let _ = feature;
         match self.absent {}

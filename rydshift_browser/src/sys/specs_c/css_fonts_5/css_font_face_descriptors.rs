@@ -5,7 +5,7 @@
 
 /// `CSSFontFaceDescriptors`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSFontFaceDescriptors).
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSFontFaceDescriptors"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSFontFaceDescriptors"))]
 pub struct CssFontFaceDescriptors {
     pub(in crate::sys) parent: CssStyleDeclaration,
 }
@@ -13,21 +13,21 @@ pub struct CssFontFaceDescriptors {
 impl std::ops::Deref for CssFontFaceDescriptors {
     type Target = CssStyleDeclaration;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssStyleDeclaration {
         &self.parent
     }
 }
 
 impl Clone for CssFontFaceDescriptors {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssFontFaceDescriptors {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssFontFaceDescriptors {
 impl Eq for CssFontFaceDescriptors {}
 
 impl Handle for CssFontFaceDescriptors {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssFontFaceDescriptors {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSFontFaceDescriptors"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSFontFaceDescriptors"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for CssFontFaceDescriptors {
 impl CssFontFaceDescriptors {
     /// `CSSFontFaceDescriptors.src`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.src`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "src"))]
     pub fn src(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.src`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.src`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "src"))]
     pub fn set_src(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontFamily`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontFamily`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontFamily"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontFamily"))]
     pub fn font_family(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.fontFamily`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontFamily`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontFamily"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontFamily"))]
     pub fn set_font_family(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontStyle`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontStyle`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontStyle"))]
     pub fn font_style(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.fontStyle`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontStyle`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontStyle"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontStyle"))]
     pub fn set_font_style(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontWeight`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontWeight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontWeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontWeight"))]
     pub fn font_weight(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.fontWeight`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontWeight`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontWeight"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontWeight"))]
     pub fn set_font_weight(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl CssFontFaceDescriptors {
 
     /// `CSSFontFaceDescriptors.fontStretch`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontStretch`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontStretch"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontStretch"))]
     pub fn font_stretch(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSFontFaceDescriptors.fontStretch`, written.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.CSSFontFaceDescriptors.fontStretch`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "fontStretch"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "fontStretch"))]
     pub fn set_font_stretch(&self, value: &str) {
         let _ = value;
         match self.absent {}

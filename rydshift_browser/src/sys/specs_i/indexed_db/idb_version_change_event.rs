@@ -5,7 +5,7 @@
 
 /// `IDBVersionChangeEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/IDBVersionChangeEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "IDBVersionChangeEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IDBVersionChangeEvent"))]
 pub struct IdbVersionChangeEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct IdbVersionChangeEvent {
 impl std::ops::Deref for IdbVersionChangeEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for IdbVersionChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdbVersionChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for IdbVersionChangeEvent {
 impl Eq for IdbVersionChangeEvent {}
 
 impl Handle for IdbVersionChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdbVersionChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBVersionChangeEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBVersionChangeEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,10 +53,7 @@ impl Interface for IdbVersionChangeEvent {
 impl IdbVersionChangeEvent {
     /// `new IDBVersionChangeEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(constructor = "IDBVersionChangeEvent", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IDBVersionChangeEvent", throws))]
     pub fn new(scope: &Global, type_: &str) -> Result<IdbVersionChangeEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -64,10 +61,7 @@ impl IdbVersionChangeEvent {
 
     /// `new IDBVersionChangeEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(constructor = "IDBVersionChangeEvent", throws)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "IDBVersionChangeEvent", throws))]
     pub fn new_with_event_init_dict(
         scope: &Global,
         type_: &str,
@@ -79,14 +73,14 @@ impl IdbVersionChangeEvent {
 
     /// `IDBVersionChangeEvent.oldVersion`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "oldVersion"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oldVersion"))]
     pub fn old_version(&self) -> u64 {
         match self.absent {}
     }
 
     /// `IDBVersionChangeEvent.newVersion`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "newVersion"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "newVersion"))]
     pub fn new_version(&self) -> Option<u64> {
         match self.absent {}
     }
@@ -94,20 +88,20 @@ impl IdbVersionChangeEvent {
 
 /// `IDBFactory`: [MDN](https://developer.mozilla.org/docs/Web/API/IDBFactory).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "IDBFactory"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "IDBFactory"))]
 pub struct IdbFactory {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for IdbFactory {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for IdbFactory {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -117,14 +111,14 @@ impl PartialEq for IdbFactory {
 impl Eq for IdbFactory {}
 
 impl Handle for IdbFactory {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for IdbFactory {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "IDBFactory"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "IDBFactory"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -133,7 +127,7 @@ impl Interface for IdbFactory {
 impl IdbFactory {
     /// `IDBFactory.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open(&self, name: &str) -> Result<IdbOpenDbRequest, IdbFactoryOpenError> {
         let _ = name;
         match self.absent {}
@@ -141,7 +135,7 @@ impl IdbFactory {
 
     /// `IDBFactory.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open_with_version(
         &self,
         name: &str,
@@ -153,7 +147,7 @@ impl IdbFactory {
 
     /// `IDBFactory.deleteDatabase`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "deleteDatabase", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "deleteDatabase", throws))]
     pub fn delete_database(&self, name: &str) -> Result<IdbOpenDbRequest, SecurityError> {
         let _ = name;
         match self.absent {}
@@ -161,7 +155,7 @@ impl IdbFactory {
 
     /// `IDBFactory.databases`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.IDBFactory.databases`).
-    #[cfg_attr(rydshift, rydshift::host(method = "databases", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "databases", throws, promise))]
     pub fn databases(
         &self,
         feature: crate::features::IdbFactoryDatabases,
@@ -172,7 +166,7 @@ impl IdbFactory {
 
     /// `IDBFactory.cmp`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "cmp", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cmp", throws))]
     pub fn cmp(&self, first: &JsValue, second: &JsValue) -> Result<i16, DataError> {
         let _ = (first, second);
         match self.absent {}

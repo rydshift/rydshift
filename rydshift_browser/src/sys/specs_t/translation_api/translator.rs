@@ -5,20 +5,20 @@
 
 /// `Translator`: [MDN](https://developer.mozilla.org/docs/Web/API/Translator).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Translator"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Translator"))]
 pub struct Translator {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Translator {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Translator {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for Translator {
 impl Eq for Translator {}
 
 impl Handle for Translator {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Translator {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Translator"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Translator"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -46,7 +46,7 @@ impl Translator {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.create_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Translator.create", throws, promise)
+        rydshift::web(static_method = "Translator.create", throws, promise)
     )]
     pub fn create(
         scope: &Window,
@@ -61,7 +61,7 @@ impl Translator {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.availability_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "Translator.availability", throws, promise)
+        rydshift::web(static_method = "Translator.availability", throws, promise)
     )]
     pub fn availability(
         scope: &Window,
@@ -74,7 +74,7 @@ impl Translator {
 
     /// `Translator.translate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.translate`).
-    #[cfg_attr(rydshift, rydshift::host(method = "translate", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "translate", throws, promise))]
     pub fn translate(&self, input: &str) -> Promised<Result<String, JsError>> {
         let _ = input;
         match self.absent {}
@@ -82,7 +82,7 @@ impl Translator {
 
     /// `Translator.translate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.translate`).
-    #[cfg_attr(rydshift, rydshift::host(method = "translate", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "translate", throws, promise))]
     pub fn translate_with_options(
         &self,
         input: &str,
@@ -94,7 +94,7 @@ impl Translator {
 
     /// `Translator.translateStreaming`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.translateStreaming`).
-    #[cfg_attr(rydshift, rydshift::host(method = "translateStreaming", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "translateStreaming", throws))]
     pub fn translate_streaming(&self, input: &str) -> Result<ReadableStream, JsError> {
         let _ = input;
         match self.absent {}
@@ -102,7 +102,7 @@ impl Translator {
 
     /// `Translator.translateStreaming`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.translateStreaming`).
-    #[cfg_attr(rydshift, rydshift::host(method = "translateStreaming", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "translateStreaming", throws))]
     pub fn translate_streaming_with_options(
         &self,
         input: &str,
@@ -114,24 +114,21 @@ impl Translator {
 
     /// `Translator.sourceLanguage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.sourceLanguage`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sourceLanguage"))]
     pub fn source_language(&self) -> String {
         match self.absent {}
     }
 
     /// `Translator.targetLanguage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.targetLanguage`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "targetLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "targetLanguage"))]
     pub fn target_language(&self) -> String {
         match self.absent {}
     }
 
     /// `Translator.measureInputUsage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.measureInputUsage`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "measureInputUsage", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "measureInputUsage", throws, promise))]
     pub fn measure_input_usage(&self, input: &str) -> Promised<Result<f64, JsError>> {
         let _ = input;
         match self.absent {}
@@ -139,10 +136,7 @@ impl Translator {
 
     /// `Translator.measureInputUsage`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.measureInputUsage`).
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(method = "measureInputUsage", throws, promise)
-    )]
+    #[cfg_attr(rydshift, rydshift::web(method = "measureInputUsage", throws, promise))]
     pub fn measure_input_usage_with_options(
         &self,
         input: &str,
@@ -156,7 +150,7 @@ impl Translator {
 impl Translator {
     /// `Translator.inputQuota`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Translator.inputQuota`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inputQuota"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inputQuota"))]
     pub fn input_quota(&self) -> f64 {
         match self.absent {}
     }
@@ -164,20 +158,20 @@ impl Translator {
 
 /// `LanguageDetector`: [MDN](https://developer.mozilla.org/docs/Web/API/LanguageDetector).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.LanguageDetector`).
-#[cfg_attr(rydshift, rydshift::host(interface = "LanguageDetector"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "LanguageDetector"))]
 pub struct LanguageDetector {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for LanguageDetector {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for LanguageDetector {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -187,14 +181,14 @@ impl PartialEq for LanguageDetector {
 impl Eq for LanguageDetector {}
 
 impl Handle for LanguageDetector {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for LanguageDetector {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "LanguageDetector"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "LanguageDetector"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

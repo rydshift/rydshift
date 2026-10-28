@@ -6,21 +6,21 @@
 impl DataTransfer {
     /// `new DataTransfer(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "DataTransfer"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "DataTransfer"))]
     pub fn new(scope: &Window) -> DataTransfer {
         match scope.absent {}
     }
 
     /// `DataTransfer.dropEffect`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dropEffect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dropEffect"))]
     pub fn drop_effect(&self) -> String {
         match self.absent {}
     }
 
     /// `DataTransfer.dropEffect`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "dropEffect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "dropEffect"))]
     pub fn set_drop_effect(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -28,14 +28,14 @@ impl DataTransfer {
 
     /// `DataTransfer.effectAllowed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "effectAllowed"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "effectAllowed"))]
     pub fn effect_allowed(&self) -> String {
         match self.absent {}
     }
 
     /// `DataTransfer.effectAllowed`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "effectAllowed"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "effectAllowed"))]
     pub fn set_effect_allowed(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -43,14 +43,14 @@ impl DataTransfer {
 
     /// `DataTransfer.items`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "items"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "items"))]
     pub fn items(&self) -> DataTransferItemList {
         match self.absent {}
     }
 
     /// `DataTransfer.setDragImage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setDragImage"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setDragImage"))]
     pub fn set_drag_image(&self, image: &Element, x: i32, y: i32) {
         let _ = (image, x, y);
         match self.absent {}
@@ -58,14 +58,14 @@ impl DataTransfer {
 
     /// `DataTransfer.types`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "types"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "types"))]
     pub fn types(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `DataTransfer.getData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getData"))]
     pub fn get_data(&self, format: &str) -> String {
         let _ = format;
         match self.absent {}
@@ -73,7 +73,7 @@ impl DataTransfer {
 
     /// `DataTransfer.setData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setData"))]
     pub fn set_data(&self, format: &str, data: &str) {
         let _ = (format, data);
         match self.absent {}
@@ -83,14 +83,14 @@ impl DataTransfer {
 impl DataTransfer {
     /// `DataTransfer.clearData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearData"))]
     pub fn clear_data(&self) {
         match self.absent {}
     }
 
     /// `DataTransfer.clearData`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clearData"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clearData"))]
     pub fn clear_data_with_format(&self, format: &str) {
         let _ = format;
         match self.absent {}
@@ -98,7 +98,7 @@ impl DataTransfer {
 
     /// `DataTransfer.files`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "files"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "files"))]
     pub fn files(&self) -> FileList {
         match self.absent {}
     }
@@ -106,20 +106,20 @@ impl DataTransfer {
 
 /// `DataTransferItemList`: [MDN](https://developer.mozilla.org/docs/Web/API/DataTransferItemList).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "DataTransferItemList"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DataTransferItemList"))]
 pub struct DataTransferItemList {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DataTransferItemList {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DataTransferItemList {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -129,14 +129,14 @@ impl PartialEq for DataTransferItemList {
 impl Eq for DataTransferItemList {}
 
 impl Handle for DataTransferItemList {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DataTransferItemList {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DataTransferItemList"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DataTransferItemList"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -145,14 +145,14 @@ impl Interface for DataTransferItemList {
 impl DataTransferItemList {
     /// `DataTransferItemList.length`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "length"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "length"))]
     pub fn length(&self) -> u32 {
         match self.absent {}
     }
 
     /// `DataTransferItemList.add`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add", throws))]
     pub fn add_with_str_and_str(
         &self,
         data: &str,
@@ -164,7 +164,7 @@ impl DataTransferItemList {
 
     /// `DataTransferItemList.add`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add", throws))]
     pub fn add_with_file(
         &self,
         data: &File,
@@ -175,7 +175,7 @@ impl DataTransferItemList {
 
     /// `DataTransferItemList.remove`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "remove", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "remove", throws))]
     pub fn remove(&self, index: u32) -> Result<(), InvalidStateError> {
         let _ = index;
         match self.absent {}
@@ -183,7 +183,7 @@ impl DataTransferItemList {
 
     /// `DataTransferItemList.clear`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "clear", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "clear", throws))]
     pub fn clear(&self) -> Result<(), JsError> {
         match self.absent {}
     }

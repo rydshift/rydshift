@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.ink`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.ink`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ink"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ink"))]
     pub fn ink(&self, feature: crate::features::NavigatorInk) -> Ink {
         let _ = feature;
         match self.absent {}
@@ -15,20 +15,20 @@ impl Navigator {
 
 /// `Ink`: [MDN](https://developer.mozilla.org/docs/Web/API/Ink).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Ink`).
-#[cfg_attr(rydshift, rydshift::host(interface = "Ink"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Ink"))]
 pub struct Ink {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Ink {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Ink {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -38,14 +38,14 @@ impl PartialEq for Ink {
 impl Eq for Ink {}
 
 impl Handle for Ink {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Ink {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Ink"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Ink"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -54,14 +54,14 @@ impl Interface for Ink {
 impl Ink {
     /// `Ink.requestPresenter`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Ink.requestPresenter`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestPresenter", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestPresenter", throws, promise))]
     pub fn request_presenter(&self) -> Promised<Result<DelegatedInkTrailPresenter, JsError>> {
         match self.absent {}
     }
 
     /// `Ink.requestPresenter`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Ink.requestPresenter`).
-    #[cfg_attr(rydshift, rydshift::host(method = "requestPresenter", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "requestPresenter", throws, promise))]
     pub fn request_presenter_with_param(
         &self,
         param: &InkPresenterParam,
@@ -73,20 +73,20 @@ impl Ink {
 
 /// `DelegatedInkTrailPresenter`: [MDN](https://developer.mozilla.org/docs/Web/API/DelegatedInkTrailPresenter).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.DelegatedInkTrailPresenter`).
-#[cfg_attr(rydshift, rydshift::host(interface = "DelegatedInkTrailPresenter"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "DelegatedInkTrailPresenter"))]
 pub struct DelegatedInkTrailPresenter {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for DelegatedInkTrailPresenter {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for DelegatedInkTrailPresenter {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -96,14 +96,14 @@ impl PartialEq for DelegatedInkTrailPresenter {
 impl Eq for DelegatedInkTrailPresenter {}
 
 impl Handle for DelegatedInkTrailPresenter {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for DelegatedInkTrailPresenter {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DelegatedInkTrailPresenter"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DelegatedInkTrailPresenter"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -112,14 +112,14 @@ impl Interface for DelegatedInkTrailPresenter {
 impl DelegatedInkTrailPresenter {
     /// `DelegatedInkTrailPresenter.presentationArea`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.DelegatedInkTrailPresenter.presentationArea`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "presentationArea"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "presentationArea"))]
     pub fn presentation_area(&self) -> Option<Element> {
         match self.absent {}
     }
 
     /// `DelegatedInkTrailPresenter.updateInkTrailStartPoint`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.DelegatedInkTrailPresenter.updateInkTrailStartPoint`).
-    #[cfg_attr(rydshift, rydshift::host(method = "updateInkTrailStartPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "updateInkTrailStartPoint"))]
     pub fn update_ink_trail_start_point(&self, event: &PointerEvent, style: &InkTrailStyle) {
         let _ = (event, style);
         match self.absent {}
@@ -127,19 +127,19 @@ impl DelegatedInkTrailPresenter {
 }
 
 /// The dictionary `InkPresenterParam`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct InkPresenterParam {
-    #[cfg_attr(rydshift, rydshift::host(member = "presentationArea"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "presentationArea"))]
     pub presentation_area: Option<Option<Element>>,
 }
 
 /// The dictionary `InkTrailStyle`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct InkTrailStyle {
-    #[cfg_attr(rydshift, rydshift::host(member = "color"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "color"))]
     pub color: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "diameter"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "diameter"))]
     pub diameter: f64,
 }

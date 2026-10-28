@@ -6,14 +6,14 @@
 impl TransformStream {
     /// `new TransformStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TransformStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TransformStream", throws))]
     pub fn new(scope: &Global) -> Result<TransformStream, JsError> {
         match scope.absent {}
     }
 
     /// `new TransformStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TransformStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TransformStream", throws))]
     pub fn new_with_transformer(
         scope: &Global,
         transformer: &JsValue,
@@ -24,7 +24,7 @@ impl TransformStream {
 
     /// `new TransformStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TransformStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TransformStream", throws))]
     pub fn new_with_transformer_and_writable_strategy(
         scope: &Global,
         transformer: &JsValue,
@@ -36,7 +36,7 @@ impl TransformStream {
 
     /// `new TransformStream(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TransformStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TransformStream", throws))]
     pub fn new_with_transformer_and_writable_strategy_and_readable_strategy(
         scope: &Global,
         transformer: &JsValue,
@@ -49,14 +49,14 @@ impl TransformStream {
 
     /// `TransformStream.readable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "readable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "readable"))]
     pub fn readable(&self) -> ReadableStream {
         match self.absent {}
     }
 
     /// `TransformStream.writable`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "writable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "writable"))]
     pub fn writable(&self) -> WritableStream {
         match self.absent {}
     }
@@ -66,21 +66,21 @@ impl TransformStream {
 /// Baseline widely available.
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "TransformStreamDefaultController")
+    rydshift::web(interface = "TransformStreamDefaultController")
 )]
 pub struct TransformStreamDefaultController {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for TransformStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TransformStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -90,7 +90,7 @@ impl PartialEq for TransformStreamDefaultController {
 impl Eq for TransformStreamDefaultController {}
 
 impl Handle for TransformStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -99,7 +99,7 @@ impl Handle for TransformStreamDefaultController {
 impl Interface for TransformStreamDefaultController {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "TransformStreamDefaultController")
+        rydshift::web(instance_of = "TransformStreamDefaultController")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -109,21 +109,21 @@ impl Interface for TransformStreamDefaultController {
 impl TransformStreamDefaultController {
     /// `TransformStreamDefaultController.desiredSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "desiredSize"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "desiredSize"))]
     pub fn desired_size(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `TransformStreamDefaultController.enqueue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "enqueue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "enqueue", throws))]
     pub fn enqueue(&self) -> Result<(), TransformStreamDefaultControllerEnqueueError> {
         match self.absent {}
     }
 
     /// `TransformStreamDefaultController.enqueue`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "enqueue", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "enqueue", throws))]
     pub fn enqueue_with_chunk(
         &self,
         chunk: &JsValue,
@@ -134,14 +134,14 @@ impl TransformStreamDefaultController {
 
     /// `TransformStreamDefaultController.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "error"))]
     pub fn error(&self) {
         match self.absent {}
     }
 
     /// `TransformStreamDefaultController.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "error"))]
     pub fn error_with_reason(&self, reason: &JsValue) {
         let _ = reason;
         match self.absent {}
@@ -149,7 +149,7 @@ impl TransformStreamDefaultController {
 
     /// `TransformStreamDefaultController.terminate`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "terminate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "terminate"))]
     pub fn terminate(&self) {
         match self.absent {}
     }
@@ -157,20 +157,20 @@ impl TransformStreamDefaultController {
 
 /// `ByteLengthQueuingStrategy`: [MDN](https://developer.mozilla.org/docs/Web/API/ByteLengthQueuingStrategy).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "ByteLengthQueuingStrategy"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "ByteLengthQueuingStrategy"))]
 pub struct ByteLengthQueuingStrategy {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for ByteLengthQueuingStrategy {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ByteLengthQueuingStrategy {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -180,14 +180,14 @@ impl PartialEq for ByteLengthQueuingStrategy {
 impl Eq for ByteLengthQueuingStrategy {}
 
 impl Handle for ByteLengthQueuingStrategy {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for ByteLengthQueuingStrategy {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "ByteLengthQueuingStrategy"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "ByteLengthQueuingStrategy"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -196,7 +196,7 @@ impl Interface for ByteLengthQueuingStrategy {
 impl ByteLengthQueuingStrategy {
     /// `new ByteLengthQueuingStrategy(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "ByteLengthQueuingStrategy"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "ByteLengthQueuingStrategy"))]
     pub fn new(scope: &Global, init: &QueuingStrategyInit) -> ByteLengthQueuingStrategy {
         let _ = init;
         match scope.absent {}
@@ -204,14 +204,14 @@ impl ByteLengthQueuingStrategy {
 
     /// `ByteLengthQueuingStrategy.highWaterMark`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "highWaterMark"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "highWaterMark"))]
     pub fn high_water_mark(&self) -> f64 {
         match self.absent {}
     }
 
     /// `ByteLengthQueuingStrategy.size`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> JsFunction {
         match self.absent {}
     }

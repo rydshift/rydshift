@@ -6,7 +6,7 @@
 impl GpuComputePassEncoder {
     /// `GPUComputePassEncoder.setPipeline`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.setPipeline`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setPipeline"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPipeline"))]
     pub fn set_pipeline(&self, pipeline: &GpuComputePipeline) {
         let _ = pipeline;
         match self.absent {}
@@ -14,7 +14,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.dispatchWorkgroups`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.dispatchWorkgroups`).
-    #[cfg_attr(rydshift, rydshift::host(method = "dispatchWorkgroups"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "dispatchWorkgroups"))]
     pub fn dispatch_workgroups(&self, workgroup_count_x: u32) {
         let _ = workgroup_count_x;
         match self.absent {}
@@ -22,7 +22,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.dispatchWorkgroups`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.dispatchWorkgroups`).
-    #[cfg_attr(rydshift, rydshift::host(method = "dispatchWorkgroups"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "dispatchWorkgroups"))]
     pub fn dispatch_workgroups_with_workgroup_count_y(
         &self,
         workgroup_count_x: u32,
@@ -34,7 +34,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.dispatchWorkgroups`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.dispatchWorkgroups`).
-    #[cfg_attr(rydshift, rydshift::host(method = "dispatchWorkgroups"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "dispatchWorkgroups"))]
     pub fn dispatch_workgroups_with_workgroup_count_y_and_workgroup_count_z(
         &self,
         workgroup_count_x: u32,
@@ -47,7 +47,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.dispatchWorkgroupsIndirect`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.dispatchWorkgroupsIndirect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "dispatchWorkgroupsIndirect"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "dispatchWorkgroupsIndirect"))]
     pub fn dispatch_workgroups_indirect(&self, indirect_buffer: &GpuBuffer, indirect_offset: u64) {
         let _ = (indirect_buffer, indirect_offset);
         match self.absent {}
@@ -55,21 +55,21 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.end`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.end`).
-    #[cfg_attr(rydshift, rydshift::host(method = "end"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "end"))]
     pub fn end(&self) {
         match self.absent {}
     }
 
     /// `GPUComputePassEncoder.label`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.label`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "label"))]
     pub fn label(&self) -> String {
         match self.absent {}
     }
 
     /// `GPUComputePassEncoder.label`, written.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.label`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "label"))]
     pub fn set_label(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -77,7 +77,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.pushDebugGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.pushDebugGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "pushDebugGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "pushDebugGroup"))]
     pub fn push_debug_group(&self, group_label: &str) {
         let _ = group_label;
         match self.absent {}
@@ -85,7 +85,7 @@ impl GpuComputePassEncoder {
 
     /// `GPUComputePassEncoder.popDebugGroup`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUComputePassEncoder.popDebugGroup`).
-    #[cfg_attr(rydshift, rydshift::host(method = "popDebugGroup"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "popDebugGroup"))]
     pub fn pop_debug_group(&self) {
         match self.absent {}
     }

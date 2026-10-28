@@ -6,7 +6,7 @@
 impl CacheStorage {
     /// `CacheStorage.match`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "match", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "match", throws, promise))]
     pub fn match_(&self, request: RequestInfo) -> Promised<Result<Option<Response>, JsError>> {
         let _ = request;
         match self.absent {}
@@ -14,7 +14,7 @@ impl CacheStorage {
 
     /// `CacheStorage.match`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "match", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "match", throws, promise))]
     pub fn match_with_options(
         &self,
         request: RequestInfo,
@@ -26,7 +26,7 @@ impl CacheStorage {
 
     /// `CacheStorage.has`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "has", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has", promise))]
     pub fn has(&self, cache_name: &str) -> Promised<bool> {
         let _ = cache_name;
         match self.absent {}
@@ -34,7 +34,7 @@ impl CacheStorage {
 
     /// `CacheStorage.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws, promise))]
     pub fn open(&self, cache_name: &str) -> Promised<Result<Cache, QuotaExceededErrorException>> {
         let _ = cache_name;
         match self.absent {}
@@ -42,7 +42,7 @@ impl CacheStorage {
 
     /// `CacheStorage.delete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "delete", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "delete", throws, promise))]
     pub fn delete(&self, cache_name: &str) -> Promised<Result<bool, JsError>> {
         let _ = cache_name;
         match self.absent {}
@@ -50,7 +50,7 @@ impl CacheStorage {
 
     /// `CacheStorage.keys`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "keys", promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys", promise))]
     pub fn keys(&self) -> Promised<Vec<String>> {
         match self.absent {}
     }
@@ -59,132 +59,132 @@ impl CacheStorage {
 impl Global {
     /// `Global.caches`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "caches", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "caches", throws))]
     pub fn caches(&self) -> Result<CacheStorage, JsError> {
         match self.absent {}
     }
 }
 
 /// The dictionary `CacheQueryOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct CacheQueryOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "ignoreSearch"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ignoreSearch"))]
     pub ignore_search: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ignoreMethod"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ignoreMethod"))]
     pub ignore_method: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ignoreVary"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ignoreVary"))]
     pub ignore_vary: Option<bool>,
 }
 
 /// The enumeration `ServiceWorkerState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ServiceWorkerState {
-    #[cfg_attr(rydshift, rydshift::host(value = "parsed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "parsed"))]
     Parsed,
-    #[cfg_attr(rydshift, rydshift::host(value = "installing"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "installing"))]
     Installing,
-    #[cfg_attr(rydshift, rydshift::host(value = "installed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "installed"))]
     Installed,
-    #[cfg_attr(rydshift, rydshift::host(value = "activating"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "activating"))]
     Activating,
-    #[cfg_attr(rydshift, rydshift::host(value = "activated"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "activated"))]
     Activated,
-    #[cfg_attr(rydshift, rydshift::host(value = "redundant"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "redundant"))]
     Redundant,
 }
 
 /// The enumeration `ServiceWorkerUpdateViaCache`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ServiceWorkerUpdateViaCache {
-    #[cfg_attr(rydshift, rydshift::host(value = "imports"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "imports"))]
     Imports,
-    #[cfg_attr(rydshift, rydshift::host(value = "all"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "all"))]
     All,
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
 }
 
 /// The dictionary `RegistrationOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RegistrationOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "scope"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "scope"))]
     pub scope: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<WorkerType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "updateViaCache"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "updateViaCache"))]
     pub update_via_cache: Option<ServiceWorkerUpdateViaCache>,
 }
 
 /// The dictionary `NavigationPreloadState`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct NavigationPreloadState {
-    #[cfg_attr(rydshift, rydshift::host(member = "enabled"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "enabled"))]
     pub enabled: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "headerValue"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "headerValue"))]
     pub header_value: Option<String>,
 }
 
 /// The enumeration `FrameType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum FrameType {
-    #[cfg_attr(rydshift, rydshift::host(value = "auxiliary"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "auxiliary"))]
     Auxiliary,
-    #[cfg_attr(rydshift, rydshift::host(value = "top-level"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "top-level"))]
     TopLevel,
-    #[cfg_attr(rydshift, rydshift::host(value = "nested"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "nested"))]
     Nested,
-    #[cfg_attr(rydshift, rydshift::host(value = "none"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "none"))]
     None,
 }
 
 /// The enumeration `ClientType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ClientType {
-    #[cfg_attr(rydshift, rydshift::host(value = "window"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "window"))]
     Window,
-    #[cfg_attr(rydshift, rydshift::host(value = "worker"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "worker"))]
     Worker,
-    #[cfg_attr(rydshift, rydshift::host(value = "sharedworker"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "sharedworker"))]
     Sharedworker,
-    #[cfg_attr(rydshift, rydshift::host(value = "all"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "all"))]
     All,
 }
 
 /// The dictionary `ClientQueryOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ClientQueryOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "includeUncontrolled"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "includeUncontrolled"))]
     pub include_uncontrolled: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<ClientType>,
 }
 
 /// The dictionary `ExtendableEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ExtendableEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
 }
 
 /// The dictionary `RouterRule`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct RouterRule {
-    #[cfg_attr(rydshift, rydshift::host(member = "condition"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "condition"))]
     pub condition: RouterCondition,
-    #[cfg_attr(rydshift, rydshift::host(member = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "source"))]
     pub source: RouterSource,
 }

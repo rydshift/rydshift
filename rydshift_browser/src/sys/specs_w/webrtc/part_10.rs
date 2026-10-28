@@ -6,7 +6,7 @@
 impl RtcIceTransport {
     /// `RTCIceTransport.role`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.RTCIceTransport.role`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "role"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "role"))]
     pub fn role(&self, feature: crate::features::RtcIceTransportRole) -> RtcIceRole {
         let _ = feature;
         match self.absent {}
@@ -14,14 +14,14 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.state`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.state`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "state"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "state"))]
     pub fn state(&self) -> RtcIceTransportState {
         match self.absent {}
     }
 
     /// `RTCIceTransport.gatheringState`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.gatheringState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "gatheringState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "gatheringState"))]
     pub fn gathering_state(
         &self,
         feature: crate::features::RtcIceTransportGatheringState,
@@ -32,7 +32,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.getLocalCandidates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RTCIceTransport.getLocalCandidates`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getLocalCandidates"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getLocalCandidates"))]
     pub fn get_local_candidates(
         &self,
         feature: crate::features::RtcIceTransportGetLocalCandidates,
@@ -43,7 +43,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.getRemoteCandidates`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RTCIceTransport.getRemoteCandidates`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getRemoteCandidates"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getRemoteCandidates"))]
     pub fn get_remote_candidates(
         &self,
         feature: crate::features::RtcIceTransportGetRemoteCandidates,
@@ -54,7 +54,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.getSelectedCandidatePair`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.getSelectedCandidatePair`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getSelectedCandidatePair"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getSelectedCandidatePair"))]
     pub fn get_selected_candidate_pair(
         &self,
         feature: crate::features::RtcIceTransportGetSelectedCandidatePair,
@@ -65,7 +65,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.getLocalParameters`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RTCIceTransport.getLocalParameters`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getLocalParameters"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getLocalParameters"))]
     pub fn get_local_parameters(
         &self,
         feature: crate::features::RtcIceTransportGetLocalParameters,
@@ -76,7 +76,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.getRemoteParameters`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.RTCIceTransport.getRemoteParameters`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getRemoteParameters"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getRemoteParameters"))]
     pub fn get_remote_parameters(
         &self,
         feature: crate::features::RtcIceTransportGetRemoteParameters,
@@ -87,7 +87,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.onstatechange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.statechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onstatechange"))]
     pub fn onstatechange(&self, feature: crate::features::RtcIceTransportOnstatechange) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -95,7 +95,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.onstatechange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.statechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onstatechange"))]
     pub fn set_onstatechange(
         &self,
         feature: crate::features::RtcIceTransportOnstatechange,
@@ -109,7 +109,7 @@ impl RtcIceTransport {
 impl RtcIceTransport {
     /// `RTCIceTransport.ongatheringstatechange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.gatheringstatechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongatheringstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongatheringstatechange"))]
     pub fn ongatheringstatechange(
         &self,
         feature: crate::features::RtcIceTransportOngatheringstatechange,
@@ -120,7 +120,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.ongatheringstatechange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.gatheringstatechange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongatheringstatechange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongatheringstatechange"))]
     pub fn set_ongatheringstatechange(
         &self,
         feature: crate::features::RtcIceTransportOngatheringstatechange,
@@ -132,7 +132,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.onselectedcandidatepairchange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.selectedcandidatepairchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onselectedcandidatepairchange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onselectedcandidatepairchange"))]
     pub fn onselectedcandidatepairchange(
         &self,
         feature: crate::features::RtcIceTransportOnselectedcandidatepairchange,
@@ -143,7 +143,7 @@ impl RtcIceTransport {
 
     /// `RTCIceTransport.onselectedcandidatepairchange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.RTCIceTransport.selectedcandidatepairchange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onselectedcandidatepairchange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onselectedcandidatepairchange"))]
     pub fn set_onselectedcandidatepairchange(
         &self,
         feature: crate::features::RtcIceTransportOnselectedcandidatepairchange,

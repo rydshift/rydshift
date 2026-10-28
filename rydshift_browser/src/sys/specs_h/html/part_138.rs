@@ -6,7 +6,7 @@
 impl Navigation {
     /// `Navigation.reload`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.reload`).
-    #[cfg_attr(rydshift, rydshift::host(method = "reload", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "reload", throws))]
     pub fn reload_with_options(
         &self,
         options: &NavigationReloadOptions,
@@ -17,7 +17,7 @@ impl Navigation {
 
     /// `Navigation.traverseTo`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.traverseTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "traverseTo", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "traverseTo", throws))]
     pub fn traverse_to(&self, key: &str) -> Result<NavigationResult, JsError> {
         let _ = key;
         match self.absent {}
@@ -25,7 +25,7 @@ impl Navigation {
 
     /// `Navigation.traverseTo`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.traverseTo`).
-    #[cfg_attr(rydshift, rydshift::host(method = "traverseTo", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "traverseTo", throws))]
     pub fn traverse_to_with_options(
         &self,
         key: &str,
@@ -37,14 +37,14 @@ impl Navigation {
 
     /// `Navigation.back`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.back`).
-    #[cfg_attr(rydshift, rydshift::host(method = "back", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "back", throws))]
     pub fn back(&self) -> Result<NavigationResult, JsError> {
         match self.absent {}
     }
 
     /// `Navigation.back`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.back`).
-    #[cfg_attr(rydshift, rydshift::host(method = "back", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "back", throws))]
     pub fn back_with_options(
         &self,
         options: &NavigationOptions,
@@ -55,14 +55,14 @@ impl Navigation {
 
     /// `Navigation.forward`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.forward`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forward", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "forward", throws))]
     pub fn forward(&self) -> Result<NavigationResult, JsError> {
         match self.absent {}
     }
 
     /// `Navigation.forward`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.forward`).
-    #[cfg_attr(rydshift, rydshift::host(method = "forward", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "forward", throws))]
     pub fn forward_with_options(
         &self,
         options: &NavigationOptions,
@@ -73,14 +73,14 @@ impl Navigation {
 
     /// `Navigation.onnavigate`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigate_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onnavigate"))]
     pub fn onnavigate(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Navigation.onnavigate`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigate_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onnavigate"))]
     pub fn set_onnavigate(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -88,7 +88,7 @@ impl Navigation {
 
     /// `Navigation.onnavigatesuccess`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigatesuccess_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigatesuccess"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onnavigatesuccess"))]
     pub fn onnavigatesuccess(&self) -> JsValue {
         match self.absent {}
     }
@@ -97,7 +97,7 @@ impl Navigation {
 impl Navigation {
     /// `Navigation.onnavigatesuccess`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigatesuccess_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigatesuccess"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onnavigatesuccess"))]
     pub fn set_onnavigatesuccess(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -105,14 +105,14 @@ impl Navigation {
 
     /// `Navigation.onnavigateerror`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigateerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onnavigateerror"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onnavigateerror"))]
     pub fn onnavigateerror(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Navigation.onnavigateerror`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.navigateerror_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onnavigateerror"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onnavigateerror"))]
     pub fn set_onnavigateerror(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -120,14 +120,14 @@ impl Navigation {
 
     /// `Navigation.oncurrententrychange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.currententrychange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncurrententrychange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncurrententrychange"))]
     pub fn oncurrententrychange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Navigation.oncurrententrychange`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Navigation.currententrychange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncurrententrychange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncurrententrychange"))]
     pub fn set_oncurrententrychange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}

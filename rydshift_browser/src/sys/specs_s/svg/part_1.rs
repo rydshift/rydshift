@@ -6,21 +6,21 @@
 impl SvgGeometryElement {
     /// `SVGGeometryElement.pathLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "pathLength"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "pathLength"))]
     pub fn path_length(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGGeometryElement.isPointInFill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInFill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInFill"))]
     pub fn is_point_in_fill(&self) -> bool {
         match self.absent {}
     }
 
     /// `SVGGeometryElement.isPointInFill`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInFill"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInFill"))]
     pub fn is_point_in_fill_with_point(&self, point: &DomPointInit) -> bool {
         let _ = point;
         match self.absent {}
@@ -28,14 +28,14 @@ impl SvgGeometryElement {
 
     /// `SVGGeometryElement.isPointInStroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInStroke"))]
     pub fn is_point_in_stroke(&self) -> bool {
         match self.absent {}
     }
 
     /// `SVGGeometryElement.isPointInStroke`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isPointInStroke"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isPointInStroke"))]
     pub fn is_point_in_stroke_with_point(&self, point: &DomPointInit) -> bool {
         let _ = point;
         match self.absent {}
@@ -43,7 +43,7 @@ impl SvgGeometryElement {
 
     /// `SVGGeometryElement.getTotalLength`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getTotalLength"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getTotalLength"))]
     pub fn get_total_length(&self) -> f32 {
         match self.absent {}
     }
@@ -51,20 +51,20 @@ impl SvgGeometryElement {
 
 /// `SVGNumber`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGNumber).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGNumber"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGNumber"))]
 pub struct SvgNumber {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgNumber {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgNumber {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -74,14 +74,14 @@ impl PartialEq for SvgNumber {
 impl Eq for SvgNumber {}
 
 impl Handle for SvgNumber {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgNumber {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGNumber"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGNumber"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -90,14 +90,14 @@ impl Interface for SvgNumber {
 impl SvgNumber {
     /// `SVGNumber.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> f32 {
         match self.absent {}
     }
 
     /// `SVGNumber.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value"))]
     pub fn set_value(&self, value: f32) {
         let _ = value;
         match self.absent {}
@@ -106,20 +106,20 @@ impl SvgNumber {
 
 /// `SVGLength`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGLength).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGLength"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGLength"))]
 pub struct SvgLength {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for SvgLength {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgLength {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -129,14 +129,14 @@ impl PartialEq for SvgLength {
 impl Eq for SvgLength {}
 
 impl Handle for SvgLength {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgLength {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGLength"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGLength"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -145,21 +145,21 @@ impl Interface for SvgLength {
 impl SvgLength {
     /// `SVGLength.unitType`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "unitType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "unitType"))]
     pub fn unit_type(&self) -> u16 {
         match self.absent {}
     }
 
     /// `SVGLength.value`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "value", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value", throws))]
     pub fn value(&self) -> Result<f32, JsError> {
         match self.absent {}
     }
 
     /// `SVGLength.value`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "value", throws))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "value", throws))]
     pub fn set_value(&self, value: f32) -> Result<(), JsError> {
         let _ = value;
         match self.absent {}
@@ -167,14 +167,14 @@ impl SvgLength {
 
     /// `SVGLength.valueInSpecifiedUnits`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "valueInSpecifiedUnits"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "valueInSpecifiedUnits"))]
     pub fn value_in_specified_units(&self) -> f32 {
         match self.absent {}
     }
 
     /// `SVGLength.valueInSpecifiedUnits`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "valueInSpecifiedUnits"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "valueInSpecifiedUnits"))]
     pub fn set_value_in_specified_units(&self, value: f32) {
         let _ = value;
         match self.absent {}
@@ -182,14 +182,14 @@ impl SvgLength {
 
     /// `SVGLength.valueAsString`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "valueAsString"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "valueAsString"))]
     pub fn value_as_string(&self) -> String {
         match self.absent {}
     }
 
     /// `SVGLength.valueAsString`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "valueAsString"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "valueAsString"))]
     pub fn set_value_as_string(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -197,7 +197,7 @@ impl SvgLength {
 
     /// `SVGLength.newValueSpecifiedUnits`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "newValueSpecifiedUnits", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "newValueSpecifiedUnits", throws))]
     pub fn new_value_specified_units(
         &self,
         unit_type: u16,
@@ -209,7 +209,7 @@ impl SvgLength {
 
     /// `SVGLength.convertToSpecifiedUnits`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "convertToSpecifiedUnits", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "convertToSpecifiedUnits", throws))]
     pub fn convert_to_specified_units(&self, unit_type: u16) -> Result<(), JsError> {
         let _ = unit_type;
         match self.absent {}

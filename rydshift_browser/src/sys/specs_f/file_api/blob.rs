@@ -5,20 +5,20 @@
 
 /// `Blob`: [MDN](https://developer.mozilla.org/docs/Web/API/Blob).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Blob"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Blob"))]
 pub struct Blob {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Blob {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Blob {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for Blob {
 impl Eq for Blob {}
 
 impl Handle for Blob {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Blob {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,14 +44,14 @@ impl Interface for Blob {
 impl Blob {
     /// `new Blob(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Blob"))]
     pub fn new(scope: &Global) -> Blob {
         match scope.absent {}
     }
 
     /// `new Blob(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Blob"))]
     pub fn new_with_blob_parts(scope: &Global, blob_parts: &[BlobPart]) -> Blob {
         let _ = blob_parts;
         match scope.absent {}
@@ -59,7 +59,7 @@ impl Blob {
 
     /// `new Blob(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "Blob"))]
     pub fn new_with_blob_parts_and_options(
         scope: &Global,
         blob_parts: &[BlobPart],
@@ -71,28 +71,28 @@ impl Blob {
 
     /// `Blob.size`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u64 {
         match self.absent {}
     }
 
     /// `Blob.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `Blob.slice`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "slice"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "slice"))]
     pub fn slice(&self) -> Blob {
         match self.absent {}
     }
 
     /// `Blob.slice`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "slice"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "slice"))]
     pub fn slice_with_start(&self, start: i64) -> Blob {
         let _ = start;
         match self.absent {}
@@ -100,7 +100,7 @@ impl Blob {
 
     /// `Blob.slice`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "slice"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "slice"))]
     pub fn slice_with_start_and_end(&self, start: i64, end: i64) -> Blob {
         let _ = (start, end);
         match self.absent {}
@@ -108,7 +108,7 @@ impl Blob {
 
     /// `Blob.slice`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "slice"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "slice"))]
     pub fn slice_with_start_and_end_and_content_type(
         &self,
         start: i64,
@@ -121,7 +121,7 @@ impl Blob {
 
     /// `Blob.stream`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "stream"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "stream"))]
     pub fn stream(&self) -> ReadableStream {
         match self.absent {}
     }
@@ -130,21 +130,21 @@ impl Blob {
 impl Blob {
     /// `Blob.text`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "text", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "text", throws, promise))]
     pub fn text(&self) -> Promised<Result<String, JsError>> {
         match self.absent {}
     }
 
     /// `Blob.arrayBuffer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "arrayBuffer", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "arrayBuffer", throws, promise))]
     pub fn array_buffer(&self) -> Promised<Result<Vec<u8>, JsError>> {
         match self.absent {}
     }
 
     /// `Blob.textStream`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Blob.textStream`).
-    #[cfg_attr(rydshift, rydshift::host(method = "textStream", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "textStream", throws))]
     pub fn text_stream(
         &self,
         feature: crate::features::BlobTextStream,
@@ -155,7 +155,7 @@ impl Blob {
 
     /// `Blob.bytes`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Blob.bytes`).
-    #[cfg_attr(rydshift, rydshift::host(method = "bytes", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "bytes", throws, promise))]
     pub fn bytes(&self, feature: crate::features::BlobBytes) -> Promised<Result<Vec<u8>, JsError>> {
         let _ = feature;
         match self.absent {}
@@ -164,7 +164,7 @@ impl Blob {
 
 /// `File`: [MDN](https://developer.mozilla.org/docs/Web/API/File).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "File"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "File"))]
 pub struct File {
     pub(in crate::sys) parent: Blob,
 }
@@ -172,21 +172,21 @@ pub struct File {
 impl std::ops::Deref for File {
     type Target = Blob;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Blob {
         &self.parent
     }
 }
 
 impl Clone for File {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for File {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -196,14 +196,14 @@ impl PartialEq for File {
 impl Eq for File {}
 
 impl Handle for File {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for File {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "File"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "File"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

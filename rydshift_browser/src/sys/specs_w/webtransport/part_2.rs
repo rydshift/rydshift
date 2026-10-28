@@ -6,7 +6,7 @@
 impl WebTransport {
     /// `new WebTransport(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.WebTransport`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WebTransport", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WebTransport", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::WebTransport,
@@ -18,7 +18,7 @@ impl WebTransport {
 
     /// `new WebTransport(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.WebTransport`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WebTransport", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WebTransport", throws))]
     pub fn new_with_options(
         scope: &Global,
         feature: crate::features::WebTransport,
@@ -31,7 +31,7 @@ impl WebTransport {
 
     /// `WebTransport.getStats`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.WebTransport.getStats`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getStats", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getStats", throws, promise))]
     pub fn get_stats(
         &self,
         feature: crate::features::WebTransportGetStats,
@@ -44,7 +44,7 @@ impl WebTransport {
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.WebTransport.exportKeyingMaterial`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "exportKeyingMaterial", throws, promise)
+        rydshift::web(method = "exportKeyingMaterial", throws, promise)
     )]
     pub fn export_keying_material(
         &self,
@@ -59,14 +59,14 @@ impl WebTransport {
 
     /// `WebTransport.ready`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.ready`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ready", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ready", throws, promise))]
     pub fn ready(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `WebTransport.reliability`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.reliability`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "reliability"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "reliability"))]
     pub fn reliability(
         &self,
         feature: crate::features::WebTransportReliability,
@@ -77,7 +77,7 @@ impl WebTransport {
 
     /// `WebTransport.congestionControl`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.WebTransport.congestionControl`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "congestionControl"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "congestionControl"))]
     pub fn congestion_control(
         &self,
         feature: crate::features::WebTransportCongestionControl,
@@ -90,7 +90,7 @@ impl WebTransport {
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.WebTransport.anticipatedConcurrentIncomingUnidirectionalStreams`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(getter = "anticipatedConcurrentIncomingUnidirectionalStreams")
+        rydshift::web(getter = "anticipatedConcurrentIncomingUnidirectionalStreams")
     )]
     pub fn anticipated_concurrent_incoming_unidirectional_streams(
         &self,
@@ -104,7 +104,7 @@ impl WebTransport {
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.WebTransport.anticipatedConcurrentIncomingUnidirectionalStreams`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(setter = "anticipatedConcurrentIncomingUnidirectionalStreams")
+        rydshift::web(setter = "anticipatedConcurrentIncomingUnidirectionalStreams")
     )]
     pub fn set_anticipated_concurrent_incoming_unidirectional_streams(
         &self,
@@ -119,7 +119,7 @@ impl WebTransport {
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.WebTransport.anticipatedConcurrentIncomingBidirectionalStreams`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(getter = "anticipatedConcurrentIncomingBidirectionalStreams")
+        rydshift::web(getter = "anticipatedConcurrentIncomingBidirectionalStreams")
     )]
     pub fn anticipated_concurrent_incoming_bidirectional_streams(
         &self,

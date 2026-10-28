@@ -6,7 +6,7 @@
 impl SvgElement {
     /// `SVGElement.onbeforexrselect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforexrselect"))]
     pub fn onbeforexrselect(
         &self,
         feature: crate::features::SvgElementOnbeforexrselect,
@@ -17,7 +17,7 @@ impl SvgElement {
 
     /// `SVGElement.onbeforexrselect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforexrselect"))]
     pub fn set_onbeforexrselect(
         &self,
         feature: crate::features::SvgElementOnbeforexrselect,
@@ -31,7 +31,7 @@ impl SvgElement {
 impl Document {
     /// `Document.onbeforexrselect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforexrselect"))]
     pub fn onbeforexrselect(&self, feature: crate::features::DocumentOnbeforexrselect) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -39,7 +39,7 @@ impl Document {
 
     /// `Document.onbeforexrselect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforexrselect"))]
     pub fn set_onbeforexrselect(
         &self,
         feature: crate::features::DocumentOnbeforexrselect,
@@ -53,7 +53,7 @@ impl Document {
 impl HtmlElement {
     /// `HTMLElement.onbeforexrselect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforexrselect"))]
     pub fn onbeforexrselect(
         &self,
         feature: crate::features::HtmlElementOnbeforexrselect,
@@ -64,7 +64,7 @@ impl HtmlElement {
 
     /// `HTMLElement.onbeforexrselect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforexrselect"))]
     pub fn set_onbeforexrselect(
         &self,
         feature: crate::features::HtmlElementOnbeforexrselect,
@@ -78,7 +78,7 @@ impl HtmlElement {
 impl Window {
     /// `Window.onbeforexrselect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforexrselect"))]
     pub fn onbeforexrselect(&self, feature: crate::features::WindowOnbeforexrselect) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -86,7 +86,7 @@ impl Window {
 
     /// `Window.onbeforexrselect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforexrselect"))]
     pub fn set_onbeforexrselect(
         &self,
         feature: crate::features::WindowOnbeforexrselect,
@@ -100,7 +100,7 @@ impl Window {
 impl MathMlElement {
     /// `MathMLElement.onbeforexrselect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforexrselect"))]
     pub fn onbeforexrselect(
         &self,
         feature: crate::features::MathMlElementOnbeforexrselect,
@@ -111,7 +111,7 @@ impl MathMlElement {
 
     /// `MathMLElement.onbeforexrselect`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Element.beforexrselect_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforexrselect"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforexrselect"))]
     pub fn set_onbeforexrselect(
         &self,
         feature: crate::features::MathMlElementOnbeforexrselect,
@@ -125,7 +125,7 @@ impl MathMlElement {
 impl XrSession {
     /// `XRSession.domOverlayState`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.domOverlayState`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "domOverlayState"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "domOverlayState"))]
     pub fn dom_overlay_state(
         &self,
         feature: crate::features::XrSessionDomOverlayState,
@@ -136,29 +136,29 @@ impl XrSession {
 }
 
 /// The dictionary `XRDOMOverlayState`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct XrdomOverlayState {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<XrdomOverlayType>,
 }
 
 /// The enumeration `XRDOMOverlayType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum XrdomOverlayType {
-    #[cfg_attr(rydshift, rydshift::host(value = "screen"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "screen"))]
     Screen,
-    #[cfg_attr(rydshift, rydshift::host(value = "floating"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "floating"))]
     Floating,
-    #[cfg_attr(rydshift, rydshift::host(value = "head-locked"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "head-locked"))]
     HeadLocked,
 }
 
 /// The dictionary `XRDOMOverlayInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrdomOverlayInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "root"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "root"))]
     pub root: Element,
 }

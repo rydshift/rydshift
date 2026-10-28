@@ -5,20 +5,20 @@
 
 /// `BarcodeDetector`: [MDN](https://developer.mozilla.org/docs/Web/API/BarcodeDetector).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BarcodeDetector`).
-#[cfg_attr(rydshift, rydshift::host(interface = "BarcodeDetector"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "BarcodeDetector"))]
 pub struct BarcodeDetector {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for BarcodeDetector {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BarcodeDetector {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for BarcodeDetector {
 impl Eq for BarcodeDetector {}
 
 impl Handle for BarcodeDetector {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for BarcodeDetector {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "BarcodeDetector"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "BarcodeDetector"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for BarcodeDetector {
 impl BarcodeDetector {
     /// `new BarcodeDetector(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BarcodeDetector.BarcodeDetector`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BarcodeDetector"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BarcodeDetector"))]
     pub fn new(scope: &Global, feature: crate::features::BarcodeDetector) -> BarcodeDetector {
         let _ = feature;
         match scope.absent {}
@@ -52,7 +52,7 @@ impl BarcodeDetector {
 
     /// `new BarcodeDetector(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BarcodeDetector.BarcodeDetector`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "BarcodeDetector"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "BarcodeDetector"))]
     pub fn new_with_barcode_detector_options(
         scope: &Global,
         feature: crate::features::BarcodeDetector,
@@ -66,7 +66,7 @@ impl BarcodeDetector {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BarcodeDetector.getSupportedFormats_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "BarcodeDetector.getSupportedFormats", promise)
+        rydshift::web(static_method = "BarcodeDetector.getSupportedFormats", promise)
     )]
     pub fn get_supported_formats(
         scope: &Global,
@@ -78,7 +78,7 @@ impl BarcodeDetector {
 
     /// `BarcodeDetector.detect`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BarcodeDetector.detect`).
-    #[cfg_attr(rydshift, rydshift::host(method = "detect", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "detect", throws, promise))]
     pub fn detect(
         &self,
         image: ImageBitmapSource,
@@ -89,57 +89,57 @@ impl BarcodeDetector {
 }
 
 /// The dictionary `BarcodeDetectorOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct BarcodeDetectorOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "formats"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "formats"))]
     pub formats: Option<Vec<BarcodeFormat>>,
 }
 
 /// The enumeration `BarcodeFormat`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum BarcodeFormat {
-    #[cfg_attr(rydshift, rydshift::host(value = "aztec"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "aztec"))]
     Aztec,
-    #[cfg_attr(rydshift, rydshift::host(value = "code_128"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "code_128"))]
     Code128,
-    #[cfg_attr(rydshift, rydshift::host(value = "code_39"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "code_39"))]
     Code39,
-    #[cfg_attr(rydshift, rydshift::host(value = "code_93"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "code_93"))]
     Code93,
-    #[cfg_attr(rydshift, rydshift::host(value = "codabar"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "codabar"))]
     Codabar,
-    #[cfg_attr(rydshift, rydshift::host(value = "data_matrix"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "data_matrix"))]
     DataMatrix,
-    #[cfg_attr(rydshift, rydshift::host(value = "ean_13"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ean_13"))]
     Ean13,
-    #[cfg_attr(rydshift, rydshift::host(value = "ean_8"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "ean_8"))]
     Ean8,
-    #[cfg_attr(rydshift, rydshift::host(value = "itf"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "itf"))]
     Itf,
-    #[cfg_attr(rydshift, rydshift::host(value = "pdf417"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "pdf417"))]
     Pdf417,
-    #[cfg_attr(rydshift, rydshift::host(value = "qr_code"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "qr_code"))]
     QrCode,
-    #[cfg_attr(rydshift, rydshift::host(value = "unknown"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unknown"))]
     Unknown,
-    #[cfg_attr(rydshift, rydshift::host(value = "upc_a"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "upc_a"))]
     UpcA,
-    #[cfg_attr(rydshift, rydshift::host(value = "upc_e"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "upc_e"))]
     UpcE,
 }
 
 /// The dictionary `DetectedBarcode`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct DetectedBarcode {
-    #[cfg_attr(rydshift, rydshift::host(member = "boundingBox"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "boundingBox"))]
     pub bounding_box: DomRectReadOnly,
-    #[cfg_attr(rydshift, rydshift::host(member = "rawValue"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rawValue"))]
     pub raw_value: String,
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: BarcodeFormat,
-    #[cfg_attr(rydshift, rydshift::host(member = "cornerPoints"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cornerPoints"))]
     pub corner_points: Vec<Point2D>,
 }

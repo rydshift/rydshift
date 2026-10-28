@@ -34,7 +34,7 @@ describe("folded", () => {
 		expect(structs[0]?.name).toBe("CanvasDrawArguments");
 		expect(structs[0]?.text).toContain("pub struct CanvasDrawArguments<'a> {");
 		expect(structs[0]?.text).toContain("    pub image: &'a Element,\n");
-		expect(structs[0]?.text).toContain("rydshift::host(arguments)");
+		expect(structs[0]?.text).toContain("rydshift::web(arguments)");
 	});
 
 	it("names each of an operation's forms that take too many by the arguments only it takes", () => {

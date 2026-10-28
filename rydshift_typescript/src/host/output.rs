@@ -2,10 +2,13 @@
 //! throws, a future where it is a promise, and the value converted otherwise.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::host::{Conversion, HostOperation, PromiseGiven, RuntimeOperation};
+use rydshift_ir::host::HostType;
+use rydshift_ir::host::web::{
+    Conversion, PromiseGiven, RuntimeOperation, WebClass, WebOperation, WebType,
+};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{HostClass, HostType, Type};
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
@@ -18,7 +21,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         operation: JsExpression<'a>,
         conversion: &Conversion,
-        kind: &HostOperation,
+        kind: &WebOperation,
         output: &Type,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -51,10 +54,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     (PromiseGiven::WhereShipped, other) => other,
                 };
                 let settled_type = match future_type {
-                    Type::Host(HostType::Runtime {
-                        class: HostClass::Promise,
+                    Type::Host(HostType::Web(WebType::Runtime {
+                        class: WebClass::Promise,
                         arguments,
-                    }) => arguments.first().cloned().unwrap_or(Type::Unit),
+                    })) => arguments.first().cloned().unwrap_or(Type::Unit),
                     _ => return self.rejected(span, "rydshift: a promise binding gives no future"),
                 };
                 // A promise that may reject settles to a `Result`; one that may not panics where
@@ -152,28 +155,28 @@ impl<'a> TsCodegen<'_, 'a> {
 
 /// Whether the operation gives a value of the platform's: what a binding of `()` makes
 /// `undefined`. An assignment gives what was assigned.
-fn gives_value(operation: &HostOperation) -> bool {
+fn gives_value(operation: &WebOperation) -> bool {
     match operation {
-        HostOperation::Method(_)
-        | HostOperation::Getter(_)
-        | HostOperation::Setter(_)
-        | HostOperation::StaticMethod { .. }
-        | HostOperation::StaticGetter { .. }
-        | HostOperation::Constructor(_)
-        | HostOperation::Global(_)
-        | HostOperation::Namespace { .. }
-        | HostOperation::Upcast
-        | HostOperation::InstanceOf(_)
-        | HostOperation::Same
-        | HostOperation::Identity
-        | HostOperation::Detect(_)
-        | HostOperation::Runtime(
+        WebOperation::Method(_)
+        | WebOperation::Getter(_)
+        | WebOperation::Setter(_)
+        | WebOperation::StaticMethod { .. }
+        | WebOperation::StaticGetter { .. }
+        | WebOperation::Constructor(_)
+        | WebOperation::Global(_)
+        | WebOperation::Namespace { .. }
+        | WebOperation::Upcast
+        | WebOperation::InstanceOf(_)
+        | WebOperation::Same
+        | WebOperation::Identity
+        | WebOperation::Detect(_)
+        | WebOperation::Runtime(
             RuntimeOperation::Describe
             | RuntimeOperation::SpawnWorker
             | RuntimeOperation::ReceiveMessage
             | RuntimeOperation::MessagePort,
         ) => true,
-        HostOperation::Runtime(
+        WebOperation::Runtime(
             RuntimeOperation::Callback
             | RuntimeOperation::Revoke
             | RuntimeOperation::Spawn

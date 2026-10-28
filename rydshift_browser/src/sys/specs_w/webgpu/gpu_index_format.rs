@@ -4,154 +4,154 @@
 // again; never edit it.
 
 /// The enumeration `GPUIndexFormat`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuIndexFormat {
-    #[cfg_attr(rydshift, rydshift::host(value = "uint16"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "uint16"))]
     Uint16,
-    #[cfg_attr(rydshift, rydshift::host(value = "uint32"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "uint32"))]
     Uint32,
 }
 
 /// The dictionary `GPURenderBundleDescriptor`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuRenderBundleDescriptor {
-    #[cfg_attr(rydshift, rydshift::host(member = "label"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "label"))]
     pub label: Option<String>,
 }
 
 /// The dictionary `GPUTexelCopyBufferLayout`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuTexelCopyBufferLayout {
-    #[cfg_attr(rydshift, rydshift::host(member = "offset"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "offset"))]
     pub offset: Option<u64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "bytesPerRow"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bytesPerRow"))]
     pub bytes_per_row: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "rowsPerImage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "rowsPerImage"))]
     pub rows_per_image: Option<u32>,
 }
 
 /// The dictionary `GPUCopyExternalImageSourceInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuCopyExternalImageSourceInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "source"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "source"))]
     pub source: GpuCopyExternalImageSource,
-    #[cfg_attr(rydshift, rydshift::host(member = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "origin"))]
     pub origin: Option<GpuOrigin2D>,
-    #[cfg_attr(rydshift, rydshift::host(member = "flipY"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "flipY"))]
     pub flip_y: Option<bool>,
 }
 
 /// The dictionary `GPUCopyExternalImageDestInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuCopyExternalImageDestInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "texture"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "texture"))]
     pub texture: GpuTexture,
-    #[cfg_attr(rydshift, rydshift::host(member = "mipLevel"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mipLevel"))]
     pub mip_level: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "origin"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "origin"))]
     pub origin: Option<GpuOrigin3D>,
-    #[cfg_attr(rydshift, rydshift::host(member = "aspect"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "aspect"))]
     pub aspect: Option<GpuTextureAspect>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorSpace"))]
     pub color_space: Option<PredefinedColorSpace>,
-    #[cfg_attr(rydshift, rydshift::host(member = "premultipliedAlpha"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "premultipliedAlpha"))]
     pub premultiplied_alpha: Option<bool>,
 }
 
 /// The enumeration `GPUQueryType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuQueryType {
-    #[cfg_attr(rydshift, rydshift::host(value = "occlusion"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "occlusion"))]
     Occlusion,
-    #[cfg_attr(rydshift, rydshift::host(value = "timestamp"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "timestamp"))]
     Timestamp,
 }
 
 /// The dictionary `GPUCanvasConfiguration`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuCanvasConfiguration {
-    #[cfg_attr(rydshift, rydshift::host(member = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "device"))]
     pub device: GpuDevice,
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: GpuTextureFormat,
-    #[cfg_attr(rydshift, rydshift::host(member = "usage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usage"))]
     pub usage: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewFormats"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewFormats"))]
     pub view_formats: Option<Vec<GpuTextureFormat>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorSpace"))]
     pub color_space: Option<PredefinedColorSpace>,
     /// Only some engines read it, which nothing detects: one that does not ignores it.
-    #[cfg_attr(rydshift, rydshift::host(member = "toneMapping"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "toneMapping"))]
     pub tone_mapping: Option<GpuCanvasToneMapping>,
-    #[cfg_attr(rydshift, rydshift::host(member = "alphaMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "alphaMode"))]
     pub alpha_mode: Option<GpuCanvasAlphaMode>,
 }
 
 /// The enumeration `GPUDeviceLostReason`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuDeviceLostReason {
-    #[cfg_attr(rydshift, rydshift::host(value = "unknown"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "unknown"))]
     Unknown,
-    #[cfg_attr(rydshift, rydshift::host(value = "destroyed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "destroyed"))]
     Destroyed,
 }
 
 /// The dictionary `GPUUncapturedErrorEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuUncapturedErrorEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "error"))]
     pub error: GpuError,
 }
 
 /// The dictionary `GPUCanvasToneMapping`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuCanvasToneMapping {
-    #[cfg_attr(rydshift, rydshift::host(member = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mode"))]
     pub mode: Option<GpuCanvasToneMappingMode>,
 }
 
 /// The enumeration `GPUCanvasAlphaMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuCanvasAlphaMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "opaque"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "opaque"))]
     Opaque,
-    #[cfg_attr(rydshift, rydshift::host(value = "premultiplied"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "premultiplied"))]
     Premultiplied,
 }
 
 /// The enumeration `GPUCanvasToneMappingMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuCanvasToneMappingMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "standard"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "standard"))]
     Standard,
-    #[cfg_attr(rydshift, rydshift::host(value = "extended"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "extended"))]
     Extended,
 }
 
 /// The enumeration `GPUPowerPreference`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuPowerPreference {
-    #[cfg_attr(rydshift, rydshift::host(value = "low-power"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "low-power"))]
     LowPower,
-    #[cfg_attr(rydshift, rydshift::host(value = "high-performance"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "high-performance"))]
     HighPerformance,
 }

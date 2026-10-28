@@ -5,20 +5,20 @@
 
 /// `GPUError`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUError).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.GPUError`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUError"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUError"))]
 pub struct GpuError {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for GpuError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuError {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for GpuError {
 impl Eq for GpuError {}
 
 impl Handle for GpuError {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuError {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUError"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUError"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -44,7 +44,7 @@ impl Interface for GpuError {
 impl GpuError {
     /// `GPUError.message`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GPUError.message`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "message"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "message"))]
     pub fn message(&self) -> String {
         match self.absent {}
     }
@@ -52,7 +52,7 @@ impl GpuError {
 
 /// `GPUValidationError`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUValidationError).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUValidationError`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUValidationError"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUValidationError"))]
 pub struct GpuValidationError {
     pub(in crate::sys) parent: GpuError,
 }
@@ -60,21 +60,21 @@ pub struct GpuValidationError {
 impl std::ops::Deref for GpuValidationError {
     type Target = GpuError;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &GpuError {
         &self.parent
     }
 }
 
 impl Clone for GpuValidationError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuValidationError {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -84,14 +84,14 @@ impl PartialEq for GpuValidationError {
 impl Eq for GpuValidationError {}
 
 impl Handle for GpuValidationError {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuValidationError {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUValidationError"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUValidationError"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -100,7 +100,7 @@ impl Interface for GpuValidationError {
 impl GpuValidationError {
     /// `new GPUValidationError(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUValidationError.GPUValidationError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GPUValidationError", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GPUValidationError", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::GpuValidationError,
@@ -113,7 +113,7 @@ impl GpuValidationError {
 
 /// `GPUOutOfMemoryError`: [MDN](https://developer.mozilla.org/docs/Web/API/GPUOutOfMemoryError).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUOutOfMemoryError`).
-#[cfg_attr(rydshift, rydshift::host(interface = "GPUOutOfMemoryError"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "GPUOutOfMemoryError"))]
 pub struct GpuOutOfMemoryError {
     pub(in crate::sys) parent: GpuError,
 }
@@ -121,21 +121,21 @@ pub struct GpuOutOfMemoryError {
 impl std::ops::Deref for GpuOutOfMemoryError {
     type Target = GpuError;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &GpuError {
         &self.parent
     }
 }
 
 impl Clone for GpuOutOfMemoryError {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for GpuOutOfMemoryError {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -145,14 +145,14 @@ impl PartialEq for GpuOutOfMemoryError {
 impl Eq for GpuOutOfMemoryError {}
 
 impl Handle for GpuOutOfMemoryError {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for GpuOutOfMemoryError {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "GPUOutOfMemoryError"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "GPUOutOfMemoryError"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -161,7 +161,7 @@ impl Interface for GpuOutOfMemoryError {
 impl GpuOutOfMemoryError {
     /// `new GPUOutOfMemoryError(..)`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUOutOfMemoryError.GPUOutOfMemoryError`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GPUOutOfMemoryError", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GPUOutOfMemoryError", throws))]
     pub fn new(
         scope: &Global,
         feature: crate::features::GpuOutOfMemoryError,

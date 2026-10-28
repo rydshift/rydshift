@@ -6,7 +6,7 @@
 impl CanvasGradient {
     /// `CanvasGradient.addColorStop`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "addColorStop", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "addColorStop", throws))]
     pub fn add_color_stop(
         &self,
         offset: f64,
@@ -19,20 +19,20 @@ impl CanvasGradient {
 
 /// `CanvasPattern`: [MDN](https://developer.mozilla.org/docs/Web/API/CanvasPattern).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "CanvasPattern"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CanvasPattern"))]
 pub struct CanvasPattern {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for CanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -42,14 +42,14 @@ impl PartialEq for CanvasPattern {
 impl Eq for CanvasPattern {}
 
 impl Handle for CanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CanvasPattern {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CanvasPattern"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CanvasPattern"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -58,14 +58,14 @@ impl Interface for CanvasPattern {
 impl CanvasPattern {
     /// `CanvasPattern.setTransform`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTransform"))]
     pub fn set_transform(&self) {
         match self.absent {}
     }
 
     /// `CanvasPattern.setTransform`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setTransform"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setTransform"))]
     pub fn set_transform_with_transform(&self, transform: &DomMatrix2DInit) {
         let _ = transform;
         match self.absent {}
@@ -74,20 +74,20 @@ impl CanvasPattern {
 
 /// `TextMetrics`: [MDN](https://developer.mozilla.org/docs/Web/API/TextMetrics).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "TextMetrics"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TextMetrics"))]
 pub struct TextMetrics {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for TextMetrics {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TextMetrics {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -97,14 +97,14 @@ impl PartialEq for TextMetrics {
 impl Eq for TextMetrics {}
 
 impl Handle for TextMetrics {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TextMetrics {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TextMetrics"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TextMetrics"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -113,56 +113,56 @@ impl Interface for TextMetrics {
 impl TextMetrics {
     /// `TextMetrics.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextMetrics.actualBoundingBoxLeft`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxLeft"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "actualBoundingBoxLeft"))]
     pub fn actual_bounding_box_left(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextMetrics.actualBoundingBoxRight`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxRight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "actualBoundingBoxRight"))]
     pub fn actual_bounding_box_right(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextMetrics.fontBoundingBoxAscent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontBoundingBoxAscent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontBoundingBoxAscent"))]
     pub fn font_bounding_box_ascent(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextMetrics.fontBoundingBoxDescent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "fontBoundingBoxDescent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "fontBoundingBoxDescent"))]
     pub fn font_bounding_box_descent(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextMetrics.actualBoundingBoxAscent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxAscent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "actualBoundingBoxAscent"))]
     pub fn actual_bounding_box_ascent(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextMetrics.actualBoundingBoxDescent`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "actualBoundingBoxDescent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "actualBoundingBoxDescent"))]
     pub fn actual_bounding_box_descent(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextMetrics.emHeightAscent`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.TextMetrics.emHeightAscent`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "emHeightAscent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "emHeightAscent"))]
     pub fn em_height_ascent(&self, feature: crate::features::TextMetricsEmHeightAscent) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -170,7 +170,7 @@ impl TextMetrics {
 
     /// `TextMetrics.emHeightDescent`.
     /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.TextMetrics.emHeightDescent`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "emHeightDescent"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "emHeightDescent"))]
     pub fn em_height_descent(&self, feature: crate::features::TextMetricsEmHeightDescent) -> f64 {
         let _ = feature;
         match self.absent {}
@@ -178,7 +178,7 @@ impl TextMetrics {
 
     /// `TextMetrics.hangingBaseline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "hangingBaseline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hangingBaseline"))]
     pub fn hanging_baseline(&self) -> f64 {
         match self.absent {}
     }
@@ -187,14 +187,14 @@ impl TextMetrics {
 impl TextMetrics {
     /// `TextMetrics.alphabeticBaseline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "alphabeticBaseline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "alphabeticBaseline"))]
     pub fn alphabetic_baseline(&self) -> f64 {
         match self.absent {}
     }
 
     /// `TextMetrics.ideographicBaseline`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ideographicBaseline"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ideographicBaseline"))]
     pub fn ideographic_baseline(&self) -> f64 {
         match self.absent {}
     }

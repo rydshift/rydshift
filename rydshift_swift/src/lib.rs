@@ -26,6 +26,7 @@ use rydshift_ir::backend::{
     Package,
 };
 use rydshift_ir::decisions::Decided;
+use rydshift_ir::host::HostPlatform;
 use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{SpanId, SymbolId};
@@ -233,6 +234,17 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// Reports that the Swift back end does not translate `what`, at `span` where it has one.
+    /// A binding of a platform the back end does not reach, which the resolver rejects.
+    pub(crate) fn unreached(&self, span: Option<SpanId>, platform: HostPlatform) {
+        self.error_at(
+            span,
+            format!(
+                "rydshift: a binding of {} came to the Swift back end, which reaches no platform",
+                platform.described()
+            ),
+        );
+    }
+
     pub(crate) fn unsupported<T>(&self, span: Option<SpanId>, what: &str) -> Option<T> {
         self.error_at(
             span,

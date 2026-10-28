@@ -5,7 +5,7 @@
 
 /// `HTMLTemplateElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLTemplateElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLTemplateElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLTemplateElement"))]
 pub struct HtmlTemplateElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlTemplateElement {
 impl std::ops::Deref for HtmlTemplateElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlTemplateElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlTemplateElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlTemplateElement {
 impl Eq for HtmlTemplateElement {}
 
 impl Handle for HtmlTemplateElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlTemplateElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLTemplateElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLTemplateElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlTemplateElement {
 impl HtmlTemplateElement {
     /// `HTMLTemplateElement.content`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "content"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "content"))]
     pub fn content(&self) -> DocumentFragment {
         match self.absent {}
     }
 
     /// `HTMLTemplateElement.htmlFor`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLTemplateElement.htmlFor`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "htmlFor"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "htmlFor"))]
     pub fn html_for(&self, feature: crate::features::HtmlTemplateElementHtmlFor) -> String {
         let _ = feature;
         match self.absent {}
@@ -68,7 +68,7 @@ impl HtmlTemplateElement {
 
     /// `HTMLTemplateElement.htmlFor`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLTemplateElement.htmlFor`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "htmlFor"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "htmlFor"))]
     pub fn set_html_for(&self, feature: crate::features::HtmlTemplateElementHtmlFor, value: &str) {
         let _ = (feature, value);
         match self.absent {}
@@ -76,14 +76,14 @@ impl HtmlTemplateElement {
 
     /// `HTMLTemplateElement.shadowRootMode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowRootMode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowRootMode"))]
     pub fn shadow_root_mode(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLTemplateElement.shadowRootMode`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowRootMode"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowRootMode"))]
     pub fn set_shadow_root_mode(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -91,7 +91,7 @@ impl HtmlTemplateElement {
 
     /// `HTMLTemplateElement.shadowRootDelegatesFocus`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTemplateElement.shadowRootDelegatesFocus`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowRootDelegatesFocus"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowRootDelegatesFocus"))]
     pub fn shadow_root_delegates_focus(
         &self,
         feature: crate::features::HtmlTemplateElementShadowRootDelegatesFocus,
@@ -102,7 +102,7 @@ impl HtmlTemplateElement {
 
     /// `HTMLTemplateElement.shadowRootDelegatesFocus`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTemplateElement.shadowRootDelegatesFocus`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowRootDelegatesFocus"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowRootDelegatesFocus"))]
     pub fn set_shadow_root_delegates_focus(
         &self,
         feature: crate::features::HtmlTemplateElementShadowRootDelegatesFocus,
@@ -114,7 +114,7 @@ impl HtmlTemplateElement {
 
     /// `HTMLTemplateElement.shadowRootSerializable`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTemplateElement.shadowRootSerializable`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowRootSerializable"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowRootSerializable"))]
     pub fn shadow_root_serializable(
         &self,
         feature: crate::features::HtmlTemplateElementShadowRootSerializable,
@@ -125,7 +125,7 @@ impl HtmlTemplateElement {
 
     /// `HTMLTemplateElement.shadowRootSerializable`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTemplateElement.shadowRootSerializable`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "shadowRootSerializable"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "shadowRootSerializable"))]
     pub fn set_shadow_root_serializable(
         &self,
         feature: crate::features::HtmlTemplateElementShadowRootSerializable,
@@ -137,7 +137,7 @@ impl HtmlTemplateElement {
 
     /// `HTMLTemplateElement.shadowRootSlotAssignment`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLTemplateElement.shadowRootSlotAssignment`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "shadowRootSlotAssignment"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "shadowRootSlotAssignment"))]
     pub fn shadow_root_slot_assignment(
         &self,
         feature: crate::features::HtmlTemplateElementShadowRootSlotAssignment,

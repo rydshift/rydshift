@@ -4,25 +4,25 @@
 // again; never edit it.
 
 /// The dictionary `MediaKeySystemMediaCapability`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct MediaKeySystemMediaCapability {
-    #[cfg_attr(rydshift, rydshift::host(member = "contentType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "contentType"))]
     pub content_type: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "encryptionScheme"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "encryptionScheme"))]
     pub encryption_scheme: Option<Option<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "robustness"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "robustness"))]
     pub robustness: Option<String>,
 }
 
 /// The enumeration `MediaKeysRequirement`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum MediaKeysRequirement {
-    #[cfg_attr(rydshift, rydshift::host(value = "required"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "required"))]
     Required,
-    #[cfg_attr(rydshift, rydshift::host(value = "optional"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "optional"))]
     Optional,
-    #[cfg_attr(rydshift, rydshift::host(value = "not-allowed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "not-allowed"))]
     NotAllowed,
 }

@@ -4,194 +4,194 @@
 // again; never edit it.
 
 /// The dictionary `RTCOfferOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcOfferOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "iceRestart"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "iceRestart"))]
     pub ice_restart: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "offerToReceiveAudio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "offerToReceiveAudio"))]
     pub offer_to_receive_audio: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "offerToReceiveVideo"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "offerToReceiveVideo"))]
     pub offer_to_receive_video: Option<bool>,
 }
 
 /// The dictionary `RTCAnswerOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcAnswerOptions {}
 
 /// The dictionary `RTCLocalSessionDescriptionInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcLocalSessionDescriptionInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<RtcSdpType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sdp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sdp"))]
     pub sdp: Option<String>,
 }
 
 /// The dictionary `RTCIceCandidateInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcIceCandidateInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "candidate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "candidate"))]
     pub candidate: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sdpMid"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sdpMid"))]
     pub sdp_mid: Option<Option<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sdpMLineIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sdpMLineIndex"))]
     pub sdp_m_line_index: Option<Option<u16>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usernameFragment"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usernameFragment"))]
     pub username_fragment: Option<Option<String>>,
 }
 
 /// The enumeration `RTCSignalingState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcSignalingState {
-    #[cfg_attr(rydshift, rydshift::host(value = "stable"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "stable"))]
     Stable,
-    #[cfg_attr(rydshift, rydshift::host(value = "have-local-offer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "have-local-offer"))]
     HaveLocalOffer,
-    #[cfg_attr(rydshift, rydshift::host(value = "have-remote-offer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "have-remote-offer"))]
     HaveRemoteOffer,
-    #[cfg_attr(rydshift, rydshift::host(value = "have-local-pranswer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "have-local-pranswer"))]
     HaveLocalPranswer,
-    #[cfg_attr(rydshift, rydshift::host(value = "have-remote-pranswer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "have-remote-pranswer"))]
     HaveRemotePranswer,
-    #[cfg_attr(rydshift, rydshift::host(value = "closed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "closed"))]
     Closed,
 }
 
 /// The enumeration `RTCIceGatheringState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcIceGatheringState {
-    #[cfg_attr(rydshift, rydshift::host(value = "new"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "new"))]
     New,
-    #[cfg_attr(rydshift, rydshift::host(value = "gathering"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "gathering"))]
     Gathering,
-    #[cfg_attr(rydshift, rydshift::host(value = "complete"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "complete"))]
     Complete,
 }
 
 /// The enumeration `RTCIceConnectionState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcIceConnectionState {
-    #[cfg_attr(rydshift, rydshift::host(value = "closed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "closed"))]
     Closed,
-    #[cfg_attr(rydshift, rydshift::host(value = "failed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "failed"))]
     Failed,
-    #[cfg_attr(rydshift, rydshift::host(value = "disconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "disconnected"))]
     Disconnected,
-    #[cfg_attr(rydshift, rydshift::host(value = "new"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "new"))]
     New,
-    #[cfg_attr(rydshift, rydshift::host(value = "checking"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "checking"))]
     Checking,
-    #[cfg_attr(rydshift, rydshift::host(value = "completed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "completed"))]
     Completed,
-    #[cfg_attr(rydshift, rydshift::host(value = "connected"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "connected"))]
     Connected,
 }
 
 /// The enumeration `RTCPeerConnectionState`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcPeerConnectionState {
-    #[cfg_attr(rydshift, rydshift::host(value = "closed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "closed"))]
     Closed,
-    #[cfg_attr(rydshift, rydshift::host(value = "failed"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "failed"))]
     Failed,
-    #[cfg_attr(rydshift, rydshift::host(value = "disconnected"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "disconnected"))]
     Disconnected,
-    #[cfg_attr(rydshift, rydshift::host(value = "new"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "new"))]
     New,
-    #[cfg_attr(rydshift, rydshift::host(value = "connecting"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "connecting"))]
     Connecting,
-    #[cfg_attr(rydshift, rydshift::host(value = "connected"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "connected"))]
     Connected,
 }
 
 /// The dictionary `RTCRtpTransceiverInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcRtpTransceiverInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "direction"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "direction"))]
     pub direction: Option<RtcRtpTransceiverDirection>,
-    #[cfg_attr(rydshift, rydshift::host(member = "streams"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "streams"))]
     pub streams: Option<Vec<MediaStream>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sendEncodings"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sendEncodings"))]
     pub send_encodings: Option<Vec<RtcRtpEncodingParameters>>,
 }
 
 /// The dictionary `RTCDataChannelInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcDataChannelInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "ordered"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ordered"))]
     pub ordered: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "maxPacketLifeTime"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "maxPacketLifeTime"))]
     pub max_packet_life_time: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "maxRetransmits"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "maxRetransmits"))]
     pub max_retransmits: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "protocol"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "protocol"))]
     pub protocol: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "negotiated"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "negotiated"))]
     pub negotiated: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "id"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "id"))]
     pub id: Option<u16>,
-    #[cfg_attr(rydshift, rydshift::host(member = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "priority"))]
     pub priority: Option<RtcPriorityType>,
 }
 
 /// The enumeration `RTCSdpType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcSdpType {
-    #[cfg_attr(rydshift, rydshift::host(value = "offer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "offer"))]
     Offer,
-    #[cfg_attr(rydshift, rydshift::host(value = "pranswer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "pranswer"))]
     Pranswer,
-    #[cfg_attr(rydshift, rydshift::host(value = "answer"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "answer"))]
     Answer,
-    #[cfg_attr(rydshift, rydshift::host(value = "rollback"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "rollback"))]
     Rollback,
 }
 
 /// The dictionary `RTCLocalIceCandidateInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct RtcLocalIceCandidateInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "candidate"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "candidate"))]
     pub candidate: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sdpMid"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sdpMid"))]
     pub sdp_mid: Option<Option<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "sdpMLineIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sdpMLineIndex"))]
     pub sdp_m_line_index: Option<Option<u16>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "usernameFragment"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "usernameFragment"))]
     pub username_fragment: Option<Option<String>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "relayProtocol"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "relayProtocol"))]
     pub relay_protocol: Option<Option<RtcIceServerTransportProtocol>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "url"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "url"))]
     pub url: Option<Option<String>>,
 }
 
 /// The enumeration `RTCIceComponent`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcIceComponent {
-    #[cfg_attr(rydshift, rydshift::host(value = "rtp"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "rtp"))]
     Rtp,
-    #[cfg_attr(rydshift, rydshift::host(value = "rtcp"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "rtcp"))]
     Rtcp,
 }
 
 /// The enumeration `RTCIceProtocol`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum RtcIceProtocol {
-    #[cfg_attr(rydshift, rydshift::host(value = "udp"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "udp"))]
     Udp,
-    #[cfg_attr(rydshift, rydshift::host(value = "tcp"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "tcp"))]
     Tcp,
 }

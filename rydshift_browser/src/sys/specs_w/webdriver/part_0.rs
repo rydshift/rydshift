@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.webdriver`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "webdriver"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "webdriver"))]
     pub fn webdriver(&self) -> bool {
         match self.absent {}
     }

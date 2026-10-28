@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `GeolocationPosition.toJSON`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.GeolocationPosition.toJSON`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct GeolocationPositionToJson {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct GeolocationPositionToJson {
 
 impl GeolocationPositionToJson {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "GeolocationPosition.toJSON"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "GeolocationPosition.toJSON"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl GeolocationPositionToJson {
 
 /// Proof that the scope has `GeolocationCoordinates.toJSON`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.GeolocationCoordinates.toJSON`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct GeolocationCoordinatesToJson {
     _detected: (),
@@ -31,7 +31,7 @@ impl GeolocationCoordinatesToJson {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "GeolocationCoordinates.toJSON")
+        rydshift::web(detect_member = "GeolocationCoordinates.toJSON")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -40,7 +40,7 @@ impl GeolocationCoordinatesToJson {
 
 /// Proof that the scope has `HTMLGeolocationElement`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLGeolocationElement`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlGeolocationElement {
     _detected: (),
@@ -48,7 +48,7 @@ pub struct HtmlGeolocationElement {
 
 impl HtmlGeolocationElement {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "HTMLGeolocationElement"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "HTMLGeolocationElement"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -56,7 +56,7 @@ impl HtmlGeolocationElement {
 
 /// Proof that the scope has `DOMMatrixReadOnly.scaleNonUniform`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.DOMMatrixReadOnly.scaleNonUniform`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct DomMatrixReadOnlyScaleNonUniform {
     _detected: (),
@@ -66,7 +66,7 @@ impl DomMatrixReadOnlyScaleNonUniform {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "DOMMatrixReadOnly.scaleNonUniform")
+        rydshift::web(detect_member = "DOMMatrixReadOnly.scaleNonUniform")
     )]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
@@ -75,7 +75,7 @@ impl DomMatrixReadOnlyScaleNonUniform {
 
 /// Proof that the scope has `Gyroscope`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.Gyroscope`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Gyroscope {
     _detected: (),
@@ -83,7 +83,7 @@ pub struct Gyroscope {
 
 impl Gyroscope {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "Gyroscope"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "Gyroscope"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -91,7 +91,7 @@ impl Gyroscope {
 
 /// Proof that the scope has `HID`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HID`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Hid {
     _detected: (),
@@ -99,7 +99,7 @@ pub struct Hid {
 
 impl Hid {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "HID"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "HID"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -107,7 +107,7 @@ impl Hid {
 
 /// Proof that the scope has `HIDDevice`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HidDevice {
     _detected: (),
@@ -115,7 +115,7 @@ pub struct HidDevice {
 
 impl HidDevice {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "HIDDevice"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "HIDDevice"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -123,7 +123,7 @@ impl HidDevice {
 
 /// Proof that the scope has `HIDDevice.forget`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDDevice.forget`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HidDeviceForget {
     _detected: (),
@@ -131,7 +131,7 @@ pub struct HidDeviceForget {
 
 impl HidDeviceForget {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HIDDevice.forget"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HIDDevice.forget"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -139,7 +139,7 @@ impl HidDeviceForget {
 
 /// Proof that the scope has `HIDConnectionEvent`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDConnectionEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HidConnectionEvent {
     _detected: (),
@@ -147,7 +147,7 @@ pub struct HidConnectionEvent {
 
 impl HidConnectionEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "HIDConnectionEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "HIDConnectionEvent"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -155,7 +155,7 @@ impl HidConnectionEvent {
 
 /// Proof that the scope has `HIDInputReportEvent`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HIDInputReportEvent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HidInputReportEvent {
     _detected: (),
@@ -163,7 +163,7 @@ pub struct HidInputReportEvent {
 
 impl HidInputReportEvent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "HIDInputReportEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "HIDInputReportEvent"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -171,7 +171,7 @@ impl HidInputReportEvent {
 
 /// Proof that the scope has `Performance.eventCounts`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Performance.eventCounts`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct PerformanceEventCounts {
     _detected: (),
@@ -179,7 +179,7 @@ pub struct PerformanceEventCounts {
 
 impl PerformanceEventCounts {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Performance.eventCounts"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Performance.eventCounts"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }

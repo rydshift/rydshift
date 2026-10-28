@@ -5,7 +5,7 @@
 
 /// `HTMLScriptElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLScriptElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLScriptElement"))]
 pub struct HtmlScriptElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlScriptElement {
 impl std::ops::Deref for HtmlScriptElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlScriptElement {
 impl Eq for HtmlScriptElement {}
 
 impl Handle for HtmlScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlScriptElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLScriptElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLScriptElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlScriptElement {
 impl HtmlScriptElement {
     /// `HTMLScriptElement.type`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "type"))]
     pub fn type_(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.type`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "type"))]
     pub fn set_type_(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.src`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "src"))]
     pub fn src(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.src`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "src"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "src"))]
     pub fn set_src(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.noModule`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "noModule"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "noModule"))]
     pub fn no_module(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.noModule`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "noModule"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "noModule"))]
     pub fn set_no_module(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.async`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "async"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "async"))]
     pub fn async_(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.async`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "async"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "async"))]
     pub fn set_async_(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -113,14 +113,14 @@ impl HtmlScriptElement {
 
     /// `HTMLScriptElement.defer`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "defer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "defer"))]
     pub fn defer(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLScriptElement.defer`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "defer"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "defer"))]
     pub fn set_defer(&self, value: bool) {
         let _ = value;
         match self.absent {}

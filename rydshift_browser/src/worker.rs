@@ -20,7 +20,7 @@ mod sides {
     use crate::sys::{EventTarget, Global, MessageEvent};
 
     /// A worker the program spawned to run one of its functions: it is sent `In` and sends `Out`.
-    #[cfg_attr(rydshift, rydshift::host(worker))]
+    #[cfg_attr(rydshift, rydshift::web(worker))]
     pub struct Worker<In, Out> {
         absent: Absent,
         messages: PhantomData<(In, Out)>,
@@ -28,21 +28,21 @@ mod sides {
 
     /// What a worker's function is handed: the worker's side of it, which is sent `In` and sends
     /// `Out`.
-    #[cfg_attr(rydshift, rydshift::host(worker_scope))]
+    #[cfg_attr(rydshift, rydshift::web(worker_scope))]
     pub struct WorkerScope<In, Out> {
         absent: Absent,
         messages: PhantomData<(In, Out)>,
     }
 
     impl<In, Out> Clone for Worker<In, Out> {
-        #[cfg_attr(rydshift, rydshift::host(identity))]
+        #[cfg_attr(rydshift, rydshift::web(identity))]
         fn clone(&self) -> Self {
             match self.absent {}
         }
     }
 
     impl<In, Out> Clone for WorkerScope<In, Out> {
-        #[cfg_attr(rydshift, rydshift::host(identity))]
+        #[cfg_attr(rydshift, rydshift::web(identity))]
         fn clone(&self) -> Self {
             match self.absent {}
         }
@@ -51,7 +51,7 @@ mod sides {
     impl<In: 'static, Out: 'static> Worker<In, Out> {
         /// Runs `entry` in a worker of its own, a public function of the crate named where the
         /// worker is spawned. The build writes the worker's module beside the module of `entry`.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "spawn_worker", throws))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "spawn_worker", throws))]
         pub fn spawn(
             scope: &Global,
             entry: fn(WorkerScope<In, Out>),
@@ -61,27 +61,27 @@ mod sides {
         }
 
         /// Sends the worker a copy of `message`.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "post_message"))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "post_message"))]
         pub fn post(&self, message: &In) {
             let _ = message;
             match self.absent {}
         }
 
         /// Stops the worker at once, whatever it is doing.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "terminate_worker"))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "terminate_worker"))]
         pub fn terminate(self) {
             match self.absent {}
         }
 
         /// The message an event of the worker's carries.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "receive_message"))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "receive_message"))]
         pub(super) fn receive(&self, event: &MessageEvent) -> Out {
             let _ = event;
             match self.absent {}
         }
 
         /// The platform's worker, which its messages are dispatched at.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "message_port"))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "message_port"))]
         pub(super) fn port(&self) -> EventTarget {
             match self.absent {}
         }
@@ -89,27 +89,27 @@ mod sides {
 
     impl<In: 'static, Out: 'static> WorkerScope<In, Out> {
         /// Sends the page that spawned the worker a copy of `message`.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "post_message"))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "post_message"))]
         pub fn post(&self, message: &Out) {
             let _ = message;
             match self.absent {}
         }
 
         /// The worker's global scope, which timers, `fetch` and the rest run in.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "message_port"))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "message_port"))]
         pub fn global(&self) -> Global {
             match self.absent {}
         }
 
         /// The message an event of the page's carries.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "receive_message"))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "receive_message"))]
         pub(super) fn receive(&self, event: &MessageEvent) -> In {
             let _ = event;
             match self.absent {}
         }
 
         /// The worker's global, which the page's messages are dispatched at.
-        #[cfg_attr(rydshift, rydshift::host(runtime = "message_port"))]
+        #[cfg_attr(rydshift, rydshift::web(runtime = "message_port"))]
         pub(super) fn port(&self) -> EventTarget {
             match self.absent {}
         }

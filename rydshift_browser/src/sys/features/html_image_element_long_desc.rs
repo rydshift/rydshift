@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `HTMLImageElement.longDesc`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.longDesc`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlImageElementLongDesc {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct HtmlImageElementLongDesc {
 
 impl HtmlImageElementLongDesc {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.longDesc"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLImageElement.longDesc"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl HtmlImageElementLongDesc {
 
 /// Proof that the scope has `HTMLImageElement.border`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLImageElement.border`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlImageElementBorder {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct HtmlImageElementBorder {
 
 impl HtmlImageElementBorder {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLImageElement.border"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLImageElement.border"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl HtmlImageElementBorder {
 
 /// Proof that the scope has `HTMLIFrameElement.allowFullscreen`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLIFrameElement.allowFullscreen`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmliFrameElementAllowFullscreen {
     _detected: (),
@@ -47,7 +47,7 @@ impl HtmliFrameElementAllowFullscreen {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLIFrameElement.allowFullscreen")
+        rydshift::web(detect_member = "HTMLIFrameElement.allowFullscreen")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -56,7 +56,7 @@ impl HtmliFrameElementAllowFullscreen {
 
 /// Proof that the scope has `HTMLIFrameElement.credentialless`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.credentialless`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmliFrameElementCredentialless {
     _detected: (),
@@ -66,7 +66,7 @@ impl HtmliFrameElementCredentialless {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLIFrameElement.credentialless")
+        rydshift::web(detect_member = "HTMLIFrameElement.credentialless")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -75,7 +75,7 @@ impl HtmliFrameElementCredentialless {
 
 /// Proof that the scope has `HTMLIFrameElement.csp`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.csp`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmliFrameElementCsp {
     _detected: (),
@@ -83,7 +83,7 @@ pub struct HtmliFrameElementCsp {
 
 impl HtmliFrameElementCsp {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLIFrameElement.csp"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLIFrameElement.csp"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -91,7 +91,7 @@ impl HtmliFrameElementCsp {
 
 /// Proof that the scope has `HTMLIFrameElement.privateToken`.
 /// Shipped by Blink, not by every engine (browser-compat-data `api.HTMLIFrameElement.privateToken`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmliFrameElementPrivateToken {
     _detected: (),
@@ -101,7 +101,7 @@ impl HtmliFrameElementPrivateToken {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLIFrameElement.privateToken")
+        rydshift::web(detect_member = "HTMLIFrameElement.privateToken")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -110,7 +110,7 @@ impl HtmliFrameElementPrivateToken {
 
 /// Proof that the scope has `HTMLEmbedElement.align`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLEmbedElement.align`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlEmbedElementAlign {
     _detected: (),
@@ -118,7 +118,7 @@ pub struct HtmlEmbedElementAlign {
 
 impl HtmlEmbedElementAlign {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "HTMLEmbedElement.align"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "HTMLEmbedElement.align"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -126,7 +126,7 @@ impl HtmlEmbedElementAlign {
 
 /// Proof that the scope has `HTMLVideoElement.playsInline`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.playsInline`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlVideoElementPlaysInline {
     _detected: (),
@@ -136,7 +136,7 @@ impl HtmlVideoElementPlaysInline {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLVideoElement.playsInline")
+        rydshift::web(detect_member = "HTMLVideoElement.playsInline")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -145,7 +145,7 @@ impl HtmlVideoElementPlaysInline {
 
 /// Proof that the scope has `HTMLVideoElement.requestPictureInPicture`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.requestPictureInPicture`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlVideoElementRequestPictureInPicture {
     _detected: (),
@@ -155,7 +155,7 @@ impl HtmlVideoElementRequestPictureInPicture {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLVideoElement.requestPictureInPicture")
+        rydshift::web(detect_member = "HTMLVideoElement.requestPictureInPicture")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -164,7 +164,7 @@ impl HtmlVideoElementRequestPictureInPicture {
 
 /// Proof that the scope has `HTMLVideoElement.onenterpictureinpicture`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLVideoElement.enterpictureinpicture_event`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct HtmlVideoElementOnenterpictureinpicture {
     _detected: (),
@@ -174,7 +174,7 @@ impl HtmlVideoElementOnenterpictureinpicture {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "HTMLVideoElement.onenterpictureinpicture")
+        rydshift::web(detect_member = "HTMLVideoElement.onenterpictureinpicture")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}

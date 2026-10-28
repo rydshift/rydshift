@@ -4,7 +4,7 @@
 // again; never edit it.
 
 /// A `TypeError`.
-#[cfg_attr(rydshift, rydshift::host(error = "TypeError"))]
+#[cfg_attr(rydshift, rydshift::web(error = "TypeError"))]
 pub struct TypeError(pub JsError);
 
 impl From<TypeError> for crate::Error {
@@ -14,7 +14,7 @@ impl From<TypeError> for crate::Error {
 }
 
 /// A `RangeError`.
-#[cfg_attr(rydshift, rydshift::host(error = "RangeError"))]
+#[cfg_attr(rydshift, rydshift::web(error = "RangeError"))]
 pub struct RangeError(pub JsError);
 
 impl From<RangeError> for crate::Error {
@@ -24,7 +24,7 @@ impl From<RangeError> for crate::Error {
 }
 
 /// A `DOMException` named `InvalidStateError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidStateError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidStateError"))]
 pub struct InvalidStateError(pub DomException);
 
 impl From<InvalidStateError> for crate::Error {
@@ -34,7 +34,7 @@ impl From<InvalidStateError> for crate::Error {
 }
 
 /// A `DOMException` named `SecurityError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "SecurityError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "SecurityError"))]
 pub struct SecurityError(pub DomException);
 
 impl From<SecurityError> for crate::Error {
@@ -44,7 +44,7 @@ impl From<SecurityError> for crate::Error {
 }
 
 /// A `DOMException` named `DataError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "DataError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "DataError"))]
 pub struct DataError(pub DomException);
 
 impl From<DataError> for crate::Error {
@@ -54,7 +54,7 @@ impl From<DataError> for crate::Error {
 }
 
 /// A `DOMException` named `NotFoundError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "NotFoundError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "NotFoundError"))]
 pub struct NotFoundError(pub DomException);
 
 impl From<NotFoundError> for crate::Error {
@@ -64,7 +64,7 @@ impl From<NotFoundError> for crate::Error {
 }
 
 /// A `DOMException` named `InvalidAccessError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidAccessError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidAccessError"))]
 pub struct InvalidAccessError(pub DomException);
 
 impl From<InvalidAccessError> for crate::Error {
@@ -74,7 +74,7 @@ impl From<InvalidAccessError> for crate::Error {
 }
 
 /// A `DOMException` named `TransactionInactiveError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "TransactionInactiveError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "TransactionInactiveError"))]
 pub struct TransactionInactiveError(pub DomException);
 
 impl From<TransactionInactiveError> for crate::Error {
@@ -84,7 +84,7 @@ impl From<TransactionInactiveError> for crate::Error {
 }
 
 /// A `DOMException` named `SyntaxError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "SyntaxError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "SyntaxError"))]
 pub struct SyntaxError(pub DomException);
 
 impl From<SyntaxError> for crate::Error {
@@ -94,7 +94,7 @@ impl From<SyntaxError> for crate::Error {
 }
 
 /// A `DOMException` named `ConstraintError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "ConstraintError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "ConstraintError"))]
 pub struct ConstraintError(pub DomException);
 
 impl From<ConstraintError> for crate::Error {
@@ -104,7 +104,7 @@ impl From<ConstraintError> for crate::Error {
 }
 
 /// A `DOMException` named `ReadOnlyError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "ReadOnlyError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "ReadOnlyError"))]
 pub struct ReadOnlyError(pub DomException);
 
 impl From<ReadOnlyError> for crate::Error {
@@ -114,7 +114,7 @@ impl From<ReadOnlyError> for crate::Error {
 }
 
 /// A `DOMException` named `NotSupportedError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "NotSupportedError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "NotSupportedError"))]
 pub struct NotSupportedError(pub DomException);
 
 impl From<NotSupportedError> for crate::Error {
@@ -124,7 +124,7 @@ impl From<NotSupportedError> for crate::Error {
 }
 
 /// A `DOMException` named `NotAllowedError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "NotAllowedError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "NotAllowedError"))]
 pub struct NotAllowedError(pub DomException);
 
 impl From<NotAllowedError> for crate::Error {
@@ -134,7 +134,7 @@ impl From<NotAllowedError> for crate::Error {
 }
 
 /// A `DOMException` named `InvalidModificationError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidModificationError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidModificationError"))]
 pub struct InvalidModificationError(pub DomException);
 
 impl From<InvalidModificationError> for crate::Error {
@@ -144,7 +144,7 @@ impl From<InvalidModificationError> for crate::Error {
 }
 
 /// A `DOMException` named `IndexSizeError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "IndexSizeError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "IndexSizeError"))]
 pub struct IndexSizeError(pub DomException);
 
 impl From<IndexSizeError> for crate::Error {
@@ -154,7 +154,7 @@ impl From<IndexSizeError> for crate::Error {
 }
 
 /// A `DOMException` named `HierarchyRequestError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "HierarchyRequestError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "HierarchyRequestError"))]
 pub struct HierarchyRequestError(pub DomException);
 
 impl From<HierarchyRequestError> for crate::Error {
@@ -164,7 +164,7 @@ impl From<HierarchyRequestError> for crate::Error {
 }
 
 /// A `DOMException` named `NoModificationAllowedError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "NoModificationAllowedError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "NoModificationAllowedError"))]
 pub struct NoModificationAllowedError(pub DomException);
 
 impl From<NoModificationAllowedError> for crate::Error {
@@ -174,7 +174,7 @@ impl From<NoModificationAllowedError> for crate::Error {
 }
 
 /// A `DOMException` named `InvalidCharacterError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidCharacterError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidCharacterError"))]
 pub struct InvalidCharacterError(pub DomException);
 
 impl From<InvalidCharacterError> for crate::Error {
@@ -184,7 +184,7 @@ impl From<InvalidCharacterError> for crate::Error {
 }
 
 /// A `DOMException` named `NamespaceError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "NamespaceError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "NamespaceError"))]
 pub struct NamespaceError(pub DomException);
 
 impl From<NamespaceError> for crate::Error {
@@ -194,7 +194,7 @@ impl From<NamespaceError> for crate::Error {
 }
 
 /// A `DOMException` named `InvalidNodeTypeError`.
-#[cfg_attr(rydshift, rydshift::host(dom_exception = "InvalidNodeTypeError"))]
+#[cfg_attr(rydshift, rydshift::web(dom_exception = "InvalidNodeTypeError"))]
 pub struct InvalidNodeTypeError(pub DomException);
 
 impl From<InvalidNodeTypeError> for crate::Error {

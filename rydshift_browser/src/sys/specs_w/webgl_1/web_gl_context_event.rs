@@ -5,7 +5,7 @@
 
 /// `WebGLContextEvent`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLContextEvent).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLContextEvent"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLContextEvent"))]
 pub struct WebGlContextEvent {
     pub(in crate::sys) parent: Event,
 }
@@ -13,21 +13,21 @@ pub struct WebGlContextEvent {
 impl std::ops::Deref for WebGlContextEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for WebGlContextEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlContextEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for WebGlContextEvent {
 impl Eq for WebGlContextEvent {}
 
 impl Handle for WebGlContextEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlContextEvent {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLContextEvent"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLContextEvent"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for WebGlContextEvent {
 impl WebGlContextEvent {
     /// `new WebGLContextEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WebGLContextEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WebGLContextEvent", throws))]
     pub fn new(scope: &Global, type_: &str) -> Result<WebGlContextEvent, JsError> {
         let _ = type_;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl WebGlContextEvent {
 
     /// `new WebGLContextEvent(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "WebGLContextEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "WebGLContextEvent", throws))]
     pub fn new_with_event_init(
         scope: &Global,
         type_: &str,
@@ -73,14 +73,14 @@ impl WebGlContextEvent {
 
     /// `WebGLContextEvent.statusMessage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "statusMessage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "statusMessage"))]
     pub fn status_message(&self) -> String {
         match self.absent {}
     }
 }
 
 /// The arguments of `WebGl2RenderingContext::copy_tex_image_2_d`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextCopyTexImage2DArguments {
     pub target: u32,
     pub level: i32,
@@ -93,7 +93,7 @@ pub struct WebGl2RenderingContextCopyTexImage2DArguments {
 }
 
 /// The arguments of `WebGl2RenderingContext::copy_tex_sub_image_2_d`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct WebGl2RenderingContextCopyTexSubImage2DArguments {
     pub target: u32,
     pub level: i32,
@@ -108,28 +108,28 @@ pub struct WebGl2RenderingContextCopyTexSubImage2DArguments {
 impl WebGl2RenderingContext {
     /// `WebGL2RenderingContext.canvas`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "canvas"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "canvas"))]
     pub fn canvas(&self) -> HtmlCanvasElementOrOffscreenCanvas {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.drawingBufferWidth`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "drawingBufferWidth"))]
     pub fn drawing_buffer_width(&self) -> i32 {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.drawingBufferHeight`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "drawingBufferHeight"))]
     pub fn drawing_buffer_height(&self) -> i32 {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.drawingBufferFormat`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferFormat`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "drawingBufferFormat"))]
     pub fn drawing_buffer_format(
         &self,
         feature: crate::features::WebGl2RenderingContextDrawingBufferFormat,
@@ -140,7 +140,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.drawingBufferColorSpace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "drawingBufferColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "drawingBufferColorSpace"))]
     pub fn drawing_buffer_color_space(
         &self,
         feature: crate::features::WebGl2RenderingContextDrawingBufferColorSpace,
@@ -151,7 +151,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.drawingBufferColorSpace`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.WebGL2RenderingContext.drawingBufferColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "drawingBufferColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "drawingBufferColorSpace"))]
     pub fn set_drawing_buffer_color_space(
         &self,
         feature: crate::features::WebGl2RenderingContextDrawingBufferColorSpace,
@@ -163,7 +163,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.unpackColorSpace`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WebGL2RenderingContext.unpackColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "unpackColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "unpackColorSpace"))]
     pub fn unpack_color_space(
         &self,
         feature: crate::features::WebGl2RenderingContextUnpackColorSpace,
@@ -174,7 +174,7 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.unpackColorSpace`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.WebGL2RenderingContext.unpackColorSpace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "unpackColorSpace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "unpackColorSpace"))]
     pub fn set_unpack_color_space(
         &self,
         feature: crate::features::WebGl2RenderingContextUnpackColorSpace,
@@ -186,14 +186,14 @@ impl WebGl2RenderingContext {
 
     /// `WebGL2RenderingContext.getContextAttributes`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getContextAttributes"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getContextAttributes"))]
     pub fn get_context_attributes(&self) -> Option<WebGlContextAttributes> {
         match self.absent {}
     }
 
     /// `WebGL2RenderingContext.isContextLost`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "isContextLost"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "isContextLost"))]
     pub fn is_context_lost(&self) -> bool {
         match self.absent {}
     }

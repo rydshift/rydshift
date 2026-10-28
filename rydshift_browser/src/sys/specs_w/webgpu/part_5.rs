@@ -6,21 +6,21 @@
 impl GpuDevice {
     /// `GPUDevice.features`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.features`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "features"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "features"))]
     pub fn features(&self) -> GpuSupportedFeatures {
         match self.absent {}
     }
 
     /// `GPUDevice.limits`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.limits`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "limits"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "limits"))]
     pub fn limits(&self) -> GpuSupportedLimits {
         match self.absent {}
     }
 
     /// `GPUDevice.adapterInfo`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.adapterInfo`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "adapterInfo"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "adapterInfo"))]
     pub fn adapter_info(&self, feature: crate::features::GpuDeviceAdapterInfo) -> GpuAdapterInfo {
         let _ = feature;
         match self.absent {}
@@ -28,21 +28,21 @@ impl GpuDevice {
 
     /// `GPUDevice.queue`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.queue`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "queue"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "queue"))]
     pub fn queue(&self) -> GpuQueue {
         match self.absent {}
     }
 
     /// `GPUDevice.destroy`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.destroy`).
-    #[cfg_attr(rydshift, rydshift::host(method = "destroy"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "destroy"))]
     pub fn destroy(&self) {
         match self.absent {}
     }
 
     /// `GPUDevice.createBuffer`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createBuffer`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createBuffer", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createBuffer", throws))]
     pub fn create_buffer(&self, descriptor: &GpuBufferDescriptor) -> Result<GpuBuffer, JsError> {
         let _ = descriptor;
         match self.absent {}
@@ -50,7 +50,7 @@ impl GpuDevice {
 
     /// `GPUDevice.createTexture`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createTexture`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createTexture", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createTexture", throws))]
     pub fn create_texture(&self, descriptor: &GpuTextureDescriptor) -> Result<GpuTexture, JsError> {
         let _ = descriptor;
         match self.absent {}
@@ -58,14 +58,14 @@ impl GpuDevice {
 
     /// `GPUDevice.createSampler`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createSampler`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createSampler"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createSampler"))]
     pub fn create_sampler(&self) -> GpuSampler {
         match self.absent {}
     }
 
     /// `GPUDevice.createSampler`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.createSampler`).
-    #[cfg_attr(rydshift, rydshift::host(method = "createSampler"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "createSampler"))]
     pub fn create_sampler_with_descriptor(&self, descriptor: &GpuSamplerDescriptor) -> GpuSampler {
         let _ = descriptor;
         match self.absent {}
@@ -73,7 +73,7 @@ impl GpuDevice {
 
     /// `GPUDevice.importExternalTexture`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.GPUDevice.importExternalTexture`).
-    #[cfg_attr(rydshift, rydshift::host(method = "importExternalTexture", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "importExternalTexture", throws))]
     pub fn import_external_texture(
         &self,
         descriptor: &GpuExternalTextureDescriptor,

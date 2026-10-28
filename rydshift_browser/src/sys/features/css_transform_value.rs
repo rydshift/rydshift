@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `CSSTransformValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTransformValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssTransformValue {
     _detected: (),
@@ -13,7 +13,7 @@ pub struct CssTransformValue {
 
 impl CssTransformValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSTransformValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSTransformValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -21,7 +21,7 @@ impl CssTransformValue {
 
 /// Proof that the scope has `CSSTransformComponent`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTransformComponent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssTransformComponent {
     _detected: (),
@@ -29,7 +29,7 @@ pub struct CssTransformComponent {
 
 impl CssTransformComponent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSTransformComponent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSTransformComponent"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -37,7 +37,7 @@ impl CssTransformComponent {
 
 /// Proof that the scope has `CSSTranslate`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSTranslate`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssTranslate {
     _detected: (),
@@ -45,7 +45,7 @@ pub struct CssTranslate {
 
 impl CssTranslate {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSTranslate"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSTranslate"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -53,7 +53,7 @@ impl CssTranslate {
 
 /// Proof that the scope has `CSSRotate`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSRotate`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssRotate {
     _detected: (),
@@ -61,7 +61,7 @@ pub struct CssRotate {
 
 impl CssRotate {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSRotate"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSRotate"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -69,7 +69,7 @@ impl CssRotate {
 
 /// Proof that the scope has `CSSScale`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSScale`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssScale {
     _detected: (),
@@ -77,7 +77,7 @@ pub struct CssScale {
 
 impl CssScale {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSScale"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSScale"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -85,7 +85,7 @@ impl CssScale {
 
 /// Proof that the scope has `CSSSkew`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSSkew`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssSkew {
     _detected: (),
@@ -93,7 +93,7 @@ pub struct CssSkew {
 
 impl CssSkew {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSSkew"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSSkew"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -101,7 +101,7 @@ impl CssSkew {
 
 /// Proof that the scope has `CSSSkewX`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSSkewX`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssSkewX {
     _detected: (),
@@ -109,7 +109,7 @@ pub struct CssSkewX {
 
 impl CssSkewX {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSSkewX"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSSkewX"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -117,7 +117,7 @@ impl CssSkewX {
 
 /// Proof that the scope has `CSSSkewY`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSSkewY`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssSkewY {
     _detected: (),
@@ -125,7 +125,7 @@ pub struct CssSkewY {
 
 impl CssSkewY {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSSkewY"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSSkewY"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -133,7 +133,7 @@ impl CssSkewY {
 
 /// Proof that the scope has `CSSPerspective`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSPerspective`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssPerspective {
     _detected: (),
@@ -141,7 +141,7 @@ pub struct CssPerspective {
 
 impl CssPerspective {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSPerspective"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSPerspective"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -149,7 +149,7 @@ impl CssPerspective {
 
 /// Proof that the scope has `CSSMatrixComponent`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSMatrixComponent`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssMatrixComponent {
     _detected: (),
@@ -157,7 +157,7 @@ pub struct CssMatrixComponent {
 
 impl CssMatrixComponent {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSMatrixComponent"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSMatrixComponent"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -165,7 +165,7 @@ impl CssMatrixComponent {
 
 /// Proof that the scope has `CSSImageValue`.
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSImageValue`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct CssImageValue {
     _detected: (),
@@ -173,7 +173,7 @@ pub struct CssImageValue {
 
 impl CssImageValue {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "CSSImageValue"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "CSSImageValue"))]
     pub fn detect(scope: &crate::sys::Global) -> Option<Self> {
         match scope.absent {}
     }
@@ -181,7 +181,7 @@ impl CssImageValue {
 
 /// Proof that the scope has `ViewTransition`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ViewTransition`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ViewTransition {
     _detected: (),
@@ -189,7 +189,7 @@ pub struct ViewTransition {
 
 impl ViewTransition {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_global = "ViewTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_global = "ViewTransition"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

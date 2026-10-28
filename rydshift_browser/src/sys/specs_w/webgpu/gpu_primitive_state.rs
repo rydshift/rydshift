@@ -4,201 +4,201 @@
 // again; never edit it.
 
 /// The dictionary `GPUPrimitiveState`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuPrimitiveState {
-    #[cfg_attr(rydshift, rydshift::host(member = "topology"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "topology"))]
     pub topology: Option<GpuPrimitiveTopology>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stripIndexFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stripIndexFormat"))]
     pub strip_index_format: Option<GpuIndexFormat>,
-    #[cfg_attr(rydshift, rydshift::host(member = "frontFace"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frontFace"))]
     pub front_face: Option<GpuFrontFace>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cullMode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cullMode"))]
     pub cull_mode: Option<GpuCullMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "unclippedDepth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "unclippedDepth"))]
     pub unclipped_depth: Option<bool>,
 }
 
 /// The dictionary `GPUDepthStencilState`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuDepthStencilState {
-    #[cfg_attr(rydshift, rydshift::host(member = "format"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "format"))]
     pub format: GpuTextureFormat,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthWriteEnabled"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthWriteEnabled"))]
     pub depth_write_enabled: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthCompare"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthCompare"))]
     pub depth_compare: Option<GpuCompareFunction>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencilFront"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencilFront"))]
     pub stencil_front: Option<GpuStencilFaceState>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencilBack"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencilBack"))]
     pub stencil_back: Option<GpuStencilFaceState>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencilReadMask"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencilReadMask"))]
     pub stencil_read_mask: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencilWriteMask"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencilWriteMask"))]
     pub stencil_write_mask: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthBias"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthBias"))]
     pub depth_bias: Option<i32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthBiasSlopeScale"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthBiasSlopeScale"))]
     pub depth_bias_slope_scale: Option<f32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthBiasClamp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthBiasClamp"))]
     pub depth_bias_clamp: Option<f32>,
 }
 
 /// The dictionary `GPUMultisampleState`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuMultisampleState {
-    #[cfg_attr(rydshift, rydshift::host(member = "count"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "count"))]
     pub count: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mask"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mask"))]
     pub mask: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "alphaToCoverageEnabled"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "alphaToCoverageEnabled"))]
     pub alpha_to_coverage_enabled: Option<bool>,
 }
 
 /// The dictionary `GPUFragmentState`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuFragmentState {
-    #[cfg_attr(rydshift, rydshift::host(member = "module"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "module"))]
     pub module: GpuShaderModule,
-    #[cfg_attr(rydshift, rydshift::host(member = "entryPoint"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "entryPoint"))]
     pub entry_point: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "constants"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "constants"))]
     pub constants: Option<Vec<(String, f64)>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "targets"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "targets"))]
     pub targets: Vec<Option<GpuColorTargetState>>,
 }
 
 /// The enumeration `GPUTextureAspect`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum GpuTextureAspect {
-    #[cfg_attr(rydshift, rydshift::host(value = "all"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "all"))]
     All,
-    #[cfg_attr(rydshift, rydshift::host(value = "stencil-only"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "stencil-only"))]
     StencilOnly,
-    #[cfg_attr(rydshift, rydshift::host(value = "depth-only"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "depth-only"))]
     DepthOnly,
 }
 
 /// The dictionary `GPURenderPassColorAttachment`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuRenderPassColorAttachment {
-    #[cfg_attr(rydshift, rydshift::host(member = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "view"))]
     pub view: GpuTextureOrGpuTextureView,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthSlice"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthSlice"))]
     pub depth_slice: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "resolveTarget"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "resolveTarget"))]
     pub resolve_target: Option<GpuTextureOrGpuTextureView>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clearValue"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clearValue"))]
     pub clear_value: Option<GpuColor>,
-    #[cfg_attr(rydshift, rydshift::host(member = "loadOp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "loadOp"))]
     pub load_op: GpuLoadOp,
-    #[cfg_attr(rydshift, rydshift::host(member = "storeOp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "storeOp"))]
     pub store_op: GpuStoreOp,
 }
 
 /// The dictionary `GPURenderPassDepthStencilAttachment`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuRenderPassDepthStencilAttachment {
-    #[cfg_attr(rydshift, rydshift::host(member = "view"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "view"))]
     pub view: GpuTextureOrGpuTextureView,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthClearValue"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthClearValue"))]
     pub depth_clear_value: Option<f32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthLoadOp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthLoadOp"))]
     pub depth_load_op: Option<GpuLoadOp>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthStoreOp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthStoreOp"))]
     pub depth_store_op: Option<GpuStoreOp>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthReadOnly"))]
     pub depth_read_only: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencilClearValue"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencilClearValue"))]
     pub stencil_clear_value: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencilLoadOp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencilLoadOp"))]
     pub stencil_load_op: Option<GpuLoadOp>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencilStoreOp"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencilStoreOp"))]
     pub stencil_store_op: Option<GpuStoreOp>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencilReadOnly"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencilReadOnly"))]
     pub stencil_read_only: Option<bool>,
 }
 
 /// The dictionary `GPURenderPassTimestampWrites`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuRenderPassTimestampWrites {
-    #[cfg_attr(rydshift, rydshift::host(member = "querySet"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "querySet"))]
     pub query_set: GpuQuerySet,
-    #[cfg_attr(rydshift, rydshift::host(member = "beginningOfPassWriteIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "beginningOfPassWriteIndex"))]
     pub beginning_of_pass_write_index: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "endOfPassWriteIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "endOfPassWriteIndex"))]
     pub end_of_pass_write_index: Option<u32>,
 }
 
 /// The dictionary `GPUComputePassTimestampWrites`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct GpuComputePassTimestampWrites {
-    #[cfg_attr(rydshift, rydshift::host(member = "querySet"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "querySet"))]
     pub query_set: GpuQuerySet,
-    #[cfg_attr(rydshift, rydshift::host(member = "beginningOfPassWriteIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "beginningOfPassWriteIndex"))]
     pub beginning_of_pass_write_index: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "endOfPassWriteIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "endOfPassWriteIndex"))]
     pub end_of_pass_write_index: Option<u32>,
 }
 
 /// The dictionary `GPUOrigin3DDict`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuOrigin3DDict {
-    #[cfg_attr(rydshift, rydshift::host(member = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "x"))]
     pub x: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "y"))]
     pub y: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "z"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "z"))]
     pub z: Option<u32>,
 }
 
 /// The dictionary `GPUOrigin2DDict`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuOrigin2DDict {
-    #[cfg_attr(rydshift, rydshift::host(member = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "x"))]
     pub x: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "y"))]
     pub y: Option<u32>,
 }
 
 /// The dictionary `GPUBufferBindingLayout`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuBufferBindingLayout {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<GpuBufferBindingType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "hasDynamicOffset"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "hasDynamicOffset"))]
     pub has_dynamic_offset: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "minBindingSize"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "minBindingSize"))]
     pub min_binding_size: Option<u64>,
 }
 
 /// The dictionary `GPUSamplerBindingLayout`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuSamplerBindingLayout {
-    #[cfg_attr(rydshift, rydshift::host(member = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "type"))]
     pub type_: Option<GpuSamplerBindingType>,
 }
 
 /// The dictionary `GPUTextureBindingLayout`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct GpuTextureBindingLayout {
-    #[cfg_attr(rydshift, rydshift::host(member = "sampleType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "sampleType"))]
     pub sample_type: Option<GpuTextureSampleType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewDimension"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewDimension"))]
     pub view_dimension: Option<GpuTextureViewDimension>,
-    #[cfg_attr(rydshift, rydshift::host(member = "multisampled"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "multisampled"))]
     pub multisampled: Option<bool>,
 }

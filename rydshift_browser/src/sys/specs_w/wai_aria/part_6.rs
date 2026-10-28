@@ -6,14 +6,14 @@
 impl ElementInternals {
     /// `ElementInternals.role`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "role"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "role"))]
     pub fn role(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.role`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "role"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "role"))]
     pub fn set_role(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -21,7 +21,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaActiveDescendantElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaActiveDescendantElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaActiveDescendantElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaActiveDescendantElement"))]
     pub fn aria_active_descendant_element(
         &self,
         feature: crate::features::ElementInternalsAriaActiveDescendantElement,
@@ -32,7 +32,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaActiveDescendantElement`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaActiveDescendantElement`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaActiveDescendantElement"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaActiveDescendantElement"))]
     pub fn set_aria_active_descendant_element(
         &self,
         feature: crate::features::ElementInternalsAriaActiveDescendantElement,
@@ -44,14 +44,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaAtomic`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaAtomic"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaAtomic"))]
     pub fn aria_atomic(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaAtomic`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaAtomic"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaAtomic"))]
     pub fn set_aria_atomic(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -59,14 +59,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaAutoComplete`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaAutoComplete"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaAutoComplete"))]
     pub fn aria_auto_complete(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaAutoComplete`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaAutoComplete"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaAutoComplete"))]
     pub fn set_aria_auto_complete(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -74,7 +74,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaBrailleLabel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaBrailleLabel`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaBrailleLabel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaBrailleLabel"))]
     pub fn aria_braille_label(
         &self,
         feature: crate::features::ElementInternalsAriaBrailleLabel,
@@ -85,7 +85,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaBrailleLabel`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaBrailleLabel`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaBrailleLabel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaBrailleLabel"))]
     pub fn set_aria_braille_label(
         &self,
         feature: crate::features::ElementInternalsAriaBrailleLabel,
@@ -99,7 +99,7 @@ impl ElementInternals {
 impl ElementInternals {
     /// `ElementInternals.ariaBrailleRoleDescription`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaBrailleRoleDescription`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaBrailleRoleDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaBrailleRoleDescription"))]
     pub fn aria_braille_role_description(
         &self,
         feature: crate::features::ElementInternalsAriaBrailleRoleDescription,
@@ -110,7 +110,7 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaBrailleRoleDescription`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ElementInternals.ariaBrailleRoleDescription`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaBrailleRoleDescription"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaBrailleRoleDescription"))]
     pub fn set_aria_braille_role_description(
         &self,
         feature: crate::features::ElementInternalsAriaBrailleRoleDescription,
@@ -122,14 +122,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaBusy`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaBusy"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaBusy"))]
     pub fn aria_busy(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaBusy`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaBusy"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaBusy"))]
     pub fn set_aria_busy(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -137,14 +137,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaChecked`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaChecked"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaChecked"))]
     pub fn aria_checked(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaChecked`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaChecked"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaChecked"))]
     pub fn set_aria_checked(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -152,14 +152,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaColCount`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaColCount"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaColCount"))]
     pub fn aria_col_count(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaColCount`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaColCount"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaColCount"))]
     pub fn set_aria_col_count(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
@@ -167,14 +167,14 @@ impl ElementInternals {
 
     /// `ElementInternals.ariaColIndex`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ariaColIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ariaColIndex"))]
     pub fn aria_col_index(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `ElementInternals.ariaColIndex`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ariaColIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ariaColIndex"))]
     pub fn set_aria_col_index(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}

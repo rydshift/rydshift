@@ -6,7 +6,7 @@
 impl OffscreenCanvas {
     /// `new OffscreenCanvas(..)`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(constructor = "OffscreenCanvas"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "OffscreenCanvas"))]
     pub fn new(scope: &Global, width: u64, height: u64) -> OffscreenCanvas {
         let _ = (width, height);
         match scope.absent {}
@@ -14,14 +14,14 @@ impl OffscreenCanvas {
 
     /// `OffscreenCanvas.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> u64 {
         match self.absent {}
     }
 
     /// `OffscreenCanvas.width`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "width"))]
     pub fn set_width(&self, value: u64) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl OffscreenCanvas {
 
     /// `OffscreenCanvas.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> u64 {
         match self.absent {}
     }
 
     /// `OffscreenCanvas.height`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "height"))]
     pub fn set_height(&self, value: u64) {
         let _ = value;
         match self.absent {}
@@ -44,7 +44,7 @@ impl OffscreenCanvas {
 
     /// `OffscreenCanvas.getContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getContext", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getContext", throws))]
     pub fn get_context(
         &self,
         context_id: OffscreenRenderingContextId,
@@ -55,7 +55,7 @@ impl OffscreenCanvas {
 
     /// `OffscreenCanvas.getContext`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getContext", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getContext", throws))]
     pub fn get_context_with_options(
         &self,
         context_id: OffscreenRenderingContextId,
@@ -67,21 +67,21 @@ impl OffscreenCanvas {
 
     /// `OffscreenCanvas.transferToImageBitmap`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "transferToImageBitmap", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "transferToImageBitmap", throws))]
     pub fn transfer_to_image_bitmap(&self) -> Result<ImageBitmap, InvalidStateError> {
         match self.absent {}
     }
 
     /// `OffscreenCanvas.convertToBlob`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "convertToBlob", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "convertToBlob", throws, promise))]
     pub fn convert_to_blob(&self) -> Promised<Result<Blob, JsError>> {
         match self.absent {}
     }
 
     /// `OffscreenCanvas.convertToBlob`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "convertToBlob", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "convertToBlob", throws, promise))]
     pub fn convert_to_blob_with_options(
         &self,
         options: &ImageEncodeOptions,
@@ -94,7 +94,7 @@ impl OffscreenCanvas {
 impl OffscreenCanvas {
     /// `OffscreenCanvas.oncontextlost`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextlost_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextlost"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncontextlost"))]
     pub fn oncontextlost(&self, feature: crate::features::OffscreenCanvasOncontextlost) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -102,7 +102,7 @@ impl OffscreenCanvas {
 
     /// `OffscreenCanvas.oncontextlost`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextlost_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextlost"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncontextlost"))]
     pub fn set_oncontextlost(
         &self,
         feature: crate::features::OffscreenCanvasOncontextlost,
@@ -114,7 +114,7 @@ impl OffscreenCanvas {
 
     /// `OffscreenCanvas.oncontextrestored`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextrestored_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "oncontextrestored"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "oncontextrestored"))]
     pub fn oncontextrestored(
         &self,
         feature: crate::features::OffscreenCanvasOncontextrestored,
@@ -125,7 +125,7 @@ impl OffscreenCanvas {
 
     /// `OffscreenCanvas.oncontextrestored`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.OffscreenCanvas.contextrestored_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "oncontextrestored"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "oncontextrestored"))]
     pub fn set_oncontextrestored(
         &self,
         feature: crate::features::OffscreenCanvasOncontextrestored,
@@ -140,21 +140,21 @@ impl OffscreenCanvas {
 /// Baseline widely available.
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "OffscreenCanvasRenderingContext2D")
+    rydshift::web(interface = "OffscreenCanvasRenderingContext2D")
 )]
 pub struct OffscreenCanvasRenderingContext2D {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for OffscreenCanvasRenderingContext2D {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for OffscreenCanvasRenderingContext2D {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -164,7 +164,7 @@ impl PartialEq for OffscreenCanvasRenderingContext2D {
 impl Eq for OffscreenCanvasRenderingContext2D {}
 
 impl Handle for OffscreenCanvasRenderingContext2D {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -173,7 +173,7 @@ impl Handle for OffscreenCanvasRenderingContext2D {
 impl Interface for OffscreenCanvasRenderingContext2D {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "OffscreenCanvasRenderingContext2D")
+        rydshift::web(instance_of = "OffscreenCanvasRenderingContext2D")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -181,7 +181,7 @@ impl Interface for OffscreenCanvasRenderingContext2D {
 }
 
 /// The arguments of `OffscreenCanvasRenderingContext2D::draw_image_with_canvas_image_source_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double_and_unrestricted_double`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct OffscreenCanvasRenderingContext2DDrawImageArguments {
     pub image: CanvasImageSource,
     pub sx: f64,
@@ -195,7 +195,7 @@ pub struct OffscreenCanvasRenderingContext2DDrawImageArguments {
 }
 
 /// The arguments of `OffscreenCanvasRenderingContext2D::put_image_data_with_image_data_and_long_and_long_and_long_and_long_and_long_and_long`, each by its name.
-#[cfg_attr(rydshift, rydshift::host(arguments))]
+#[cfg_attr(rydshift, rydshift::web(arguments))]
 pub struct OffscreenCanvasRenderingContext2DPutImageDataArguments<'a> {
     pub image_data: &'a ImageData,
     pub dx: i32,

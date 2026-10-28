@@ -6,7 +6,7 @@
 impl Keyboard {
     /// `Keyboard.getLayoutMap`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Keyboard.getLayoutMap`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getLayoutMap", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getLayoutMap", throws, promise))]
     pub fn get_layout_map(
         &self,
         feature: crate::features::KeyboardGetLayoutMap,
@@ -18,20 +18,20 @@ impl Keyboard {
 
 /// `KeyboardLayoutMap`: [MDN](https://developer.mozilla.org/docs/Web/API/KeyboardLayoutMap).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.KeyboardLayoutMap`).
-#[cfg_attr(rydshift, rydshift::host(interface = "KeyboardLayoutMap"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "KeyboardLayoutMap"))]
 pub struct KeyboardLayoutMap {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for KeyboardLayoutMap {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for KeyboardLayoutMap {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -41,14 +41,14 @@ impl PartialEq for KeyboardLayoutMap {
 impl Eq for KeyboardLayoutMap {}
 
 impl Handle for KeyboardLayoutMap {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for KeyboardLayoutMap {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "KeyboardLayoutMap"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "KeyboardLayoutMap"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -57,14 +57,14 @@ impl Interface for KeyboardLayoutMap {
 impl KeyboardLayoutMap {
     /// `KeyboardLayoutMap.size`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.KeyboardLayoutMap.size`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "size"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "size"))]
     pub fn size(&self) -> u32 {
         match self.absent {}
     }
 
     /// `KeyboardLayoutMap.get`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.KeyboardLayoutMap.get`).
-    #[cfg_attr(rydshift, rydshift::host(method = "get"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "get"))]
     pub fn get(&self, key: &str) -> Option<String> {
         let _ = key;
         match self.absent {}
@@ -72,7 +72,7 @@ impl KeyboardLayoutMap {
 
     /// `KeyboardLayoutMap.has`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.KeyboardLayoutMap.has`).
-    #[cfg_attr(rydshift, rydshift::host(method = "has"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "has"))]
     pub fn has(&self, key: &str) -> bool {
         let _ = key;
         match self.absent {}
@@ -80,21 +80,21 @@ impl KeyboardLayoutMap {
 
     /// `KeyboardLayoutMap.entries`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.KeyboardLayoutMap.entries`).
-    #[cfg_attr(rydshift, rydshift::host(method = "entries"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "entries"))]
     pub fn entries(&self) -> Vec<(String, String)> {
         match self.absent {}
     }
 
     /// `KeyboardLayoutMap.keys`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.KeyboardLayoutMap.keys`).
-    #[cfg_attr(rydshift, rydshift::host(method = "keys"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "keys"))]
     pub fn keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
     /// `KeyboardLayoutMap.values`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.KeyboardLayoutMap.values`).
-    #[cfg_attr(rydshift, rydshift::host(method = "values"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "values"))]
     pub fn values(&self) -> Vec<String> {
         match self.absent {}
     }

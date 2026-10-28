@@ -6,7 +6,7 @@
 impl NavigateEvent {
     /// `new NavigateEvent(..)`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.NavigateEvent`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "NavigateEvent", throws))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "NavigateEvent", throws))]
     pub fn new(
         scope: &Window,
         feature: crate::features::NavigateEvent,
@@ -19,21 +19,21 @@ impl NavigateEvent {
 
     /// `NavigateEvent.navigationType`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.navigationType`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "navigationType"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "navigationType"))]
     pub fn navigation_type(&self) -> NavigationType {
         match self.absent {}
     }
 
     /// `NavigateEvent.destination`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.destination`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "destination"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "destination"))]
     pub fn destination(&self) -> NavigationDestination {
         match self.absent {}
     }
 
     /// `NavigateEvent.canIntercept`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.canIntercept`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "canIntercept"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "canIntercept"))]
     pub fn can_intercept(&self, feature: crate::features::NavigateEventCanIntercept) -> bool {
         let _ = feature;
         match self.absent {}
@@ -41,42 +41,42 @@ impl NavigateEvent {
 
     /// `NavigateEvent.userInitiated`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.userInitiated`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "userInitiated"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "userInitiated"))]
     pub fn user_initiated(&self) -> bool {
         match self.absent {}
     }
 
     /// `NavigateEvent.hashChange`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.hashChange`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hashChange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hashChange"))]
     pub fn hash_change(&self) -> bool {
         match self.absent {}
     }
 
     /// `NavigateEvent.signal`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.signal`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "signal"))]
     pub fn signal(&self) -> AbortSignal {
         match self.absent {}
     }
 
     /// `NavigateEvent.formData`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.formData`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "formData"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "formData"))]
     pub fn form_data(&self) -> Option<FormData> {
         match self.absent {}
     }
 
     /// `NavigateEvent.downloadRequest`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.downloadRequest`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "downloadRequest"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "downloadRequest"))]
     pub fn download_request(&self) -> Option<String> {
         match self.absent {}
     }
 
     /// `NavigateEvent.info`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.info`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "info"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "info"))]
     pub fn info(&self) -> JsValue {
         match self.absent {}
     }
@@ -85,7 +85,7 @@ impl NavigateEvent {
 impl NavigateEvent {
     /// `NavigateEvent.hasUAVisualTransition`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.hasUAVisualTransition`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hasUAVisualTransition"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hasUAVisualTransition"))]
     pub fn has_ua_visual_transition(
         &self,
         feature: crate::features::NavigateEventHasUaVisualTransition,
@@ -96,7 +96,7 @@ impl NavigateEvent {
 
     /// `NavigateEvent.sourceElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.sourceElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "sourceElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "sourceElement"))]
     pub fn source_element(
         &self,
         feature: crate::features::NavigateEventSourceElement,
@@ -107,7 +107,7 @@ impl NavigateEvent {
 
     /// `NavigateEvent.intercept`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.intercept`).
-    #[cfg_attr(rydshift, rydshift::host(method = "intercept", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "intercept", throws))]
     pub fn intercept(
         &self,
         feature: crate::features::NavigateEventIntercept,
@@ -118,7 +118,7 @@ impl NavigateEvent {
 
     /// `NavigateEvent.intercept`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.intercept`).
-    #[cfg_attr(rydshift, rydshift::host(method = "intercept", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "intercept", throws))]
     pub fn intercept_with_options(
         &self,
         feature: crate::features::NavigateEventIntercept,
@@ -130,7 +130,7 @@ impl NavigateEvent {
 
     /// `NavigateEvent.scroll`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.NavigateEvent.scroll`).
-    #[cfg_attr(rydshift, rydshift::host(method = "scroll", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "scroll", throws))]
     pub fn scroll(
         &self,
         feature: crate::features::NavigateEventScroll,

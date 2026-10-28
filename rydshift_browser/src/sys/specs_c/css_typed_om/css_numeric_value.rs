@@ -5,7 +5,7 @@
 
 /// `CSSNumericValue`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSNumericValue).
 /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSNumericValue"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSNumericValue"))]
 pub struct CssNumericValue {
     pub(in crate::sys) parent: CssStyleValue,
 }
@@ -13,21 +13,21 @@ pub struct CssNumericValue {
 impl std::ops::Deref for CssNumericValue {
     type Target = CssStyleValue;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssStyleValue {
         &self.parent
     }
 }
 
 impl Clone for CssNumericValue {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssNumericValue {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssNumericValue {
 impl Eq for CssNumericValue {}
 
 impl Handle for CssNumericValue {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssNumericValue {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSNumericValue"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSNumericValue"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for CssNumericValue {
 impl CssNumericValue {
     /// `CSSNumericValue.add`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.add`).
-    #[cfg_attr(rydshift, rydshift::host(method = "add", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "add", throws, variadic))]
     pub fn add(&self, values: &[CssNumberish]) -> Result<CssNumericValue, TypeError> {
         let _ = values;
         match self.absent {}
@@ -61,7 +61,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.sub`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.sub`).
-    #[cfg_attr(rydshift, rydshift::host(method = "sub", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "sub", throws, variadic))]
     pub fn sub(&self, values: &[CssNumberish]) -> Result<CssNumericValue, TypeError> {
         let _ = values;
         match self.absent {}
@@ -69,7 +69,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.mul`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.mul`).
-    #[cfg_attr(rydshift, rydshift::host(method = "mul", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "mul", throws, variadic))]
     pub fn mul(&self, values: &[CssNumberish]) -> Result<CssNumericValue, TypeError> {
         let _ = values;
         match self.absent {}
@@ -77,7 +77,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.div`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.div`).
-    #[cfg_attr(rydshift, rydshift::host(method = "div", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "div", throws, variadic))]
     pub fn div(&self, values: &[CssNumberish]) -> Result<CssNumericValue, CssNumericValueDivError> {
         let _ = values;
         match self.absent {}
@@ -85,7 +85,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.min`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.min`).
-    #[cfg_attr(rydshift, rydshift::host(method = "min", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "min", throws, variadic))]
     pub fn min(&self, values: &[CssNumberish]) -> Result<CssNumericValue, TypeError> {
         let _ = values;
         match self.absent {}
@@ -93,7 +93,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.max`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.max`).
-    #[cfg_attr(rydshift, rydshift::host(method = "max", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "max", throws, variadic))]
     pub fn max(&self, values: &[CssNumberish]) -> Result<CssNumericValue, TypeError> {
         let _ = values;
         match self.absent {}
@@ -101,7 +101,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.equals`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.equals`).
-    #[cfg_attr(rydshift, rydshift::host(method = "equals", variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "equals", variadic))]
     pub fn equals(&self, value: &[CssNumberish]) -> bool {
         let _ = value;
         match self.absent {}
@@ -109,7 +109,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.to`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.to`).
-    #[cfg_attr(rydshift, rydshift::host(method = "to", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "to", throws))]
     pub fn to(&self, unit: &str) -> Result<CssUnitValue, CssNumericValueToError> {
         let _ = unit;
         match self.absent {}
@@ -117,7 +117,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.toSum`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.toSum`).
-    #[cfg_attr(rydshift, rydshift::host(method = "toSum", throws, variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "toSum", throws, variadic))]
     pub fn to_sum(&self, units: &[&str]) -> Result<CssMathSum, CssNumericValueToSumError> {
         let _ = units;
         match self.absent {}
@@ -125,7 +125,7 @@ impl CssNumericValue {
 
     /// `CSSNumericValue.type`.
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.type`).
-    #[cfg_attr(rydshift, rydshift::host(method = "type"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "type"))]
     pub fn type_(&self) -> CssNumericType {
         match self.absent {}
     }
@@ -136,7 +136,7 @@ impl CssNumericValue {
     /// Shipped by Blink, WebKit, not by every engine (browser-compat-data `api.CSSNumericValue.parse_static`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(static_method = "CSSNumericValue.parse", throws)
+        rydshift::web(static_method = "CSSNumericValue.parse", throws)
     )]
     pub fn parse(
         scope: &Global,

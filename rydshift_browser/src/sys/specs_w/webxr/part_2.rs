@@ -6,7 +6,7 @@
 impl XrSession {
     /// `XRSession.onsqueeze`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.squeeze_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsqueeze"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsqueeze"))]
     pub fn onsqueeze(&self, feature: crate::features::XrSessionOnsqueeze) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -14,7 +14,7 @@ impl XrSession {
 
     /// `XRSession.onsqueeze`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.squeeze_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsqueeze"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsqueeze"))]
     pub fn set_onsqueeze(
         &self,
         feature: crate::features::XrSessionOnsqueeze,
@@ -26,7 +26,7 @@ impl XrSession {
 
     /// `XRSession.onsqueezestart`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.squeezestart_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsqueezestart"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsqueezestart"))]
     pub fn onsqueezestart(&self, feature: crate::features::XrSessionOnsqueezestart) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -34,7 +34,7 @@ impl XrSession {
 
     /// `XRSession.onsqueezestart`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.squeezestart_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsqueezestart"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsqueezestart"))]
     pub fn set_onsqueezestart(
         &self,
         feature: crate::features::XrSessionOnsqueezestart,
@@ -46,7 +46,7 @@ impl XrSession {
 
     /// `XRSession.onsqueezeend`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.squeezeend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsqueezeend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsqueezeend"))]
     pub fn onsqueezeend(&self, feature: crate::features::XrSessionOnsqueezeend) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -54,7 +54,7 @@ impl XrSession {
 
     /// `XRSession.onsqueezeend`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.squeezeend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsqueezeend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsqueezeend"))]
     pub fn set_onsqueezeend(
         &self,
         feature: crate::features::XrSessionOnsqueezeend,
@@ -66,14 +66,14 @@ impl XrSession {
 
     /// `XRSession.onvisibilitychange`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.visibilitychange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onvisibilitychange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onvisibilitychange"))]
     pub fn onvisibilitychange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `XRSession.onvisibilitychange`, written.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.visibilitychange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onvisibilitychange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onvisibilitychange"))]
     pub fn set_onvisibilitychange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -82,20 +82,20 @@ impl XrSession {
 
 /// `XRRenderState`: [MDN](https://developer.mozilla.org/docs/Web/API/XRRenderState).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRenderState`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRRenderState"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRRenderState"))]
 pub struct XrRenderState {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrRenderState {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrRenderState {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -105,14 +105,14 @@ impl PartialEq for XrRenderState {
 impl Eq for XrRenderState {}
 
 impl Handle for XrRenderState {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrRenderState {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRRenderState"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRRenderState"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -121,28 +121,28 @@ impl Interface for XrRenderState {
 impl XrRenderState {
     /// `XRRenderState.depthNear`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRenderState.depthNear`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthNear"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "depthNear"))]
     pub fn depth_near(&self) -> f64 {
         match self.absent {}
     }
 
     /// `XRRenderState.depthFar`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRenderState.depthFar`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthFar"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "depthFar"))]
     pub fn depth_far(&self) -> f64 {
         match self.absent {}
     }
 
     /// `XRRenderState.inlineVerticalFieldOfView`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRenderState.inlineVerticalFieldOfView`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "inlineVerticalFieldOfView"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "inlineVerticalFieldOfView"))]
     pub fn inline_vertical_field_of_view(&self) -> Option<f64> {
         match self.absent {}
     }
 
     /// `XRRenderState.baseLayer`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRRenderState.baseLayer`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "baseLayer"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "baseLayer"))]
     pub fn base_layer(&self) -> Option<XrWebGlLayer> {
         match self.absent {}
     }
@@ -150,20 +150,20 @@ impl XrRenderState {
 
 /// `XRFrame`: [MDN](https://developer.mozilla.org/docs/Web/API/XRFrame).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRFrame"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRFrame"))]
 pub struct XrFrame {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrFrame {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrFrame {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -173,14 +173,14 @@ impl PartialEq for XrFrame {
 impl Eq for XrFrame {}
 
 impl Handle for XrFrame {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrFrame {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRFrame"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

@@ -8,7 +8,7 @@ impl XrSession {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestHitTestSource`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "requestHitTestSource", throws, promise)
+        rydshift::web(method = "requestHitTestSource", throws, promise)
     )]
     pub fn request_hit_test_source(
         &self,
@@ -23,7 +23,7 @@ impl XrSession {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRSession.requestHitTestSourceForTransientInput`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "requestHitTestSourceForTransientInput", throws, promise)
+        rydshift::web(method = "requestHitTestSourceForTransientInput", throws, promise)
     )]
     pub fn request_hit_test_source_for_transient_input(
         &self,
@@ -38,7 +38,7 @@ impl XrSession {
 impl XrFrame {
     /// `XRFrame.getHitTestResults`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.getHitTestResults`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getHitTestResults", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getHitTestResults", throws))]
     pub fn get_hit_test_results(
         &self,
         feature: crate::features::XrFrameGetHitTestResults,
@@ -52,7 +52,7 @@ impl XrFrame {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRFrame.getHitTestResultsForTransientInput`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "getHitTestResultsForTransientInput", throws)
+        rydshift::web(method = "getHitTestResultsForTransientInput", throws)
     )]
     pub fn get_hit_test_results_for_transient_input(
         &self,
@@ -66,20 +66,20 @@ impl XrFrame {
 
 /// `XRHitTestSource`: [MDN](https://developer.mozilla.org/docs/Web/API/XRHitTestSource).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRHitTestSource`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRHitTestSource"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRHitTestSource"))]
 pub struct XrHitTestSource {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrHitTestSource {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrHitTestSource {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -89,14 +89,14 @@ impl PartialEq for XrHitTestSource {
 impl Eq for XrHitTestSource {}
 
 impl Handle for XrHitTestSource {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrHitTestSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRHitTestSource"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRHitTestSource"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -105,7 +105,7 @@ impl Interface for XrHitTestSource {
 impl XrHitTestSource {
     /// `XRHitTestSource.cancel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRHitTestSource.cancel`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancel"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancel"))]
     pub fn cancel(&self) {
         match self.absent {}
     }
@@ -113,20 +113,20 @@ impl XrHitTestSource {
 
 /// `XRTransientInputHitTestSource`: [MDN](https://developer.mozilla.org/docs/Web/API/XRTransientInputHitTestSource).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRTransientInputHitTestSource`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRTransientInputHitTestSource"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRTransientInputHitTestSource"))]
 pub struct XrTransientInputHitTestSource {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrTransientInputHitTestSource {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrTransientInputHitTestSource {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -136,17 +136,14 @@ impl PartialEq for XrTransientInputHitTestSource {
 impl Eq for XrTransientInputHitTestSource {}
 
 impl Handle for XrTransientInputHitTestSource {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrTransientInputHitTestSource {
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(instance_of = "XRTransientInputHitTestSource")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRTransientInputHitTestSource"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -155,7 +152,7 @@ impl Interface for XrTransientInputHitTestSource {
 impl XrTransientInputHitTestSource {
     /// `XRTransientInputHitTestSource.cancel`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRTransientInputHitTestSource.cancel`).
-    #[cfg_attr(rydshift, rydshift::host(method = "cancel"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "cancel"))]
     pub fn cancel(&self) {
         match self.absent {}
     }
@@ -163,20 +160,20 @@ impl XrTransientInputHitTestSource {
 
 /// `XRHitTestResult`: [MDN](https://developer.mozilla.org/docs/Web/API/XRHitTestResult).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRHitTestResult`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRHitTestResult"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRHitTestResult"))]
 pub struct XrHitTestResult {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrHitTestResult {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrHitTestResult {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -186,14 +183,14 @@ impl PartialEq for XrHitTestResult {
 impl Eq for XrHitTestResult {}
 
 impl Handle for XrHitTestResult {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrHitTestResult {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRHitTestResult"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRHitTestResult"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

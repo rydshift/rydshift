@@ -5,7 +5,7 @@
 
 /// `HTMLFrameSetElement`: [MDN](https://developer.mozilla.org/docs/Web/API/HTMLFrameSetElement).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFrameSetElement`).
-#[cfg_attr(rydshift, rydshift::host(interface = "HTMLFrameSetElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "HTMLFrameSetElement"))]
 pub struct HtmlFrameSetElement {
     pub(in crate::sys) parent: HtmlElement,
 }
@@ -13,21 +13,21 @@ pub struct HtmlFrameSetElement {
 impl std::ops::Deref for HtmlFrameSetElement {
     type Target = HtmlElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &HtmlElement {
         &self.parent
     }
 }
 
 impl Clone for HtmlFrameSetElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for HtmlFrameSetElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for HtmlFrameSetElement {
 impl Eq for HtmlFrameSetElement {}
 
 impl Handle for HtmlFrameSetElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for HtmlFrameSetElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "HTMLFrameSetElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "HTMLFrameSetElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for HtmlFrameSetElement {
 impl HtmlFrameSetElement {
     /// `HTMLFrameSetElement.cols`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFrameSetElement.cols`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "cols"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "cols"))]
     pub fn cols(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLFrameSetElement.cols`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFrameSetElement.cols`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "cols"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "cols"))]
     pub fn set_cols(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -68,14 +68,14 @@ impl HtmlFrameSetElement {
 
     /// `HTMLFrameSetElement.rows`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFrameSetElement.rows`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rows"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rows"))]
     pub fn rows(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLFrameSetElement.rows`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLFrameSetElement.rows`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "rows"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "rows"))]
     pub fn set_rows(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -83,14 +83,14 @@ impl HtmlFrameSetElement {
 
     /// `HTMLFrameSetElement.onafterprint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onafterprint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onafterprint"))]
     pub fn onafterprint(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLFrameSetElement.onafterprint`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onafterprint"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onafterprint"))]
     pub fn set_onafterprint(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -98,14 +98,14 @@ impl HtmlFrameSetElement {
 
     /// `HTMLFrameSetElement.onbeforeprint`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeprint"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeprint"))]
     pub fn onbeforeprint(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `HTMLFrameSetElement.onbeforeprint`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeprint"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeprint"))]
     pub fn set_onbeforeprint(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -113,7 +113,7 @@ impl HtmlFrameSetElement {
 
     /// `HTMLFrameSetElement.onbeforeunload`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onbeforeunload"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onbeforeunload"))]
     pub fn onbeforeunload(
         &self,
         feature: crate::features::HtmlFrameSetElementOnbeforeunload,
@@ -124,7 +124,7 @@ impl HtmlFrameSetElement {
 
     /// `HTMLFrameSetElement.onbeforeunload`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Window.beforeunload_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onbeforeunload"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onbeforeunload"))]
     pub fn set_onbeforeunload(
         &self,
         feature: crate::features::HtmlFrameSetElementOnbeforeunload,

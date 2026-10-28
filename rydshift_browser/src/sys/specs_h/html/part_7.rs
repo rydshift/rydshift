@@ -6,42 +6,42 @@
 impl Document {
     /// `Document.embeds`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "embeds"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "embeds"))]
     pub fn embeds(&self) -> HtmlCollection {
         match self.absent {}
     }
 
     /// `Document.plugins`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "plugins"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "plugins"))]
     pub fn plugins(&self) -> HtmlCollection {
         match self.absent {}
     }
 
     /// `Document.links`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "links"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "links"))]
     pub fn links(&self) -> HtmlCollection {
         match self.absent {}
     }
 
     /// `Document.forms`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "forms"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "forms"))]
     pub fn forms(&self) -> HtmlCollection {
         match self.absent {}
     }
 
     /// `Document.scripts`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "scripts"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scripts"))]
     pub fn scripts(&self) -> HtmlCollection {
         match self.absent {}
     }
 
     /// `Document.getElementsByName`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "getElementsByName"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getElementsByName"))]
     pub fn get_elements_by_name(&self, element_name: &str) -> NodeList {
         let _ = element_name;
         match self.absent {}
@@ -49,21 +49,21 @@ impl Document {
 
     /// `Document.currentScript`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "currentScript"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "currentScript"))]
     pub fn current_script(&self) -> Option<HtmlOrSvgScriptElement> {
         match self.absent {}
     }
 
     /// `Document.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open(&self) -> Result<Document, JsError> {
         match self.absent {}
     }
 
     /// `Document.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open_with_str(&self, unused_1: &str) -> Result<Document, JsError> {
         let _ = unused_1;
         match self.absent {}
@@ -71,7 +71,7 @@ impl Document {
 
     /// `Document.open`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "open", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "open", throws))]
     pub fn open_with_str_and_str(
         &self,
         unused_1: &str,
@@ -85,14 +85,14 @@ impl Document {
 impl Document {
     /// `Document.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws))]
     pub fn close(&self) -> Result<(), InvalidStateError> {
         match self.absent {}
     }
 
     /// `Document.write`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.write`).
-    #[cfg_attr(rydshift, rydshift::host(method = "write", variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", variadic))]
     pub fn write(&self, feature: crate::features::DocumentWrite, text: &[TrustedHtmlOrString]) {
         let _ = (feature, text);
         match self.absent {}
@@ -100,7 +100,7 @@ impl Document {
 
     /// `Document.writeln`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.writeln`).
-    #[cfg_attr(rydshift, rydshift::host(method = "writeln", variadic))]
+    #[cfg_attr(rydshift, rydshift::web(method = "writeln", variadic))]
     pub fn writeln(&self, feature: crate::features::DocumentWriteln, text: &[TrustedHtmlOrString]) {
         let _ = (feature, text);
         match self.absent {}
@@ -108,21 +108,21 @@ impl Document {
 
     /// `Document.hasFocus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "hasFocus", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "hasFocus", throws))]
     pub fn has_focus(&self) -> Result<bool, JsError> {
         match self.absent {}
     }
 
     /// `Document.designMode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "designMode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "designMode"))]
     pub fn design_mode(&self) -> String {
         match self.absent {}
     }
 
     /// `Document.designMode`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "designMode"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "designMode"))]
     pub fn set_design_mode(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -130,7 +130,7 @@ impl Document {
 
     /// `Document.execCommand`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.execCommand`).
-    #[cfg_attr(rydshift, rydshift::host(method = "execCommand"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "execCommand"))]
     pub fn exec_command(
         &self,
         feature: crate::features::DocumentExecCommand,
@@ -142,7 +142,7 @@ impl Document {
 
     /// `Document.execCommand`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.execCommand`).
-    #[cfg_attr(rydshift, rydshift::host(method = "execCommand"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "execCommand"))]
     pub fn exec_command_with_show_ui(
         &self,
         feature: crate::features::DocumentExecCommand,
@@ -155,7 +155,7 @@ impl Document {
 
     /// `Document.execCommand`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.execCommand`).
-    #[cfg_attr(rydshift, rydshift::host(method = "execCommand"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "execCommand"))]
     pub fn exec_command_with_show_ui_and_value(
         &self,
         feature: crate::features::DocumentExecCommand,
@@ -169,7 +169,7 @@ impl Document {
 
     /// `Document.queryCommandEnabled`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.queryCommandEnabled`).
-    #[cfg_attr(rydshift, rydshift::host(method = "queryCommandEnabled"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "queryCommandEnabled"))]
     pub fn query_command_enabled(
         &self,
         feature: crate::features::DocumentQueryCommandEnabled,

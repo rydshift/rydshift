@@ -5,20 +5,20 @@
 
 /// `WebGLObject`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLObject).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.WebGLObject`).
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLObject"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLObject"))]
 pub struct WebGlObject {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WebGlObject {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlObject {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -28,14 +28,14 @@ impl PartialEq for WebGlObject {
 impl Eq for WebGlObject {}
 
 impl Handle for WebGlObject {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlObject {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLObject"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLObject"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -43,7 +43,7 @@ impl Interface for WebGlObject {
 
 /// `WebGLBuffer`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLBuffer).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLBuffer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLBuffer"))]
 pub struct WebGlBuffer {
     pub(in crate::sys) parent: WebGlObject,
 }
@@ -51,21 +51,21 @@ pub struct WebGlBuffer {
 impl std::ops::Deref for WebGlBuffer {
     type Target = WebGlObject;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WebGlObject {
         &self.parent
     }
 }
 
 impl Clone for WebGlBuffer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlBuffer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -75,14 +75,14 @@ impl PartialEq for WebGlBuffer {
 impl Eq for WebGlBuffer {}
 
 impl Handle for WebGlBuffer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlBuffer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLBuffer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -90,7 +90,7 @@ impl Interface for WebGlBuffer {
 
 /// `WebGLFramebuffer`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLFramebuffer).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLFramebuffer"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLFramebuffer"))]
 pub struct WebGlFramebuffer {
     pub(in crate::sys) parent: WebGlObject,
 }
@@ -98,21 +98,21 @@ pub struct WebGlFramebuffer {
 impl std::ops::Deref for WebGlFramebuffer {
     type Target = WebGlObject;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WebGlObject {
         &self.parent
     }
 }
 
 impl Clone for WebGlFramebuffer {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlFramebuffer {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -122,14 +122,14 @@ impl PartialEq for WebGlFramebuffer {
 impl Eq for WebGlFramebuffer {}
 
 impl Handle for WebGlFramebuffer {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlFramebuffer {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLFramebuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLFramebuffer"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -137,7 +137,7 @@ impl Interface for WebGlFramebuffer {
 
 /// `WebGLProgram`: [MDN](https://developer.mozilla.org/docs/Web/API/WebGLProgram).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "WebGLProgram"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "WebGLProgram"))]
 pub struct WebGlProgram {
     pub(in crate::sys) parent: WebGlObject,
 }
@@ -145,21 +145,21 @@ pub struct WebGlProgram {
 impl std::ops::Deref for WebGlProgram {
     type Target = WebGlObject;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &WebGlObject {
         &self.parent
     }
 }
 
 impl Clone for WebGlProgram {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WebGlProgram {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -169,14 +169,14 @@ impl PartialEq for WebGlProgram {
 impl Eq for WebGlProgram {}
 
 impl Handle for WebGlProgram {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for WebGlProgram {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "WebGLProgram"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "WebGLProgram"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

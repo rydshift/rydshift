@@ -6,14 +6,14 @@
 impl SvgViewElement {
     /// `SVGViewElement.viewBox`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "viewBox"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "viewBox"))]
     pub fn view_box(&self) -> SvgAnimatedRect {
         match self.absent {}
     }
 
     /// `SVGViewElement.preserveAspectRatio`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "preserveAspectRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "preserveAspectRatio"))]
     pub fn preserve_aspect_ratio(&self) -> SvgAnimatedPreserveAspectRatio {
         match self.absent {}
     }
@@ -22,7 +22,7 @@ impl SvgViewElement {
 impl Document {
     /// `Document.rootElement`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Document.rootElement`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "rootElement"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "rootElement"))]
     pub fn root_element(
         &self,
         feature: crate::features::DocumentRootElement,
@@ -35,7 +35,7 @@ impl Document {
 impl SvgfeImageElement {
     /// `SVGFEImageElement.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -44,14 +44,14 @@ impl SvgfeImageElement {
 impl SvgAnimationElement {
     /// `SVGAnimationElement.requiredExtensions`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "requiredExtensions"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "requiredExtensions"))]
     pub fn required_extensions(&self) -> SvgStringList {
         match self.absent {}
     }
 
     /// `SVGAnimationElement.systemLanguage`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "systemLanguage"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "systemLanguage"))]
     pub fn system_language(&self) -> SvgStringList {
         match self.absent {}
     }
@@ -60,7 +60,7 @@ impl SvgAnimationElement {
 impl SvgmPathElement {
     /// `SVGMPathElement.href`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "href"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "href"))]
     pub fn href(&self) -> SvgAnimatedString {
         match self.absent {}
     }

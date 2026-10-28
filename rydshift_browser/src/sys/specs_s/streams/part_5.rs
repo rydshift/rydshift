@@ -8,7 +8,7 @@ impl WritableStreamDefaultWriter {
     /// Baseline widely available.
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "WritableStreamDefaultWriter", throws)
+        rydshift::web(constructor = "WritableStreamDefaultWriter", throws)
     )]
     pub fn new(
         scope: &Global,
@@ -20,35 +20,35 @@ impl WritableStreamDefaultWriter {
 
     /// `WritableStreamDefaultWriter.closed`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "closed", promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "closed", promise))]
     pub fn closed(&self) -> Promised<()> {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultWriter.desiredSize`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "desiredSize", throws))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "desiredSize", throws))]
     pub fn desired_size(&self) -> Result<Option<f64>, TypeError> {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultWriter.ready`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ready", promise))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ready", promise))]
     pub fn ready(&self) -> Promised<()> {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultWriter.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "abort", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort", throws, promise))]
     pub fn abort(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultWriter.abort`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "abort", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "abort", throws, promise))]
     pub fn abort_with_reason(&self, reason: &JsValue) -> Promised<Result<(), JsError>> {
         let _ = reason;
         match self.absent {}
@@ -56,28 +56,28 @@ impl WritableStreamDefaultWriter {
 
     /// `WritableStreamDefaultWriter.close`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "close", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "close", throws, promise))]
     pub fn close(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultWriter.releaseLock`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "releaseLock"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "releaseLock"))]
     pub fn release_lock(&self) {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultWriter.write`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "write", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", throws, promise))]
     pub fn write(&self) -> Promised<Result<(), JsError>> {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultWriter.write`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "write", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "write", throws, promise))]
     pub fn write_with_chunk(&self, chunk: &JsValue) -> Promised<Result<(), JsError>> {
         let _ = chunk;
         match self.absent {}
@@ -86,23 +86,20 @@ impl WritableStreamDefaultWriter {
 
 /// `WritableStreamDefaultController`: [MDN](https://developer.mozilla.org/docs/Web/API/WritableStreamDefaultController).
 /// Baseline widely available.
-#[cfg_attr(
-    rydshift,
-    rydshift::host(interface = "WritableStreamDefaultController")
-)]
+#[cfg_attr(rydshift, rydshift::web(interface = "WritableStreamDefaultController"))]
 pub struct WritableStreamDefaultController {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for WritableStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for WritableStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -112,7 +109,7 @@ impl PartialEq for WritableStreamDefaultController {
 impl Eq for WritableStreamDefaultController {}
 
 impl Handle for WritableStreamDefaultController {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -121,7 +118,7 @@ impl Handle for WritableStreamDefaultController {
 impl Interface for WritableStreamDefaultController {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "WritableStreamDefaultController")
+        rydshift::web(instance_of = "WritableStreamDefaultController")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -131,21 +128,21 @@ impl Interface for WritableStreamDefaultController {
 impl WritableStreamDefaultController {
     /// `WritableStreamDefaultController.signal`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "signal"))]
     pub fn signal(&self) -> AbortSignal {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultController.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "error"))]
     pub fn error(&self) {
         match self.absent {}
     }
 
     /// `WritableStreamDefaultController.error`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "error"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "error"))]
     pub fn error_with_e(&self, e: &JsValue) {
         let _ = e;
         match self.absent {}
@@ -154,20 +151,20 @@ impl WritableStreamDefaultController {
 
 /// `TransformStream`: [MDN](https://developer.mozilla.org/docs/Web/API/TransformStream).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "TransformStream"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TransformStream"))]
 pub struct TransformStream {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for TransformStream {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TransformStream {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -177,14 +174,14 @@ impl PartialEq for TransformStream {
 impl Eq for TransformStream {}
 
 impl Handle for TransformStream {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TransformStream {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TransformStream"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TransformStream"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

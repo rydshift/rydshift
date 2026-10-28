@@ -6,56 +6,56 @@
 impl XrWebGlSubImage {
     /// `XRWebGLSubImage.colorTexture`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage.colorTexture`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "colorTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "colorTexture"))]
     pub fn color_texture(&self) -> WebGlTexture {
         match self.absent {}
     }
 
     /// `XRWebGLSubImage.depthStencilTexture`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage.depthStencilTexture`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthStencilTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "depthStencilTexture"))]
     pub fn depth_stencil_texture(&self) -> Option<WebGlTexture> {
         match self.absent {}
     }
 
     /// `XRWebGLSubImage.motionVectorTexture`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage.motionVectorTexture`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "motionVectorTexture"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "motionVectorTexture"))]
     pub fn motion_vector_texture(&self) -> Option<WebGlTexture> {
         match self.absent {}
     }
 
     /// `XRWebGLSubImage.imageIndex`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage.imageIndex`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "imageIndex"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "imageIndex"))]
     pub fn image_index(&self) -> Option<u32> {
         match self.absent {}
     }
 
     /// `XRWebGLSubImage.colorTextureWidth`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage.colorTextureWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "colorTextureWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "colorTextureWidth"))]
     pub fn color_texture_width(&self) -> u32 {
         match self.absent {}
     }
 
     /// `XRWebGLSubImage.colorTextureHeight`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage.colorTextureHeight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "colorTextureHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "colorTextureHeight"))]
     pub fn color_texture_height(&self) -> u32 {
         match self.absent {}
     }
 
     /// `XRWebGLSubImage.depthStencilTextureWidth`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage.depthStencilTextureWidth`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthStencilTextureWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "depthStencilTextureWidth"))]
     pub fn depth_stencil_texture_width(&self) -> Option<u32> {
         match self.absent {}
     }
 
     /// `XRWebGLSubImage.depthStencilTextureHeight`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLSubImage.depthStencilTextureHeight`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "depthStencilTextureHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "depthStencilTextureHeight"))]
     pub fn depth_stencil_texture_height(&self) -> Option<u32> {
         match self.absent {}
     }
@@ -63,20 +63,20 @@ impl XrWebGlSubImage {
 
 /// `XRWebGLBinding`: [MDN](https://developer.mozilla.org/docs/Web/API/XRWebGLBinding).
 /// Shipped by Blink, not by every engine (browser-compat-data `api.XRWebGLBinding`).
-#[cfg_attr(rydshift, rydshift::host(interface = "XRWebGLBinding"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "XRWebGLBinding"))]
 pub struct XrWebGlBinding {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for XrWebGlBinding {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for XrWebGlBinding {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -86,14 +86,14 @@ impl PartialEq for XrWebGlBinding {
 impl Eq for XrWebGlBinding {}
 
 impl Handle for XrWebGlBinding {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for XrWebGlBinding {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "XRWebGLBinding"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "XRWebGLBinding"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

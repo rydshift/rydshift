@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.locks`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "locks"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "locks"))]
     pub fn locks(&self) -> LockManager {
         match self.absent {}
     }
@@ -15,7 +15,7 @@ impl Navigator {
 impl WorkerNavigator {
     /// `WorkerNavigator.locks`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "locks"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "locks"))]
     pub fn locks(&self) -> LockManager {
         match self.absent {}
     }
@@ -23,20 +23,20 @@ impl WorkerNavigator {
 
 /// `LockManager`: [MDN](https://developer.mozilla.org/docs/Web/API/LockManager).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "LockManager"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "LockManager"))]
 pub struct LockManager {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for LockManager {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for LockManager {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -46,14 +46,14 @@ impl PartialEq for LockManager {
 impl Eq for LockManager {}
 
 impl Handle for LockManager {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for LockManager {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "LockManager"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "LockManager"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -62,7 +62,7 @@ impl Interface for LockManager {
 impl LockManager {
     /// `LockManager.request`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "request", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "request", throws, promise))]
     pub fn request_with_str_and_lock_granted_callback(
         &self,
         name: &str,
@@ -74,7 +74,7 @@ impl LockManager {
 
     /// `LockManager.request`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "request", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "request", throws, promise))]
     pub fn request_with_str_and_lock_options_and_lock_granted_callback(
         &self,
         name: &str,
@@ -87,7 +87,7 @@ impl LockManager {
 
     /// `LockManager.query`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "query", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "query", throws, promise))]
     pub fn query(&self) -> Promised<Result<LockManagerSnapshot, JsError>> {
         match self.absent {}
     }
@@ -95,20 +95,20 @@ impl LockManager {
 
 /// `Lock`: [MDN](https://developer.mozilla.org/docs/Web/API/Lock).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "Lock"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "Lock"))]
 pub struct Lock {
     pub(in crate::sys) absent: Absent,
 }
 
 impl Clone for Lock {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for Lock {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -118,14 +118,14 @@ impl PartialEq for Lock {
 impl Eq for Lock {}
 
 impl Handle for Lock {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for Lock {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Lock"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Lock"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -134,61 +134,61 @@ impl Interface for Lock {
 impl Lock {
     /// `Lock.name`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `Lock.mode`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "mode"))]
     pub fn mode(&self) -> LockMode {
         match self.absent {}
     }
 }
 
 /// The dictionary `LockOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LockOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mode"))]
     pub mode: Option<LockMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "ifAvailable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "ifAvailable"))]
     pub if_available: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "steal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "steal"))]
     pub steal: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "signal"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "signal"))]
     pub signal: Option<AbortSignal>,
 }
 
 /// The dictionary `LockManagerSnapshot`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LockManagerSnapshot {
-    #[cfg_attr(rydshift, rydshift::host(member = "held"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "held"))]
     pub held: Option<Vec<LockInfo>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "pending"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "pending"))]
     pub pending: Option<Vec<LockInfo>>,
 }
 
 /// The enumeration `LockMode`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum LockMode {
-    #[cfg_attr(rydshift, rydshift::host(value = "shared"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "shared"))]
     Shared,
-    #[cfg_attr(rydshift, rydshift::host(value = "exclusive"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "exclusive"))]
     Exclusive,
 }
 
 /// The dictionary `LockInfo`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct LockInfo {
-    #[cfg_attr(rydshift, rydshift::host(member = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "name"))]
     pub name: Option<String>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mode"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mode"))]
     pub mode: Option<LockMode>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clientId"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clientId"))]
     pub client_id: Option<String>,
 }

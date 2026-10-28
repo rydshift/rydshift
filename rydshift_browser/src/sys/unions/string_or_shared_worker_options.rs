@@ -4,10 +4,10 @@
 // again; never edit it.
 
 /// One of the platform's types the union `StringOrSharedWorkerOptions` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrSharedWorkerOptions {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     SharedWorkerOptions(Box<SharedWorkerOptions>),
 }
@@ -31,12 +31,12 @@ impl From<SharedWorkerOptions> for StringOrSharedWorkerOptions {
 }
 
 /// One of the platform's types the union `ElementOrDocument` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ElementOrDocument {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Element"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Element"))]
     Element(Element),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Document"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Document"))]
     Document(Document),
 }
 
@@ -53,12 +53,12 @@ impl From<Document> for ElementOrDocument {
 }
 
 /// One of the platform's types the union `MediaStreamTrackAudioStatsOrMediaStreamTrackVideoStats` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum MediaStreamTrackAudioStatsOrMediaStreamTrackVideoStats {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaStreamTrackAudioStats"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaStreamTrackAudioStats"))]
     MediaStreamTrackAudioStats(MediaStreamTrackAudioStats),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaStreamTrackVideoStats"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaStreamTrackVideoStats"))]
     MediaStreamTrackVideoStats(MediaStreamTrackVideoStats),
 }
 
@@ -75,7 +75,7 @@ impl From<MediaStreamTrackVideoStats> for MediaStreamTrackAudioStatsOrMediaStrea
 }
 
 /// One of the platform's types the union `ObserverUnion` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ObserverUnion {
     ObservableSubscriptionCallback(JsFunction),
@@ -95,7 +95,7 @@ impl From<SubscriptionObserver> for ObserverUnion {
 }
 
 /// One of the platform's types the union `ObservableInspectorUnion` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum ObservableInspectorUnion {
     ObservableSubscriptionCallback(JsFunction),
@@ -115,12 +115,12 @@ impl From<ObservableInspector> for ObservableInspectorUnion {
 }
 
 /// One of the platform's types the union `RotationMatrixType` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum RotationMatrixType {
     Float32Array(JsValue),
     Float64Array(JsValue),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "DOMMatrix"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "DOMMatrix"))]
     DomMatrix(DomMatrix),
 }
 
@@ -131,12 +131,12 @@ impl From<DomMatrix> for RotationMatrixType {
 }
 
 /// One of the platform's types the union `LanguageModelPromptResult` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum LanguageModelPromptResult {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     LanguageModelMessageContentSequence(Vec<LanguageModelMessageContent>),
 }
 
@@ -159,12 +159,12 @@ impl From<Vec<LanguageModelMessageContent>> for LanguageModelPromptResult {
 }
 
 /// One of the platform's types the union `LanguageModelPrompt` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum LanguageModelPrompt {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     LanguageModelMessageSequence(Vec<LanguageModelMessage>),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -187,12 +187,12 @@ impl From<&str> for LanguageModelPrompt {
 }
 
 /// One of the platform's types the union `BlobOrMediaSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BlobOrMediaSource {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Blob"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Blob"))]
     Blob(Blob),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "MediaSource"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "MediaSource"))]
     MediaSource(MediaSource),
 }
 

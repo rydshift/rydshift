@@ -6,7 +6,7 @@
 impl Navigator {
     /// `Navigator.vibrate`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.Navigator.vibrate`).
-    #[cfg_attr(rydshift, rydshift::host(method = "vibrate"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "vibrate"))]
     pub fn vibrate(
         &self,
         feature: crate::features::NavigatorVibrate,

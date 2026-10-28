@@ -6,7 +6,7 @@
 impl GravitySensor {
     /// `new GravitySensor(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GravitySensor.GravitySensor`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GravitySensor"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GravitySensor"))]
     pub fn new(scope: &Window, feature: crate::features::GravitySensor) -> GravitySensor {
         let _ = feature;
         match scope.absent {}
@@ -14,7 +14,7 @@ impl GravitySensor {
 
     /// `new GravitySensor(..)`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.GravitySensor.GravitySensor`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "GravitySensor"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "GravitySensor"))]
     pub fn new_with_options(
         scope: &Window,
         feature: crate::features::GravitySensor,
@@ -26,21 +26,21 @@ impl GravitySensor {
 }
 
 /// The dictionary `AccelerometerSensorOptions`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct AccelerometerSensorOptions {
-    #[cfg_attr(rydshift, rydshift::host(member = "frequency"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "frequency"))]
     pub frequency: Option<f64>,
-    #[cfg_attr(rydshift, rydshift::host(member = "referenceFrame"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "referenceFrame"))]
     pub reference_frame: Option<AccelerometerLocalCoordinateSystem>,
 }
 
 /// The enumeration `AccelerometerLocalCoordinateSystem`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum AccelerometerLocalCoordinateSystem {
-    #[cfg_attr(rydshift, rydshift::host(value = "device"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "device"))]
     Device,
-    #[cfg_attr(rydshift, rydshift::host(value = "screen"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "screen"))]
     Screen,
 }

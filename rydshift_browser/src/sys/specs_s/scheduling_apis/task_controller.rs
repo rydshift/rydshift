@@ -5,7 +5,7 @@
 
 /// `TaskController`: [MDN](https://developer.mozilla.org/docs/Web/API/TaskController).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskController`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TaskController"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TaskController"))]
 pub struct TaskController {
     pub(in crate::sys) parent: AbortController,
 }
@@ -13,21 +13,21 @@ pub struct TaskController {
 impl std::ops::Deref for TaskController {
     type Target = AbortController;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AbortController {
         &self.parent
     }
 }
 
 impl Clone for TaskController {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TaskController {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for TaskController {
 impl Eq for TaskController {}
 
 impl Handle for TaskController {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TaskController {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TaskController"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TaskController"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,7 +53,7 @@ impl Interface for TaskController {
 impl TaskController {
     /// `new TaskController(..)`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskController.TaskController`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TaskController"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TaskController"))]
     pub fn new(scope: &Global, feature: crate::features::TaskController) -> TaskController {
         let _ = feature;
         match scope.absent {}
@@ -61,7 +61,7 @@ impl TaskController {
 
     /// `new TaskController(..)`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskController.TaskController`).
-    #[cfg_attr(rydshift, rydshift::host(constructor = "TaskController"))]
+    #[cfg_attr(rydshift, rydshift::web(constructor = "TaskController"))]
     pub fn new_with_init(
         scope: &Global,
         feature: crate::features::TaskController,
@@ -73,7 +73,7 @@ impl TaskController {
 
     /// `TaskController.setPriority`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskController.setPriority`).
-    #[cfg_attr(rydshift, rydshift::host(method = "setPriority", throws))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setPriority", throws))]
     pub fn set_priority(&self, priority: TaskPriority) -> Result<(), JsError> {
         let _ = priority;
         match self.absent {}
@@ -82,7 +82,7 @@ impl TaskController {
 
 /// `TaskSignal`: [MDN](https://developer.mozilla.org/docs/Web/API/TaskSignal).
 /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskSignal`).
-#[cfg_attr(rydshift, rydshift::host(interface = "TaskSignal"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "TaskSignal"))]
 pub struct TaskSignal {
     pub(in crate::sys) parent: AbortSignal,
 }
@@ -90,21 +90,21 @@ pub struct TaskSignal {
 impl std::ops::Deref for TaskSignal {
     type Target = AbortSignal;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &AbortSignal {
         &self.parent
     }
 }
 
 impl Clone for TaskSignal {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for TaskSignal {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -114,14 +114,14 @@ impl PartialEq for TaskSignal {
 impl Eq for TaskSignal {}
 
 impl Handle for TaskSignal {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for TaskSignal {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "TaskSignal"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "TaskSignal"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -130,7 +130,7 @@ impl Interface for TaskSignal {
 impl TaskSignal {
     /// `TaskSignal.any`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskSignal.any_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "TaskSignal.any"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "TaskSignal.any"))]
     pub fn any(
         scope: &Global,
         feature: crate::features::TaskSignalAny,
@@ -142,7 +142,7 @@ impl TaskSignal {
 
     /// `TaskSignal.any`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskSignal.any_static`).
-    #[cfg_attr(rydshift, rydshift::host(static_method = "TaskSignal.any"))]
+    #[cfg_attr(rydshift, rydshift::web(static_method = "TaskSignal.any"))]
     pub fn any_with_init(
         scope: &Global,
         feature: crate::features::TaskSignalAny,
@@ -155,21 +155,21 @@ impl TaskSignal {
 
     /// `TaskSignal.priority`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskSignal.priority`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "priority"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "priority"))]
     pub fn priority(&self) -> TaskPriority {
         match self.absent {}
     }
 
     /// `TaskSignal.onprioritychange`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskSignal.prioritychange_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onprioritychange"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onprioritychange"))]
     pub fn onprioritychange(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `TaskSignal.onprioritychange`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.TaskSignal.prioritychange_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onprioritychange"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onprioritychange"))]
     pub fn set_onprioritychange(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -179,7 +179,7 @@ impl TaskSignal {
 impl Global {
     /// `Global.scheduler`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.scheduler`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "scheduler"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "scheduler"))]
     pub fn scheduler(&self, feature: crate::features::GlobalScheduler) -> Scheduler {
         let _ = feature;
         match self.absent {}

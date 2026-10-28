@@ -5,7 +5,7 @@
 
 /// `CSSPositionTryRule`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSPositionTryRule).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryRule`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSPositionTryRule"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSPositionTryRule"))]
 pub struct CssPositionTryRule {
     pub(in crate::sys) parent: CssRule,
 }
@@ -13,21 +13,21 @@ pub struct CssPositionTryRule {
 impl std::ops::Deref for CssPositionTryRule {
     type Target = CssRule;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssRule {
         &self.parent
     }
 }
 
 impl Clone for CssPositionTryRule {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssPositionTryRule {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for CssPositionTryRule {
 impl Eq for CssPositionTryRule {}
 
 impl Handle for CssPositionTryRule {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssPositionTryRule {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSPositionTryRule"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSPositionTryRule"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -53,14 +53,14 @@ impl Interface for CssPositionTryRule {
 impl CssPositionTryRule {
     /// `CSSPositionTryRule.name`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryRule.name`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "name"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "name"))]
     pub fn name(&self) -> String {
         match self.absent {}
     }
 
     /// `CSSPositionTryRule.style`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryRule.style`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "style"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "style"))]
     pub fn style(&self) -> CssPositionTryDescriptors {
         match self.absent {}
     }
@@ -68,7 +68,7 @@ impl CssPositionTryRule {
 
 /// `CSSPositionTryDescriptors`: [MDN](https://developer.mozilla.org/docs/Web/API/CSSPositionTryDescriptors).
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.CSSPositionTryDescriptors`).
-#[cfg_attr(rydshift, rydshift::host(interface = "CSSPositionTryDescriptors"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "CSSPositionTryDescriptors"))]
 pub struct CssPositionTryDescriptors {
     pub(in crate::sys) parent: CssStyleDeclaration,
 }
@@ -76,21 +76,21 @@ pub struct CssPositionTryDescriptors {
 impl std::ops::Deref for CssPositionTryDescriptors {
     type Target = CssStyleDeclaration;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &CssStyleDeclaration {
         &self.parent
     }
 }
 
 impl Clone for CssPositionTryDescriptors {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for CssPositionTryDescriptors {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -100,14 +100,14 @@ impl PartialEq for CssPositionTryDescriptors {
 impl Eq for CssPositionTryDescriptors {}
 
 impl Handle for CssPositionTryDescriptors {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for CssPositionTryDescriptors {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "CSSPositionTryDescriptors"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "CSSPositionTryDescriptors"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

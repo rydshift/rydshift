@@ -7,7 +7,7 @@
 /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic`).
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "BluetoothRemoteGATTCharacteristic")
+    rydshift::web(interface = "BluetoothRemoteGATTCharacteristic")
 )]
 pub struct BluetoothRemoteGattCharacteristic {
     pub(in crate::sys) parent: EventTarget,
@@ -16,21 +16,21 @@ pub struct BluetoothRemoteGattCharacteristic {
 impl std::ops::Deref for BluetoothRemoteGattCharacteristic {
     type Target = EventTarget;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &EventTarget {
         &self.parent
     }
 }
 
 impl Clone for BluetoothRemoteGattCharacteristic {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for BluetoothRemoteGattCharacteristic {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -40,7 +40,7 @@ impl PartialEq for BluetoothRemoteGattCharacteristic {
 impl Eq for BluetoothRemoteGattCharacteristic {}
 
 impl Handle for BluetoothRemoteGattCharacteristic {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -49,7 +49,7 @@ impl Handle for BluetoothRemoteGattCharacteristic {
 impl Interface for BluetoothRemoteGattCharacteristic {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "BluetoothRemoteGATTCharacteristic")
+        rydshift::web(instance_of = "BluetoothRemoteGATTCharacteristic")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -59,35 +59,35 @@ impl Interface for BluetoothRemoteGattCharacteristic {
 impl BluetoothRemoteGattCharacteristic {
     /// `BluetoothRemoteGATTCharacteristic.service`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.service`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "service"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "service"))]
     pub fn service(&self) -> BluetoothRemoteGattService {
         match self.absent {}
     }
 
     /// `BluetoothRemoteGATTCharacteristic.uuid`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.uuid`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "uuid"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "uuid"))]
     pub fn uuid(&self) -> String {
         match self.absent {}
     }
 
     /// `BluetoothRemoteGATTCharacteristic.properties`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.properties`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "properties"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "properties"))]
     pub fn properties(&self) -> BluetoothCharacteristicProperties {
         match self.absent {}
     }
 
     /// `BluetoothRemoteGATTCharacteristic.value`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.value`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "value"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "value"))]
     pub fn value(&self) -> Option<Vec<u8>> {
         match self.absent {}
     }
 
     /// `BluetoothRemoteGATTCharacteristic.getDescriptor`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.getDescriptor`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getDescriptor", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDescriptor", throws, promise))]
     pub fn get_descriptor(
         &self,
         feature: crate::features::BluetoothRemoteGattCharacteristicGetDescriptor,
@@ -99,7 +99,7 @@ impl BluetoothRemoteGattCharacteristic {
 
     /// `BluetoothRemoteGATTCharacteristic.getDescriptors`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.getDescriptors`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getDescriptors", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDescriptors", throws, promise))]
     pub fn get_descriptors(
         &self,
         feature: crate::features::BluetoothRemoteGattCharacteristicGetDescriptors,
@@ -110,7 +110,7 @@ impl BluetoothRemoteGattCharacteristic {
 
     /// `BluetoothRemoteGATTCharacteristic.getDescriptors`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.getDescriptors`).
-    #[cfg_attr(rydshift, rydshift::host(method = "getDescriptors", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "getDescriptors", throws, promise))]
     pub fn get_descriptors_with_descriptor(
         &self,
         feature: crate::features::BluetoothRemoteGattCharacteristicGetDescriptors,
@@ -122,14 +122,14 @@ impl BluetoothRemoteGattCharacteristic {
 
     /// `BluetoothRemoteGATTCharacteristic.readValue`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.readValue`).
-    #[cfg_attr(rydshift, rydshift::host(method = "readValue", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "readValue", throws, promise))]
     pub fn read_value(&self) -> Promised<Result<Vec<u8>, JsError>> {
         match self.absent {}
     }
 
     /// `BluetoothRemoteGATTCharacteristic.writeValue`.
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.writeValue`).
-    #[cfg_attr(rydshift, rydshift::host(method = "writeValue", throws, promise))]
+    #[cfg_attr(rydshift, rydshift::web(method = "writeValue", throws, promise))]
     pub fn write_value(&self, value: &[u8]) -> Promised<Result<(), JsError>> {
         let _ = value;
         match self.absent {}
@@ -139,7 +139,7 @@ impl BluetoothRemoteGattCharacteristic {
     /// Shipped by Blink, not by every engine (browser-compat-data `api.BluetoothRemoteGATTCharacteristic.writeValueWithResponse`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(method = "writeValueWithResponse", throws, promise)
+        rydshift::web(method = "writeValueWithResponse", throws, promise)
     )]
     pub fn write_value_with_response(
         &self,

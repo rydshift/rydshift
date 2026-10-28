@@ -6,14 +6,14 @@
 impl SvgElement {
     /// `SVGElement.onmouseout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseout"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmouseout"))]
     pub fn onmouseout(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onmouseout`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseout"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmouseout"))]
     pub fn set_onmouseout(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl SvgElement {
 
     /// `SVGElement.onmouseover`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseover"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmouseover"))]
     pub fn onmouseover(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onmouseover`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseover"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmouseover"))]
     pub fn set_onmouseover(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl SvgElement {
 
     /// `SVGElement.onmouseup`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onmouseup"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onmouseup"))]
     pub fn onmouseup(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onmouseup`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onmouseup"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onmouseup"))]
     pub fn set_onmouseup(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl SvgElement {
 
     /// `SVGElement.onpaste`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpaste"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpaste"))]
     pub fn onpaste(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onpaste`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpaste"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpaste"))]
     pub fn set_onpaste(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -66,14 +66,14 @@ impl SvgElement {
 
     /// `SVGElement.onscroll`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscroll"))]
     pub fn onscroll(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onscroll`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscroll"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscroll"))]
     pub fn set_onscroll(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -83,7 +83,7 @@ impl SvgElement {
 impl SvgElement {
     /// `SVGElement.onscrollend`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onscrollend"))]
     pub fn onscrollend(&self, feature: crate::features::SvgElementOnscrollend) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -91,7 +91,7 @@ impl SvgElement {
 
     /// `SVGElement.onscrollend`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.scrollend_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onscrollend"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onscrollend"))]
     pub fn set_onscrollend(
         &self,
         feature: crate::features::SvgElementOnscrollend,
@@ -103,14 +103,14 @@ impl SvgElement {
 
     /// `SVGElement.onsecuritypolicyviolation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onsecuritypolicyviolation"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onsecuritypolicyviolation"))]
     pub fn onsecuritypolicyviolation(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `SVGElement.onsecuritypolicyviolation`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onsecuritypolicyviolation"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onsecuritypolicyviolation"))]
     pub fn set_onsecuritypolicyviolation(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -118,7 +118,7 @@ impl SvgElement {
 
     /// `SVGElement.onwheel`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onwheel"))]
     pub fn onwheel(&self, feature: crate::features::SvgElementOnwheel) -> JsValue {
         let _ = feature;
         match self.absent {}
@@ -126,7 +126,7 @@ impl SvgElement {
 
     /// `SVGElement.onwheel`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.wheel_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onwheel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onwheel"))]
     pub fn set_onwheel(
         &self,
         feature: crate::features::SvgElementOnwheel,
@@ -138,21 +138,21 @@ impl SvgElement {
 
     /// `SVGElement.dataset`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "dataset"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "dataset"))]
     pub fn dataset(&self) -> DomStringMap {
         match self.absent {}
     }
 
     /// `SVGElement.nonce`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "nonce"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "nonce"))]
     pub fn nonce(&self) -> String {
         match self.absent {}
     }
 
     /// `SVGElement.nonce`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "nonce"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "nonce"))]
     pub fn set_nonce(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -160,7 +160,7 @@ impl SvgElement {
 
     /// `SVGElement.autofocus`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "autofocus"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "autofocus"))]
     pub fn autofocus(&self) -> bool {
         match self.absent {}
     }

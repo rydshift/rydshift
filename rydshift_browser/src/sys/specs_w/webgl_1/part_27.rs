@@ -177,41 +177,41 @@ impl WebGl2RenderingContext {
 }
 
 /// The dictionary `WebGLContextAttributes`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct WebGlContextAttributes {
-    #[cfg_attr(rydshift, rydshift::host(member = "alpha"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "alpha"))]
     pub alpha: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depth"))]
     pub depth: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "stencil"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "stencil"))]
     pub stencil: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "antialias"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "antialias"))]
     pub antialias: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "premultipliedAlpha"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "premultipliedAlpha"))]
     pub premultiplied_alpha: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "preserveDrawingBuffer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "preserveDrawingBuffer"))]
     pub preserve_drawing_buffer: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "powerPreference"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "powerPreference"))]
     pub power_preference: Option<WebGlPowerPreference>,
-    #[cfg_attr(rydshift, rydshift::host(member = "failIfMajorPerformanceCaveat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "failIfMajorPerformanceCaveat"))]
     pub fail_if_major_performance_caveat: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "desynchronized"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "desynchronized"))]
     pub desynchronized: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "xrCompatible"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "xrCompatible"))]
     pub xr_compatible: Option<bool>,
 }
 
 /// The dictionary `WebGLContextEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct WebGlContextEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "statusMessage"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "statusMessage"))]
     pub status_message: Option<String>,
 }

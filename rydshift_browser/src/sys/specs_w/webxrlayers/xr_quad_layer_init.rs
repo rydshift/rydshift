@@ -4,155 +4,155 @@
 // again; never edit it.
 
 /// The dictionary `XRQuadLayerInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrQuadLayerInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "space"))]
     pub space: XrSpace,
-    #[cfg_attr(rydshift, rydshift::host(member = "textureType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "textureType"))]
     pub texture_type: Option<XrTextureType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorFormat"))]
     pub color_format: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthFormat"))]
     pub depth_format: Option<Option<u32>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mipLevels"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mipLevels"))]
     pub mip_levels: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewPixelWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewPixelWidth"))]
     pub view_pixel_width: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewPixelHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewPixelHeight"))]
     pub view_pixel_height: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "layout"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "layout"))]
     pub layout: Option<XrLayerLayout>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isStatic"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isStatic"))]
     pub is_static: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clearOnAccess"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clearOnAccess"))]
     pub clear_on_access: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "transform"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "transform"))]
     pub transform: Option<Option<XrRigidTransform>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "width"))]
     pub width: Option<f32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "height"))]
     pub height: Option<f32>,
 }
 
 /// The dictionary `XRCylinderLayerInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrCylinderLayerInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "space"))]
     pub space: XrSpace,
-    #[cfg_attr(rydshift, rydshift::host(member = "textureType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "textureType"))]
     pub texture_type: Option<XrTextureType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorFormat"))]
     pub color_format: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthFormat"))]
     pub depth_format: Option<Option<u32>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mipLevels"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mipLevels"))]
     pub mip_levels: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewPixelWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewPixelWidth"))]
     pub view_pixel_width: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewPixelHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewPixelHeight"))]
     pub view_pixel_height: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "layout"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "layout"))]
     pub layout: Option<XrLayerLayout>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isStatic"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isStatic"))]
     pub is_static: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clearOnAccess"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clearOnAccess"))]
     pub clear_on_access: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "transform"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "transform"))]
     pub transform: Option<Option<XrRigidTransform>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "radius"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "radius"))]
     pub radius: Option<f32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "centralAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "centralAngle"))]
     pub central_angle: Option<f32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "aspectRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "aspectRatio"))]
     pub aspect_ratio: Option<f32>,
 }
 
 /// The dictionary `XREquirectLayerInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrEquirectLayerInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "space"))]
     pub space: XrSpace,
-    #[cfg_attr(rydshift, rydshift::host(member = "textureType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "textureType"))]
     pub texture_type: Option<XrTextureType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorFormat"))]
     pub color_format: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthFormat"))]
     pub depth_format: Option<Option<u32>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mipLevels"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mipLevels"))]
     pub mip_levels: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewPixelWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewPixelWidth"))]
     pub view_pixel_width: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewPixelHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewPixelHeight"))]
     pub view_pixel_height: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "layout"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "layout"))]
     pub layout: Option<XrLayerLayout>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isStatic"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isStatic"))]
     pub is_static: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clearOnAccess"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clearOnAccess"))]
     pub clear_on_access: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "transform"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "transform"))]
     pub transform: Option<Option<XrRigidTransform>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "radius"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "radius"))]
     pub radius: Option<f32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "centralHorizontalAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "centralHorizontalAngle"))]
     pub central_horizontal_angle: Option<f32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "upperVerticalAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "upperVerticalAngle"))]
     pub upper_vertical_angle: Option<f32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "lowerVerticalAngle"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "lowerVerticalAngle"))]
     pub lower_vertical_angle: Option<f32>,
 }
 
 /// The dictionary `XRCubeLayerInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrCubeLayerInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "space"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "space"))]
     pub space: XrSpace,
-    #[cfg_attr(rydshift, rydshift::host(member = "textureType"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "textureType"))]
     pub texture_type: Option<XrTextureType>,
-    #[cfg_attr(rydshift, rydshift::host(member = "colorFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "colorFormat"))]
     pub color_format: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "depthFormat"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "depthFormat"))]
     pub depth_format: Option<Option<u32>>,
-    #[cfg_attr(rydshift, rydshift::host(member = "mipLevels"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "mipLevels"))]
     pub mip_levels: Option<u32>,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewPixelWidth"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewPixelWidth"))]
     pub view_pixel_width: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "viewPixelHeight"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "viewPixelHeight"))]
     pub view_pixel_height: u32,
-    #[cfg_attr(rydshift, rydshift::host(member = "layout"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "layout"))]
     pub layout: Option<XrLayerLayout>,
-    #[cfg_attr(rydshift, rydshift::host(member = "isStatic"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "isStatic"))]
     pub is_static: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "clearOnAccess"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "clearOnAccess"))]
     pub clear_on_access: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "orientation"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "orientation"))]
     pub orientation: Option<Option<DomPointReadOnly>>,
 }
 
 /// The dictionary `XRLayerEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone)]
 pub struct XrLayerEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "layer"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "layer"))]
     pub layer: XrLayer,
 }
 
 /// The enumeration `XRTextureType`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum XrTextureType {
-    #[cfg_attr(rydshift, rydshift::host(value = "texture"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture"))]
     Texture,
-    #[cfg_attr(rydshift, rydshift::host(value = "texture-array"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "texture-array"))]
     TextureArray,
 }

@@ -6,14 +6,14 @@
 impl Window {
     /// `Window.onpointerover`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerover"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerover"))]
     pub fn onpointerover(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpointerover`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerover"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerover"))]
     pub fn set_onpointerover(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -21,14 +21,14 @@ impl Window {
 
     /// `Window.onpointerenter`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerenter"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerenter"))]
     pub fn onpointerenter(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpointerenter`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerenter"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerenter"))]
     pub fn set_onpointerenter(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -36,14 +36,14 @@ impl Window {
 
     /// `Window.onpointerdown`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerdown"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerdown"))]
     pub fn onpointerdown(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpointerdown`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerdown"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerdown"))]
     pub fn set_onpointerdown(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -51,14 +51,14 @@ impl Window {
 
     /// `Window.onpointermove`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointermove"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointermove"))]
     pub fn onpointermove(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpointermove`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointermove"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointermove"))]
     pub fn set_onpointermove(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -66,7 +66,7 @@ impl Window {
 
     /// `Window.onpointerrawupdate`.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.pointerrawupdate_event`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerrawupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerrawupdate"))]
     pub fn onpointerrawupdate(
         &self,
         feature: crate::features::WindowOnpointerrawupdate,
@@ -77,7 +77,7 @@ impl Window {
 
     /// `Window.onpointerrawupdate`, written.
     /// Shipped by Blink, Gecko, not by every engine (browser-compat-data `api.Element.pointerrawupdate_event`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerrawupdate"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerrawupdate"))]
     pub fn set_onpointerrawupdate(
         &self,
         feature: crate::features::WindowOnpointerrawupdate,
@@ -91,14 +91,14 @@ impl Window {
 impl Window {
     /// `Window.onpointerup`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerup"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerup"))]
     pub fn onpointerup(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpointerup`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerup"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerup"))]
     pub fn set_onpointerup(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -106,14 +106,14 @@ impl Window {
 
     /// `Window.onpointercancel`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointercancel"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointercancel"))]
     pub fn onpointercancel(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpointercancel`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointercancel"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointercancel"))]
     pub fn set_onpointercancel(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -121,14 +121,14 @@ impl Window {
 
     /// `Window.onpointerout`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerout"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerout"))]
     pub fn onpointerout(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpointerout`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerout"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerout"))]
     pub fn set_onpointerout(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -136,14 +136,14 @@ impl Window {
 
     /// `Window.onpointerleave`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onpointerleave"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onpointerleave"))]
     pub fn onpointerleave(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onpointerleave`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onpointerleave"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onpointerleave"))]
     pub fn set_onpointerleave(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -151,14 +151,14 @@ impl Window {
 
     /// `Window.ongotpointercapture`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "ongotpointercapture"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "ongotpointercapture"))]
     pub fn ongotpointercapture(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.ongotpointercapture`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "ongotpointercapture"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "ongotpointercapture"))]
     pub fn set_ongotpointercapture(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -168,14 +168,14 @@ impl Window {
 impl Window {
     /// `Window.onlostpointercapture`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "onlostpointercapture"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "onlostpointercapture"))]
     pub fn onlostpointercapture(&self) -> JsValue {
         match self.absent {}
     }
 
     /// `Window.onlostpointercapture`, written.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(setter = "onlostpointercapture"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "onlostpointercapture"))]
     pub fn set_onlostpointercapture(&self, value: Option<&JsFunction>) {
         let _ = value;
         match self.absent {}
@@ -185,7 +185,7 @@ impl Window {
 impl Navigator {
     /// `Navigator.maxTouchPoints`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "maxTouchPoints"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "maxTouchPoints"))]
     pub fn max_touch_points(&self) -> i32 {
         match self.absent {}
     }

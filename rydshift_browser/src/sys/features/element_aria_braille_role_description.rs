@@ -5,7 +5,7 @@
 
 /// Proof that the scope has `Element.ariaBrailleRoleDescription`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaBrailleRoleDescription`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaBrailleRoleDescription {
     _detected: (),
@@ -15,7 +15,7 @@ impl ElementAriaBrailleRoleDescription {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Element.ariaBrailleRoleDescription")
+        rydshift::web(detect_member = "Element.ariaBrailleRoleDescription")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -24,7 +24,7 @@ impl ElementAriaBrailleRoleDescription {
 
 /// Proof that the scope has `Element.ariaColIndexText`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaColIndexText`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaColIndexText {
     _detected: (),
@@ -32,7 +32,7 @@ pub struct ElementAriaColIndexText {
 
 impl ElementAriaColIndexText {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Element.ariaColIndexText"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Element.ariaColIndexText"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -40,7 +40,7 @@ impl ElementAriaColIndexText {
 
 /// Proof that the scope has `Element.ariaControlsElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaControlsElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaControlsElements {
     _detected: (),
@@ -50,7 +50,7 @@ impl ElementAriaControlsElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Element.ariaControlsElements")
+        rydshift::web(detect_member = "Element.ariaControlsElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -59,7 +59,7 @@ impl ElementAriaControlsElements {
 
 /// Proof that the scope has `Element.ariaDescribedByElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaDescribedByElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaDescribedByElements {
     _detected: (),
@@ -69,7 +69,7 @@ impl ElementAriaDescribedByElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Element.ariaDescribedByElements")
+        rydshift::web(detect_member = "Element.ariaDescribedByElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -78,7 +78,7 @@ impl ElementAriaDescribedByElements {
 
 /// Proof that the scope has `Element.ariaDetailsElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaDetailsElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaDetailsElements {
     _detected: (),
@@ -86,10 +86,7 @@ pub struct ElementAriaDetailsElements {
 
 impl ElementAriaDetailsElements {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(
-        rydshift,
-        rydshift::host(detect_member = "Element.ariaDetailsElements")
-    )]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Element.ariaDetailsElements"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -97,7 +94,7 @@ impl ElementAriaDetailsElements {
 
 /// Proof that the scope has `Element.ariaErrorMessageElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaErrorMessageElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaErrorMessageElements {
     _detected: (),
@@ -107,7 +104,7 @@ impl ElementAriaErrorMessageElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Element.ariaErrorMessageElements")
+        rydshift::web(detect_member = "Element.ariaErrorMessageElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -116,7 +113,7 @@ impl ElementAriaErrorMessageElements {
 
 /// Proof that the scope has `Element.ariaFlowToElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaFlowToElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaFlowToElements {
     _detected: (),
@@ -124,7 +121,7 @@ pub struct ElementAriaFlowToElements {
 
 impl ElementAriaFlowToElements {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Element.ariaFlowToElements"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Element.ariaFlowToElements"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -132,7 +129,7 @@ impl ElementAriaFlowToElements {
 
 /// Proof that the scope has `Element.ariaLabelledByElements`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaLabelledByElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaLabelledByElements {
     _detected: (),
@@ -142,7 +139,7 @@ impl ElementAriaLabelledByElements {
     /// The token, if `scope` has the feature.
     #[cfg_attr(
         rydshift,
-        rydshift::host(detect_member = "Element.ariaLabelledByElements")
+        rydshift::web(detect_member = "Element.ariaLabelledByElements")
     )]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
@@ -151,7 +148,7 @@ impl ElementAriaLabelledByElements {
 
 /// Proof that the scope has `Element.ariaOwnsElements`.
 /// Shipped by Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaOwnsElements`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaOwnsElements {
     _detected: (),
@@ -159,7 +156,7 @@ pub struct ElementAriaOwnsElements {
 
 impl ElementAriaOwnsElements {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Element.ariaOwnsElements"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Element.ariaOwnsElements"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }
@@ -167,7 +164,7 @@ impl ElementAriaOwnsElements {
 
 /// Proof that the scope has `Element.ariaRowIndexText`.
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.Element.ariaRowIndexText`).
-#[cfg_attr(rydshift, rydshift::host(token))]
+#[cfg_attr(rydshift, rydshift::web(token))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct ElementAriaRowIndexText {
     _detected: (),
@@ -175,7 +172,7 @@ pub struct ElementAriaRowIndexText {
 
 impl ElementAriaRowIndexText {
     /// The token, if `scope` has the feature.
-    #[cfg_attr(rydshift, rydshift::host(detect_member = "Element.ariaRowIndexText"))]
+    #[cfg_attr(rydshift, rydshift::web(detect_member = "Element.ariaRowIndexText"))]
     pub fn detect(scope: &crate::sys::Window) -> Option<Self> {
         match scope.absent {}
     }

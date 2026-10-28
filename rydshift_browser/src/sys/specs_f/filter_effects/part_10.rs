@@ -6,28 +6,28 @@
 impl SvgfeGaussianBlurElement {
     /// `SVGFEGaussianBlurElement.in1`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "in1"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "in1"))]
     pub fn in_1(&self) -> SvgAnimatedString {
         match self.absent {}
     }
 
     /// `SVGFEGaussianBlurElement.stdDeviationX`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "stdDeviationX"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "stdDeviationX"))]
     pub fn std_deviation_x(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEGaussianBlurElement.stdDeviationY`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "stdDeviationY"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "stdDeviationY"))]
     pub fn std_deviation_y(&self) -> SvgAnimatedNumber {
         match self.absent {}
     }
 
     /// `SVGFEGaussianBlurElement.edgeMode`.
     /// Shipped by WebKit, not by every engine (browser-compat-data `api.SVGFEGaussianBlurElement.edgeMode`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "edgeMode"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "edgeMode"))]
     pub fn edge_mode(
         &self,
         feature: crate::features::SvgfeGaussianBlurElementEdgeMode,
@@ -38,7 +38,7 @@ impl SvgfeGaussianBlurElement {
 
     /// `SVGFEGaussianBlurElement.setStdDeviation`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(method = "setStdDeviation"))]
+    #[cfg_attr(rydshift, rydshift::web(method = "setStdDeviation"))]
     pub fn set_std_deviation(&self, std_deviation_x: f32, std_deviation_y: f32) {
         let _ = (std_deviation_x, std_deviation_y);
         match self.absent {}
@@ -46,35 +46,35 @@ impl SvgfeGaussianBlurElement {
 
     /// `SVGFEGaussianBlurElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEGaussianBlurElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEGaussianBlurElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEGaussianBlurElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEGaussianBlurElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }
@@ -96,7 +96,7 @@ impl SvgfeGaussianBlurElement {
 
 /// `SVGFEImageElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEImageElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEImageElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEImageElement"))]
 pub struct SvgfeImageElement {
     pub(in crate::sys) parent: SvgElement,
 }
@@ -104,21 +104,21 @@ pub struct SvgfeImageElement {
 impl std::ops::Deref for SvgfeImageElement {
     type Target = SvgElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeImageElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeImageElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -128,14 +128,14 @@ impl PartialEq for SvgfeImageElement {
 impl Eq for SvgfeImageElement {}
 
 impl Handle for SvgfeImageElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeImageElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEImageElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEImageElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -144,14 +144,14 @@ impl Interface for SvgfeImageElement {
 impl SvgfeImageElement {
     /// `SVGFEImageElement.preserveAspectRatio`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "preserveAspectRatio"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "preserveAspectRatio"))]
     pub fn preserve_aspect_ratio(&self) -> SvgAnimatedPreserveAspectRatio {
         match self.absent {}
     }
 
     /// `SVGFEImageElement.crossOrigin`.
     /// Shipped by Gecko, not by every engine (browser-compat-data `api.SVGFEImageElement.crossOrigin`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "crossOrigin"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "crossOrigin"))]
     pub fn cross_origin(
         &self,
         feature: crate::features::SvgfeImageElementCrossOrigin,
@@ -162,35 +162,35 @@ impl SvgfeImageElement {
 
     /// `SVGFEImageElement.x`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "x"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "x"))]
     pub fn x(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEImageElement.y`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "y"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "y"))]
     pub fn y(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEImageElement.width`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "width"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "width"))]
     pub fn width(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEImageElement.height`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "height"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "height"))]
     pub fn height(&self) -> SvgAnimatedLength {
         match self.absent {}
     }
 
     /// `SVGFEImageElement.result`.
     /// Baseline widely available.
-    #[cfg_attr(rydshift, rydshift::host(getter = "result"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "result"))]
     pub fn result(&self) -> SvgAnimatedString {
         match self.absent {}
     }

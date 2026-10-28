@@ -7,7 +7,7 @@
 /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ContentVisibilityAutoStateChangeEvent`).
 #[cfg_attr(
     rydshift,
-    rydshift::host(interface = "ContentVisibilityAutoStateChangeEvent")
+    rydshift::web(interface = "ContentVisibilityAutoStateChangeEvent")
 )]
 pub struct ContentVisibilityAutoStateChangeEvent {
     pub(in crate::sys) parent: Event,
@@ -16,21 +16,21 @@ pub struct ContentVisibilityAutoStateChangeEvent {
 impl std::ops::Deref for ContentVisibilityAutoStateChangeEvent {
     type Target = Event;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &Event {
         &self.parent
     }
 }
 
 impl Clone for ContentVisibilityAutoStateChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for ContentVisibilityAutoStateChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -40,7 +40,7 @@ impl PartialEq for ContentVisibilityAutoStateChangeEvent {
 impl Eq for ContentVisibilityAutoStateChangeEvent {}
 
 impl Handle for ContentVisibilityAutoStateChangeEvent {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
@@ -49,7 +49,7 @@ impl Handle for ContentVisibilityAutoStateChangeEvent {
 impl Interface for ContentVisibilityAutoStateChangeEvent {
     #[cfg_attr(
         rydshift,
-        rydshift::host(instance_of = "ContentVisibilityAutoStateChangeEvent")
+        rydshift::web(instance_of = "ContentVisibilityAutoStateChangeEvent")
     )]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
@@ -61,7 +61,7 @@ impl ContentVisibilityAutoStateChangeEvent {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ContentVisibilityAutoStateChangeEvent.ContentVisibilityAutoStateChangeEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "ContentVisibilityAutoStateChangeEvent")
+        rydshift::web(constructor = "ContentVisibilityAutoStateChangeEvent")
     )]
     pub fn new(
         scope: &Window,
@@ -76,7 +76,7 @@ impl ContentVisibilityAutoStateChangeEvent {
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ContentVisibilityAutoStateChangeEvent.ContentVisibilityAutoStateChangeEvent`).
     #[cfg_attr(
         rydshift,
-        rydshift::host(constructor = "ContentVisibilityAutoStateChangeEvent")
+        rydshift::web(constructor = "ContentVisibilityAutoStateChangeEvent")
     )]
     pub fn new_with_event_init_dict(
         scope: &Window,
@@ -90,22 +90,22 @@ impl ContentVisibilityAutoStateChangeEvent {
 
     /// `ContentVisibilityAutoStateChangeEvent.skipped`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.ContentVisibilityAutoStateChangeEvent.skipped`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "skipped"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "skipped"))]
     pub fn skipped(&self) -> bool {
         match self.absent {}
     }
 }
 
 /// The dictionary `ContentVisibilityAutoStateChangeEventInit`.
-#[cfg_attr(rydshift, rydshift::host(dictionary))]
+#[cfg_attr(rydshift, rydshift::web(dictionary))]
 #[derive(Clone, Default)]
 pub struct ContentVisibilityAutoStateChangeEventInit {
-    #[cfg_attr(rydshift, rydshift::host(member = "bubbles"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "bubbles"))]
     pub bubbles: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "cancelable"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "cancelable"))]
     pub cancelable: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "composed"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "composed"))]
     pub composed: Option<bool>,
-    #[cfg_attr(rydshift, rydshift::host(member = "skipped"))]
+    #[cfg_attr(rydshift, rydshift::web(member = "skipped"))]
     pub skipped: Option<bool>,
 }

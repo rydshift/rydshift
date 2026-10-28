@@ -4,12 +4,12 @@
 // again; never edit it.
 
 /// One of the platform's types the union `RequestInfo` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum RequestInfo {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Request"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Request"))]
     Request(Request),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
 }
 
@@ -32,14 +32,14 @@ impl From<&str> for RequestInfo {
 }
 
 /// One of the platform's types the union `RequestOrStringOrRequestInfoSequence` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum RequestOrStringOrRequestInfoSequence {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Request"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Request"))]
     Request(Request),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "Array"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "Array"))]
     RequestInfoSequence(Vec<RequestInfo>),
 }
 
@@ -68,12 +68,12 @@ impl From<Vec<RequestInfo>> for RequestOrStringOrRequestInfoSequence {
 }
 
 /// One of the platform's types the union `BluetoothServiceUuid` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BluetoothServiceUuid {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnsignedLong(u32),
 }
 
@@ -96,12 +96,12 @@ impl From<u32> for BluetoothServiceUuid {
 }
 
 /// One of the platform's types the union `BluetoothCharacteristicUuid` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BluetoothCharacteristicUuid {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnsignedLong(u32),
 }
 
@@ -124,12 +124,12 @@ impl From<u32> for BluetoothCharacteristicUuid {
 }
 
 /// One of the platform's types the union `BluetoothDescriptorUuid` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum BluetoothDescriptorUuid {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnsignedLong(u32),
 }
 
@@ -152,12 +152,12 @@ impl From<u32> for BluetoothDescriptorUuid {
 }
 
 /// One of the platform's types the union `StringOrUnsignedLong` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrUnsignedLong {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
-    #[cfg_attr(rydshift, rydshift::host(type_of = "number"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "number"))]
     UnsignedLong(u32),
 }
 
@@ -180,10 +180,10 @@ impl From<u32> for StringOrUnsignedLong {
 }
 
 /// One of the platform's types the union `StringOrBufferSource` holds.
-#[cfg_attr(rydshift, rydshift::host(union))]
+#[cfg_attr(rydshift, rydshift::web(union))]
 #[derive(Clone)]
 pub enum StringOrBufferSource {
-    #[cfg_attr(rydshift, rydshift::host(type_of = "string"))]
+    #[cfg_attr(rydshift, rydshift::web(type_of = "string"))]
     String(String),
     BufferSource(Vec<u8>),
 }

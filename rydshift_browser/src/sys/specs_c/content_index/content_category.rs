@@ -4,17 +4,17 @@
 // again; never edit it.
 
 /// The enumeration `ContentCategory`.
-#[cfg_attr(rydshift, rydshift::host(enumeration))]
+#[cfg_attr(rydshift, rydshift::web(enumeration))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum ContentCategory {
-    #[cfg_attr(rydshift, rydshift::host(value = ""))]
+    #[cfg_attr(rydshift, rydshift::web(value = ""))]
     Empty,
-    #[cfg_attr(rydshift, rydshift::host(value = "homepage"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "homepage"))]
     Homepage,
-    #[cfg_attr(rydshift, rydshift::host(value = "article"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "article"))]
     Article,
-    #[cfg_attr(rydshift, rydshift::host(value = "video"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "video"))]
     Video,
-    #[cfg_attr(rydshift, rydshift::host(value = "audio"))]
+    #[cfg_attr(rydshift, rydshift::web(value = "audio"))]
     Audio,
 }

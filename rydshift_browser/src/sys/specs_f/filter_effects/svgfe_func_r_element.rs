@@ -5,7 +5,7 @@
 
 /// `SVGFEFuncRElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEFuncRElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEFuncRElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEFuncRElement"))]
 pub struct SvgfeFuncRElement {
     pub(in crate::sys) parent: SvgComponentTransferFunctionElement,
 }
@@ -13,21 +13,21 @@ pub struct SvgfeFuncRElement {
 impl std::ops::Deref for SvgfeFuncRElement {
     type Target = SvgComponentTransferFunctionElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgComponentTransferFunctionElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeFuncRElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeFuncRElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -37,14 +37,14 @@ impl PartialEq for SvgfeFuncRElement {
 impl Eq for SvgfeFuncRElement {}
 
 impl Handle for SvgfeFuncRElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeFuncRElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEFuncRElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEFuncRElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -52,7 +52,7 @@ impl Interface for SvgfeFuncRElement {
 
 /// `SVGFEFuncGElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEFuncGElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEFuncGElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEFuncGElement"))]
 pub struct SvgfeFuncGElement {
     pub(in crate::sys) parent: SvgComponentTransferFunctionElement,
 }
@@ -60,21 +60,21 @@ pub struct SvgfeFuncGElement {
 impl std::ops::Deref for SvgfeFuncGElement {
     type Target = SvgComponentTransferFunctionElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgComponentTransferFunctionElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeFuncGElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeFuncGElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -84,14 +84,14 @@ impl PartialEq for SvgfeFuncGElement {
 impl Eq for SvgfeFuncGElement {}
 
 impl Handle for SvgfeFuncGElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeFuncGElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEFuncGElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEFuncGElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -99,7 +99,7 @@ impl Interface for SvgfeFuncGElement {
 
 /// `SVGFEFuncBElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEFuncBElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEFuncBElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEFuncBElement"))]
 pub struct SvgfeFuncBElement {
     pub(in crate::sys) parent: SvgComponentTransferFunctionElement,
 }
@@ -107,21 +107,21 @@ pub struct SvgfeFuncBElement {
 impl std::ops::Deref for SvgfeFuncBElement {
     type Target = SvgComponentTransferFunctionElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgComponentTransferFunctionElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeFuncBElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeFuncBElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -131,14 +131,14 @@ impl PartialEq for SvgfeFuncBElement {
 impl Eq for SvgfeFuncBElement {}
 
 impl Handle for SvgfeFuncBElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeFuncBElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEFuncBElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEFuncBElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }
@@ -146,7 +146,7 @@ impl Interface for SvgfeFuncBElement {
 
 /// `SVGFEFuncAElement`: [MDN](https://developer.mozilla.org/docs/Web/API/SVGFEFuncAElement).
 /// Baseline widely available.
-#[cfg_attr(rydshift, rydshift::host(interface = "SVGFEFuncAElement"))]
+#[cfg_attr(rydshift, rydshift::web(interface = "SVGFEFuncAElement"))]
 pub struct SvgfeFuncAElement {
     pub(in crate::sys) parent: SvgComponentTransferFunctionElement,
 }
@@ -154,21 +154,21 @@ pub struct SvgfeFuncAElement {
 impl std::ops::Deref for SvgfeFuncAElement {
     type Target = SvgComponentTransferFunctionElement;
 
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn deref(&self) -> &SvgComponentTransferFunctionElement {
         &self.parent
     }
 }
 
 impl Clone for SvgfeFuncAElement {
-    #[cfg_attr(rydshift, rydshift::host(identity))]
+    #[cfg_attr(rydshift, rydshift::web(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl PartialEq for SvgfeFuncAElement {
-    #[cfg_attr(rydshift, rydshift::host(same))]
+    #[cfg_attr(rydshift, rydshift::web(same))]
     fn eq(&self, other: &Self) -> bool {
         let _ = other;
         match self.absent {}
@@ -178,14 +178,14 @@ impl PartialEq for SvgfeFuncAElement {
 impl Eq for SvgfeFuncAElement {}
 
 impl Handle for SvgfeFuncAElement {
-    #[cfg_attr(rydshift, rydshift::host(upcast))]
+    #[cfg_attr(rydshift, rydshift::web(upcast))]
     fn as_value(&self) -> &JsValue {
         match self.absent {}
     }
 }
 
 impl Interface for SvgfeFuncAElement {
-    #[cfg_attr(rydshift, rydshift::host(instance_of = "SVGFEFuncAElement"))]
+    #[cfg_attr(rydshift, rydshift::web(instance_of = "SVGFEFuncAElement"))]
     fn from_value(value: &JsValue) -> Option<Self> {
         value.absent()
     }

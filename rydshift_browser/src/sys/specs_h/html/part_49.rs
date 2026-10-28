@@ -6,7 +6,7 @@
 impl HtmlObjectElement {
     /// `HTMLObjectElement.align`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.align`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "align"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "align"))]
     pub fn set_align(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -14,14 +14,14 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.archive`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.archive`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "archive"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "archive"))]
     pub fn archive(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLObjectElement.archive`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.archive`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "archive"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "archive"))]
     pub fn set_archive(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -29,14 +29,14 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.code`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.code`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "code"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "code"))]
     pub fn code(&self) -> String {
         match self.absent {}
     }
 
     /// `HTMLObjectElement.code`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.code`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "code"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "code"))]
     pub fn set_code(&self, value: &str) {
         let _ = value;
         match self.absent {}
@@ -44,14 +44,14 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.declare`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.declare`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "declare"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "declare"))]
     pub fn declare(&self) -> bool {
         match self.absent {}
     }
 
     /// `HTMLObjectElement.declare`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.declare`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "declare"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "declare"))]
     pub fn set_declare(&self, value: bool) {
         let _ = value;
         match self.absent {}
@@ -59,14 +59,14 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.hspace`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.hspace`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "hspace"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "hspace"))]
     pub fn hspace(&self) -> u32 {
         match self.absent {}
     }
 
     /// `HTMLObjectElement.hspace`, written.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.hspace`).
-    #[cfg_attr(rydshift, rydshift::host(setter = "hspace"))]
+    #[cfg_attr(rydshift, rydshift::web(setter = "hspace"))]
     pub fn set_hspace(&self, value: u32) {
         let _ = value;
         match self.absent {}
@@ -74,7 +74,7 @@ impl HtmlObjectElement {
 
     /// `HTMLObjectElement.standby`.
     /// Shipped by Blink, Gecko, WebKit, not by every engine (browser-compat-data `api.HTMLObjectElement.standby`).
-    #[cfg_attr(rydshift, rydshift::host(getter = "standby"))]
+    #[cfg_attr(rydshift, rydshift::web(getter = "standby"))]
     pub fn standby(&self) -> String {
         match self.absent {}
     }
