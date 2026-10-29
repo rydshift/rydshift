@@ -4,77 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.convertToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
-    pub fn convert_to_backing(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.convertFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
-    pub fn convert_from_backing(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.convertPointToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointToBacking(_:)"))]
-    pub fn convert_point_to_backing(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.convertPointFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointFromBacking(_:)"))]
-    pub fn convert_point_from_backing(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.backingScaleFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingScaleFactor"))]
-    pub fn backing_scale_factor(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.performClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
-    pub fn perform_close(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.performMiniaturize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performMiniaturize(_:)"))]
-    pub fn perform_miniaturize(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.performZoom(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performZoom(_:)"))]
-    pub fn perform_zoom(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.dataWithEPS(inside:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithEPS(inside:)"))]
-    pub fn data_with_eps(&self, rect: CgRect) -> Vec<u8> {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.dataWithPDF(inside:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithPDF(inside:)"))]
-    pub fn data_with_pdf(&self, rect: CgRect) -> Vec<u8> {
-        let _ = rect;
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.printWindow(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "printWindow(_:)"))]
     pub fn print_window(&self, sender: Option<&NsObject>) {
@@ -208,6 +137,91 @@ impl NsWindow {
     /// Sets `AppKit.NSWindow.isOpaque`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque", set))]
     pub fn set_is_opaque(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.sharingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharingType"))]
+    pub fn sharing_type(&self) -> NsWindowSharingType {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.sharingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharingType", set))]
+    pub fn set_sharing_type(&self, value: NsWindowSharingType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.allowsConcurrentViewDrawing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsConcurrentViewDrawing")
+    )]
+    pub fn allows_concurrent_view_drawing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.allowsConcurrentViewDrawing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsConcurrentViewDrawing", set)
+    )]
+    pub fn set_allows_concurrent_view_drawing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.displaysWhenScreenProfileChanges`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "displaysWhenScreenProfileChanges")
+    )]
+    pub fn displays_when_screen_profile_changes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.displaysWhenScreenProfileChanges`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "displaysWhenScreenProfileChanges", set)
+    )]
+    pub fn set_displays_when_screen_profile_changes(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.canBecomeVisibleWithoutLogin`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canBecomeVisibleWithoutLogin")
+    )]
+    pub fn can_become_visible_without_login(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.canBecomeVisibleWithoutLogin`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canBecomeVisibleWithoutLogin", set)
+    )]
+    pub fn set_can_become_visible_without_login(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.collectionBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionBehavior"))]
+    pub fn collection_behavior(&self) -> NsWindowCollectionBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.collectionBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionBehavior", set))]
+    pub fn set_collection_behavior(&self, value: NsWindowCollectionBehavior) {
         let _ = value;
         match self.absent {}
     }

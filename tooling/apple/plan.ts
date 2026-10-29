@@ -8,7 +8,7 @@ import { newerThanBaseline } from "./tokens.ts";
 import { typeName, memberName } from "../bindings/names.ts";
 import { KNOWN } from "./known.ts";
 
-export type RustModule = "core_graphics" | "foundation" | "appkit" | "uikit";
+export type RustModule = "core_graphics" | "foundation" | "swiftui" | "appkit" | "uikit";
 
 /** A module of `rydshift::apple`: what Swift's modules declare that it binds. */
 export type ModuleConfig = {
@@ -28,6 +28,7 @@ export const RUST_MODULES: readonly ModuleConfig[] = [
 		adopts: { CoreFoundation: ["CGPoint", "CGSize", "CGRect", "CGVector", "CGAffineTransform"] },
 	},
 	{ name: "foundation", title: "Foundation, and `NSObject`, the class its classes descend from.", declares: ["Foundation"], adopts: { ObjectiveC: ["NSObject"] } },
+	{ name: "swiftui", title: "SwiftUI, the interface of every platform: SwiftUICore's views and SwiftUI's.", declares: ["SwiftUICore", "SwiftUI"], adopts: {} },
 	{ name: "appkit", title: "AppKit, the Mac's interface.", declares: ["AppKit"], adopts: {} },
 	{ name: "uikit", title: "UIKit, the interface of iOS and Mac Catalyst.", declares: ["UIKit"], adopts: {} },
 ];

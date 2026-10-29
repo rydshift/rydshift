@@ -4,236 +4,218 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTableView {
-    /// `UIKit.UITableView.moveSection(_:toSection:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveSection(_:toSection:)"))]
-    pub fn move_section(&self, section: isize, new_section: isize) {
-        let _ = (section, new_section);
+    /// `UIKit.UITableView.init(frame:style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:style:)"))]
+    pub fn with_frame_style(
+        main: MainThread,
+        frame: CgRect,
+        style: UiTableViewStyle,
+    ) -> UiTableView {
+        let _ = (frame, style);
+        main.never()
+    }
+
+    /// `UIKit.UITableView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTableView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITableView.style`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
+    pub fn style(&self) -> UiTableViewStyle {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.reloadSections(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadSections(_:with:)"))]
-    pub fn reload_sections(&self, sections: &IndexSet, animation: UiTableViewRowAnimation) {
-        let _ = (sections, animation);
+    /// `UIKit.UITableView.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
+    pub fn data_source(&self) -> Option<AnyUiTableViewDataSource> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.insertRows(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRows(at:with:)"))]
-    pub fn insert_rows(&self, index_paths: &[&IndexPath], animation: UiTableViewRowAnimation) {
-        let _ = (index_paths, animation);
+    /// Sets `UIKit.UITableView.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
+    pub fn set_data_source(&self, value: Option<&AnyUiTableViewDataSource>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.deleteRows(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteRows(at:with:)"))]
-    pub fn delete_rows(&self, index_paths: &[&IndexPath], animation: UiTableViewRowAnimation) {
-        let _ = (index_paths, animation);
+    /// `UIKit.UITableView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTableViewDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.moveRow(at:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRow(at:to:)"))]
-    pub fn move_row(&self, index_path: &IndexPath, new_index_path: &IndexPath) {
-        let _ = (index_path, new_index_path);
+    /// Sets `UIKit.UITableView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTableViewDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.reloadRows(at:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadRows(at:with:)"))]
-    pub fn reload_rows(&self, index_paths: &[&IndexPath], animation: UiTableViewRowAnimation) {
-        let _ = (index_paths, animation);
+    /// `UIKit.UITableView.prefetchDataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource"))]
+    pub fn prefetch_data_source(&self) -> Option<AnyUiTableViewDataSourcePrefetching> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.reconfigureRows(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reconfigureRows(at:)"))]
-    pub fn reconfigure_rows(&self, index_paths: &[&IndexPath]) {
-        let _ = index_paths;
+    /// Sets `UIKit.UITableView.prefetchDataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource", set))]
+    pub fn set_prefetch_data_source(&self, value: Option<&AnyUiTableViewDataSourcePrefetching>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.hasUncommittedUpdates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUncommittedUpdates"))]
-    pub fn has_uncommitted_updates(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.reloadData()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
-    pub fn reload_data(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.reloadSectionIndexTitles()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadSectionIndexTitles()"))]
-    pub fn reload_section_index_titles(&self) {
+    /// `UIKit.UITableView.isPrefetchingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled"))]
+    pub fn is_prefetching_enabled(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl UiTableView {
-    /// `UIKit.UITableView.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&self, value: bool) {
+    /// Sets `UIKit.UITableView.isPrefetchingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled", set))]
+    pub fn set_is_prefetching_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.setEditing(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
-    pub fn set_editing(&self, editing: bool, animated: bool) {
-        let _ = (editing, animated);
+    /// `UIKit.UITableView.dragDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragDelegate"))]
+    pub fn drag_delegate(&self) -> Option<AnyUiTableViewDragDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.allowsSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection"))]
-    pub fn allows_selection(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.allowsSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection", set))]
-    pub fn set_allows_selection(&self, value: bool) {
+    /// Sets `UIKit.UITableView.dragDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragDelegate", set))]
+    pub fn set_drag_delegate(&self, value: Option<&AnyUiTableViewDragDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.allowsSelectionDuringEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsSelectionDuringEditing")
-    )]
-    pub fn allows_selection_during_editing(&self) -> bool {
+    /// `UIKit.UITableView.dropDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropDelegate"))]
+    pub fn drop_delegate(&self) -> Option<AnyUiTableViewDropDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.allowsSelectionDuringEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsSelectionDuringEditing", set)
-    )]
-    pub fn set_allows_selection_during_editing(&self, value: bool) {
+    /// Sets `UIKit.UITableView.dropDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropDelegate", set))]
+    pub fn set_drop_delegate(&self, value: Option<&AnyUiTableViewDropDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.allowsMultipleSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
-    pub fn allows_multiple_selection(&self) -> bool {
+    /// `UIKit.UITableView.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
+    pub fn row_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.allowsMultipleSelection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelection", set)
-    )]
-    pub fn set_allows_multiple_selection(&self, value: bool) {
+    /// Sets `UIKit.UITableView.rowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight", set))]
+    pub fn set_row_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.allowsMultipleSelectionDuringEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing")
-    )]
-    pub fn allows_multiple_selection_during_editing(&self) -> bool {
+    /// `UIKit.UITableView.sectionHeaderHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderHeight"))]
+    pub fn section_header_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.sectionHeaderHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderHeight", set))]
+    pub fn set_section_header_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.sectionFooterHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionFooterHeight"))]
+    pub fn section_footer_height(&self) -> f64 {
         match self.absent {}
     }
 }
 
 impl UiTableView {
-    /// Sets `UIKit.UITableView.allowsMultipleSelectionDuringEditing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing", set)
-    )]
-    pub fn set_allows_multiple_selection_during_editing(&self, value: bool) {
+    /// Sets `UIKit.UITableView.sectionFooterHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionFooterHeight", set))]
+    pub fn set_section_footer_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.indexPathForSelectedRow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathForSelectedRow"))]
-    pub fn index_path_for_selected_row(&self) -> Option<IndexPath> {
+    /// `UIKit.UITableView.estimatedRowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedRowHeight"))]
+    pub fn estimated_row_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.indexPathsForSelectedRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathsForSelectedRows"))]
-    pub fn index_paths_for_selected_rows(&self) -> Option<Vec<IndexPath>> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.selectRow(at:animated:scrollPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "selectRow(at:animated:scrollPosition:)")
-    )]
-    pub fn select_row(
-        &self,
-        index_path: Option<&IndexPath>,
-        animated: bool,
-        scroll_position: UiTableViewScrollPosition,
-    ) {
-        let _ = (index_path, animated, scroll_position);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.deselectRow(at:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectRow(at:animated:)"))]
-    pub fn deselect_row(&self, index_path: &IndexPath, animated: bool) {
-        let _ = (index_path, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.sectionIndexMinimumDisplayRowCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionIndexMinimumDisplayRowCount")
-    )]
-    pub fn section_index_minimum_display_row_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.sectionIndexMinimumDisplayRowCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sectionIndexMinimumDisplayRowCount", set)
-    )]
-    pub fn set_section_index_minimum_display_row_count(&self, value: isize) {
+    /// Sets `UIKit.UITableView.estimatedRowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedRowHeight", set))]
+    pub fn set_estimated_row_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.sectionIndexColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionIndexColor"))]
-    pub fn section_index_color(&self) -> Option<UiColor> {
+    /// `UIKit.UITableView.estimatedSectionHeaderHeight`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "estimatedSectionHeaderHeight")
+    )]
+    pub fn estimated_section_header_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.sectionIndexColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionIndexColor", set))]
-    pub fn set_section_index_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UITableView.estimatedSectionHeaderHeight`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "estimatedSectionHeaderHeight", set)
+    )]
+    pub fn set_estimated_section_header_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.sectionIndexBackgroundColor`.
+    /// `UIKit.UITableView.estimatedSectionFooterHeight`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sectionIndexBackgroundColor")
+        rydshift_tool::apple(property = "estimatedSectionFooterHeight")
     )]
-    pub fn section_index_background_color(&self) -> Option<UiColor> {
+    pub fn estimated_section_footer_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.estimatedSectionFooterHeight`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "estimatedSectionFooterHeight", set)
+    )]
+    pub fn set_estimated_section_footer_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.fillerRowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillerRowHeight"))]
+    pub fn filler_row_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.fillerRowHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillerRowHeight", set))]
+    pub fn set_filler_row_height(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.sectionHeaderTopPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderTopPadding"))]
+    pub fn section_header_top_padding(&self) -> f64 {
         match self.absent {}
     }
 }

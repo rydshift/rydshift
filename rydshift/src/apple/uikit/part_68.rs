@@ -147,51 +147,6 @@ impl UiApplication {
         main.never()
     }
 
-    /// `UIKit.UIApplication.stateRestorationViewControllerStoryboardKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationViewControllerStoryboardKey")
-    )]
-    pub fn state_restoration_view_controller_storyboard_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.stateRestorationBundleVersionKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationBundleVersionKey")
-    )]
-    pub fn state_restoration_bundle_version_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.stateRestorationUserInterfaceIdiomKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationUserInterfaceIdiomKey")
-    )]
-    pub fn state_restoration_user_interface_idiom_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.stateRestorationTimestampKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationTimestampKey")
-    )]
-    pub fn state_restoration_timestamp_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.stateRestorationSystemVersionKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "stateRestorationSystemVersionKey")
-    )]
-    pub fn state_restoration_system_version_key(main: MainThread) -> String {
-        main.never()
-    }
-
     /// `UIKit.UIApplication.shared`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
     pub fn shared(main: MainThread) -> UiApplication {
@@ -214,6 +169,49 @@ impl UiApplication {
     /// `UIKit.UIApplication.isIdleTimerDisabled`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdleTimerDisabled"))]
     pub fn is_idle_timer_disabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIApplication.isIdleTimerDisabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIdleTimerDisabled", set))]
+    pub fn set_is_idle_timer_disabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.canOpenURL(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canOpenURL(_:)"))]
+    pub fn can_open_url(&self, url: &Url) -> bool {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.sendEvent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
+    pub fn send_event(&self, event: &UiEvent) {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.supportedInterfaceOrientations(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "supportedInterfaceOrientations(for:)")
+    )]
+    pub fn supported_interface_orientations(
+        &self,
+        window: Option<&UiWindow>,
+    ) -> UiInterfaceOrientationMask {
+        let _ = window;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIApplication.applicationSupportsShakeToEdit`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "applicationSupportsShakeToEdit")
+    )]
+    pub fn application_supports_shake_to_edit(&self) -> bool {
         match self.absent {}
     }
 }

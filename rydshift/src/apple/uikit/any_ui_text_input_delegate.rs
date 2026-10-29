@@ -189,6 +189,12 @@ impl UiTextInputPasswordRules {
         main.never()
     }
 
+    /// `UIKit.UITextInputPasswordRules.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextInputPasswordRules {
+        main.never()
+    }
+
     /// `UIKit.UITextInputPasswordRules.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

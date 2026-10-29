@@ -3,223 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitConcentrationMass {
-    /// `Foundation.UnitConcentrationMass.gramsPerLiter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gramsPerLiter"))]
-    pub fn grams_per_liter(platform: Platform) -> UnitConcentrationMass {
-        platform.never()
-    }
-
-    /// `Foundation.UnitConcentrationMass.milligramsPerDeciliter`.
+impl UndoManager {
+    /// `Foundation.UndoManager.setActionUserInfoValue(_:forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "milligramsPerDeciliter")
+        rydshift_tool::apple(method = "setActionUserInfoValue(_:forKey:)")
     )]
-    pub fn milligrams_per_deciliter(platform: Platform) -> UnitConcentrationMass {
-        platform.never()
+    pub fn set_action_user_info_value(
+        &self,
+        info: Option<&NsObject>,
+        key: &UndoManagerUserInfoKey,
+    ) {
+        let _ = (info, key);
+        match self.absent {}
     }
 
-    /// `Foundation.UnitConcentrationMass.millimolesPerLiter(withGramsPerMole:)`.
+    /// `Foundation.UndoManager.undoMenuItemTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoMenuItemTitle"))]
+    pub fn undo_menu_item_title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoMenuItemTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoMenuItemTitle"))]
+    pub fn redo_menu_item_title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoMenuTitle(forUndoActionName:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "millimolesPerLiter(withGramsPerMole:)")
+        rydshift_tool::apple(method = "undoMenuTitle(forUndoActionName:)")
     )]
-    pub fn millimoles_per_liter(platform: Platform, grams_per_mole: f64) -> UnitConcentrationMass {
-        let _ = grams_per_mole;
-        platform.never()
+    pub fn undo_menu_title(&self, action_name: &str) -> String {
+        let _ = action_name;
+        match self.absent {}
     }
 
-    /// `Foundation.UnitConcentrationMass.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitConcentrationMass {
-        let _ = for_locale;
-        platform.never()
+    /// `Foundation.UndoManager.redoMenuTitle(forUndoActionName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "redoMenuTitle(forUndoActionName:)")
+    )]
+    pub fn redo_menu_title(&self, action_name: &str) -> String {
+        let _ = action_name;
+        match self.absent {}
     }
 
-    /// `Foundation.UnitConcentrationMass.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitConcentrationMass {
-        let _ = (symbol, converter);
-        platform.never()
+    /// `Foundation.UndoManager.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UndoManager {
+        main.never()
+    }
+}
+
+/// `Foundation.UndoManager.UserInfoKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.UndoManager.UserInfoKey")
+)]
+pub struct UndoManagerUserInfoKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UndoManagerUserInfoKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UndoManagerUserInfoKey {
+    /// `Foundation.UndoManager.UserInfoKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: &str) -> UndoManagerUserInfoKey {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.init(symbol:)`.
+    /// `Foundation.UndoManager.UserInfoKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UndoManagerUserInfoKey {
+        let _ = raw_value;
+        main.never()
+    }
+}
+
+/// `Foundation.Unit`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Unit"))]
+pub struct Unit {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for Unit {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl Unit {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.Unit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<Unit> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &Unit) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Unit {
+    /// `Foundation.Unit.symbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbol"))]
+    pub fn symbol(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Unit.init(symbol:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitConcentrationMass {
+    pub fn with_symbol(platform: Platform, symbol: &str) -> Unit {
         let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.UnitConcentrationMass.init(coder:)`.
+    /// `Foundation.Unit.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitConcentrationMass> {
-        let _ = coder;
-        platform.never()
-    }
-}
-
-/// `Foundation.UnitConverter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitConverter"))]
-pub struct UnitConverter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UnitConverter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UnitConverter {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.UnitConverter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitConverter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitConverter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UnitConverter {
-    /// `Foundation.UnitConverter.baseUnitValue(fromValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "baseUnitValue(fromValue:)"))]
-    pub fn base_unit_value(&self, value: f64) -> f64 {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverter.value(fromBaseUnitValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(fromBaseUnitValue:)"))]
-    pub fn value(&self, base_unit_value: f64) -> f64 {
-        let _ = base_unit_value;
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitConverter {
-        platform.never()
-    }
-}
-
-/// `Foundation.UnitConverterLinear`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.UnitConverterLinear")
-)]
-pub struct UnitConverterLinear {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UnitConverterLinear {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UnitConverterLinear {
-    /// The value as a `Foundation.UnitConverter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit_converter(&self) -> UnitConverter {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.UnitConverterLinear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitConverterLinear> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitConverterLinear) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UnitConverterLinear {
-    /// `Foundation.UnitConverterLinear.coefficient`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "coefficient"))]
-    pub fn coefficient(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverterLinear.constant`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constant"))]
-    pub fn constant(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coefficient:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coefficient:)"))]
-    pub fn with_coefficient(platform: Platform, coefficient: f64) -> UnitConverterLinear {
-        let _ = coefficient;
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coefficient:constant:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coefficient:constant:)"))]
-    pub fn with_coefficient_constant(
-        platform: Platform,
-        coefficient: f64,
-        constant: f64,
-    ) -> UnitConverterLinear {
-        let _ = (coefficient, constant);
-        platform.never()
-    }
-
-    /// `Foundation.UnitConverterLinear.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitConverterLinear> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Unit> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.UnitConverterLinear.init()`.
+    /// `Foundation.Unit.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UnitConverterLinear {
+    pub fn new(platform: Platform) -> Unit {
         platform.never()
     }
 
-    /// `Foundation.UnitConverterLinear.encode(with:)`.
+    /// `Foundation.Unit.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `Foundation.UnitConverterLinear.supportsSecureCoding`.
+    /// `Foundation.Unit.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
     pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
+    }
+}
+
+/// `Foundation.UnitAcceleration`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitAcceleration"))]
+pub struct UnitAcceleration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UnitAcceleration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UnitAcceleration {
+    /// The value as a `Foundation.Dimension`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_dimension(&self) -> Dimension {
+        match self.absent {}
+    }
+
+    /// The value as a `Foundation.Unit`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_unit(&self) -> Unit {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.UnitAcceleration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UnitAcceleration> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UnitAcceleration) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

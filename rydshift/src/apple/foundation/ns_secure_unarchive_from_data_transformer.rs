@@ -48,6 +48,16 @@ impl NsSecureUnarchiveFromDataTransformer {
 }
 
 impl NsSecureUnarchiveFromDataTransformer {
+    /// `Foundation.NSSecureUnarchiveFromDataTransformer.init(forName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forName:)"))]
+    pub fn with_for_name(
+        platform: Platform,
+        name: &NsValueTransformerName,
+    ) -> Option<NsSecureUnarchiveFromDataTransformer> {
+        let _ = name;
+        platform.never()
+    }
+
     /// `Foundation.NSSecureUnarchiveFromDataTransformer.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> NsSecureUnarchiveFromDataTransformer {

@@ -3,218 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsOrderedCollectionDifference {
-    /// `Foundation.NSOrderedCollectionDifference.init(changes:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(changes:)"))]
-    pub fn with_changes(
-        platform: Platform,
-        changes: &[&NsOrderedCollectionChange],
-    ) -> NsOrderedCollectionDifference {
-        let _ = changes;
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedCollectionDifference.init(insert:insertedObjects:remove:removedObjects:additionalChanges:)`.
+impl NsObject {
+    /// `ObjectiveC.NSObject.scriptingIsGreaterThan(_:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(insert:insertedObjects:remove:removedObjects:additionalChanges:)"
+            method = "scriptingIsGreaterThan(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn with_insert_inserted_objects_remove_removed_objects_additional_changes(
-        platform: Platform,
-        inserts: &IndexSet,
-        inserted_objects: Option<&[&NsObject]>,
-        removes: &IndexSet,
-        removed_objects: Option<&[&NsObject]>,
-        changes: &[&NsOrderedCollectionChange],
-    ) -> NsOrderedCollectionDifference {
-        let _ = (inserts, inserted_objects, removes, removed_objects, changes);
-        platform.never()
+    pub fn scripting_is_greater_than(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
     }
 
-    /// `Foundation.NSOrderedCollectionDifference.init(insert:insertedObjects:remove:removedObjects:)`.
+    /// `ObjectiveC.NSObject.scriptingBegins(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(insert:insertedObjects:remove:removedObjects:)")
+        rydshift_tool::apple(
+            method = "scriptingBegins(with:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_insert_inserted_objects_remove_removed_objects(
-        platform: Platform,
-        inserts: &IndexSet,
-        inserted_objects: Option<&[&NsObject]>,
-        removes: &IndexSet,
-        removed_objects: Option<&[&NsObject]>,
-    ) -> NsOrderedCollectionDifference {
-        let _ = (inserts, inserted_objects, removes, removed_objects);
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedCollectionDifference.insertions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "insertions"))]
-    pub fn insertions(&self) -> Vec<NsOrderedCollectionChange> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedCollectionDifference.removals`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "removals"))]
-    pub fn removals(&self) -> Vec<NsOrderedCollectionChange> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedCollectionDifference.hasChanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasChanges"))]
-    pub fn has_changes(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedCollectionDifference.inverse()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inverse()"))]
-    pub fn inverse(&self) -> NsOrderedCollectionDifference {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedCollectionDifference.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsOrderedCollectionDifference {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSOrderedCollectionDifferenceCalculationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        raw = "Foundation.NSOrderedCollectionDifferenceCalculationOptions",
-        options
-    )
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsOrderedCollectionDifferenceCalculationOptions(pub usize);
-
-impl std::ops::BitOr for NsOrderedCollectionDifferenceCalculationOptions {
-    type Output = NsOrderedCollectionDifferenceCalculationOptions;
-
-    fn bitor(
-        self,
-        other: NsOrderedCollectionDifferenceCalculationOptions,
-    ) -> NsOrderedCollectionDifferenceCalculationOptions {
-        NsOrderedCollectionDifferenceCalculationOptions(self.0 | other.0)
-    }
-}
-
-impl NsOrderedCollectionDifferenceCalculationOptions {
-    /// `Foundation.NSOrderedCollectionDifferenceCalculationOptions.omitInsertedObjects`.
-    pub const OMIT_INSERTED_OBJECTS: NsOrderedCollectionDifferenceCalculationOptions =
-        NsOrderedCollectionDifferenceCalculationOptions(1);
-
-    /// `Foundation.NSOrderedCollectionDifferenceCalculationOptions.omitRemovedObjects`.
-    pub const OMIT_REMOVED_OBJECTS: NsOrderedCollectionDifferenceCalculationOptions =
-        NsOrderedCollectionDifferenceCalculationOptions(2);
-
-    /// `Foundation.NSOrderedCollectionDifferenceCalculationOptions.inferMoves`.
-    pub const INFER_MOVES: NsOrderedCollectionDifferenceCalculationOptions =
-        NsOrderedCollectionDifferenceCalculationOptions(4);
-}
-
-/// `Foundation.NSOrderedSet`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSOrderedSet"))]
-pub struct NsOrderedSet {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsOrderedSet {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsOrderedSet {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSOrderedSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsOrderedSet> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsOrderedSet) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsOrderedSet {
-    /// `Foundation.NSOrderedSet.makeIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
-    pub fn make_iterator(&self) -> NsFastEnumerationIterator {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.underestimatedCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underestimatedCount"))]
-    pub fn underestimated_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.filtered(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "filtered(using:)"))]
-    pub fn filtered(&self, p: &NsPredicate) -> NsOrderedSet {
-        let _ = p;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.count`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
-    pub fn count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_(&self, object: &NsObject) -> isize {
+    pub fn scripting_begins(&self, object: &NsObject) -> bool {
         let _ = object;
         match self.absent {}
     }
 
-    /// `Foundation.NSOrderedSet.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsOrderedSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedSet.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsOrderedSet> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedSet.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, other: &NsOrderedSet) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedSet.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, object: &NsObject) -> bool {
+    /// `ObjectiveC.NSObject.scriptingEnds(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingEnds(with:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_ends(&self, object: &NsObject) -> bool {
         let _ = object;
         match self.absent {}
     }
 
-    /// `Foundation.NSOrderedSet.intersects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersects(_:)"))]
-    pub fn intersects(&self, other: &NsOrderedSet) -> bool {
-        let _ = other;
+    /// `ObjectiveC.NSObject.scriptingContains(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingContains(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_contains(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.objectSpecifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "objectSpecifier",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn object_specifier(&self) -> Option<NsScriptObjectSpecifier> {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.indicesOfObjects(byEvaluatingObjectSpecifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "indicesOfObjects(byEvaluatingObjectSpecifier:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn indices_of_objects(&self, specifier: &NsScriptObjectSpecifier) -> Option<Vec<NsNumber>> {
+        let _ = specifier;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.setSharedObservers(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSharedObservers(_:)"))]
+    pub fn set_shared_observers(
+        &self,
+        shared_observers: Option<&NsKeyValueSharedObserversSnapshot>,
+    ) {
+        let _ = shared_observers;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.cancelPreviousPerformRequests(withTarget:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "cancelPreviousPerformRequests(withTarget:)")
+    )]
+    pub fn cancel_previous_perform_requests(platform: Platform, a_target: &NsObject) {
+        let _ = a_target;
+        platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.version()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "version()"))]
+    pub fn version(platform: Platform) -> isize {
+        platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.setVersion(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setVersion(_:)"))]
+    pub fn set_version(platform: Platform, a_version: isize) {
+        let _ = a_version;
+        platform.never()
+    }
+}
+
+impl NsObject {
+    /// `ObjectiveC.NSObject.accessInstanceVariablesDirectly`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessInstanceVariablesDirectly")
+    )]
+    pub fn access_instance_variables_directly(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.setValue(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKey:)"))]
+    pub fn set_value_for_key(&self, value: Option<&NsObject>, key: &str) {
+        let _ = (value, key);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.mutableArrayValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mutableArrayValue(forKey:)"))]
+    pub fn mutable_array_value_for_key(&self, key: &str) -> NsMutableArray {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.mutableOrderedSetValue(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "mutableOrderedSetValue(forKey:)")
+    )]
+    pub fn mutable_ordered_set_value_for_key(&self, key: &str) -> NsMutableOrderedSet {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.mutableSetValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mutableSetValue(forKey:)"))]
+    pub fn mutable_set_value_for_key(&self, key: &str) -> NsMutableSet {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.setValue(_:forKeyPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKeyPath:)"))]
+    pub fn set_value_for_key_path(&self, value: Option<&NsObject>, key_path: &str) {
+        let _ = (value, key_path);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.mutableArrayValue(forKeyPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "mutableArrayValue(forKeyPath:)")
+    )]
+    pub fn mutable_array_value_for_key_path(&self, key_path: &str) -> NsMutableArray {
+        let _ = key_path;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.mutableOrderedSetValue(forKeyPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "mutableOrderedSetValue(forKeyPath:)")
+    )]
+    pub fn mutable_ordered_set_value_for_key_path(&self, key_path: &str) -> NsMutableOrderedSet {
+        let _ = key_path;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.mutableSetValue(forKeyPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "mutableSetValue(forKeyPath:)")
+    )]
+    pub fn mutable_set_value_for_key_path(&self, key_path: &str) -> NsMutableSet {
+        let _ = key_path;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.setValue(_:forUndefinedKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setValue(_:forUndefinedKey:)")
+    )]
+    pub fn set_value_for_undefined_key(&self, value: Option<&NsObject>, key: &str) {
+        let _ = (value, key);
         match self.absent {}
     }
 }

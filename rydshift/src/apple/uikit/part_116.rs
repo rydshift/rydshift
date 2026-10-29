@@ -136,6 +136,12 @@ impl UiCollectionViewCompositionalLayout {
         match self.absent {}
     }
 
+    /// `UIKit.UICollectionViewCompositionalLayout.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewCompositionalLayout {
+        main.never()
+    }
+
     /// `UIKit.UICollectionViewCompositionalLayout.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
     pub fn with_coder(

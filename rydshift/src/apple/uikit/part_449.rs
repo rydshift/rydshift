@@ -3,212 +3,229 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiUpdateLink {
-    /// Sets `UIKit.UIUpdateLink.wantsImmediatePresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "wantsImmediatePresentation", set, available = "iOS 18.0")
-    )]
-    pub fn set_wants_immediate_presentation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+impl UiTraitListEnvironment {
+    /// `UIKit.UITraitListEnvironment.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiListEnvironment {
+        platform.never()
     }
 
-    /// `UIKit.UIUpdateLink.currentUpdateInfo()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "currentUpdateInfo()", available = "iOS 18.0")
-    )]
-    pub fn current_update_info(&self) -> Option<UiUpdateInfo> {
-        match self.absent {}
+    /// `UIKit.UITraitListEnvironment.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIUpdateLink.addAction(handler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "addAction(handler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn add_action_handler(&self, handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>) {
-        let _ = handler;
-        match self.absent {}
+    /// `UIKit.UITraitListEnvironment.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
     }
 
-    /// `UIKit.UIUpdateLink.init(windowScene:actionHandler:)`.
+    /// `UIKit.UITraitListEnvironment.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            init = "init(windowScene:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
     )]
-    pub fn with_window_scene_action_handler(
-        main: MainThread,
-        window_scene: &UiWindowScene,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (window_scene, handler);
-        main.never()
-    }
-
-    /// `UIKit.UIUpdateLink.init(view:actionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(view:actionHandler:)",
-            available = "iOS 18.0",
-            callback = "main"
-        )
-    )]
-    pub fn with_view_action_handler(
-        main: MainThread,
-        view: &UiView,
-        handler: Box<dyn FnMut(UiUpdateLink, UiUpdateInfo)>,
-    ) -> UiUpdateLink {
-        let _ = (view, handler);
-        main.never()
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `any UIKit.UIUserActivityRestoring`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIUserActivityRestoring", main_actor)
-)]
-pub struct AnyUiUserActivityRestoring {
+/// `UIKit.UITraitOverrides`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITraitOverrides"))]
+pub struct UiTraitOverrides {
     pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiUserActivityRestoring {
+impl Clone for UiTraitOverrides {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl AnyUiUserActivityRestoring {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiUserActivityRestoring) -> bool {
-        let _ = other;
+impl UiTraitOverrides {
+    /// `UIKit.UITraitOverrides.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITraitOverrides.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }
 
-impl AnyUiUserActivityRestoring {
-    /// An object that conforms to `UIKit.UIUserActivityRestoring` by `value`'s impl of `UiUserActivityRestoring`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiUserActivityRestoring>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiUserActivityRestoring {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.UIUserActivityRestoring`, which a type conforms to through an adapter: `AnyUiUserActivityRestoring::new`.
+/// `UIKit.UITraitPreferredContentSizeCategory`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIUserActivityRestoring")
+    rydshift_tool::apple(structure = "UIKit.UITraitPreferredContentSizeCategory")
 )]
-pub trait UiUserActivityRestoring: Sized + 'static {
-    /// `UIKit.UIUserActivityRestoring.restoreUserActivityState(_:)`.
+pub struct UiTraitPreferredContentSizeCategory {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitPreferredContentSizeCategory {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiTraitPreferredContentSizeCategory {
+    /// `UIKit.UITraitPreferredContentSizeCategory.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiContentSizeCategory {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitPreferredContentSizeCategory.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitPreferredContentSizeCategory.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitPreferredContentSizeCategory.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(requirement = "restoreUserActivityState(_:)")
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
     )]
-    fn restore_user_activity_state(&self, main: MainThread, user_activity: NsUserActivity);
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
-/// `UIKit.UIUserInterfaceActiveAppearance`.
+/// `UIKit.UITraitSceneCaptureState`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIUserInterfaceActiveAppearance")
+    rydshift_tool::apple(structure = "UIKit.UITraitSceneCaptureState")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiUserInterfaceActiveAppearance(pub isize);
-
-impl UiUserInterfaceActiveAppearance {
-    /// `UIKit.UIUserInterfaceActiveAppearance.unspecified`.
-    pub const UNSPECIFIED: UiUserInterfaceActiveAppearance = UiUserInterfaceActiveAppearance(-1);
-
-    /// `UIKit.UIUserInterfaceActiveAppearance.inactive`.
-    pub const INACTIVE: UiUserInterfaceActiveAppearance = UiUserInterfaceActiveAppearance(0);
-
-    /// `UIKit.UIUserInterfaceActiveAppearance.active`.
-    pub const ACTIVE: UiUserInterfaceActiveAppearance = UiUserInterfaceActiveAppearance(1);
+pub struct UiTraitSceneCaptureState {
+    pub(crate) absent: Absent,
 }
 
-/// `UIKit.UIUserInterfaceIdiom`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIUserInterfaceIdiom"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiUserInterfaceIdiom(pub isize);
-
-impl UiUserInterfaceIdiom {
-    /// `UIKit.UIUserInterfaceIdiom.unspecified`.
-    pub const UNSPECIFIED: UiUserInterfaceIdiom = UiUserInterfaceIdiom(-1);
-
-    /// `UIKit.UIUserInterfaceIdiom.phone`.
-    pub const PHONE: UiUserInterfaceIdiom = UiUserInterfaceIdiom(0);
-
-    /// `UIKit.UIUserInterfaceIdiom.pad`.
-    pub const PAD: UiUserInterfaceIdiom = UiUserInterfaceIdiom(1);
-
-    /// `UIKit.UIUserInterfaceIdiom.tv`.
-    pub const TV: UiUserInterfaceIdiom = UiUserInterfaceIdiom(2);
-
-    /// `UIKit.UIUserInterfaceIdiom.carPlay`.
-    pub const CAR_PLAY: UiUserInterfaceIdiom = UiUserInterfaceIdiom(3);
-
-    /// `UIKit.UIUserInterfaceIdiom.mac`.
-    pub const MAC: UiUserInterfaceIdiom = UiUserInterfaceIdiom(5);
-
-    /// `UIKit.UIUserInterfaceIdiom.vision`.
-    pub const VISION: UiUserInterfaceIdiom = UiUserInterfaceIdiom(6);
+impl Clone for UiTraitSceneCaptureState {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIUserInterfaceLayoutDirection`.
+impl UiTraitSceneCaptureState {
+    /// `UIKit.UITraitSceneCaptureState.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UiSceneCaptureState {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitSceneCaptureState.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitSceneCaptureState.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitSceneCaptureState.affectsColorAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
+    )]
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITraitToolbarItemPresentationSize`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIUserInterfaceLayoutDirection")
+    rydshift_tool::apple(structure = "UIKit.UITraitToolbarItemPresentationSize")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiUserInterfaceLayoutDirection(pub isize);
-
-impl UiUserInterfaceLayoutDirection {
-    /// `UIKit.UIUserInterfaceLayoutDirection.leftToRight`.
-    pub const LEFT_TO_RIGHT: UiUserInterfaceLayoutDirection = UiUserInterfaceLayoutDirection(0);
-
-    /// `UIKit.UIUserInterfaceLayoutDirection.rightToLeft`.
-    pub const RIGHT_TO_LEFT: UiUserInterfaceLayoutDirection = UiUserInterfaceLayoutDirection(1);
+pub struct UiTraitToolbarItemPresentationSize {
+    pub(crate) absent: Absent,
 }
 
-/// `UIKit.UIUserInterfaceLevel`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIUserInterfaceLevel"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiUserInterfaceLevel(pub isize);
-
-impl UiUserInterfaceLevel {
-    /// `UIKit.UIUserInterfaceLevel.unspecified`.
-    pub const UNSPECIFIED: UiUserInterfaceLevel = UiUserInterfaceLevel(-1);
-
-    /// `UIKit.UIUserInterfaceLevel.base`.
-    pub const BASE: UiUserInterfaceLevel = UiUserInterfaceLevel(0);
-
-    /// `UIKit.UIUserInterfaceLevel.elevated`.
-    pub const ELEVATED: UiUserInterfaceLevel = UiUserInterfaceLevel(1);
+impl Clone for UiTraitToolbarItemPresentationSize {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIUserInterfaceSizeClass`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIUserInterfaceSizeClass"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiUserInterfaceSizeClass(pub isize);
+impl UiTraitToolbarItemPresentationSize {
+    /// `UIKit.UITraitToolbarItemPresentationSize.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> UinsToolbarItemPresentationSize {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitToolbarItemPresentationSize.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitToolbarItemPresentationSize.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitToolbarItemPresentationSize.affectsColorAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "affectsColorAppearance")
+    )]
+    pub fn affects_color_appearance(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UITraitTypesettingLanguage`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UITraitTypesettingLanguage")
+)]
+pub struct UiTraitTypesettingLanguage {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiTraitTypesettingLanguage {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiTraitTypesettingLanguage {
+    /// `UIKit.UITraitTypesettingLanguage.defaultValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
+    pub fn default_value(platform: Platform) -> Option<LocaleLanguage> {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitTypesettingLanguage.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
+    pub fn name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UITraitTypesettingLanguage.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> String {
+        platform.never()
+    }
+}

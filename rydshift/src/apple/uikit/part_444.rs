@@ -3,26 +3,26 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitLayoutDirection {
-    /// `UIKit.UITraitLayoutDirection.defaultValue`.
+impl UiTraitAccessibilityContrast {
+    /// `UIKit.UITraitAccessibilityContrast.defaultValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiTraitEnvironmentLayoutDirection {
+    pub fn default_value(platform: Platform) -> UiAccessibilityContrast {
         platform.never()
     }
 
-    /// `UIKit.UITraitLayoutDirection.name`.
+    /// `UIKit.UITraitAccessibilityContrast.name`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
     pub fn name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UITraitLayoutDirection.identifier`.
+    /// `UIKit.UITraitAccessibilityContrast.identifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
     pub fn identifier(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UITraitLayoutDirection.affectsColorAppearance`.
+    /// `UIKit.UITraitAccessibilityContrast.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "affectsColorAppearance")
@@ -32,42 +32,42 @@ impl UiTraitLayoutDirection {
     }
 }
 
-/// `UIKit.UITraitLegibilityWeight`.
+/// `UIKit.UITraitActiveAppearance`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitLegibilityWeight")
+    rydshift_tool::apple(structure = "UIKit.UITraitActiveAppearance")
 )]
-pub struct UiTraitLegibilityWeight {
+pub struct UiTraitActiveAppearance {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTraitLegibilityWeight {
+impl Clone for UiTraitActiveAppearance {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTraitLegibilityWeight {
-    /// `UIKit.UITraitLegibilityWeight.defaultValue`.
+impl UiTraitActiveAppearance {
+    /// `UIKit.UITraitActiveAppearance.defaultValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiLegibilityWeight {
+    pub fn default_value(platform: Platform) -> UiUserInterfaceActiveAppearance {
         platform.never()
     }
 
-    /// `UIKit.UITraitLegibilityWeight.name`.
+    /// `UIKit.UITraitActiveAppearance.name`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
     pub fn name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UITraitLegibilityWeight.identifier`.
+    /// `UIKit.UITraitActiveAppearance.identifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
     pub fn identifier(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `UIKit.UITraitLegibilityWeight.affectsColorAppearance`.
+    /// `UIKit.UITraitActiveAppearance.affectsColorAppearance`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "affectsColorAppearance")
@@ -77,135 +77,65 @@ impl UiTraitLegibilityWeight {
     }
 }
 
-/// `UIKit.UITraitListEnvironment`.
+/// `any UIKit.UITraitChangeRegistration`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitListEnvironment")
+    rydshift_tool::apple(protocol = "UIKit.UITraitChangeRegistration", main_actor)
 )]
-pub struct UiTraitListEnvironment {
+pub struct AnyUiTraitChangeRegistration {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTraitChangeRegistration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTraitChangeRegistration {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTraitChangeRegistration) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITraitCollection`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITraitCollection"))]
+pub struct UiTraitCollection {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTraitListEnvironment {
+impl Clone for UiTraitCollection {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UiTraitListEnvironment {
-    /// `UIKit.UITraitListEnvironment.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiListEnvironment {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitListEnvironment.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitListEnvironment.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitListEnvironment.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitOverrides`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UITraitOverrides"))]
-pub struct UiTraitOverrides {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitOverrides {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTraitOverrides {
-    /// `UIKit.UITraitOverrides.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+impl UiTraitCollection {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITraitOverrides.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITraitPreferredContentSizeCategory`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitPreferredContentSizeCategory")
-)]
-pub struct UiTraitPreferredContentSizeCategory {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitPreferredContentSizeCategory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTraitPreferredContentSizeCategory {
-    /// `UIKit.UITraitPreferredContentSizeCategory.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiContentSizeCategory {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UITraitCollection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTraitCollection> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITraitPreferredContentSizeCategory.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitPreferredContentSizeCategory.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitPreferredContentSizeCategory.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitSceneCaptureState`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitSceneCaptureState")
-)]
-pub struct UiTraitSceneCaptureState {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitSceneCaptureState {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTraitCollection) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

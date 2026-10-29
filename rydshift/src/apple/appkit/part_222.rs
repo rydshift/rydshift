@@ -130,6 +130,13 @@ impl Clone for NsImageRepHintKey {
 }
 
 impl NsImageRepHintKey {
+    /// `AppKit.NSImageRep.HintKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsImageRepHintKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
     /// `AppKit.NSImageRep.HintKey.ctm`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ctm"))]
     pub fn ctm(platform: Platform) -> NsImageRepHintKey {
@@ -148,13 +155,6 @@ impl NsImageRepHintKey {
         rydshift_tool::apple(static_property = "userInterfaceLayoutDirection")
     )]
     pub fn user_interface_layout_direction(platform: Platform) -> NsImageRepHintKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSImageRep.HintKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsImageRepHintKey {
-        let _ = raw_value;
         platform.never()
     }
 }

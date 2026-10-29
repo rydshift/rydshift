@@ -3,6 +3,94 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiFocusGuide {
+    /// `UIKit.UIFocusGuide.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
+    pub fn is_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFocusGuide.isEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
+    pub fn set_is_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFocusGuide.preferredFocusEnvironments`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredFocusEnvironments")
+    )]
+    pub fn preferred_focus_environments(&self) -> Option<Vec<AnyUiFocusEnvironment>> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFocusGuide.preferredFocusEnvironments`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredFocusEnvironments", set)
+    )]
+    pub fn set_preferred_focus_environments(&self, value: Option<&[&AnyUiFocusEnvironment]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFocusGuide.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiFocusGuide> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIFocusGuide.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiFocusGuide {
+        main.never()
+    }
+}
+
+/// `UIKit.UIFocusHaloEffect`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFocusHaloEffect"))]
+pub struct UiFocusHaloEffect {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiFocusHaloEffect {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiFocusHaloEffect {
+    /// The value as a `UIKit.UIFocusEffect`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_focus_effect(&self) -> UiFocusEffect {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIFocusHaloEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiFocusHaloEffect> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiFocusHaloEffect) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl UiFocusHaloEffect {
     /// `UIKit.UIFocusHaloEffect.init(rect:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rect:)"))]
@@ -120,104 +208,4 @@ impl UiFocusHeading {
 
     /// `UIKit.UIFocusHeading.last`.
     pub const LAST: UiFocusHeading = UiFocusHeading(512);
-}
-
-/// `any UIKit.UIFocusItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIFocusItem", main_actor)
-)]
-pub struct AnyUiFocusItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiFocusItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiFocusItem {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiFocusItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UIFocusItemContainer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIFocusItemContainer", main_actor)
-)]
-pub struct AnyUiFocusItemContainer {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiFocusItemContainer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiFocusItemContainer {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiFocusItemContainer) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIFocusItemDeferralMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIFocusItemDeferralMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiFocusItemDeferralMode(pub isize);
-
-impl UiFocusItemDeferralMode {
-    /// `UIKit.UIFocusItemDeferralMode.automatic`.
-    pub const AUTOMATIC: UiFocusItemDeferralMode = UiFocusItemDeferralMode(0);
-
-    /// `UIKit.UIFocusItemDeferralMode.always`.
-    pub const ALWAYS: UiFocusItemDeferralMode = UiFocusItemDeferralMode(1);
-
-    /// `UIKit.UIFocusItemDeferralMode.never`.
-    pub const NEVER: UiFocusItemDeferralMode = UiFocusItemDeferralMode(2);
-}
-
-/// `any UIKit.UIFocusItemScrollableContainer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIFocusItemScrollableContainer", main_actor)
-)]
-pub struct AnyUiFocusItemScrollableContainer {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiFocusItemScrollableContainer {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiFocusItemScrollableContainer {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiFocusItemScrollableContainer) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
 }

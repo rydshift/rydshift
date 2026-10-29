@@ -3,162 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMutableUrlRequest {
-    /// `Foundation.NSMutableURLRequest.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
+impl NsMutableOrderedSet {
+    /// `Foundation.NSMutableOrderedSet.intersect(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersect(_:)"))]
+    pub fn intersect(&self, other: &NsOrderedSet) {
+        let _ = other;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: Option<&Url>) {
-        let _ = value;
+    /// `Foundation.NSMutableOrderedSet.minus(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "minus(_:)"))]
+    pub fn minus(&self, other: &NsOrderedSet) {
+        let _ = other;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableURLRequest.cachePolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachePolicy"))]
-    pub fn cache_policy(&self) -> NsurlRequestCachePolicy {
+    /// `Foundation.NSMutableOrderedSet.union(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "union(_:)"))]
+    pub fn union_(&self, other: &NsOrderedSet) {
+        let _ = other;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.cachePolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachePolicy", set))]
-    pub fn set_cache_policy(&self, value: NsurlRequestCachePolicy) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.NSMutableOrderedSet.init(object:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:)"))]
+    pub fn with_object(platform: Platform, object: &NsObject) -> NsMutableOrderedSet {
+        let _ = object;
+        platform.never()
     }
 
-    /// `Foundation.NSMutableURLRequest.timeoutInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutInterval"))]
-    pub fn timeout_interval(&self) -> f64 {
-        match self.absent {}
+    /// `Foundation.NSMutableOrderedSet.init(orderedSet:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(orderedSet:)"))]
+    pub fn with_ordered_set(platform: Platform, set: &NsOrderedSet) -> NsMutableOrderedSet {
+        let _ = set;
+        platform.never()
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.timeoutInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutInterval", set))]
-    pub fn set_timeout_interval(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.NSMutableOrderedSet.init(orderedSet:copyItems:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(orderedSet:copyItems:)"))]
+    pub fn with_ordered_set_copy_items(
+        platform: Platform,
+        set: &NsOrderedSet,
+        flag: bool,
+    ) -> NsMutableOrderedSet {
+        let _ = (set, flag);
+        platform.never()
     }
 
-    /// `Foundation.NSMutableURLRequest.mainDocumentURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainDocumentURL"))]
-    pub fn main_document_url(&self) -> Option<Url> {
-        match self.absent {}
+    /// `Foundation.NSMutableOrderedSet.init(orderedSet:range:copyItems:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(orderedSet:range:copyItems:)")
+    )]
+    pub fn with_ordered_set_range_copy_items(
+        platform: Platform,
+        set: &NsOrderedSet,
+        range: NsRange,
+        flag: bool,
+    ) -> NsMutableOrderedSet {
+        let _ = (set, range, flag);
+        platform.never()
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.mainDocumentURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainDocumentURL", set))]
-    pub fn set_main_document_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.NSMutableOrderedSet.init(array:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:)"))]
+    pub fn with_array(platform: Platform, array: &[&NsObject]) -> NsMutableOrderedSet {
+        let _ = array;
+        platform.never()
     }
 
-    /// `Foundation.NSMutableURLRequest.networkServiceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType"))]
-    pub fn network_service_type(&self) -> NsurlRequestNetworkServiceType {
-        match self.absent {}
+    /// `Foundation.NSMutableOrderedSet.init(array:copyItems:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:copyItems:)"))]
+    pub fn with_array_copy_items(
+        platform: Platform,
+        set: &[&NsObject],
+        flag: bool,
+    ) -> NsMutableOrderedSet {
+        let _ = (set, flag);
+        platform.never()
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.networkServiceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "networkServiceType", set))]
-    pub fn set_network_service_type(&self, value: NsurlRequestNetworkServiceType) {
-        let _ = value;
+    /// `Foundation.NSMutableOrderedSet.init(array:range:copyItems:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:range:copyItems:)"))]
+    pub fn with_array_range_copy_items(
+        platform: Platform,
+        set: &[&NsObject],
+        range: NsRange,
+        flag: bool,
+    ) -> NsMutableOrderedSet {
+        let _ = (set, range, flag);
+        platform.never()
+    }
+}
+
+/// `Foundation.NSMutableSet`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSMutableSet"))]
+pub struct NsMutableSet {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsMutableSet {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsMutableUrlRequest {
-    /// `Foundation.NSMutableURLRequest.allowsCellularAccess`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess"))]
-    pub fn allows_cellular_access(&self) -> bool {
+impl NsMutableSet {
+    /// The value as a `Foundation.NSSet`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_set(&self) -> NsSet {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.allowsCellularAccess`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsCellularAccess", set))]
-    pub fn set_allows_cellular_access(&self, value: bool) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableURLRequest.allowsExpensiveNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess")
-    )]
-    pub fn allows_expensive_network_access(&self) -> bool {
+    /// The value, where `object` is a `Foundation.NSMutableSet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsMutableSet> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsMutableSet) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsMutableSet {
+    /// `Foundation.NSMutableSet.filter(using:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "filter(using:)"))]
+    pub fn filter(&self, predicate: &NsPredicate) {
+        let _ = predicate;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.allowsExpensiveNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsExpensiveNetworkAccess", set)
-    )]
-    pub fn set_allows_expensive_network_access(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.NSMutableSet.add(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:)"))]
+    pub fn add_(&self, object: &NsObject) {
+        let _ = object;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableURLRequest.allowsConstrainedNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess")
-    )]
-    pub fn allows_constrained_network_access(&self) -> bool {
+    /// `Foundation.NSMutableSet.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&self, object: &NsObject) {
+        let _ = object;
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.allowsConstrainedNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess", set)
-    )]
-    pub fn set_allows_constrained_network_access(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.NSMutableSet.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsMutableSet> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSMutableSet.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsMutableSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSMutableSet.init(capacity:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(capacity:)"))]
+    pub fn with_capacity(platform: Platform, num_items: isize) -> NsMutableSet {
+        let _ = num_items;
+        platform.never()
+    }
+
+    /// `Foundation.NSMutableSet.addObjects(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addObjects(from:)"))]
+    pub fn add_objects(&self, array: &[&NsObject]) {
+        let _ = array;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableURLRequest.allowsUltraConstrainedNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "allowsUltraConstrainedNetworkAccess",
-            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
-        )
-    )]
-    pub fn allows_ultra_constrained_network_access(&self, since: Since26_1) -> bool {
-        let _ = since;
+    /// `Foundation.NSMutableSet.removeAllObjects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllObjects()"))]
+    pub fn remove_all_objects(&self) {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSMutableURLRequest.allowsUltraConstrainedNetworkAccess`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "allowsUltraConstrainedNetworkAccess",
-            set,
-            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
-        )
-    )]
-    pub fn set_allows_ultra_constrained_network_access(&self, since: Since26_1, value: bool) {
-        let _ = (since, value);
-        match self.absent {}
+    /// `Foundation.NSMutableSet.init(set:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(set:)"))]
+    pub fn with_set(platform: Platform, an_set: &NsSet) -> NsMutableSet {
+        let _ = an_set;
+        platform.never()
     }
 
-    /// `Foundation.NSMutableURLRequest.assumesHTTP3Capable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable"))]
-    pub fn assumes_http3_capable(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.NSMutableSet.init(object:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:)"))]
+    pub fn with_object(platform: Platform, object: &NsObject) -> NsMutableSet {
+        let _ = object;
+        platform.never()
     }
+}
 
-    /// Sets `Foundation.NSMutableURLRequest.assumesHTTP3Capable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable", set))]
-    pub fn set_assumes_http3_capable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+impl NsMutableSet {
+    /// `Foundation.NSMutableSet.init(array:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:)"))]
+    pub fn with_array(platform: Platform, array: &[&NsObject]) -> NsMutableSet {
+        let _ = array;
+        platform.never()
     }
 }

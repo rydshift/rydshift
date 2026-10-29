@@ -3,6 +3,67 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiCollectionViewFlowLayoutSectionInsetReference {
+    /// `UIKit.UICollectionViewFlowLayout.SectionInsetReference.fromContentInset`.
+    pub const FROM_CONTENT_INSET: UiCollectionViewFlowLayoutSectionInsetReference =
+        UiCollectionViewFlowLayoutSectionInsetReference(0);
+
+    /// `UIKit.UICollectionViewFlowLayout.SectionInsetReference.fromSafeArea`.
+    pub const FROM_SAFE_AREA: UiCollectionViewFlowLayoutSectionInsetReference =
+        UiCollectionViewFlowLayoutSectionInsetReference(1);
+
+    /// `UIKit.UICollectionViewFlowLayout.SectionInsetReference.fromLayoutMargins`.
+    pub const FROM_LAYOUT_MARGINS: UiCollectionViewFlowLayoutSectionInsetReference =
+        UiCollectionViewFlowLayoutSectionInsetReference(2);
+}
+
+/// `UIKit.UICollectionViewFocusUpdateContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UICollectionViewFocusUpdateContext", main_actor)
+)]
+pub struct UiCollectionViewFocusUpdateContext {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiCollectionViewFocusUpdateContext {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiCollectionViewFocusUpdateContext {
+    /// The value as a `UIKit.UIFocusUpdateContext`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_focus_update_context(&self) -> UiFocusUpdateContext {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UICollectionViewFocusUpdateContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiCollectionViewFocusUpdateContext> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiCollectionViewFocusUpdateContext) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl UiCollectionViewFocusUpdateContext {
     /// `UIKit.UICollectionViewFocusUpdateContext.previouslyFocusedIndexPath`.
     #[cfg_attr(

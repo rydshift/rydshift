@@ -3,177 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLock {
-    /// `Foundation.NSLock.try()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "try()"))]
-    pub fn try_(&self) -> bool {
-        match self.absent {}
+impl NsLocale {
+    /// `Foundation.NSLocale.canonicalLocaleIdentifier(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "canonicalLocaleIdentifier(from:)")
+    )]
+    pub fn canonical_locale_identifier(platform: Platform, string: &str) -> String {
+        let _ = string;
+        platform.never()
     }
 
-    /// `Foundation.NSLock.lock(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock(before:)"))]
-    pub fn lock_before(&self, limit: &Date) -> bool {
-        let _ = limit;
-        match self.absent {}
+    /// `Foundation.NSLocale.canonicalLanguageIdentifier(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "canonicalLanguageIdentifier(from:)")
+    )]
+    pub fn canonical_language_identifier(platform: Platform, string: &str) -> String {
+        let _ = string;
+        platform.never()
     }
 
-    /// `Foundation.NSLock.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSLocale.localeIdentifier(fromWindowsLocaleCode:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "localeIdentifier(fromWindowsLocaleCode:)")
+    )]
+    pub fn locale_identifier_from_windows_locale_code(
+        platform: Platform,
+        lcid: u32,
+    ) -> Option<String> {
+        let _ = lcid;
+        platform.never()
     }
 
-    /// Sets `Foundation.NSLock.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.NSLocale.windowsLocaleCode(fromLocaleIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "windowsLocaleCode(fromLocaleIdentifier:)")
+    )]
+    pub fn windows_locale_code(platform: Platform, locale_identifier: &str) -> u32 {
+        let _ = locale_identifier;
+        platform.never()
     }
 
-    /// `Foundation.NSLock.init()`.
+    /// `Foundation.NSLocale.characterDirection(forLanguage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "characterDirection(forLanguage:)")
+    )]
+    pub fn character_direction(
+        platform: Platform,
+        iso_lang_code: &str,
+    ) -> NsLocaleLanguageDirection {
+        let _ = iso_lang_code;
+        platform.never()
+    }
+
+    /// `Foundation.NSLocale.lineDirection(forLanguage:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "lineDirection(forLanguage:)")
+    )]
+    pub fn line_direction(platform: Platform, iso_lang_code: &str) -> NsLocaleLanguageDirection {
+        let _ = iso_lang_code;
+        platform.never()
+    }
+
+    /// `Foundation.NSLocale.currentLocaleDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "currentLocaleDidChangeNotification")
+    )]
+    pub fn current_locale_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSLocale.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsLock {
+    pub fn new(platform: Platform) -> NsLocale {
         platform.never()
     }
 
-    /// `Foundation.NSLock.lock()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lock()"))]
-    pub fn lock(&self) {
+    /// `Foundation.NSLocale.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `Foundation.NSLock.unlock()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unlock()"))]
-    pub fn unlock(&self) {
-        match self.absent {}
+    /// `Foundation.NSLocale.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-/// `any Foundation.NSLocking`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "Foundation.NSLocking"))]
-pub struct AnyNsLocking {
+/// `Foundation.NSLocale.Key`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.NSLocale.Key"))]
+pub struct NsLocaleKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AnyNsLocking {
+impl Clone for NsLocaleKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl AnyNsLocking {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsLocking) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NSLogicalTest`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSLogicalTest",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct NsLogicalTest {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsLogicalTest {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsLogicalTest {
-    /// The value as a `Foundation.NSScriptWhoseTest`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_script_whose_test(&self) -> NsScriptWhoseTest {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSLogicalTest`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsLogicalTest> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsLogicalTest) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsLogicalTest {
-    /// `Foundation.NSLogicalTest.init(andTestWith:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(andTestWith:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_and_test_with(platform: Platform, sub_tests: &[&NsSpecifierTest]) -> NsLogicalTest {
-        let _ = sub_tests;
+impl NsLocaleKey {
+    /// `Foundation.NSLocale.Key.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsLocaleKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.NSLogicalTest.init(orTestWith:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(orTestWith:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_or_test_with(platform: Platform, sub_tests: &[&NsSpecifierTest]) -> NsLogicalTest {
-        let _ = sub_tests;
+    /// `Foundation.NSLocale.Key.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
+    pub fn identifier(platform: Platform) -> NsLocaleKey {
         platform.never()
     }
 
-    /// `Foundation.NSLogicalTest.init(notTestWith:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(notTestWith:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_not_test_with(platform: Platform, sub_test: &NsScriptWhoseTest) -> NsLogicalTest {
-        let _ = sub_test;
+    /// `Foundation.NSLocale.Key.languageCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "languageCode"))]
+    pub fn language_code(platform: Platform) -> NsLocaleKey {
         platform.never()
     }
 
-    /// `Foundation.NSLogicalTest.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsLogicalTest {
+    /// `Foundation.NSLocale.Key.countryCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "countryCode"))]
+    pub fn country_code(platform: Platform) -> NsLocaleKey {
         platform.never()
     }
 
-    /// `Foundation.NSLogicalTest.init(coder:)`.
+    /// `Foundation.NSLocale.Key.scriptCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "scriptCode"))]
+    pub fn script_code(platform: Platform) -> NsLocaleKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSLocale.Key.variantCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "variantCode"))]
+    pub fn variant_code(platform: Platform) -> NsLocaleKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSLocale.Key.exemplarCharacterSet`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "exemplarCharacterSet")
     )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsLogicalTest> {
-        let _ = in_coder;
+    pub fn exemplar_character_set(platform: Platform) -> NsLocaleKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSLocale.Key.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "calendar"))]
+    pub fn calendar(platform: Platform) -> NsLocaleKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSLocale.Key.collationIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "collationIdentifier")
+    )]
+    pub fn collation_identifier(platform: Platform) -> NsLocaleKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSLocale.Key.usesMetricSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "usesMetricSystem"))]
+    pub fn uses_metric_system(platform: Platform) -> NsLocaleKey {
         platform.never()
     }
 }

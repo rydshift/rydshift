@@ -3,203 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl RunLoop {
-    /// `Foundation.RunLoop.now`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "now"))]
-    pub fn now(&self) -> RunLoopSchedulerTimeType {
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.minimumTolerance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumTolerance"))]
-    pub fn minimum_tolerance(&self) -> RunLoopSchedulerTimeTypeStride {
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> RunLoop {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.main`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
-    pub fn main(platform: Platform) -> RunLoop {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.currentMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMode"))]
-    pub fn current_mode(&self) -> Option<RunLoopMode> {
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.add(_:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:forMode:)"))]
-    pub fn add_for_mode_timer(&self, timer: &Timer, mode: &RunLoopMode) {
-        let _ = (timer, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.add(_:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "add(_:forMode:)"))]
-    pub fn add_for_mode_port(&self, a_port: &Port, mode: &RunLoopMode) {
-        let _ = (a_port, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.remove(_:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:forMode:)"))]
-    pub fn remove(&self, a_port: &Port, mode: &RunLoopMode) {
-        let _ = (a_port, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.limitDate(forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "limitDate(forMode:)"))]
-    pub fn limit_date(&self, mode: &RunLoopMode) -> Option<Date> {
-        let _ = mode;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.acceptInput(forMode:before:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "acceptInput(forMode:before:)")
-    )]
-    pub fn accept_input(&self, mode: &RunLoopMode, limit_date: &Date) {
-        let _ = (mode, limit_date);
-        match self.absent {}
-    }
-}
-
-impl RunLoop {
-    /// `Foundation.RunLoop.run()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run()"))]
-    pub fn run(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.run(until:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run(until:)"))]
-    pub fn run_until(&self, limit_date: &Date) {
-        let _ = limit_date;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.run(mode:before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run(mode:before:)"))]
-    pub fn run_mode_before(&self, mode: &RunLoopMode, limit_date: &Date) -> bool {
-        let _ = (mode, limit_date);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.perform(inModes:block:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "perform(inModes:block:)", callback = "hopped")
-    )]
-    pub fn perform_in_modes_block(&self, modes: &[&RunLoopMode], block: Box<dyn FnMut()>) {
-        let _ = (modes, block);
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.perform(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "perform(_:)", callback = "hopped")
-    )]
-    pub fn perform(&self, block: Box<dyn FnMut()>) {
-        let _ = block;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.cancelPerformSelectors(withTarget:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "cancelPerformSelectors(withTarget:)")
-    )]
-    pub fn cancel_perform_selectors(&self, target: &NsObject) {
-        let _ = target;
-        match self.absent {}
-    }
-
-    /// `Foundation.RunLoop.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> RunLoop {
-        platform.never()
-    }
-}
-
-/// `Foundation.RunLoop.Mode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.RunLoop.Mode"))]
-pub struct RunLoopMode {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for RunLoopMode {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl RunLoopMode {
-    /// `Foundation.RunLoop.Mode.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> RunLoopMode {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.Mode.common`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "common"))]
-    pub fn common(platform: Platform) -> RunLoopMode {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.Mode.init(_:)`.
+impl ProgressKind {
+    /// `Foundation.ProgressKind.init(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> RunLoopMode {
+    pub fn new(platform: Platform, raw_value: &str) -> ProgressKind {
         let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.RunLoop.Mode.init(rawValue:)`.
+    /// `Foundation.ProgressKind.init(rawValue:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> RunLoopMode {
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> ProgressKind {
         let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.ProgressKind.file`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "file"))]
+    pub fn file(platform: Platform) -> ProgressKind {
         platform.never()
     }
 }
 
-/// `Foundation.RunLoop.SchedulerOptions`.
+/// `any Foundation.ProgressReporting`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerOptions")
+    rydshift_tool::apple(protocol = "Foundation.ProgressReporting")
 )]
-pub struct RunLoopSchedulerOptions {
+pub struct AnyProgressReporting {
     pub(crate) absent: Absent,
 }
 
-impl Clone for RunLoopSchedulerOptions {
+impl Clone for AnyProgressReporting {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-/// `Foundation.RunLoop.SchedulerTimeType`.
+impl AnyProgressReporting {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyProgressReporting) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `Foundation.ProgressUserInfoKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerTimeType")
+    rydshift_tool::apple(structure = "Foundation.ProgressUserInfoKey")
 )]
-pub struct RunLoopSchedulerTimeType {
+pub struct ProgressUserInfoKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for RunLoopSchedulerTimeType {
+impl Clone for ProgressUserInfoKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl ProgressUserInfoKey {
+    /// `Foundation.ProgressUserInfoKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> ProgressUserInfoKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> ProgressUserInfoKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.estimatedTimeRemainingKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "estimatedTimeRemainingKey")
+    )]
+    pub fn estimated_time_remaining_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.throughputKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "throughputKey"))]
+    pub fn throughput_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.fileOperationKindKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileOperationKindKey")
+    )]
+    pub fn file_operation_kind_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.fileURLKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileURLKey"))]
+    pub fn file_url_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.fileTotalCountKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileTotalCountKey"))]
+    pub fn file_total_count_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.fileCompletedCountKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileCompletedCountKey")
+    )]
+    pub fn file_completed_count_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.fileAnimationImageKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileAnimationImageKey", available = "macOS 15.0")
+    )]
+    pub fn file_animation_image_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+
+    /// `Foundation.ProgressUserInfoKey.fileAnimationImageOriginalRectKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "fileAnimationImageOriginalRectKey",
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn file_animation_image_original_rect_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+}
+
+impl ProgressUserInfoKey {
+    /// `Foundation.ProgressUserInfoKey.fileIconKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileIconKey", available = "macOS 15.0")
+    )]
+    pub fn file_icon_key(platform: Platform) -> ProgressUserInfoKey {
+        platform.never()
+    }
+}
+
+/// `Foundation.PropertyListDecoder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.PropertyListDecoder")
+)]
+pub struct PropertyListDecoder {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PropertyListDecoder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PropertyListDecoder {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &PropertyListDecoder) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl PropertyListDecoder {
+    /// `Foundation.PropertyListDecoder.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PropertyListDecoder {
+        platform.never()
+    }
+}
+
+/// `Foundation.PropertyListEncoder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.PropertyListEncoder")
+)]
+pub struct PropertyListEncoder {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for PropertyListEncoder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl PropertyListEncoder {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &PropertyListEncoder) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl PropertyListEncoder {
+    /// `Foundation.PropertyListEncoder.outputFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputFormat"))]
+    pub fn output_format(&self) -> PropertyListSerializationPropertyListFormat {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PropertyListEncoder.outputFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputFormat", set))]
+    pub fn set_output_format(&self, value: PropertyListSerializationPropertyListFormat) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PropertyListEncoder.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PropertyListEncoder {
+        platform.never()
     }
 }

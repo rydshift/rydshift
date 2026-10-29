@@ -78,11 +78,17 @@ impl UiBandSelectionInteraction {
 
     /// `UIKit.UIBandSelectionInteraction.init(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", callback = "main"))]
-    pub fn new(
+    pub fn new_box_dyn_fn_mut_ui_band_selection_interaction(
         main: MainThread,
         selection_handler: Box<dyn FnMut(UiBandSelectionInteraction)>,
     ) -> UiBandSelectionInteraction {
         let _ = selection_handler;
+        main.never()
+    }
+
+    /// `UIKit.UIBandSelectionInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiBandSelectionInteraction {
         main.never()
     }
 

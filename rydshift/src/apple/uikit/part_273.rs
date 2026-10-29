@@ -4,223 +4,170 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiPasteboard {
-    /// `UIKit.UIPasteboard.itemSet(withPasteboardTypes:)`.
+    /// `UIKit.UIPasteboard.general`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
+    pub fn general(platform: Platform) -> UiPasteboard {
+        platform.never()
+    }
+
+    /// `UIKit.UIPasteboard.init(name:create:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:create:)"))]
+    pub fn with_name_create(
+        platform: Platform,
+        pasteboard_name: &UiPasteboardName,
+        create: bool,
+    ) -> Option<UiPasteboard> {
+        let _ = (pasteboard_name, create);
+        platform.never()
+    }
+
+    /// `UIKit.UIPasteboard.withUniqueName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "withUniqueName()"))]
+    pub fn with_unique_name(platform: Platform) -> UiPasteboard {
+        platform.never()
+    }
+
+    /// `UIKit.UIPasteboard.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> UiPasteboardName {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.remove(withName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "remove(withName:)"))]
+    pub fn remove(platform: Platform, pasteboard_name: &UiPasteboardName) {
+        let _ = pasteboard_name;
+        platform.never()
+    }
+
+    /// `UIKit.UIPasteboard.isPersistent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPersistent"))]
+    pub fn is_persistent(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.changeCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeCount"))]
+    pub fn change_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.itemProviders`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders"))]
+    pub fn item_providers(&self) -> Vec<NsItemProvider> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteboard.itemProviders`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders", set))]
+    pub fn set_item_providers(&self, value: &[&NsItemProvider]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.setItemProviders(_:localOnly:expirationDate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "itemSet(withPasteboardTypes:)")
+        rydshift_tool::apple(method = "setItemProviders(_:localOnly:expirationDate:)")
     )]
-    pub fn item_set(&self, pasteboard_types: &[&str]) -> Option<IndexSet> {
+    pub fn set_item_providers_local_only_expiration_date(
+        &self,
+        item_providers: &[&NsItemProvider],
+        local_only: bool,
+        expiration_date: Option<&Date>,
+    ) {
+        let _ = (item_providers, local_only, expiration_date);
+        match self.absent {}
+    }
+}
+
+impl UiPasteboard {
+    /// `UIKit.UIPasteboard.setObjects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setObjects(_:)"))]
+    pub fn set_objects(&self, objects: &[&AnyNsItemProviderWriting]) {
+        let _ = objects;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.setObjects(_:localOnly:expirationDate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setObjects(_:localOnly:expirationDate:)")
+    )]
+    pub fn set_objects_local_only_expiration_date(
+        &self,
+        objects: &[&AnyNsItemProviderWriting],
+        local_only: bool,
+        expiration_date: Option<&Date>,
+    ) {
+        let _ = (objects, local_only, expiration_date);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.types`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "types"))]
+    pub fn types(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.contains(pasteboardTypes:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(pasteboardTypes:)"))]
+    pub fn contains_pasteboard_types(&self, pasteboard_types: &[&str]) -> bool {
         let _ = pasteboard_types;
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.data(forPasteboardType:inItemSet:)`.
+    /// `UIKit.UIPasteboard.data(forPasteboardType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forPasteboardType:)"))]
+    pub fn data_for_pasteboard_type(&self, pasteboard_type: &str) -> Option<Vec<u8>> {
+        let _ = pasteboard_type;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.setValue(_:forPasteboardType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "data(forPasteboardType:inItemSet:)")
+        rydshift_tool::apple(method = "setValue(_:forPasteboardType:)")
     )]
-    pub fn data_for_pasteboard_type_in_item_set(
+    pub fn set_value(&self, value: &NsObject, pasteboard_type: &str) {
+        let _ = (value, pasteboard_type);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.setData(_:forPasteboardType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setData(_:forPasteboardType:)")
+    )]
+    pub fn set_data(&self, data: &[u8], pasteboard_type: &str) {
+        let _ = (data, pasteboard_type);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.numberOfItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
+    pub fn number_of_items(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.types(forItemSet:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "types(forItemSet:)"))]
+    pub fn types_for_item_set(&self, item_set: Option<&IndexSet>) -> Option<Vec<Vec<String>>> {
+        let _ = item_set;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteboard.contains(pasteboardTypes:inItemSet:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "contains(pasteboardTypes:inItemSet:)")
+    )]
+    pub fn contains_pasteboard_types_in_item_set(
         &self,
-        pasteboard_type: &str,
+        pasteboard_types: &[&str],
         item_set: Option<&IndexSet>,
-    ) -> Option<Vec<Vec<u8>>> {
-        let _ = (pasteboard_type, item_set);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string", set))]
-    pub fn set_string(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.strings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strings"))]
-    pub fn strings(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.strings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "strings", set))]
-    pub fn set_strings(&self, value: Option<&[&str]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.urls`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urls"))]
-    pub fn urls(&self) -> Option<Vec<Url>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.urls`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urls", set))]
-    pub fn set_urls(&self, value: Option<&[&Url]>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
-    pub fn image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.image`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
-    pub fn set_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.images`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "images"))]
-    pub fn images(&self) -> Option<Vec<UiImage>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.images`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "images", set))]
-    pub fn set_images(&self, value: Option<&[&UiImage]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
-    pub fn color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.colors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colors"))]
-    pub fn colors(&self) -> Option<Vec<UiColor>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.colors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colors", set))]
-    pub fn set_colors(&self, value: Option<&[&UiColor]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.hasStrings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasStrings"))]
-    pub fn has_strings(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.hasURLs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasURLs"))]
-    pub fn has_ur_ls(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.hasImages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasImages"))]
-    pub fn has_images(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.hasColors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasColors"))]
-    pub fn has_colors(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.changedNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "changedNotification")
-    )]
-    pub fn changed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.changedTypesAddedUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "changedTypesAddedUserInfoKey")
-    )]
-    pub fn changed_types_added_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.changedTypesRemovedUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "changedTypesRemovedUserInfoKey")
-    )]
-    pub fn changed_types_removed_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.removedNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "removedNotification")
-    )]
-    pub fn removed_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.typeAutomatic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "typeAutomatic"))]
-    pub fn type_automatic(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPasteboard {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIPasteboard.DetectedValues`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIPasteboard.DetectedValues")
-)]
-pub struct UiPasteboardDetectedValues {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiPasteboardDetectedValues {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    ) -> bool {
+        let _ = (pasteboard_types, item_set);
         match self.absent {}
     }
 }

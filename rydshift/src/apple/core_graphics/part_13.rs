@@ -4,6 +4,16 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgEventSource {
+    /// `CoreGraphics.CGEventSource.init(event:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(event:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_event(platform: Platform, event: Option<&CgEvent>) -> Option<CgEventSource> {
+        let _ = event;
+        platform.never()
+    }
+
     /// `CoreGraphics.CGEventSource.keyboardType`.
     #[cfg_attr(
         rydshift,
@@ -103,16 +113,6 @@ impl CgEventSource {
     pub fn set_local_events_suppression_interval(&self, value: f64) {
         let _ = value;
         match self.absent {}
-    }
-
-    /// `CoreGraphics.CGEventSource.init(event:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(event:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_event(platform: Platform, event: Option<&CgEvent>) -> Option<CgEventSource> {
-        let _ = event;
-        platform.never()
     }
 }
 

@@ -47,6 +47,12 @@ impl UiDragPreview {
     pub fn parameters(&self) -> UiDragPreviewParameters {
         match self.absent {}
     }
+
+    /// `UIKit.UIDragPreview.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDragPreview {
+        main.never()
+    }
 }
 
 /// `UIKit.UIDragPreviewParameters`.
@@ -185,6 +191,12 @@ impl UiDragPreviewTarget {
         center: CgPoint,
     ) -> UiDragPreviewTarget {
         let _ = (container, center);
+        main.never()
+    }
+
+    /// `UIKit.UIDragPreviewTarget.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDragPreviewTarget {
         main.never()
     }
 }

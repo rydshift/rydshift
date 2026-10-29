@@ -4,11 +4,13 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsResponder {
-    /// `AppKit.NSResponder.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
-        let _ = user_activity;
-        match self.absent {}
+    /// `AppKit.NSResponder.restorableStateKeyPaths`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
+    )]
+    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
+        main.never()
     }
 
     /// `AppKit.NSResponder.init()`.

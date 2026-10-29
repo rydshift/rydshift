@@ -3,180 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewControllerTransitionZoomOptions {
-    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor"))]
-    pub fn dimming_color(&self) -> Option<UiColor> {
+impl UiViewController {
+    /// `UIKit.UIViewController.prefersPointerLocked`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersPointerLocked"))]
+    pub fn prefers_pointer_locked(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingColor", set))]
-    pub fn set_dimming_color(&self, value: Option<&UiColor>) {
-        let _ = value;
+    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersPointerLocked()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsUpdateOfPrefersPointerLocked()")
+    )]
+    pub fn set_needs_update_of_prefers_pointer_locked(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect"))]
-    pub fn dimming_visual_effect(&self) -> Option<UiBlurEffect> {
+    /// `UIKit.UIViewController.setNeedsUpdateContentUnavailableConfiguration()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsUpdateContentUnavailableConfiguration()")
+    )]
+    pub fn set_needs_update_content_unavailable_configuration(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewController.Transition.ZoomOptions.dimmingVisualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dimmingVisualEffect", set))]
-    pub fn set_dimming_visual_effect(&self, value: Option<&UiBlurEffect>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.Transition.ZoomOptions.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomOptions {
-        main.never()
-    }
-}
-
-/// `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext",
-        main_actor
-    )
-)]
-pub struct UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(
-        object: &NsObject,
-    ) -> Option<UiViewControllerTransitionZoomOptionsAlignmentRectContext> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(
+    /// `UIKit.UIViewController.childForInterfaceOrientationLock`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "childForInterfaceOrientationLock",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn child_for_interface_orientation_lock(
         &self,
-        other: &UiViewControllerTransitionZoomOptionsAlignmentRectContext,
-    ) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-    /// `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext.sourceView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourceView"))]
-    pub fn source_view(&self) -> UiView {
+        since: SinceIos26_0Catalyst26_0,
+    ) -> Option<UiViewController> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext.zoomedViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomedViewController"))]
-    pub fn zoomed_view_controller(&self) -> UiViewController {
+    /// `UIKit.UIViewController.prefersInterfaceOrientationLocked`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "prefersInterfaceOrientationLocked",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn prefers_interface_orientation_locked(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.Transition.ZoomOptions.AlignmentRectContext.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomOptionsAlignmentRectContext {
-        main.never()
-    }
-}
-
-/// `UIKit.UIViewController.Transition.ZoomOptions.InteractionContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "UIKit.UIViewController.Transition.ZoomOptions.InteractionContext",
-        main_actor
-    )
-)]
-pub struct UiViewControllerTransitionZoomOptionsInteractionContext {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiViewControllerTransitionZoomOptionsInteractionContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiViewControllerTransitionZoomOptionsInteractionContext {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIViewController.Transition.ZoomOptions.InteractionContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(
-        object: &NsObject,
-    ) -> Option<UiViewControllerTransitionZoomOptionsInteractionContext> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(
+    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersInterfaceOrientationLocked()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "setNeedsUpdateOfPrefersInterfaceOrientationLocked()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_needs_update_of_prefers_interface_orientation_locked(
         &self,
-        other: &UiViewControllerTransitionZoomOptionsInteractionContext,
-    ) -> bool {
-        let _ = other;
+        since: SinceIos26_0Catalyst26_0,
+    ) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.updateTraitsIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTraitsIfNeeded()"))]
+    pub fn update_traits_if_needed(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.showDetailTargetDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "showDetailTargetDidChangeNotification")
+    )]
+    pub fn show_detail_target_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.hierarchyInconsistencyException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "hierarchyInconsistencyException")
+    )]
+    pub fn hierarchy_inconsistency_exception(main: MainThread) -> NsExceptionName {
+        main.never()
+    }
+
+    /// `UIKit.UIViewController.childViewControllerForTouchBar`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "childViewControllerForTouchBar",
+            available = "macCatalyst 18.0"
+        )
+    )]
+    pub fn child_view_controller_for_touch_bar(&self) -> Option<UiViewController> {
         match self.absent {}
     }
 }
 
-impl UiViewControllerTransitionZoomOptionsInteractionContext {
-    /// `UIKit.UIViewController.Transition.ZoomOptions.InteractionContext.location`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "location"))]
-    pub fn location(&self) -> CgPoint {
+impl UiViewController {
+    /// `UIKit.UIViewController.setNeedsTouchBarUpdate()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setNeedsTouchBarUpdate()", available = "macCatalyst 18.0")
+    )]
+    pub fn set_needs_touch_bar_update(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.Transition.ZoomOptions.InteractionContext.velocity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "velocity"))]
-    pub fn velocity(&self) -> CgVector {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.Transition.ZoomOptions.InteractionContext.willBegin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "willBegin"))]
-    pub fn will_begin(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.Transition.ZoomOptions.InteractionContext.init()`.
+    /// `UIKit.UIViewController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewControllerTransitionZoomOptionsInteractionContext {
+    pub fn new(main: MainThread) -> UiViewController {
         main.never()
+    }
+
+    /// `UIKit.UIViewController.preferredContentSizeDidChange(forChildContentContainer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "preferredContentSizeDidChange(forChildContentContainer:)")
+    )]
+    pub fn preferred_content_size_did_change(&self, container: &AnyUiContentContainer) {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.systemLayoutFittingSizeDidChange(forChildContentContainer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "systemLayoutFittingSizeDidChange(forChildContentContainer:)"
+        )
+    )]
+    pub fn system_layout_fitting_size_did_change(&self, container: &AnyUiContentContainer) {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.size(forChildContentContainer:withParentContainerSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "size(forChildContentContainer:withParentContainerSize:)")
+    )]
+    pub fn size(&self, container: &AnyUiContentContainer, parent_size: CgSize) -> CgSize {
+        let _ = (container, parent_size);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.viewWillTransition(to:with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "viewWillTransition(to:with:)")
+    )]
+    pub fn view_will_transition(
+        &self,
+        size: CgSize,
+        coordinator: &AnyUiViewControllerTransitionCoordinator,
+    ) {
+        let _ = (size, coordinator);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.willTransition(to:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:with:)"))]
+    pub fn will_transition(
+        &self,
+        new_collection: &UiTraitCollection,
+        coordinator: &AnyUiViewControllerTransitionCoordinator,
+    ) {
+        let _ = (new_collection, coordinator);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, environment: &AnyUiFocusEnvironment) -> bool {
+        let _ = environment;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.preferredFocusEnvironments`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredFocusEnvironments")
+    )]
+    pub fn preferred_focus_environments(&self) -> Vec<AnyUiFocusEnvironment> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.parentFocusEnvironment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parentFocusEnvironment"))]
+    pub fn parent_focus_environment(&self) -> Option<AnyUiFocusEnvironment> {
+        match self.absent {}
     }
 }

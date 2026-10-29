@@ -3,219 +3,183 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPrintPageRenderer {
-    /// `UIKit.UIPrintPageRenderer.headerHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerHeight"))]
-    pub fn header_height(&self) -> f64 {
+impl UiPrintInfo {
+    /// `UIKit.UIPrintInfo.duplex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duplex"))]
+    pub fn duplex(&self) -> UiPrintInfoDuplex {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIPrintPageRenderer.headerHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerHeight", set))]
-    pub fn set_header_height(&self, value: f64) {
+    /// Sets `UIKit.UIPrintInfo.duplex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duplex", set))]
+    pub fn set_duplex(&self, value: UiPrintInfoDuplex) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintPageRenderer.footerHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerHeight"))]
-    pub fn footer_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintPageRenderer.footerHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "footerHeight", set))]
-    pub fn set_footer_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.paperRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperRect"))]
-    pub fn paper_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.printableRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printableRect"))]
-    pub fn printable_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.numberOfPages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfPages"))]
-    pub fn number_of_pages(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.printFormatters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatters"))]
-    pub fn print_formatters(&self) -> Option<Vec<UiPrintFormatter>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPrintPageRenderer.printFormatters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printFormatters", set))]
-    pub fn set_print_formatters(&self, value: Option<&[&UiPrintFormatter]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.printFormattersForPage(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printFormattersForPage(at:)"))]
-    pub fn print_formatters_for_page(&self, page_index: isize) -> Option<Vec<UiPrintFormatter>> {
-        let _ = page_index;
+    /// `UIKit.UIPrintInfo.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl UiPrintPageRenderer {
-    /// `UIKit.UIPrintPageRenderer.addPrintFormatter(_:startingAtPageAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addPrintFormatter(_:startingAtPageAt:)")
-    )]
-    pub fn add_print_formatter(&self, formatter: &UiPrintFormatter, page_index: isize) {
-        let _ = (formatter, page_index);
-        match self.absent {}
-    }
+/// `UIKit.UIPrintInfo.Duplex`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.Duplex"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoDuplex(pub isize);
 
-    /// `UIKit.UIPrintPageRenderer.currentRenderingQuality(forRequested:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "currentRenderingQuality(forRequested:)")
-    )]
-    pub fn current_rendering_quality(
-        &self,
-        requested_rendering_quality: UiPrintRenderingQuality,
-    ) -> UiPrintRenderingQuality {
-        let _ = requested_rendering_quality;
-        match self.absent {}
-    }
+impl UiPrintInfoDuplex {
+    /// `UIKit.UIPrintInfo.Duplex.none`.
+    pub const NONE: UiPrintInfoDuplex = UiPrintInfoDuplex(0);
 
-    /// `UIKit.UIPrintPageRenderer.prepare(forDrawingPages:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(forDrawingPages:)"))]
-    pub fn prepare(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
+    /// `UIKit.UIPrintInfo.Duplex.longEdge`.
+    pub const LONG_EDGE: UiPrintInfoDuplex = UiPrintInfoDuplex(1);
 
-    /// `UIKit.UIPrintPageRenderer.drawPage(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPage(at:in:)"))]
-    pub fn draw_page(&self, page_index: isize, printable_rect: CgRect) {
-        let _ = (page_index, printable_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawPrintFormatter(_:forPageAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawPrintFormatter(_:forPageAt:)")
-    )]
-    pub fn draw_print_formatter(&self, print_formatter: &UiPrintFormatter, page_index: isize) {
-        let _ = (print_formatter, page_index);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawHeaderForPage(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawHeaderForPage(at:in:)"))]
-    pub fn draw_header_for_page(&self, page_index: isize, header_rect: CgRect) {
-        let _ = (page_index, header_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawContentForPage(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawContentForPage(at:in:)"))]
-    pub fn draw_content_for_page(&self, page_index: isize, content_rect: CgRect) {
-        let _ = (page_index, content_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.drawFooterForPage(at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawFooterForPage(at:in:)"))]
-    pub fn draw_footer_for_page(&self, page_index: isize, footer_rect: CgRect) {
-        let _ = (page_index, footer_rect);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPrintPageRenderer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPrintPageRenderer {
-        platform.never()
-    }
+    /// `UIKit.UIPrintInfo.Duplex.shortEdge`.
+    pub const SHORT_EDGE: UiPrintInfoDuplex = UiPrintInfoDuplex(2);
 }
 
-/// `UIKit.UIPrintPaper`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPrintPaper"))]
-pub struct UiPrintPaper {
+/// `UIKit.UIPrintInfo.Orientation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.Orientation"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoOrientation(pub isize);
+
+impl UiPrintInfoOrientation {
+    /// `UIKit.UIPrintInfo.Orientation.portrait`.
+    pub const PORTRAIT: UiPrintInfoOrientation = UiPrintInfoOrientation(0);
+
+    /// `UIKit.UIPrintInfo.Orientation.landscape`.
+    pub const LANDSCAPE: UiPrintInfoOrientation = UiPrintInfoOrientation(1);
+}
+
+/// `UIKit.UIPrintInfo.OutputType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIPrintInfo.OutputType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPrintInfoOutputType(pub isize);
+
+impl UiPrintInfoOutputType {
+    /// `UIKit.UIPrintInfo.OutputType.general`.
+    pub const GENERAL: UiPrintInfoOutputType = UiPrintInfoOutputType(0);
+
+    /// `UIKit.UIPrintInfo.OutputType.photo`.
+    pub const PHOTO: UiPrintInfoOutputType = UiPrintInfoOutputType(1);
+
+    /// `UIKit.UIPrintInfo.OutputType.grayscale`.
+    pub const GRAYSCALE: UiPrintInfoOutputType = UiPrintInfoOutputType(2);
+
+    /// `UIKit.UIPrintInfo.OutputType.photoGrayscale`.
+    pub const PHOTO_GRAYSCALE: UiPrintInfoOutputType = UiPrintInfoOutputType(3);
+}
+
+/// `UIKit.UIPrintInteractionController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIPrintInteractionController", main_actor)
+)]
+pub struct UiPrintInteractionController {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPrintPaper {
+impl Clone for UiPrintInteractionController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiPrintPaper {
+impl UiPrintInteractionController {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIPrintPaper`.
+    /// The value, where `object` is a `UIKit.UIPrintInteractionController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPrintPaper> {
+    pub fn downcast(object: &NsObject) -> Option<UiPrintInteractionController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPrintPaper) -> bool {
+    pub fn identical(&self, other: &UiPrintInteractionController) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiPrintPaper {
-    /// `UIKit.UIPrintPaper.bestPaper(forPageSize:withPapersFrom:)`.
+impl UiPrintInteractionController {
+    /// `UIKit.UIPrintInteractionController.isPrintingAvailable`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "bestPaper(forPageSize:withPapersFrom:)")
+        rydshift_tool::apple(static_property = "isPrintingAvailable")
     )]
-    pub fn best_paper(
-        platform: Platform,
-        content_size: CgSize,
-        paper_list: &[&UiPrintPaper],
-    ) -> UiPrintPaper {
-        let _ = (content_size, paper_list);
-        platform.never()
+    pub fn is_printing_available(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `UIKit.UIPrintPaper.paperSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize"))]
-    pub fn paper_size(&self) -> CgSize {
+    /// `UIKit.UIPrintInteractionController.canPrint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canPrint(_:)"))]
+    pub fn can_print_url(main: MainThread, url: &Url) -> bool {
+        let _ = url;
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.canPrint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canPrint(_:)"))]
+    pub fn can_print_u8(main: MainThread, data: &[u8]) -> bool {
+        let _ = data;
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(main: MainThread) -> UiPrintInteractionController {
+        main.never()
+    }
+
+    /// `UIKit.UIPrintInteractionController.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
+    pub fn print_info(&self) -> Option<UiPrintInfo> {
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintPaper.printableRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printableRect"))]
-    pub fn printable_rect(&self) -> CgRect {
+    /// Sets `UIKit.UIPrintInteractionController.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
+    pub fn set_print_info(&self, value: Option<&UiPrintInfo>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintPaper.printRect()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printRect()"))]
-    pub fn print_rect(&self) -> CgRect {
+    /// `UIKit.UIPrintInteractionController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPrintInteractionControllerDelegate> {
         match self.absent {}
     }
 
-    /// `UIKit.UIPrintPaper.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiPrintPaper {
-        platform.never()
+    /// Sets `UIKit.UIPrintInteractionController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPrintInteractionControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPrintInteractionController.showsNumberOfCopies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsNumberOfCopies"))]
+    pub fn shows_number_of_copies(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPrintInteractionController.showsNumberOfCopies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsNumberOfCopies", set))]
+    pub fn set_shows_number_of_copies(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }

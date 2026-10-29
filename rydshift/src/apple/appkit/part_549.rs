@@ -4,96 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilitySelectedTextRanges(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
-    )]
-    pub fn set_accessibility_selected_text_ranges(
-        &self,
-        accessibility_selected_text_ranges: Option<&[&NsValue]>,
-    ) {
-        let _ = accessibility_selected_text_ranges;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityToolbarButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
-    )]
-    pub fn set_accessibility_toolbar_button(
-        &self,
-        accessibility_toolbar_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_toolbar_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isAccessibilityModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
-    pub fn is_accessibility_modal(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityModal(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
-    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
-        let _ = accessibility_modal;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityProxy(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
-    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
-        let _ = accessibility_proxy;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isAccessibilityMain()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
-    pub fn is_accessibility_main(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityMain(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
-    pub fn set_accessibility_main(&self, accessibility_main: bool) {
-        let _ = accessibility_main;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityFullScreenButton(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
-    )]
-    pub fn set_accessibility_full_screen_button(
-        &self,
-        accessibility_full_screen_button: Option<&NsObject>,
-    ) {
-        let _ = accessibility_full_screen_button;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityGrowArea(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
-    )]
-    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
-        let _ = accessibility_grow_area;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityDocument()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
-    pub fn accessibility_document(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.setAccessibilityDocument(_:)`.
     #[cfg_attr(
         rydshift,
@@ -253,3 +163,74 @@ impl NsWindow {
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct NsWindowAnimationBehavior(pub isize);
+
+impl NsWindowAnimationBehavior {
+    /// `AppKit.NSWindow.AnimationBehavior.default`.
+    pub const DEFAULT: NsWindowAnimationBehavior = NsWindowAnimationBehavior(0);
+
+    /// `AppKit.NSWindow.AnimationBehavior.none`.
+    pub const NONE: NsWindowAnimationBehavior = NsWindowAnimationBehavior(2);
+
+    /// `AppKit.NSWindow.AnimationBehavior.documentWindow`.
+    pub const DOCUMENT_WINDOW: NsWindowAnimationBehavior = NsWindowAnimationBehavior(3);
+
+    /// `AppKit.NSWindow.AnimationBehavior.utilityWindow`.
+    pub const UTILITY_WINDOW: NsWindowAnimationBehavior = NsWindowAnimationBehavior(4);
+
+    /// `AppKit.NSWindow.AnimationBehavior.alertPanel`.
+    pub const ALERT_PANEL: NsWindowAnimationBehavior = NsWindowAnimationBehavior(5);
+}
+
+/// `AppKit.NSWindow.BackingStoreType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.BackingStoreType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowBackingStoreType(pub usize);
+
+impl NsWindowBackingStoreType {
+    /// `AppKit.NSWindow.BackingStoreType.buffered`.
+    pub const BUFFERED: NsWindowBackingStoreType = NsWindowBackingStoreType(2);
+}
+
+/// `AppKit.NSWindow.ButtonType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.ButtonType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowButtonType(pub usize);
+
+impl NsWindowButtonType {
+    /// `AppKit.NSWindow.ButtonType.closeButton`.
+    pub const CLOSE_BUTTON: NsWindowButtonType = NsWindowButtonType(0);
+
+    /// `AppKit.NSWindow.ButtonType.miniaturizeButton`.
+    pub const MINIATURIZE_BUTTON: NsWindowButtonType = NsWindowButtonType(1);
+
+    /// `AppKit.NSWindow.ButtonType.zoomButton`.
+    pub const ZOOM_BUTTON: NsWindowButtonType = NsWindowButtonType(2);
+
+    /// `AppKit.NSWindow.ButtonType.toolbarButton`.
+    pub const TOOLBAR_BUTTON: NsWindowButtonType = NsWindowButtonType(3);
+
+    /// `AppKit.NSWindow.ButtonType.documentIconButton`.
+    pub const DOCUMENT_ICON_BUTTON: NsWindowButtonType = NsWindowButtonType(4);
+
+    /// `AppKit.NSWindow.ButtonType.documentVersionsButton`.
+    pub const DOCUMENT_VERSIONS_BUTTON: NsWindowButtonType = NsWindowButtonType(6);
+}
+
+/// `AppKit.NSWindow.CollectionBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.CollectionBehavior", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowCollectionBehavior(pub usize);
+
+impl std::ops::BitOr for NsWindowCollectionBehavior {
+    type Output = NsWindowCollectionBehavior;
+
+    fn bitor(self, other: NsWindowCollectionBehavior) -> NsWindowCollectionBehavior {
+        NsWindowCollectionBehavior(self.0 | other.0)
+    }
+}

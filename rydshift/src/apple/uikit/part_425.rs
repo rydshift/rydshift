@@ -3,23 +3,29 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextStorageDirection {
-    /// `UIKit.UITextStorageDirection.forward`.
-    pub const FORWARD: UiTextStorageDirection = UiTextStorageDirection(0);
+impl UiTextMathExpressionCompletionType {
+    /// `UIKit.UITextMathExpressionCompletionType.default`.
+    pub const DEFAULT: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(0);
 
-    /// `UIKit.UITextStorageDirection.backward`.
-    pub const BACKWARD: UiTextStorageDirection = UiTextStorageDirection(1);
+    /// `UIKit.UITextMathExpressionCompletionType.no`.
+    pub const NO: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(1);
+
+    /// `UIKit.UITextMathExpressionCompletionType.yes`.
+    pub const YES: UiTextMathExpressionCompletionType = UiTextMathExpressionCompletionType(2);
 }
 
-/// `UIKit.UITextView`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITextView", main_actor))]
-pub struct UiTextView {
+/// `any UIKit.UITextPasteConfigurationSupporting`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextPasteConfigurationSupporting", main_actor)
+)]
+pub struct AnyUiTextPasteConfigurationSupporting {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTextView {
+impl Clone for AnyUiTextPasteConfigurationSupporting {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -27,196 +33,141 @@ impl Clone for UiTextView {
     }
 }
 
-impl UiTextView {
-    /// The value as a `UIKit.UIScrollView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_scroll_view(&self) -> UiScrollView {
+impl AnyUiTextPasteConfigurationSupporting {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextPasteConfigurationSupporting) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
+/// `any UIKit.UITextPasteDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextPasteDelegate", main_actor)
+)]
+pub struct AnyUiTextPasteDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextPasteDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
+}
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+impl AnyUiTextPasteDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextPasteDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
+impl AnyUiTextPasteDelegate {
+    /// An object that conforms to `UIKit.UITextPasteDelegate` by `value`'s impl of `UiTextPasteDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTextPasteDelegate>(main: MainThread, value: T) -> AnyUiTextPasteDelegate {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UITextPasteDelegate`, which a type conforms to through an adapter: `AnyUiTextPasteDelegate::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UITextPasteDelegate"))]
+pub trait UiTextPasteDelegate: Sized + 'static {
+    optional_requirement!("textPasteConfigurationSupporting(_:combineItemAttributedStrings:for:)" fn text_paste_configuration_supporting_combine_item_attributed_strings_for(&self, main: MainThread, text_paste_configuration_supporting: AnyUiTextPasteConfigurationSupporting, item_strings: Vec<NsAttributedString>, text_range: UiTextRange) -> NsAttributedString);
+    optional_requirement!("textPasteConfigurationSupporting(_:performPasteOf:to:)" fn text_paste_configuration_supporting_perform_paste_of_to(&self, main: MainThread, text_paste_configuration_supporting: AnyUiTextPasteConfigurationSupporting, attributed_string: NsAttributedString, text_range: UiTextRange) -> UiTextRange);
+    optional_requirement!("textPasteConfigurationSupporting(_:shouldAnimatePasteOf:to:)" fn text_paste_configuration_supporting_should_animate_paste_of_to(&self, main: MainThread, text_paste_configuration_supporting: AnyUiTextPasteConfigurationSupporting, attributed_string: NsAttributedString, text_range: UiTextRange) -> bool);
+    optional_requirement!("textPasteConfigurationSupporting(_:transform:)" fn text_paste_configuration_supporting_transform(&self, main: MainThread, text_paste_configuration_supporting: AnyUiTextPasteConfigurationSupporting, item: AnyUiTextPasteItem));
+}
+
+/// `any UIKit.UITextPasteItem`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextPasteItem", main_actor)
+)]
+pub struct AnyUiTextPasteItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextPasteItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextPasteItem {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextPasteItem) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextPlaceholder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextPlaceholder", main_actor)
+)]
+pub struct UiTextPlaceholder {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextPlaceholder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextPlaceholder {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UITextView`.
+    /// The value, where `object` is a `UIKit.UITextPlaceholder`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTextView> {
+    pub fn downcast(object: &NsObject) -> Option<UiTextPlaceholder> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTextView) -> bool {
+    pub fn identical(&self, other: &UiTextPlaceholder) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiTextView {
-    /// `UIKit.UITextView.replaceAll(queryString:options:withText:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "replaceAll(queryString:options:withText:)")
-    )]
-    pub fn replace_all(&self, query_string: &str, options: &UiTextSearchOptions, text: &str) {
-        let _ = (query_string, options, text);
+impl UiTextPlaceholder {
+    /// `UIKit.UITextPlaceholder.rects`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rects"))]
+    pub fn rects(&self) -> Vec<UiTextSelectionRect> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.selectedRanges`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "selectedRanges",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn selected_ranges(&self, since: SinceIos26_0Catalyst26_0) -> Vec<NsRange> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.selectedRanges`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "selectedRanges",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_selected_ranges(&self, since: SinceIos26_0Catalyst26_0, value: &[NsRange]) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiTextViewDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiTextViewDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
-    pub fn text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
-    pub fn set_text(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
-    pub fn font(&self) -> Option<UiFont> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.font`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
-    pub fn set_font(&self, value: Option<&UiFont>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
-    pub fn text_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-}
-
-impl UiTextView {
-    /// Sets `UIKit.UITextView.textColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor", set))]
-    pub fn set_text_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment"))]
-    pub fn text_alignment(&self) -> NsTextAlignment {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.textAlignment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textAlignment", set))]
-    pub fn set_text_alignment(&self, value: NsTextAlignment) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
-    pub fn set_is_editable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
-    pub fn is_selectable(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.isSelectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
-    pub fn set_is_selectable(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.dataDetectorTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataDetectorTypes"))]
-    pub fn data_detector_types(&self) -> UiDataDetectorTypes {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.dataDetectorTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataDetectorTypes", set))]
-    pub fn set_data_detector_types(&self, value: UiDataDetectorTypes) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.allowsEditingTextAttributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsEditingTextAttributes")
-    )]
-    pub fn allows_editing_text_attributes(&self) -> bool {
-        match self.absent {}
+    /// `UIKit.UITextPlaceholder.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextPlaceholder {
+        main.never()
     }
 }

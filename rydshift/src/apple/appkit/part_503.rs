@@ -4,224 +4,223 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.viewWillMove(toSuperview:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillMove(toSuperview:)"))]
-    pub fn view_will_move_to_superview(&self, new_superview: Option<&NsView>) {
-        let _ = new_superview;
+    /// `AppKit.NSView.convertToLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
+    pub fn convert_to_layer_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.viewDidMoveToSuperview()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidMoveToSuperview()"))]
-    pub fn view_did_move_to_superview(&self) {
+    /// `AppKit.NSView.convertFromLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
+    pub fn convert_from_layer_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.didAddSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didAddSubview(_:)"))]
-    pub fn did_add_subview(&self, subview: &NsView) {
-        let _ = subview;
+    /// `AppKit.NSView.canDrawConcurrently`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawConcurrently"))]
+    pub fn can_draw_concurrently(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.willRemoveSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willRemoveSubview(_:)"))]
-    pub fn will_remove_subview(&self, subview: &NsView) {
-        let _ = subview;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.removeFromSuperview()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromSuperview()"))]
-    pub fn remove_from_superview(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.replaceSubview(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceSubview(_:with:)"))]
-    pub fn replace_subview(&self, old_view: &NsView, new_view: &NsView) {
-        let _ = (old_view, new_view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.removeFromSuperviewWithoutNeedingDisplay()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeFromSuperviewWithoutNeedingDisplay()")
-    )]
-    pub fn remove_from_superview_without_needing_display(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.viewDidChangeBackingProperties()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "viewDidChangeBackingProperties()")
-    )]
-    pub fn view_did_change_backing_properties(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.postsFrameChangedNotifications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "postsFrameChangedNotifications")
-    )]
-    pub fn posts_frame_changed_notifications(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.postsFrameChangedNotifications`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "postsFrameChangedNotifications", set)
-    )]
-    pub fn set_posts_frame_changed_notifications(&self, value: bool) {
+    /// Sets `AppKit.NSView.canDrawConcurrently`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawConcurrently", set))]
+    pub fn set_can_draw_concurrently(&self, value: bool) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setNeedsDisplay(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
+    pub fn set_needs_display_cg_rect(&self, invalid_rect: CgRect) {
+        let _ = invalid_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.needsDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay"))]
+    pub fn needs_display(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.needsDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay", set))]
+    pub fn set_needs_display_bool(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.focusView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "focusView"))]
+    pub fn focus_view(main: MainThread) -> Option<NsView> {
+        main.never()
+    }
+
+    /// `AppKit.NSView.visibleRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleRect"))]
+    pub fn visible_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.display()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
+    pub fn display(&self) {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.resizeSubviews(withOldSize:)`.
+    /// `AppKit.NSView.displayIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
+    pub fn display_if_needed(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.displayIfNeededIgnoringOpacity()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "resizeSubviews(withOldSize:)")
+        rydshift_tool::apple(method = "displayIfNeededIgnoringOpacity()")
     )]
-    pub fn resize_subviews(&self, old_size: CgSize) {
-        let _ = old_size;
+    pub fn display_if_needed_ignoring_opacity(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.resize(withOldSuperviewSize:)`.
+    /// `AppKit.NSView.display(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display(_:)"))]
+    pub fn display_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.displayIfNeeded(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded(_:)"))]
+    pub fn display_if_needed_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.displayIgnoringOpacity(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIgnoringOpacity(_:)"))]
+    pub fn display_ignoring_opacity(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.displayIfNeededIgnoringOpacity(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "resize(withOldSuperviewSize:)")
+        rydshift_tool::apple(method = "displayIfNeededIgnoringOpacity(_:)")
     )]
-    pub fn resize(&self, old_size: CgSize) {
-        let _ = old_size;
+    pub fn display_if_needed_ignoring_opacity_cg_rect(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.autoresizesSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizesSubviews"))]
-    pub fn autoresizes_subviews(&self) -> bool {
+    /// `AppKit.NSView.draw(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
+    pub fn draw(&self, dirty_rect: CgRect) {
+        let _ = dirty_rect;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.autoresizesSubviews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizesSubviews", set))]
-    pub fn set_autoresizes_subviews(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.displayIgnoringOpacity(_:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "displayIgnoringOpacity(_:in:)")
+    )]
+    pub fn display_ignoring_opacity_in(&self, rect: CgRect, context: &NsGraphicsContext) {
+        let _ = (rect, context);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.autoresizingMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizingMask"))]
-    pub fn autoresizing_mask(&self) -> NsViewAutoresizingMask {
+    /// `AppKit.NSView.bitmapImageRepForCachingDisplay(in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "bitmapImageRepForCachingDisplay(in:)")
+    )]
+    pub fn bitmap_image_rep_for_caching_display(&self, rect: CgRect) -> Option<NsBitmapImageRep> {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.autoresizingMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizingMask", set))]
-    pub fn set_autoresizing_mask(&self, value: NsViewAutoresizingMask) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setFrameOrigin(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameOrigin(_:)"))]
-    pub fn set_frame_origin(&self, new_origin: CgPoint) {
-        let _ = new_origin;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setFrameSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameSize(_:)"))]
-    pub fn set_frame_size(&self, new_size: CgSize) {
-        let _ = new_size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
-    pub fn set_frame(&self, value: CgRect) {
-        let _ = value;
+    /// `AppKit.NSView.cacheDisplay(in:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cacheDisplay(in:to:)"))]
+    pub fn cache_display(&self, rect: CgRect, bitmap_image_rep: &NsBitmapImageRep) {
+        let _ = (rect, bitmap_image_rep);
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.frameRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameRotation"))]
-    pub fn frame_rotation(&self) -> f64 {
+    /// `AppKit.NSView.viewWillDraw()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDraw()"))]
+    pub fn view_will_draw(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.frameRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameRotation", set))]
-    pub fn set_frame_rotation(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSView.scroll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scroll(_:)"))]
+    pub fn scroll(&self, point: CgPoint) {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.frameCenterRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameCenterRotation"))]
-    pub fn frame_center_rotation(&self) -> f64 {
+    /// `AppKit.NSView.scrollToVisible(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToVisible(_:)"))]
+    pub fn scroll_to_visible(&self, rect: CgRect) -> bool {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.frameCenterRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameCenterRotation", set))]
-    pub fn set_frame_center_rotation(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSView.autoscroll(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "autoscroll(with:)"))]
+    pub fn autoscroll(&self, event: &NsEvent) -> bool {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setBoundsOrigin(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBoundsOrigin(_:)"))]
-    pub fn set_bounds_origin(&self, new_origin: CgPoint) {
-        let _ = new_origin;
+    /// `AppKit.NSView.adjustScroll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustScroll(_:)"))]
+    pub fn adjust_scroll(&self, new_visible: CgRect) -> CgRect {
+        let _ = new_visible;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setBoundsSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBoundsSize(_:)"))]
-    pub fn set_bounds_size(&self, new_size: CgSize) {
-        let _ = new_size;
+    /// `AppKit.NSView.translateRectsNeedingDisplay(in:by:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "translateRectsNeedingDisplay(in:by:)")
+    )]
+    pub fn translate_rects_needing_display(&self, clip_rect: CgRect, delta: CgSize) {
+        let _ = (clip_rect, delta);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.boundsRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundsRotation"))]
-    pub fn bounds_rotation(&self) -> f64 {
+    /// `AppKit.NSView.hitTest(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hitTest(_:)"))]
+    pub fn hit_test(&self, point: CgPoint) -> Option<NsView> {
+        let _ = point;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.boundsRotation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundsRotation", set))]
-    pub fn set_bounds_rotation(&self, value: f64) {
-        let _ = value;
+    /// `AppKit.NSView.isMousePoint(_:in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isMousePoint(_:in:)"))]
+    pub fn is_mouse_point(&self, point: CgPoint, rect: CgRect) -> bool {
+        let _ = (point, rect);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.translateOrigin(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "translateOrigin(to:)"))]
-    pub fn translate_origin(&self, translation: CgPoint) {
-        let _ = translation;
+    /// `AppKit.NSView.viewWithTag(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWithTag(_:)"))]
+    pub fn view_with_tag(&self, tag: isize) -> Option<NsView> {
+        let _ = tag;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.scaleUnitSquare(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaleUnitSquare(to:)"))]
-    pub fn scale_unit_square(&self, new_unit_size: CgSize) {
-        let _ = new_unit_size;
+    /// `AppKit.NSView.tag`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
+    pub fn tag(&self) -> isize {
         match self.absent {}
     }
 }

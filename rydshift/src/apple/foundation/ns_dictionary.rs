@@ -58,104 +58,6 @@ impl NsDictionary {
         platform.never()
     }
 
-    /// `Foundation.NSDictionary.count`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
-    pub fn count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDictionary.keyEnumerator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyEnumerator()"))]
-    pub fn key_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDictionary.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsDictionary {
-        platform.never()
-    }
-
-    /// `Foundation.NSDictionary.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsDictionary> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSDictionary.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDictionary.descriptionInStringsFileFormat`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "descriptionInStringsFileFormat")
-    )]
-    pub fn description_in_strings_file_format(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDictionary.description(withLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
-    pub fn description_with_locale(&self, locale: Option<&NsObject>) -> String {
-        let _ = locale;
-        match self.absent {}
-    }
-}
-
-impl NsDictionary {
-    /// `Foundation.NSDictionary.description(withLocale:indent:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "description(withLocale:indent:)")
-    )]
-    pub fn description_with_locale_indent(
-        &self,
-        locale: Option<&NsObject>,
-        level: isize,
-    ) -> String {
-        let _ = (locale, level);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDictionary.objectEnumerator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectEnumerator()"))]
-    pub fn object_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDictionary.write(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
-    pub fn write(&self, url: &Url) -> Result<(), Error> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDictionary.init(object:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:forKey:)"))]
-    pub fn with_object_for_key(
-        platform: Platform,
-        object: &NsObject,
-        key: &AnyNsCopying,
-    ) -> NsDictionary {
-        let _ = (object, key);
-        platform.never()
-    }
-
-    /// `Foundation.NSDictionary.init(objects:forKeys:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(objects:forKeys:)"))]
-    pub fn with_objects_for_keys(
-        platform: Platform,
-        objects: &[&NsObject],
-        keys: &[&AnyNsCopying],
-    ) -> NsDictionary {
-        let _ = (objects, keys);
-        platform.never()
-    }
-
     /// `Foundation.NSDictionary.fileSize()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSize()"))]
     pub fn file_size(&self) -> u64 {
@@ -184,5 +86,79 @@ impl NsDictionary {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileOwnerAccountName()"))]
     pub fn file_owner_account_name(&self) -> Option<String> {
         match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileGroupOwnerAccountName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileGroupOwnerAccountName()"))]
+    pub fn file_group_owner_account_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileSystemNumber()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSystemNumber()"))]
+    pub fn file_system_number(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl NsDictionary {
+    /// `Foundation.NSDictionary.fileSystemFileNumber()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSystemFileNumber()"))]
+    pub fn file_system_file_number(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileExtensionHidden()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileExtensionHidden()"))]
+    pub fn file_extension_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileIsImmutable()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileIsImmutable()"))]
+    pub fn file_is_immutable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileIsAppendOnly()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileIsAppendOnly()"))]
+    pub fn file_is_append_only(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileCreationDate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileCreationDate()"))]
+    pub fn file_creation_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileOwnerAccountID()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileOwnerAccountID()"))]
+    pub fn file_owner_account_id(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.fileGroupOwnerAccountID()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileGroupOwnerAccountID()"))]
+    pub fn file_group_owner_account_id(&self) -> Option<NsNumber> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.keyEnumerator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyEnumerator()"))]
+    pub fn key_enumerator(&self) -> NsEnumerator {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSDictionary.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsDictionary {
+        platform.never()
     }
 }

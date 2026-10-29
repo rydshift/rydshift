@@ -86,6 +86,12 @@ impl UiCalendarSelectionWeekOfYear {
         let _ = delegate;
         main.never()
     }
+
+    /// `UIKit.UICalendarSelectionWeekOfYear.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCalendarSelectionWeekOfYear {
+        main.never()
+    }
 }
 
 /// `any UIKit.UICalendarSelectionWeekOfYearDelegate`.

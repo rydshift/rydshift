@@ -3,218 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitSceneCaptureState {
-    /// `UIKit.UITraitSceneCaptureState.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiSceneCaptureState {
+impl UiTraitCollection {
+    /// `UIKit.UITraitCollection.typesettingLanguage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesettingLanguage"))]
+    pub fn typesetting_language(&self) -> Option<LocaleLanguage> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITraitCollection.init(typesettingLanguage:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(typesettingLanguage:)"))]
+    pub fn with_typesetting_language(
+        platform: Platform,
+        typesetting_language: Option<&LocaleLanguage>,
+    ) -> UiTraitCollection {
+        let _ = typesetting_language;
         platform.never()
     }
 
-    /// `UIKit.UITraitSceneCaptureState.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitSceneCaptureState.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitSceneCaptureState.affectsColorAppearance`.
+    /// `UIKit.UITraitCollection.resolvesNaturalAlignmentWithBaseWritingDirection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(
+            property = "resolvesNaturalAlignmentWithBaseWritingDirection",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
+    pub fn resolves_natural_alignment_with_base_writing_direction(
+        &self,
+        since: SinceIos26_0Catalyst26_0,
+    ) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITraitCollection.init(resolvesNaturalAlignmentWithBaseWritingDirection:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(resolvesNaturalAlignmentWithBaseWritingDirection:)",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn with_resolves_natural_alignment_with_base_writing_direction(
+        platform: Platform,
+        since: SinceIos26_0Catalyst26_0,
+        resolves_natural_alignment_with_base_writing_direction: bool,
+    ) -> UiTraitCollection {
+        let _ = (
+            since,
+            resolves_natural_alignment_with_base_writing_direction,
+        );
         platform.never()
     }
-}
 
-/// `UIKit.UITraitToolbarItemPresentationSize`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitToolbarItemPresentationSize")
-)]
-pub struct UiTraitToolbarItemPresentationSize {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UITraitCollection.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiTraitCollection {
+        platform.never()
+    }
 
-impl Clone for UiTraitToolbarItemPresentationSize {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITraitCollection.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiTraitCollection> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.UITraitCollection.init(userInterfaceIdiom:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(userInterfaceIdiom:)"))]
+    pub fn with_user_interface_idiom(
+        platform: Platform,
+        idiom: UiUserInterfaceIdiom,
+    ) -> UiTraitCollection {
+        let _ = idiom;
+        platform.never()
+    }
+
+    /// `UIKit.UITraitCollection.userInterfaceIdiom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userInterfaceIdiom"))]
+    pub fn user_interface_idiom(&self) -> UiUserInterfaceIdiom {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITraitCollection.init(userInterfaceStyle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(userInterfaceStyle:)"))]
+    pub fn with_user_interface_style(
+        platform: Platform,
+        user_interface_style: UiUserInterfaceStyle,
+    ) -> UiTraitCollection {
+        let _ = user_interface_style;
+        platform.never()
+    }
+
+    /// `UIKit.UITraitCollection.userInterfaceStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userInterfaceStyle"))]
+    pub fn user_interface_style(&self) -> UiUserInterfaceStyle {
         match self.absent {}
     }
 }
 
-impl UiTraitToolbarItemPresentationSize {
-    /// `UIKit.UITraitToolbarItemPresentationSize.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UinsToolbarItemPresentationSize {
+impl UiTraitCollection {
+    /// `UIKit.UITraitCollection.init(layoutDirection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(layoutDirection:)"))]
+    pub fn with_layout_direction(
+        platform: Platform,
+        layout_direction: UiTraitEnvironmentLayoutDirection,
+    ) -> UiTraitCollection {
+        let _ = layout_direction;
         platform.never()
     }
 
-    /// `UIKit.UITraitToolbarItemPresentationSize.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitToolbarItemPresentationSize.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitToolbarItemPresentationSize.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitTypesettingLanguage`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitTypesettingLanguage")
-)]
-pub struct UiTraitTypesettingLanguage {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitTypesettingLanguage {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITraitCollection.layoutDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutDirection"))]
+    pub fn layout_direction(&self) -> UiTraitEnvironmentLayoutDirection {
         match self.absent {}
     }
-}
 
-impl UiTraitTypesettingLanguage {
-    /// `UIKit.UITraitTypesettingLanguage.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> Option<LocaleLanguage> {
+    /// `UIKit.UITraitCollection.init(displayScale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(displayScale:)"))]
+    pub fn with_display_scale(platform: Platform, scale: f64) -> UiTraitCollection {
+        let _ = scale;
         platform.never()
     }
 
-    /// `UIKit.UITraitTypesettingLanguage.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitTypesettingLanguage.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitUserInterfaceIdiom`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitUserInterfaceIdiom")
-)]
-pub struct UiTraitUserInterfaceIdiom {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitUserInterfaceIdiom {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITraitCollection.displayScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayScale"))]
+    pub fn display_scale(&self) -> f64 {
         match self.absent {}
     }
-}
 
-impl UiTraitUserInterfaceIdiom {
-    /// `UIKit.UITraitUserInterfaceIdiom.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiUserInterfaceIdiom {
+    /// `UIKit.UITraitCollection.init(horizontalSizeClass:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(horizontalSizeClass:)"))]
+    pub fn with_horizontal_size_class(
+        platform: Platform,
+        horizontal_size_class: UiUserInterfaceSizeClass,
+    ) -> UiTraitCollection {
+        let _ = horizontal_size_class;
         platform.never()
     }
 
-    /// `UIKit.UITraitUserInterfaceIdiom.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceIdiom.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceIdiom.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitUserInterfaceLevel`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitUserInterfaceLevel")
-)]
-pub struct UiTraitUserInterfaceLevel {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitUserInterfaceLevel {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITraitCollection.horizontalSizeClass`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "horizontalSizeClass"))]
+    pub fn horizontal_size_class(&self) -> UiUserInterfaceSizeClass {
         match self.absent {}
     }
-}
 
-impl UiTraitUserInterfaceLevel {
-    /// `UIKit.UITraitUserInterfaceLevel.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiUserInterfaceLevel {
+    /// `UIKit.UITraitCollection.init(verticalSizeClass:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(verticalSizeClass:)"))]
+    pub fn with_vertical_size_class(
+        platform: Platform,
+        vertical_size_class: UiUserInterfaceSizeClass,
+    ) -> UiTraitCollection {
+        let _ = vertical_size_class;
         platform.never()
     }
 
-    /// `UIKit.UITraitUserInterfaceLevel.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
+    /// `UIKit.UITraitCollection.verticalSizeClass`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "verticalSizeClass"))]
+    pub fn vertical_size_class(&self) -> UiUserInterfaceSizeClass {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITraitCollection.init(forceTouchCapability:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forceTouchCapability:)"))]
+    pub fn with_force_touch_capability(
+        platform: Platform,
+        capability: UiForceTouchCapability,
+    ) -> UiTraitCollection {
+        let _ = capability;
         platform.never()
     }
 
-    /// `UIKit.UITraitUserInterfaceLevel.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitUserInterfaceLevel.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitUserInterfaceStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitUserInterfaceStyle")
-)]
-pub struct UiTraitUserInterfaceStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitUserInterfaceStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `UIKit.UITraitCollection.forceTouchCapability`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "forceTouchCapability"))]
+    pub fn force_touch_capability(&self) -> UiForceTouchCapability {
         match self.absent {}
     }
 }

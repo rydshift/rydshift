@@ -4,6 +4,73 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiFieldBehavior {
+    /// Sets `UIKit.UIFieldBehavior.falloff`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "falloff", set))]
+    pub fn set_falloff(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFieldBehavior.minimumRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumRadius"))]
+    pub fn minimum_radius(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFieldBehavior.minimumRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumRadius", set))]
+    pub fn set_minimum_radius(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFieldBehavior.direction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
+    pub fn direction(&self) -> CgVector {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFieldBehavior.direction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
+    pub fn set_direction(&self, value: CgVector) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFieldBehavior.smoothness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smoothness"))]
+    pub fn smoothness(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFieldBehavior.smoothness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smoothness", set))]
+    pub fn set_smoothness(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFieldBehavior.animationSpeed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationSpeed"))]
+    pub fn animation_speed(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIFieldBehavior.animationSpeed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationSpeed", set))]
+    pub fn set_animation_speed(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFieldBehavior.dragField()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "dragField()"))]
+    pub fn drag_field(main: MainThread) -> UiFieldBehavior {
+        main.never()
+    }
+}
+
+impl UiFieldBehavior {
     /// `UIKit.UIFieldBehavior.vortexField()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "vortexField()"))]
     pub fn vortex_field(main: MainThread) -> UiFieldBehavior {
@@ -77,6 +144,24 @@ impl UiFieldBehavior {
     pub fn magnetic_field(main: MainThread) -> UiFieldBehavior {
         main.never()
     }
+
+    /// `UIKit.UIFieldBehavior.field(evaluationBlock:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "field(evaluationBlock:)", callback = "main")
+    )]
+    pub fn field(main: MainThread, block: UiFieldBehaviorFieldBlock) -> UiFieldBehavior {
+        let _ = block;
+        main.never()
+    }
+}
+
+impl UiFieldBehavior {
+    /// `UIKit.UIFieldBehavior.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiFieldBehavior {
+        main.never()
+    }
 }
 
 /// `UIKit.UIFindInteraction`.
@@ -116,118 +201,6 @@ impl UiFindInteraction {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &UiFindInteraction) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiFindInteraction {
-    /// `UIKit.UIFindInteraction.isFindNavigatorVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFindNavigatorVisible"))]
-    pub fn is_find_navigator_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.activeFindSession`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeFindSession"))]
-    pub fn active_find_session(&self) -> Option<UiFindSession> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.searchText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchText"))]
-    pub fn search_text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFindInteraction.searchText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchText", set))]
-    pub fn set_search_text(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.replacementText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementText"))]
-    pub fn replacement_text(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFindInteraction.replacementText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementText", set))]
-    pub fn set_replacement_text(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiFindInteractionDelegate> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.init(sessionDelegate:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(sessionDelegate:)"))]
-    pub fn with_session_delegate(
-        main: MainThread,
-        session_delegate: &AnyUiFindInteractionDelegate,
-    ) -> UiFindInteraction {
-        let _ = session_delegate;
-        main.never()
-    }
-
-    /// `UIKit.UIFindInteraction.presentFindNavigator(showingReplace:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentFindNavigator(showingReplace:)")
-    )]
-    pub fn present_find_navigator(&self, showing_replace: bool) {
-        let _ = showing_replace;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.dismissFindNavigator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissFindNavigator()"))]
-    pub fn dismiss_find_navigator(&self) {
-        match self.absent {}
-    }
-}
-
-impl UiFindInteraction {
-    /// `UIKit.UIFindInteraction.findNext()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findNext()"))]
-    pub fn find_next(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.findPrevious()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findPrevious()"))]
-    pub fn find_previous(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.updateResultCount()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateResultCount()"))]
-    pub fn update_result_count(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.willMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
-    pub fn will_move(&self, view: Option<&UiView>) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFindInteraction.didMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
-    pub fn did_move(&self, view: Option<&UiView>) {
-        let _ = view;
         match self.absent {}
     }
 }

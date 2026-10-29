@@ -4,173 +4,194 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextField {
-    /// Sets `UIKit.UITextField.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
-    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
+    /// `UIKit.UITextField.position(from:offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:offset:)"))]
+    pub fn position_from_offset(
+        &self,
+        position: &UiTextPosition,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (position, offset);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.position(from:in:offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:in:offset:)"))]
+    pub fn position_from_in_offset(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextLayoutDirection,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (position, direction, offset);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.compare(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:to:)"))]
+    pub fn compare(&self, position: &UiTextPosition, other: &UiTextPosition) -> ComparisonResult {
+        let _ = (position, other);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.offset(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset(from:to:)"))]
+    pub fn offset(&self, from: &UiTextPosition, to_position: &UiTextPosition) -> isize {
+        let _ = (from, to_position);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.inputDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputDelegate"))]
+    pub fn input_delegate(&self) -> Option<AnyUiTextInputDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.inputDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputDelegate", set))]
+    pub fn set_input_delegate(&self, value: Option<&AnyUiTextInputDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.allowedWritingToolsResultOptions`.
+    /// `UIKit.UITextField.tokenizer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenizer"))]
+    pub fn tokenizer(&self) -> AnyUiTextInputTokenizer {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.position(within:farthestIn:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
+        rydshift_tool::apple(method = "position(within:farthestIn:)")
     )]
-    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
+    pub fn position_within_farthest_in(
+        &self,
+        range: &UiTextRange,
+        direction: UiTextLayoutDirection,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, direction);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.allowedWritingToolsResultOptions`.
+    /// `UIKit.UITextField.characterRange(byExtending:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
+        rydshift_tool::apple(method = "characterRange(byExtending:in:)")
     )]
-    pub fn set_allowed_writing_tools_result_options(&self, value: UiWritingToolsResultOptions) {
-        let _ = value;
+    pub fn character_range_by_extending_in(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextLayoutDirection,
+    ) -> Option<UiTextRange> {
+        let _ = (position, direction);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.allowsNumberPadPopover`.
+    /// `UIKit.UITextField.baseWritingDirection(for:in:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "allowsNumberPadPopover",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "baseWritingDirection(for:in:)")
     )]
-    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
+    pub fn base_writing_direction(
+        &self,
+        position: &UiTextPosition,
+        direction: UiTextStorageDirection,
+    ) -> NsWritingDirection {
+        let _ = (position, direction);
         match self.absent {}
     }
+}
 
-    /// Sets `UIKit.UITextField.allowsNumberPadPopover`.
+impl UiTextField {
+    /// `UIKit.UITextField.setBaseWritingDirection(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "allowsNumberPadPopover",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "setBaseWritingDirection(_:for:)")
     )]
-    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
+    pub fn set_base_writing_direction(
+        &self,
+        writing_direction: NsWritingDirection,
+        range: &UiTextRange,
+    ) {
+        let _ = (writing_direction, range);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.pasteDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteDelegate"))]
-    pub fn paste_delegate(&self) -> Option<AnyUiTextPasteDelegate> {
+    /// `UIKit.UITextField.firstRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
+    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
+        let _ = range;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.pasteDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteDelegate", set))]
-    pub fn set_paste_delegate(&self, value: Option<&AnyUiTextPasteDelegate>) {
-        let _ = value;
+    /// `UIKit.UITextField.caretRect(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
+    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
+        let _ = position;
         match self.absent {}
     }
-}
 
-/// `UIKit.UITextField.BorderStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextField.BorderStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextFieldBorderStyle(pub isize);
-
-impl UiTextFieldBorderStyle {
-    /// `UIKit.UITextField.BorderStyle.none`.
-    pub const NONE: UiTextFieldBorderStyle = UiTextFieldBorderStyle(0);
-
-    /// `UIKit.UITextField.BorderStyle.line`.
-    pub const LINE: UiTextFieldBorderStyle = UiTextFieldBorderStyle(1);
-
-    /// `UIKit.UITextField.BorderStyle.bezel`.
-    pub const BEZEL: UiTextFieldBorderStyle = UiTextFieldBorderStyle(2);
-
-    /// `UIKit.UITextField.BorderStyle.roundedRect`.
-    pub const ROUNDED_RECT: UiTextFieldBorderStyle = UiTextFieldBorderStyle(3);
-}
-
-/// `any UIKit.UITextFieldDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextFieldDelegate", main_actor)
-)]
-pub struct AnyUiTextFieldDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextFieldDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UITextField.selectionRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
+    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
+        let _ = range;
         match self.absent {}
     }
-}
 
-impl AnyUiTextFieldDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextFieldDelegate) -> bool {
-        let _ = other;
+    /// `UIKit.UITextField.closestPosition(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
+    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
+        let _ = point;
         match self.absent {}
     }
-}
 
-impl AnyUiTextFieldDelegate {
-    /// An object that conforms to `UIKit.UITextFieldDelegate` by `value`'s impl of `UiTextFieldDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiTextFieldDelegate>(main: MainThread, value: T) -> AnyUiTextFieldDelegate {
-        let _ = value;
-        main.never()
+    /// `UIKit.UITextField.closestPosition(to:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
+    pub fn closest_position_to_within(
+        &self,
+        point: CgPoint,
+        range: &UiTextRange,
+    ) -> Option<UiTextPosition> {
+        let _ = (point, range);
+        match self.absent {}
     }
-}
 
-/// `UIKit.UITextFieldDelegate`, which a type conforms to through an adapter: `AnyUiTextFieldDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UITextFieldDelegate"))]
-pub trait UiTextFieldDelegate: Sized + 'static {
-    optional_requirement!("textFieldDidBeginEditing(_:)" fn text_field_did_begin_editing(&self, main: MainThread, text_field: UiTextField));
-    optional_requirement!("textFieldDidChangeSelection(_:)" fn text_field_did_change_selection(&self, main: MainThread, text_field: UiTextField));
-    optional_requirement!("textFieldDidEndEditing(_:)" fn text_field_did_end_editing(&self, main: MainThread, text_field: UiTextField));
-    optional_requirement!("textFieldDidEndEditing(_:reason:)" fn text_field_did_end_editing_reason(&self, main: MainThread, text_field: UiTextField, reason: UiTextFieldDidEndEditingReason));
-    optional_requirement!("textFieldShouldBeginEditing(_:)" fn text_field_should_begin_editing(&self, main: MainThread, text_field: UiTextField) -> bool);
-    optional_requirement!("textFieldShouldClear(_:)" fn text_field_should_clear(&self, main: MainThread, text_field: UiTextField) -> bool);
-    optional_requirement!("textFieldShouldEndEditing(_:)" fn text_field_should_end_editing(&self, main: MainThread, text_field: UiTextField) -> bool);
-    optional_requirement!("textFieldShouldReturn(_:)" fn text_field_should_return(&self, main: MainThread, text_field: UiTextField) -> bool);
-    optional_requirement!("textField(_:willDismissEditMenuWith:)" fn text_field_will_dismiss_edit_menu_with(&self, main: MainThread, text_field: UiTextField, animator: AnyUiEditMenuInteractionAnimating));
-    optional_requirement!("textField(_:willPresentEditMenuWith:)" fn text_field_will_present_edit_menu_with(&self, main: MainThread, text_field: UiTextField, animator: AnyUiEditMenuInteractionAnimating));
-}
+    /// `UIKit.UITextField.characterRange(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
+    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
+        let _ = point;
+        match self.absent {}
+    }
 
-/// `UIKit.UITextField.DidEndEditingReason`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITextField.DidEndEditingReason")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextFieldDidEndEditingReason(pub isize);
+    /// `UIKit.UITextField.shouldChangeText(in:replacementText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
+    )]
+    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
+        let _ = (range, text);
+        match self.absent {}
+    }
 
-impl UiTextFieldDidEndEditingReason {
-    /// `UIKit.UITextField.DidEndEditingReason.committed`.
-    pub const COMMITTED: UiTextFieldDidEndEditingReason = UiTextFieldDidEndEditingReason(0);
-}
+    /// `UIKit.UITextField.position(within:atCharacterOffset:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
+    )]
+    pub fn position_within_at_character_offset(
+        &self,
+        range: &UiTextRange,
+        offset: isize,
+    ) -> Option<UiTextPosition> {
+        let _ = (range, offset);
+        match self.absent {}
+    }
 
-/// `UIKit.UITextField.ViewMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextField.ViewMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextFieldViewMode(pub isize);
-
-impl UiTextFieldViewMode {
-    /// `UIKit.UITextField.ViewMode.never`.
-    pub const NEVER: UiTextFieldViewMode = UiTextFieldViewMode(0);
-
-    /// `UIKit.UITextField.ViewMode.whileEditing`.
-    pub const WHILE_EDITING: UiTextFieldViewMode = UiTextFieldViewMode(1);
-
-    /// `UIKit.UITextField.ViewMode.unlessEditing`.
-    pub const UNLESS_EDITING: UiTextFieldViewMode = UiTextFieldViewMode(2);
-
-    /// `UIKit.UITextField.ViewMode.always`.
-    pub const ALWAYS: UiTextFieldViewMode = UiTextFieldViewMode(3);
+    /// `UIKit.UITextField.characterOffset(of:within:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
+    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
+        let _ = (position, range);
+        match self.absent {}
+    }
 }

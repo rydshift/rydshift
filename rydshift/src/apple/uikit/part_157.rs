@@ -198,6 +198,23 @@ impl UiControl {
         let _ = (interaction, configuration, identifier);
         match self.absent {}
     }
+
+    /// `UIKit.UIControl.contextMenuInteraction(_:willPerformPreviewActionForMenuWith:animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "contextMenuInteraction(_:willPerformPreviewActionForMenuWith:animator:)"
+        )
+    )]
+    pub fn context_menu_interaction_will_perform_preview_action_for_menu_with_animator(
+        &self,
+        interaction: &UiContextMenuInteraction,
+        configuration: &UiContextMenuConfiguration,
+        animator: &AnyUiContextMenuInteractionCommitAnimating,
+    ) {
+        let _ = (interaction, configuration, animator);
+        match self.absent {}
+    }
 }
 
 /// `UIKit.UIControl.ContentHorizontalAlignment`.
@@ -228,11 +245,3 @@ impl UiControlContentHorizontalAlignment {
     pub const TRAILING: UiControlContentHorizontalAlignment =
         UiControlContentHorizontalAlignment(5);
 }
-
-/// `UIKit.UIControl.ContentVerticalAlignment`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIControl.ContentVerticalAlignment")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiControlContentVerticalAlignment(pub isize);

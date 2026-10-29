@@ -3,160 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTextCheckingResult {
-    /// `Foundation.NSTextCheckingResult.resultType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resultType"))]
-    pub fn result_type(&self) -> NsTextCheckingResultCheckingType {
+impl NsString {
+    /// `Foundation.NSString.expandingTildeInPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expandingTildeInPath"))]
+    pub fn expanding_tilde_in_path(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.range`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "range"))]
-    pub fn range(&self) -> NsRange {
+    /// `Foundation.NSString.standardizingPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardizingPath"))]
+    pub fn standardizing_path(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSTextCheckingResult.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextCheckingResult> {
+    /// `Foundation.NSString.resolvingSymlinksInPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resolvingSymlinksInPath"))]
+    pub fn resolving_symlinks_in_path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.strings(byAppendingPaths:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "strings(byAppendingPaths:)"))]
+    pub fn strings(&self, paths: &[&str]) -> Vec<String> {
+        let _ = paths;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.readableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "readableTypeIdentifiersForItemProvider")
+    )]
+    pub fn readable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
         platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.orthography`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orthography"))]
-    pub fn orthography(&self) -> Option<NsOrthography> {
-        match self.absent {}
+    /// `Foundation.NSString.object(withItemProviderData:typeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "object(withItemProviderData:typeIdentifier:)",
+            throws
+        )
+    )]
+    pub fn object(
+        platform: Platform,
+        data: &[u8],
+        type_identifier: &str,
+    ) -> Result<NsString, Error> {
+        let _ = (data, type_identifier);
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Option<Date> {
-        match self.absent {}
+    /// `Foundation.NSString.writableTypeIdentifiersForItemProvider`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "writableTypeIdentifiersForItemProvider")
+    )]
+    pub fn writable_type_identifiers_for_item_provider(platform: Platform) -> Vec<String> {
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
-        match self.absent {}
+    /// `Foundation.NSString.itemProviderVisibilityForRepresentation(withTypeIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "itemProviderVisibilityForRepresentation(withTypeIdentifier:)"
+        )
+    )]
+    pub fn item_provider_visibility_for_representation(
+        platform: Platform,
+        type_identifier: &str,
+    ) -> NsItemProviderRepresentationVisibility {
+        let _ = type_identifier;
+        platform.never()
     }
 
-    /// `Foundation.NSTextCheckingResult.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.replacementString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementString"))]
-    pub fn replacement_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSTextCheckingResult.alternativeStrings`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternativeStrings"))]
-    pub fn alternative_strings(&self) -> Option<Vec<String>> {
-        match self.absent {}
+    /// `Foundation.NSString.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
 }
 
-impl NsTextCheckingResult {
-    /// `Foundation.NSTextCheckingResult.regularExpression`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "regularExpression"))]
-    pub fn regular_expression(&self) -> Option<NsRegularExpression> {
-        match self.absent {}
-    }
+/// `Foundation.NSString.CompareOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSString.CompareOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsStringCompareOptions(pub usize);
 
-    /// `Foundation.NSTextCheckingResult.phoneNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneNumber"))]
-    pub fn phone_number(&self) -> Option<String> {
-        match self.absent {}
-    }
+impl std::ops::BitOr for NsStringCompareOptions {
+    type Output = NsStringCompareOptions;
 
-    /// `Foundation.NSTextCheckingResult.numberOfRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRanges"))]
-    pub fn number_of_ranges(&self) -> isize {
-        match self.absent {}
+    fn bitor(self, other: NsStringCompareOptions) -> NsStringCompareOptions {
+        NsStringCompareOptions(self.0 | other.0)
     }
+}
 
-    /// `Foundation.NSTextCheckingResult.range(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(at:)"))]
-    pub fn range_at(&self, idx: isize) -> NsRange {
-        let _ = idx;
-        match self.absent {}
-    }
+impl NsStringCompareOptions {
+    /// `Foundation.NSString.CompareOptions.caseInsensitive`.
+    pub const CASE_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(1);
 
-    /// `Foundation.NSTextCheckingResult.range(withName:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(withName:)"))]
-    pub fn range_with_name(&self, name: &str) -> NsRange {
-        let _ = name;
-        match self.absent {}
-    }
+    /// `Foundation.NSString.CompareOptions.literal`.
+    pub const LITERAL: NsStringCompareOptions = NsStringCompareOptions(2);
 
-    /// `Foundation.NSTextCheckingResult.adjustingRanges(offset:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustingRanges(offset:)"))]
-    pub fn adjusting_ranges(&self, offset: isize) -> NsTextCheckingResult {
-        let _ = offset;
-        match self.absent {}
-    }
+    /// `Foundation.NSString.CompareOptions.backwards`.
+    pub const BACKWARDS: NsStringCompareOptions = NsStringCompareOptions(4);
 
-    /// `Foundation.NSTextCheckingResult.orthographyCheckingResult(range:orthography:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "orthographyCheckingResult(range:orthography:)")
-    )]
-    pub fn orthography_checking_result(
-        platform: Platform,
-        range: NsRange,
-        orthography: &NsOrthography,
-    ) -> NsTextCheckingResult {
-        let _ = (range, orthography);
-        platform.never()
-    }
+    /// `Foundation.NSString.CompareOptions.anchored`.
+    pub const ANCHORED: NsStringCompareOptions = NsStringCompareOptions(8);
 
-    /// `Foundation.NSTextCheckingResult.spellCheckingResult(range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "spellCheckingResult(range:)")
-    )]
-    pub fn spell_checking_result(platform: Platform, range: NsRange) -> NsTextCheckingResult {
-        let _ = range;
-        platform.never()
-    }
+    /// `Foundation.NSString.CompareOptions.numeric`.
+    pub const NUMERIC: NsStringCompareOptions = NsStringCompareOptions(64);
 
-    /// `Foundation.NSTextCheckingResult.dateCheckingResult(range:date:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "dateCheckingResult(range:date:)")
-    )]
-    pub fn date_checking_result_range_date(
-        platform: Platform,
-        range: NsRange,
-        date: &Date,
-    ) -> NsTextCheckingResult {
-        let _ = (range, date);
-        platform.never()
-    }
+    /// `Foundation.NSString.CompareOptions.diacriticInsensitive`.
+    pub const DIACRITIC_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(128);
 
-    /// `Foundation.NSTextCheckingResult.dateCheckingResult(range:date:timeZone:duration:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "dateCheckingResult(range:date:timeZone:duration:)")
-    )]
-    pub fn date_checking_result_range_date_time_zone_duration(
-        platform: Platform,
-        range: NsRange,
-        date: &Date,
-        time_zone: &TimeZone,
-        duration: f64,
-    ) -> NsTextCheckingResult {
-        let _ = (range, date, time_zone, duration);
-        platform.never()
+    /// `Foundation.NSString.CompareOptions.widthInsensitive`.
+    pub const WIDTH_INSENSITIVE: NsStringCompareOptions = NsStringCompareOptions(256);
+
+    /// `Foundation.NSString.CompareOptions.forcedOrdering`.
+    pub const FORCED_ORDERING: NsStringCompareOptions = NsStringCompareOptions(512);
+
+    /// `Foundation.NSString.CompareOptions.regularExpression`.
+    pub const REGULAR_EXPRESSION: NsStringCompareOptions = NsStringCompareOptions(1024);
+}
+
+/// `Foundation.NSString.EncodingConversionOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSString.EncodingConversionOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsStringEncodingConversionOptions(pub usize);
+
+impl std::ops::BitOr for NsStringEncodingConversionOptions {
+    type Output = NsStringEncodingConversionOptions;
+
+    fn bitor(self, other: NsStringEncodingConversionOptions) -> NsStringEncodingConversionOptions {
+        NsStringEncodingConversionOptions(self.0 | other.0)
     }
+}
+
+impl NsStringEncodingConversionOptions {
+    /// `Foundation.NSString.EncodingConversionOptions.allowLossy`.
+    pub const ALLOW_LOSSY: NsStringEncodingConversionOptions = NsStringEncodingConversionOptions(1);
+
+    /// `Foundation.NSString.EncodingConversionOptions.externalRepresentation`.
+    pub const EXTERNAL_REPRESENTATION: NsStringEncodingConversionOptions =
+        NsStringEncodingConversionOptions(2);
+}
+
+/// `Foundation.NSString.EnumerationOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSString.EnumerationOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsStringEnumerationOptions(pub usize);
+
+impl std::ops::BitOr for NsStringEnumerationOptions {
+    type Output = NsStringEnumerationOptions;
+
+    fn bitor(self, other: NsStringEnumerationOptions) -> NsStringEnumerationOptions {
+        NsStringEnumerationOptions(self.0 | other.0)
+    }
+}
+
+impl NsStringEnumerationOptions {
+    /// `Foundation.NSString.EnumerationOptions.byLines`.
+    pub const BY_LINES: NsStringEnumerationOptions = NsStringEnumerationOptions(0);
+
+    /// `Foundation.NSString.EnumerationOptions.byParagraphs`.
+    pub const BY_PARAGRAPHS: NsStringEnumerationOptions = NsStringEnumerationOptions(1);
+
+    /// `Foundation.NSString.EnumerationOptions.byComposedCharacterSequences`.
+    pub const BY_COMPOSED_CHARACTER_SEQUENCES: NsStringEnumerationOptions =
+        NsStringEnumerationOptions(2);
+
+    /// `Foundation.NSString.EnumerationOptions.byWords`.
+    pub const BY_WORDS: NsStringEnumerationOptions = NsStringEnumerationOptions(3);
+
+    /// `Foundation.NSString.EnumerationOptions.bySentences`.
+    pub const BY_SENTENCES: NsStringEnumerationOptions = NsStringEnumerationOptions(4);
+
+    /// `Foundation.NSString.EnumerationOptions.byCaretPositions`.
+    pub const BY_CARET_POSITIONS: NsStringEnumerationOptions = NsStringEnumerationOptions(5);
+
+    /// `Foundation.NSString.EnumerationOptions.byDeletionClusters`.
+    pub const BY_DELETION_CLUSTERS: NsStringEnumerationOptions = NsStringEnumerationOptions(6);
+
+    /// `Foundation.NSString.EnumerationOptions.reverse`.
+    pub const REVERSE: NsStringEnumerationOptions = NsStringEnumerationOptions(256);
+
+    /// `Foundation.NSString.EnumerationOptions.substringNotRequired`.
+    pub const SUBSTRING_NOT_REQUIRED: NsStringEnumerationOptions = NsStringEnumerationOptions(512);
+
+    /// `Foundation.NSString.EnumerationOptions.localized`.
+    pub const LOCALIZED: NsStringEnumerationOptions = NsStringEnumerationOptions(1024);
+}
+
+/// `Foundation.NSSwappedDouble`.
+#[cfg_attr(rydshift, rydshift_tool::apple(record = "Foundation.NSSwappedDouble"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSwappedDouble {
+    #[cfg_attr(rydshift, rydshift_tool::apple(member = "v"))]
+    pub v: u64,
 }

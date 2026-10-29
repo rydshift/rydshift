@@ -3,125 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.accessibilityAttributedHint`.
+impl NsCoder {
+    /// `Foundation.NSCoder.encode(_:forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityAttributedHint",
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
     )]
-    pub fn accessibility_attributed_hint(&self, main: MainThread) -> Option<NsAttributedString> {
-        main.never()
+    pub fn encode_for_key_cg_vector(&self, vector: CgVector, key: &str) {
+        let _ = (vector, key);
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityAttributedHint`.
+    /// `Foundation.NSCoder.encode(_:forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityAttributedHint",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
     )]
-    pub fn set_accessibility_attributed_hint(
+    pub fn encode_for_key_cg_affine_transform(&self, transform: CgAffineTransform, key: &str) {
+        let _ = (transform, key);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
+    )]
+    pub fn encode_for_key_ui_edge_insets(&self, insets: UiEdgeInsets, key: &str) {
+        let _ = (insets, key);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCoder.encode(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
+    )]
+    pub fn encode_for_key_ns_directional_edge_insets(
         &self,
-        main: MainThread,
-        value: Option<&NsAttributedString>,
+        insets: NsDirectionalEdgeInsets,
+        key: &str,
     ) {
-        let _ = value;
-        main.never()
+        let _ = (insets, key);
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityValue`.
+    /// `Foundation.NSCoder.encode(_:forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityValue", main_actor, module = "UIKit")
+        rydshift_tool::apple(method = "encode(_:forKey:)", module = "UIKit")
     )]
-    pub fn accessibility_value(&self, main: MainThread) -> Option<String> {
-        main.never()
+    pub fn encode_for_key_ui_offset(&self, offset: UiOffset, key: &str) {
+        let _ = (offset, key);
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityValue`.
+    /// `Foundation.NSCoder.decodeCGPoint(forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityValue", set, main_actor, module = "UIKit")
+        rydshift_tool::apple(method = "decodeCGPoint(forKey:)", module = "UIKit")
     )]
-    pub fn set_accessibility_value(&self, main: MainThread, value: Option<&str>) {
-        let _ = value;
-        main.never()
+    pub fn decode_cg_point(&self, key: &str) -> CgPoint {
+        let _ = key;
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityAttributedValue`.
+    /// `Foundation.NSCoder.decodeCGVector(forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityAttributedValue",
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(method = "decodeCGVector(forKey:)", module = "UIKit")
     )]
-    pub fn accessibility_attributed_value(&self, main: MainThread) -> Option<NsAttributedString> {
-        main.never()
+    pub fn decode_cg_vector(&self, key: &str) -> CgVector {
+        let _ = key;
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityAttributedValue`.
+    /// `Foundation.NSCoder.decodeCGSize(forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityAttributedValue",
-            set,
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(method = "decodeCGSize(forKey:)", module = "UIKit")
     )]
-    pub fn set_accessibility_attributed_value(
-        &self,
-        main: MainThread,
-        value: Option<&NsAttributedString>,
-    ) {
-        let _ = value;
-        main.never()
+    pub fn decode_cg_size(&self, key: &str) -> CgSize {
+        let _ = key;
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityTraits`.
+    /// `Foundation.NSCoder.decodeCGRect(forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityTraits", main_actor, module = "UIKit")
+        rydshift_tool::apple(method = "decodeCGRect(forKey:)", module = "UIKit")
     )]
-    pub fn accessibility_traits(&self, main: MainThread) -> UiAccessibilityTraits {
-        main.never()
+    pub fn decode_cg_rect(&self, key: &str) -> CgRect {
+        let _ = key;
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityTraits`.
+    /// `Foundation.NSCoder.decodeCGAffineTransform(forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityTraits", set, main_actor, module = "UIKit")
+        rydshift_tool::apple(method = "decodeCGAffineTransform(forKey:)", module = "UIKit")
     )]
-    pub fn set_accessibility_traits(&self, main: MainThread, value: &UiAccessibilityTraits) {
-        let _ = value;
-        main.never()
+    pub fn decode_cg_affine_transform(&self, key: &str) -> CgAffineTransform {
+        let _ = key;
+        match self.absent {}
+    }
+}
+
+impl NsCoder {
+    /// `Foundation.NSCoder.decodeUIEdgeInsets(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "decodeUIEdgeInsets(forKey:)", module = "UIKit")
+    )]
+    pub fn decode_ui_edge_insets(&self, key: &str) -> UiEdgeInsets {
+        let _ = key;
+        match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.accessibilityFrame`.
+    /// `Foundation.NSCoder.decodeDirectionalEdgeInsets(forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityFrame", main_actor, module = "UIKit")
+        rydshift_tool::apple(method = "decodeDirectionalEdgeInsets(forKey:)", module = "UIKit")
     )]
-    pub fn accessibility_frame(&self, main: MainThread) -> CgRect {
-        main.never()
+    pub fn decode_directional_edge_insets(&self, key: &str) -> NsDirectionalEdgeInsets {
+        let _ = key;
+        match self.absent {}
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityFrame`.
+    /// `Foundation.NSCoder.decodeUIOffset(forKey:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "accessibilityFrame", set, main_actor, module = "UIKit")
+        rydshift_tool::apple(method = "decodeUIOffset(forKey:)", module = "UIKit")
     )]
-    pub fn set_accessibility_frame(&self, main: MainThread, value: CgRect) {
-        let _ = value;
-        main.never()
+    pub fn decode_ui_offset(&self, key: &str) -> UiOffset {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_point(platform: Platform, point: CgPoint) -> String {
+        let _ = point;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_vector(platform: Platform, vector: CgVector) -> String {
+        let _ = vector;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_size(platform: Platform, size: CgSize) -> String {
+        let _ = size;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_rect(platform: Platform, rect: CgRect) -> String {
+        let _ = rect;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_cg_affine_transform(
+        platform: Platform,
+        transform: CgAffineTransform,
+    ) -> String {
+        let _ = transform;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_ui_edge_insets(platform: Platform, insets: UiEdgeInsets) -> String {
+        let _ = insets;
+        platform.never()
+    }
+
+    /// `Foundation.NSCoder.string(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "string(for:)", module = "UIKit")
+    )]
+    pub fn string_for_ns_directional_edge_insets(
+        platform: Platform,
+        insets: NsDirectionalEdgeInsets,
+    ) -> String {
+        let _ = insets;
+        platform.never()
     }
 }

@@ -3,174 +3,121 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTabBarItem {
-    /// `UIKit.UITabBarItem.init()`.
+impl UiTabBarControllerSidebar {
+    /// `UIKit.UITabBarController.Sidebar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTabBarControllerSidebarDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.Sidebar.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTabBarControllerSidebarDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.Sidebar.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.Sidebar.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.Sidebar.preferredLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredLayout"))]
+    pub fn preferred_layout(&self) -> UiTabBarControllerSidebarLayout {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.Sidebar.preferredLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredLayout", set))]
+    pub fn set_preferred_layout(&self, value: UiTabBarControllerSidebarLayout) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.Sidebar.navigationOverflowItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "navigationOverflowItems",
+            available = "iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn navigation_overflow_items(
+        &self,
+        since: SinceIos18_2Catalyst18_2,
+    ) -> Option<UiDeferredMenuElement> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.Sidebar.navigationOverflowItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "navigationOverflowItems",
+            set,
+            available = "iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn set_navigation_overflow_items(
+        &self,
+        since: SinceIos18_2Catalyst18_2,
+        value: Option<&UiDeferredMenuElement>,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.Sidebar.bottomBarView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomBarView"))]
+    pub fn bottom_bar_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabBarController.Sidebar.bottomBarView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomBarView", set))]
+    pub fn set_bottom_bar_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTabBarControllerSidebar {
+    /// `UIKit.UITabBarController.Sidebar.reconfigureItem(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reconfigureItem(for:)"))]
+    pub fn reconfigure_item(&self, tab: &UiTab) {
+        let _ = tab;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabBarController.Sidebar.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTabBarItem {
+    pub fn new(main: MainThread) -> UiTabBarControllerSidebar {
         main.never()
-    }
-
-    /// `UIKit.UITabBarItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTabBarItem> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UITabBarItem.init(title:image:tag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(title:image:tag:)"))]
-    pub fn with_title_image_tag(
-        main: MainThread,
-        title: Option<&str>,
-        image: Option<&UiImage>,
-        tag: isize,
-    ) -> UiTabBarItem {
-        let _ = (title, image, tag);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarItem.init(title:image:selectedImage:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(title:image:selectedImage:)")
-    )]
-    pub fn with_title_image_selected_image(
-        main: MainThread,
-        title: Option<&str>,
-        image: Option<&UiImage>,
-        selected_image: Option<&UiImage>,
-    ) -> UiTabBarItem {
-        let _ = (title, image, selected_image);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarItem.init(tabBarSystemItem:tag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(tabBarSystemItem:tag:)"))]
-    pub fn with_tab_bar_system_item_tag(
-        main: MainThread,
-        system_item: UiTabBarItemSystemItem,
-        tag: isize,
-    ) -> UiTabBarItem {
-        let _ = (system_item, tag);
-        main.never()
-    }
-
-    /// `UIKit.UITabBarItem.selectedImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage"))]
-    pub fn selected_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarItem.selectedImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage", set))]
-    pub fn set_selected_image(&self, value: Option<&UiImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarItem.badgeValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeValue"))]
-    pub fn badge_value(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarItem.badgeValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeValue", set))]
-    pub fn set_badge_value(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarItem.titlePositionAdjustment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titlePositionAdjustment"))]
-    pub fn title_position_adjustment(&self) -> UiOffset {
-        match self.absent {}
     }
 }
 
-impl UiTabBarItem {
-    /// Sets `UIKit.UITabBarItem.titlePositionAdjustment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlePositionAdjustment", set)
-    )]
-    pub fn set_title_position_adjustment(&self, value: UiOffset) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarItem.badgeColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeColor"))]
-    pub fn badge_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarItem.badgeColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badgeColor", set))]
-    pub fn set_badge_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarItem.standardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance"))]
-    pub fn standard_appearance(&self) -> Option<UiTabBarAppearance> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarItem.standardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance", set))]
-    pub fn set_standard_appearance(&self, value: Option<&UiTabBarAppearance>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarItem.scrollEdgeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance"))]
-    pub fn scroll_edge_appearance(&self) -> Option<UiTabBarAppearance> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarItem.scrollEdgeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
-    pub fn set_scroll_edge_appearance(&self, value: Option<&UiTabBarAppearance>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarItem.frame(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(in:)"))]
-    pub fn frame(&self, reference_view: &UiView) -> Option<CgRect> {
-        let _ = reference_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabBarItem.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabBarItem.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UITabBarItemAppearance`.
+/// `any UIKit.UITabBarController.Sidebar.Animating`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UITabBarItemAppearance", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UITabBarController.Sidebar.Animating", main_actor)
 )]
-pub struct UiTabBarItemAppearance {
+pub struct AnyUiTabBarControllerSidebarAnimating {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTabBarItemAppearance {
+impl Clone for AnyUiTabBarControllerSidebarAnimating {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -178,24 +125,52 @@ impl Clone for UiTabBarItemAppearance {
     }
 }
 
-impl UiTabBarItemAppearance {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UITabBarItemAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiTabBarItemAppearance> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiTabBarControllerSidebarAnimating {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiTabBarItemAppearance) -> bool {
+    pub fn identical(&self, other: &AnyUiTabBarControllerSidebarAnimating) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+/// `any UIKit.UITabBarController.Sidebar.Delegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITabBarController.Sidebar.Delegate", main_actor)
+)]
+pub struct AnyUiTabBarControllerSidebarDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTabBarControllerSidebarDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTabBarControllerSidebarDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTabBarControllerSidebarDelegate) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTabBarControllerSidebarDelegate {
+    /// An object that conforms to `UIKit.UITabBarController.Sidebar.Delegate` by `value`'s impl of `UiTabBarControllerSidebarDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTabBarControllerSidebarDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiTabBarControllerSidebarDelegate {
+        let _ = value;
+        main.never()
     }
 }

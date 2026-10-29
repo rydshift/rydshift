@@ -3,172 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsString {
-    /// `Foundation.NSString.substring(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substring(to:)"))]
-    pub fn substring_to(&self, to: isize) -> String {
-        let _ = to;
-        match self.absent {}
-    }
+impl NsSortOptions {
+    /// `Foundation.NSSortOptions.concurrent`.
+    pub const CONCURRENT: NsSortOptions = NsSortOptions(1);
 
-    /// `Foundation.NSString.substring(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substring(with:)"))]
-    pub fn substring_with(&self, range: NsRange) -> String {
-        let _ = range;
-        match self.absent {}
-    }
+    /// `Foundation.NSSortOptions.stable`.
+    pub const STABLE: NsSortOptions = NsSortOptions(16);
+}
 
-    /// `Foundation.NSString.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
-        match self.absent {}
-    }
+/// `Foundation.NSSpecifierTest`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSSpecifierTest",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsSpecifierTest {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.NSString.compare(_:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:options:)"))]
-    pub fn compare_options(&self, string: &str, mask: NsStringCompareOptions) -> ComparisonResult {
-        let _ = (string, mask);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.compare(_:options:range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:options:range:)"))]
-    pub fn compare_options_range(
-        &self,
-        string: &str,
-        mask: NsStringCompareOptions,
-        range_of_receiver_to_compare: NsRange,
-    ) -> ComparisonResult {
-        let _ = (string, mask, range_of_receiver_to_compare);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.compare(_:options:range:locale:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "compare(_:options:range:locale:)")
-    )]
-    pub fn compare_options_range_locale(
-        &self,
-        string: &str,
-        mask: NsStringCompareOptions,
-        range_of_receiver_to_compare: NsRange,
-        locale: Option<&NsObject>,
-    ) -> ComparisonResult {
-        let _ = (string, mask, range_of_receiver_to_compare, locale);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.caseInsensitiveCompare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caseInsensitiveCompare(_:)"))]
-    pub fn case_insensitive_compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.localizedCompare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedCompare(_:)"))]
-    pub fn localized_compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.localizedCaseInsensitiveCompare(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedCaseInsensitiveCompare(_:)")
-    )]
-    pub fn localized_case_insensitive_compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.localizedStandardCompare(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedStandardCompare(_:)")
-    )]
-    pub fn localized_standard_compare(&self, string: &str) -> ComparisonResult {
-        let _ = string;
+impl Clone for NsSpecifierTest {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsString {
-    /// `Foundation.NSString.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, a_string: &str) -> bool {
-        let _ = a_string;
+impl NsSpecifierTest {
+    /// The value as a `Foundation.NSScriptWhoseTest`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_script_whose_test(&self) -> NsScriptWhoseTest {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.hasPrefix(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasPrefix(_:)"))]
-    pub fn has_prefix(&self, str: &str) -> bool {
-        let _ = str;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.hasSuffix(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasSuffix(_:)"))]
-    pub fn has_suffix(&self, str: &str) -> bool {
-        let _ = str;
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.NSSpecifierTest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSpecifierTest> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.NSString.commonPrefix(with:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "commonPrefix(with:options:)"))]
-    pub fn common_prefix(&self, str: &str, mask: NsStringCompareOptions) -> String {
-        let _ = (str, mask);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSpecifierTest) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `Foundation.NSString.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, str: &str) -> bool {
-        let _ = str;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.localizedCaseInsensitiveContains(_:)`.
+impl NsSpecifierTest {
+    /// `Foundation.NSSpecifierTest.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedCaseInsensitiveContains(_:)")
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn localized_case_insensitive_contains(&self, str: &str) -> bool {
-        let _ = str;
-        match self.absent {}
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsSpecifierTest> {
+        let _ = in_coder;
+        platform.never()
     }
 
-    /// `Foundation.NSString.localizedStandardContains(_:)`.
+    /// `Foundation.NSSpecifierTest.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedStandardContains(_:)")
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn localized_standard_contains(&self, str: &str) -> bool {
-        let _ = str;
+    pub fn new(platform: Platform) -> NsSpecifierTest {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSSpellServer`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSSpellServer",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsSpellServer {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsSpellServer {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsSpellServer {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.localizedStandardRange(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedStandardRange(of:)"))]
-    pub fn localized_standard_range(&self, str: &str) -> NsRange {
-        let _ = str;
+    /// The value, where `object` is a `Foundation.NSSpellServer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsSpellServer> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsSpellServer) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsSpellServer {
+    /// `Foundation.NSSpellServer.delegate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "delegate", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn delegate(&self) -> Option<AnyNsSpellServerDelegate> {
         match self.absent {}
     }
 
-    /// `Foundation.NSString.range(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:)"))]
-    pub fn range_of(&self, search_string: &str) -> NsRange {
-        let _ = search_string;
+    /// Sets `Foundation.NSSpellServer.delegate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "delegate",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_delegate(&self, value: Option<&AnyNsSpellServerDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.range(of:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:options:)"))]
-    pub fn range_of_options(&self, search_string: &str, mask: NsStringCompareOptions) -> NsRange {
-        let _ = (search_string, mask);
+    /// `Foundation.NSSpellServer.registerLanguage(_:byVendor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "registerLanguage(_:byVendor:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn register_language(&self, language: Option<&str>, vendor: Option<&str>) -> bool {
+        let _ = (language, vendor);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSSpellServer.isWord(inUserDictionaries:caseSensitive:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "isWord(inUserDictionaries:caseSensitive:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_word(&self, word: &str, flag: bool) -> bool {
+        let _ = (word, flag);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSSpellServer.run()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "run()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn run(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSSpellServer.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsSpellServer {
+        platform.never()
+    }
+}
+
+/// `any Foundation.NSSpellServerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        protocol = "Foundation.NSSpellServerDelegate",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct AnyNsSpellServerDelegate {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsSpellServerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsSpellServerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsSpellServerDelegate) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

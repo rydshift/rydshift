@@ -3,192 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl OperationQueueSchedulerTimeType {
-    /// `Foundation.OperationQueue.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
-    pub fn date(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.OperationQueue.SchedulerTimeType.date`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date", set))]
-    pub fn set_date(&mut self, value: &Date) {
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.attributedStringForNotANumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "attributedStringForNotANumber",
+            set,
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn set_attributed_string_for_not_a_number(&self, value: &NsAttributedString) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, date: &Date) -> OperationQueueSchedulerTimeType {
-        let _ = date;
+    /// `Foundation.NumberFormatter.roundingBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "roundingBehavior", available = "macOS 15.0")
+    )]
+    pub fn rounding_behavior(&self) -> NsDecimalNumberHandler {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.roundingBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "roundingBehavior", set, available = "macOS 15.0")
+    )]
+    pub fn set_rounding_behavior(&self, value: &NsDecimalNumberHandler) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NumberFormatter> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.OperationQueue.SchedulerTimeType.distance(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
-    pub fn distance(
-        &self,
-        other: &OperationQueueSchedulerTimeType,
-    ) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.advanced(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
-    pub fn advanced(
-        &self,
-        n: &OperationQueueSchedulerTimeTypeStride,
-    ) -> OperationQueueSchedulerTimeType {
-        let _ = n;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.NumberFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NumberFormatter {
+        platform.never()
     }
 }
 
-/// `Foundation.OperationQueue.SchedulerTimeType.Stride`.
+/// `Foundation.NumberFormatter.Behavior`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerTimeType.Stride")
+    rydshift_tool::apple(raw = "Foundation.NumberFormatter.Behavior")
 )]
-pub struct OperationQueueSchedulerTimeTypeStride {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NumberFormatterBehavior(pub usize);
+
+impl NumberFormatterBehavior {
+    /// `Foundation.NumberFormatter.Behavior.default`.
+    pub const DEFAULT: NumberFormatterBehavior = NumberFormatterBehavior(0);
+
+    /// `Foundation.NumberFormatter.Behavior.behavior10_0`.
+    pub const BEHAVIOR_10_0: NumberFormatterBehavior = NumberFormatterBehavior(1000);
+
+    /// `Foundation.NumberFormatter.Behavior.behavior10_4`.
+    pub const BEHAVIOR_10_4: NumberFormatterBehavior = NumberFormatterBehavior(1040);
 }
 
-impl Clone for OperationQueueSchedulerTimeTypeStride {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
+/// `Foundation.NumberFormatter.PadPosition`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NumberFormatter.PadPosition")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NumberFormatterPadPosition(pub usize);
+
+impl NumberFormatterPadPosition {
+    /// `Foundation.NumberFormatter.PadPosition.beforePrefix`.
+    pub const BEFORE_PREFIX: NumberFormatterPadPosition = NumberFormatterPadPosition(0);
+
+    /// `Foundation.NumberFormatter.PadPosition.afterPrefix`.
+    pub const AFTER_PREFIX: NumberFormatterPadPosition = NumberFormatterPadPosition(1);
+
+    /// `Foundation.NumberFormatter.PadPosition.beforeSuffix`.
+    pub const BEFORE_SUFFIX: NumberFormatterPadPosition = NumberFormatterPadPosition(2);
+
+    /// `Foundation.NumberFormatter.PadPosition.afterSuffix`.
+    pub const AFTER_SUFFIX: NumberFormatterPadPosition = NumberFormatterPadPosition(3);
 }
 
-impl OperationQueueSchedulerTimeTypeStride {
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude"))]
-    pub fn magnitude(&self) -> f64 {
-        match self.absent {}
+/// `Foundation.NumberFormatter.RoundingMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NumberFormatter.RoundingMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NumberFormatterRoundingMode(pub usize);
+
+impl NumberFormatterRoundingMode {
+    /// `Foundation.NumberFormatter.RoundingMode.ceiling`.
+    pub const CEILING: NumberFormatterRoundingMode = NumberFormatterRoundingMode(0);
+
+    /// `Foundation.NumberFormatter.RoundingMode.floor`.
+    pub const FLOOR: NumberFormatterRoundingMode = NumberFormatterRoundingMode(1);
+
+    /// `Foundation.NumberFormatter.RoundingMode.down`.
+    pub const DOWN: NumberFormatterRoundingMode = NumberFormatterRoundingMode(2);
+
+    /// `Foundation.NumberFormatter.RoundingMode.up`.
+    pub const UP: NumberFormatterRoundingMode = NumberFormatterRoundingMode(3);
+
+    /// `Foundation.NumberFormatter.RoundingMode.halfEven`.
+    pub const HALF_EVEN: NumberFormatterRoundingMode = NumberFormatterRoundingMode(4);
+
+    /// `Foundation.NumberFormatter.RoundingMode.halfDown`.
+    pub const HALF_DOWN: NumberFormatterRoundingMode = NumberFormatterRoundingMode(5);
+
+    /// `Foundation.NumberFormatter.RoundingMode.halfUp`.
+    pub const HALF_UP: NumberFormatterRoundingMode = NumberFormatterRoundingMode(6);
+}
+
+/// `Foundation.NumberFormatter.Style`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NumberFormatter.Style")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NumberFormatterStyle(pub usize);
+
+impl NumberFormatterStyle {
+    /// `Foundation.NumberFormatter.Style.none`.
+    pub const NONE: NumberFormatterStyle = NumberFormatterStyle(0);
+
+    /// `Foundation.NumberFormatter.Style.decimal`.
+    pub const DECIMAL: NumberFormatterStyle = NumberFormatterStyle(1);
+
+    /// `Foundation.NumberFormatter.Style.currency`.
+    pub const CURRENCY: NumberFormatterStyle = NumberFormatterStyle(2);
+
+    /// `Foundation.NumberFormatter.Style.percent`.
+    pub const PERCENT: NumberFormatterStyle = NumberFormatterStyle(3);
+
+    /// `Foundation.NumberFormatter.Style.scientific`.
+    pub const SCIENTIFIC: NumberFormatterStyle = NumberFormatterStyle(4);
+
+    /// `Foundation.NumberFormatter.Style.spellOut`.
+    pub const SPELL_OUT: NumberFormatterStyle = NumberFormatterStyle(5);
+
+    /// `Foundation.NumberFormatter.Style.ordinal`.
+    pub const ORDINAL: NumberFormatterStyle = NumberFormatterStyle(6);
+
+    /// `Foundation.NumberFormatter.Style.currencyISOCode`.
+    pub const CURRENCY_ISO_CODE: NumberFormatterStyle = NumberFormatterStyle(8);
+
+    /// `Foundation.NumberFormatter.Style.currencyPlural`.
+    pub const CURRENCY_PLURAL: NumberFormatterStyle = NumberFormatterStyle(9);
+
+    /// `Foundation.NumberFormatter.Style.currencyAccounting`.
+    pub const CURRENCY_ACCOUNTING: NumberFormatterStyle = NumberFormatterStyle(10);
+}
+
+/// `Foundation.OperatingSystemVersion`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(record = "Foundation.OperatingSystemVersion")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct OperatingSystemVersion {
+    #[cfg_attr(rydshift, rydshift_tool::apple(member = "majorVersion"))]
+    pub major_version: isize,
+    #[cfg_attr(rydshift, rydshift_tool::apple(member = "minorVersion"))]
+    pub minor_version: isize,
+    #[cfg_attr(rydshift, rydshift_tool::apple(member = "patchVersion"))]
+    pub patch_version: isize,
+}
+
+impl OperatingSystemVersion {
+    /// `Foundation.OperatingSystemVersion.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> OperatingSystemVersion {
+        platform.never()
     }
 
-    /// Sets `Foundation.OperationQueue.SchedulerTimeType.Stride.magnitude`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude", set))]
-    pub fn set_magnitude(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.timeInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
-    pub fn time_interval(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(integerLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
-    pub fn with_integer_literal(
+    /// `Foundation.OperatingSystemVersion.init(majorVersion:minorVersion:patchVersion:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(majorVersion:minorVersion:patchVersion:)")
+    )]
+    pub fn with_major_version_minor_version_patch_version(
         platform: Platform,
-        value: f64,
-    ) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = value;
+        major_version: isize,
+        minor_version: isize,
+        patch_version: isize,
+    ) -> OperatingSystemVersion {
+        let _ = (major_version, minor_version, patch_version);
         platform.never()
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(floatLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
-    pub fn with_float_literal(
-        platform: Platform,
-        value: f64,
-    ) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, time_interval: f64) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = time_interval;
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_isize(platform: Platform, s: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = s;
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.seconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
-    pub fn seconds_f64(platform: Platform, s: f64) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = s;
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.milliseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "milliseconds(_:)"))]
-    pub fn milliseconds(platform: Platform, ms: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = ms;
-        platform.never()
-    }
-
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.microseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "microseconds(_:)"))]
-    pub fn microseconds(platform: Platform, us: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = us;
-        platform.never()
-    }
-}
-
-impl OperationQueueSchedulerTimeTypeStride {
-    /// `Foundation.OperationQueue.SchedulerTimeType.Stride.nanoseconds(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "nanoseconds(_:)"))]
-    pub fn nanoseconds(platform: Platform, ns: isize) -> OperationQueueSchedulerTimeTypeStride {
-        let _ = ns;
-        platform.never()
-    }
-}
-
-/// `Foundation.OutputStream`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.OutputStream"))]
-pub struct OutputStream {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for OutputStream {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl OutputStream {
-    /// The value as a `Foundation.Stream`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_stream(&self) -> Stream {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.OutputStream`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<OutputStream> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &OutputStream) -> bool {
-        let _ = other;
-        match self.absent {}
     }
 }

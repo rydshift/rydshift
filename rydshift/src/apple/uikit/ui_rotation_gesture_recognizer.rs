@@ -129,6 +129,18 @@ impl UiScene {
 }
 
 impl UiScene {
+    /// `UIKit.UIScene.extendStateRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
+    pub fn extend_state_restoration(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScene.completeStateRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
+    pub fn complete_state_restoration(&self) {
+        match self.absent {}
+    }
+
     /// `UIKit.UIScene.systemProtectionManager`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemProtectionManager"))]
     pub fn system_protection_manager(&self) -> Option<UiSceneSystemProtectionManager> {
@@ -142,12 +154,6 @@ impl UiScene {
     )]
     pub fn system_protection_did_change_notification(main: MainThread) -> NsNotificationName {
         main.never()
-    }
-
-    /// `UIKit.UIScene.pointerLockState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointerLockState"))]
-    pub fn pointer_lock_state(&self) -> Option<UiPointerLockState> {
-        match self.absent {}
     }
 
     /// `UIKit.UIScene.init(session:connectionOptions:)`.
@@ -192,13 +198,6 @@ impl UiScene {
     /// `UIKit.UIScene.title`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
     pub fn title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIScene.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: Option<&str>) {
-        let _ = value;
         match self.absent {}
     }
 }

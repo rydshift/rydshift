@@ -3,6 +3,110 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl AnyUiFocusDebuggerOutput {
+    /// An object that conforms to `UIKit.UIFocusDebuggerOutput` by `value`'s impl of `UiFocusDebuggerOutput`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiFocusDebuggerOutput>(main: MainThread, value: T) -> AnyUiFocusDebuggerOutput {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIFocusDebuggerOutput`, which a type conforms to through an adapter: `AnyUiFocusDebuggerOutput::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIFocusDebuggerOutput")
+)]
+pub trait UiFocusDebuggerOutput: Sized + 'static {}
+
+/// `UIKit.UIFocusEffect`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFocusEffect"))]
+pub struct UiFocusEffect {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiFocusEffect {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiFocusEffect {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIFocusEffect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiFocusEffect> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiFocusEffect) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiFocusEffect {
+    /// `UIKit.UIFocusEffect.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiFocusEffect {
+        platform.never()
+    }
+}
+
+/// `any UIKit.UIFocusEnvironment`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIFocusEnvironment", main_actor)
+)]
+pub struct AnyUiFocusEnvironment {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiFocusEnvironment {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiFocusEnvironment {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiFocusEnvironment) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIFocusGroupPriority`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIFocusGroupPriority")
+)]
+pub struct UiFocusGroupPriority {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiFocusGroupPriority {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
 impl UiFocusGroupPriority {
     /// `UIKit.UIFocusGroupPriority.init(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
@@ -85,94 +189,6 @@ impl UiFocusGuide {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &UiFocusGuide) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl UiFocusGuide {
-    /// `UIKit.UIFocusGuide.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFocusGuide.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFocusGuide.preferredFocusEnvironments`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredFocusEnvironments")
-    )]
-    pub fn preferred_focus_environments(&self) -> Option<Vec<AnyUiFocusEnvironment>> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFocusGuide.preferredFocusEnvironments`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredFocusEnvironments", set)
-    )]
-    pub fn set_preferred_focus_environments(&self, value: Option<&[&AnyUiFocusEnvironment]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFocusGuide.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiFocusGuide> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIFocusGuide.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiFocusGuide {
-        main.never()
-    }
-}
-
-/// `UIKit.UIFocusHaloEffect`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFocusHaloEffect"))]
-pub struct UiFocusHaloEffect {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiFocusHaloEffect {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiFocusHaloEffect {
-    /// The value as a `UIKit.UIFocusEffect`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_focus_effect(&self) -> UiFocusEffect {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIFocusHaloEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiFocusHaloEffect> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiFocusHaloEffect) -> bool {
         let _ = other;
         match self.absent {}
     }

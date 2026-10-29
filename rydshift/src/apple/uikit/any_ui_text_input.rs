@@ -220,4 +220,10 @@ impl UiTextInputContext {
     pub fn current(platform: Platform) -> Option<UiTextInputContext> {
         platform.never()
     }
+
+    /// `UIKit.UITextInputContext.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiTextInputContext {
+        platform.never()
+    }
 }

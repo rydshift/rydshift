@@ -4,13 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsCollectionView {
-    /// Sets `AppKit.NSCollectionView.selectionIndexes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes", set))]
-    pub fn set_selection_indexes(&self, value: &IndexSet) {
-        let _ = value;
-        match self.absent {}
-    }
-
     /// `AppKit.NSCollectionView.selectAll(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
     pub fn select_all(&self, sender: Option<&NsObject>) {
@@ -82,16 +75,16 @@ impl NsCollectionView {
         let _ = point;
         match self.absent {}
     }
-}
 
-impl NsCollectionView {
     /// `AppKit.NSCollectionView.insertSections(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertSections(_:)"))]
     pub fn insert_sections(&self, sections: &IndexSet) {
         let _ = sections;
         match self.absent {}
     }
+}
 
+impl NsCollectionView {
     /// `AppKit.NSCollectionView.deleteSections(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteSections(_:)"))]
     pub fn delete_sections(&self, sections: &IndexSet) {
@@ -141,12 +134,21 @@ impl NsCollectionView {
         match self.absent {}
     }
 
-    /// `AppKit.NSCollectionView.elementKindInterItemGapIndicator`.
+    /// `AppKit.NSCollectionView.elementKindSectionHeader`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "elementKindInterItemGapIndicator")
+        rydshift_tool::apple(static_property = "elementKindSectionHeader")
     )]
-    pub fn element_kind_inter_item_gap_indicator(main: MainThread) -> String {
+    pub fn element_kind_section_header(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `AppKit.NSCollectionView.elementKindSectionFooter`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "elementKindSectionFooter")
+    )]
+    pub fn element_kind_section_footer(main: MainThread) -> String {
         main.never()
     }
 

@@ -131,15 +131,55 @@ function entries(binding: Binding): string[] {
 	];
 }
 
+/** The arguments a closure of `rust`, `Box<dyn FnMut(A, B) -> R>`, takes. */
+function closureArguments(rust: string): number {
+	const open = rust.indexOf("(");
+	if (!rust.startsWith("Box<dyn Fn") || open === -1) return 0;
+	let depth = 0;
+	let count = 0;
+	let any = false;
+	for (const character of rust.slice(open + 1)) {
+		if (character === "(" || character === "<") depth += 1;
+		else if (character === ">") depth -= 1;
+		else if (character === ")") {
+			if (depth === 0) break;
+			depth -= 1;
+		} else if (character === "," && depth === 0) count += 1;
+		else if (!/\s/.test(character)) any = true;
+	}
+	return any ? count + 1 : 0;
+}
+
+/** What a closure takes at most before its type is named, as clippy asks of a complex type. */
+const NAMED_CLOSURE = 5;
+
+/** The type alias of each closure `binding`, named `name` and of `owner`, takes that is too complex
+ * to write in its signature: by its parameter's position. */
+export function closureAliases(binding: Binding, name: string, owner: string): Map<number, { readonly alias: string; readonly rust: string }> {
+	const aliases = new Map<number, { readonly alias: string; readonly rust: string }>();
+	const names = parameterNames(binding);
+	binding.parameters.forEach((parameter, index) => {
+		if (closureArguments(parameter.type.rust) < NAMED_CLOSURE) return;
+		const pascal = (words: string) => words.split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join("");
+		aliases.set(index, { alias: `${owner}${pascal(name)}${pascal(names[index] ?? "")}`, rust: parameter.type.rust });
+	});
+	return aliases;
+}
+
+/** A closure's type, which a binding names by its alias. */
+export function renderClosureAlias(binding: Binding, alias: string, rust: string): string {
+	return `/// What \`${binding.what}\` calls.\npub type ${alias} = ${rust};\n\n`;
+}
+
 /** A binding as a function, `indent` deep: of an impl, or of a module. */
-export function renderBinding(binding: Binding, name: string, indent: string): string {
+export function renderBinding(binding: Binding, name: string, indent: string, aliases: ReadonlyMap<number, { readonly alias: string }> = new Map()): string {
 	const names = parameterNames(binding);
 	const parameters: string[] = [];
 	if (binding.receiver === "shared") parameters.push("&self");
 	if (binding.receiver === "exclusive") parameters.push("&mut self");
 	if (binding.proof !== null) parameters.push(`${PROOF_PARAMETER[binding.proof]}: ${PROOF_TYPE[binding.proof]}`);
 	if (binding.token !== null) parameters.push(`since: ${binding.token}`);
-	binding.parameters.forEach((parameter, index) => parameters.push(`${names[index]}: ${parameter.type.rust}`));
+	binding.parameters.forEach((parameter, index) => parameters.push(`${names[index]}: ${aliases.get(index)?.alias ?? parameter.type.rust}`));
 	// The body ends in the proof's `never` where there is one, and otherwise in the receiver's
 	// absence; the rest it only names.
 	const ends = binding.proof === null ? "match self.absent {}" : `${PROOF_PARAMETER[binding.proof]}.never()`;

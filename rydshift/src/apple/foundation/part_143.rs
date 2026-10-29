@@ -4,58 +4,82 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDictionary {
-    /// `Foundation.NSDictionary.fileGroupOwnerAccountName()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileGroupOwnerAccountName()"))]
-    pub fn file_group_owner_account_name(&self) -> Option<String> {
+    /// `Foundation.NSDictionary.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsDictionary> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSDictionary.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSDictionary.fileSystemNumber()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSystemNumber()"))]
-    pub fn file_system_number(&self) -> isize {
+    /// `Foundation.NSDictionary.descriptionInStringsFileFormat`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "descriptionInStringsFileFormat")
+    )]
+    pub fn description_in_strings_file_format(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSDictionary.fileSystemFileNumber()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSystemFileNumber()"))]
-    pub fn file_system_file_number(&self) -> isize {
+    /// `Foundation.NSDictionary.description(withLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
+    pub fn description_with_locale(&self, locale: Option<&NsObject>) -> String {
+        let _ = locale;
         match self.absent {}
     }
 
-    /// `Foundation.NSDictionary.fileExtensionHidden()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileExtensionHidden()"))]
-    pub fn file_extension_hidden(&self) -> bool {
+    /// `Foundation.NSDictionary.description(withLocale:indent:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "description(withLocale:indent:)")
+    )]
+    pub fn description_with_locale_indent(
+        &self,
+        locale: Option<&NsObject>,
+        level: isize,
+    ) -> String {
+        let _ = (locale, level);
         match self.absent {}
     }
 
-    /// `Foundation.NSDictionary.fileIsImmutable()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileIsImmutable()"))]
-    pub fn file_is_immutable(&self) -> bool {
+    /// `Foundation.NSDictionary.objectEnumerator()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectEnumerator()"))]
+    pub fn object_enumerator(&self) -> NsEnumerator {
         match self.absent {}
     }
 
-    /// `Foundation.NSDictionary.fileIsAppendOnly()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileIsAppendOnly()"))]
-    pub fn file_is_append_only(&self) -> bool {
+    /// `Foundation.NSDictionary.write(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
+    pub fn write(&self, url: &Url) -> Result<(), Error> {
+        let _ = url;
         match self.absent {}
     }
 
-    /// `Foundation.NSDictionary.fileCreationDate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileCreationDate()"))]
-    pub fn file_creation_date(&self) -> Option<Date> {
-        match self.absent {}
+    /// `Foundation.NSDictionary.init(object:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:forKey:)"))]
+    pub fn with_object_for_key(
+        platform: Platform,
+        object: &NsObject,
+        key: &AnyNsCopying,
+    ) -> NsDictionary {
+        let _ = (object, key);
+        platform.never()
     }
 
-    /// `Foundation.NSDictionary.fileOwnerAccountID()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileOwnerAccountID()"))]
-    pub fn file_owner_account_id(&self) -> Option<NsNumber> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDictionary.fileGroupOwnerAccountID()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileGroupOwnerAccountID()"))]
-    pub fn file_group_owner_account_id(&self) -> Option<NsNumber> {
-        match self.absent {}
+    /// `Foundation.NSDictionary.init(objects:forKeys:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(objects:forKeys:)"))]
+    pub fn with_objects_for_keys(
+        platform: Platform,
+        objects: &[&NsObject],
+        keys: &[&AnyNsCopying],
+    ) -> NsDictionary {
+        let _ = (objects, keys);
+        platform.never()
     }
 
     /// `Foundation.NSDictionary.encode(with:)`.
@@ -164,54 +188,6 @@ impl NsDistributedLock {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &NsDistributedLock) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsDistributedLock {
-    /// `Foundation.NSDistributedLock.init(path:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(path:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_path(platform: Platform, path: &str) -> Option<NsDistributedLock> {
-        let _ = path;
-        platform.never()
-    }
-
-    /// `Foundation.NSDistributedLock.try()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "try()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn try_(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDistributedLock.unlock()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unlock()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn unlock(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDistributedLock.break()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "break()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn break_(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSDistributedLock.lockDate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "lockDate", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn lock_date(&self) -> Date {
         match self.absent {}
     }
 }

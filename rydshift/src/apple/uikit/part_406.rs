@@ -4,178 +4,227 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextField {
-    /// `UIKit.UITextField.insertTextPlaceholder(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertTextPlaceholder(with:)")
-    )]
-    pub fn insert_text_placeholder(&self, size: CgSize) -> UiTextPlaceholder {
-        let _ = size;
+    /// Sets `UIKit.UITextField.rightViewMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightViewMode", set))]
+    pub fn set_right_view_mode(&self, value: UiTextFieldViewMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
-        let _ = text_placeholder;
+    /// `UIKit.UITextField.borderRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "borderRect(forBounds:)"))]
+    pub fn border_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.beginFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
-    pub fn begin_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
+    /// `UIKit.UITextField.textRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRect(forBounds:)"))]
+    pub fn text_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.updateFloatingCursor(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
-    pub fn update_floating_cursor(&self, point: CgPoint) {
-        let _ = point;
+    /// `UIKit.UITextField.placeholderRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "placeholderRect(forBounds:)"))]
+    pub fn placeholder_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.endFloatingCursor()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
-    pub fn end_floating_cursor(&self) {
+    /// `UIKit.UITextField.editingRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "editingRect(forBounds:)"))]
+    pub fn editing_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.caretTransform(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
-    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
-        let _ = position;
+    /// `UIKit.UITextField.clearButtonRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearButtonRect(forBounds:)"))]
+    pub fn clear_button_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.editMenu(for:suggestedActions:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
-    )]
-    pub fn edit_menu(
-        &self,
-        text_range: &UiTextRange,
-        suggested_actions: &[&UiMenuElement],
-    ) -> Option<UiMenu> {
-        let _ = (text_range, suggested_actions);
+    /// `UIKit.UITextField.leftViewRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "leftViewRect(forBounds:)"))]
+    pub fn left_view_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.willPresentEditMenu(animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "willPresentEditMenu(animator:)")
-    )]
-    pub fn will_present_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
-        let _ = animator;
+    /// `UIKit.UITextField.rightViewRect(forBounds:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightViewRect(forBounds:)"))]
+    pub fn right_view_rect(&self, bounds: CgRect) -> CgRect {
+        let _ = bounds;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.willDismissEditMenu(animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "willDismissEditMenu(animator:)")
-    )]
-    pub fn will_dismiss_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
-        let _ = animator;
+    /// `UIKit.UITextField.drawPlaceholder(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPlaceholder(in:)"))]
+    pub fn draw_placeholder(&self, rect: CgRect) {
+        let _ = rect;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
-    )]
-    pub fn supports_adaptive_image_glyph(&self) -> bool {
+    /// `UIKit.UITextField.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
+    pub fn input_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 }
 
 impl UiTextField {
-    /// Sets `UIKit.UITextField.supportsAdaptiveImageGlyph`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph", set)
-    )]
-    pub fn set_supports_adaptive_image_glyph(&self, value: bool) {
+    /// Sets `UIKit.UITextField.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView", set))]
+    pub fn set_input_view(&self, value: Option<&UiView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.insert(_:replacementRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
-    pub fn insert(
-        &self,
-        adaptive_image_glyph: &NsAdaptiveImageGlyph,
-        replacement_range: &UiTextRange,
-    ) {
-        let _ = (adaptive_image_glyph, replacement_range);
+    /// `UIKit.UITextField.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
+    pub fn input_accessory_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.isEditable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
-    pub fn is_editable(&self) -> bool {
+    /// Sets `UIKit.UITextField.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView", set))]
+    pub fn set_input_accessory_view(&self, value: Option<&UiView>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.insertAttributedText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
-    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
-        let _ = string;
+    /// `UIKit.UITextField.clearsOnInsertion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion"))]
+    pub fn clears_on_insertion(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.attributedText(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
-    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
-        let _ = range;
+    /// Sets `UIKit.UITextField.clearsOnInsertion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clearsOnInsertion", set))]
+    pub fn set_clears_on_insertion(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.replace(_:withAttributedText:)`.
+    /// `UIKit.UITextField.textDidBeginEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
+        rydshift_tool::apple(static_property = "textDidBeginEditingNotification")
     )]
-    pub fn replace_with_attributed_text(
-        &self,
-        range: &UiTextRange,
-        attributed_text: &NsAttributedString,
-    ) {
-        let _ = (range, attributed_text);
-        match self.absent {}
+    pub fn text_did_begin_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UITextField.willPresentWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
-    pub fn will_present_writing_tools(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.didDismissWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
-    pub fn did_dismiss_writing_tools(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.unobscuredContentRect`.
+    /// `UIKit.UITextField.textDidEndEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "unobscuredContentRect",
-            available = "iOS 26.4, macCatalyst 26.4"
-        )
+        rydshift_tool::apple(static_property = "textDidEndEditingNotification")
     )]
-    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
-        let _ = since;
+    pub fn text_did_end_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.textDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textDidChangeNotification")
+    )]
+    pub fn text_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.didEndEditingReasonUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEndEditingReasonUserInfoKey")
+    )]
+    pub fn did_end_editing_reason_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTextField {
+        let _ = frame;
+        main.never()
+    }
+}
+
+impl UiTextField {
+    /// `UIKit.UITextField.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTextField> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITextField.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiTextField {
+        let _ = (frame, primary_action);
+        main.never()
+    }
+
+    /// `UIKit.UITextField.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextField {
+        main.never()
+    }
+
+    /// `UIKit.UITextField.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
+    )]
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.autocapitalizationType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
-    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
+    /// Sets `UIKit.UITextField.adjustsFontForContentSizeCategory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
+    )]
+    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.hasText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasText"))]
+    pub fn has_text(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.insertText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
+    pub fn insert_text(&self, text: &str) {
+        let _ = text;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.deleteBackward()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward()"))]
+    pub fn delete_backward(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
+    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
+    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
+        let _ = value;
         match self.absent {}
     }
 }

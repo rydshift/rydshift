@@ -3,162 +3,115 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl AnyUiPageViewControllerDelegate {
-    /// An object that conforms to `UIKit.UIPageViewControllerDelegate` by `value`'s impl of `UiPageViewControllerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiPageViewControllerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiPageViewControllerDelegate {
-        let _ = value;
+impl UiPageViewController {
+    /// `UIKit.UIPageViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPageViewController> {
+        let _ = coder;
         main.never()
     }
-}
 
-/// `UIKit.UIPageViewControllerDelegate`, which a type conforms to through an adapter: `AnyUiPageViewControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIPageViewControllerDelegate")
-)]
-pub trait UiPageViewControllerDelegate: Sized + 'static {
-    optional_requirement!("pageViewController(_:didFinishAnimating:previousViewControllers:transitionCompleted:)" fn page_view_controller_did_finish_animating_previous_view_controllers_transition_completed(&self, main: MainThread, page_view_controller: UiPageViewController, finished: bool, previous_view_controllers: Vec<UiViewController>, completed: bool));
-    optional_requirement!("pageViewControllerPreferredInterfaceOrientationForPresentation(_:)" fn page_view_controller_preferred_interface_orientation_for_presentation(&self, main: MainThread, page_view_controller: UiPageViewController) -> UiInterfaceOrientation);
-    optional_requirement!("pageViewController(_:spineLocationFor:)" fn page_view_controller_spine_location_for(&self, main: MainThread, page_view_controller: UiPageViewController, orientation: UiInterfaceOrientation) -> UiPageViewControllerSpineLocation);
-    optional_requirement!("pageViewControllerSupportedInterfaceOrientations(_:)" fn page_view_controller_supported_interface_orientations(&self, main: MainThread, page_view_controller: UiPageViewController) -> UiInterfaceOrientationMask);
-    optional_requirement!("pageViewController(_:willTransitionTo:)" fn page_view_controller_will_transition_to(&self, main: MainThread, page_view_controller: UiPageViewController, pending_view_controllers: Vec<UiViewController>));
-}
+    /// `UIKit.UIPageViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiPageViewControllerDelegate> {
+        match self.absent {}
+    }
 
-/// `UIKit.UIPageViewController.NavigationDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageViewController.NavigationDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageViewControllerNavigationDirection(pub isize);
+    /// Sets `UIKit.UIPageViewController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiPageViewControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl UiPageViewControllerNavigationDirection {
-    /// `UIKit.UIPageViewController.NavigationDirection.forward`.
-    pub const FORWARD: UiPageViewControllerNavigationDirection =
-        UiPageViewControllerNavigationDirection(0);
+    /// `UIKit.UIPageViewController.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
+    pub fn data_source(&self) -> Option<AnyUiPageViewControllerDataSource> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIPageViewController.NavigationDirection.reverse`.
-    pub const REVERSE: UiPageViewControllerNavigationDirection =
-        UiPageViewControllerNavigationDirection(1);
-}
+    /// Sets `UIKit.UIPageViewController.dataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
+    pub fn set_data_source(&self, value: Option<&AnyUiPageViewControllerDataSource>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `UIKit.UIPageViewController.NavigationOrientation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageViewController.NavigationOrientation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageViewControllerNavigationOrientation(pub isize);
+    /// `UIKit.UIPageViewController.transitionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitionStyle"))]
+    pub fn transition_style(&self) -> UiPageViewControllerTransitionStyle {
+        match self.absent {}
+    }
 
-impl UiPageViewControllerNavigationOrientation {
-    /// `UIKit.UIPageViewController.NavigationOrientation.horizontal`.
-    pub const HORIZONTAL: UiPageViewControllerNavigationOrientation =
-        UiPageViewControllerNavigationOrientation(0);
+    /// `UIKit.UIPageViewController.navigationOrientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationOrientation"))]
+    pub fn navigation_orientation(&self) -> UiPageViewControllerNavigationOrientation {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIPageViewController.NavigationOrientation.vertical`.
-    pub const VERTICAL: UiPageViewControllerNavigationOrientation =
-        UiPageViewControllerNavigationOrientation(1);
-}
+    /// `UIKit.UIPageViewController.spineLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spineLocation"))]
+    pub fn spine_location(&self) -> UiPageViewControllerSpineLocation {
+        match self.absent {}
+    }
 
-/// `UIKit.UIPageViewController.OptionsKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIPageViewController.OptionsKey")
-)]
-pub struct UiPageViewControllerOptionsKey {
-    pub(crate) absent: Absent,
-}
+    /// `UIKit.UIPageViewController.isDoubleSided`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDoubleSided"))]
+    pub fn is_double_sided(&self) -> bool {
+        match self.absent {}
+    }
 
-impl Clone for UiPageViewControllerOptionsKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `UIKit.UIPageViewController.isDoubleSided`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDoubleSided", set))]
+    pub fn set_is_double_sided(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiPageViewControllerOptionsKey {
-    /// `UIKit.UIPageViewController.OptionsKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiPageViewControllerOptionsKey {
-        let _ = raw_value;
+impl UiPageViewController {
+    /// `UIKit.UIPageViewController.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
+    pub fn gesture_recognizers(&self) -> Vec<UiGestureRecognizer> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers"))]
+    pub fn view_controllers(&self) -> Option<Vec<UiViewController>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPageViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiPageViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
         main.never()
     }
 
-    /// `UIKit.UIPageViewController.OptionsKey.spineLocation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spineLocation", main_actor)
-    )]
-    pub fn spine_location(main: MainThread) -> UiPageViewControllerOptionsKey {
-        main.never()
-    }
-
-    /// `UIKit.UIPageViewController.OptionsKey.interPageSpacing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "interPageSpacing", main_actor)
-    )]
-    pub fn inter_page_spacing(main: MainThread) -> UiPageViewControllerOptionsKey {
+    /// `UIKit.UIPageViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPageViewController {
         main.never()
     }
 }
 
-/// `UIKit.UIPageViewController.SpineLocation`.
+/// `any UIKit.UIPageViewControllerDataSource`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageViewController.SpineLocation")
+    rydshift_tool::apple(protocol = "UIKit.UIPageViewControllerDataSource", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageViewControllerSpineLocation(pub isize);
-
-impl UiPageViewControllerSpineLocation {
-    /// `UIKit.UIPageViewController.SpineLocation.none`.
-    pub const NONE: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(0);
-
-    /// `UIKit.UIPageViewController.SpineLocation.min`.
-    pub const MIN: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(1);
-
-    /// `UIKit.UIPageViewController.SpineLocation.mid`.
-    pub const MID: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(2);
-
-    /// `UIKit.UIPageViewController.SpineLocation.max`.
-    pub const MAX: UiPageViewControllerSpineLocation = UiPageViewControllerSpineLocation(3);
-}
-
-/// `UIKit.UIPageViewController.TransitionStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIPageViewController.TransitionStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiPageViewControllerTransitionStyle(pub isize);
-
-impl UiPageViewControllerTransitionStyle {
-    /// `UIKit.UIPageViewController.TransitionStyle.pageCurl`.
-    pub const PAGE_CURL: UiPageViewControllerTransitionStyle =
-        UiPageViewControllerTransitionStyle(0);
-
-    /// `UIKit.UIPageViewController.TransitionStyle.scroll`.
-    pub const SCROLL: UiPageViewControllerTransitionStyle = UiPageViewControllerTransitionStyle(1);
-}
-
-/// `UIKit.UIPanGestureRecognizer`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UIPanGestureRecognizer", main_actor)
-)]
-pub struct UiPanGestureRecognizer {
+pub struct AnyUiPageViewControllerDataSource {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiPanGestureRecognizer {
+impl Clone for AnyUiPageViewControllerDataSource {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -166,29 +119,85 @@ impl Clone for UiPanGestureRecognizer {
     }
 }
 
-impl UiPanGestureRecognizer {
-    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIPanGestureRecognizer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiPanGestureRecognizer> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiPageViewControllerDataSource {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiPanGestureRecognizer) -> bool {
+    pub fn identical(&self, other: &AnyUiPageViewControllerDataSource) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiPageViewControllerDataSource {
+    /// An object that conforms to `UIKit.UIPageViewControllerDataSource` by `value`'s impl of `UiPageViewControllerDataSource`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiPageViewControllerDataSource>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiPageViewControllerDataSource {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIPageViewControllerDataSource`, which a type conforms to through an adapter: `AnyUiPageViewControllerDataSource::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIPageViewControllerDataSource")
+)]
+pub trait UiPageViewControllerDataSource: Sized + 'static {
+    /// `UIKit.UIPageViewControllerDataSource.pageViewController(_:viewControllerAfter:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pageViewController(_:viewControllerAfter:)")
+    )]
+    fn page_view_controller_view_controller_after(
+        &self,
+        main: MainThread,
+        page_view_controller: UiPageViewController,
+        view_controller: UiViewController,
+    ) -> Option<UiViewController>;
+
+    /// `UIKit.UIPageViewControllerDataSource.pageViewController(_:viewControllerBefore:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(requirement = "pageViewController(_:viewControllerBefore:)")
+    )]
+    fn page_view_controller_view_controller_before(
+        &self,
+        main: MainThread,
+        page_view_controller: UiPageViewController,
+        view_controller: UiViewController,
+    ) -> Option<UiViewController>;
+
+    optional_requirement!("presentationCount(for:)" fn presentation_count(&self, main: MainThread, page_view_controller: UiPageViewController) -> isize);
+    optional_requirement!("presentationIndex(for:)" fn presentation_index(&self, main: MainThread, page_view_controller: UiPageViewController) -> isize);
+}
+
+/// `any UIKit.UIPageViewControllerDelegate`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIPageViewControllerDelegate", main_actor)
+)]
+pub struct AnyUiPageViewControllerDelegate {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiPageViewControllerDelegate {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiPageViewControllerDelegate {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiPageViewControllerDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }

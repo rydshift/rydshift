@@ -38,6 +38,12 @@ impl UiApplicationShortcutItem {
     pub fn icon(&self) -> Option<UiApplicationShortcutIcon> {
         match self.absent {}
     }
+
+    /// `UIKit.UIApplicationShortcutItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiApplicationShortcutItem {
+        platform.never()
+    }
 }
 
 /// `UIKit.UIApplication.State`.

@@ -3,30 +3,8 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerTextAlignment {
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(nsTextAlignment:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(nsTextAlignment:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_ns_text_alignment(
-        main: MainThread,
-        ns_text_alignment: NsTextAlignment,
-    ) -> UiTextFormattingViewControllerTextAlignment {
-        let _ = ns_text_alignment;
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.nsTextAlignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "nsTextAlignment", main_actor, available = "iOS 18.0")
-    )]
-    pub fn ns_text_alignment(&self, main: MainThread) -> NsTextAlignment {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextAlignment.init(rawValue:)`.
+impl UiTextFormattingViewControllerComponentKey {
+    /// `UIKit.UITextFormattingViewController.ComponentKey.init(rawValue:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
@@ -34,167 +12,202 @@ impl UiTextFormattingViewControllerTextAlignment {
     pub fn with_raw_value(
         main: MainThread,
         raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextAlignment {
+    ) -> UiTextFormattingViewControllerComponentKey {
         let _ = raw_value;
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.left`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.formattingStyles`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "left", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(
+            static_property = "formattingStyles",
+            main_actor,
+            available = "iOS 18.0"
+        )
     )]
-    pub fn left(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+    pub fn formatting_styles(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.center`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.fontAttributes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "center", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(
+            static_property = "fontAttributes",
+            main_actor,
+            available = "iOS 18.0"
+        )
     )]
-    pub fn center(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+    pub fn font_attributes(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.right`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.fontPicker`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "right", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(static_property = "fontPicker", main_actor, available = "iOS 18.0")
     )]
-    pub fn right(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+    pub fn font_picker(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.justified`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.fontSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "justified", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(static_property = "fontSize", main_actor, available = "iOS 18.0")
     )]
-    pub fn justified(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+    pub fn font_size(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.TextAlignment.natural`.
+    /// `UIKit.UITextFormattingViewController.ComponentKey.fontPointSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "natural", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(
+            static_property = "fontPointSize",
+            main_actor,
+            available = "iOS 18.0"
+        )
     )]
-    pub fn natural(main: MainThread) -> UiTextFormattingViewControllerTextAlignment {
+    pub fn font_point_size(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.textAlignment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "textAlignment",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn text_alignment(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.textAlignmentAndJustification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "textAlignmentAndJustification",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn text_alignment_and_justification(
+        main: MainThread,
+    ) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.textIndentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "textIndentation",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn text_indentation(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.lineHeight`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "lineHeight", main_actor, available = "iOS 18.0")
+    )]
+    pub fn line_height(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
         main.never()
     }
 }
 
-/// `UIKit.UITextFormattingViewController.TextList`.
+impl UiTextFormattingViewControllerComponentKey {
+    /// `UIKit.UITextFormattingViewController.ComponentKey.listStyles`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "listStyles", main_actor, available = "iOS 18.0")
+    )]
+    pub fn list_styles(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.textColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textColor", main_actor, available = "iOS 18.0")
+    )]
+    pub fn text_color(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.highlight`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "highlight", main_actor, available = "iOS 18.0")
+    )]
+    pub fn highlight(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentKey.highlightPicker`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "highlightPicker",
+            main_actor,
+            available = "iOS 18.0"
+        )
+    )]
+    pub fn highlight_picker(main: MainThread) -> UiTextFormattingViewControllerComponentKey {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextFormattingViewController.Configuration`.
 #[cfg_attr(
     rydshift,
     rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.TextList",
+        class = "UIKit.UITextFormattingViewController.Configuration",
+        main_actor,
         available = "iOS 18.0"
     )
 )]
-pub struct UiTextFormattingViewControllerTextList {
+pub struct UiTextFormattingViewControllerConfiguration {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTextFormattingViewControllerTextList {
+impl Clone for UiTextFormattingViewControllerConfiguration {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTextFormattingViewControllerTextList {
-    /// `UIKit.UITextFormattingViewController.TextList.init(rawValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
-    )]
-    pub fn with_raw_value(
-        main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerTextList {
-        let _ = raw_value;
-        main.never()
+impl UiTextFormattingViewControllerConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.disc`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disc", main_actor, available = "iOS 18.0")
-    )]
-    pub fn disc(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// The value, where `object` is a `UIKit.UITextFormattingViewController.Configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingViewControllerConfiguration> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITextFormattingViewController.TextList.hyphen`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hyphen", main_actor, available = "iOS 18.0")
-    )]
-    pub fn hyphen(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextFormattingViewControllerConfiguration) -> bool {
+        let _ = other;
+        match self.absent {}
     }
-
-    /// `UIKit.UITextFormattingViewController.TextList.decimal`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimal", main_actor, available = "iOS 18.0")
-    )]
-    pub fn decimal(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.TextList.other`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "other", main_actor, available = "iOS 18.0")
-    )]
-    pub fn other(main: MainThread) -> UiTextFormattingViewControllerTextList {
-        main.never()
-    }
-}
-
-/// `UIKit.UITextGranularity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextGranularity"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextGranularity(pub isize);
-
-impl UiTextGranularity {
-    /// `UIKit.UITextGranularity.character`.
-    pub const CHARACTER: UiTextGranularity = UiTextGranularity(0);
-
-    /// `UIKit.UITextGranularity.word`.
-    pub const WORD: UiTextGranularity = UiTextGranularity(1);
-
-    /// `UIKit.UITextGranularity.sentence`.
-    pub const SENTENCE: UiTextGranularity = UiTextGranularity(2);
-
-    /// `UIKit.UITextGranularity.paragraph`.
-    pub const PARAGRAPH: UiTextGranularity = UiTextGranularity(3);
-
-    /// `UIKit.UITextGranularity.line`.
-    pub const LINE: UiTextGranularity = UiTextGranularity(4);
-
-    /// `UIKit.UITextGranularity.document`.
-    pub const DOCUMENT: UiTextGranularity = UiTextGranularity(5);
-}
-
-/// `UIKit.UITextInlinePredictionType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITextInlinePredictionType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextInlinePredictionType(pub isize);
-
-impl UiTextInlinePredictionType {
-    /// `UIKit.UITextInlinePredictionType.default`.
-    pub const DEFAULT: UiTextInlinePredictionType = UiTextInlinePredictionType(0);
-
-    /// `UIKit.UITextInlinePredictionType.no`.
-    pub const NO: UiTextInlinePredictionType = UiTextInlinePredictionType(1);
-
-    /// `UIKit.UITextInlinePredictionType.yes`.
-    pub const YES: UiTextInlinePredictionType = UiTextInlinePredictionType(2);
 }

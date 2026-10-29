@@ -3,202 +3,216 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsNumber {
-    /// `Foundation.NSNumber.decimalValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decimalValue"))]
-    pub fn decimal_value(&self) -> Decimal {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.init(range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
-    pub fn with_range(platform: Platform, range: NsRange) -> NsNumber {
-        let _ = range;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(nonretainedObject:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nonretainedObject:)"))]
-    pub fn with_nonretained_object(platform: Platform, an_object: Option<&NsObject>) -> NsNumber {
-        let _ = an_object;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(point:)`.
+impl NsNotificationName {
+    /// `Foundation.NSNotification.Name.NSUndoManagerDidRedoChange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(point:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "NSUndoManagerDidRedoChange")
     )]
-    pub fn with_point(platform: Platform, point: CgPoint) -> NsNumber {
-        let _ = point;
+    pub fn ns_undo_manager_did_redo_change(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init(size:)`.
+    /// `Foundation.NSNotification.Name.NSUndoManagerDidOpenUndoGroup`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(size:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "NSUndoManagerDidOpenUndoGroup")
     )]
-    pub fn with_size(platform: Platform, size: CgSize) -> NsNumber {
-        let _ = size;
+    pub fn ns_undo_manager_did_open_undo_group(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init(rect:)`.
+    /// `Foundation.NSNotification.Name.NSUndoManagerWillCloseUndoGroup`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(rect:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "NSUndoManagerWillCloseUndoGroup")
     )]
-    pub fn with_rect(platform: Platform, rect: CgRect) -> NsNumber {
-        let _ = rect;
+    pub fn ns_undo_manager_will_close_undo_group(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init(edgeInsets:)`.
+    /// `Foundation.NSNotification.Name.NSUndoManagerDidCloseUndoGroup`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerDidCloseUndoGroup")
+    )]
+    pub fn ns_undo_manager_did_close_undo_group(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSSystemClockDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSSystemClockDidChange")
+    )]
+    pub fn ns_system_clock_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSBundleResourceRequestLowDiskSpace`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(edgeInsets:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            static_property = "NSBundleResourceRequestLowDiskSpace",
+            available = "iOS 18.0, macCatalyst 18.0"
         )
     )]
-    pub fn with_edge_insets(platform: Platform, insets: NsEdgeInsets) -> NsNumber {
-        let _ = insets;
+    pub fn ns_bundle_resource_request_low_disk_space(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsNumber {
+    /// `Foundation.NSNotification.Name.NSExtensionHostWillEnterForeground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSExtensionHostWillEnterForeground",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn ns_extension_host_will_enter_foreground(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSExtensionHostDidEnterBackground`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSExtensionHostDidEnterBackground",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn ns_extension_host_did_enter_background(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSExtensionHostWillResignActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSExtensionHostWillResignActive",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn ns_extension_host_will_resign_active(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSExtensionHostDidBecomeActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSExtensionHostDidBecomeActive",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn ns_extension_host_did_become_active(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 }
 
-/// `ObjectiveC.NSObject`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "ObjectiveC.NSObject"))]
-pub struct NsObject {
+/// `Foundation.NSNull`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNull"))]
+pub struct NsNull {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsObject {
+impl Clone for NsNull {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsObject {
+impl NsNull {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSNull`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsNull> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsObject) -> bool {
+    pub fn identical(&self, other: &NsNull) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsObject {
-    /// `ObjectiveC.NSObject.classFallbacksForKeyedArchiver()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "classFallbacksForKeyedArchiver()")
-    )]
-    pub fn class_fallbacks_for_keyed_archiver(platform: Platform) -> Vec<String> {
+impl NsNull {
+    /// `Foundation.NSNull.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNull> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `ObjectiveC.NSObject.cancelPreviousPerformRequests(withTarget:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "cancelPreviousPerformRequests(withTarget:)")
-    )]
-    pub fn cancel_previous_perform_requests(platform: Platform, a_target: &NsObject) {
-        let _ = a_target;
+    /// `Foundation.NSNull.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsNull {
         platform.never()
     }
 
-    /// `ObjectiveC.NSObject.insertValue(_:at:inPropertyWithKey:)`.
+    /// `Foundation.NSNull.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNull.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "insertValue(_:at:inPropertyWithKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn insert_value_at_in_property_with_key(&self, value: &NsObject, index: isize, key: &str) {
-        let _ = (value, index, key);
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSNumber`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSNumber"))]
+pub struct NsNumber {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsNumber {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsNumber {
+    /// The value as a `Foundation.NSValue`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_value(&self) -> NsValue {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.removeValue(at:fromPropertyWithKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "removeValue(at:fromPropertyWithKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn remove_value(&self, index: isize, key: &str) {
-        let _ = (index, key);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.replaceValue(at:inPropertyWithKey:withValue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "replaceValue(at:inPropertyWithKey:withValue:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn replace_value(&self, index: isize, key: &str, value: &NsObject) {
-        let _ = (index, key, value);
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.NSNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsNumber> {
+        let _ = object;
+        None
     }
 
-    /// `ObjectiveC.NSObject.insertValue(_:inPropertyWithKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "insertValue(_:inPropertyWithKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn insert_value_in_property_with_key(&self, value: &NsObject, key: &str) {
-        let _ = (value, key);
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.removeObserver(_:forKeyPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeObserver(_:forKeyPath:)")
-    )]
-    pub fn remove_observer(&self, observer: &NsObject, key_path: &str) {
-        let _ = (observer, key_path);
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.willChangeValue(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willChangeValue(forKey:)"))]
-    pub fn will_change_value(&self, key: &str) {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.didChangeValue(forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didChangeValue(forKey:)"))]
-    pub fn did_change_value(&self, key: &str) {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.willChange(_:valuesAt:forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "willChange(_:valuesAt:forKey:)")
-    )]
-    pub fn will_change(&self, change_kind: NsKeyValueChange, indexes: &IndexSet, key: &str) {
-        let _ = (change_kind, indexes, key);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsNumber) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -4,25 +4,88 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTableViewController {
-    /// `UIKit.UITableViewController.indexPathForPreferredFocusedView(in:)`.
+    /// `UIKit.UITableViewController.tableView(_:didHighlightRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "indexPathForPreferredFocusedView(in:)")
+        rydshift_tool::apple(method = "tableView(_:didHighlightRowAt:)")
     )]
-    pub fn index_path_for_preferred_focused_view(
+    pub fn table_view_did_highlight_row_at(
         &self,
         table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:didUnhighlightRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didUnhighlightRowAt:)")
+    )]
+    pub fn table_view_did_unhighlight_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:willSelectRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:willSelectRowAt:)")
+    )]
+    pub fn table_view_will_select_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
     ) -> Option<IndexPath> {
-        let _ = table_view;
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:selectionFollowsFocusForRowAt:)`.
+    /// `UIKit.UITableViewController.tableView(_:willDeselectRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:selectionFollowsFocusForRowAt:)")
+        rydshift_tool::apple(method = "tableView(_:willDeselectRowAt:)")
     )]
-    pub fn table_view_selection_follows_focus_for_row_at(
+    pub fn table_view_will_deselect_row_at(
+        &self,
+        table_view: &UiTableView,
+        index_path: &IndexPath,
+    ) -> Option<IndexPath> {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:didSelectRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didSelectRowAt:)")
+    )]
+    pub fn table_view_did_select_row_at(&self, table_view: &UiTableView, index_path: &IndexPath) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:didDeselectRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:didDeselectRowAt:)")
+    )]
+    pub fn table_view_did_deselect_row_at(&self, table_view: &UiTableView, index_path: &IndexPath) {
+        let _ = (table_view, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableViewController.tableView(_:canPerformPrimaryActionForRowAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "tableView(_:canPerformPrimaryActionForRowAt:)")
+    )]
+    pub fn table_view_can_perform_primary_action_for_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
@@ -31,41 +94,12 @@ impl UiTableViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:shouldSpringLoadRowAt:with:)`.
+    /// `UIKit.UITableViewController.tableView(_:performPrimaryActionForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableView(_:shouldSpringLoadRowAt:with:)")
+        rydshift_tool::apple(method = "tableView(_:performPrimaryActionForRowAt:)")
     )]
-    pub fn table_view_should_spring_load_row_at_with(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-        context: &AnyUiSpringLoadedInteractionContext,
-    ) -> bool {
-        let _ = (table_view, index_path, context);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:shouldBeginMultipleSelectionInteractionAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:shouldBeginMultipleSelectionInteractionAt:)")
-    )]
-    pub fn table_view_should_begin_multiple_selection_interaction_at(
-        &self,
-        table_view: &UiTableView,
-        index_path: &IndexPath,
-    ) -> bool {
-        let _ = (table_view, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:didBeginMultipleSelectionInteractionAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:didBeginMultipleSelectionInteractionAt:)")
-    )]
-    pub fn table_view_did_begin_multiple_selection_interaction_at(
+    pub fn table_view_perform_primary_action_for_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
@@ -74,147 +108,31 @@ impl UiTableViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableViewDidEndMultipleSelectionInteraction(_:)`.
+    /// `UIKit.UITableViewController.tableView(_:editingStyleForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "tableViewDidEndMultipleSelectionInteraction(_:)")
+        rydshift_tool::apple(method = "tableView(_:editingStyleForRowAt:)")
     )]
-    pub fn table_view_did_end_multiple_selection_interaction(&self, table_view: &UiTableView) {
-        let _ = table_view;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:contextMenuConfigurationForRowAt:point:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:contextMenuConfigurationForRowAt:point:)")
-    )]
-    pub fn table_view_context_menu_configuration_for_row_at_point(
+    pub fn table_view_editing_style_for_row_at(
         &self,
         table_view: &UiTableView,
         index_path: &IndexPath,
-        point: CgPoint,
-    ) -> Option<UiContextMenuConfiguration> {
-        let _ = (table_view, index_path, point);
+    ) -> UiTableViewCellEditingStyle {
+        let _ = (table_view, index_path);
         match self.absent {}
     }
 
-    /// `UIKit.UITableViewController.tableView(_:previewForHighlightingContextMenuWithConfiguration:)`.
+    /// `UIKit.UITableViewController.tableView(_:titleForDeleteConfirmationButtonForRowAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "tableView(_:previewForHighlightingContextMenuWithConfiguration:)"
-        )
+        rydshift_tool::apple(method = "tableView(_:titleForDeleteConfirmationButtonForRowAt:)")
     )]
-    pub fn table_view_preview_for_highlighting_context_menu_with_configuration(
+    pub fn table_view_title_for_delete_confirmation_button_for_row_at(
         &self,
         table_view: &UiTableView,
-        configuration: &UiContextMenuConfiguration,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (table_view, configuration);
+        index_path: &IndexPath,
+    ) -> Option<String> {
+        let _ = (table_view, index_path);
         match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:previewForDismissingContextMenuWithConfiguration:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "tableView(_:previewForDismissingContextMenuWithConfiguration:)"
-        )
-    )]
-    pub fn table_view_preview_for_dismissing_context_menu_with_configuration(
-        &self,
-        table_view: &UiTableView,
-        configuration: &UiContextMenuConfiguration,
-    ) -> Option<UiTargetedPreview> {
-        let _ = (table_view, configuration);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:willPerformPreviewActionForMenuWith:animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "tableView(_:willPerformPreviewActionForMenuWith:animator:)"
-        )
-    )]
-    pub fn table_view_will_perform_preview_action_for_menu_with_animator(
-        &self,
-        table_view: &UiTableView,
-        configuration: &UiContextMenuConfiguration,
-        animator: &AnyUiContextMenuInteractionCommitAnimating,
-    ) {
-        let _ = (table_view, configuration, animator);
-        match self.absent {}
-    }
-}
-
-impl UiTableViewController {
-    /// `UIKit.UITableViewController.tableView(_:willDisplayContextMenu:animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:willDisplayContextMenu:animator:)")
-    )]
-    pub fn table_view_will_display_context_menu_animator(
-        &self,
-        table_view: &UiTableView,
-        configuration: &UiContextMenuConfiguration,
-        animator: Option<&AnyUiContextMenuInteractionAnimating>,
-    ) {
-        let _ = (table_view, configuration, animator);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableViewController.tableView(_:willEndContextMenuInteraction:animator:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "tableView(_:willEndContextMenuInteraction:animator:)")
-    )]
-    pub fn table_view_will_end_context_menu_interaction_animator(
-        &self,
-        table_view: &UiTableView,
-        configuration: &UiContextMenuConfiguration,
-        animator: Option<&AnyUiContextMenuInteractionAnimating>,
-    ) {
-        let _ = (table_view, configuration, animator);
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UITableViewDataSource`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITableViewDataSource", main_actor)
-)]
-pub struct AnyUiTableViewDataSource {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTableViewDataSource {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTableViewDataSource {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTableViewDataSource) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiTableViewDataSource {
-    /// An object that conforms to `UIKit.UITableViewDataSource` by `value`'s impl of `UiTableViewDataSource`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiTableViewDataSource>(main: MainThread, value: T) -> AnyUiTableViewDataSource {
-        let _ = value;
-        main.never()
     }
 }

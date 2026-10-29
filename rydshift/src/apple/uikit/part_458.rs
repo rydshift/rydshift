@@ -4,243 +4,220 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiView {
-    /// `UIKit.UIView.frame(forAlignmentRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(forAlignmentRect:)"))]
-    pub fn frame_for_alignment_rect(&self, alignment_rect: CgRect) -> CgRect {
-        let _ = alignment_rect;
+    /// `UIKit.UIView.isMultipleTouchEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMultipleTouchEnabled"))]
+    pub fn is_multiple_touch_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.alignmentRectInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
-    pub fn alignment_rect_insets(&self) -> UiEdgeInsets {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.forFirstBaselineLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "forFirstBaselineLayout"))]
-    pub fn for_first_baseline_layout(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.forLastBaselineLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "forLastBaselineLayout"))]
-    pub fn for_last_baseline_layout(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.intrinsicContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intrinsicContentSize"))]
-    pub fn intrinsic_content_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.invalidateIntrinsicContentSize()`.
+    /// Sets `UIKit.UIView.isMultipleTouchEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "invalidateIntrinsicContentSize()")
+        rydshift_tool::apple(property = "isMultipleTouchEnabled", set)
     )]
-    pub fn invalidate_intrinsic_content_size(&self) {
+    pub fn set_is_multiple_touch_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.contentHuggingPriority(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "contentHuggingPriority(for:)")
-    )]
-    pub fn content_hugging_priority(&self, axis: NsLayoutConstraintAxis) -> UiLayoutPriority {
-        let _ = axis;
+    /// `UIKit.UIView.isExclusiveTouch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExclusiveTouch"))]
+    pub fn is_exclusive_touch(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.setContentHuggingPriority(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setContentHuggingPriority(_:for:)")
-    )]
-    pub fn set_content_hugging_priority(
-        &self,
-        priority: &UiLayoutPriority,
-        axis: NsLayoutConstraintAxis,
-    ) {
-        let _ = (priority, axis);
+    /// Sets `UIKit.UIView.isExclusiveTouch`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExclusiveTouch", set))]
+    pub fn set_is_exclusive_touch(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.contentCompressionResistancePriority(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "contentCompressionResistancePriority(for:)")
-    )]
-    pub fn content_compression_resistance_priority(
-        &self,
-        axis: NsLayoutConstraintAxis,
-    ) -> UiLayoutPriority {
-        let _ = axis;
+    /// `UIKit.UIView.hitTest(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hitTest(_:with:)"))]
+    pub fn hit_test(&self, point: CgPoint, event: Option<&UiEvent>) -> Option<UiView> {
+        let _ = (point, event);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.setContentCompressionResistancePriority(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setContentCompressionResistancePriority(_:for:)")
-    )]
-    pub fn set_content_compression_resistance_priority(
-        &self,
-        priority: &UiLayoutPriority,
-        axis: NsLayoutConstraintAxis,
-    ) {
-        let _ = (priority, axis);
+    /// `UIKit.UIView.point(inside:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "point(inside:with:)"))]
+    pub fn point(&self, point: CgPoint, event: Option<&UiEvent>) -> bool {
+        let _ = (point, event);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_point(&self, point: CgPoint, view: Option<&UiView>) -> CgPoint {
+        let _ = (point, view);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_point(&self, point: CgPoint, view: Option<&UiView>) -> CgPoint {
+        let _ = (point, view);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_rect(&self, rect: CgRect, view: Option<&UiView>) -> CgRect {
+        let _ = (rect, view);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_rect(&self, rect: CgRect, view: Option<&UiView>) -> CgRect {
+        let _ = (rect, view);
         match self.absent {}
     }
 }
 
 impl UiView {
-    /// `UIKit.UIView.systemLayoutSizeFitting(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "systemLayoutSizeFitting(_:)"))]
-    pub fn system_layout_size_fitting(&self, target_size: CgSize) -> CgSize {
-        let _ = target_size;
+    /// `UIKit.UIView.autoresizesSubviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizesSubviews"))]
+    pub fn autoresizes_subviews(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.systemLayoutSizeFitting(_:withHorizontalFittingPriority:verticalFittingPriority:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "systemLayoutSizeFitting(_:withHorizontalFittingPriority:verticalFittingPriority:)"
-        )
-    )]
-    pub fn system_layout_size_fitting_with_horizontal_fitting_priority_vertical_fitting_priority(
-        &self,
-        target_size: CgSize,
-        horizontal_fitting_priority: &UiLayoutPriority,
-        vertical_fitting_priority: &UiLayoutPriority,
-    ) -> CgSize {
-        let _ = (
-            target_size,
-            horizontal_fitting_priority,
-            vertical_fitting_priority,
-        );
+    /// Sets `UIKit.UIView.autoresizesSubviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizesSubviews", set))]
+    pub fn set_autoresizes_subviews(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.layoutGuides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutGuides"))]
-    pub fn layout_guides(&self) -> Vec<UiLayoutGuide> {
+    /// `UIKit.UIView.autoresizingMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizingMask"))]
+    pub fn autoresizing_mask(&self) -> UiViewAutoresizingMask {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.addLayoutGuide(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLayoutGuide(_:)"))]
-    pub fn add_layout_guide(&self, layout_guide: &UiLayoutGuide) {
-        let _ = layout_guide;
+    /// Sets `UIKit.UIView.autoresizingMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizingMask", set))]
+    pub fn set_autoresizing_mask(&self, value: UiViewAutoresizingMask) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.removeLayoutGuide(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeLayoutGuide(_:)"))]
-    pub fn remove_layout_guide(&self, layout_guide: &UiLayoutGuide) {
-        let _ = layout_guide;
+    /// `UIKit.UIView.sizeThatFits(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeThatFits(_:)"))]
+    pub fn size_that_fits(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.leadingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
-    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `UIKit.UIView.sizeToFit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToFit()"))]
+    pub fn size_to_fit(&self) {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.trailingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
-    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `UIKit.UIView.superview`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "superview"))]
+    pub fn superview(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.leftAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
-    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `UIKit.UIView.subviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subviews"))]
+    pub fn subviews(&self) -> Vec<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.rightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
-    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `UIKit.UIView.window`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
+    pub fn window(&self) -> Option<UiWindow> {
         match self.absent {}
     }
 
-    /// `UIKit.UIView.topAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
-    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// `UIKit.UIView.removeFromSuperview()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromSuperview()"))]
+    pub fn remove_from_superview(&self) {
         match self.absent {}
     }
 }
 
 impl UiView {
-    /// `UIKit.UIView.bottomAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
-    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// `UIKit.UIView.insertSubview(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertSubview(_:at:)"))]
+    pub fn insert_subview_at(&self, view: &UiView, index: isize) {
+        let _ = (view, index);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.widthAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
-    pub fn width_anchor(&self) -> NsLayoutDimension {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.heightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
-    pub fn height_anchor(&self) -> NsLayoutDimension {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.centerXAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
-    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.centerYAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
-    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.firstBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstBaselineAnchor"))]
-    pub fn first_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.lastBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastBaselineAnchor"))]
-    pub fn last_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIView.constraintsAffectingLayout(for:)`.
+    /// `UIKit.UIView.exchangeSubview(at:withSubviewAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
+        rydshift_tool::apple(method = "exchangeSubview(at:withSubviewAt:)")
     )]
-    pub fn constraints_affecting_layout(
-        &self,
-        axis: NsLayoutConstraintAxis,
-    ) -> Vec<NsLayoutConstraint> {
-        let _ = axis;
+    pub fn exchange_subview(&self, index_1: isize, index_2: isize) {
+        let _ = (index_1, index_2);
         match self.absent {}
     }
 
-    /// `UIKit.UIView.hasAmbiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
-    pub fn has_ambiguous_layout(&self) -> bool {
+    /// `UIKit.UIView.addSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSubview(_:)"))]
+    pub fn add_subview(&self, view: &UiView) {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `UIKit.UIView.exerciseAmbiguityInLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "exerciseAmbiguityInLayout()"))]
-    pub fn exercise_ambiguity_in_layout(&self) {
+    /// `UIKit.UIView.insertSubview(_:belowSubview:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertSubview(_:belowSubview:)")
+    )]
+    pub fn insert_subview_below_subview(&self, view: &UiView, sibling_subview: &UiView) {
+        let _ = (view, sibling_subview);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.insertSubview(_:aboveSubview:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertSubview(_:aboveSubview:)")
+    )]
+    pub fn insert_subview_above_subview(&self, view: &UiView, sibling_subview: &UiView) {
+        let _ = (view, sibling_subview);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.bringSubviewToFront(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "bringSubviewToFront(_:)"))]
+    pub fn bring_subview_to_front(&self, view: &UiView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.sendSubviewToBack(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendSubviewToBack(_:)"))]
+    pub fn send_subview_to_back(&self, view: &UiView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.didAddSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didAddSubview(_:)"))]
+    pub fn did_add_subview(&self, subview: &UiView) {
+        let _ = subview;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.willRemoveSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willRemoveSubview(_:)"))]
+    pub fn will_remove_subview(&self, subview: &UiView) {
+        let _ = subview;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIView.willMove(toSuperview:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toSuperview:)"))]
+    pub fn will_move_to_superview(&self, new_superview: Option<&UiView>) {
+        let _ = new_superview;
         match self.absent {}
     }
 }

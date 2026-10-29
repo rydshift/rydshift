@@ -4,222 +4,228 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
+    /// `AppKit.NSView.showDefinition(for:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showDefinition(for:at:)"))]
+    pub fn show_definition(
+        &self,
+        attr_string: Option<&NsAttributedString>,
+        text_baseline_origin: CgPoint,
+    ) {
+        let _ = (attr_string, text_baseline_origin);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
+    /// `AppKit.NSView.isDrawingFindIndicator`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDrawingFindIndicator"))]
+    pub fn is_drawing_find_indicator(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers"))]
+    pub fn gesture_recognizers(&self) -> Vec<NsGestureRecognizer> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.gestureRecognizers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gestureRecognizers", set))]
+    pub fn set_gesture_recognizers(&self, value: &[&NsGestureRecognizer]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.removeAllToolTips()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllToolTips()"))]
-    pub fn remove_all_tool_tips(&self) {
+    /// `AppKit.NSView.addGestureRecognizer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addGestureRecognizer(_:)"))]
+    pub fn add_gesture_recognizer(&self, gesture_recognizer: &NsGestureRecognizer) {
+        let _ = gesture_recognizer;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.viewWillStartLiveResize()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillStartLiveResize()"))]
-    pub fn view_will_start_live_resize(&self) {
+    /// `AppKit.NSView.removeGestureRecognizer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeGestureRecognizer(_:)"))]
+    pub fn remove_gesture_recognizer(&self, gesture_recognizer: &NsGestureRecognizer) {
+        let _ = gesture_recognizer;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.viewDidEndLiveResize()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidEndLiveResize()"))]
-    pub fn view_did_end_live_resize(&self) {
+    /// `AppKit.NSView.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
+    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.inLiveResize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inLiveResize"))]
-    pub fn in_live_resize(&self) -> bool {
+    /// Sets `AppKit.NSView.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
+    pub fn set_allowed_touch_types(&self, value: NsTouchTouchTypeMask) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize")
-    )]
-    pub fn preserves_content_during_live_resize(&self) -> bool {
+    /// `AppKit.NSView.safeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
+    pub fn safe_area_insets(&self) -> NsEdgeInsets {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rectPreservedDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "rectPreservedDuringLiveResize")
-    )]
-    pub fn rect_preserved_during_live_resize(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.inputContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputContext"))]
-    pub fn input_context(&self) -> Option<NsTextInputContext> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rectForSmartMagnification(at:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "rectForSmartMagnification(at:in:)")
-    )]
-    pub fn rect_for_smart_magnification(&self, location: CgPoint, visible_rect: CgRect) -> CgRect {
-        let _ = (location, visible_rect);
+    /// `AppKit.NSView.additionalSafeAreaInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalSafeAreaInsets"))]
+    pub fn additional_safe_area_insets(&self) -> NsEdgeInsets {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.userInterfaceLayoutDirection`.
+    /// Sets `AppKit.NSView.additionalSafeAreaInsets`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection")
+        rydshift_tool::apple(property = "additionalSafeAreaInsets", set)
     )]
-    pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.userInterfaceLayoutDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "userInterfaceLayoutDirection", set)
-    )]
-    pub fn set_user_interface_layout_direction(&self, value: NsUserInterfaceLayoutDirection) {
+    pub fn set_additional_safe_area_insets(&self, value: NsEdgeInsets) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.prepareForReuse()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareForReuse()"))]
-    pub fn prepare_for_reuse(&self) {
+    /// `AppKit.NSView.safeAreaLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaLayoutGuide"))]
+    pub fn safe_area_layout_guide(&self) -> NsLayoutGuide {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isCompatibleWithResponsiveScrolling`.
+    /// `AppKit.NSView.safeAreaRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaRect"))]
+    pub fn safe_area_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.layoutMarginsGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutMarginsGuide"))]
+    pub fn layout_margins_guide(&self) -> NsLayoutGuide {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.prefersCompactControlSizeMetrics`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "isCompatibleWithResponsiveScrolling")
+        rydshift_tool::apple(
+            property = "prefersCompactControlSizeMetrics",
+            available = "macOS 26.0"
+        )
     )]
-    pub fn is_compatible_with_responsive_scrolling(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `AppKit.NSView.prepareContent(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareContent(in:)"))]
-    pub fn prepare_content(&self, rect: CgRect) {
-        let _ = rect;
+    pub fn prefers_compact_control_size_metrics(&self, since: SinceMacos26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.preparedContentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preparedContentRect"))]
-    pub fn prepared_content_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.preparedContentRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preparedContentRect", set))]
-    pub fn set_prepared_content_rect(&self, value: CgRect) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.allowsVibrancy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsVibrancy"))]
-    pub fn allows_vibrancy(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.viewDidChangeEffectiveAppearance()`.
+    /// Sets `AppKit.NSView.prefersCompactControlSizeMetrics`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "viewDidChangeEffectiveAppearance()")
+        rydshift_tool::apple(
+            property = "prefersCompactControlSizeMetrics",
+            set,
+            available = "macOS 26.0"
+        )
     )]
-    pub fn view_did_change_effective_appearance(&self) {
+    pub fn set_prefers_compact_control_size_metrics(&self, since: SinceMacos26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.nextKeyView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextKeyView"))]
-    pub fn next_key_view(&self) -> Option<NsView> {
+    /// `AppKit.NSView.addTrackingArea(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTrackingArea(_:)"))]
+    pub fn add_tracking_area(&self, tracking_area: &NsTrackingArea) {
+        let _ = tracking_area;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.removeTrackingArea(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTrackingArea(_:)"))]
+    pub fn remove_tracking_area(&self, tracking_area: &NsTrackingArea) {
+        let _ = tracking_area;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.trackingAreas`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingAreas"))]
+    pub fn tracking_areas(&self) -> Vec<NsTrackingArea> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.updateTrackingAreas()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTrackingAreas()"))]
+    pub fn update_tracking_areas(&self) {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// Sets `AppKit.NSView.nextKeyView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextKeyView", set))]
-    pub fn set_next_key_view(&self, value: Option<&NsView>) {
-        let _ = value;
+    /// `AppKit.NSView.addCursorRect(_:cursor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addCursorRect(_:cursor:)"))]
+    pub fn add_cursor_rect(&self, rect: CgRect, object: &NsCursor) {
+        let _ = (rect, object);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.previousKeyView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "previousKeyView"))]
-    pub fn previous_key_view(&self) -> Option<NsView> {
+    /// `AppKit.NSView.removeCursorRect(_:cursor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCursorRect(_:cursor:)"))]
+    pub fn remove_cursor_rect(&self, rect: CgRect, object: &NsCursor) {
+        let _ = (rect, object);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.nextValidKeyView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextValidKeyView"))]
-    pub fn next_valid_key_view(&self) -> Option<NsView> {
+    /// `AppKit.NSView.discardCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardCursorRects()"))]
+    pub fn discard_cursor_rects(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.previousValidKeyView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "previousValidKeyView"))]
-    pub fn previous_valid_key_view(&self) -> Option<NsView> {
+    /// `AppKit.NSView.resetCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
+    pub fn reset_cursor_rects(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.canBecomeKeyView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeKeyView"))]
-    pub fn can_become_key_view(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setKeyboardFocusRingNeedsDisplay(_:)`.
+    /// `AppKit.NSView.frameDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setKeyboardFocusRingNeedsDisplay(_:)")
+        rydshift_tool::apple(static_property = "frameDidChangeNotification")
     )]
-    pub fn set_keyboard_focus_ring_needs_display(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.focusRingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType"))]
-    pub fn focus_ring_type(&self) -> NsFocusRingType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.focusRingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusRingType", set))]
-    pub fn set_focus_ring_type(&self, value: NsFocusRingType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.defaultFocusRingType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultFocusRingType")
-    )]
-    pub fn default_focus_ring_type(main: MainThread) -> NsFocusRingType {
+    pub fn frame_did_change_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
 
-    /// `AppKit.NSView.drawFocusRingMask()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawFocusRingMask()"))]
-    pub fn draw_focus_ring_mask(&self) {
+    /// `AppKit.NSView.boundsDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "boundsDidChangeNotification")
+    )]
+    pub fn bounds_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSView.didUpdateTrackingAreasNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didUpdateTrackingAreasNotification")
+    )]
+    pub fn did_update_tracking_areas_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSView.leadingAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
+    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.trailingAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
+    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.leftAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
+    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 }

@@ -4,6 +4,69 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsExceptionName {
+    /// `Foundation.NSExceptionName.fileHandleOperationException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileHandleOperationException")
+    )]
+    pub fn file_handle_operation_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.invalidArchiveOperationException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invalidArchiveOperationException")
+    )]
+    pub fn invalid_archive_operation_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.invalidUnarchiveOperationException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "invalidUnarchiveOperationException")
+    )]
+    pub fn invalid_unarchive_operation_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.decimalNumberExactnessException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "decimalNumberExactnessException")
+    )]
+    pub fn decimal_number_exactness_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.decimalNumberOverflowException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "decimalNumberOverflowException")
+    )]
+    pub fn decimal_number_overflow_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.decimalNumberUnderflowException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "decimalNumberUnderflowException")
+    )]
+    pub fn decimal_number_underflow_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.decimalNumberDivideByZeroException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "decimalNumberDivideByZeroException")
+    )]
+    pub fn decimal_number_divide_by_zero_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
     /// `Foundation.NSExceptionName.genericException`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "genericException"))]
     pub fn generic_exception(platform: Platform) -> NsExceptionName {
@@ -24,7 +87,9 @@ impl NsExceptionName {
     pub fn invalid_argument_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
+}
 
+impl NsExceptionName {
     /// `Foundation.NSExceptionName.internalInconsistencyException`.
     #[cfg_attr(
         rydshift,
@@ -84,9 +149,7 @@ impl NsExceptionName {
     pub fn invalid_send_port_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
-}
 
-impl NsExceptionName {
     /// `Foundation.NSExceptionName.invalidReceivePortException`.
     #[cfg_attr(
         rydshift,
@@ -110,7 +173,9 @@ impl NsExceptionName {
     pub fn port_receive_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
+}
 
+impl NsExceptionName {
     /// `Foundation.NSExceptionName.oldStyleException`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oldStyleException"))]
     pub fn old_style_exception(platform: Platform) -> NsExceptionName {
@@ -123,6 +188,24 @@ impl NsExceptionName {
         rydshift_tool::apple(static_property = "inconsistentArchiveException")
     )]
     pub fn inconsistent_archive_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.characterConversionException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "characterConversionException")
+    )]
+    pub fn character_conversion_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.parseErrorException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "parseErrorException")
+    )]
+    pub fn parse_error_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
@@ -144,105 +227,26 @@ impl NsExceptionName {
         platform.never()
     }
 
+    /// `Foundation.NSExceptionName.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsExceptionName {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsExceptionName {
+        let _ = raw_value;
+        platform.never()
+    }
+
     /// `Foundation.NSExceptionName.undefinedKeyException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "undefinedKeyException")
     )]
     pub fn undefined_key_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.fileHandleOperationException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileHandleOperationException")
-    )]
-    pub fn file_handle_operation_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSExistsCommand`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSExistsCommand",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
-)]
-pub struct NsExistsCommand {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsExistsCommand {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsExistsCommand {
-    /// The value as a `Foundation.NSScriptCommand`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_script_command(&self) -> NsScriptCommand {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSExistsCommand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsExistsCommand> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsExistsCommand) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsExistsCommand {
-    /// `Foundation.NSExistsCommand.init(commandDescription:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(commandDescription:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_command_description(
-        platform: Platform,
-        command_def: &NsScriptCommandDescription,
-    ) -> NsExistsCommand {
-        let _ = command_def;
-        platform.never()
-    }
-
-    /// `Foundation.NSExistsCommand.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsExistsCommand> {
-        let _ = in_coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSExistsCommand.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsExistsCommand {
         platform.never()
     }
 }

@@ -3,209 +3,158 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTabGroup {
-    /// `UIKit.UITabGroup.selectedChild`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedChild"))]
-    pub fn selected_child(&self) -> Option<UiTab> {
+impl UiTabBarItemAppearance {
+    /// `UIKit.UITabBarItemAppearance.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabBarItemAppearance {
+        main.never()
+    }
+
+    /// `UIKit.UITabBarItemAppearance.init(style:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:)"))]
+    pub fn with_style(
+        main: MainThread,
+        style: UiTabBarItemAppearanceStyle,
+    ) -> UiTabBarItemAppearance {
+        let _ = style;
+        main.never()
+    }
+
+    /// `UIKit.UITabBarItemAppearance.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiTabBarItemAppearance {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITabBarItemAppearance.copy()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy()"))]
+    pub fn copy(&self) -> UiTabBarItemAppearance {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.selectedChild`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedChild", set))]
-    pub fn set_selected_child(&self, value: Option<&UiTab>) {
-        let _ = value;
+    /// `UIKit.UITabBarItemAppearance.configureWithDefault(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "configureWithDefault(for:)"))]
+    pub fn configure_with_default(&self, style: UiTabBarItemAppearanceStyle) {
+        let _ = style;
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.defaultChildIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultChildIdentifier"))]
-    pub fn default_child_identifier(&self) -> Option<String> {
+    /// `UIKit.UITabBarItemAppearance.normal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "normal"))]
+    pub fn normal(&self) -> UiTabBarItemStateAppearance {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.defaultChildIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultChildIdentifier", set)
-    )]
-    pub fn set_default_child_identifier(&self, value: Option<&str>) {
-        let _ = value;
+    /// `UIKit.UITabBarItemAppearance.selected`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selected"))]
+    pub fn selected(&self) -> UiTabBarItemStateAppearance {
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.children`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
-    pub fn children(&self) -> Vec<UiTab> {
+    /// `UIKit.UITabBarItemAppearance.disabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "disabled"))]
+    pub fn disabled(&self) -> UiTabBarItemStateAppearance {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITabGroup.children`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children", set))]
-    pub fn set_children(&self, value: &[&UiTab]) {
-        let _ = value;
+    /// `UIKit.UITabBarItemAppearance.focused`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focused"))]
+    pub fn focused(&self) -> UiTabBarItemStateAppearance {
         match self.absent {}
     }
 
-    /// `UIKit.UITabGroup.displayOrderIdentifiers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayOrderIdentifiers"))]
-    pub fn display_order_identifiers(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.displayOrderIdentifiers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displayOrderIdentifiers", set)
-    )]
-    pub fn set_display_order_identifiers(&self, value: &[&str]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.allowsReordering`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsReordering"))]
-    pub fn allows_reordering(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.allowsReordering`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsReordering", set))]
-    pub fn set_allows_reordering(&self, value: bool) {
-        let _ = value;
+    /// `UIKit.UITabBarItemAppearance.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl UiTabGroup {
-    /// `UIKit.UITabGroup.displayOrder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayOrder"))]
-    pub fn display_order(&self) -> Vec<UiTab> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.tab(forIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tab(forIdentifier:)"))]
-    pub fn tab(&self, identifier: &str) -> Option<UiTab> {
-        let _ = identifier;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.managingNavigationController`.
+impl UiTabBarItemAppearance {
+    /// `UIKit.UITabBarItemAppearance.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "managingNavigationController")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn managing_navigation_controller(&self) -> Option<UiNavigationController> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.managingNavigationController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "managingNavigationController", set)
-    )]
-    pub fn set_managing_navigation_controller(&self, value: Option<&UiNavigationController>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.sidebarActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarActions"))]
-    pub fn sidebar_actions(&self) -> Vec<UiAction> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.sidebarActions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarActions", set))]
-    pub fn set_sidebar_actions(&self, value: &[&UiAction]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.sidebarAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarAppearance"))]
-    pub fn sidebar_appearance(&self) -> UiTabGroupSidebarAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.sidebarAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarAppearance", set))]
-    pub fn set_sidebar_appearance(&self, value: UiTabGroupSidebarAppearance) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITabGroup.isSidebarDestination`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "isSidebarDestination",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn is_sidebar_destination(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITabGroup.isSidebarDestination`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "isSidebarDestination",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_is_sidebar_destination(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
-        match self.absent {}
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
     }
 }
 
-/// `UIKit.UITabGroup.SidebarAppearance`.
+/// `UIKit.UITabBarItemAppearance.Style`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITabGroup.SidebarAppearance")
+    rydshift_tool::apple(raw = "UIKit.UITabBarItemAppearance.Style")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTabGroupSidebarAppearance(pub usize);
+pub struct UiTabBarItemAppearanceStyle(pub isize);
 
-impl UiTabGroupSidebarAppearance {
-    /// `UIKit.UITabGroup.SidebarAppearance.automatic`.
-    pub const AUTOMATIC: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(0);
+impl UiTabBarItemAppearanceStyle {
+    /// `UIKit.UITabBarItemAppearance.Style.stacked`.
+    pub const STACKED: UiTabBarItemAppearanceStyle = UiTabBarItemAppearanceStyle(0);
 
-    /// `UIKit.UITabGroup.SidebarAppearance.inline`.
-    pub const INLINE: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(1);
+    /// `UIKit.UITabBarItemAppearance.Style.inline`.
+    pub const INLINE: UiTabBarItemAppearanceStyle = UiTabBarItemAppearanceStyle(1);
 
-    /// `UIKit.UITabGroup.SidebarAppearance.rootSection`.
-    pub const ROOT_SECTION: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(2);
+    /// `UIKit.UITabBarItemAppearance.Style.compactInline`.
+    pub const COMPACT_INLINE: UiTabBarItemAppearanceStyle = UiTabBarItemAppearanceStyle(2);
 }
 
-/// `UIKit.UITab.Placement`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITab.Placement"))]
+/// `UIKit.UITabBar.ItemPositioning`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITabBar.ItemPositioning"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTabPlacement(pub isize);
+pub struct UiTabBarItemPositioning(pub isize);
 
-impl UiTabPlacement {
-    /// `UIKit.UITab.Placement.automatic`.
-    pub const AUTOMATIC: UiTabPlacement = UiTabPlacement(0);
+impl UiTabBarItemPositioning {
+    /// `UIKit.UITabBar.ItemPositioning.automatic`.
+    pub const AUTOMATIC: UiTabBarItemPositioning = UiTabBarItemPositioning(0);
 
-    /// `UIKit.UITab.Placement.default`.
-    pub const DEFAULT: UiTabPlacement = UiTabPlacement(1);
+    /// `UIKit.UITabBar.ItemPositioning.fill`.
+    pub const FILL: UiTabBarItemPositioning = UiTabBarItemPositioning(1);
 
-    /// `UIKit.UITab.Placement.optional`.
-    pub const OPTIONAL: UiTabPlacement = UiTabPlacement(2);
+    /// `UIKit.UITabBar.ItemPositioning.centered`.
+    pub const CENTERED: UiTabBarItemPositioning = UiTabBarItemPositioning(2);
+}
 
-    /// `UIKit.UITab.Placement.movable`.
-    pub const MOVABLE: UiTabPlacement = UiTabPlacement(3);
+/// `UIKit.UITabBarItemStateAppearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITabBarItemStateAppearance", main_actor)
+)]
+pub struct UiTabBarItemStateAppearance {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UITab.Placement.pinned`.
-    pub const PINNED: UiTabPlacement = UiTabPlacement(4);
+impl Clone for UiTabBarItemStateAppearance {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
 
-    /// `UIKit.UITab.Placement.fixed`.
-    pub const FIXED: UiTabPlacement = UiTabPlacement(5);
+impl UiTabBarItemStateAppearance {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
 
-    /// `UIKit.UITab.Placement.sidebarOnly`.
-    pub const SIDEBAR_ONLY: UiTabPlacement = UiTabPlacement(6);
+    /// The value, where `object` is a `UIKit.UITabBarItemStateAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTabBarItemStateAppearance> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTabBarItemStateAppearance) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
 }

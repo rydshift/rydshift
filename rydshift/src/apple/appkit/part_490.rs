@@ -139,6 +139,15 @@ impl NsTouchBarItemIdentifier {
         main.never()
     }
 
+    /// `AppKit.NSTouchBarItem.Identifier.candidateList`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "candidateList", main_actor)
+    )]
+    pub fn candidate_list(main: MainThread) -> NsTouchBarItemIdentifier {
+        main.never()
+    }
+
     /// `AppKit.NSTouchBarItem.Identifier.characterPicker`.
     #[cfg_attr(
         rydshift,
@@ -165,7 +174,9 @@ impl NsTouchBarItemIdentifier {
     pub fn text_style(main: MainThread) -> NsTouchBarItemIdentifier {
         main.never()
     }
+}
 
+impl NsTouchBarItemIdentifier {
     /// `AppKit.NSTouchBarItem.Identifier.textAlignment`.
     #[cfg_attr(
         rydshift,
@@ -174,9 +185,7 @@ impl NsTouchBarItemIdentifier {
     pub fn text_alignment(main: MainThread) -> NsTouchBarItemIdentifier {
         main.never()
     }
-}
 
-impl NsTouchBarItemIdentifier {
     /// `AppKit.NSTouchBarItem.Identifier.textList`.
     #[cfg_attr(
         rydshift,
@@ -192,15 +201,6 @@ impl NsTouchBarItemIdentifier {
         rydshift_tool::apple(static_property = "textFormat", main_actor)
     )]
     pub fn text_format(main: MainThread) -> NsTouchBarItemIdentifier {
-        main.never()
-    }
-
-    /// `AppKit.NSTouchBarItem.Identifier.candidateList`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "candidateList", main_actor)
-    )]
-    pub fn candidate_list(main: MainThread) -> NsTouchBarItemIdentifier {
         main.never()
     }
 }

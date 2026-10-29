@@ -23,6 +23,12 @@ impl UiCommandAlternate {
         main.never()
     }
 
+    /// `UIKit.UICommandAlternate.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCommandAlternate {
+        main.never()
+    }
+
     /// `UIKit.UICommandAlternate.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

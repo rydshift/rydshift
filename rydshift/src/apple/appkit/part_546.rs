@@ -4,108 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.setAccessibilityDisclosureLevel(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityDisclosureLevel(_:)")
-    )]
-    pub fn set_accessibility_disclosure_level(&self, accessibility_disclosure_level: isize) {
-        let _ = accessibility_disclosure_level;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityMarkerUIElements(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerUIElements(_:)")
-    )]
-    pub fn set_accessibility_marker_ui_elements(
-        &self,
-        accessibility_marker_ui_elements: Option<&[&NsObject]>,
-    ) {
-        let _ = accessibility_marker_ui_elements;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityMarkerValues(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerValues(_:)")
-    )]
-    pub fn set_accessibility_marker_values(&self, accessibility_marker_values: Option<&NsObject>) {
-        let _ = accessibility_marker_values;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityMarkerGroupUIElement(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityMarkerGroupUIElement(_:)")
-    )]
-    pub fn set_accessibility_marker_group_ui_element(
-        &self,
-        accessibility_marker_group_ui_element: Option<&NsObject>,
-    ) {
-        let _ = accessibility_marker_group_ui_element;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityUnits()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityUnits()"))]
-    pub fn accessibility_units(&self) -> NsAccessibilityUnits {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityUnits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityUnits(_:)"))]
-    pub fn set_accessibility_units(&self, accessibility_units: NsAccessibilityUnits) {
-        let _ = accessibility_units;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityUnitDescription()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityUnitDescription()")
-    )]
-    pub fn accessibility_unit_description(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityUnitDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityUnitDescription(_:)")
-    )]
-    pub fn set_accessibility_unit_description(&self, accessibility_unit_description: Option<&str>) {
-        let _ = accessibility_unit_description;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.accessibilityRulerMarkerType()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRulerMarkerType()")
-    )]
-    pub fn accessibility_ruler_marker_type(&self) -> NsAccessibilityRulerMarkerType {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.setAccessibilityRulerMarkerType(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAccessibilityRulerMarkerType(_:)")
-    )]
-    pub fn set_accessibility_ruler_marker_type(
-        &self,
-        accessibility_ruler_marker_type: NsAccessibilityRulerMarkerType,
-    ) {
-        let _ = accessibility_ruler_marker_type;
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.accessibilityMarkerTypeDescription()`.
     #[cfg_attr(
         rydshift,
@@ -212,6 +110,93 @@ impl NsWindow {
     )]
     pub fn set_accessibility_splitters(&self, accessibility_splitters: Option<&[&NsObject]>) {
         let _ = accessibility_splitters;
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.setAccessibilityDecrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDecrementButton(_:)")
+    )]
+    pub fn set_accessibility_decrement_button(
+        &self,
+        accessibility_decrement_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_decrement_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityIncrementButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityIncrementButton(_:)")
+    )]
+    pub fn set_accessibility_increment_button(
+        &self,
+        accessibility_increment_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_increment_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityTabs(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityTabs(_:)"))]
+    pub fn set_accessibility_tabs(&self, accessibility_tabs: Option<&[&NsObject]>) {
+        let _ = accessibility_tabs;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityHeader(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityHeader(_:)"))]
+    pub fn set_accessibility_header(&self, accessibility_header: Option<&NsObject>) {
+        let _ = accessibility_header;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityColumnCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityColumnCount()"))]
+    pub fn accessibility_column_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityColumnCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityColumnCount(_:)")
+    )]
+    pub fn set_accessibility_column_count(&self, accessibility_column_count: isize) {
+        let _ = accessibility_column_count;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityRowCount()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRowCount()"))]
+    pub fn accessibility_row_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityRowCount(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityRowCount(_:)")
+    )]
+    pub fn set_accessibility_row_count(&self, accessibility_row_count: isize) {
+        let _ = accessibility_row_count;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityIndex()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityIndex()"))]
+    pub fn accessibility_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.setAccessibilityIndex(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityIndex(_:)"))]
+    pub fn set_accessibility_index(&self, accessibility_index: isize) {
+        let _ = accessibility_index;
         match self.absent {}
     }
 }

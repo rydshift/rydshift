@@ -3,171 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiPasteboard {
-    /// `UIKit.UIPasteboard.general`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
-    pub fn general(platform: Platform) -> UiPasteboard {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.init(name:create:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:create:)"))]
-    pub fn with_name_create(
-        platform: Platform,
-        pasteboard_name: &UiPasteboardName,
-        create: bool,
-    ) -> Option<UiPasteboard> {
-        let _ = (pasteboard_name, create);
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.withUniqueName()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "withUniqueName()"))]
-    pub fn with_unique_name(platform: Platform) -> UiPasteboard {
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> UiPasteboardName {
+impl UiPasteControlConfiguration {
+    /// `UIKit.UIPasteControl.Configuration.cornerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerStyle"))]
+    pub fn corner_style(&self) -> UiButtonConfigurationCornerStyle {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.remove(withName:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "remove(withName:)"))]
-    pub fn remove(platform: Platform, pasteboard_name: &UiPasteboardName) {
-        let _ = pasteboard_name;
-        platform.never()
-    }
-
-    /// `UIKit.UIPasteboard.isPersistent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPersistent"))]
-    pub fn is_persistent(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.changeCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeCount"))]
-    pub fn change_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.itemProviders`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders"))]
-    pub fn item_providers(&self) -> Vec<NsItemProvider> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIPasteboard.itemProviders`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemProviders", set))]
-    pub fn set_item_providers(&self, value: &[&NsItemProvider]) {
+    /// Sets `UIKit.UIPasteControl.Configuration.cornerStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerStyle", set))]
+    pub fn set_corner_style(&self, value: UiButtonConfigurationCornerStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.setItemProviders(_:localOnly:expirationDate:)`.
+    /// `UIKit.UIPasteControl.Configuration.displayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode"))]
+    pub fn display_mode(&self) -> UiPasteControlDisplayMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteControl.Configuration.displayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode", set))]
+    pub fn set_display_mode(&self, value: UiPasteControlDisplayMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteControl.Configuration.cornerRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius"))]
+    pub fn corner_radius(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteControl.Configuration.cornerRadius`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cornerRadius", set))]
+    pub fn set_corner_radius(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteControl.Configuration.imagePlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePlacement"))]
+    pub fn image_placement(&self) -> NsDirectionalRectEdge {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteControl.Configuration.imagePlacement`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imagePlacement", set))]
+    pub fn set_image_placement(&self, value: NsDirectionalRectEdge) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteControl.Configuration.baseForegroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseForegroundColor"))]
+    pub fn base_foreground_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteControl.Configuration.baseForegroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseForegroundColor", set))]
+    pub fn set_base_foreground_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiPasteControlConfiguration {
+    /// `UIKit.UIPasteControl.Configuration.baseBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseBackgroundColor"))]
+    pub fn base_background_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIPasteControl.Configuration.baseBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseBackgroundColor", set))]
+    pub fn set_base_background_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteControl.Configuration.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiPasteControlConfiguration> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIPasteControl.Configuration.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPasteControlConfiguration {
+        main.never()
+    }
+
+    /// `UIKit.UIPasteControl.Configuration.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIPasteControl.Configuration.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setItemProviders(_:localOnly:expirationDate:)")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn set_item_providers_local_only_expiration_date(
-        &self,
-        item_providers: &[&NsItemProvider],
-        local_only: bool,
-        expiration_date: Option<&Date>,
-    ) {
-        let _ = (item_providers, local_only, expiration_date);
+    pub fn supports_secure_coding(main: MainThread) -> bool {
+        main.never()
+    }
+}
+
+/// `UIKit.UIPasteControl.DisplayMode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UIPasteControl.DisplayMode")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiPasteControlDisplayMode(pub usize);
+
+impl UiPasteControlDisplayMode {
+    /// `UIKit.UIPasteControl.DisplayMode.iconAndLabel`.
+    pub const ICON_AND_LABEL: UiPasteControlDisplayMode = UiPasteControlDisplayMode(0);
+
+    /// `UIKit.UIPasteControl.DisplayMode.iconOnly`.
+    pub const ICON_ONLY: UiPasteControlDisplayMode = UiPasteControlDisplayMode(1);
+
+    /// `UIKit.UIPasteControl.DisplayMode.labelOnly`.
+    pub const LABEL_ONLY: UiPasteControlDisplayMode = UiPasteControlDisplayMode(2);
+
+    /// `UIKit.UIPasteControl.DisplayMode.arrowAndLabel`.
+    pub const ARROW_AND_LABEL: UiPasteControlDisplayMode = UiPasteControlDisplayMode(3);
+}
+
+/// `UIKit.UIPasteboard`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIPasteboard"))]
+pub struct UiPasteboard {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiPasteboard {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl UiPasteboard {
-    /// `UIKit.UIPasteboard.setObjects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setObjects(_:)"))]
-    pub fn set_objects(&self, objects: &[&AnyNsItemProviderWriting]) {
-        let _ = objects;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIPasteboard.setObjects(_:localOnly:expirationDate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setObjects(_:localOnly:expirationDate:)")
-    )]
-    pub fn set_objects_local_only_expiration_date(
-        &self,
-        objects: &[&AnyNsItemProviderWriting],
-        local_only: bool,
-        expiration_date: Option<&Date>,
-    ) {
-        let _ = (objects, local_only, expiration_date);
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIPasteboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiPasteboard> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIPasteboard.types`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "types"))]
-    pub fn types(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.contains(pasteboardTypes:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(pasteboardTypes:)"))]
-    pub fn contains_pasteboard_types(&self, pasteboard_types: &[&str]) -> bool {
-        let _ = pasteboard_types;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.data(forPasteboardType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forPasteboardType:)"))]
-    pub fn data_for_pasteboard_type(&self, pasteboard_type: &str) -> Option<Vec<u8>> {
-        let _ = pasteboard_type;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.setValue(_:forPasteboardType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setValue(_:forPasteboardType:)")
-    )]
-    pub fn set_value(&self, value: &NsObject, pasteboard_type: &str) {
-        let _ = (value, pasteboard_type);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.setData(_:forPasteboardType:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setData(_:forPasteboardType:)")
-    )]
-    pub fn set_data(&self, data: &[u8], pasteboard_type: &str) {
-        let _ = (data, pasteboard_type);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.numberOfItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfItems"))]
-    pub fn number_of_items(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.types(forItemSet:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "types(forItemSet:)"))]
-    pub fn types_for_item_set(&self, item_set: Option<&IndexSet>) -> Option<Vec<Vec<String>>> {
-        let _ = item_set;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIPasteboard.contains(pasteboardTypes:inItemSet:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "contains(pasteboardTypes:inItemSet:)")
-    )]
-    pub fn contains_pasteboard_types_in_item_set(
-        &self,
-        pasteboard_types: &[&str],
-        item_set: Option<&IndexSet>,
-    ) -> bool {
-        let _ = (pasteboard_types, item_set);
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiPasteboard) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

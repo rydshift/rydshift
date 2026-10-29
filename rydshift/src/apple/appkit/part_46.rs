@@ -4,27 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsApplication {
-    /// `AppKit.NSApplication.disableRelaunchOnLogin()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableRelaunchOnLogin()"))]
-    pub fn disable_relaunch_on_login(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.enableRelaunchOnLogin()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableRelaunchOnLogin()"))]
-    pub fn enable_relaunch_on_login(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.registerForRemoteNotifications()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerForRemoteNotifications()")
-    )]
-    pub fn register_for_remote_notifications(&self) {
-        match self.absent {}
-    }
-
     /// `AppKit.NSApplication.unregisterForRemoteNotifications()`.
     #[cfg_attr(
         rydshift,
@@ -91,9 +70,7 @@ impl NsApplication {
     pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
-}
 
-impl NsApplication {
     /// `AppKit.NSApplication.didResignActiveNotification`.
     #[cfg_attr(
         rydshift,
@@ -120,7 +97,9 @@ impl NsApplication {
     pub fn did_update_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
+}
 
+impl NsApplication {
     /// `AppKit.NSApplication.willBecomeActiveNotification`.
     #[cfg_attr(
         rydshift,
@@ -183,9 +162,7 @@ impl NsApplication {
     pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
-}
 
-impl NsApplication {
     /// `AppKit.NSApplication.didChangeScreenParametersNotification`.
     #[cfg_attr(
         rydshift,
@@ -211,64 +188,5 @@ impl NsApplication {
     )]
     pub fn launch_user_notification_user_info_key(main: MainThread) -> String {
         main.never()
-    }
-
-    /// `AppKit.NSApplication.didChangeOcclusionStateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeOcclusionStateNotification")
-    )]
-    pub fn did_change_occlusion_state_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.updateWindowsRunLoopOrdering`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "updateWindowsRunLoopOrdering")
-    )]
-    pub fn update_windows_run_loop_ordering(main: MainThread) -> isize {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.extendStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
-    pub fn extend_state_restoration(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.completeStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
-    pub fn complete_state_restoration(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.didFinishRestoringWindowsNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishRestoringWindowsNotification")
-    )]
-    pub fn did_finish_restoring_windows_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSApplication.orderFrontColorPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontColorPanel(_:)"))]
-    pub fn order_front_color_panel(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.registerUserInterfaceItemSearchHandler(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "registerUserInterfaceItemSearchHandler(_:)")
-    )]
-    pub fn register_user_interface_item_search_handler(
-        &self,
-        handler: &AnyNsUserInterfaceItemSearching,
-    ) {
-        let _ = handler;
-        match self.absent {}
     }
 }

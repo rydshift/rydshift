@@ -3,209 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl PersonNameComponentsAttributedStyle {
-    /// `Foundation.PersonNameComponents.AttributedStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> PersonNameComponentsFormatStyleStyle {
+impl OperationQueue {
+    /// `Foundation.OperationQueue.now`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "now"))]
+    pub fn now(&self) -> OperationQueueSchedulerTimeType {
         match self.absent {}
     }
 
-    /// Sets `Foundation.PersonNameComponents.AttributedStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: PersonNameComponentsFormatStyleStyle) {
+    /// `Foundation.OperationQueue.minimumTolerance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumTolerance"))]
+    pub fn minimum_tolerance(&self) -> OperationQueueSchedulerTimeTypeStride {
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.progress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
+    pub fn progress(&self) -> Progress {
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.addOperation(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addOperation(_:)"))]
+    pub fn add_operation_operation(&self, op: &Operation) {
+        let _ = op;
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.addOperations(_:waitUntilFinished:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addOperations(_:waitUntilFinished:)")
+    )]
+    pub fn add_operations(&self, ops: &[&Operation], wait: bool) {
+        let _ = (ops, wait);
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.addOperation(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addOperation(_:)", callback = "hopped")
+    )]
+    pub fn add_operation_box_dyn_fn_mut(&self, block: Box<dyn FnMut()>) {
+        let _ = block;
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.addBarrierBlock(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addBarrierBlock(_:)", callback = "hopped")
+    )]
+    pub fn add_barrier_block(&self, barrier: Box<dyn FnMut()>) {
+        let _ = barrier;
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.maxConcurrentOperationCount`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maxConcurrentOperationCount")
+    )]
+    pub fn max_concurrent_operation_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.OperationQueue.maxConcurrentOperationCount`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "maxConcurrentOperationCount", set)
+    )]
+    pub fn set_max_concurrent_operation_count(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
+    /// `Foundation.OperationQueue.isSuspended`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSuspended"))]
+    pub fn is_suspended(&self) -> bool {
         match self.absent {}
     }
+}
 
-    /// Sets `Foundation.PersonNameComponents.AttributedStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
+impl OperationQueue {
+    /// Sets `Foundation.OperationQueue.isSuspended`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSuspended", set))]
+    pub fn set_is_suspended(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.init(style:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:locale:)"))]
-    pub fn with_style_locale(
-        platform: Platform,
-        style: PersonNameComponentsFormatStyleStyle,
-        locale: &Locale,
-    ) -> PersonNameComponentsAttributedStyle {
-        let _ = (style, locale);
+    /// `Foundation.OperationQueue.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.OperationQueue.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.qualityOfService`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService"))]
+    pub fn quality_of_service(&self) -> QualityOfService {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.OperationQueue.qualityOfService`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService", set))]
+    pub fn set_quality_of_service(&self, value: QualityOfService) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.cancelAllOperations()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelAllOperations()"))]
+    pub fn cancel_all_operations(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.waitUntilAllOperationsAreFinished()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "waitUntilAllOperationsAreFinished()")
+    )]
+    pub fn wait_until_all_operations_are_finished(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.OperationQueue.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> Option<OperationQueue> {
         platform.never()
     }
 
-    /// `Foundation.PersonNameComponents.AttributedStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &PersonNameComponents) -> AttributedString {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.AttributedStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> PersonNameComponentsAttributedStyle {
-        let _ = locale;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.AttributedStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.PersonNameComponents.FormatStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.PersonNameComponents.FormatStyle")
-)]
-pub struct PersonNameComponentsFormatStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for PersonNameComponentsFormatStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl PersonNameComponentsFormatStyle {
-    /// `Foundation.PersonNameComponents.FormatStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> PersonNameComponentsFormatStyleStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.FormatStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: PersonNameComponentsFormatStyleStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.PersonNameComponents.FormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.attributed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributed"))]
-    pub fn attributed(&self) -> PersonNameComponentsAttributedStyle {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.init(style:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(style:locale:)"))]
-    pub fn with_style_locale(
-        platform: Platform,
-        style: PersonNameComponentsFormatStyleStyle,
-        locale: &Locale,
-    ) -> PersonNameComponentsFormatStyle {
-        let _ = (style, locale);
+    /// `Foundation.OperationQueue.main`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
+    pub fn main(platform: Platform) -> OperationQueue {
         platform.never()
     }
 
-    /// `Foundation.PersonNameComponents.FormatStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> PersonNameComponentsFormatStyle {
-        let _ = locale;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &PersonNameComponents) -> String {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.PersonNameComponents.FormatStyle.parseStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parseStrategy"))]
-    pub fn parse_strategy(&self) -> PersonNameComponentsParseStrategy {
-        match self.absent {}
+    /// `Foundation.OperationQueue.defaultMaxConcurrentOperationCount`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultMaxConcurrentOperationCount")
+    )]
+    pub fn default_max_concurrent_operation_count(platform: Platform) -> isize {
+        platform.never()
     }
 }
 
-/// `Foundation.PersonNameComponents.FormatStyle.Style`.
+impl OperationQueue {
+    /// `Foundation.OperationQueue.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> OperationQueue {
+        platform.never()
+    }
+}
+
+/// `Foundation.Operation.QueuePriority`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.PersonNameComponents.FormatStyle.Style")
+    rydshift_tool::apple(raw = "Foundation.Operation.QueuePriority")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum PersonNameComponentsFormatStyleStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "short"))]
-    Short,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "medium"))]
-    Medium,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "long"))]
-    Long,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "abbreviated"))]
-    Abbreviated,
+pub struct OperationQueuePriority(pub isize);
+
+impl OperationQueuePriority {
+    /// `Foundation.Operation.QueuePriority.veryLow`.
+    pub const VERY_LOW: OperationQueuePriority = OperationQueuePriority(-8);
+
+    /// `Foundation.Operation.QueuePriority.low`.
+    pub const LOW: OperationQueuePriority = OperationQueuePriority(-4);
+
+    /// `Foundation.Operation.QueuePriority.normal`.
+    pub const NORMAL: OperationQueuePriority = OperationQueuePriority(0);
+
+    /// `Foundation.Operation.QueuePriority.high`.
+    pub const HIGH: OperationQueuePriority = OperationQueuePriority(4);
+
+    /// `Foundation.Operation.QueuePriority.veryHigh`.
+    pub const VERY_HIGH: OperationQueuePriority = OperationQueuePriority(8);
 }
 
-/// `Foundation.PersonNameComponentsFormatter`.
+/// `Foundation.OperationQueue.SchedulerOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.PersonNameComponentsFormatter")
+    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerOptions")
 )]
-pub struct PersonNameComponentsFormatter {
+pub struct OperationQueueSchedulerOptions {
     pub(crate) absent: Absent,
 }
 
-impl Clone for PersonNameComponentsFormatter {
+impl Clone for OperationQueueSchedulerOptions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl PersonNameComponentsFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
-        match self.absent {}
-    }
+/// `Foundation.OperationQueue.SchedulerTimeType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.OperationQueue.SchedulerTimeType")
+)]
+pub struct OperationQueueSchedulerTimeType {
+    pub(crate) absent: Absent,
+}
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.PersonNameComponentsFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<PersonNameComponentsFormatter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &PersonNameComponentsFormatter) -> bool {
-        let _ = other;
+impl Clone for OperationQueueSchedulerTimeType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

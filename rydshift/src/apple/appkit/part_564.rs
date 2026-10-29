@@ -3,188 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NspdfImageRep {
-    /// `AppKit.NSPDFImageRep.init(data:)`.
+impl NspictImageRep {
+    /// `AppKit.NSPICTImageRep.init(data:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(data:)"))]
-    pub fn with_data(platform: Platform, pdf_data: &[u8]) -> Option<NspdfImageRep> {
-        let _ = pdf_data;
+    pub fn with_data(platform: Platform, pict_data: &[u8]) -> Option<NspictImageRep> {
+        let _ = pict_data;
         platform.never()
     }
 
-    /// `AppKit.NSPDFImageRep.pdfRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfRepresentation"))]
-    pub fn pdf_representation(&self) -> Vec<u8> {
+    /// `AppKit.NSPICTImageRep.pictRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pictRepresentation"))]
+    pub fn pict_representation(&self) -> Vec<u8> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFImageRep.bounds`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
-    pub fn bounds(&self) -> CgRect {
+    /// `AppKit.NSPICTImageRep.boundingBox`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingBox"))]
+    pub fn bounding_box(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFImageRep.currentPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage"))]
-    pub fn current_page(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFImageRep.currentPage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage", set))]
-    pub fn set_current_page(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFImageRep.pageCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageCount"))]
-    pub fn page_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFImageRep.init()`.
+    /// `AppKit.NSPICTImageRep.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NspdfImageRep {
+    pub fn new(platform: Platform) -> NspictImageRep {
         platform.never()
     }
 
-    /// `AppKit.NSPDFImageRep.init(coder:)`.
+    /// `AppKit.NSPICTImageRep.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NspdfImageRep> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NspictImageRep> {
         let _ = coder;
         platform.never()
     }
 }
 
-/// `AppKit.NSPDFInfo`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPDFInfo"))]
-pub struct NspdfInfo {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NspdfInfo {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NspdfInfo {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSPDFInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NspdfInfo> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NspdfInfo) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NspdfInfo {
-    /// `AppKit.NSPDFInfo.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
-    pub fn url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFInfo.url`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url", set))]
-    pub fn set_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFInfo.isFileExtensionHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileExtensionHidden"))]
-    pub fn is_file_extension_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFInfo.isFileExtensionHidden`.
+impl CgRect {
+    /// `CoreFoundation.CGRect.fill(using:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isFileExtensionHidden", set)
+        rydshift_tool::apple(method = "fill(using:)", module = "AppKit")
     )]
-    pub fn set_is_file_extension_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    pub fn fill(&self, platform: Platform, operation: NsCompositingOperation) {
+        let _ = operation;
+        platform.never()
     }
 
-    /// `AppKit.NSPDFInfo.tagNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tagNames"))]
-    pub fn tag_names(&self) -> Vec<String> {
-        match self.absent {}
+    /// `CoreFoundation.CGRect.frame(withWidth:using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "frame(withWidth:using:)", module = "AppKit")
+    )]
+    pub fn frame(&self, platform: Platform, width: f64, operation: NsCompositingOperation) {
+        let _ = (width, operation);
+        platform.never()
     }
 
-    /// Sets `AppKit.NSPDFInfo.tagNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tagNames", set))]
-    pub fn set_tag_names(&self, value: &[&str]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFInfo.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
-    pub fn orientation(&self) -> NsPrintInfoPaperOrientation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFInfo.orientation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
-    pub fn set_orientation(&self, value: NsPrintInfoPaperOrientation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPDFInfo.paperSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize"))]
-    pub fn paper_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPDFInfo.paperSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paperSize", set))]
-    pub fn set_paper_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
+    /// `CoreFoundation.CGRect.clip()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clip()", module = "AppKit"))]
+    pub fn clip(&self, platform: Platform) {
+        platform.never()
     }
 }
 
-impl NspdfInfo {
-    /// `AppKit.NSPDFInfo.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
-    pub fn attributes(&self) -> NsMutableDictionary {
+impl CocoaError {
+    /// `Foundation.CocoaError.textReadInapplicableDocumentType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "textReadInapplicableDocumentType",
+            module = "AppKit"
+        )
+    )]
+    pub fn text_read_inapplicable_document_type(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.textWriteInapplicableDocumentType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "textWriteInapplicableDocumentType",
+            module = "AppKit"
+        )
+    )]
+    pub fn text_write_inapplicable_document_type(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.serviceApplicationNotFound`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serviceApplicationNotFound", module = "AppKit")
+    )]
+    pub fn service_application_not_found(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.serviceApplicationLaunchFailed`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "serviceApplicationLaunchFailed",
+            module = "AppKit"
+        )
+    )]
+    pub fn service_application_launch_failed(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.serviceRequestTimedOut`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serviceRequestTimedOut", module = "AppKit")
+    )]
+    pub fn service_request_timed_out(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.serviceInvalidPasteboardData`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serviceInvalidPasteboardData", module = "AppKit")
+    )]
+    pub fn service_invalid_pasteboard_data(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.serviceMalformedServiceDictionary`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "serviceMalformedServiceDictionary",
+            module = "AppKit"
+        )
+    )]
+    pub fn service_malformed_service_dictionary(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.serviceMiscellaneous`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "serviceMiscellaneous", module = "AppKit")
+    )]
+    pub fn service_miscellaneous(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.sharingServiceNotConfigured`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sharingServiceNotConfigured", module = "AppKit")
+    )]
+    pub fn sharing_service_not_configured(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.CocoaError.fontAssetDownloadError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fontAssetDownloadError", module = "AppKit")
+    )]
+    pub fn font_asset_download_error(platform: Platform) -> CocoaErrorCode {
+        platform.never()
+    }
+}
+
+impl CocoaError {
+    /// `Foundation.CocoaError.isServiceError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isServiceError", module = "AppKit")
+    )]
+    pub fn is_service_error(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSPDFInfo.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NspdfInfo> {
-        let _ = coder;
-        platform.never()
+    /// `Foundation.CocoaError.isSharingServiceError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isSharingServiceError", module = "AppKit")
+    )]
+    pub fn is_sharing_service_error(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPDFInfo.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NspdfInfo {
-        platform.never()
+    /// `Foundation.CocoaError.isTextReadWriteError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isTextReadWriteError", module = "AppKit")
+    )]
+    pub fn is_text_read_write_error(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPDFInfo.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `Foundation.CocoaError.isFontError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isFontError", module = "AppKit")
+    )]
+    pub fn is_font_error(&self) -> bool {
         match self.absent {}
     }
 }

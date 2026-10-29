@@ -62,6 +62,12 @@ impl UiStatusBarManager {
     pub fn status_bar_frame(&self) -> CgRect {
         match self.absent {}
     }
+
+    /// `UIKit.UIStatusBarManager.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStatusBarManager {
+        main.never()
+    }
 }
 
 /// `UIKit.UIStatusBarStyle`.

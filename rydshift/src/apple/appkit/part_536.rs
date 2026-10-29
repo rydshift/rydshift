@@ -4,79 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.sheets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sheets"))]
-    pub fn sheets(&self) -> Vec<NsWindow> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.attachedSheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachedSheet"))]
-    pub fn attached_sheet(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.isSheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSheet"))]
-    pub fn is_sheet(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.sheetParent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sheetParent"))]
-    pub fn sheet_parent(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.standardWindowButton(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "standardWindowButton(_:for:)")
-    )]
-    pub fn standard_window_button_for(
-        main: MainThread,
-        b: NsWindowButtonType,
-        style_mask: NsWindowStyleMask,
-    ) -> Option<NsButton> {
-        let _ = (b, style_mask);
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.standardWindowButton(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardWindowButton(_:)"))]
-    pub fn standard_window_button(&self, b: NsWindowButtonType) -> Option<NsButton> {
-        let _ = b;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.addChildWindow(_:ordered:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addChildWindow(_:ordered:)"))]
-    pub fn add_child_window(&self, child_win: &NsWindow, place: NsWindowOrderingMode) {
-        let _ = (child_win, place);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.removeChildWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeChildWindow(_:)"))]
-    pub fn remove_child_window(&self, child_win: &NsWindow) {
-        let _ = child_win;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.childWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childWindows"))]
-    pub fn child_windows(&self) -> Option<Vec<NsWindow>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.parent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
-    pub fn parent(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// Sets `AppKit.NSWindow.parent`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent", set))]
     pub fn set_parent(&self, value: Option<&NsWindow>) {
@@ -235,6 +162,83 @@ impl NsWindow {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectKeyView(following:)"))]
     pub fn select_key_view_following(&self, view: &NsView) {
         let _ = view;
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.selectKeyView(preceding:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectKeyView(preceding:)"))]
+    pub fn select_key_view_preceding(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.keyViewSelectionDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyViewSelectionDirection"))]
+    pub fn key_view_selection_direction(&self) -> NsWindowSelectionDirection {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.defaultButtonCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultButtonCell"))]
+    pub fn default_button_cell(&self) -> Option<NsButtonCell> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.defaultButtonCell`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultButtonCell", set))]
+    pub fn set_default_button_cell(&self, value: Option<&NsButtonCell>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.disableKeyEquivalentForDefaultButtonCell()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "disableKeyEquivalentForDefaultButtonCell()")
+    )]
+    pub fn disable_key_equivalent_for_default_button_cell(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.enableKeyEquivalentForDefaultButtonCell()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "enableKeyEquivalentForDefaultButtonCell()")
+    )]
+    pub fn enable_key_equivalent_for_default_button_cell(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.autorecalculatesKeyViewLoop`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autorecalculatesKeyViewLoop")
+    )]
+    pub fn autorecalculates_key_view_loop(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.autorecalculatesKeyViewLoop`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autorecalculatesKeyViewLoop", set)
+    )]
+    pub fn set_autorecalculates_key_view_loop(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.recalculateKeyViewLoop()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "recalculateKeyViewLoop()"))]
+    pub fn recalculate_key_view_loop(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.toolbar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbar"))]
+    pub fn toolbar(&self) -> Option<NsToolbar> {
         match self.absent {}
     }
 }

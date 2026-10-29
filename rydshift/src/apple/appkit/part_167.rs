@@ -4,6 +4,92 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocument {
+    /// `AppKit.NSDocument.defaultDraftName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultDraftName()"))]
+    pub fn default_draft_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.windowForSheet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowForSheet"))]
+    pub fn window_for_sheet(&self) -> Option<NsWindow> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.readableTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readableTypes"))]
+    pub fn readable_types(main: MainThread) -> Vec<String> {
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.writableTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "writableTypes"))]
+    pub fn writable_types(main: MainThread) -> Vec<String> {
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.isNativeType(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isNativeType(_:)"))]
+    pub fn is_native_type(main: MainThread, type_: &str) -> bool {
+        let _ = type_;
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.writableTypes(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
+    pub fn writable_types_for(&self, save_operation: NsDocumentSaveOperationType) -> Vec<String> {
+        let _ = save_operation;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.fileNameExtension(forType:saveOperation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
+    )]
+    pub fn file_name_extension(
+        &self,
+        type_name: &str,
+        save_operation: NsDocumentSaveOperationType,
+    ) -> Option<String> {
+        let _ = (type_name, save_operation);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.validateUserInterfaceItem(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
+    )]
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.usesUbiquitousStorage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "usesUbiquitousStorage")
+    )]
+    pub fn uses_ubiquitous_storage(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `AppKit.NSDocument.presentedItemURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
+    pub fn presented_item_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+}
+
+impl NsDocument {
+    /// `AppKit.NSDocument.presentedItemDidMove(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
+    pub fn presented_item_did_move(&self, new_url: &Url) {
+        let _ = new_url;
+        match self.absent {}
+    }
+
     /// `AppKit.NSDocument.presentedItemDidChange()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidChange()"))]
     pub fn presented_item_did_change(&self) {
@@ -31,96 +117,6 @@ impl NsDocument {
     )]
     pub fn presented_item_did_resolve_conflict(&self, version: &NsFileVersion) {
         let _ = version;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.encodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:)")
-    )]
-    pub fn encode_restorable_state_with(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.encodeRestorableState(with:backgroundQueue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:backgroundQueue:)")
-    )]
-    pub fn encode_restorable_state_with_background_queue(
-        &self,
-        coder: &NsCoder,
-        queue: &OperationQueue,
-    ) {
-        let _ = (coder, queue);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.restoreState(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "restoreState(with:)"))]
-    pub fn restore_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.invalidateRestorableState()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateRestorableState()"))]
-    pub fn invalidate_restorable_state(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.restorableStateKeyPaths`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
-    )]
-    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.lastComponentOfFileName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastComponentOfFileName"))]
-    pub fn last_component_of_file_name(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl NsDocument {
-    /// Sets `AppKit.NSDocument.lastComponentOfFileName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "lastComponentOfFileName", set)
-    )]
-    pub fn set_last_component_of_file_name(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.objectSpecifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "objectSpecifier"))]
-    pub fn object_specifier(&self) -> NsScriptObjectSpecifier {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, activity: &NsUserActivity) {
-        let _ = activity;
         match self.absent {}
     }
 

@@ -48,134 +48,141 @@ impl NsView {
 }
 
 impl NsView {
-    /// `AppKit.NSView.reflectScrolledClipView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reflectScrolledClipView(_:)"))]
-    pub fn reflect_scrolled_clip_view(&self, clip_view: &NsClipView) {
-        let _ = clip_view;
+    /// `AppKit.NSView.pressureConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressureConfiguration"))]
+    pub fn pressure_configuration(&self) -> Option<NsPressureConfiguration> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.scroll(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scroll(_:to:)"))]
-    pub fn scroll_to(&self, clip_view: &NsClipView, point: CgPoint) {
-        let _ = (clip_view, point);
+    /// Sets `AppKit.NSView.pressureConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "pressureConfiguration", set)
+    )]
+    pub fn set_pressure_configuration(&self, value: Option<&NsPressureConfiguration>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.leadingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
-    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `AppKit.NSView.enclosingMenuItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "enclosingMenuItem"))]
+    pub fn enclosing_menu_item(&self) -> Option<NsMenuItem> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.trailingAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
-    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `AppKit.NSView.addLayoutGuide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLayoutGuide(_:)"))]
+    pub fn add_layout_guide(&self, guide: &NsLayoutGuide) {
+        let _ = guide;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.leftAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
-    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `AppKit.NSView.removeLayoutGuide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeLayoutGuide(_:)"))]
+    pub fn remove_layout_guide(&self, guide: &NsLayoutGuide) {
+        let _ = guide;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
-    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `AppKit.NSView.layoutGuides`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutGuides"))]
+    pub fn layout_guides(&self) -> Vec<NsLayoutGuide> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.topAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
-    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// `AppKit.NSView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsView {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsView> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSView.window`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "window"))]
+    pub fn window(&self) -> Option<NsWindow> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.bottomAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
-    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.widthAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
-    pub fn width_anchor(&self) -> NsLayoutDimension {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.heightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
-    pub fn height_anchor(&self) -> NsLayoutDimension {
+    /// `AppKit.NSView.superview`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "superview"))]
+    pub fn superview(&self) -> Option<NsView> {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.centerXAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
-    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
+    /// `AppKit.NSView.subviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subviews"))]
+    pub fn subviews(&self) -> Vec<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.centerYAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
-    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// Sets `AppKit.NSView.subviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subviews", set))]
+    pub fn set_subviews(&self, value: &[&NsView]) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.firstBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstBaselineAnchor"))]
-    pub fn first_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// `AppKit.NSView.isDescendant(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDescendant(of:)"))]
+    pub fn is_descendant(&self, view: &NsView) -> bool {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.lastBaselineAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastBaselineAnchor"))]
-    pub fn last_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
+    /// `AppKit.NSView.ancestorShared(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ancestorShared(with:)"))]
+    pub fn ancestor_shared(&self, view: &NsView) -> Option<NsView> {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.constraints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constraints"))]
-    pub fn constraints(&self) -> Vec<NsLayoutConstraint> {
+    /// `AppKit.NSView.opaqueAncestor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "opaqueAncestor"))]
+    pub fn opaque_ancestor(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.addConstraint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraint(_:)"))]
-    pub fn add_constraint(&self, constraint: &NsLayoutConstraint) {
-        let _ = constraint;
+    /// `AppKit.NSView.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.addConstraints(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraints(_:)"))]
-    pub fn add_constraints(&self, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
+    /// Sets `AppKit.NSView.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.removeConstraint(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraint(_:)"))]
-    pub fn remove_constraint(&self, constraint: &NsLayoutConstraint) {
-        let _ = constraint;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.removeConstraints(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraints(_:)"))]
-    pub fn remove_constraints(&self, constraints: &[&NsLayoutConstraint]) {
-        let _ = constraints;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.updateConstraintsForSubtreeIfNeeded()`.
+    /// `AppKit.NSView.isHiddenOrHasHiddenAncestor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateConstraintsForSubtreeIfNeeded()")
+        rydshift_tool::apple(property = "isHiddenOrHasHiddenAncestor")
     )]
-    pub fn update_constraints_for_subtree_if_needed(&self) {
+    pub fn is_hidden_or_has_hidden_ancestor(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.needsToDraw(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "needsToDraw(_:)"))]
+    pub fn needs_to_draw(&self, rect: CgRect) -> bool {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.wantsDefaultClipping`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "wantsDefaultClipping"))]
+    pub fn wants_default_clipping(&self) -> bool {
         match self.absent {}
     }
 }

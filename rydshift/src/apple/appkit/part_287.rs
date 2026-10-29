@@ -66,15 +66,6 @@ impl Clone for NsPasteboardPasteboardType {
 }
 
 impl NsPasteboardPasteboardType {
-    /// `AppKit.NSPasteboard.PasteboardType.findPanelSearchOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "findPanelSearchOptions")
-    )]
-    pub fn find_panel_search_options(platform: Platform) -> NsPasteboardPasteboardType {
-        platform.never()
-    }
-
     /// `AppKit.NSPasteboard.PasteboardType.init(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
     pub fn new(platform: Platform, raw_value: &str) -> NsPasteboardPasteboardType {
@@ -130,15 +121,15 @@ impl NsPasteboardPasteboardType {
     pub fn html(platform: Platform) -> NsPasteboardPasteboardType {
         platform.never()
     }
-}
 
-impl NsPasteboardPasteboardType {
     /// `AppKit.NSPasteboard.PasteboardType.tabularText`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tabularText"))]
     pub fn tabular_text(platform: Platform) -> NsPasteboardPasteboardType {
         platform.never()
     }
+}
 
+impl NsPasteboardPasteboardType {
     /// `AppKit.NSPasteboard.PasteboardType.font`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "font"))]
     pub fn font(platform: Platform) -> NsPasteboardPasteboardType {
@@ -193,6 +184,19 @@ impl NsPasteboardPasteboardType {
     /// `AppKit.NSPasteboard.PasteboardType.fileContents`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileContents"))]
     pub fn file_contents(platform: Platform) -> NsPasteboardPasteboardType {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.fileNameType(forPathExtension:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "fileNameType(forPathExtension:)")
+    )]
+    pub fn file_name_type(
+        platform: Platform,
+        file_type: &str,
+    ) -> Option<NsPasteboardPasteboardType> {
+        let _ = file_type;
         platform.never()
     }
 }

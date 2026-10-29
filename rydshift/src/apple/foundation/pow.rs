@@ -29,195 +29,176 @@ pub fn ns_localized_string(
     platform.never()
 }
 
-/// `Foundation.NSEqualRanges(_:_:)`.
+/// `Foundation.NSLogPageSize()`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSEqualRanges(_:_:)")
+    rydshift_tool::apple(function = "Foundation.NSLogPageSize()")
 )]
-pub fn ns_equal_ranges(platform: Platform, range_1: NsRange, range_2: NsRange) -> bool {
-    let _ = (range_1, range_2);
+pub fn ns_log_page_size(platform: Platform) -> isize {
     platform.never()
 }
 
-/// `Foundation.NSIntersectionRange(_:_:)`.
+/// `Foundation.NSPageSize()`.
+#[cfg_attr(rydshift, rydshift_tool::apple(function = "Foundation.NSPageSize()"))]
+pub fn ns_page_size(platform: Platform) -> isize {
+    platform.never()
+}
+
+/// `Foundation.NSRoundDownToMultipleOfPageSize(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSIntersectionRange(_:_:)")
+    rydshift_tool::apple(function = "Foundation.NSRoundDownToMultipleOfPageSize(_:)")
 )]
-pub fn ns_intersection_range(platform: Platform, range_1: NsRange, range_2: NsRange) -> NsRange {
-    let _ = (range_1, range_2);
+pub fn ns_round_down_to_multiple_of_page_size(platform: Platform, bytes: isize) -> isize {
+    let _ = bytes;
     platform.never()
 }
 
-/// `Foundation.NSLocationInRange(_:_:)`.
+/// `Foundation.NSRoundUpToMultipleOfPageSize(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSLocationInRange(_:_:)")
+    rydshift_tool::apple(function = "Foundation.NSRoundUpToMultipleOfPageSize(_:)")
 )]
-pub fn ns_location_in_range(platform: Platform, loc: isize, range: NsRange) -> bool {
-    let _ = (loc, range);
+pub fn ns_round_up_to_multiple_of_page_size(platform: Platform, bytes: isize) -> isize {
+    let _ = bytes;
     platform.never()
 }
 
-/// `Foundation.NSMakeRange(_:_:)`.
+/// `Foundation.NSConvertHostDoubleToSwapped(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSMakeRange(_:_:)")
+    rydshift_tool::apple(function = "Foundation.NSConvertHostDoubleToSwapped(_:)")
 )]
-pub fn ns_make_range(platform: Platform, loc: isize, len: isize) -> NsRange {
-    let _ = (loc, len);
+pub fn ns_convert_host_double_to_swapped(platform: Platform, x: f64) -> NsSwappedDouble {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSMaxRange(_:)`.
-#[cfg_attr(rydshift, rydshift_tool::apple(function = "Foundation.NSMaxRange(_:)"))]
-pub fn ns_max_range(platform: Platform, range: NsRange) -> isize {
-    let _ = range;
-    platform.never()
-}
-
-/// `Foundation.NSRangeFromString(_:)`.
+/// `Foundation.NSConvertHostFloatToSwapped(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSRangeFromString(_:)")
+    rydshift_tool::apple(function = "Foundation.NSConvertHostFloatToSwapped(_:)")
 )]
-pub fn ns_range_from_string(platform: Platform, a_string: &str) -> NsRange {
-    let _ = a_string;
+pub fn ns_convert_host_float_to_swapped(platform: Platform, x: f32) -> NsSwappedFloat {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSStringFromRange(_:)`.
+/// `Foundation.NSConvertSwappedDoubleToHost(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSStringFromRange(_:)")
+    rydshift_tool::apple(function = "Foundation.NSConvertSwappedDoubleToHost(_:)")
 )]
-pub fn ns_string_from_range(platform: Platform, range: NsRange) -> String {
-    let _ = range;
+pub fn ns_convert_swapped_double_to_host(platform: Platform, x: NsSwappedDouble) -> f64 {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSUnionRange(_:_:)`.
+/// `Foundation.NSConvertSwappedFloatToHost(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSUnionRange(_:_:)")
+    rydshift_tool::apple(function = "Foundation.NSConvertSwappedFloatToHost(_:)")
 )]
-pub fn ns_union_range(platform: Platform, range_1: NsRange, range_2: NsRange) -> NsRange {
-    let _ = (range_1, range_2);
+pub fn ns_convert_swapped_float_to_host(platform: Platform, x: NsSwappedFloat) -> f32 {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSFullUserName()`.
+/// `Foundation.NSHostByteOrder()`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSFullUserName()")
+    rydshift_tool::apple(function = "Foundation.NSHostByteOrder()")
 )]
-pub fn ns_full_user_name(platform: Platform) -> String {
+pub fn ns_host_byte_order(platform: Platform) -> isize {
     platform.never()
 }
 
-/// `Foundation.NSHomeDirectory()`.
+/// `Foundation.NSSwapBigDoubleToHost(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSHomeDirectory()")
+    rydshift_tool::apple(function = "Foundation.NSSwapBigDoubleToHost(_:)")
 )]
-pub fn ns_home_directory(platform: Platform) -> String {
+pub fn ns_swap_big_double_to_host(platform: Platform, x: NsSwappedDouble) -> f64 {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSHomeDirectoryForUser(_:)`.
+/// `Foundation.NSSwapBigFloatToHost(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSHomeDirectoryForUser(_:)")
+    rydshift_tool::apple(function = "Foundation.NSSwapBigFloatToHost(_:)")
 )]
-pub fn ns_home_directory_for_user(platform: Platform, user_name: Option<&str>) -> Option<String> {
-    let _ = user_name;
+pub fn ns_swap_big_float_to_host(platform: Platform, x: NsSwappedFloat) -> f32 {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSOpenStepRootDirectory()`.
+/// `Foundation.NSSwapBigIntToHost(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSOpenStepRootDirectory()")
+    rydshift_tool::apple(function = "Foundation.NSSwapBigIntToHost(_:)")
 )]
-pub fn ns_open_step_root_directory(platform: Platform) -> String {
+pub fn ns_swap_big_int_to_host(platform: Platform, x: u32) -> u32 {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSSearchPathForDirectoriesInDomains(_:_:_:)`.
+/// `Foundation.NSSwapBigLongLongToHost(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSSearchPathForDirectoriesInDomains(_:_:_:)")
+    rydshift_tool::apple(function = "Foundation.NSSwapBigLongLongToHost(_:)")
 )]
-pub fn ns_search_path_for_directories_in_domains(
-    platform: Platform,
-    directory: FileManagerSearchPathDirectory,
-    domain_mask: FileManagerSearchPathDomainMask,
-    expand_tilde: bool,
-) -> Vec<String> {
-    let _ = (directory, domain_mask, expand_tilde);
+pub fn ns_swap_big_long_long_to_host(platform: Platform, x: u64) -> u64 {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSTemporaryDirectory()`.
+/// `Foundation.NSSwapBigShortToHost(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(function = "Foundation.NSTemporaryDirectory()")
+    rydshift_tool::apple(function = "Foundation.NSSwapBigShortToHost(_:)")
 )]
-pub fn ns_temporary_directory(platform: Platform) -> String {
+pub fn ns_swap_big_short_to_host(platform: Platform, x: u16) -> u16 {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSUserName()`.
-#[cfg_attr(rydshift, rydshift_tool::apple(function = "Foundation.NSUserName()"))]
-pub fn ns_user_name(platform: Platform) -> String {
-    platform.never()
-}
-
-/// `Foundation.NSContainsRect(_:_:)`.
+/// `Foundation.NSSwapDouble(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        function = "Foundation.NSContainsRect(_:_:)",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(function = "Foundation.NSSwapDouble(_:)")
 )]
-pub fn ns_contains_rect(platform: Platform, a_rect: CgRect, b_rect: CgRect) -> bool {
-    let _ = (a_rect, b_rect);
+pub fn ns_swap_double(platform: Platform, x: NsSwappedDouble) -> NsSwappedDouble {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSEdgeInsetsEqual(_:_:)`.
+/// `Foundation.NSSwapFloat(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        function = "Foundation.NSEdgeInsetsEqual(_:_:)",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(function = "Foundation.NSSwapFloat(_:)")
 )]
-pub fn ns_edge_insets_equal(
-    platform: Platform,
-    a_insets: NsEdgeInsets,
-    b_insets: NsEdgeInsets,
-) -> bool {
-    let _ = (a_insets, b_insets);
+pub fn ns_swap_float(platform: Platform, x: NsSwappedFloat) -> NsSwappedFloat {
+    let _ = x;
     platform.never()
 }
 
-/// `Foundation.NSEdgeInsetsMake(_:_:_:_:)`.
+/// `Foundation.NSSwapHostDoubleToBig(_:)`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        function = "Foundation.NSEdgeInsetsMake(_:_:_:_:)",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(function = "Foundation.NSSwapHostDoubleToBig(_:)")
 )]
-pub fn ns_edge_insets_make(
-    platform: Platform,
-    top: f64,
-    left: f64,
-    bottom: f64,
-    right: f64,
-) -> NsEdgeInsets {
-    let _ = (top, left, bottom, right);
+pub fn ns_swap_host_double_to_big(platform: Platform, x: f64) -> NsSwappedDouble {
+    let _ = x;
+    platform.never()
+}
+
+/// `Foundation.NSSwapHostDoubleToLittle(_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "Foundation.NSSwapHostDoubleToLittle(_:)")
+)]
+pub fn ns_swap_host_double_to_little(platform: Platform, x: f64) -> NsSwappedDouble {
+    let _ = x;
     platform.never()
 }

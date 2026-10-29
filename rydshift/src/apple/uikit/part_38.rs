@@ -120,6 +120,16 @@ impl NsTextListElement {
         match self.absent {}
     }
 
+    /// `UIKit.NSTextListElement.init(attributedString:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:)"))]
+    pub fn with_attributed_string(
+        platform: Platform,
+        attributed_string: Option<&NsAttributedString>,
+    ) -> NsTextListElement {
+        let _ = attributed_string;
+        platform.never()
+    }
+
     /// `UIKit.NSTextListElement.init(textContentManager:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textContentManager:)"))]
     pub fn with_text_content_manager(

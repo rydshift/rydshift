@@ -199,27 +199,3 @@ impl UiEditMenuConfiguration {
         match self.absent {}
     }
 }
-
-impl UiEditMenuConfiguration {
-    /// `UIKit.UIEditMenuConfiguration.sourcePoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sourcePoint"))]
-    pub fn source_point(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIEditMenuConfiguration.preferredArrowDirection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredArrowDirection"))]
-    pub fn preferred_arrow_direction(&self) -> UiEditMenuArrowDirection {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIEditMenuConfiguration.preferredArrowDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredArrowDirection", set)
-    )]
-    pub fn set_preferred_arrow_direction(&self, value: UiEditMenuArrowDirection) {
-        let _ = value;
-        match self.absent {}
-    }
-}

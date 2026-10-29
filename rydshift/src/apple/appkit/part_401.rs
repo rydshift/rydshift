@@ -4,17 +4,16 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsStatusItem {
-    /// `AppKit.NSStatusItem.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
-    pub fn is_visible(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSStatusItem.variableLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "variableLength"))]
+    pub fn variable_length(platform: Platform) -> f64 {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSStatusItem.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible", set))]
-    pub fn set_is_visible(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSStatusItem.squareLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareLength"))]
+    pub fn square_length(platform: Platform) -> f64 {
+        platform.never()
     }
 
     /// `AppKit.NSStatusItem.init()`.

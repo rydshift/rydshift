@@ -3,210 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScriptClassDescription {
-    /// `Foundation.NSScriptClassDescription.suiteName`.
+impl NsRegularExpression {
+    /// `Foundation.NSRegularExpression.stringByReplacingMatches(in:options:range:withTemplate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "suiteName", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(method = "stringByReplacingMatches(in:options:range:withTemplate:)")
     )]
-    pub fn suite_name(&self) -> Option<String> {
+    pub fn string_by_replacing_matches(
+        &self,
+        string: &str,
+        options: NsRegularExpressionMatchingOptions,
+        range: NsRange,
+        templ: &str,
+    ) -> String {
+        let _ = (string, options, range, templ);
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptClassDescription.className`.
+    /// `Foundation.NSRegularExpression.replaceMatches(in:options:range:withTemplate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "className", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(method = "replaceMatches(in:options:range:withTemplate:)")
     )]
-    pub fn class_name(&self) -> Option<String> {
+    pub fn replace_matches(
+        &self,
+        string: &NsMutableString,
+        options: NsRegularExpressionMatchingOptions,
+        range: NsRange,
+        templ: &str,
+    ) -> isize {
+        let _ = (string, options, range, templ);
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptClassDescription.implementationClassName`.
+    /// `Foundation.NSRegularExpression.replacementString(for:in:offset:template:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "implementationClassName",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(method = "replacementString(for:in:offset:template:)")
     )]
-    pub fn implementation_class_name(&self) -> Option<String> {
+    pub fn replacement_string(
+        &self,
+        result: &NsTextCheckingResult,
+        string: &str,
+        offset: isize,
+        templ: &str,
+    ) -> String {
+        let _ = (result, string, offset, templ);
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptClassDescription.supportsCommand(_:)`.
+    /// `Foundation.NSRegularExpression.escapedTemplate(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "supportsCommand(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(static_method = "escapedTemplate(for:)")
     )]
-    pub fn supports_command(&self, command_description: &NsScriptCommandDescription) -> bool {
-        let _ = command_description;
+    pub fn escaped_template(platform: Platform, string: &str) -> String {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.NSRegularExpression.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsRegularExpression {
+        platform.never()
+    }
+
+    /// `Foundation.NSRegularExpression.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptClassDescription.type(forKey:)`.
+    /// `Foundation.NSRegularExpression.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "type(forKey:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn type_(&self, key: &str) -> Option<String> {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.forKey(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "forKey(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn for_key(&self, key: &str) -> Option<NsScriptClassDescription> {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.defaultSubcontainerAttributeKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "defaultSubcontainerAttributeKey",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn default_subcontainer_attribute_key(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.isLocationRequiredToCreate(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "isLocationRequiredToCreate(forKey:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn is_location_required_to_create(&self, to_many_relationship_key: &str) -> bool {
-        let _ = to_many_relationship_key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.hasProperty(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hasProperty(forKey:)", available = "macOS 15.0")
-    )]
-    pub fn has_property(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.hasOrderedToManyRelationship(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "hasOrderedToManyRelationship(forKey:)",
-            available = "macOS 15.0"
-        )
-    )]
-    pub fn has_ordered_to_many_relationship(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-}
-
-impl NsScriptClassDescription {
-    /// `Foundation.NSScriptClassDescription.hasReadableProperty(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hasReadableProperty(forKey:)", available = "macOS 15.0")
-    )]
-    pub fn has_readable_property(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.hasWritableProperty(forKey:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hasWritableProperty(forKey:)", available = "macOS 15.0")
-    )]
-    pub fn has_writable_property(&self, key: &str) -> bool {
-        let _ = key;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSScriptClassDescription.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsScriptClassDescription {
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `Foundation.NSScriptCoercionHandler`.
+/// `Foundation.NSRegularExpression.MatchingFlags`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSScriptCoercionHandler",
-        available = "macOS 15.0, macCatalyst 18.0"
-    )
+    rydshift_tool::apple(raw = "Foundation.NSRegularExpression.MatchingFlags", options)
 )]
-pub struct NsScriptCoercionHandler {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsRegularExpressionMatchingFlags(pub usize);
 
-impl Clone for NsScriptCoercionHandler {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl std::ops::BitOr for NsRegularExpressionMatchingFlags {
+    type Output = NsRegularExpressionMatchingFlags;
+
+    fn bitor(self, other: NsRegularExpressionMatchingFlags) -> NsRegularExpressionMatchingFlags {
+        NsRegularExpressionMatchingFlags(self.0 | other.0)
     }
 }
 
-impl NsScriptCoercionHandler {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
+impl NsRegularExpressionMatchingFlags {
+    /// `Foundation.NSRegularExpression.MatchingFlags.progress`.
+    pub const PROGRESS: NsRegularExpressionMatchingFlags = NsRegularExpressionMatchingFlags(1);
 
-    /// The value, where `object` is a `Foundation.NSScriptCoercionHandler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsScriptCoercionHandler> {
-        let _ = object;
-        None
-    }
+    /// `Foundation.NSRegularExpression.MatchingFlags.completed`.
+    pub const COMPLETED: NsRegularExpressionMatchingFlags = NsRegularExpressionMatchingFlags(2);
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsScriptCoercionHandler) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.NSRegularExpression.MatchingFlags.hitEnd`.
+    pub const HIT_END: NsRegularExpressionMatchingFlags = NsRegularExpressionMatchingFlags(4);
+
+    /// `Foundation.NSRegularExpression.MatchingFlags.requiredEnd`.
+    pub const REQUIRED_END: NsRegularExpressionMatchingFlags = NsRegularExpressionMatchingFlags(8);
+
+    /// `Foundation.NSRegularExpression.MatchingFlags.internalError`.
+    pub const INTERNAL_ERROR: NsRegularExpressionMatchingFlags =
+        NsRegularExpressionMatchingFlags(16);
+}
+
+/// `Foundation.NSRegularExpression.MatchingOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSRegularExpression.MatchingOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsRegularExpressionMatchingOptions(pub usize);
+
+impl std::ops::BitOr for NsRegularExpressionMatchingOptions {
+    type Output = NsRegularExpressionMatchingOptions;
+
+    fn bitor(
+        self,
+        other: NsRegularExpressionMatchingOptions,
+    ) -> NsRegularExpressionMatchingOptions {
+        NsRegularExpressionMatchingOptions(self.0 | other.0)
     }
 }
 
-impl NsScriptCoercionHandler {
-    /// `Foundation.NSScriptCoercionHandler.shared()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_method = "shared()",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn shared(platform: Platform) -> NsScriptCoercionHandler {
-        platform.never()
-    }
+impl NsRegularExpressionMatchingOptions {
+    /// `Foundation.NSRegularExpression.MatchingOptions.reportProgress`.
+    pub const REPORT_PROGRESS: NsRegularExpressionMatchingOptions =
+        NsRegularExpressionMatchingOptions(1);
 
-    /// `Foundation.NSScriptCoercionHandler.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsScriptCoercionHandler {
-        platform.never()
+    /// `Foundation.NSRegularExpression.MatchingOptions.reportCompletion`.
+    pub const REPORT_COMPLETION: NsRegularExpressionMatchingOptions =
+        NsRegularExpressionMatchingOptions(2);
+
+    /// `Foundation.NSRegularExpression.MatchingOptions.anchored`.
+    pub const ANCHORED: NsRegularExpressionMatchingOptions = NsRegularExpressionMatchingOptions(4);
+
+    /// `Foundation.NSRegularExpression.MatchingOptions.withTransparentBounds`.
+    pub const WITH_TRANSPARENT_BOUNDS: NsRegularExpressionMatchingOptions =
+        NsRegularExpressionMatchingOptions(8);
+
+    /// `Foundation.NSRegularExpression.MatchingOptions.withoutAnchoringBounds`.
+    pub const WITHOUT_ANCHORING_BOUNDS: NsRegularExpressionMatchingOptions =
+        NsRegularExpressionMatchingOptions(16);
+}
+
+/// `Foundation.NSRegularExpression.Options`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSRegularExpression.Options", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsRegularExpressionOptions(pub usize);
+
+impl std::ops::BitOr for NsRegularExpressionOptions {
+    type Output = NsRegularExpressionOptions;
+
+    fn bitor(self, other: NsRegularExpressionOptions) -> NsRegularExpressionOptions {
+        NsRegularExpressionOptions(self.0 | other.0)
     }
+}
+
+impl NsRegularExpressionOptions {
+    /// `Foundation.NSRegularExpression.Options.caseInsensitive`.
+    pub const CASE_INSENSITIVE: NsRegularExpressionOptions = NsRegularExpressionOptions(1);
+
+    /// `Foundation.NSRegularExpression.Options.allowCommentsAndWhitespace`.
+    pub const ALLOW_COMMENTS_AND_WHITESPACE: NsRegularExpressionOptions =
+        NsRegularExpressionOptions(2);
+
+    /// `Foundation.NSRegularExpression.Options.ignoreMetacharacters`.
+    pub const IGNORE_METACHARACTERS: NsRegularExpressionOptions = NsRegularExpressionOptions(4);
+
+    /// `Foundation.NSRegularExpression.Options.dotMatchesLineSeparators`.
+    pub const DOT_MATCHES_LINE_SEPARATORS: NsRegularExpressionOptions =
+        NsRegularExpressionOptions(8);
+
+    /// `Foundation.NSRegularExpression.Options.anchorsMatchLines`.
+    pub const ANCHORS_MATCH_LINES: NsRegularExpressionOptions = NsRegularExpressionOptions(16);
+
+    /// `Foundation.NSRegularExpression.Options.useUnixLineSeparators`.
+    pub const USE_UNIX_LINE_SEPARATORS: NsRegularExpressionOptions = NsRegularExpressionOptions(32);
+
+    /// `Foundation.NSRegularExpression.Options.useUnicodeWordBoundaries`.
+    pub const USE_UNICODE_WORD_BOUNDARIES: NsRegularExpressionOptions =
+        NsRegularExpressionOptions(64);
 }

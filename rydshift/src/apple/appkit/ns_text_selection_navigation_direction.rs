@@ -142,75 +142,68 @@ impl NsTextStorage {
 }
 
 impl NsTextStorage {
-    /// `AppKit.NSTextStorage.layoutManagers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManagers"))]
-    pub fn layout_managers(&self) -> Vec<NsLayoutManager> {
+    /// `AppKit.NSTextStorage.attributeRuns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributeRuns"))]
+    pub fn attribute_runs(&self) -> Vec<NsTextStorage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextStorage.addLayoutManager(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addLayoutManager(_:)"))]
-    pub fn add_layout_manager(&self, a_layout_manager: &NsLayoutManager) {
-        let _ = a_layout_manager;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextStorage.removeLayoutManager(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeLayoutManager(_:)"))]
-    pub fn remove_layout_manager(&self, a_layout_manager: &NsLayoutManager) {
-        let _ = a_layout_manager;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextStorage.editedMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedMask"))]
-    pub fn edited_mask(&self) -> NsTextStorageEditActions {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextStorage.editedRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editedRange"))]
-    pub fn edited_range(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextStorage.changeInLength`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeInLength"))]
-    pub fn change_in_length(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextStorage.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsTextStorageDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextStorage.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsTextStorageDelegate>) {
+    /// Sets `AppKit.NSTextStorage.attributeRuns`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributeRuns", set))]
+    pub fn set_attribute_runs(&self, value: &[&NsTextStorage]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextStorage.edited(_:range:changeInLength:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "edited(_:range:changeInLength:)")
-    )]
-    pub fn edited(
-        &self,
-        edited_mask: NsTextStorageEditActions,
-        edited_range: NsRange,
-        delta: isize,
-    ) {
-        let _ = (edited_mask, edited_range, delta);
+    /// `AppKit.NSTextStorage.paragraphs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphs"))]
+    pub fn paragraphs(&self) -> Vec<NsTextStorage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextStorage.processEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "processEditing()"))]
-    pub fn process_editing(&self) {
+    /// Sets `AppKit.NSTextStorage.paragraphs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphs", set))]
+    pub fn set_paragraphs(&self, value: &[&NsTextStorage]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextStorage.words`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "words"))]
+    pub fn words(&self) -> Vec<NsTextStorage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextStorage.words`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "words", set))]
+    pub fn set_words(&self, value: &[&NsTextStorage]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextStorage.characters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characters"))]
+    pub fn characters(&self) -> Vec<NsTextStorage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextStorage.characters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characters", set))]
+    pub fn set_characters(&self, value: &[&NsTextStorage]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextStorage.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<NsFont> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextStorage.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&NsFont>) {
+        let _ = value;
         match self.absent {}
     }
 }

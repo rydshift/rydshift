@@ -201,6 +201,12 @@ impl UiImageSymbolConfiguration {
         let _ = coder;
         platform.never()
     }
+
+    /// `UIKit.UIImage.SymbolConfiguration.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiImageSymbolConfiguration {
+        platform.never()
+    }
 }
 
 /// `UIKit.UIImage.SymbolScale`.
@@ -224,8 +230,3 @@ impl UiImageSymbolScale {
     /// `UIKit.UIImage.SymbolScale.large`.
     pub const LARGE: UiImageSymbolScale = UiImageSymbolScale(3);
 }
-
-/// `UIKit.UIImage.SymbolWeight`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIImage.SymbolWeight"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiImageSymbolWeight(pub isize);

@@ -3,204 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlRequest {
-    /// Sets `Foundation.URLRequest.assumesHTTP3Capable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable", set))]
-    pub fn set_assumes_http3_capable(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.attribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
-    pub fn attribution(&self) -> NsurlRequestAttribution {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLRequest.attribution`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution", set))]
-    pub fn set_attribution(&mut self, value: NsurlRequestAttribution) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.requiresDNSSECValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
-    pub fn requires_dnssec_validation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLRequest.requiresDNSSECValidation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
-    )]
-    pub fn set_requires_dnssec_validation(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.allowsPersistentDNS`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
-    pub fn allows_persistent_dns(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLRequest.allowsPersistentDNS`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS", set))]
-    pub fn set_allows_persistent_dns(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.httpMethod`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
-    pub fn http_method(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLRequest.httpMethod`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod", set))]
-    pub fn set_http_method(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.value(forHTTPHeaderField:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forHTTPHeaderField:)"))]
-    pub fn value(&self, field: &str) -> Option<String> {
-        let _ = field;
-        match self.absent {}
-    }
-}
-
-impl UrlRequest {
-    /// `Foundation.URLRequest.setValue(_:forHTTPHeaderField:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setValue(_:forHTTPHeaderField:)")
-    )]
-    pub fn set_value(&mut self, value: Option<&str>, field: &str) {
-        let _ = (value, field);
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.addValue(_:forHTTPHeaderField:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addValue(_:forHTTPHeaderField:)")
-    )]
-    pub fn add_value(&mut self, value: &str, field: &str) {
-        let _ = (value, field);
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.httpBody`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
-    pub fn http_body(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLRequest.httpBody`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody", set))]
-    pub fn set_http_body(&mut self, value: Option<&[u8]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.httpBodyStream`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
-    pub fn http_body_stream(&self) -> Option<InputStream> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLRequest.httpBodyStream`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream", set))]
-    pub fn set_http_body_stream(&mut self, value: Option<&InputStream>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.httpShouldHandleCookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
-    pub fn http_should_handle_cookies(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLRequest.httpShouldHandleCookies`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "httpShouldHandleCookies", set)
-    )]
-    pub fn set_http_should_handle_cookies(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.cookiePartitionIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "cookiePartitionIdentifier",
-            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
-        )
-    )]
-    pub fn cookie_partition_identifier(
-        &self,
-        since: SinceMacos15_2Ios18_2Catalyst18_2,
-    ) -> Option<String> {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLRequest.cookiePartitionIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "cookiePartitionIdentifier",
-            set,
-            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
-        )
-    )]
-    pub fn set_cookie_partition_identifier(
-        &mut self,
-        since: SinceMacos15_2Ios18_2Catalyst18_2,
-        value: Option<&str>,
-    ) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-}
-
-impl UrlRequest {
-    /// `Foundation.URLRequest.hashValue`.
+impl UrlParseStrategy {
+    /// `Foundation.URL.ParseStrategy.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.URLRequest.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLRequest.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.URL.ParseStrategy.parse(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parse(_:)", throws))]
+    pub fn parse(&self, value: &str) -> Result<Url, Error> {
+        let _ = value;
         match self.absent {}
     }
 }
 
-/// `Foundation.URLResource`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLResource"))]
-pub struct UrlResource {
+/// `Foundation.URLProtectionSpace`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLProtectionSpace")
+)]
+pub struct UrlProtectionSpace {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UrlResource {
+impl Clone for UrlProtectionSpace {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlProtectionSpace {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLProtectionSpace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlProtectionSpace> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlProtectionSpace) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlProtectionSpace {
+    /// `Foundation.URLProtectionSpace.init(host:port:protocol:realm:authenticationMethod:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(host:port:protocol:realm:authenticationMethod:)")
+    )]
+    pub fn with_host_port_protocol_realm_authentication_method(
+        platform: Platform,
+        host: &str,
+        port: isize,
+        protocol: Option<&str>,
+        realm: Option<&str>,
+        authentication_method: Option<&str>,
+    ) -> UrlProtectionSpace {
+        let _ = (host, port, protocol, realm, authentication_method);
+        platform.never()
+    }
+
+    /// `Foundation.URLProtectionSpace.init(proxyHost:port:type:realm:authenticationMethod:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(proxyHost:port:type:realm:authenticationMethod:)")
+    )]
+    pub fn with_proxy_host_port_type_realm_authentication_method(
+        platform: Platform,
+        host: &str,
+        port: isize,
+        type_: Option<&str>,
+        realm: Option<&str>,
+        authentication_method: Option<&str>,
+    ) -> UrlProtectionSpace {
+        let _ = (host, port, type_, realm, authentication_method);
+        platform.never()
+    }
+
+    /// `Foundation.URLProtectionSpace.realm`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "realm"))]
+    pub fn realm(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.receivesCredentialSecurely`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "receivesCredentialSecurely")
+    )]
+    pub fn receives_credential_securely(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
+    pub fn host(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
+    pub fn port(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.proxyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "proxyType"))]
+    pub fn proxy_type(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.protocol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "protocol"))]
+    pub fn protocol(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.authenticationMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "authenticationMethod"))]
+    pub fn authentication_method(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.isProxy()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isProxy()"))]
+    pub fn is_proxy(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UrlProtectionSpace {
+    /// `Foundation.URLProtectionSpace.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UrlProtectionSpace> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.URLProtectionSpace.distinguishedNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "distinguishedNames"))]
+    pub fn distinguished_names(&self) -> Option<Vec<Vec<u8>>> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UrlProtectionSpace {
+        platform.never()
+    }
+
+    /// `Foundation.URLProtectionSpace.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLProtectionSpace.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `Foundation.URLProtocol`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLProtocol"))]
+pub struct UrlProtocol {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlProtocol {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlProtocol {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLProtocol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlProtocol> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlProtocol) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -3,219 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTableView {
-    /// `UIKit.UITableView.init(frame:style:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:style:)"))]
-    pub fn with_frame_style(
-        main: MainThread,
-        frame: CgRect,
-        style: UiTableViewStyle,
-    ) -> UiTableView {
-        let _ = (frame, style);
-        main.never()
-    }
-
-    /// `UIKit.UITableView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTableView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UITableView.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> UiTableViewStyle {
+impl UiTabGroup {
+    /// `UIKit.UITabGroup.selectedChild`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedChild"))]
+    pub fn selected_child(&self) -> Option<UiTab> {
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.dataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource"))]
-    pub fn data_source(&self) -> Option<AnyUiTableViewDataSource> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.dataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
-    pub fn set_data_source(&self, value: Option<&AnyUiTableViewDataSource>) {
+    /// Sets `UIKit.UITabGroup.selectedChild`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedChild", set))]
+    pub fn set_selected_child(&self, value: Option<&UiTab>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiTableViewDelegate> {
+    /// `UIKit.UITabGroup.defaultChildIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultChildIdentifier"))]
+    pub fn default_child_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiTableViewDelegate>) {
+    /// Sets `UIKit.UITabGroup.defaultChildIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "defaultChildIdentifier", set)
+    )]
+    pub fn set_default_child_identifier(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.prefetchDataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource"))]
-    pub fn prefetch_data_source(&self) -> Option<AnyUiTableViewDataSourcePrefetching> {
+    /// `UIKit.UITabGroup.children`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
+    pub fn children(&self) -> Vec<UiTab> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.prefetchDataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource", set))]
-    pub fn set_prefetch_data_source(&self, value: Option<&AnyUiTableViewDataSourcePrefetching>) {
+    /// Sets `UIKit.UITabGroup.children`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children", set))]
+    pub fn set_children(&self, value: &[&UiTab]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.isPrefetchingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled"))]
-    pub fn is_prefetching_enabled(&self) -> bool {
+    /// `UIKit.UITabGroup.displayOrderIdentifiers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayOrderIdentifiers"))]
+    pub fn display_order_identifiers(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabGroup.displayOrderIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "displayOrderIdentifiers", set)
+    )]
+    pub fn set_display_order_identifiers(&self, value: &[&str]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabGroup.allowsReordering`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsReordering"))]
+    pub fn allows_reordering(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabGroup.allowsReordering`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsReordering", set))]
+    pub fn set_allows_reordering(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.isPrefetchingEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled", set))]
-    pub fn set_is_prefetching_enabled(&self, value: bool) {
+impl UiTabGroup {
+    /// `UIKit.UITabGroup.displayOrder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayOrder"))]
+    pub fn display_order(&self) -> Vec<UiTab> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabGroup.tab(forIdentifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tab(forIdentifier:)"))]
+    pub fn tab(&self, identifier: &str) -> Option<UiTab> {
+        let _ = identifier;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITabGroup.managingNavigationController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "managingNavigationController")
+    )]
+    pub fn managing_navigation_controller(&self) -> Option<UiNavigationController> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITabGroup.managingNavigationController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "managingNavigationController", set)
+    )]
+    pub fn set_managing_navigation_controller(&self, value: Option<&UiNavigationController>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.dragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragDelegate"))]
-    pub fn drag_delegate(&self) -> Option<AnyUiTableViewDragDelegate> {
+    /// `UIKit.UITabGroup.sidebarActions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarActions"))]
+    pub fn sidebar_actions(&self) -> Vec<UiAction> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.dragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragDelegate", set))]
-    pub fn set_drag_delegate(&self, value: Option<&AnyUiTableViewDragDelegate>) {
+    /// Sets `UIKit.UITabGroup.sidebarActions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarActions", set))]
+    pub fn set_sidebar_actions(&self, value: &[&UiAction]) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.dropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropDelegate"))]
-    pub fn drop_delegate(&self) -> Option<AnyUiTableViewDropDelegate> {
+    /// `UIKit.UITabGroup.sidebarAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarAppearance"))]
+    pub fn sidebar_appearance(&self) -> UiTabGroupSidebarAppearance {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.dropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dropDelegate", set))]
-    pub fn set_drop_delegate(&self, value: Option<&AnyUiTableViewDropDelegate>) {
+    /// Sets `UIKit.UITabGroup.sidebarAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sidebarAppearance", set))]
+    pub fn set_sidebar_appearance(&self, value: UiTabGroupSidebarAppearance) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight"))]
-    pub fn row_height(&self) -> f64 {
+    /// `UIKit.UITabGroup.isSidebarDestination`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isSidebarDestination",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn is_sidebar_destination(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.rowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowHeight", set))]
-    pub fn set_row_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.sectionHeaderHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderHeight"))]
-    pub fn section_header_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.sectionHeaderHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderHeight", set))]
-    pub fn set_section_header_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.sectionFooterHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionFooterHeight"))]
-    pub fn section_footer_height(&self) -> f64 {
+    /// Sets `UIKit.UITabGroup.isSidebarDestination`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isSidebarDestination",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_is_sidebar_destination(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 }
 
-impl UiTableView {
-    /// Sets `UIKit.UITableView.sectionFooterHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionFooterHeight", set))]
-    pub fn set_section_footer_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
+impl UiTabGroup {
+    /// `UIKit.UITabGroup.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabGroup {
+        main.never()
     }
+}
 
-    /// `UIKit.UITableView.estimatedRowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedRowHeight"))]
-    pub fn estimated_row_height(&self) -> f64 {
-        match self.absent {}
-    }
+/// `UIKit.UITabGroup.SidebarAppearance`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITabGroup.SidebarAppearance")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTabGroupSidebarAppearance(pub usize);
 
-    /// Sets `UIKit.UITableView.estimatedRowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedRowHeight", set))]
-    pub fn set_estimated_row_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+impl UiTabGroupSidebarAppearance {
+    /// `UIKit.UITabGroup.SidebarAppearance.automatic`.
+    pub const AUTOMATIC: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(0);
 
-    /// `UIKit.UITableView.estimatedSectionHeaderHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "estimatedSectionHeaderHeight")
-    )]
-    pub fn estimated_section_header_height(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `UIKit.UITabGroup.SidebarAppearance.inline`.
+    pub const INLINE: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(1);
 
-    /// Sets `UIKit.UITableView.estimatedSectionHeaderHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "estimatedSectionHeaderHeight", set)
-    )]
-    pub fn set_estimated_section_header_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UITabGroup.SidebarAppearance.rootSection`.
+    pub const ROOT_SECTION: UiTabGroupSidebarAppearance = UiTabGroupSidebarAppearance(2);
+}
 
-    /// `UIKit.UITableView.estimatedSectionFooterHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "estimatedSectionFooterHeight")
-    )]
-    pub fn estimated_section_footer_height(&self) -> f64 {
-        match self.absent {}
-    }
+/// `UIKit.UITab.Placement`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITab.Placement"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTabPlacement(pub isize);
 
-    /// Sets `UIKit.UITableView.estimatedSectionFooterHeight`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "estimatedSectionFooterHeight", set)
-    )]
-    pub fn set_estimated_section_footer_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+impl UiTabPlacement {
+    /// `UIKit.UITab.Placement.automatic`.
+    pub const AUTOMATIC: UiTabPlacement = UiTabPlacement(0);
 
-    /// `UIKit.UITableView.fillerRowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillerRowHeight"))]
-    pub fn filler_row_height(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `UIKit.UITab.Placement.default`.
+    pub const DEFAULT: UiTabPlacement = UiTabPlacement(1);
 
-    /// Sets `UIKit.UITableView.fillerRowHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fillerRowHeight", set))]
-    pub fn set_filler_row_height(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UITab.Placement.optional`.
+    pub const OPTIONAL: UiTabPlacement = UiTabPlacement(2);
 
-    /// `UIKit.UITableView.sectionHeaderTopPadding`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionHeaderTopPadding"))]
-    pub fn section_header_top_padding(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `UIKit.UITab.Placement.movable`.
+    pub const MOVABLE: UiTabPlacement = UiTabPlacement(3);
+
+    /// `UIKit.UITab.Placement.pinned`.
+    pub const PINNED: UiTabPlacement = UiTabPlacement(4);
+
+    /// `UIKit.UITab.Placement.fixed`.
+    pub const FIXED: UiTabPlacement = UiTabPlacement(5);
+
+    /// `UIKit.UITab.Placement.sidebarOnly`.
+    pub const SIDEBAR_ONLY: UiTabPlacement = UiTabPlacement(6);
 }

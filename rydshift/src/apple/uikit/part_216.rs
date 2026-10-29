@@ -4,6 +4,73 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiImagePickerController {
+    /// Sets `UIKit.UIImagePickerController.allowsEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEditing", set))]
+    pub fn set_allows_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImagePickerController.videoMaximumDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoMaximumDuration"))]
+    pub fn video_maximum_duration(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImagePickerController.videoMaximumDuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoMaximumDuration", set))]
+    pub fn set_video_maximum_duration(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImagePickerController.videoQuality`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoQuality"))]
+    pub fn video_quality(&self) -> UiImagePickerControllerQualityType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImagePickerController.videoQuality`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "videoQuality", set))]
+    pub fn set_video_quality(&self, value: UiImagePickerControllerQualityType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImagePickerController.showsCameraControls`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsCameraControls"))]
+    pub fn shows_camera_controls(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImagePickerController.showsCameraControls`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsCameraControls", set))]
+    pub fn set_shows_camera_controls(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImagePickerController.cameraOverlayView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraOverlayView"))]
+    pub fn camera_overlay_view(&self) -> Option<UiView> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIImagePickerController.cameraOverlayView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraOverlayView", set))]
+    pub fn set_camera_overlay_view(&self, value: Option<&UiView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImagePickerController.cameraViewTransform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraViewTransform"))]
+    pub fn camera_view_transform(&self) -> CgAffineTransform {
+        match self.absent {}
+    }
+}
+
+impl UiImagePickerController {
     /// Sets `UIKit.UIImagePickerController.cameraViewTransform`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "cameraViewTransform", set))]
     pub fn set_camera_view_transform(&self, value: CgAffineTransform) {
@@ -146,67 +213,3 @@ impl UiImagePickerControllerCameraDevice {
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UiImagePickerControllerCameraFlashMode(pub isize);
-
-impl UiImagePickerControllerCameraFlashMode {
-    /// `UIKit.UIImagePickerController.CameraFlashMode.off`.
-    pub const OFF: UiImagePickerControllerCameraFlashMode =
-        UiImagePickerControllerCameraFlashMode(-1);
-
-    /// `UIKit.UIImagePickerController.CameraFlashMode.auto`.
-    pub const AUTO: UiImagePickerControllerCameraFlashMode =
-        UiImagePickerControllerCameraFlashMode(0);
-
-    /// `UIKit.UIImagePickerController.CameraFlashMode.on`.
-    pub const ON: UiImagePickerControllerCameraFlashMode =
-        UiImagePickerControllerCameraFlashMode(1);
-}
-
-/// `any UIKit.UIImagePickerControllerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIImagePickerControllerDelegate", main_actor)
-)]
-pub struct AnyUiImagePickerControllerDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiImagePickerControllerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiImagePickerControllerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiImagePickerControllerDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiImagePickerControllerDelegate {
-    /// An object that conforms to `UIKit.UIImagePickerControllerDelegate` by `value`'s impl of `UiImagePickerControllerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiImagePickerControllerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiImagePickerControllerDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.UIImagePickerControllerDelegate`, which a type conforms to through an adapter: `AnyUiImagePickerControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIImagePickerControllerDelegate")
-)]
-pub trait UiImagePickerControllerDelegate: Sized + 'static {
-    optional_requirement!("imagePickerControllerDidCancel(_:)" fn image_picker_controller_did_cancel(&self, main: MainThread, picker: UiImagePickerController));
-}

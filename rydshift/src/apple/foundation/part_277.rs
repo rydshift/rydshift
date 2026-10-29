@@ -3,186 +3,220 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl TimeZone {
-    /// `Foundation.TimeZone.knownTimeZoneIdentifiers`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "knownTimeZoneIdentifiers")
-    )]
-    pub fn known_time_zone_identifiers(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
+impl StreamStatus {
+    /// `Foundation.Stream.Status.notOpen`.
+    pub const NOT_OPEN: StreamStatus = StreamStatus(0);
 
-    /// `Foundation.TimeZone.timeZoneDataVersion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "timeZoneDataVersion")
-    )]
-    pub fn time_zone_data_version(platform: Platform) -> String {
-        platform.never()
-    }
+    /// `Foundation.Stream.Status.opening`.
+    pub const OPENING: StreamStatus = StreamStatus(1);
 
-    /// `Foundation.TimeZone.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(platform: Platform, identifier: &str) -> Option<TimeZone> {
-        let _ = identifier;
-        platform.never()
-    }
+    /// `Foundation.Stream.Status.open`.
+    pub const OPEN: StreamStatus = StreamStatus(2);
 
-    /// `Foundation.TimeZone.init(secondsFromGMT:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(secondsFromGMT:)"))]
-    pub fn with_seconds_from_gmt(platform: Platform, seconds: isize) -> Option<TimeZone> {
-        let _ = seconds;
-        platform.never()
-    }
+    /// `Foundation.Stream.Status.reading`.
+    pub const READING: StreamStatus = StreamStatus(3);
 
-    /// `Foundation.TimeZone.init(abbreviation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(abbreviation:)"))]
-    pub fn with_abbreviation(platform: Platform, abbreviation: &str) -> Option<TimeZone> {
-        let _ = abbreviation;
-        platform.never()
-    }
+    /// `Foundation.Stream.Status.writing`.
+    pub const WRITING: StreamStatus = StreamStatus(4);
 
-    /// `Foundation.TimeZone.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> TimeZone {
-        platform.never()
-    }
+    /// `Foundation.Stream.Status.atEnd`.
+    pub const AT_END: StreamStatus = StreamStatus(5);
 
-    /// `Foundation.TimeZone.autoupdatingCurrent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "autoupdatingCurrent")
-    )]
-    pub fn autoupdating_current(platform: Platform) -> TimeZone {
-        platform.never()
-    }
+    /// `Foundation.Stream.Status.closed`.
+    pub const CLOSED: StreamStatus = StreamStatus(6);
 
-    /// `Foundation.TimeZone.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.secondsFromGMT(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "secondsFromGMT(for:)"))]
-    pub fn seconds_from_gmt(&self, date: &Date) -> isize {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.abbreviation(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abbreviation(for:)"))]
-    pub fn abbreviation(&self, date: &Date) -> Option<String> {
-        let _ = date;
-        match self.absent {}
-    }
+    /// `Foundation.Stream.Status.error`.
+    pub const ERROR: StreamStatus = StreamStatus(7);
 }
 
-impl TimeZone {
-    /// `Foundation.TimeZone.isDaylightSavingTime(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDaylightSavingTime(for:)"))]
-    pub fn is_daylight_saving_time(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.daylightSavingTimeOffset(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "daylightSavingTimeOffset(for:)")
-    )]
-    pub fn daylight_saving_time_offset(&self, date: &Date) -> f64 {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition(after:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "nextDaylightSavingTimeTransition(after:)")
-    )]
-    pub fn next_daylight_saving_time_transition_after(&self, date: &Date) -> Option<Date> {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "nextDaylightSavingTimeTransition")
-    )]
-    pub fn next_daylight_saving_time_transition(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.localizedName(for:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedName(for:locale:)"))]
-    pub fn localized_name(
-        &self,
-        style: NsTimeZoneNameStyle,
-        locale: Option<&Locale>,
-    ) -> Option<String> {
-        let _ = (style, locale);
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.gmt`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gmt"))]
-    pub fn gmt(platform: Platform) -> TimeZone {
-        platform.never()
-    }
-
-    /// `Foundation.TimeZone.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.TimeZone.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.Timer`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Timer"))]
-pub struct Timer {
+/// `Foundation.StringEncodingDetectionOptionsKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StringEncodingDetectionOptionsKey")
+)]
+pub struct StringEncodingDetectionOptionsKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for Timer {
+impl Clone for StringEncodingDetectionOptionsKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Timer {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl StringEncodingDetectionOptionsKey {
+    /// `Foundation.StringEncodingDetectionOptionsKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
+        platform: Platform,
+        raw_value: &str,
+    ) -> StringEncodingDetectionOptionsKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.suggestedEncodingsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "suggestedEncodingsKey")
+    )]
+    pub fn suggested_encodings_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.disallowedEncodingsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "disallowedEncodingsKey")
+    )]
+    pub fn disallowed_encodings_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.useOnlySuggestedEncodingsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "useOnlySuggestedEncodingsKey")
+    )]
+    pub fn use_only_suggested_encodings_key(
+        platform: Platform,
+    ) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.allowLossyKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowLossyKey"))]
+    pub fn allow_lossy_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.fromWindowsKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fromWindowsKey"))]
+    pub fn from_windows_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.lossySubstitutionKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "lossySubstitutionKey")
+    )]
+    pub fn lossy_substitution_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+
+    /// `Foundation.StringEncodingDetectionOptionsKey.likelyLanguageKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "likelyLanguageKey"))]
+    pub fn likely_language_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+        platform.never()
+    }
+}
+
+/// `Foundation.StringStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.StringStyle"))]
+pub struct StringStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for StringStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl StringStyle {
+    /// `Foundation.StringStyle.format(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
+    pub fn format(&self, value: &str) -> String {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.Timer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<Timer> {
-        let _ = object;
-        None
+    /// `Foundation.StringStyle.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.StringTransform`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StringTransform")
+)]
+pub struct StringTransform {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for StringTransform {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl StringTransform {
+    /// `Foundation.StringTransform.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> StringTransform {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &Timer) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.StringTransform.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StringTransform {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToKatakana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToKatakana"))]
+    pub fn latin_to_katakana(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToHiragana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHiragana"))]
+    pub fn latin_to_hiragana(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToHangul`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHangul"))]
+    pub fn latin_to_hangul(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToArabic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToArabic"))]
+    pub fn latin_to_arabic(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToHebrew`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHebrew"))]
+    pub fn latin_to_hebrew(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToThai`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToThai"))]
+    pub fn latin_to_thai(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToCyrillic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToCyrillic"))]
+    pub fn latin_to_cyrillic(platform: Platform) -> StringTransform {
+        platform.never()
+    }
+
+    /// `Foundation.StringTransform.latinToGreek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToGreek"))]
+    pub fn latin_to_greek(platform: Platform) -> StringTransform {
+        platform.never()
     }
 }

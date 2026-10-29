@@ -102,6 +102,12 @@ impl UiStoryboardSegue {
     pub fn perform(&self) {
         match self.absent {}
     }
+
+    /// `UIKit.UIStoryboardSegue.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStoryboardSegue {
+        main.never()
+    }
 }
 
 /// `UIKit.UIStoryboardUnwindSegueSource`.
@@ -150,6 +156,12 @@ impl UiStoryboardUnwindSegueSource {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "source"))]
     pub fn source(&self) -> UiViewController {
         match self.absent {}
+    }
+
+    /// `UIKit.UIStoryboardUnwindSegueSource.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiStoryboardUnwindSegueSource {
+        main.never()
     }
 }
 

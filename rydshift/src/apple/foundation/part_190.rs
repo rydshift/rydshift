@@ -4,189 +4,249 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsObject {
-    /// `ObjectiveC.NSObject.scriptingContains(_:)`.
+    /// `ObjectiveC.NSObject.didChange(_:valuesAt:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "didChange(_:valuesAt:forKey:)")
+    )]
+    pub fn did_change(&self, change_kind: NsKeyValueChange, indexes: &IndexSet, key: &str) {
+        let _ = (change_kind, indexes, key);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.automaticallyNotifiesObservers(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "automaticallyNotifiesObservers(forKey:)")
+    )]
+    pub fn automatically_notifies_observers(platform: Platform, key: &str) -> bool {
+        let _ = key;
+        platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.classDescription`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "scriptingContains(_:)",
+            property = "classDescription",
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn scripting_contains(&self, object: &NsObject) -> bool {
-        let _ = object;
+    pub fn class_description(&self) -> NsClassDescription {
         match self.absent {}
     }
 
-    /// `ObjectiveC.NSObject.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.load()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "load()"))]
-    pub fn load(platform: Platform) {
-        platform.never()
-    }
-
-    /// `ObjectiveC.NSObject.initialize()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "initialize()"))]
-    pub fn initialize(platform: Platform) {
-        platform.never()
-    }
-
-    /// `ObjectiveC.NSObject.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsObject {
-        platform.never()
-    }
-
-    /// `ObjectiveC.NSObject.hash()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "hash()"))]
-    pub fn hash(platform: Platform) -> isize {
-        platform.never()
-    }
-
-    /// `ObjectiveC.NSObject.isEqual(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(_:)"))]
-    pub fn is_equal(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.hash`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hash"))]
-    pub fn hash_(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.isProxy()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isProxy()"))]
-    pub fn is_proxy(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NSOrderedCollectionChange`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NSOrderedCollectionChange")
-)]
-pub struct NsOrderedCollectionChange {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsOrderedCollectionChange {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsOrderedCollectionChange {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSOrderedCollectionChange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsOrderedCollectionChange> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsOrderedCollectionChange) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsOrderedCollectionChange {
-    /// `Foundation.NSOrderedCollectionChange.changeType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeType"))]
-    pub fn change_type(&self) -> NsCollectionChangeType {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedCollectionChange.index`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "index"))]
-    pub fn index_(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedCollectionChange.associatedIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "associatedIndex"))]
-    pub fn associated_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSOrderedCollectionChange.init(object:type:index:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:type:index:)"))]
-    pub fn with_object_type_index(
-        platform: Platform,
-        an_object: Option<&NsObject>,
-        type_: NsCollectionChangeType,
-        index: isize,
-    ) -> NsOrderedCollectionChange {
-        let _ = (an_object, type_, index);
-        platform.never()
-    }
-
-    /// `Foundation.NSOrderedCollectionChange.init(object:type:index:associatedIndex:)`.
+    /// `ObjectiveC.NSObject.attributeKeys`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(object:type:index:associatedIndex:)")
+        rydshift_tool::apple(
+            property = "attributeKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn with_object_type_index_associated_index(
-        platform: Platform,
-        an_object: Option<&NsObject>,
-        type_: NsCollectionChangeType,
-        index: isize,
-        associated_index: isize,
-    ) -> NsOrderedCollectionChange {
-        let _ = (an_object, type_, index, associated_index);
-        platform.never()
-    }
-}
-
-/// `Foundation.NSOrderedCollectionDifference`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NSOrderedCollectionDifference")
-)]
-pub struct NsOrderedCollectionDifference {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsOrderedCollectionDifference {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsOrderedCollectionDifference {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn attribute_keys(&self) -> Vec<String> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSOrderedCollectionDifference`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsOrderedCollectionDifference> {
+    /// `ObjectiveC.NSObject.toOneRelationshipKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "toOneRelationshipKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn to_one_relationship_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.toManyRelationshipKeys`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "toManyRelationshipKeys",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn to_many_relationship_keys(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.inverse(forRelationshipKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "inverse(forRelationshipKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn inverse(&self, relationship_key: &str) -> Option<String> {
+        let _ = relationship_key;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.isEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isEqual(to:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn is_equal_to(&self, object: Option<&NsObject>) -> bool {
         let _ = object;
-        None
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsOrderedCollectionDifference) -> bool {
-        let _ = other;
+    /// `ObjectiveC.NSObject.isLessThanOrEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "isLessThanOrEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_less_than_or_equal(&self, object: Option<&NsObject>) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.isLessThan(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "isLessThan(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_less_than(&self, object: Option<&NsObject>) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+}
+
+impl NsObject {
+    /// `ObjectiveC.NSObject.isGreaterThanOrEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "isGreaterThanOrEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_greater_than_or_equal(&self, object: Option<&NsObject>) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.isGreaterThan(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "isGreaterThan(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_greater_than(&self, object: Option<&NsObject>) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.isNotEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "isNotEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_not_equal(&self, object: Option<&NsObject>) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.doesContain(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "doesContain(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn does_contain(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.isLike(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "isLike(_:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn is_like(&self, object: &str) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.isCaseInsensitiveLike(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "isCaseInsensitiveLike(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn is_case_insensitive_like(&self, object: &str) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingIsEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_equal(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingIsLessThanOrEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsLessThanOrEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_less_than_or_equal(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingIsLessThan(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsLessThan(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_less_than(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingIsGreaterThanOrEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsGreaterThanOrEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_greater_than_or_equal(&self, object: &NsObject) -> bool {
+        let _ = object;
         match self.absent {}
     }
 }

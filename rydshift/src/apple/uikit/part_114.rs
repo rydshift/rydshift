@@ -4,25 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiCollectionView {
-    /// `UIKit.UICollectionView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath")
-    )]
-    pub fn remembers_last_focused_index_path(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath", set)
-    )]
-    pub fn set_remembers_last_focused_index_path(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
     /// `UIKit.UICollectionView.selectionFollowsFocus`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionFollowsFocus"))]
     pub fn selection_follows_focus(&self) -> bool {
@@ -79,9 +60,7 @@ impl UiCollectionView {
     pub fn has_active_drop(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl UiCollectionView {
     /// `UIKit.UICollectionView.isEditing`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
     pub fn is_editing(&self) -> bool {
@@ -94,7 +73,9 @@ impl UiCollectionView {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl UiCollectionView {
     /// `UIKit.UICollectionView.allowsSelectionDuringEditing`.
     #[cfg_attr(
         rydshift,
@@ -131,6 +112,24 @@ impl UiCollectionView {
     pub fn set_allows_multiple_selection_during_editing(&self, value: bool) {
         let _ = value;
         match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.elementKindSectionHeader`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "elementKindSectionHeader")
+    )]
+    pub fn element_kind_section_header(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UICollectionView.elementKindSectionFooter`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "elementKindSectionFooter")
+    )]
+    pub fn element_kind_section_footer(main: MainThread) -> String {
+        main.never()
     }
 
     /// `UIKit.UICollectionView.init(frame:)`.

@@ -92,6 +92,12 @@ impl UiSceneSession {
         main.never()
     }
 
+    /// `UIKit.UISceneSession.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSceneSession {
+        main.never()
+    }
+
     /// `UIKit.UISceneSession.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

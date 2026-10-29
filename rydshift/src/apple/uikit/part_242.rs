@@ -38,6 +38,19 @@ impl UiListContentView {
     pub fn image_layout_guide(&self) -> Option<UiLayoutGuide> {
         match self.absent {}
     }
+
+    /// `UIKit.UIListContentView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiListContentView {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UIListContentView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiListContentView {
+        main.never()
+    }
 }
 
 /// `UIKit.UIListEnvironment`.
@@ -158,72 +171,6 @@ impl UiListSeparatorConfiguration {
     /// `UIKit.UIListSeparatorConfiguration.color`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "color"))]
     pub fn color(&self) -> UiColor {
-        match self.absent {}
-    }
-}
-
-impl UiListSeparatorConfiguration {
-    /// Sets `UIKit.UIListSeparatorConfiguration.color`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "color", set))]
-    pub fn set_color(&mut self, value: &UiColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.multipleSelectionColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "multipleSelectionColor"))]
-    pub fn multiple_selection_color(&self) -> UiColor {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.multipleSelectionColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "multipleSelectionColor", set)
-    )]
-    pub fn set_multiple_selection_color(&mut self, value: &UiColor) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.visualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visualEffect"))]
-    pub fn visual_effect(&self) -> Option<UiVisualEffect> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIListSeparatorConfiguration.visualEffect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visualEffect", set))]
-    pub fn set_visual_effect(&mut self, value: Option<&UiVisualEffect>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.init(listAppearance:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(listAppearance:)"))]
-    pub fn with_list_appearance(
-        platform: Platform,
-        list_appearance: UiCollectionLayoutListConfigurationAppearance,
-    ) -> UiListSeparatorConfiguration {
-        let _ = list_appearance;
-        platform.never()
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIListSeparatorConfiguration.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }

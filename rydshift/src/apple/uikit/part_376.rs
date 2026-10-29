@@ -4,242 +4,236 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTableView {
-    /// `UIKit.UITableView.register(_:forCellReuseIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "register(_:forCellReuseIdentifier:)")
-    )]
-    pub fn register_for_cell_reuse_identifier(&self, nib: Option<&UiNib>, identifier: &str) {
-        let _ = (nib, identifier);
+    /// `UIKit.UITableView.moveSection(_:toSection:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveSection(_:toSection:)"))]
+    pub fn move_section(&self, section: isize, new_section: isize) {
+        let _ = (section, new_section);
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.register(_:forHeaderFooterViewReuseIdentifier:)`.
+    /// `UIKit.UITableView.reloadSections(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadSections(_:with:)"))]
+    pub fn reload_sections(&self, sections: &IndexSet, animation: UiTableViewRowAnimation) {
+        let _ = (sections, animation);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.insertRows(at:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRows(at:with:)"))]
+    pub fn insert_rows(&self, index_paths: &[&IndexPath], animation: UiTableViewRowAnimation) {
+        let _ = (index_paths, animation);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.deleteRows(at:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteRows(at:with:)"))]
+    pub fn delete_rows(&self, index_paths: &[&IndexPath], animation: UiTableViewRowAnimation) {
+        let _ = (index_paths, animation);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.moveRow(at:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveRow(at:to:)"))]
+    pub fn move_row(&self, index_path: &IndexPath, new_index_path: &IndexPath) {
+        let _ = (index_path, new_index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.reloadRows(at:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadRows(at:with:)"))]
+    pub fn reload_rows(&self, index_paths: &[&IndexPath], animation: UiTableViewRowAnimation) {
+        let _ = (index_paths, animation);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.reconfigureRows(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reconfigureRows(at:)"))]
+    pub fn reconfigure_rows(&self, index_paths: &[&IndexPath]) {
+        let _ = index_paths;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.hasUncommittedUpdates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUncommittedUpdates"))]
+    pub fn has_uncommitted_updates(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.reloadData()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadData()"))]
+    pub fn reload_data(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.reloadSectionIndexTitles()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadSectionIndexTitles()"))]
+    pub fn reload_section_index_titles(&self) {
+        match self.absent {}
+    }
+}
+
+impl UiTableView {
+    /// `UIKit.UITableView.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
+    pub fn is_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.isEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
+    pub fn set_is_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.setEditing(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
+    pub fn set_editing(&self, editing: bool, animated: bool) {
+        let _ = (editing, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.allowsSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection"))]
+    pub fn allows_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.allowsSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection", set))]
+    pub fn set_allows_selection(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.allowsSelectionDuringEditing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "register(_:forHeaderFooterViewReuseIdentifier:)")
+        rydshift_tool::apple(property = "allowsSelectionDuringEditing")
     )]
-    pub fn register_for_header_footer_view_reuse_identifier(
+    pub fn allows_selection_during_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.allowsSelectionDuringEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsSelectionDuringEditing", set)
+    )]
+    pub fn set_allows_selection_during_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.allowsMultipleSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
+    pub fn allows_multiple_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.allowsMultipleSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsMultipleSelection", set)
+    )]
+    pub fn set_allows_multiple_selection(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.allowsMultipleSelectionDuringEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing")
+    )]
+    pub fn allows_multiple_selection_during_editing(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl UiTableView {
+    /// Sets `UIKit.UITableView.allowsMultipleSelectionDuringEditing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsMultipleSelectionDuringEditing", set)
+    )]
+    pub fn set_allows_multiple_selection_during_editing(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.indexPathForSelectedRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathForSelectedRow"))]
+    pub fn index_path_for_selected_row(&self) -> Option<IndexPath> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.indexPathsForSelectedRows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathsForSelectedRows"))]
+    pub fn index_paths_for_selected_rows(&self) -> Option<Vec<IndexPath>> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITableView.selectRow(at:animated:scrollPosition:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectRow(at:animated:scrollPosition:)")
+    )]
+    pub fn select_row(
         &self,
-        nib: Option<&UiNib>,
-        identifier: &str,
+        index_path: Option<&IndexPath>,
+        animated: bool,
+        scroll_position: UiTableViewScrollPosition,
     ) {
-        let _ = (nib, identifier);
+        let _ = (index_path, animated, scroll_position);
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.remembersLastFocusedIndexPath`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath")
-    )]
-    pub fn remembers_last_focused_index_path(&self) -> bool {
+    /// `UIKit.UITableView.deselectRow(at:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectRow(at:animated:)"))]
+    pub fn deselect_row(&self, index_path: &IndexPath, animated: bool) {
+        let _ = (index_path, animated);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.remembersLastFocusedIndexPath`.
+    /// `UIKit.UITableView.sectionIndexMinimumDisplayRowCount`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "remembersLastFocusedIndexPath", set)
+        rydshift_tool::apple(property = "sectionIndexMinimumDisplayRowCount")
     )]
-    pub fn set_remembers_last_focused_index_path(&self, value: bool) {
+    pub fn section_index_minimum_display_row_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITableView.sectionIndexMinimumDisplayRowCount`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "sectionIndexMinimumDisplayRowCount", set)
+    )]
+    pub fn set_section_index_minimum_display_row_count(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.selectionFollowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionFollowsFocus"))]
-    pub fn selection_follows_focus(&self) -> bool {
+    /// `UIKit.UITableView.sectionIndexColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionIndexColor"))]
+    pub fn section_index_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITableView.selectionFollowsFocus`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "selectionFollowsFocus", set)
-    )]
-    pub fn set_selection_follows_focus(&self, value: bool) {
+    /// Sets `UIKit.UITableView.sectionIndexColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sectionIndexColor", set))]
+    pub fn set_section_index_color(&self, value: Option<&UiColor>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITableView.allowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus"))]
-    pub fn allows_focus(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.allowsFocus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocus", set))]
-    pub fn set_allows_focus(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.allowsFocusDuringEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFocusDuringEditing"))]
-    pub fn allows_focus_during_editing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.allowsFocusDuringEditing`.
+    /// `UIKit.UITableView.sectionIndexBackgroundColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsFocusDuringEditing", set)
+        rydshift_tool::apple(property = "sectionIndexBackgroundColor")
     )]
-    pub fn set_allows_focus_during_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl UiTableView {
-    /// `UIKit.UITableView.dragInteractionEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dragInteractionEnabled"))]
-    pub fn drag_interaction_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.dragInteractionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "dragInteractionEnabled", set)
-    )]
-    pub fn set_drag_interaction_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.hasActiveDrag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrag"))]
-    pub fn has_active_drag(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.hasActiveDrop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasActiveDrop"))]
-    pub fn has_active_drop(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.contentHuggingElements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentHuggingElements"))]
-    pub fn content_hugging_elements(&self) -> UiTableViewContentHuggingElements {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.contentHuggingElements`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "contentHuggingElements", set)
-    )]
-    pub fn set_content_hugging_elements(&self, value: UiTableViewContentHuggingElements) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.indexSearch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "indexSearch"))]
-    pub fn index_search(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UITableView.automaticDimension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
-    pub fn automatic_dimension(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `UIKit.UITableView.selectionDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "selectionDidChangeNotification")
-    )]
-    pub fn selection_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UITableView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTableView {
-        let _ = frame;
-        main.never()
-    }
-}
-
-impl UiTableView {
-    /// `UIKit.UITableView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiTableView {
-        main.never()
-    }
-
-    /// `UIKit.UITableView.presentationSectionIndex(forDataSourceSectionIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationSectionIndex(forDataSourceSectionIndex:)")
-    )]
-    pub fn presentation_section_index(&self, data_source_section_index: isize) -> isize {
-        let _ = data_source_section_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.dataSourceSectionIndex(forPresentationSectionIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dataSourceSectionIndex(forPresentationSectionIndex:)")
-    )]
-    pub fn data_source_section_index(&self, presentation_section_index: isize) -> isize {
-        let _ = presentation_section_index;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.presentationIndexPath(forDataSourceIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationIndexPath(forDataSourceIndexPath:)")
-    )]
-    pub fn presentation_index_path(
-        &self,
-        data_source_index_path: Option<&IndexPath>,
-    ) -> Option<IndexPath> {
-        let _ = data_source_index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.dataSourceIndexPath(forPresentationIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dataSourceIndexPath(forPresentationIndexPath:)")
-    )]
-    pub fn data_source_index_path(
-        &self,
-        presentation_index_path: Option<&IndexPath>,
-    ) -> Option<IndexPath> {
-        let _ = presentation_index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.performUsingPresentationValues(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "performUsingPresentationValues(_:)", callback = "during")
-    )]
-    pub fn perform_using_presentation_values(&self, actions_to_translate: Box<dyn FnMut()>) {
-        let _ = actions_to_translate;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITableView.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
-    pub fn is_spring_loaded(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITableView.isSpringLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
-    pub fn set_is_spring_loaded(&self, value: bool) {
-        let _ = value;
+    pub fn section_index_background_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 }

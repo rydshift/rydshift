@@ -4,76 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.isExcludedFromWindowsMenu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExcludedFromWindowsMenu"))]
-    pub fn is_excluded_from_windows_menu(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.isExcludedFromWindowsMenu`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isExcludedFromWindowsMenu", set)
-    )]
-    pub fn set_is_excluded_from_windows_menu(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.contentView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView"))]
-    pub fn content_view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.contentView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView", set))]
-    pub fn set_content_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsWindowDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsWindowDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.windowNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNumber"))]
-    pub fn window_number(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.styleMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask"))]
-    pub fn style_mask(&self) -> NsWindowStyleMask {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.styleMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask", set))]
-    pub fn set_style_mask(&self, value: NsWindowStyleMask) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.fieldEditor(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fieldEditor(_:for:)"))]
-    pub fn field_editor(&self, create_flag: bool, object: Option<&NsObject>) -> Option<NsText> {
-        let _ = (create_flag, object);
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.endEditing(for:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing(for:)"))]
     pub fn end_editing(&self, object: Option<&NsObject>) {
@@ -217,6 +147,77 @@ impl NsWindow {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentAspectRatio", set))]
     pub fn set_content_aspect_ratio(&self, value: CgSize) {
         let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.viewsNeedDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay"))]
+    pub fn views_need_display(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.viewsNeedDisplay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay", set))]
+    pub fn set_views_need_display(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.displayIfNeeded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
+    pub fn display_if_needed(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.display()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
+    pub fn display(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.preservesContentDuringLiveResize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesContentDuringLiveResize")
+    )]
+    pub fn preserves_content_during_live_resize(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.preservesContentDuringLiveResize`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preservesContentDuringLiveResize", set)
+    )]
+    pub fn set_preserves_content_during_live_resize(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.update()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
+    pub fn update(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.makeFirstResponder(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeFirstResponder(_:)"))]
+    pub fn make_first_responder(&self, responder: Option<&NsResponder>) -> bool {
+        let _ = responder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.firstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstResponder"))]
+    pub fn first_responder(&self) -> Option<NsResponder> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.resizeFlags`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeFlags"))]
+    pub fn resize_flags(&self) -> NsEventModifierFlags {
         match self.absent {}
     }
 }

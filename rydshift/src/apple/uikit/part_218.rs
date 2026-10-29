@@ -3,6 +3,60 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiImageReader {
+    /// `UIKit.UIImageReader.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> UiImageReader {
+        platform.never()
+    }
+
+    /// `UIKit.UIImageReader.init(configuration:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
+    pub fn with_configuration(
+        platform: Platform,
+        configuration: &UiImageReaderConfiguration,
+    ) -> UiImageReader {
+        let _ = configuration;
+        platform.never()
+    }
+
+    /// `UIKit.UIImageReader.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
+    pub fn configuration(&self) -> UiImageReaderConfiguration {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImageReader.image(contentsOf:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(contentsOf:)"))]
+    pub fn image_contents_of(&self, file_url: &Url) -> Option<UiImage> {
+        let _ = file_url;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIImageReader.image(data:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(data:)"))]
+    pub fn image_data(&self, data: &[u8]) -> Option<UiImage> {
+        let _ = data;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIImageReader.Configuration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIImageReader.Configuration")
+)]
+pub struct UiImageReaderConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiImageReaderConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
 impl UiImageReaderConfiguration {
     /// `UIKit.UIImageReader.Configuration.prefersHighDynamicRange`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefersHighDynamicRange"))]

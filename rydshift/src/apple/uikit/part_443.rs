@@ -3,47 +3,96 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTraitDisplayScale {
-    /// `UIKit.UITraitDisplayScale.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> f64 {
-        platform.never()
-    }
+impl UiTouchPhase {
+    /// `UIKit.UITouch.Phase.began`.
+    pub const BEGAN: UiTouchPhase = UiTouchPhase(0);
 
-    /// `UIKit.UITraitDisplayScale.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
+    /// `UIKit.UITouch.Phase.moved`.
+    pub const MOVED: UiTouchPhase = UiTouchPhase(1);
 
-    /// `UIKit.UITraitDisplayScale.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
+    /// `UIKit.UITouch.Phase.stationary`.
+    pub const STATIONARY: UiTouchPhase = UiTouchPhase(2);
 
-    /// `UIKit.UITraitDisplayScale.affectsColorAppearance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
-    )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
+    /// `UIKit.UITouch.Phase.ended`.
+    pub const ENDED: UiTouchPhase = UiTouchPhase(3);
+
+    /// `UIKit.UITouch.Phase.cancelled`.
+    pub const CANCELLED: UiTouchPhase = UiTouchPhase(4);
+
+    /// `UIKit.UITouch.Phase.regionEntered`.
+    pub const REGION_ENTERED: UiTouchPhase = UiTouchPhase(5);
+
+    /// `UIKit.UITouch.Phase.regionMoved`.
+    pub const REGION_MOVED: UiTouchPhase = UiTouchPhase(6);
+
+    /// `UIKit.UITouch.Phase.regionExited`.
+    pub const REGION_EXITED: UiTouchPhase = UiTouchPhase(7);
+}
+
+/// `UIKit.UITouch.Properties`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITouch.Properties", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTouchProperties(pub isize);
+
+impl std::ops::BitOr for UiTouchProperties {
+    type Output = UiTouchProperties;
+
+    fn bitor(self, other: UiTouchProperties) -> UiTouchProperties {
+        UiTouchProperties(self.0 | other.0)
     }
 }
 
-/// `any UIKit.UITraitEnvironment`.
+impl UiTouchProperties {
+    /// `UIKit.UITouch.Properties.force`.
+    pub const FORCE: UiTouchProperties = UiTouchProperties(1);
+
+    /// `UIKit.UITouch.Properties.azimuth`.
+    pub const AZIMUTH: UiTouchProperties = UiTouchProperties(2);
+
+    /// `UIKit.UITouch.Properties.altitude`.
+    pub const ALTITUDE: UiTouchProperties = UiTouchProperties(4);
+
+    /// `UIKit.UITouch.Properties.location`.
+    pub const LOCATION: UiTouchProperties = UiTouchProperties(8);
+
+    /// `UIKit.UITouch.Properties.roll`.
+    pub const ROLL: UiTouchProperties = UiTouchProperties(16);
+}
+
+/// `UIKit.UITouch.TouchType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITouch.TouchType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTouchTouchType(pub isize);
+
+impl UiTouchTouchType {
+    /// `UIKit.UITouch.TouchType.direct`.
+    pub const DIRECT: UiTouchTouchType = UiTouchTouchType(0);
+
+    /// `UIKit.UITouch.TouchType.indirect`.
+    pub const INDIRECT: UiTouchTouchType = UiTouchTouchType(1);
+
+    /// `UIKit.UITouch.TouchType.pencil`.
+    pub const PENCIL: UiTouchTouchType = UiTouchTouchType(2);
+
+    /// `UIKit.UITouch.TouchType.indirectPointer`.
+    pub const INDIRECT_POINTER: UiTouchTouchType = UiTouchTouchType(3);
+}
+
+/// `UIKit.UITrackingLayoutGuide`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITraitEnvironment", main_actor)
+    rydshift_tool::apple(class = "UIKit.UITrackingLayoutGuide", main_actor)
 )]
-pub struct AnyUiTraitEnvironment {
+pub struct UiTrackingLayoutGuide {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiTraitEnvironment {
+impl Clone for UiTrackingLayoutGuide {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -51,182 +100,122 @@ impl Clone for AnyUiTraitEnvironment {
     }
 }
 
-impl AnyUiTraitEnvironment {
+impl UiTrackingLayoutGuide {
+    /// The value as a `UIKit.UILayoutGuide`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_layout_guide(&self) -> UiLayoutGuide {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITrackingLayoutGuide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTrackingLayoutGuide> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTraitEnvironment) -> bool {
+    pub fn identical(&self, other: &UiTrackingLayoutGuide) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-/// `UIKit.UITraitEnvironmentLayoutDirection`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UITraitEnvironmentLayoutDirection")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTraitEnvironmentLayoutDirection(pub isize);
-
-impl UiTraitEnvironmentLayoutDirection {
-    /// `UIKit.UITraitEnvironmentLayoutDirection.unspecified`.
-    pub const UNSPECIFIED: UiTraitEnvironmentLayoutDirection =
-        UiTraitEnvironmentLayoutDirection(-1);
-
-    /// `UIKit.UITraitEnvironmentLayoutDirection.leftToRight`.
-    pub const LEFT_TO_RIGHT: UiTraitEnvironmentLayoutDirection =
-        UiTraitEnvironmentLayoutDirection(0);
-
-    /// `UIKit.UITraitEnvironmentLayoutDirection.rightToLeft`.
-    pub const RIGHT_TO_LEFT: UiTraitEnvironmentLayoutDirection =
-        UiTraitEnvironmentLayoutDirection(1);
-}
-
-/// `UIKit.UITraitForceTouchCapability`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitForceTouchCapability")
-)]
-pub struct UiTraitForceTouchCapability {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitForceTouchCapability {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiTraitForceTouchCapability {
-    /// `UIKit.UITraitForceTouchCapability.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiForceTouchCapability {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitForceTouchCapability.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitForceTouchCapability.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitForceTouchCapability.affectsColorAppearance`.
+impl UiTrackingLayoutGuide {
+    /// `UIKit.UITrackingLayoutGuide.setConstraints(_:activeWhenNearEdge:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(method = "setConstraints(_:activeWhenNearEdge:)")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitHorizontalSizeClass`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitHorizontalSizeClass")
-)]
-pub struct UiTraitHorizontalSizeClass {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitHorizontalSizeClass {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn set_constraints_active_when_near_edge(
+        &self,
+        tracking_constraints: &[&NsLayoutConstraint],
+        edge: NsDirectionalRectEdge,
+    ) {
+        let _ = (tracking_constraints, edge);
         match self.absent {}
     }
-}
 
-impl UiTraitHorizontalSizeClass {
-    /// `UIKit.UITraitHorizontalSizeClass.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiUserInterfaceSizeClass {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitHorizontalSizeClass.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitHorizontalSizeClass.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitHorizontalSizeClass.affectsColorAppearance`.
+    /// `UIKit.UITrackingLayoutGuide.constraints(activeWhenNearEdge:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(method = "constraints(activeWhenNearEdge:)")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UITraitImageDynamicRange`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitImageDynamicRange")
-)]
-pub struct UiTraitImageDynamicRange {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiTraitImageDynamicRange {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn constraints_active_when_near_edge(
+        &self,
+        edge: NsDirectionalRectEdge,
+    ) -> Vec<NsLayoutConstraint> {
+        let _ = edge;
         match self.absent {}
     }
-}
 
-impl UiTraitImageDynamicRange {
-    /// `UIKit.UITraitImageDynamicRange.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> UiImageDynamicRange {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitImageDynamicRange.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitImageDynamicRange.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UITraitImageDynamicRange.affectsColorAppearance`.
+    /// `UIKit.UITrackingLayoutGuide.setConstraints(_:activeWhenAwayFrom:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "affectsColorAppearance")
+        rydshift_tool::apple(method = "setConstraints(_:activeWhenAwayFrom:)")
     )]
-    pub fn affects_color_appearance(platform: Platform) -> bool {
-        platform.never()
+    pub fn set_constraints_active_when_away_from(
+        &self,
+        tracking_constraints: &[&NsLayoutConstraint],
+        edge: NsDirectionalRectEdge,
+    ) {
+        let _ = (tracking_constraints, edge);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITrackingLayoutGuide.constraints(activeWhenAwayFrom:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraints(activeWhenAwayFrom:)")
+    )]
+    pub fn constraints_active_when_away_from(
+        &self,
+        edge: NsDirectionalRectEdge,
+    ) -> Vec<NsLayoutConstraint> {
+        let _ = edge;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITrackingLayoutGuide.removeAllTrackedConstraints()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeAllTrackedConstraints()")
+    )]
+    pub fn remove_all_tracked_constraints(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITrackingLayoutGuide.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTrackingLayoutGuide> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITrackingLayoutGuide.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTrackingLayoutGuide {
+        main.never()
     }
 }
 
-/// `UIKit.UITraitLayoutDirection`.
+/// `UIKit.UITraitAccessibilityContrast`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "UIKit.UITraitLayoutDirection")
+    rydshift_tool::apple(structure = "UIKit.UITraitAccessibilityContrast")
 )]
-pub struct UiTraitLayoutDirection {
+pub struct UiTraitAccessibilityContrast {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTraitLayoutDirection {
+impl Clone for UiTraitAccessibilityContrast {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

@@ -3,207 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UndoManager {
-    /// `Foundation.UndoManager.setActionUserInfoValue(_:forKey:)`.
+impl TimeZone {
+    /// `Foundation.TimeZone.knownTimeZoneIdentifiers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setActionUserInfoValue(_:forKey:)")
+        rydshift_tool::apple(static_property = "knownTimeZoneIdentifiers")
     )]
-    pub fn set_action_user_info_value(
+    pub fn known_time_zone_identifiers(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.timeZoneDataVersion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "timeZoneDataVersion")
+    )]
+    pub fn time_zone_data_version(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(platform: Platform, identifier: &str) -> Option<TimeZone> {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(secondsFromGMT:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(secondsFromGMT:)"))]
+    pub fn with_seconds_from_gmt(platform: Platform, seconds: isize) -> Option<TimeZone> {
+        let _ = seconds;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(abbreviation:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(abbreviation:)"))]
+    pub fn with_abbreviation(platform: Platform, abbreviation: &str) -> Option<TimeZone> {
+        let _ = abbreviation;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.autoupdatingCurrent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "autoupdatingCurrent")
+    )]
+    pub fn autoupdating_current(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.secondsFromGMT(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "secondsFromGMT(for:)"))]
+    pub fn seconds_from_gmt(&self, date: &Date) -> isize {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.abbreviation(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abbreviation(for:)"))]
+    pub fn abbreviation(&self, date: &Date) -> Option<String> {
+        let _ = date;
+        match self.absent {}
+    }
+}
+
+impl TimeZone {
+    /// `Foundation.TimeZone.isDaylightSavingTime(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDaylightSavingTime(for:)"))]
+    pub fn is_daylight_saving_time(&self, date: &Date) -> bool {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.daylightSavingTimeOffset(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "daylightSavingTimeOffset(for:)")
+    )]
+    pub fn daylight_saving_time_offset(&self, date: &Date) -> f64 {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition(after:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextDaylightSavingTimeTransition(after:)")
+    )]
+    pub fn next_daylight_saving_time_transition_after(&self, date: &Date) -> Option<Date> {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "nextDaylightSavingTimeTransition")
+    )]
+    pub fn next_daylight_saving_time_transition(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.localizedName(for:locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedName(for:locale:)"))]
+    pub fn localized_name(
         &self,
-        info: Option<&NsObject>,
-        key: &UndoManagerUserInfoKey,
-    ) {
-        let _ = (info, key);
+        style: NsTimeZoneNameStyle,
+        locale: Option<&Locale>,
+    ) -> Option<String> {
+        let _ = (style, locale);
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.undoMenuItemTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoMenuItemTitle"))]
-    pub fn undo_menu_item_title(&self) -> String {
+    /// `Foundation.TimeZone.gmt`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gmt"))]
+    pub fn gmt(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.redoMenuItemTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoMenuItemTitle"))]
-    pub fn redo_menu_item_title(&self) -> String {
+    /// `Foundation.TimeZone.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.undoMenuTitle(forUndoActionName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "undoMenuTitle(forUndoActionName:)")
-    )]
-    pub fn undo_menu_title(&self, action_name: &str) -> String {
-        let _ = action_name;
+    /// `Foundation.TimeZone.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.redoMenuTitle(forUndoActionName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "redoMenuTitle(forUndoActionName:)")
-    )]
-    pub fn redo_menu_title(&self, action_name: &str) -> String {
-        let _ = action_name;
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UndoManager {
-        main.never()
     }
 }
 
-/// `Foundation.UndoManager.UserInfoKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.UndoManager.UserInfoKey")
-)]
-pub struct UndoManagerUserInfoKey {
+/// `Foundation.Timer`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Timer"))]
+pub struct Timer {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UndoManagerUserInfoKey {
+impl Clone for Timer {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UndoManagerUserInfoKey {
-    /// `Foundation.UndoManager.UserInfoKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> UndoManagerUserInfoKey {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `Foundation.UndoManager.UserInfoKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UndoManagerUserInfoKey {
-        let _ = raw_value;
-        main.never()
-    }
-}
-
-/// `Foundation.Unit`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Unit"))]
-pub struct Unit {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for Unit {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl Unit {
+impl Timer {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.Unit`.
+    /// The value, where `object` is a `Foundation.Timer`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<Unit> {
+    pub fn downcast(object: &NsObject) -> Option<Timer> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &Unit) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Unit {
-    /// `Foundation.Unit.symbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbol"))]
-    pub fn symbol(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Unit.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> Unit {
-        let _ = symbol;
-        platform.never()
-    }
-
-    /// `Foundation.Unit.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Unit> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.Unit.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `Foundation.Unit.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `Foundation.UnitAcceleration`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitAcceleration"))]
-pub struct UnitAcceleration {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UnitAcceleration {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UnitAcceleration {
-    /// The value as a `Foundation.Dimension`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_dimension(&self) -> Dimension {
-        match self.absent {}
-    }
-
-    /// The value as a `Foundation.Unit`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit(&self) -> Unit {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.UnitAcceleration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitAcceleration> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitAcceleration) -> bool {
+    pub fn identical(&self, other: &Timer) -> bool {
         let _ = other;
         match self.absent {}
     }

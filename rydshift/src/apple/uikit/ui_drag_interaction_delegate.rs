@@ -96,6 +96,12 @@ impl UiDragItem {
     pub fn set_needs_drop_preview_update(&self) {
         match self.absent {}
     }
+
+    /// `UIKit.UIDragItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDragItem {
+        main.never()
+    }
 }
 
 /// `UIKit.UIDragPreview`.

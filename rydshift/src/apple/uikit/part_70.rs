@@ -4,51 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiApplication {
-    /// `UIKit.UIApplication.didFinishLaunchingNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didFinishLaunchingNotification")
-    )]
-    pub fn did_finish_launching_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.didBecomeActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeActiveNotification")
-    )]
-    pub fn did_become_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.willResignActiveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willResignActiveNotification")
-    )]
-    pub fn will_resign_active_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.didReceiveMemoryWarningNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didReceiveMemoryWarningNotification")
-    )]
-    pub fn did_receive_memory_warning_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIApplication.willTerminateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willTerminateNotification")
-    )]
-    pub fn will_terminate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
     /// `UIKit.UIApplication.significantTimeChangeNotification`.
     #[cfg_attr(
         rydshift,
@@ -99,9 +54,7 @@ impl UiApplication {
     pub fn open_settings_url_string(main: MainThread) -> String {
         main.never()
     }
-}
 
-impl UiApplication {
     /// `UIKit.UIApplication.openDefaultApplicationsSettingsURLString`.
     #[cfg_attr(
         rydshift,
@@ -151,6 +104,53 @@ impl UiApplication {
         rydshift_tool::apple(static_property = "backgroundFetchIntervalNever")
     )]
     pub fn background_fetch_interval_never(main: MainThread) -> f64 {
+        main.never()
+    }
+}
+
+impl UiApplication {
+    /// `UIKit.UIApplication.stateRestorationViewControllerStoryboardKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "stateRestorationViewControllerStoryboardKey")
+    )]
+    pub fn state_restoration_view_controller_storyboard_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.stateRestorationBundleVersionKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "stateRestorationBundleVersionKey")
+    )]
+    pub fn state_restoration_bundle_version_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.stateRestorationUserInterfaceIdiomKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "stateRestorationUserInterfaceIdiomKey")
+    )]
+    pub fn state_restoration_user_interface_idiom_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.stateRestorationTimestampKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "stateRestorationTimestampKey")
+    )]
+    pub fn state_restoration_timestamp_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIApplication.stateRestorationSystemVersionKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "stateRestorationSystemVersionKey")
+    )]
+    pub fn state_restoration_system_version_key(main: MainThread) -> String {
         main.never()
     }
 

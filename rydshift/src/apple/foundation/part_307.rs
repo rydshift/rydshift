@@ -3,254 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlError {
-    /// `Foundation.URLError.timedOut`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "timedOut"))]
-    pub fn timed_out(platform: Platform) -> UrlErrorCode {
-        platform.never()
+impl UrlComponents {
+    /// Sets `Foundation.URLComponents.user`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user", set))]
+    pub fn set_user(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.unsupportedURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unsupportedURL"))]
-    pub fn unsupported_url(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
+    pub fn password(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.cannotFindHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotFindHost"))]
-    pub fn cannot_find_host(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Sets `Foundation.URLComponents.password`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password", set))]
+    pub fn set_password(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.cannotConnectToHost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotConnectToHost")
-    )]
-    pub fn cannot_connect_to_host(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
+    pub fn host(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.networkConnectionLost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "networkConnectionLost")
-    )]
-    pub fn network_connection_lost(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Sets `Foundation.URLComponents.host`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host", set))]
+    pub fn set_host(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.dnsLookupFailed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dnsLookupFailed"))]
-    pub fn dns_lookup_failed(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
+    pub fn port(&self) -> Option<isize> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.httpTooManyRedirects`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "httpTooManyRedirects")
-    )]
-    pub fn http_too_many_redirects(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Sets `Foundation.URLComponents.port`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port", set))]
+    pub fn set_port(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.resourceUnavailable`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "resourceUnavailable")
-    )]
-    pub fn resource_unavailable(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
+    pub fn path(&self) -> String {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.notConnectedToInternet`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "notConnectedToInternet")
-    )]
-    pub fn not_connected_to_internet(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Sets `Foundation.URLComponents.path`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path", set))]
+    pub fn set_path(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.redirectToNonExistentLocation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "redirectToNonExistentLocation")
-    )]
-    pub fn redirect_to_non_existent_location(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.query`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query"))]
+    pub fn query(&self) -> Option<String> {
+        match self.absent {}
     }
 }
 
-impl UrlError {
-    /// `Foundation.URLError.badServerResponse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "badServerResponse"))]
-    pub fn bad_server_response(platform: Platform) -> UrlErrorCode {
-        platform.never()
+impl UrlComponents {
+    /// Sets `Foundation.URLComponents.query`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query", set))]
+    pub fn set_query(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.userCancelledAuthentication`.
+    /// `Foundation.URLComponents.fragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment"))]
+    pub fn fragment(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.fragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment", set))]
+    pub fn set_fragment(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.percentEncodedUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser"))]
+    pub fn percent_encoded_user(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.percentEncodedUser`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser", set))]
+    pub fn set_percent_encoded_user(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.percentEncodedPassword`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPassword"))]
+    pub fn percent_encoded_password(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLComponents.percentEncodedPassword`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "userCancelledAuthentication")
+        rydshift_tool::apple(property = "percentEncodedPassword", set)
     )]
-    pub fn user_cancelled_authentication(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    pub fn set_percent_encoded_password(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.userAuthenticationRequired`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "userAuthenticationRequired")
-    )]
-    pub fn user_authentication_required(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.encodedHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost"))]
+    pub fn encoded_host(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.zeroByteResource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zeroByteResource"))]
-    pub fn zero_byte_resource(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Sets `Foundation.URLComponents.encodedHost`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost", set))]
+    pub fn set_encoded_host(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.cannotDecodeRawData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotDecodeRawData")
-    )]
-    pub fn cannot_decode_raw_data(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.cannotDecodeContentData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotDecodeContentData")
-    )]
-    pub fn cannot_decode_content_data(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.cannotParseResponse`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotParseResponse")
-    )]
-    pub fn cannot_parse_response(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.appTransportSecurityRequiresSecureConnection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "appTransportSecurityRequiresSecureConnection")
-    )]
-    pub fn app_transport_security_requires_secure_connection(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.fileDoesNotExist`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileDoesNotExist"))]
-    pub fn file_does_not_exist(platform: Platform) -> UrlErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.URLError.fileIsDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileIsDirectory"))]
-    pub fn file_is_directory(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.percentEncodedPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath"))]
+    pub fn percent_encoded_path(&self) -> String {
+        match self.absent {}
     }
 }
 
-impl UrlError {
-    /// `Foundation.URLError.noPermissionsToReadFile`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "noPermissionsToReadFile")
-    )]
-    pub fn no_permissions_to_read_file(platform: Platform) -> UrlErrorCode {
-        platform.never()
+impl UrlComponents {
+    /// Sets `Foundation.URLComponents.percentEncodedPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath", set))]
+    pub fn set_percent_encoded_path(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.dataLengthExceedsMaximum`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "dataLengthExceedsMaximum")
-    )]
-    pub fn data_length_exceeds_maximum(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery"))]
+    pub fn percent_encoded_query(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.secureConnectionFailed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "secureConnectionFailed")
-    )]
-    pub fn secure_connection_failed(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Sets `Foundation.URLComponents.percentEncodedQuery`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
+    pub fn set_percent_encoded_query(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.serverCertificateHasBadDate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serverCertificateHasBadDate")
-    )]
-    pub fn server_certificate_has_bad_date(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.percentEncodedFragment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
+    pub fn percent_encoded_fragment(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.serverCertificateUntrusted`.
+    /// Sets `Foundation.URLComponents.percentEncodedFragment`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "serverCertificateUntrusted")
+        rydshift_tool::apple(property = "percentEncodedFragment", set)
     )]
-    pub fn server_certificate_untrusted(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    pub fn set_percent_encoded_fragment(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.serverCertificateHasUnknownRoot`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serverCertificateHasUnknownRoot")
-    )]
-    pub fn server_certificate_has_unknown_root(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.queryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems"))]
+    pub fn query_items(&self) -> Option<Vec<UrlQueryItem>> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.serverCertificateNotYetValid`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serverCertificateNotYetValid")
-    )]
-    pub fn server_certificate_not_yet_valid(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// Sets `Foundation.URLComponents.queryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "queryItems", set))]
+    pub fn set_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.clientCertificateRejected`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "clientCertificateRejected")
-    )]
-    pub fn client_certificate_rejected(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.percentEncodedQueryItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQueryItems"))]
+    pub fn percent_encoded_query_items(&self) -> Option<Vec<UrlQueryItem>> {
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.clientCertificateRequired`.
+    /// Sets `Foundation.URLComponents.percentEncodedQueryItems`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "clientCertificateRequired")
+        rydshift_tool::apple(property = "percentEncodedQueryItems", set)
     )]
-    pub fn client_certificate_required(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    pub fn set_percent_encoded_query_items(&mut self, value: Option<&[&UrlQueryItem]>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.URLError.cannotLoadFromNetwork`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "cannotLoadFromNetwork")
-    )]
-    pub fn cannot_load_from_network(platform: Platform) -> UrlErrorCode {
-        platform.never()
+    /// `Foundation.URLComponents.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl UrlComponents {
+    /// `Foundation.URLComponents.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLComponents.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
     }
 }

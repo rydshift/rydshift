@@ -4,19 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgContext {
-    /// `CoreGraphics.CGContext.restoreGState()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "restoreGState()"))]
-    pub fn restore_g_state(&self) {
-        match self.absent {}
-    }
-
-    /// `CoreGraphics.CGContext.scaleBy(x:y:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaleBy(x:y:)"))]
-    pub fn scale_by(&self, sx: f64, sy: f64) {
-        let _ = (sx, sy);
-        match self.absent {}
-    }
-
     /// `CoreGraphics.CGContext.translateBy(x:y:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "translateBy(x:y:)"))]
     pub fn translate_by(&self, tx: f64, ty: f64) {
@@ -71,9 +58,7 @@ impl CgContext {
         let _ = limit;
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.setFlatness(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFlatness(_:)"))]
     pub fn set_flatness(&self, flatness: f64) {
@@ -87,7 +72,9 @@ impl CgContext {
         let _ = alpha;
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.setBlendMode(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBlendMode(_:)"))]
     pub fn set_blend_mode(&self, mode: CgBlendMode) {
@@ -142,9 +129,7 @@ impl CgContext {
     pub fn is_path_empty(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.currentPointOfPath`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPointOfPath"))]
     pub fn current_point_of_path(&self) -> CgPoint {
@@ -156,7 +141,9 @@ impl CgContext {
     pub fn bounding_box_of_path(&self) -> CgRect {
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.path`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
     pub fn path(&self) -> Option<CgPath> {
@@ -208,6 +195,19 @@ impl CgContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "fillEllipse(in:)"))]
     pub fn fill_ellipse(&self, rect: CgRect) {
         let _ = rect;
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.strokeEllipse(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "strokeEllipse(in:)"))]
+    pub fn stroke_ellipse(&self, rect: CgRect) {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.resetClip()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetClip()"))]
+    pub fn reset_clip(&self) {
         match self.absent {}
     }
 }

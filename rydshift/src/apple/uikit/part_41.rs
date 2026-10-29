@@ -127,6 +127,12 @@ impl NsTextSelection {
         match self.absent {}
     }
 
+    /// `UIKit.NSTextSelection.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextSelection {
+        platform.never()
+    }
+
     /// `UIKit.NSTextSelection.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

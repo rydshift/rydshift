@@ -4,172 +4,232 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiResponder {
-    /// `UIKit.UIResponder.pasteAndMatchStyle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndMatchStyle(_:)"))]
-    pub fn paste_and_match_style(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.pasteAndGo(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndGo(_:)"))]
-    pub fn paste_and_go(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.pasteAndSearch(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAndSearch(_:)"))]
-    pub fn paste_and_search(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.newFromPasteboard(_:)`.
+    /// `UIKit.UIResponder.keyboardWillShowNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "newFromPasteboard(_:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(static_property = "keyboardWillShowNotification")
     )]
-    pub fn new_from_pasteboard(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
-        let _ = (since, sender);
-        match self.absent {}
+    pub fn keyboard_will_show_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIResponder.select(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "select(_:)"))]
-    pub fn select(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.selectAll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
-    pub fn select_all(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.delete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "delete(_:)"))]
-    pub fn delete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.makeTextWritingDirectionLeftToRight(_:)`.
+    /// `UIKit.UIResponder.keyboardDidShowNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeTextWritingDirectionLeftToRight(_:)")
+        rydshift_tool::apple(static_property = "keyboardDidShowNotification")
     )]
-    pub fn make_text_writing_direction_left_to_right(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
+    pub fn keyboard_did_show_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UIResponder.makeTextWritingDirectionRightToLeft(_:)`.
+    /// `UIKit.UIResponder.keyboardWillHideNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "makeTextWritingDirectionRightToLeft(_:)")
+        rydshift_tool::apple(static_property = "keyboardWillHideNotification")
     )]
-    pub fn make_text_writing_direction_right_to_left(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    pub fn keyboard_will_hide_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardDidHideNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardDidHideNotification")
+    )]
+    pub fn keyboard_did_hide_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardFrameBeginUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardFrameBeginUserInfoKey")
+    )]
+    pub fn keyboard_frame_begin_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardFrameEndUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardFrameEndUserInfoKey")
+    )]
+    pub fn keyboard_frame_end_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardAnimationDurationUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardAnimationDurationUserInfoKey")
+    )]
+    pub fn keyboard_animation_duration_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardAnimationCurveUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardAnimationCurveUserInfoKey")
+    )]
+    pub fn keyboard_animation_curve_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardIsLocalUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardIsLocalUserInfoKey")
+    )]
+    pub fn keyboard_is_local_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.keyboardWillChangeFrameNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardWillChangeFrameNotification")
+    )]
+    pub fn keyboard_will_change_frame_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+}
+
+impl UiResponder {
+    /// `UIKit.UIResponder.keyboardDidChangeFrameNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "keyboardDidChangeFrameNotification")
+    )]
+    pub fn keyboard_did_change_frame_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `UIKit.UIResponder.next`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "next"))]
+    pub fn next_(&self) -> Option<UiResponder> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.toggleBoldface(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleBoldface(_:)"))]
-    pub fn toggle_boldface(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `UIKit.UIResponder.canBecomeFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canBecomeFirstResponder"))]
+    pub fn can_become_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.becomeFirstResponder()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "becomeFirstResponder()"))]
+    pub fn become_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.canResignFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canResignFirstResponder"))]
+    pub fn can_resign_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.resignFirstResponder()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resignFirstResponder()"))]
+    pub fn resign_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.isFirstResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFirstResponder"))]
+    pub fn is_first_responder(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.motionBegan(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionBegan(_:with:)"))]
+    pub fn motion_began(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
+        let _ = (motion, event);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.motionEnded(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionEnded(_:with:)"))]
+    pub fn motion_ended(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
+        let _ = (motion, event);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.motionCancelled(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "motionCancelled(_:with:)"))]
+    pub fn motion_cancelled(&self, motion: UiEventEventSubtype, event: Option<&UiEvent>) {
+        let _ = (motion, event);
         match self.absent {}
     }
 }
 
 impl UiResponder {
-    /// `UIKit.UIResponder.toggleItalics(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleItalics(_:)"))]
-    pub fn toggle_italics(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.toggleUnderline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleUnderline(_:)"))]
-    pub fn toggle_underline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.increaseSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "increaseSize(_:)"))]
-    pub fn increase_size(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.decreaseSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decreaseSize(_:)"))]
-    pub fn decrease_size(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.alignLeft(_:)`.
+    /// `UIKit.UIResponder.remoteControlReceived(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "alignLeft(_:)", available = "iOS 26.0, macCatalyst 26.0")
+        rydshift_tool::apple(method = "remoteControlReceived(with:)")
     )]
-    pub fn align_left(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
-        let _ = (since, sender);
+    pub fn remote_control_received(&self, event: Option<&UiEvent>) {
+        let _ = event;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.alignCenter(_:)`.
+    /// `UIKit.UIResponder.buildMenu(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "buildMenu(with:)"))]
+    pub fn build_menu(&self, builder: &AnyUiMenuBuilder) {
+        let _ = builder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.validate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validate(_:)"))]
+    pub fn validate(&self, command: &UiCommand) {
+        let _ = command;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.undoManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoManager"))]
+    pub fn undo_manager(&self) -> Option<UndoManager> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.editingInteractionConfiguration`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "alignCenter(_:)", available = "iOS 26.0, macCatalyst 26.0")
+        rydshift_tool::apple(property = "editingInteractionConfiguration")
     )]
-    pub fn align_center(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
-        let _ = (since, sender);
+    pub fn editing_interaction_configuration(&self) -> UiEditingInteractionConfiguration {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.alignJustified(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "alignJustified(_:)",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn align_justified(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
-        let _ = (since, sender);
+    /// `UIKit.UIResponder.keyCommands`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCommands"))]
+    pub fn key_commands(&self) -> Option<Vec<UiKeyCommand>> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.alignRight(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "alignRight(_:)", available = "iOS 26.0, macCatalyst 26.0")
-    )]
-    pub fn align_right(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
-        let _ = (since, sender);
+    /// `UIKit.UIResponder.inputView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputView"))]
+    pub fn input_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.find(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "find(_:)"))]
-    pub fn find(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `UIKit.UIResponder.inputAccessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAccessoryView"))]
+    pub fn input_accessory_view(&self) -> Option<UiView> {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.findAndReplace(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findAndReplace(_:)"))]
-    pub fn find_and_replace(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `UIKit.UIResponder.inputAssistantItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputAssistantItem"))]
+    pub fn input_assistant_item(&self) -> UiTextInputAssistantItem {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.inputViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputViewController"))]
+    pub fn input_view_controller(&self) -> Option<UiInputViewController> {
         match self.absent {}
     }
 }

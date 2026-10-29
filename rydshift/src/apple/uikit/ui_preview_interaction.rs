@@ -76,6 +76,12 @@ impl UiPreviewInteraction {
     pub fn cancel(&self) {
         match self.absent {}
     }
+
+    /// `UIKit.UIPreviewInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPreviewInteraction {
+        main.never()
+    }
 }
 
 /// `any UIKit.UIPreviewInteractionDelegate`.

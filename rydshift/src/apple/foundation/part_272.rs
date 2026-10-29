@@ -3,202 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Stream {
-    /// `Foundation.Stream.open()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "open()"))]
-    pub fn open(&self) {
+impl RunLoopSchedulerTimeType {
+    /// `Foundation.RunLoop.SchedulerTimeType.date`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
+    pub fn date(&self) -> Date {
         match self.absent {}
     }
 
-    /// `Foundation.Stream.close()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
-    pub fn close(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.Stream.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyStreamDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Stream.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyStreamDelegate>) {
+    /// Sets `Foundation.RunLoop.SchedulerTimeType.date`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date", set))]
+    pub fn set_date(&mut self, value: &Date) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Stream.setProperty(_:forKey:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setProperty(_:forKey:)"))]
-    pub fn set_property(&self, property: Option<&NsObject>, key: &StreamPropertyKey) -> bool {
-        let _ = (property, key);
-        match self.absent {}
-    }
-
-    /// `Foundation.Stream.schedule(in:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "schedule(in:forMode:)"))]
-    pub fn schedule(&self, a_run_loop: &RunLoop, mode: &RunLoopMode) {
-        let _ = (a_run_loop, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.Stream.remove(from:forMode:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(from:forMode:)"))]
-    pub fn remove(&self, a_run_loop: &RunLoop, mode: &RunLoopMode) {
-        let _ = (a_run_loop, mode);
-        match self.absent {}
-    }
-
-    /// `Foundation.Stream.streamStatus`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "streamStatus"))]
-    pub fn stream_status(&self) -> StreamStatus {
-        match self.absent {}
-    }
-
-    /// `Foundation.Stream.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Stream {
+    /// `Foundation.RunLoop.SchedulerTimeType.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, date: &Date) -> RunLoopSchedulerTimeType {
+        let _ = date;
         platform.never()
     }
-}
 
-/// `any Foundation.StreamDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "Foundation.StreamDelegate"))]
-pub struct AnyStreamDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyStreamDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyStreamDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyStreamDelegate) -> bool {
+    /// `Foundation.RunLoop.SchedulerTimeType.distance(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
+    pub fn distance(&self, other: &RunLoopSchedulerTimeType) -> RunLoopSchedulerTimeTypeStride {
         let _ = other;
         match self.absent {}
     }
-}
 
-impl AnyStreamDelegate {
-    /// An object that conforms to `Foundation.StreamDelegate` by `value`'s impl of `StreamDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: StreamDelegate>(main: MainThread, value: T) -> AnyStreamDelegate {
-        let _ = value;
-        main.never()
+    /// `Foundation.RunLoop.SchedulerTimeType.advanced(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
+    pub fn advanced(&self, n: &RunLoopSchedulerTimeTypeStride) -> RunLoopSchedulerTimeType {
+        let _ = n;
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.SchedulerTimeType.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 }
 
-/// `Foundation.StreamDelegate`, which a type conforms to through an adapter: `AnyStreamDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "Foundation.StreamDelegate"))]
-pub trait StreamDelegate: Sized + 'static {}
-
-/// `Foundation.Stream.Event`.
+/// `Foundation.RunLoop.SchedulerTimeType.Stride`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.Stream.Event", options)
+    rydshift_tool::apple(structure = "Foundation.RunLoop.SchedulerTimeType.Stride")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct StreamEvent(pub usize);
-
-impl std::ops::BitOr for StreamEvent {
-    type Output = StreamEvent;
-
-    fn bitor(self, other: StreamEvent) -> StreamEvent {
-        StreamEvent(self.0 | other.0)
-    }
-}
-
-impl StreamEvent {
-    /// `Foundation.Stream.Event.openCompleted`.
-    pub const OPEN_COMPLETED: StreamEvent = StreamEvent(1);
-
-    /// `Foundation.Stream.Event.hasBytesAvailable`.
-    pub const HAS_BYTES_AVAILABLE: StreamEvent = StreamEvent(2);
-
-    /// `Foundation.Stream.Event.hasSpaceAvailable`.
-    pub const HAS_SPACE_AVAILABLE: StreamEvent = StreamEvent(4);
-
-    /// `Foundation.Stream.Event.errorOccurred`.
-    pub const ERROR_OCCURRED: StreamEvent = StreamEvent(8);
-
-    /// `Foundation.Stream.Event.endEncountered`.
-    pub const END_ENCOUNTERED: StreamEvent = StreamEvent(16);
-}
-
-/// `Foundation.StreamNetworkServiceTypeValue`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.StreamNetworkServiceTypeValue")
-)]
-pub struct StreamNetworkServiceTypeValue {
+pub struct RunLoopSchedulerTimeTypeStride {
     pub(crate) absent: Absent,
 }
 
-impl Clone for StreamNetworkServiceTypeValue {
+impl Clone for RunLoopSchedulerTimeTypeStride {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl StreamNetworkServiceTypeValue {
-    /// `Foundation.StreamNetworkServiceTypeValue.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamNetworkServiceTypeValue {
-        let _ = raw_value;
+impl RunLoopSchedulerTimeTypeStride {
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.magnitude`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude"))]
+    pub fn magnitude(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.RunLoop.SchedulerTimeType.Stride.magnitude`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnitude", set))]
+    pub fn set_magnitude(&mut self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.timeInterval`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeInterval"))]
+    pub fn time_interval(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(integerLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
+    pub fn with_integer_literal(platform: Platform, value: f64) -> RunLoopSchedulerTimeTypeStride {
+        let _ = value;
         platform.never()
     }
 
-    /// `Foundation.StreamNetworkServiceTypeValue.voIP`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "voIP"))]
-    pub fn vo_ip(platform: Platform) -> StreamNetworkServiceTypeValue {
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(floatLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
+    pub fn with_float_literal(platform: Platform, value: f64) -> RunLoopSchedulerTimeTypeStride {
+        let _ = value;
         platform.never()
     }
 
-    /// `Foundation.StreamNetworkServiceTypeValue.video`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "video"))]
-    pub fn video(platform: Platform) -> StreamNetworkServiceTypeValue {
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, time_interval: f64) -> RunLoopSchedulerTimeTypeStride {
+        let _ = time_interval;
         platform.never()
     }
 
-    /// `Foundation.StreamNetworkServiceTypeValue.background`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "background"))]
-    pub fn background(platform: Platform) -> StreamNetworkServiceTypeValue {
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.seconds(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
+    pub fn seconds_isize(platform: Platform, s: isize) -> RunLoopSchedulerTimeTypeStride {
+        let _ = s;
         platform.never()
     }
 
-    /// `Foundation.StreamNetworkServiceTypeValue.voice`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "voice"))]
-    pub fn voice(platform: Platform) -> StreamNetworkServiceTypeValue {
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.seconds(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "seconds(_:)"))]
+    pub fn seconds_f64(platform: Platform, s: f64) -> RunLoopSchedulerTimeTypeStride {
+        let _ = s;
         platform.never()
     }
 
-    /// `Foundation.StreamNetworkServiceTypeValue.callSignaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callSignaling"))]
-    pub fn call_signaling(platform: Platform) -> StreamNetworkServiceTypeValue {
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.milliseconds(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "milliseconds(_:)"))]
+    pub fn milliseconds(platform: Platform, ms: isize) -> RunLoopSchedulerTimeTypeStride {
+        let _ = ms;
+        platform.never()
+    }
+
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.microseconds(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "microseconds(_:)"))]
+    pub fn microseconds(platform: Platform, us: isize) -> RunLoopSchedulerTimeTypeStride {
+        let _ = us;
         platform.never()
     }
 }
 
-/// `Foundation.Stream.PropertyKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Stream.PropertyKey")
-)]
-pub struct StreamPropertyKey {
+impl RunLoopSchedulerTimeTypeStride {
+    /// `Foundation.RunLoop.SchedulerTimeType.Stride.nanoseconds(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "nanoseconds(_:)"))]
+    pub fn nanoseconds(platform: Platform, ns: isize) -> RunLoopSchedulerTimeTypeStride {
+        let _ = ns;
+        platform.never()
+    }
+}
+
+/// `Foundation.Scanner`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Scanner"))]
+pub struct Scanner {
     pub(crate) absent: Absent,
 }
 
-impl Clone for StreamPropertyKey {
+impl Clone for Scanner {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl Scanner {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.Scanner`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<Scanner> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &Scanner) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

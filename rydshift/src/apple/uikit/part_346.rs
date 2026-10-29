@@ -4,221 +4,166 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiSplitViewController {
-    /// Sets `UIKit.UISplitViewController.minimumSecondaryColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumSecondaryColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_minimum_secondary_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
+    /// `UIKit.UISplitViewController.splitBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitBehavior"))]
+    pub fn split_behavior(&self) -> UiSplitViewControllerSplitBehavior {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidthFraction",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_inspector_column_width_fraction(
+    /// `UIKit.UISplitViewController.setViewController(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setViewController(_:for:)"))]
+    pub fn set_view_controller(
         &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> f64 {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidthFraction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidthFraction",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_preferred_inspector_column_width_fraction(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-        value: f64,
+        vc: Option<&UiViewController>,
+        column: UiSplitViewControllerColumn,
     ) {
-        let _ = (since, value);
+        let _ = (vc, column);
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn preferred_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// `UIKit.UISplitViewController.viewController(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewController(for:)"))]
+    pub fn view_controller(&self, column: UiSplitViewControllerColumn) -> Option<UiViewController> {
+        let _ = column;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.preferredInspectorColumnWidth`.
+    /// `UIKit.UISplitViewController.hide(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hide(_:)"))]
+    pub fn hide(&self, column: UiSplitViewControllerColumn) {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.show(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:)"))]
+    pub fn show(&self, column: UiSplitViewControllerColumn) {
+        let _ = column;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.isShowing(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "preferredInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "isShowing(_:)", available = "iOS 26.0, macCatalyst 26.0")
     )]
-    pub fn set_preferred_inspector_column_width(
+    pub fn is_showing(
         &self,
         since: SinceIos26_0Catalyst26_0,
-        value: f64,
-    ) {
-        let _ = (since, value);
+        column: UiSplitViewControllerColumn,
+    ) -> bool {
+        let _ = (since, column);
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// `UIKit.UISplitViewController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers"))]
+    pub fn view_controllers(&self) -> Vec<UiViewController> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.minimumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "minimumInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_minimum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
+    /// Sets `UIKit.UISplitViewController.viewControllers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewControllers", set))]
+    pub fn set_view_controllers(&self, value: &[&UiViewController]) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "maximumInspectorColumnWidth",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
-        let _ = since;
+    /// `UIKit.UISplitViewController.presentsWithGesture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsWithGesture"))]
+    pub fn presents_with_gesture(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISplitViewController.maximumInspectorColumnWidth`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "maximumInspectorColumnWidth",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_maximum_inspector_column_width(&self, since: SinceIos26_0Catalyst26_0, value: f64) {
-        let _ = (since, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISplitViewController.primaryEdge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge"))]
-    pub fn primary_edge(&self) -> UiSplitViewControllerPrimaryEdge {
+    /// Sets `UIKit.UISplitViewController.presentsWithGesture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentsWithGesture", set))]
+    pub fn set_presents_with_gesture(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
 impl UiSplitViewController {
-    /// Sets `UIKit.UISplitViewController.primaryEdge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryEdge", set))]
-    pub fn set_primary_edge(&self, value: UiSplitViewControllerPrimaryEdge) {
+    /// `UIKit.UISplitViewController.isCollapsed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCollapsed"))]
+    pub fn is_collapsed(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.preferredDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDisplayMode"))]
+    pub fn preferred_display_mode(&self) -> UiSplitViewControllerDisplayMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISplitViewController.preferredDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredDisplayMode", set))]
+    pub fn set_preferred_display_mode(&self, value: UiSplitViewControllerDisplayMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.show(_:sender:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "show(_:sender:)"))]
-    pub fn show_sender(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
+    /// `UIKit.UISplitViewController.displayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayMode"))]
+    pub fn display_mode(&self) -> UiSplitViewControllerDisplayMode {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.showDetailViewController(_:sender:)`.
+    /// `UIKit.UISplitViewController.displayModeButtonItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayModeButtonItem"))]
+    pub fn display_mode_button_item(&self) -> UiBarButtonItem {
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.displayModeButtonVisibility`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "showDetailViewController(_:sender:)")
+        rydshift_tool::apple(property = "displayModeButtonVisibility")
     )]
-    pub fn show_detail_view_controller(&self, vc: &UiViewController, sender: Option<&NsObject>) {
-        let _ = (vc, sender);
+    pub fn display_mode_button_visibility(
+        &self,
+    ) -> UiSplitViewControllerDisplayModeButtonVisibility {
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.primaryBackgroundStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "primaryBackgroundStyle"))]
-    pub fn primary_background_style(&self) -> UiSplitViewControllerBackgroundStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISplitViewController.primaryBackgroundStyle`.
+    /// Sets `UIKit.UISplitViewController.displayModeButtonVisibility`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "primaryBackgroundStyle", set)
+        rydshift_tool::apple(property = "displayModeButtonVisibility", set)
     )]
-    pub fn set_primary_background_style(&self, value: UiSplitViewControllerBackgroundStyle) {
+    pub fn set_display_mode_button_visibility(
+        &self,
+        value: UiSplitViewControllerDisplayModeButtonVisibility,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.automaticDimension`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
-    pub fn automatic_dimension(main: MainThread) -> f64 {
-        main.never()
+    /// `UIKit.UISplitViewController.preferredPrimaryColumnWidthFraction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredPrimaryColumnWidthFraction")
+    )]
+    pub fn preferred_primary_column_width_fraction(&self) -> f64 {
+        match self.absent {}
     }
 
-    /// `UIKit.UISplitViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSplitViewController {
-        main.never()
+    /// Sets `UIKit.UISplitViewController.preferredPrimaryColumnWidthFraction`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredPrimaryColumnWidthFraction", set)
+    )]
+    pub fn set_preferred_primary_column_width_fraction(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISplitViewController.preferredPrimaryColumnWidth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "preferredPrimaryColumnWidth")
+    )]
+    pub fn preferred_primary_column_width(&self) -> f64 {
+        match self.absent {}
     }
 }
-
-/// `UIKit.UISplitViewController.BackgroundStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UISplitViewController.BackgroundStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiSplitViewControllerBackgroundStyle(pub isize);
-
-impl UiSplitViewControllerBackgroundStyle {
-    /// `UIKit.UISplitViewController.BackgroundStyle.none`.
-    pub const NONE: UiSplitViewControllerBackgroundStyle = UiSplitViewControllerBackgroundStyle(0);
-
-    /// `UIKit.UISplitViewController.BackgroundStyle.sidebar`.
-    pub const SIDEBAR: UiSplitViewControllerBackgroundStyle =
-        UiSplitViewControllerBackgroundStyle(1);
-}
-
-/// `UIKit.UISplitViewController.Column`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UISplitViewController.Column")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiSplitViewControllerColumn(pub isize);

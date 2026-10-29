@@ -3,227 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlSessionConfiguration {
-    /// `Foundation.URLSessionConfiguration.requiresDNSSECValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
-    pub fn requires_dnssec_validation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.requiresDNSSECValidation`.
+impl UrlResponse {
+    /// `Foundation.URLResponse.init(url:mimeType:expectedContentLength:textEncodingName:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
+        rydshift_tool::apple(init = "init(url:mimeType:expectedContentLength:textEncodingName:)")
     )]
-    pub fn set_requires_dnssec_validation(&self, value: bool) {
-        let _ = value;
+    pub fn with_url_mime_type_expected_content_length_text_encoding_name(
+        platform: Platform,
+        url: &Url,
+        mime_type: Option<&str>,
+        length: isize,
+        name: Option<&str>,
+    ) -> UrlResponse {
+        let _ = (url, mime_type, length, name);
+        platform.never()
+    }
+
+    /// `Foundation.URLResponse.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionConfiguration.waitsForConnectivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "waitsForConnectivity"))]
-    pub fn waits_for_connectivity(&self) -> bool {
+    /// `Foundation.URLResponse.mimeType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mimeType"))]
+    pub fn mime_type(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.waitsForConnectivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "waitsForConnectivity", set))]
-    pub fn set_waits_for_connectivity(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.URLResponse.expectedContentLength`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "expectedContentLength"))]
+    pub fn expected_content_length(&self) -> i64 {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionConfiguration.isDiscretionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDiscretionary"))]
-    pub fn is_discretionary(&self) -> bool {
+    /// `Foundation.URLResponse.textEncodingName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textEncodingName"))]
+    pub fn text_encoding_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.isDiscretionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDiscretionary", set))]
-    pub fn set_is_discretionary(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.URLResponse.suggestedFilename`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "suggestedFilename"))]
+    pub fn suggested_filename(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionConfiguration.sharedContainerIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharedContainerIdentifier"))]
-    pub fn shared_container_identifier(&self) -> Option<String> {
+    /// `Foundation.URLResponse.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UrlResponse> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.URLResponse.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UrlResponse {
+        platform.never()
+    }
+
+    /// `Foundation.URLResponse.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.sharedContainerIdentifier`.
+    /// `Foundation.URLResponse.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sharedContainerIdentifier", set)
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn set_shared_container_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
     }
+}
 
-    /// `Foundation.URLSessionConfiguration.sessionSendsLaunchEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sessionSendsLaunchEvents"))]
-    pub fn session_sends_launch_events(&self) -> bool {
-        match self.absent {}
-    }
+/// `Foundation.URLSession`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLSession"))]
+pub struct UrlSession {
+    pub(crate) absent: Absent,
+}
 
-    /// Sets `Foundation.URLSessionConfiguration.sessionSendsLaunchEvents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sessionSendsLaunchEvents", set)
-    )]
-    pub fn set_session_sends_launch_events(&self, value: bool) {
-        let _ = value;
+impl Clone for UrlSession {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UrlSessionConfiguration {
-    /// `Foundation.URLSessionConfiguration.httpShouldSetCookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldSetCookies"))]
-    pub fn http_should_set_cookies(&self) -> bool {
+impl UrlSession {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.httpShouldSetCookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldSetCookies", set))]
-    pub fn set_http_should_set_cookies(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.URLSession`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlSession> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.URLSessionConfiguration.httpCookieAcceptPolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpCookieAcceptPolicy"))]
-    pub fn http_cookie_accept_policy(&self) -> HttpCookieAcceptPolicy {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.httpCookieAcceptPolicy`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "httpCookieAcceptPolicy", set)
-    )]
-    pub fn set_http_cookie_accept_policy(&self, value: HttpCookieAcceptPolicy) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.httpMaximumConnectionsPerHost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "httpMaximumConnectionsPerHost")
-    )]
-    pub fn http_maximum_connections_per_host(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.httpMaximumConnectionsPerHost`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "httpMaximumConnectionsPerHost", set)
-    )]
-    pub fn set_http_maximum_connections_per_host(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.httpCookieStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpCookieStorage"))]
-    pub fn http_cookie_storage(&self) -> Option<HttpCookieStorage> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.httpCookieStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpCookieStorage", set))]
-    pub fn set_http_cookie_storage(&self, value: Option<&HttpCookieStorage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.urlCredentialStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urlCredentialStorage"))]
-    pub fn url_credential_storage(&self) -> Option<UrlCredentialStorage> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.urlCredentialStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urlCredentialStorage", set))]
-    pub fn set_url_credential_storage(&self, value: Option<&UrlCredentialStorage>) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlSession) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl UrlSessionConfiguration {
-    /// `Foundation.URLSessionConfiguration.urlCache`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urlCache"))]
-    pub fn url_cache(&self) -> Option<UrlCache> {
+impl UrlSession {
+    /// `Foundation.URLSession.dataTaskPublisher(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTaskPublisher(for:)"))]
+    pub fn data_task_publisher_for_url(&self, url: &Url) -> UrlSessionDataTaskPublisher {
+        let _ = url;
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.urlCache`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urlCache", set))]
-    pub fn set_url_cache(&self, value: Option<&UrlCache>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSessionConfiguration.usesClassicLoadingMode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "usesClassicLoadingMode",
-            available = "macOS 15.4, iOS 18.4, macCatalyst 18.4"
-        )
-    )]
-    pub fn uses_classic_loading_mode(&self, since: SinceMacos15_4Ios18_4Catalyst18_4) -> bool {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLSessionConfiguration.usesClassicLoadingMode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "usesClassicLoadingMode",
-            set,
-            available = "macOS 15.4, iOS 18.4, macCatalyst 18.4"
-        )
-    )]
-    pub fn set_uses_classic_loading_mode(
+    /// `Foundation.URLSession.dataTaskPublisher(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTaskPublisher(for:)"))]
+    pub fn data_task_publisher_for_url_request(
         &self,
-        since: SinceMacos15_4Ios18_4Catalyst18_4,
-        value: bool,
-    ) {
-        let _ = (since, value);
+        request: &UrlRequest,
+    ) -> UrlSessionDataTaskPublisher {
+        let _ = request;
         match self.absent {}
     }
 
-    /// `Foundation.URLSessionConfiguration.enablesEarlyData`.
+    /// `Foundation.URLSession.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> UrlSession {
+        platform.never()
+    }
+
+    /// `Foundation.URLSession.init(configuration:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
+    pub fn with_configuration(
+        platform: Platform,
+        configuration: &UrlSessionConfiguration,
+    ) -> UrlSession {
+        let _ = configuration;
+        platform.never()
+    }
+
+    /// `Foundation.URLSession.init(configuration:delegate:delegateQueue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "enablesEarlyData",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(init = "init(configuration:delegate:delegateQueue:)")
     )]
-    pub fn enables_early_data(&self, since: Since26_0) -> bool {
-        let _ = since;
+    pub fn with_configuration_delegate_delegate_queue(
+        platform: Platform,
+        configuration: &UrlSessionConfiguration,
+        delegate: Option<&AnyUrlSessionDelegate>,
+        queue: Option<&OperationQueue>,
+    ) -> UrlSession {
+        let _ = (configuration, delegate, queue);
+        platform.never()
+    }
+
+    /// `Foundation.URLSession.delegateQueue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegateQueue"))]
+    pub fn delegate_queue(&self) -> OperationQueue {
         match self.absent {}
     }
 
-    /// Sets `Foundation.URLSessionConfiguration.enablesEarlyData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "enablesEarlyData",
-            set,
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_enables_early_data(&self, since: Since26_0, value: bool) {
-        let _ = (since, value);
+    /// `Foundation.URLSession.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUrlSessionDelegate> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.configuration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "configuration"))]
+    pub fn configuration(&self) -> UrlSessionConfiguration {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.sessionDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sessionDescription"))]
+    pub fn session_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSession.sessionDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sessionDescription", set))]
+    pub fn set_session_description(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 }

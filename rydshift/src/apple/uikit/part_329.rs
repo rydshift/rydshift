@@ -3,116 +3,63 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchController {
-    /// `UIKit.UISearchController.animateTransition(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animateTransition(using:)"))]
-    pub fn animate_transition(&self, transition_context: &AnyUiViewControllerContextTransitioning) {
-        let _ = transition_context;
+impl UiSearchContainerViewController {
+    /// `UIKit.UISearchContainerViewController.searchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController"))]
+    pub fn search_controller(&self) -> UiSearchController {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchController.interruptibleAnimator(using:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interruptibleAnimator(using:)")
-    )]
-    pub fn interruptible_animator(
-        &self,
-        transition_context: &AnyUiViewControllerContextTransitioning,
-    ) -> AnyUiViewImplicitlyAnimating {
-        let _ = transition_context;
-        match self.absent {}
+    /// `UIKit.UISearchContainerViewController.init(searchController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(searchController:)"))]
+    pub fn with_search_controller(
+        main: MainThread,
+        search_controller: &UiSearchController,
+    ) -> UiSearchContainerViewController {
+        let _ = search_controller;
+        main.never()
     }
 
-    /// `UIKit.UISearchController.animationEnded(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animationEnded(_:)"))]
-    pub fn animation_ended(&self, transition_completed: bool) {
-        let _ = transition_completed;
-        match self.absent {}
+    /// `UIKit.UISearchContainerViewController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiSearchContainerViewController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
     }
 
-    /// `UIKit.UISearchController.animationController(forPresented:presenting:source:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "animationController(forPresented:presenting:source:)")
-    )]
-    pub fn animation_controller_for_presented_presenting_source(
-        &self,
-        presented: &UiViewController,
-        presenting: &UiViewController,
-        source: &UiViewController,
-    ) -> Option<AnyUiViewControllerAnimatedTransitioning> {
-        let _ = (presented, presenting, source);
-        match self.absent {}
+    /// `UIKit.UISearchContainerViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<UiSearchContainerViewController> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UISearchController.animationController(forDismissed:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "animationController(forDismissed:)")
-    )]
-    pub fn animation_controller_for_dismissed(
-        &self,
-        dismissed: &UiViewController,
-    ) -> Option<AnyUiViewControllerAnimatedTransitioning> {
-        let _ = dismissed;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.interactionControllerForPresentation(using:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interactionControllerForPresentation(using:)")
-    )]
-    pub fn interaction_controller_for_presentation(
-        &self,
-        animator: &AnyUiViewControllerAnimatedTransitioning,
-    ) -> Option<AnyUiViewControllerInteractiveTransitioning> {
-        let _ = animator;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.interactionControllerForDismissal(using:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "interactionControllerForDismissal(using:)")
-    )]
-    pub fn interaction_controller_for_dismissal(
-        &self,
-        animator: &AnyUiViewControllerAnimatedTransitioning,
-    ) -> Option<AnyUiViewControllerInteractiveTransitioning> {
-        let _ = animator;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.presentationController(forPresented:presenting:source:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "presentationController(forPresented:presenting:source:)")
-    )]
-    pub fn presentation_controller(
-        &self,
-        presented: &UiViewController,
-        presenting: Option<&UiViewController>,
-        source: &UiViewController,
-    ) -> Option<UiPresentationController> {
-        let _ = (presented, presenting, source);
-        match self.absent {}
+    /// `UIKit.UISearchContainerViewController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSearchContainerViewController {
+        main.never()
     }
 }
 
-/// `any UIKit.UISearchControllerDelegate`.
+/// `UIKit.UISearchController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UISearchControllerDelegate", main_actor)
+    rydshift_tool::apple(class = "UIKit.UISearchController", main_actor)
 )]
-pub struct AnyUiSearchControllerDelegate {
+pub struct UiSearchController {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for AnyUiSearchControllerDelegate {
+impl Clone for UiSearchController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -120,65 +67,117 @@ impl Clone for AnyUiSearchControllerDelegate {
     }
 }
 
-impl AnyUiSearchControllerDelegate {
+impl UiSearchController {
+    /// The value as a `UIKit.UIViewController`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view_controller(&self) -> UiViewController {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UISearchController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiSearchController> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiSearchControllerDelegate) -> bool {
+    pub fn identical(&self, other: &UiSearchController) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl AnyUiSearchControllerDelegate {
-    /// An object that conforms to `UIKit.UISearchControllerDelegate` by `value`'s impl of `UiSearchControllerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiSearchControllerDelegate>(
+impl UiSearchController {
+    /// `UIKit.UISearchController.init(searchResultsController:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(searchResultsController:)")
+    )]
+    pub fn with_search_results_controller(
         main: MainThread,
-        value: T,
-    ) -> AnyUiSearchControllerDelegate {
-        let _ = value;
+        search_results_controller: Option<&UiViewController>,
+    ) -> UiSearchController {
+        let _ = search_results_controller;
         main.never()
     }
-}
 
-/// `UIKit.UISearchControllerDelegate`, which a type conforms to through an adapter: `AnyUiSearchControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UISearchControllerDelegate")
-)]
-pub trait UiSearchControllerDelegate: Sized + 'static {
-    optional_requirement!("didDismissSearchController(_:)" fn did_dismiss_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-    optional_requirement!("didPresentSearchController(_:)" fn did_present_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-    optional_requirement!("presentSearchController(_:)" fn present_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-    optional_requirement!("searchController(_:didChangeFrom:)" fn search_controller_did_change_from(&self, main: MainThread, search_controller: UiSearchController, previous_placement: UiNavigationItemSearchBarPlacement));
-    optional_requirement!("searchController(_:willChangeTo:)" fn search_controller_will_change_to(&self, main: MainThread, search_controller: UiSearchController, new_placement: UiNavigationItemSearchBarPlacement));
-    optional_requirement!("willDismissSearchController(_:)" fn will_dismiss_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-    optional_requirement!("willPresentSearchController(_:)" fn will_present_search_controller(&self, main: MainThread, search_controller: UiSearchController));
-}
+    /// `UIKit.UISearchController.init(nibName:bundle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
+    pub fn with_nib_name_bundle(
+        main: MainThread,
+        nib_name_or_nil: Option<&str>,
+        nib_bundle_or_nil: Option<&Bundle>,
+    ) -> UiSearchController {
+        let _ = (nib_name_or_nil, nib_bundle_or_nil);
+        main.never()
+    }
 
-/// `UIKit.UISearchController.ScopeBarActivation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UISearchController.ScopeBarActivation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiSearchControllerScopeBarActivation(pub isize);
+    /// `UIKit.UISearchController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSearchController> {
+        let _ = coder;
+        main.never()
+    }
 
-impl UiSearchControllerScopeBarActivation {
-    /// `UIKit.UISearchController.ScopeBarActivation.automatic`.
-    pub const AUTOMATIC: UiSearchControllerScopeBarActivation =
-        UiSearchControllerScopeBarActivation(0);
+    /// `UIKit.UISearchController.searchResultsUpdater`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsUpdater"))]
+    pub fn search_results_updater(&self) -> Option<AnyUiSearchResultsUpdating> {
+        match self.absent {}
+    }
 
-    /// `UIKit.UISearchController.ScopeBarActivation.manual`.
-    pub const MANUAL: UiSearchControllerScopeBarActivation =
-        UiSearchControllerScopeBarActivation(1);
+    /// Sets `UIKit.UISearchController.searchResultsUpdater`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsUpdater", set))]
+    pub fn set_search_results_updater(&self, value: Option<&AnyUiSearchResultsUpdating>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `UIKit.UISearchController.ScopeBarActivation.onTextEntry`.
-    pub const ON_TEXT_ENTRY: UiSearchControllerScopeBarActivation =
-        UiSearchControllerScopeBarActivation(2);
+    /// `UIKit.UISearchController.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
+    pub fn is_active(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UISearchController.ScopeBarActivation.onSearchActivation`.
-    pub const ON_SEARCH_ACTIVATION: UiSearchControllerScopeBarActivation =
-        UiSearchControllerScopeBarActivation(3);
+    /// Sets `UIKit.UISearchController.isActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive", set))]
+    pub fn set_is_active(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiSearchControllerDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchController.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiSearchControllerDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchController.obscuresBackgroundDuringPresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "obscuresBackgroundDuringPresentation")
+    )]
+    pub fn obscures_background_during_presentation(&self) -> bool {
+        match self.absent {}
+    }
 }

@@ -78,6 +78,12 @@ impl NsDataAsset {
     pub fn type_identifier(&self) -> String {
         match self.absent {}
     }
+
+    /// `UIKit.NSDataAsset.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsDataAsset {
+        platform.never()
+    }
 }
 
 /// `UIKit.NSDiffableDataSourceSectionSnapshotReference`.

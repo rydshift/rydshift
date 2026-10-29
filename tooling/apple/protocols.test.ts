@@ -12,7 +12,7 @@ const window: Fragment = { kind: "typeIdentifier", spelling: "NSWindowish", prec
 const bool: Fragment = { kind: "typeIdentifier", spelling: "Bool", precise: "s:Sb" };
 
 function symbol(kind: string, precise: string, path: string[], fragments: Fragment[] = [], parameters: Symbol["parameters"] = null, returns: Fragment[] | null = null): Symbol {
-	return { kind, precise, path, fragments, parameters, returns, availability: [], access: "public", extended: null, generic: false };
+	return { kind, precise, path, fragments, parameters, returns, availability: [], access: "public", extended: null, generic: false, generics: { parameters: [], constraints: [] } };
 }
 
 /** A method of `NSWindowDelegatish` taking the window, `sender`. */

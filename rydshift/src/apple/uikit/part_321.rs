@@ -3,174 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiScrollViewContentInsetAdjustmentBehavior {
-    /// `UIKit.UIScrollView.ContentInsetAdjustmentBehavior.automatic`.
-    pub const AUTOMATIC: UiScrollViewContentInsetAdjustmentBehavior =
-        UiScrollViewContentInsetAdjustmentBehavior(0);
-
-    /// `UIKit.UIScrollView.ContentInsetAdjustmentBehavior.scrollableAxes`.
-    pub const SCROLLABLE_AXES: UiScrollViewContentInsetAdjustmentBehavior =
-        UiScrollViewContentInsetAdjustmentBehavior(1);
-
-    /// `UIKit.UIScrollView.ContentInsetAdjustmentBehavior.never`.
-    pub const NEVER: UiScrollViewContentInsetAdjustmentBehavior =
-        UiScrollViewContentInsetAdjustmentBehavior(2);
-
-    /// `UIKit.UIScrollView.ContentInsetAdjustmentBehavior.always`.
-    pub const ALWAYS: UiScrollViewContentInsetAdjustmentBehavior =
-        UiScrollViewContentInsetAdjustmentBehavior(3);
-}
-
-/// `UIKit.UIScrollView.DecelerationRate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIScrollView.DecelerationRate")
-)]
-pub struct UiScrollViewDecelerationRate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiScrollViewDecelerationRate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl UiScrollView {
+    /// `UIKit.UIScrollView.decelerationRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate"))]
+    pub fn deceleration_rate(&self) -> UiScrollViewDecelerationRate {
         match self.absent {}
     }
-}
 
-impl UiScrollViewDecelerationRate {
-    /// `UIKit.UIScrollView.DecelerationRate.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: f64) -> UiScrollViewDecelerationRate {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIScrollView.DecelerationRate.normal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "normal", main_actor))]
-    pub fn normal(main: MainThread) -> UiScrollViewDecelerationRate {
-        main.never()
-    }
-
-    /// `UIKit.UIScrollView.DecelerationRate.fast`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fast", main_actor))]
-    pub fn fast(main: MainThread) -> UiScrollViewDecelerationRate {
-        main.never()
-    }
-}
-
-/// `any UIKit.UIScrollViewDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIScrollViewDelegate", main_actor)
-)]
-pub struct AnyUiScrollViewDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiScrollViewDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiScrollViewDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiScrollViewDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiScrollViewDelegate {
-    /// An object that conforms to `UIKit.UIScrollViewDelegate` by `value`'s impl of `UiScrollViewDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiScrollViewDelegate>(main: MainThread, value: T) -> AnyUiScrollViewDelegate {
+    /// Sets `UIKit.UIScrollView.decelerationRate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "decelerationRate", set))]
+    pub fn set_deceleration_rate(&self, value: &UiScrollViewDecelerationRate) {
         let _ = value;
-        main.never()
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.indexDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexDisplayMode"))]
+    pub fn index_display_mode(&self) -> UiScrollViewIndexDisplayMode {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.indexDisplayMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexDisplayMode", set))]
+    pub fn set_index_display_mode(&self, value: UiScrollViewIndexDisplayMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.setContentOffset(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setContentOffset(_:animated:)")
+    )]
+    pub fn set_content_offset_animated(&self, content_offset: CgPoint, animated: bool) {
+        let _ = (content_offset, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.scrollRectToVisible(_:animated:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "scrollRectToVisible(_:animated:)")
+    )]
+    pub fn scroll_rect_to_visible(&self, rect: CgRect, animated: bool) {
+        let _ = (rect, animated);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.flashScrollIndicators()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flashScrollIndicators()"))]
+    pub fn flash_scroll_indicators(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.withScrollIndicatorsShown(forContentOffsetChanges:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "withScrollIndicatorsShown(forContentOffsetChanges:)",
+            callback = "during"
+        )
+    )]
+    pub fn with_scroll_indicators_shown(&self, changes: Box<dyn FnMut()>) {
+        let _ = changes;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isTracking`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTracking"))]
+    pub fn is_tracking(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isDragging`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDragging"))]
+    pub fn is_dragging(&self) -> bool {
+        match self.absent {}
     }
 }
 
-/// `UIKit.UIScrollViewDelegate`, which a type conforms to through an adapter: `AnyUiScrollViewDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UIScrollViewDelegate"))]
-pub trait UiScrollViewDelegate: Sized + 'static {
-    optional_requirement!("scrollViewDidChangeAdjustedContentInset(_:)" fn scroll_view_did_change_adjusted_content_inset(&self, main: MainThread, scroll_view: UiScrollView));
-    optional_requirement!("scrollViewDidEndDecelerating(_:)" fn scroll_view_did_end_decelerating(&self, main: MainThread, scroll_view: UiScrollView));
-    optional_requirement!("scrollViewDidEndDragging(_:willDecelerate:)" fn scroll_view_did_end_dragging(&self, main: MainThread, scroll_view: UiScrollView, decelerate: bool));
-    optional_requirement!("scrollViewDidEndScrollingAnimation(_:)" fn scroll_view_did_end_scrolling_animation(&self, main: MainThread, scroll_view: UiScrollView));
-    optional_requirement!("scrollViewDidScroll(_:)" fn scroll_view_did_scroll(&self, main: MainThread, scroll_view: UiScrollView));
-    optional_requirement!("scrollViewDidScrollToTop(_:)" fn scroll_view_did_scroll_to_top(&self, main: MainThread, scroll_view: UiScrollView));
-    optional_requirement!("scrollViewDidZoom(_:)" fn scroll_view_did_zoom(&self, main: MainThread, scroll_view: UiScrollView));
-    optional_requirement!("scrollViewShouldScrollToTop(_:)" fn scroll_view_should_scroll_to_top(&self, main: MainThread, scroll_view: UiScrollView) -> bool);
-    optional_requirement!("scrollViewWillBeginDecelerating(_:)" fn scroll_view_will_begin_decelerating(&self, main: MainThread, scroll_view: UiScrollView));
-    optional_requirement!("scrollViewWillBeginDragging(_:)" fn scroll_view_will_begin_dragging(&self, main: MainThread, scroll_view: UiScrollView));
-    optional_requirement!("scrollViewWillBeginZooming(_:with:)" fn scroll_view_will_begin_zooming(&self, main: MainThread, scroll_view: UiScrollView, view: Option<UiView>));
-    optional_requirement!("viewForZooming(in:)" fn view_for_zooming(&self, main: MainThread, scroll_view: UiScrollView) -> Option<UiView>);
+impl UiScrollView {
+    /// `UIKit.UIScrollView.isDecelerating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDecelerating"))]
+    pub fn is_decelerating(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.isScrollAnimating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollAnimating"))]
+    pub fn is_scroll_animating(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.delaysContentTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysContentTouches"))]
+    pub fn delays_content_touches(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.delaysContentTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysContentTouches", set))]
+    pub fn set_delays_content_touches(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.canCancelContentTouches`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canCancelContentTouches"))]
+    pub fn can_cancel_content_touches(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.canCancelContentTouches`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canCancelContentTouches", set)
+    )]
+    pub fn set_can_cancel_content_touches(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.touchesShouldCancel(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesShouldCancel(in:)"))]
+    pub fn touches_should_cancel(&self, view: &UiView) -> bool {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.minimumZoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumZoomScale"))]
+    pub fn minimum_zoom_scale(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIScrollView.minimumZoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumZoomScale", set))]
+    pub fn set_minimum_zoom_scale(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIScrollView.maximumZoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumZoomScale"))]
+    pub fn maximum_zoom_scale(&self) -> f64 {
+        match self.absent {}
+    }
 }
 
-/// `UIKit.UIScrollView.IndexDisplayMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIScrollView.IndexDisplayMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiScrollViewIndexDisplayMode(pub isize);
+impl UiScrollView {
+    /// Sets `UIKit.UIScrollView.maximumZoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumZoomScale", set))]
+    pub fn set_maximum_zoom_scale(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl UiScrollViewIndexDisplayMode {
-    /// `UIKit.UIScrollView.IndexDisplayMode.automatic`.
-    pub const AUTOMATIC: UiScrollViewIndexDisplayMode = UiScrollViewIndexDisplayMode(0);
+    /// `UIKit.UIScrollView.zoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomScale"))]
+    pub fn zoom_scale(&self) -> f64 {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIScrollView.IndexDisplayMode.alwaysHidden`.
-    pub const ALWAYS_HIDDEN: UiScrollViewIndexDisplayMode = UiScrollViewIndexDisplayMode(1);
-}
+    /// Sets `UIKit.UIScrollView.zoomScale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zoomScale", set))]
+    pub fn set_zoom_scale(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `UIKit.UIScrollView.IndicatorStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIScrollView.IndicatorStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiScrollViewIndicatorStyle(pub isize);
+    /// `UIKit.UIScrollView.setZoomScale(_:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setZoomScale(_:animated:)"))]
+    pub fn set_zoom_scale_animated(&self, scale: f64, animated: bool) {
+        let _ = (scale, animated);
+        match self.absent {}
+    }
 
-impl UiScrollViewIndicatorStyle {
-    /// `UIKit.UIScrollView.IndicatorStyle.default`.
-    pub const DEFAULT: UiScrollViewIndicatorStyle = UiScrollViewIndicatorStyle(0);
+    /// `UIKit.UIScrollView.zoom(to:animated:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "zoom(to:animated:)"))]
+    pub fn zoom(&self, rect: CgRect, animated: bool) {
+        let _ = (rect, animated);
+        match self.absent {}
+    }
 
-    /// `UIKit.UIScrollView.IndicatorStyle.black`.
-    pub const BLACK: UiScrollViewIndicatorStyle = UiScrollViewIndicatorStyle(1);
+    /// `UIKit.UIScrollView.bouncesZoom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesZoom"))]
+    pub fn bounces_zoom(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIScrollView.IndicatorStyle.white`.
-    pub const WHITE: UiScrollViewIndicatorStyle = UiScrollViewIndicatorStyle(2);
-}
+    /// Sets `UIKit.UIScrollView.bouncesZoom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bouncesZoom", set))]
+    pub fn set_bounces_zoom(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
 
-/// `UIKit.UIScrollView.KeyboardDismissMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIScrollView.KeyboardDismissMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiScrollViewKeyboardDismissMode(pub isize);
+    /// `UIKit.UIScrollView.isZooming`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZooming"))]
+    pub fn is_zooming(&self) -> bool {
+        match self.absent {}
+    }
 
-impl UiScrollViewKeyboardDismissMode {
-    /// `UIKit.UIScrollView.KeyboardDismissMode.none`.
-    pub const NONE: UiScrollViewKeyboardDismissMode = UiScrollViewKeyboardDismissMode(0);
+    /// `UIKit.UIScrollView.isZoomBouncing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomBouncing"))]
+    pub fn is_zoom_bouncing(&self) -> bool {
+        match self.absent {}
+    }
 
-    /// `UIKit.UIScrollView.KeyboardDismissMode.onDrag`.
-    pub const ON_DRAG: UiScrollViewKeyboardDismissMode = UiScrollViewKeyboardDismissMode(1);
-
-    /// `UIKit.UIScrollView.KeyboardDismissMode.interactive`.
-    pub const INTERACTIVE: UiScrollViewKeyboardDismissMode = UiScrollViewKeyboardDismissMode(2);
-
-    /// `UIKit.UIScrollView.KeyboardDismissMode.onDragWithAccessory`.
-    pub const ON_DRAG_WITH_ACCESSORY: UiScrollViewKeyboardDismissMode =
-        UiScrollViewKeyboardDismissMode(3);
-
-    /// `UIKit.UIScrollView.KeyboardDismissMode.interactiveWithAccessory`.
-    pub const INTERACTIVE_WITH_ACCESSORY: UiScrollViewKeyboardDismissMode =
-        UiScrollViewKeyboardDismissMode(4);
+    /// `UIKit.UIScrollView.isZoomAnimating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isZoomAnimating"))]
+    pub fn is_zoom_animating(&self) -> bool {
+        match self.absent {}
+    }
 }

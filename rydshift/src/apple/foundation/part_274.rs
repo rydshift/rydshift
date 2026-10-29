@@ -3,220 +3,196 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl StreamStatus {
-    /// `Foundation.Stream.Status.notOpen`.
-    pub const NOT_OPEN: StreamStatus = StreamStatus(0);
-
-    /// `Foundation.Stream.Status.opening`.
-    pub const OPENING: StreamStatus = StreamStatus(1);
-
-    /// `Foundation.Stream.Status.open`.
-    pub const OPEN: StreamStatus = StreamStatus(2);
-
-    /// `Foundation.Stream.Status.reading`.
-    pub const READING: StreamStatus = StreamStatus(3);
-
-    /// `Foundation.Stream.Status.writing`.
-    pub const WRITING: StreamStatus = StreamStatus(4);
-
-    /// `Foundation.Stream.Status.atEnd`.
-    pub const AT_END: StreamStatus = StreamStatus(5);
-
-    /// `Foundation.Stream.Status.closed`.
-    pub const CLOSED: StreamStatus = StreamStatus(6);
-
-    /// `Foundation.Stream.Status.error`.
-    pub const ERROR: StreamStatus = StreamStatus(7);
-}
-
-/// `Foundation.StringEncodingDetectionOptionsKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.StringEncodingDetectionOptionsKey")
-)]
-pub struct StringEncodingDetectionOptionsKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for StringEncodingDetectionOptionsKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+impl SocketPort {
+    /// `Foundation.SocketPort.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
+    )]
+    pub fn new(platform: Platform) -> SocketPort {
+        platform.never()
     }
-}
 
-impl StringEncodingDetectionOptionsKey {
-    /// `Foundation.StringEncodingDetectionOptionsKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
+    /// `Foundation.SocketPort.init(tcpPort:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(tcpPort:)", available = "macOS 15.0")
+    )]
+    pub fn with_tcp_port(platform: Platform, port: u16) -> Option<SocketPort> {
+        let _ = port;
+        platform.never()
+    }
+
+    /// `Foundation.SocketPort.init(protocolFamily:socketType:protocol:address:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(protocolFamily:socketType:protocol:address:)",
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn with_protocol_family_socket_type_protocol_address(
         platform: Platform,
-        raw_value: &str,
-    ) -> StringEncodingDetectionOptionsKey {
-        let _ = raw_value;
+        family: i32,
+        type_: i32,
+        protocol: i32,
+        address: &[u8],
+    ) -> Option<SocketPort> {
+        let _ = (family, type_, protocol, address);
         platform.never()
     }
 
-    /// `Foundation.StringEncodingDetectionOptionsKey.suggestedEncodingsKey`.
+    /// `Foundation.SocketPort.init(protocolFamily:socketType:protocol:socket:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "suggestedEncodingsKey")
+        rydshift_tool::apple(
+            init = "init(protocolFamily:socketType:protocol:socket:)",
+            available = "macOS 15.0"
+        )
     )]
-    pub fn suggested_encodings_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
-        platform.never()
-    }
-
-    /// `Foundation.StringEncodingDetectionOptionsKey.disallowedEncodingsKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "disallowedEncodingsKey")
-    )]
-    pub fn disallowed_encodings_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
-        platform.never()
-    }
-
-    /// `Foundation.StringEncodingDetectionOptionsKey.useOnlySuggestedEncodingsKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "useOnlySuggestedEncodingsKey")
-    )]
-    pub fn use_only_suggested_encodings_key(
+    pub fn with_protocol_family_socket_type_protocol_socket(
         platform: Platform,
-    ) -> StringEncodingDetectionOptionsKey {
+        family: i32,
+        type_: i32,
+        protocol: i32,
+        sock: i32,
+    ) -> Option<SocketPort> {
+        let _ = (family, type_, protocol, sock);
         platform.never()
     }
 
-    /// `Foundation.StringEncodingDetectionOptionsKey.allowLossyKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowLossyKey"))]
-    pub fn allow_lossy_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
-        platform.never()
-    }
-
-    /// `Foundation.StringEncodingDetectionOptionsKey.fromWindowsKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fromWindowsKey"))]
-    pub fn from_windows_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
-        platform.never()
-    }
-
-    /// `Foundation.StringEncodingDetectionOptionsKey.lossySubstitutionKey`.
+    /// `Foundation.SocketPort.init(remoteWithTCPPort:host:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "lossySubstitutionKey")
+        rydshift_tool::apple(init = "init(remoteWithTCPPort:host:)", available = "macOS 15.0")
     )]
-    pub fn lossy_substitution_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+    pub fn with_remote_with_tcp_port_host(
+        platform: Platform,
+        port: u16,
+        host_name: Option<&str>,
+    ) -> Option<SocketPort> {
+        let _ = (port, host_name);
         platform.never()
     }
 
-    /// `Foundation.StringEncodingDetectionOptionsKey.likelyLanguageKey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "likelyLanguageKey"))]
-    pub fn likely_language_key(platform: Platform) -> StringEncodingDetectionOptionsKey {
+    /// `Foundation.SocketPort.init(remoteWithProtocolFamily:socketType:protocol:address:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(remoteWithProtocolFamily:socketType:protocol:address:)",
+            available = "macOS 15.0"
+        )
+    )]
+    pub fn with_remote_with_protocol_family_socket_type_protocol_address(
+        platform: Platform,
+        family: i32,
+        type_: i32,
+        protocol: i32,
+        address: &[u8],
+    ) -> SocketPort {
+        let _ = (family, type_, protocol, address);
+        platform.never()
+    }
+
+    /// `Foundation.SocketPort.protocolFamily`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "protocolFamily", available = "macOS 15.0")
+    )]
+    pub fn protocol_family(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.SocketPort.socketType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "socketType", available = "macOS 15.0")
+    )]
+    pub fn socket_type(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.SocketPort.protocol`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "protocol", available = "macOS 15.0")
+    )]
+    pub fn protocol(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.SocketPort.address`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "address", available = "macOS 15.0")
+    )]
+    pub fn address(&self) -> Vec<u8> {
+        match self.absent {}
+    }
+}
+
+impl SocketPort {
+    /// `Foundation.SocketPort.socket`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "socket", available = "macOS 15.0")
+    )]
+    pub fn socket(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.SocketPort.init(coder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0")
+    )]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<SocketPort> {
+        let _ = coder;
         platform.never()
     }
 }
 
-/// `Foundation.StringStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.StringStyle"))]
-pub struct StringStyle {
+/// `Foundation.SortOrder`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.SortOrder"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum SortOrder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "forward"))]
+    Forward,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "reverse"))]
+    Reverse,
+}
+
+/// `Foundation.Stream`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Stream"))]
+pub struct Stream {
     pub(crate) absent: Absent,
 }
 
-impl Clone for StringStyle {
+impl Clone for Stream {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl StringStyle {
-    /// `Foundation.StringStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &str) -> String {
-        let _ = value;
+impl Stream {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.StringStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// The value, where `object` is a `Foundation.Stream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<Stream> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &Stream) -> bool {
+        let _ = other;
         match self.absent {}
-    }
-}
-
-/// `Foundation.StringTransform`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.StringTransform")
-)]
-pub struct StringTransform {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for StringTransform {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl StringTransform {
-    /// `Foundation.StringTransform.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> StringTransform {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StringTransform {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToKatakana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToKatakana"))]
-    pub fn latin_to_katakana(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToHiragana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHiragana"))]
-    pub fn latin_to_hiragana(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToHangul`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHangul"))]
-    pub fn latin_to_hangul(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToArabic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToArabic"))]
-    pub fn latin_to_arabic(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToHebrew`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToHebrew"))]
-    pub fn latin_to_hebrew(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToThai`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToThai"))]
-    pub fn latin_to_thai(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToCyrillic`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToCyrillic"))]
-    pub fn latin_to_cyrillic(platform: Platform) -> StringTransform {
-        platform.never()
-    }
-
-    /// `Foundation.StringTransform.latinToGreek`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinToGreek"))]
-    pub fn latin_to_greek(platform: Platform) -> StringTransform {
-        platform.never()
     }
 }

@@ -3,193 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowSharingType {
-    /// `AppKit.NSWindow.SharingType.none`.
-    pub const NONE: NsWindowSharingType = NsWindowSharingType(0);
-
-    /// `AppKit.NSWindow.SharingType.readOnly`.
-    pub const READ_ONLY: NsWindowSharingType = NsWindowSharingType(1);
-}
-
-/// `AppKit.NSWindow.StyleMask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSWindow.StyleMask", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowStyleMask(pub usize);
-
-impl std::ops::BitOr for NsWindowStyleMask {
-    type Output = NsWindowStyleMask;
-
-    fn bitor(self, other: NsWindowStyleMask) -> NsWindowStyleMask {
-        NsWindowStyleMask(self.0 | other.0)
-    }
-}
-
-impl NsWindowStyleMask {
-    /// `AppKit.NSWindow.StyleMask.borderless`.
-    pub const BORDERLESS: NsWindowStyleMask = NsWindowStyleMask(0);
-
-    /// `AppKit.NSWindow.StyleMask.titled`.
-    pub const TITLED: NsWindowStyleMask = NsWindowStyleMask(1);
-
-    /// `AppKit.NSWindow.StyleMask.closable`.
-    pub const CLOSABLE: NsWindowStyleMask = NsWindowStyleMask(2);
-
-    /// `AppKit.NSWindow.StyleMask.miniaturizable`.
-    pub const MINIATURIZABLE: NsWindowStyleMask = NsWindowStyleMask(4);
-
-    /// `AppKit.NSWindow.StyleMask.resizable`.
-    pub const RESIZABLE: NsWindowStyleMask = NsWindowStyleMask(8);
-
-    /// `AppKit.NSWindow.StyleMask.unifiedTitleAndToolbar`.
-    pub const UNIFIED_TITLE_AND_TOOLBAR: NsWindowStyleMask = NsWindowStyleMask(4096);
-
-    /// `AppKit.NSWindow.StyleMask.fullScreen`.
-    pub const FULL_SCREEN: NsWindowStyleMask = NsWindowStyleMask(16384);
-
-    /// `AppKit.NSWindow.StyleMask.fullSizeContentView`.
-    pub const FULL_SIZE_CONTENT_VIEW: NsWindowStyleMask = NsWindowStyleMask(32768);
-
-    /// `AppKit.NSWindow.StyleMask.utilityWindow`.
-    pub const UTILITY_WINDOW: NsWindowStyleMask = NsWindowStyleMask(16);
-
-    /// `AppKit.NSWindow.StyleMask.docModalWindow`.
-    pub const DOC_MODAL_WINDOW: NsWindowStyleMask = NsWindowStyleMask(64);
-
-    /// `AppKit.NSWindow.StyleMask.nonactivatingPanel`.
-    pub const NONACTIVATING_PANEL: NsWindowStyleMask = NsWindowStyleMask(128);
-
-    /// `AppKit.NSWindow.StyleMask.hudWindow`.
-    pub const HUD_WINDOW: NsWindowStyleMask = NsWindowStyleMask(8192);
-}
-
-/// `AppKit.NSWindowTab`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWindowTab"))]
-pub struct NsWindowTab {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWindowTab {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsWindowTab {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsWindowTabGroup {
+    /// `AppKit.NSWindowTabGroup.windows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windows"))]
+    pub fn windows(&self) -> Vec<NsWindow> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWindowTab`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWindowTab> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWindowTab) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsWindowTab {
-    /// `AppKit.NSWindowTab.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
+    /// `AppKit.NSWindowTabGroup.isOverviewVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOverviewVisible"))]
+    pub fn is_overview_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowTab.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: Option<&str>) {
+    /// Sets `AppKit.NSWindowTabGroup.isOverviewVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOverviewVisible", set))]
+    pub fn set_is_overview_visible(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTab.attributedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
-    pub fn attributed_title(&self) -> Option<NsAttributedString> {
+    /// `AppKit.NSWindowTabGroup.isTabBarVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTabBarVisible"))]
+    pub fn is_tab_bar_visible(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowTab.attributedTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
-    pub fn set_attributed_title(&self, value: Option<&NsAttributedString>) {
+    /// `AppKit.NSWindowTabGroup.selectedWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedWindow"))]
+    pub fn selected_window(&self) -> Option<NsWindow> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindowTabGroup.selectedWindow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedWindow", set))]
+    pub fn set_selected_window(&self, value: Option<&NsWindow>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTab.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
+    /// `AppKit.NSWindowTabGroup.addWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindow(_:)"))]
+    pub fn add_window(&self, window: &NsWindow) {
+        let _ = window;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowTab.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
+    /// `AppKit.NSWindowTabGroup.insertWindow(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertWindow(_:at:)"))]
+    pub fn insert_window(&self, window: &NsWindow, index: isize) {
+        let _ = (window, index);
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTab.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
+    /// `AppKit.NSWindowTabGroup.removeWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindow(_:)"))]
+    pub fn remove_window(&self, window: &NsWindow) {
+        let _ = window;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWindowTab.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTab.init()`.
+    /// `AppKit.NSWindowTabGroup.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsWindowTab {
+    pub fn new(platform: Platform) -> NsWindowTabGroup {
         platform.never()
     }
 }
 
-/// `AppKit.NSWindowTabGroup`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWindowTabGroup"))]
-pub struct NsWindowTabGroup {
+/// `AppKit.NSWindow.TabbingMode`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.TabbingMode"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowTabbingMode(pub isize);
+
+impl NsWindowTabbingMode {
+    /// `AppKit.NSWindow.TabbingMode.automatic`.
+    pub const AUTOMATIC: NsWindowTabbingMode = NsWindowTabbingMode(0);
+
+    /// `AppKit.NSWindow.TabbingMode.preferred`.
+    pub const PREFERRED: NsWindowTabbingMode = NsWindowTabbingMode(1);
+
+    /// `AppKit.NSWindow.TabbingMode.disallowed`.
+    pub const DISALLOWED: NsWindowTabbingMode = NsWindowTabbingMode(2);
+}
+
+/// `AppKit.NSWindow.TitleVisibility`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.TitleVisibility")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowTitleVisibility(pub isize);
+
+impl NsWindowTitleVisibility {
+    /// `AppKit.NSWindow.TitleVisibility.visible`.
+    pub const VISIBLE: NsWindowTitleVisibility = NsWindowTitleVisibility(0);
+
+    /// `AppKit.NSWindow.TitleVisibility.hidden`.
+    pub const HIDDEN: NsWindowTitleVisibility = NsWindowTitleVisibility(1);
+}
+
+/// `AppKit.NSWindow.ToolbarStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.ToolbarStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowToolbarStyle(pub isize);
+
+impl NsWindowToolbarStyle {
+    /// `AppKit.NSWindow.ToolbarStyle.automatic`.
+    pub const AUTOMATIC: NsWindowToolbarStyle = NsWindowToolbarStyle(0);
+
+    /// `AppKit.NSWindow.ToolbarStyle.expanded`.
+    pub const EXPANDED: NsWindowToolbarStyle = NsWindowToolbarStyle(1);
+
+    /// `AppKit.NSWindow.ToolbarStyle.preference`.
+    pub const PREFERENCE: NsWindowToolbarStyle = NsWindowToolbarStyle(2);
+
+    /// `AppKit.NSWindow.ToolbarStyle.unified`.
+    pub const UNIFIED: NsWindowToolbarStyle = NsWindowToolbarStyle(3);
+
+    /// `AppKit.NSWindow.ToolbarStyle.unifiedCompact`.
+    pub const UNIFIED_COMPACT: NsWindowToolbarStyle = NsWindowToolbarStyle(4);
+}
+
+/// `AppKit.NSWindow.UserTabbingPreference`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWindow.UserTabbingPreference")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWindowUserTabbingPreference(pub isize);
+
+impl NsWindowUserTabbingPreference {
+    /// `AppKit.NSWindow.UserTabbingPreference.manual`.
+    pub const MANUAL: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(0);
+
+    /// `AppKit.NSWindow.UserTabbingPreference.always`.
+    pub const ALWAYS: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(1);
+
+    /// `AppKit.NSWindow.UserTabbingPreference.inFullScreen`.
+    pub const IN_FULL_SCREEN: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(2);
+}
+
+/// `AppKit.NSWorkspace`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWorkspace"))]
+pub struct NsWorkspace {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsWindowTabGroup {
+impl Clone for NsWorkspace {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWindowTabGroup {
+impl NsWorkspace {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWindowTabGroup`.
+    /// The value, where `object` is a `AppKit.NSWorkspace`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWindowTabGroup> {
+    pub fn downcast(object: &NsObject) -> Option<NsWorkspace> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWindowTabGroup) -> bool {
+    pub fn identical(&self, other: &NsWorkspace) -> bool {
         let _ = other;
         match self.absent {}
     }

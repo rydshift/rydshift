@@ -139,6 +139,12 @@ impl UiActivityViewControllerCollaborationModeRestriction {
         main.never()
     }
 
+    /// `UIKit.UIActivityViewController.CollaborationModeRestriction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiActivityViewControllerCollaborationModeRestriction {
+        main.never()
+    }
+
     /// `UIKit.UIActivityViewController.CollaborationModeRestriction.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {

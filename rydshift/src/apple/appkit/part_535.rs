@@ -4,91 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.sharingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharingType"))]
-    pub fn sharing_type(&self) -> NsWindowSharingType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.sharingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharingType", set))]
-    pub fn set_sharing_type(&self, value: NsWindowSharingType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.allowsConcurrentViewDrawing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsConcurrentViewDrawing")
-    )]
-    pub fn allows_concurrent_view_drawing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.allowsConcurrentViewDrawing`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsConcurrentViewDrawing", set)
-    )]
-    pub fn set_allows_concurrent_view_drawing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.displaysWhenScreenProfileChanges`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displaysWhenScreenProfileChanges")
-    )]
-    pub fn displays_when_screen_profile_changes(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.displaysWhenScreenProfileChanges`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "displaysWhenScreenProfileChanges", set)
-    )]
-    pub fn set_displays_when_screen_profile_changes(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.canBecomeVisibleWithoutLogin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canBecomeVisibleWithoutLogin")
-    )]
-    pub fn can_become_visible_without_login(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.canBecomeVisibleWithoutLogin`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canBecomeVisibleWithoutLogin", set)
-    )]
-    pub fn set_can_become_visible_without_login(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.collectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionBehavior"))]
-    pub fn collection_behavior(&self) -> NsWindowCollectionBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.collectionBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collectionBehavior", set))]
-    pub fn set_collection_behavior(&self, value: NsWindowCollectionBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.animationBehavior`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationBehavior"))]
     pub fn animation_behavior(&self) -> NsWindowAnimationBehavior {
@@ -229,6 +144,79 @@ impl NsWindow {
         return_code: &NsApplicationModalResponse,
     ) {
         let _ = (sheet_window, return_code);
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.sheets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sheets"))]
+    pub fn sheets(&self) -> Vec<NsWindow> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.attachedSheet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attachedSheet"))]
+    pub fn attached_sheet(&self) -> Option<NsWindow> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.isSheet`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSheet"))]
+    pub fn is_sheet(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.sheetParent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sheetParent"))]
+    pub fn sheet_parent(&self) -> Option<NsWindow> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.standardWindowButton(_:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "standardWindowButton(_:for:)")
+    )]
+    pub fn standard_window_button_for(
+        main: MainThread,
+        b: NsWindowButtonType,
+        style_mask: NsWindowStyleMask,
+    ) -> Option<NsButton> {
+        let _ = (b, style_mask);
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.standardWindowButton(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardWindowButton(_:)"))]
+    pub fn standard_window_button(&self, b: NsWindowButtonType) -> Option<NsButton> {
+        let _ = b;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.addChildWindow(_:ordered:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addChildWindow(_:ordered:)"))]
+    pub fn add_child_window(&self, child_win: &NsWindow, place: NsWindowOrderingMode) {
+        let _ = (child_win, place);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.removeChildWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeChildWindow(_:)"))]
+    pub fn remove_child_window(&self, child_win: &NsWindow) {
+        let _ = child_win;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.childWindows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childWindows"))]
+    pub fn child_windows(&self) -> Option<Vec<NsWindow>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<NsWindow> {
         match self.absent {}
     }
 }

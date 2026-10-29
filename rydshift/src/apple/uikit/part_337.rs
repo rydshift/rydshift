@@ -3,187 +3,248 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiShape {
-    /// `UIKit.UIShape.rect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rect"))]
-    pub fn rect(platform: Platform) -> UiShape {
-        platform.never()
+impl UiSegmentedControl {
+    /// `UIKit.UISegmentedControl.imageForSegment(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "imageForSegment(at:)"))]
+    pub fn image_for_segment(&self, segment: isize) -> Option<UiImage> {
+        let _ = segment;
+        match self.absent {}
     }
 
-    /// `UIKit.UIShape.capsule`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "capsule"))]
-    pub fn capsule(platform: Platform) -> UiShape {
-        platform.never()
+    /// `UIKit.UISegmentedControl.setWidth(_:forSegmentAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWidth(_:forSegmentAt:)"))]
+    pub fn set_width(&self, width: f64, segment: isize) {
+        let _ = (width, segment);
+        match self.absent {}
     }
 
-    /// `UIKit.UIShape.circle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "circle"))]
-    pub fn circle(platform: Platform) -> UiShape {
-        platform.never()
+    /// `UIKit.UISegmentedControl.widthForSegment(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "widthForSegment(at:)"))]
+    pub fn width_for_segment(&self, segment: isize) -> f64 {
+        let _ = segment;
+        match self.absent {}
     }
 
-    /// `UIKit.UIShape.rect(cornerRadius:cornerCurve:maskedCorners:)`.
+    /// `UIKit.UISegmentedControl.setContentOffset(_:forSegmentAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "rect(cornerRadius:cornerCurve:maskedCorners:)")
+        rydshift_tool::apple(method = "setContentOffset(_:forSegmentAt:)")
     )]
-    pub fn rect_corner_radius_corner_curve_masked_corners(
-        platform: Platform,
-        corner_radius: f64,
-        corner_curve: UiCornerCurve,
-        masked_corners: UiRectCorner,
-    ) -> UiShape {
-        let _ = (corner_radius, corner_curve, masked_corners);
-        platform.never()
+    pub fn set_content_offset(&self, offset: CgSize, segment: isize) {
+        let _ = (offset, segment);
+        match self.absent {}
     }
 
-    /// `UIKit.UIShape.fixedRect(_:cornerRadius:cornerCurve:maskedCorners:)`.
+    /// `UIKit.UISegmentedControl.contentOffsetForSegment(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "contentOffsetForSegment(at:)")
+    )]
+    pub fn content_offset_for_segment(&self, segment: isize) -> CgSize {
+        let _ = segment;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISegmentedControl.setEnabled(_:forSegmentAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEnabled(_:forSegmentAt:)"))]
+    pub fn set_enabled(&self, enabled: bool, segment: isize) {
+        let _ = (enabled, segment);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISegmentedControl.isEnabledForSegment(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEnabledForSegment(at:)"))]
+    pub fn is_enabled_for_segment(&self, segment: isize) -> bool {
+        let _ = segment;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISegmentedControl.selectedSegmentIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedSegmentIndex"))]
+    pub fn selected_segment_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISegmentedControl.selectedSegmentIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedSegmentIndex", set))]
+    pub fn set_selected_segment_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISegmentedControl.selectedSegmentTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedSegmentTintColor"))]
+    pub fn selected_segment_tint_color(&self) -> Option<UiColor> {
+        match self.absent {}
+    }
+}
+
+impl UiSegmentedControl {
+    /// Sets `UIKit.UISegmentedControl.selectedSegmentTintColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectedSegmentTintColor", set)
+    )]
+    pub fn set_selected_segment_tint_color(&self, value: Option<&UiColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISegmentedControl.setBackgroundImage(_:for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setBackgroundImage(_:for:barMetrics:)")
+    )]
+    pub fn set_background_image(
+        &self,
+        background_image: Option<&UiImage>,
+        state: UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (background_image, state, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISegmentedControl.backgroundImage(for:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "backgroundImage(for:barMetrics:)")
+    )]
+    pub fn background_image(
+        &self,
+        state: UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) -> Option<UiImage> {
+        let _ = (state, bar_metrics);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISegmentedControl.setDividerImage(_:forLeftSegmentState:rightSegmentState:barMetrics:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_method = "fixedRect(_:cornerRadius:cornerCurve:maskedCorners:)"
+            method = "setDividerImage(_:forLeftSegmentState:rightSegmentState:barMetrics:)"
         )
     )]
-    pub fn fixed_rect(
-        platform: Platform,
-        rect: CgRect,
-        corner_radius: f64,
-        corner_curve: UiCornerCurve,
-        masked_corners: UiRectCorner,
-    ) -> UiShape {
-        let _ = (rect, corner_radius, corner_curve, masked_corners);
-        platform.never()
-    }
-
-    /// `UIKit.UIShape.path(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "path(_:)"))]
-    pub fn path(platform: Platform, path: &UiBezierPath) -> UiShape {
-        let _ = path;
-        platform.never()
-    }
-
-    /// `UIKit.UIShape.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset_by_ui_edge_insets(&self, insets: UiEdgeInsets) -> UiShape {
-        let _ = insets;
+    pub fn set_divider_image(
+        &self,
+        divider_image: Option<&UiImage>,
+        left_state: UiControlState,
+        right_state: UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (divider_image, left_state, right_state, bar_metrics);
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset_by_f64(&self, amount: f64) -> UiShape {
-        let _ = amount;
+    /// `UIKit.UISegmentedControl.dividerImage(forLeftSegmentState:rightSegmentState:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "dividerImage(forLeftSegmentState:rightSegmentState:barMetrics:)"
+        )
+    )]
+    pub fn divider_image(
+        &self,
+        left_state: UiControlState,
+        right_state: UiControlState,
+        bar_metrics: UiBarMetrics,
+    ) -> Option<UiImage> {
+        let _ = (left_state, right_state, bar_metrics);
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.resolve(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolve(in:)"))]
-    pub fn resolve(&self, context: &UiShapeResolutionContext) -> UiShapeResolved {
-        let _ = context;
+    /// `UIKit.UISegmentedControl.setContentPositionAdjustment(_:forSegmentType:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "setContentPositionAdjustment(_:forSegmentType:barMetrics:)"
+        )
+    )]
+    pub fn set_content_position_adjustment(
+        &self,
+        adjustment: UiOffset,
+        left_center_right_or_alone: UiSegmentedControlSegment,
+        bar_metrics: UiBarMetrics,
+    ) {
+        let _ = (adjustment, left_center_right_or_alone, bar_metrics);
         match self.absent {}
     }
 
-    /// `UIKit.UIShape.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// `UIKit.UISegmentedControl.contentPositionAdjustment(forSegmentType:barMetrics:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "contentPositionAdjustment(forSegmentType:barMetrics:)")
+    )]
+    pub fn content_position_adjustment(
+        &self,
+        left_center_right_or_alone: UiSegmentedControlSegment,
+        bar_metrics: UiBarMetrics,
+    ) -> UiOffset {
+        let _ = (left_center_right_or_alone, bar_metrics);
         match self.absent {}
+    }
+
+    /// `UIKit.UISegmentedControl.noSegment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "noSegment"))]
+    pub fn no_segment(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `UIKit.UISegmentedControl.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiSegmentedControl {
+        let _ = (frame, primary_action);
+        main.never()
+    }
+
+    /// `UIKit.UISegmentedControl.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSegmentedControl {
+        main.never()
     }
 }
 
-impl UiShape {
-    /// `UIKit.UIShape.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIShape.ResolutionContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIShape.ResolutionContext")
-)]
-pub struct UiShapeResolutionContext {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiShapeResolutionContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UiShapeResolutionContext {
-    /// `UIKit.UIShape.ResolutionContext.contentShape`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentShape"))]
-    pub fn content_shape(&self) -> UiShapeResolved {
+impl UiSegmentedControl {
+    /// `UIKit.UISegmentedControl.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIShape.ResolutionContext.contentShape`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentShape", set))]
-    pub fn set_content_shape(&mut self, value: &UiShapeResolved) {
+    /// Sets `UIKit.UISegmentedControl.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 }
 
-/// `UIKit.UIShape.Resolved`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIShape.Resolved"))]
-pub struct UiShapeResolved {
-    pub(crate) absent: Absent,
-}
+/// `UIKit.UISegmentedControl.Segment`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UISegmentedControl.Segment")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiSegmentedControlSegment(pub isize);
 
-impl Clone for UiShapeResolved {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+impl UiSegmentedControlSegment {
+    /// `UIKit.UISegmentedControl.Segment.any`.
+    pub const ANY: UiSegmentedControlSegment = UiSegmentedControlSegment(0);
 
-impl UiShapeResolved {
-    /// `UIKit.UIShape.Resolved.shape`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shape"))]
-    pub fn shape(&self) -> UiShape {
-        match self.absent {}
-    }
+    /// `UIKit.UISegmentedControl.Segment.left`.
+    pub const LEFT: UiSegmentedControlSegment = UiSegmentedControlSegment(1);
 
-    /// `UIKit.UIShape.Resolved.boundingRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingRect"))]
-    pub fn bounding_rect(&self) -> CgRect {
-        match self.absent {}
-    }
+    /// `UIKit.UISegmentedControl.Segment.center`.
+    pub const CENTER: UiSegmentedControlSegment = UiSegmentedControlSegment(2);
 
-    /// `UIKit.UIShape.Resolved.path`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
-    pub fn path(&self) -> UiBezierPath {
-        match self.absent {}
-    }
+    /// `UIKit.UISegmentedControl.Segment.right`.
+    pub const RIGHT: UiSegmentedControlSegment = UiSegmentedControlSegment(3);
 
-    /// `UIKit.UIShape.Resolved.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset_by_ui_edge_insets(&self, insets: UiEdgeInsets) -> UiShapeResolved {
-        let _ = insets;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIShape.Resolved.inset(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inset(by:)"))]
-    pub fn inset_by_f64(&self, amount: f64) -> UiShapeResolved {
-        let _ = amount;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIShape.Resolved.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIShape.Resolved.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
+    /// `UIKit.UISegmentedControl.Segment.alone`.
+    pub const ALONE: UiSegmentedControlSegment = UiSegmentedControlSegment(4);
 }

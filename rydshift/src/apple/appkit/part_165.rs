@@ -4,6 +4,99 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocument {
+    /// `AppKit.NSDocument.keepBackupFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keepBackupFile"))]
+    pub fn keep_backup_file(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.backupFileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backupFileURL"))]
+    pub fn backup_file_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.save(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "save(_:)"))]
+    pub fn save(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.saveAs(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveAs(_:)"))]
+    pub fn save_as(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.saveTo(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveTo(_:)"))]
+    pub fn save_to(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.savePanelShowsFileFormatsControl`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "savePanelShowsFileFormatsControl")
+    )]
+    pub fn save_panel_shows_file_formats_control(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.prepareSavePanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepareSavePanel(_:)"))]
+    pub fn prepare_save_panel(&self, save_panel: &NsSavePanel) -> bool {
+        let _ = save_panel;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.fileNameExtensionWasHiddenInLastRunSavePanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fileNameExtensionWasHiddenInLastRunSavePanel")
+    )]
+    pub fn file_name_extension_was_hidden_in_last_run_save_panel(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.fileTypeFromLastRunSavePanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fileTypeFromLastRunSavePanel")
+    )]
+    pub fn file_type_from_last_run_save_panel(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.canAsynchronouslyWrite(to:ofType:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "canAsynchronouslyWrite(to:ofType:for:)")
+    )]
+    pub fn can_asynchronously_write(
+        &self,
+        url: &Url,
+        type_name: &str,
+        save_operation: NsDocumentSaveOperationType,
+    ) -> bool {
+        let _ = (url, type_name, save_operation);
+        match self.absent {}
+    }
+}
+
+impl NsDocument {
+    /// `AppKit.NSDocument.checkAutosavingSafety()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "checkAutosavingSafety()", throws)
+    )]
+    pub fn check_autosaving_safety(&self) -> Result<(), Error> {
+        match self.absent {}
+    }
+
     /// `AppKit.NSDocument.scheduleAutosaving()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "scheduleAutosaving()"))]
     pub fn schedule_autosaving(&self) {
@@ -58,7 +151,9 @@ impl NsDocument {
     pub fn autosaved_contents_file_url(&self) -> Option<Url> {
         match self.absent {}
     }
+}
 
+impl NsDocument {
     /// Sets `AppKit.NSDocument.autosavedContentsFileURL`.
     #[cfg_attr(
         rydshift,
@@ -68,9 +163,7 @@ impl NsDocument {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.close()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
     pub fn close(&self) {
@@ -128,86 +221,6 @@ impl NsDocument {
     /// `AppKit.NSDocument.isLocked`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLocked"))]
     pub fn is_locked(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.runPageLayout(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runPageLayout(_:)"))]
-    pub fn run_page_layout(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-}
-
-impl NsDocument {
-    /// `AppKit.NSDocument.preparePageLayout(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparePageLayout(_:)"))]
-    pub fn prepare_page_layout(&self, page_layout: &NsPageLayout) -> bool {
-        let _ = page_layout;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.shouldChangePrintInfo(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldChangePrintInfo(_:)"))]
-    pub fn should_change_print_info(&self, new_print_info: &NsPrintInfo) -> bool {
-        let _ = new_print_info;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.printInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
-    pub fn print_info(&self) -> NsPrintInfo {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.printInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
-    pub fn set_print_info(&self, value: &NsPrintInfo) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.printDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printDocument(_:)"))]
-    pub fn print_document(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.saveToPDF(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveToPDF(_:)"))]
-    pub fn save_to_pdf(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.pdfPrintOperation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfPrintOperation"))]
-    pub fn pdf_print_operation(&self) -> NsPrintOperation {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.allowsDocumentSharing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDocumentSharing"))]
-    pub fn allows_document_sharing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.prepare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(_:)"))]
-    pub fn prepare(&self, sharing_service_picker: &NsSharingServicePicker) {
-        let _ = sharing_service_picker;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.previewRepresentableActivityItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "previewRepresentableActivityItems")
-    )]
-    pub fn preview_representable_activity_items(
-        &self,
-    ) -> Option<Vec<AnyNsPreviewRepresentableActivityItem>> {
         match self.absent {}
     }
 }

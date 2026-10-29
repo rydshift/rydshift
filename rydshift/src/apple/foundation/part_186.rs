@@ -3,206 +3,245 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsNumber {
-    /// `Foundation.NSNumber.init(integerLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
-    pub fn with_integer_literal(platform: Platform, value: isize) -> NsNumber {
-        let _ = value;
-        platform.never()
+impl NsNotification {
+    /// `Foundation.NSNotification.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> NsNotificationName {
+        match self.absent {}
     }
 
-    /// `Foundation.NSNumber.init(floatLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
-    pub fn with_float_literal(platform: Platform, value: f64) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(booleanLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(booleanLiteral:)"))]
-    pub fn with_boolean_literal(platform: Platform, value: bool) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(coder:)`.
+    /// `Foundation.NSNotification.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNumber> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNotification> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_u8(platform: Platform, value: u8) -> NsNumber {
-        let _ = value;
+    /// `Foundation.NSNotification.init(name:object:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:object:)"))]
+    pub fn with_name_object(
+        platform: Platform,
+        a_name: &NsNotificationName,
+        an_object: Option<&NsObject>,
+    ) -> NsNotification {
+        let _ = (a_name, an_object);
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_i16(platform: Platform, value: i16) -> NsNumber {
-        let _ = value;
+    /// `Foundation.NSNotification.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsNotification {
         platform.never()
     }
 
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_u16(platform: Platform, value: u16) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_i32(platform: Platform, value: i32) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_u32(platform: Platform, value: u32) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_i64(platform: Platform, value: i64) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-}
-
-impl NsNumber {
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_u64(platform: Platform, value: u64) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_f32(platform: Platform, value: f32) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_f64(platform: Platform, value: f64) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_bool(platform: Platform, value: bool) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value_isize(platform: Platform, value: isize) -> NsNumber {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSNumber.uint8Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint8Value"))]
-    pub fn uint8_value(&self) -> u8 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.int16Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int16Value"))]
-    pub fn int16_value(&self) -> i16 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.uint16Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint16Value"))]
-    pub fn uint16_value(&self) -> u16 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.int32Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int32Value"))]
-    pub fn int32_value(&self) -> i32 {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSNumber.uint32Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint32Value"))]
-    pub fn uint32_value(&self) -> u32 {
+    /// `Foundation.NSNotification.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-impl NsNumber {
-    /// `Foundation.NSNumber.int64Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int64Value"))]
-    pub fn int64_value(&self) -> i64 {
+/// `Foundation.NSNotification.Name`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSNotification.Name")
+)]
+pub struct NsNotificationName {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsNotificationName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `Foundation.NSNumber.uint64Value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint64Value"))]
-    pub fn uint64_value(&self) -> u64 {
-        match self.absent {}
+impl NsNotificationName {
+    /// `Foundation.NSNotification.Name.NSFileHandleReadToEndOfFileCompletion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSFileHandleReadToEndOfFileCompletion")
+    )]
+    pub fn ns_file_handle_read_to_end_of_file_completion(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSNumber.floatValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
-    pub fn float_value(&self) -> f32 {
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSFileHandleConnectionAccepted`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSFileHandleConnectionAccepted")
+    )]
+    pub fn ns_file_handle_connection_accepted(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSNumber.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
-    pub fn double_value(&self) -> f64 {
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSFileHandleDataAvailable`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSFileHandleDataAvailable")
+    )]
+    pub fn ns_file_handle_data_available(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSNumber.boolValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boolValue"))]
-    pub fn bool_value(&self) -> bool {
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSMetadataQueryDidStartGathering`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSMetadataQueryDidStartGathering")
+    )]
+    pub fn ns_metadata_query_did_start_gathering(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSNumber.intValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
-    pub fn int_value(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSMetadataQueryGatheringProgress`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSMetadataQueryGatheringProgress")
+    )]
+    pub fn ns_metadata_query_gathering_progress(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSNumber.stringValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
-    pub fn string_value(&self) -> String {
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSMetadataQueryDidFinishGathering`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSMetadataQueryDidFinishGathering")
+    )]
+    pub fn ns_metadata_query_did_finish_gathering(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSNumber.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, other_number: &NsNumber) -> ComparisonResult {
-        let _ = other_number;
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSMetadataQueryDidUpdate`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSMetadataQueryDidUpdate")
+    )]
+    pub fn ns_metadata_query_did_update(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSNumber.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, number: &NsNumber) -> bool {
-        let _ = number;
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSCalendarDayChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSCalendarDayChanged")
+    )]
+    pub fn ns_calendar_day_changed(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `Foundation.NSNumber.description(withLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
-    pub fn description(&self, locale: Option<&NsObject>) -> String {
-        let _ = locale;
-        match self.absent {}
+    /// `Foundation.NSNotification.Name.NSProcessInfoPowerStateDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSProcessInfoPowerStateDidChange")
+    )]
+    pub fn ns_process_info_power_state_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsNotificationName {
+        let _ = raw_value;
+        platform.never()
+    }
+}
+
+impl NsNotificationName {
+    /// `Foundation.NSNotification.Name.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsNotificationName {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSClassDescriptionNeededForClass`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSClassDescriptionNeededForClass",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn ns_class_description_needed_for_class(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSUbiquityIdentityDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUbiquityIdentityDidChange")
+    )]
+    pub fn ns_ubiquity_identity_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSHTTPCookieManagerCookiesChanged`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSHTTPCookieManagerCookiesChanged")
+    )]
+    pub fn nshttp_cookie_manager_cookies_changed(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSAppleEventManagerWillProcessFirstEvent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "NSAppleEventManagerWillProcessFirstEvent",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn ns_apple_event_manager_will_process_first_event(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSSystemTimeZoneDidChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSSystemTimeZoneDidChange")
+    )]
+    pub fn ns_system_time_zone_did_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSUndoManagerCheckpoint`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerCheckpoint")
+    )]
+    pub fn ns_undo_manager_checkpoint(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSUndoManagerWillUndoChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerWillUndoChange")
+    )]
+    pub fn ns_undo_manager_will_undo_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSUndoManagerWillRedoChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerWillRedoChange")
+    )]
+    pub fn ns_undo_manager_will_redo_change(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `Foundation.NSNotification.Name.NSUndoManagerDidUndoChange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSUndoManagerDidUndoChange")
+    )]
+    pub fn ns_undo_manager_did_undo_change(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 }

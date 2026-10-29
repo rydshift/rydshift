@@ -50,16 +50,6 @@ pub fn ns_update_dynamic_services(platform: Platform) {
     platform.never()
 }
 
-/// `AppKit.NSIsControllerMarker(_:)`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(function = "AppKit.NSIsControllerMarker(_:)")
-)]
-pub fn ns_is_controller_marker(platform: Platform, object: Option<&NsObject>) -> bool {
-    let _ = object;
-    platform.never()
-}
-
 /// `AppKit.NSDottedFrameRect(_:)`.
 #[cfg_attr(
     rydshift,
@@ -138,5 +128,15 @@ pub fn ns_draw_window_background(platform: Platform, rect: CgRect) {
 #[cfg_attr(rydshift, rydshift_tool::apple(function = "AppKit.NSEraseRect(_:)"))]
 pub fn ns_erase_rect(platform: Platform, rect: CgRect) {
     let _ = rect;
+    platform.never()
+}
+
+/// `AppKit.NSIsControllerMarker(_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSIsControllerMarker(_:)")
+)]
+pub fn ns_is_controller_marker(platform: Platform, object: Option<&NsObject>) -> bool {
+    let _ = object;
     platform.never()
 }

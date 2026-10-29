@@ -4,6 +4,30 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiAccessibility {
+    /// `UIKit.UIAccessibility.zoomFocusChanged(zoomType:toFrame:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "zoomFocusChanged(zoomType:toFrame:in:)", main_actor)
+    )]
+    pub fn zoom_focus_changed(
+        main: MainThread,
+        type_: UiAccessibilityZoomType,
+        frame: CgRect,
+        view: &UiView,
+    ) {
+        let _ = (type_, frame, view);
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.registerGestureConflictWithZoom()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "registerGestureConflictWithZoom()", main_actor)
+    )]
+    pub fn register_gesture_conflict_with_zoom(main: MainThread) {
+        main.never()
+    }
+
     /// `UIKit.UIAccessibility.guidedAccessErrorDomain`.
     #[cfg_attr(
         rydshift,
@@ -29,69 +53,6 @@ impl UiAccessibility {
         main.never()
     }
 
-    /// `UIKit.UIAccessibility.announcementDidFinishNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "announcementDidFinishNotification")
-    )]
-    pub fn announcement_did_finish_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.announcementStringValueUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "announcementStringValueUserInfoKey")
-    )]
-    pub fn announcement_string_value_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.announcementWasSuccessfulUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "announcementWasSuccessfulUserInfoKey")
-    )]
-    pub fn announcement_was_successful_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.elementFocusedNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "elementFocusedNotification")
-    )]
-    pub fn element_focused_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.focusedElementUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "focusedElementUserInfoKey")
-    )]
-    pub fn focused_element_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.unfocusedElementUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unfocusedElementUserInfoKey")
-    )]
-    pub fn unfocused_element_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.assistiveTechnologyUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "assistiveTechnologyUserInfoKey")
-    )]
-    pub fn assistive_technology_user_info_key(platform: Platform) -> String {
-        platform.never()
-    }
-
     /// `UIKit.UIAccessibility.convertToScreenCoordinates(_:in:)`.
     #[cfg_attr(
         rydshift,
@@ -105,9 +66,7 @@ impl UiAccessibility {
         let _ = (rect, view);
         main.never()
     }
-}
 
-impl UiAccessibility {
     /// `UIKit.UIAccessibility.convertToScreenCoordinates(_:in:)`.
     #[cfg_attr(
         rydshift,
@@ -162,7 +121,9 @@ impl UiAccessibility {
     pub fn is_mono_audio_enabled(main: MainThread) -> bool {
         main.never()
     }
+}
 
+impl UiAccessibility {
     /// `UIKit.UIAccessibility.monoAudioStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
@@ -208,5 +169,50 @@ impl UiAccessibility {
     )]
     pub fn invert_colors_status_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isGuidedAccessEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isGuidedAccessEnabled", main_actor)
+    )]
+    pub fn is_guided_access_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.guidedAccessStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "guidedAccessStatusDidChangeNotification")
+    )]
+    pub fn guided_access_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isBoldTextEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isBoldTextEnabled", main_actor)
+    )]
+    pub fn is_bold_text_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.boldTextStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "boldTextStatusDidChangeNotification")
+    )]
+    pub fn bold_text_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isGrayscaleEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isGrayscaleEnabled", main_actor)
+    )]
+    pub fn is_grayscale_enabled(main: MainThread) -> bool {
+        main.never()
     }
 }

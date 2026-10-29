@@ -50,6 +50,14 @@ impl UiTextSearchingFindSession {
     }
 }
 
+impl UiTextSearchingFindSession {
+    /// `UIKit.UITextSearchingFindSession.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextSearchingFindSession {
+        main.never()
+    }
+}
+
 /// `UIKit.UITextSelectionDisplayInteraction`.
 #[cfg_attr(
     rydshift,
@@ -140,6 +148,12 @@ impl UiTextSelectionDisplayInteraction {
         match self.absent {}
     }
 
+    /// `UIKit.UITextSelectionDisplayInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextSelectionDisplayInteraction {
+        main.never()
+    }
+
     /// `UIKit.UITextSelectionDisplayInteraction.view`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
     pub fn view(&self) -> Option<UiView> {
@@ -152,7 +166,9 @@ impl UiTextSelectionDisplayInteraction {
         let _ = view;
         match self.absent {}
     }
+}
 
+impl UiTextSelectionDisplayInteraction {
     /// `UIKit.UITextSelectionDisplayInteraction.didMove(to:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
     pub fn did_move(&self, view: Option<&UiView>) {
@@ -190,26 +206,4 @@ impl AnyUiTextSelectionDisplayInteractionDelegate {
         let _ = other;
         match self.absent {}
     }
-}
-
-impl AnyUiTextSelectionDisplayInteractionDelegate {
-    /// An object that conforms to `UIKit.UITextSelectionDisplayInteractionDelegate` by `value`'s impl of `UiTextSelectionDisplayInteractionDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiTextSelectionDisplayInteractionDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiTextSelectionDisplayInteractionDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.UITextSelectionDisplayInteractionDelegate`, which a type conforms to through an adapter: `AnyUiTextSelectionDisplayInteractionDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UITextSelectionDisplayInteractionDelegate")
-)]
-pub trait UiTextSelectionDisplayInteractionDelegate: Sized + 'static {
-    optional_requirement!("selectionContainerViewBelowText(for:)" fn selection_container_view_below_text(&self, main: MainThread, interaction: UiTextSelectionDisplayInteraction) -> Option<UiView>);
 }

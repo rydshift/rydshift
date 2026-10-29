@@ -3,195 +3,208 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl RelativeDateTimeFormatter {
-    /// `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle"))]
-    pub fn date_time_style(&self) -> RelativeDateTimeFormatterDateTimeStyle {
+impl Progress {
+    /// `Foundation.Progress.isIndeterminate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isIndeterminate"))]
+    pub fn is_indeterminate(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle", set))]
-    pub fn set_date_time_style(&self, value: RelativeDateTimeFormatterDateTimeStyle) {
+    /// `Foundation.Progress.fractionCompleted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fractionCompleted"))]
+    pub fn fraction_completed(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.isFinished`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinished"))]
+    pub fn is_finished(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.cancel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
+    pub fn cancel(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.pause()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pause()"))]
+    pub fn pause(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.resume()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
+    pub fn resume(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.kind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "kind"))]
+    pub fn kind(&self) -> Option<ProgressKind> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.kind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "kind", set))]
+    pub fn set_kind(&self, value: Option<&ProgressKind>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.RelativeDateTimeFormatter.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
-    pub fn units_style(&self) -> RelativeDateTimeFormatterUnitsStyle {
+    /// `Foundation.Progress.fileOperationKind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileOperationKind"))]
+    pub fn file_operation_kind(&self) -> Option<ProgressFileOperationKind> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.RelativeDateTimeFormatter.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
-    pub fn set_units_style(&self, value: RelativeDateTimeFormatterUnitsStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
-    pub fn formatting_context(&self) -> FormatterContext {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
-    pub fn set_formatting_context(&self, value: FormatterContext) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Option<Calendar> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&self, value: Option<&Calendar>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.RelativeDateTimeFormatter.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&self, value: Option<&Locale>) {
+    /// Sets `Foundation.Progress.fileOperationKind`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileOperationKind", set))]
+    pub fn set_file_operation_kind(&self, value: Option<&ProgressFileOperationKind>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl RelativeDateTimeFormatter {
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedString(from:)"))]
-    pub fn localized_string_from(&self, date_components: &DateComponents) -> String {
-        let _ = date_components;
+impl Progress {
+    /// `Foundation.Progress.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL"))]
+    pub fn file_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(fromTimeInterval:)`.
+    /// Sets `Foundation.Progress.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL", set))]
+    pub fn set_file_url(&self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.publish()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedString(fromTimeInterval:)")
+        rydshift_tool::apple(method = "publish()", available = "macOS 15.0")
     )]
-    pub fn localized_string_from_time_interval(&self, time_interval: f64) -> String {
-        let _ = time_interval;
+    pub fn publish(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.RelativeDateTimeFormatter.localizedString(for:relativeTo:)`.
+    /// `Foundation.Progress.unpublish()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "localizedString(for:relativeTo:)")
+        rydshift_tool::apple(method = "unpublish()", available = "macOS 15.0")
     )]
-    pub fn localized_string_for_relative_to(&self, date: &Date, reference_date: &Date) -> String {
-        let _ = (date, reference_date);
+    pub fn unpublish(&self) {
         match self.absent {}
     }
 
-    /// `Foundation.RelativeDateTimeFormatter.string(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
-    pub fn string(&self, obj: Option<&NsObject>) -> Option<String> {
-        let _ = obj;
-        match self.absent {}
-    }
-
-    /// `Foundation.RelativeDateTimeFormatter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<RelativeDateTimeFormatter> {
-        let _ = coder;
+    /// `Foundation.Progress.removeSubscriber(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "removeSubscriber(_:)", available = "macOS 15.0")
+    )]
+    pub fn remove_subscriber(platform: Platform, subscriber: &NsObject) {
+        let _ = subscriber;
         platform.never()
     }
 
-    /// `Foundation.RelativeDateTimeFormatter.init()`.
+    /// `Foundation.Progress.isOld`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isOld", available = "macOS 15.0")
+    )]
+    pub fn is_old(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> RelativeDateTimeFormatter {
+    pub fn new(platform: Platform) -> Progress {
         platform.never()
     }
 }
 
-/// `Foundation.RelativeDateTimeFormatter.DateTimeStyle`.
+/// `Foundation.Progress.FileOperationKind`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.DateTimeStyle")
+    rydshift_tool::apple(structure = "Foundation.Progress.FileOperationKind")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RelativeDateTimeFormatterDateTimeStyle(pub isize);
-
-impl RelativeDateTimeFormatterDateTimeStyle {
-    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.numeric`.
-    pub const NUMERIC: RelativeDateTimeFormatterDateTimeStyle =
-        RelativeDateTimeFormatterDateTimeStyle(0);
-
-    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.named`.
-    pub const NAMED: RelativeDateTimeFormatterDateTimeStyle =
-        RelativeDateTimeFormatterDateTimeStyle(1);
-}
-
-/// `Foundation.RelativeDateTimeFormatter.UnitsStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.UnitsStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct RelativeDateTimeFormatterUnitsStyle(pub isize);
-
-impl RelativeDateTimeFormatterUnitsStyle {
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.full`.
-    pub const FULL: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(0);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.spellOut`.
-    pub const SPELL_OUT: RelativeDateTimeFormatterUnitsStyle =
-        RelativeDateTimeFormatterUnitsStyle(1);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.short`.
-    pub const SHORT: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(2);
-
-    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.abbreviated`.
-    pub const ABBREVIATED: RelativeDateTimeFormatterUnitsStyle =
-        RelativeDateTimeFormatterUnitsStyle(3);
-}
-
-/// `Foundation.RunLoop`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.RunLoop"))]
-pub struct RunLoop {
+pub struct ProgressFileOperationKind {
     pub(crate) absent: Absent,
 }
 
-impl Clone for RunLoop {
+impl Clone for ProgressFileOperationKind {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl RunLoop {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl ProgressFileOperationKind {
+    /// `Foundation.Progress.FileOperationKind.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> ProgressFileOperationKind {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value, where `object` is a `Foundation.RunLoop`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<RunLoop> {
-        let _ = object;
-        None
+    /// `Foundation.Progress.FileOperationKind.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> ProgressFileOperationKind {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &RunLoop) -> bool {
-        let _ = other;
+    /// `Foundation.Progress.FileOperationKind.downloading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "downloading"))]
+    pub fn downloading(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.decompressingAfterDownloading`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "decompressingAfterDownloading")
+    )]
+    pub fn decompressing_after_downloading(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.receiving`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "receiving"))]
+    pub fn receiving(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.copying`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copying"))]
+    pub fn copying(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.uploading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uploading"))]
+    pub fn uploading(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+
+    /// `Foundation.Progress.FileOperationKind.duplicating`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "duplicating"))]
+    pub fn duplicating(platform: Platform) -> ProgressFileOperationKind {
+        platform.never()
+    }
+}
+
+/// `Foundation.ProgressKind`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.ProgressKind"))]
+pub struct ProgressKind {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for ProgressKind {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

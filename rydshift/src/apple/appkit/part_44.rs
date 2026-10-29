@@ -4,29 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsApplication {
-    /// `AppKit.NSApplication.activate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate()"))]
-    pub fn activate(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.yieldActivation(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "yieldActivation(to:)"))]
-    pub fn yield_activation_to(&self, application: &NsRunningApplication) {
-        let _ = application;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.yieldActivation(toApplicationWithBundleIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "yieldActivation(toApplicationWithBundleIdentifier:)")
-    )]
-    pub fn yield_activation_to_application_with_bundle_identifier(&self, bundle_identifier: &str) {
-        let _ = bundle_identifier;
-        match self.absent {}
-    }
-
     /// `AppKit.NSApplication.hideOtherApplications(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "hideOtherApplications(_:)"))]
     pub fn hide_other_applications(&self, sender: Option<&NsObject>) {
@@ -72,9 +49,7 @@ impl NsApplication {
     pub fn stop_modal(&self) {
         match self.absent {}
     }
-}
 
-impl NsApplication {
     /// `AppKit.NSApplication.stopModal(withCode:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopModal(withCode:)"))]
     pub fn stop_modal_with_code(&self, return_code: &NsApplicationModalResponse) {
@@ -93,7 +68,9 @@ impl NsApplication {
     pub fn modal_window(&self) -> Option<NsWindow> {
         match self.absent {}
     }
+}
 
+impl NsApplication {
     /// `AppKit.NSApplication.terminate(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "terminate(_:)"))]
     pub fn terminate(&self, sender: Option<&NsObject>) {
@@ -145,9 +122,7 @@ impl NsApplication {
     pub fn update_windows(&self) {
         match self.absent {}
     }
-}
 
-impl NsApplication {
     /// `AppKit.NSApplication.mainMenu`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainMenu"))]
     pub fn main_menu(&self) -> Option<NsMenu> {
@@ -166,7 +141,9 @@ impl NsApplication {
     pub fn help_menu(&self) -> Option<NsMenu> {
         match self.absent {}
     }
+}
 
+impl NsApplication {
     /// Sets `AppKit.NSApplication.helpMenu`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "helpMenu", set))]
     pub fn set_help_menu(&self, value: Option<&NsMenu>) {
@@ -210,6 +187,33 @@ impl NsApplication {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "reportException(_:)"))]
     pub fn report_exception(&self, exception: &NsException) {
         let _ = exception;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.reply(toApplicationShouldTerminate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "reply(toApplicationShouldTerminate:)")
+    )]
+    pub fn reply_to_application_should_terminate(&self, should_terminate: bool) {
+        let _ = should_terminate;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.reply(toOpenOrPrint:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reply(toOpenOrPrint:)"))]
+    pub fn reply_to_open_or_print(&self, reply: NsApplicationDelegateReply) {
+        let _ = reply;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.orderFrontCharacterPalette(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "orderFrontCharacterPalette(_:)")
+    )]
+    pub fn order_front_character_palette(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }

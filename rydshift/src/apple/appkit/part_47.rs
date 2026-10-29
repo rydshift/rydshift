@@ -4,16 +4,28 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsApplication {
-    /// `AppKit.NSApplication.unregisterUserInterfaceItemSearchHandler(_:)`.
+    /// `AppKit.NSApplication.didChangeOcclusionStateNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "unregisterUserInterfaceItemSearchHandler(_:)")
+        rydshift_tool::apple(static_property = "didChangeOcclusionStateNotification")
     )]
-    pub fn unregister_user_interface_item_search_handler(
-        &self,
-        handler: &AnyNsUserInterfaceItemSearching,
-    ) {
-        let _ = handler;
+    pub fn did_change_occlusion_state_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSApplication.updateWindowsRunLoopOrdering`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "updateWindowsRunLoopOrdering")
+    )]
+    pub fn update_windows_run_loop_ordering(main: MainThread) -> isize {
+        main.never()
+    }
+
+    /// `AppKit.NSApplication.orderFrontColorPanel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontColorPanel(_:)"))]
+    pub fn order_front_color_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
@@ -46,6 +58,27 @@ impl NsApplication {
         match self.absent {}
     }
 
+    /// `AppKit.NSApplication.extendStateRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
+    pub fn extend_state_restoration(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.completeStateRestoration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
+    pub fn complete_state_restoration(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.didFinishRestoringWindowsNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didFinishRestoringWindowsNotification")
+    )]
+    pub fn did_finish_restoring_windows_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
     /// `AppKit.NSApplication.displayWindowRunLoopOrdering`.
     #[cfg_attr(
         rydshift,
@@ -54,7 +87,9 @@ impl NsApplication {
     pub fn display_window_run_loop_ordering(main: MainThread) -> isize {
         main.never()
     }
+}
 
+impl NsApplication {
     /// `AppKit.NSApplication.resetCursorRectsRunLoopOrdering`.
     #[cfg_attr(
         rydshift,
@@ -62,6 +97,53 @@ impl NsApplication {
     )]
     pub fn reset_cursor_rects_run_loop_ordering(main: MainThread) -> isize {
         main.never()
+    }
+
+    /// `AppKit.NSApplication.runPageLayout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runPageLayout(_:)"))]
+    pub fn run_page_layout(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.registerUserInterfaceItemSearchHandler(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "registerUserInterfaceItemSearchHandler(_:)")
+    )]
+    pub fn register_user_interface_item_search_handler(
+        &self,
+        handler: &AnyNsUserInterfaceItemSearching,
+    ) {
+        let _ = handler;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.unregisterUserInterfaceItemSearchHandler(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "unregisterUserInterfaceItemSearchHandler(_:)")
+    )]
+    pub fn unregister_user_interface_item_search_handler(
+        &self,
+        handler: &AnyNsUserInterfaceItemSearching,
+    ) {
+        let _ = handler;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.activateContextHelpMode(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activateContextHelpMode(_:)"))]
+    pub fn activate_context_help_mode(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.showHelp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showHelp(_:)"))]
+    pub fn show_help(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
     /// `AppKit.NSApplication.init()`.
@@ -94,93 +176,6 @@ impl NsApplication {
     )]
     pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
         let _ = size;
-        match self.absent {}
-    }
-}
-
-impl NsApplication {
-    /// `AppKit.NSApplication.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityStyleRange(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
-    )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
         match self.absent {}
     }
 }

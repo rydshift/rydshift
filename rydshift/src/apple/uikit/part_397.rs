@@ -3,206 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.location`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "location"))]
-    pub fn location(platform: Platform) -> UiTextContentType {
-        platform.never()
+impl UiTapGestureRecognizer {
+    /// `UIKit.UITapGestureRecognizer.numberOfTapsRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTapsRequired"))]
+    pub fn number_of_taps_required(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.fullStreetAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fullStreetAddress"))]
-    pub fn full_street_address(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// Sets `UIKit.UITapGestureRecognizer.numberOfTapsRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTapsRequired", set))]
+    pub fn set_number_of_taps_required(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.streetAddressLine1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine1"))]
-    pub fn street_address_line1(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITapGestureRecognizer.numberOfTouchesRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTouchesRequired"))]
+    pub fn number_of_touches_required(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.streetAddressLine2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "streetAddressLine2"))]
-    pub fn street_address_line2(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.addressCity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressCity"))]
-    pub fn address_city(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.addressState`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addressState"))]
-    pub fn address_state(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.addressCityAndState`.
+    /// Sets `UIKit.UITapGestureRecognizer.numberOfTouchesRequired`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "addressCityAndState")
+        rydshift_tool::apple(property = "numberOfTouchesRequired", set)
     )]
-    pub fn address_city_and_state(platform: Platform) -> UiTextContentType {
-        platform.never()
+    pub fn set_number_of_touches_required(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.sublocality`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sublocality"))]
-    pub fn sublocality(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITapGestureRecognizer.buttonMaskRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMaskRequired"))]
+    pub fn button_mask_required(&self) -> UiEventButtonMask {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.countryName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "countryName"))]
-    pub fn country_name(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// Sets `UIKit.UITapGestureRecognizer.buttonMaskRequired`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMaskRequired", set))]
+    pub fn set_button_mask_required(&self, value: UiEventButtonMask) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.postalCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postalCode"))]
-    pub fn postal_code(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITapGestureRecognizer.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTapGestureRecognizer {
+        main.never()
+    }
+
+    /// `UIKit.UITapGestureRecognizer.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiTapGestureRecognizer> {
+        let _ = coder;
+        main.never()
     }
 }
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.telephoneNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telephoneNumber"))]
-    pub fn telephone_number(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
+/// `UIKit.UITargetedDragPreview`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITargetedDragPreview", main_actor)
+)]
+pub struct UiTargetedDragPreview {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UITextContentType.emailAddress`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "emailAddress"))]
-    pub fn email_address(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.URL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
-    pub fn url(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.creditCardNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardNumber"))]
-    pub fn credit_card_number(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.username`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "username"))]
-    pub fn username(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "password"))]
-    pub fn password(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.newPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newPassword"))]
-    pub fn new_password(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.oneTimeCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oneTimeCode"))]
-    pub fn one_time_code(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.shipmentTrackingNumber`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "shipmentTrackingNumber")
-    )]
-    pub fn shipment_tracking_number(platform: Platform) -> UiTextContentType {
-        platform.never()
-    }
-
-    /// `UIKit.UITextContentType.flightNumber`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flightNumber"))]
-    pub fn flight_number(platform: Platform) -> UiTextContentType {
-        platform.never()
+impl Clone for UiTargetedDragPreview {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
     }
 }
 
-impl UiTextContentType {
-    /// `UIKit.UITextContentType.dateTime`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTime"))]
-    pub fn date_time(platform: Platform) -> UiTextContentType {
-        platform.never()
+impl UiTargetedDragPreview {
+    /// The value as a `UIKit.UITargetedPreview`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_targeted_preview(&self) -> UiTargetedPreview {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.birthdate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdate"))]
-    pub fn birthdate(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.birthdateDay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateDay"))]
-    pub fn birthdate_day(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// The value, where `object` is a `UIKit.UITargetedDragPreview`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTargetedDragPreview> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITextContentType.birthdateMonth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateMonth"))]
-    pub fn birthdate_month(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTargetedDragPreview) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTargetedDragPreview {
+    /// `UIKit.UITargetedDragPreview.retargetedPreview(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "retargetedPreview(with:)"))]
+    pub fn retargeted_preview(&self, new_target: &UiDragPreviewTarget) -> UiTargetedDragPreview {
+        let _ = new_target;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextContentType.birthdateYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateYear"))]
-    pub fn birthdate_year(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITargetedDragPreview.init(for:target:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:target:)"))]
+    pub fn with_for_target(
+        main: MainThread,
+        url: &Url,
+        target: &UiDragPreviewTarget,
+    ) -> UiTargetedDragPreview {
+        let _ = (url, target);
+        main.never()
     }
 
-    /// `UIKit.UITextContentType.creditCardSecurityCode`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardSecurityCode")
-    )]
-    pub fn credit_card_security_code(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITargetedDragPreview.init(for:title:target:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(for:title:target:)"))]
+    pub fn with_for_title_target(
+        main: MainThread,
+        url: &Url,
+        title: Option<&str>,
+        target: &UiDragPreviewTarget,
+    ) -> UiTargetedDragPreview {
+        let _ = (url, title, target);
+        main.never()
     }
 
-    /// `UIKit.UITextContentType.creditCardName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardName"))]
-    pub fn credit_card_name(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITargetedDragPreview.init(view:parameters:target:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:target:)"))]
+    pub fn with_view_parameters_target(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiPreviewParameters,
+        target: &UiPreviewTarget,
+    ) -> UiTargetedDragPreview {
+        let _ = (view, parameters, target);
+        main.never()
     }
 
-    /// `UIKit.UITextContentType.creditCardGivenName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardGivenName")
-    )]
-    pub fn credit_card_given_name(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITargetedDragPreview.init(view:parameters:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:parameters:)"))]
+    pub fn with_view_parameters(
+        main: MainThread,
+        view: &UiView,
+        parameters: &UiPreviewParameters,
+    ) -> UiTargetedDragPreview {
+        let _ = (view, parameters);
+        main.never()
     }
 
-    /// `UIKit.UITextContentType.creditCardMiddleName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardMiddleName")
-    )]
-    pub fn credit_card_middle_name(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITargetedDragPreview.init(view:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(view:)"))]
+    pub fn with_view(main: MainThread, view: &UiView) -> UiTargetedDragPreview {
+        let _ = view;
+        main.never()
     }
 
-    /// `UIKit.UITextContentType.creditCardFamilyName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "creditCardFamilyName")
-    )]
-    pub fn credit_card_family_name(platform: Platform) -> UiTextContentType {
-        platform.never()
+    /// `UIKit.UITargetedDragPreview.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTargetedDragPreview {
+        main.never()
+    }
+}
+
+/// `UIKit.UITargetedPreview`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITargetedPreview", main_actor)
+)]
+pub struct UiTargetedPreview {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTargetedPreview {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTargetedPreview {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITargetedPreview`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTargetedPreview> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTargetedPreview) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

@@ -3,228 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlSession {
-    /// `Foundation.URLSession.finishTasksAndInvalidate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "finishTasksAndInvalidate()"))]
-    pub fn finish_tasks_and_invalidate(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.invalidateAndCancel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateAndCancel()"))]
-    pub fn invalidate_and_cancel(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.reset(completionHandler:)`.
+impl UrlResourceValues {
+    /// `Foundation.URLResourceValues.volumeSupportsCasePreservedNames`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "reset(completionHandler:)", callback = "hopped")
+        rydshift_tool::apple(property = "volumeSupportsCasePreservedNames")
     )]
-    pub fn reset(&self, completion_handler: Box<dyn FnMut()>) {
-        let _ = completion_handler;
+    pub fn volume_supports_case_preserved_names(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.flush(completionHandler:)`.
+    /// `Foundation.URLResourceValues.volumeSupportsRootDirectoryDates`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "flush(completionHandler:)", callback = "hopped")
+        rydshift_tool::apple(property = "volumeSupportsRootDirectoryDates")
     )]
-    pub fn flush(&self, completion_handler: Box<dyn FnMut()>) {
-        let _ = completion_handler;
+    pub fn volume_supports_root_directory_dates(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.dataTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTask(with:)"))]
-    pub fn data_task_with_url_request(&self, request: &UrlRequest) -> UrlSessionDataTask {
-        let _ = request;
+    /// `Foundation.URLResourceValues.volumeSupportsVolumeSizes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsVolumeSizes"))]
+    pub fn volume_supports_volume_sizes(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.dataTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTask(with:)"))]
-    pub fn data_task_with_url(&self, url: &Url) -> UrlSessionDataTask {
-        let _ = url;
+    /// `Foundation.URLResourceValues.volumeSupportsRenaming`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsRenaming"))]
+    pub fn volume_supports_renaming(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.uploadTask(with:fromFile:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(with:fromFile:)"))]
-    pub fn upload_task_with_from_file(
-        &self,
-        request: &UrlRequest,
-        file_url: &Url,
-    ) -> UrlSessionUploadTask {
-        let _ = (request, file_url);
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.uploadTask(with:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(with:from:)"))]
-    pub fn upload_task_with_from(
-        &self,
-        request: &UrlRequest,
-        body_data: &[u8],
-    ) -> UrlSessionUploadTask {
-        let _ = (request, body_data);
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.uploadTask(withResumeData:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(withResumeData:)"))]
-    pub fn upload_task_with_resume_data(&self, resume_data: &[u8]) -> UrlSessionUploadTask {
-        let _ = resume_data;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.uploadTask(withStreamedRequest:)`.
+    /// `Foundation.URLResourceValues.volumeSupportsAdvisoryFileLocking`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "uploadTask(withStreamedRequest:)")
+        rydshift_tool::apple(property = "volumeSupportsAdvisoryFileLocking")
     )]
-    pub fn upload_task_with_streamed_request(&self, request: &UrlRequest) -> UrlSessionUploadTask {
-        let _ = request;
-        match self.absent {}
-    }
-}
-
-impl UrlSession {
-    /// `Foundation.URLSession.downloadTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "downloadTask(with:)"))]
-    pub fn download_task_with_url_request(&self, request: &UrlRequest) -> UrlSessionDownloadTask {
-        let _ = request;
+    pub fn volume_supports_advisory_file_locking(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.downloadTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "downloadTask(with:)"))]
-    pub fn download_task_with_url(&self, url: &Url) -> UrlSessionDownloadTask {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.downloadTask(withResumeData:)`.
+    /// `Foundation.URLResourceValues.volumeSupportsExtendedSecurity`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "downloadTask(withResumeData:)")
+        rydshift_tool::apple(property = "volumeSupportsExtendedSecurity")
     )]
-    pub fn download_task_with_resume_data(&self, resume_data: &[u8]) -> UrlSessionDownloadTask {
-        let _ = resume_data;
+    pub fn volume_supports_extended_security(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.streamTask(withHostName:port:)`.
+    /// `Foundation.URLResourceValues.volumeIsBrowsable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsBrowsable"))]
+    pub fn volume_is_browsable(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeMaximumFileSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeMaximumFileSize"))]
+    pub fn volume_maximum_file_size(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeIsEjectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsEjectable"))]
+    pub fn volume_is_ejectable(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeIsRemovable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsRemovable"))]
+    pub fn volume_is_removable(&self) -> Option<bool> {
+        match self.absent {}
+    }
+}
+
+impl UrlResourceValues {
+    /// `Foundation.URLResourceValues.volumeIsInternal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsInternal"))]
+    pub fn volume_is_internal(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeIsAutomounted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsAutomounted"))]
+    pub fn volume_is_automounted(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeIsLocal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsLocal"))]
+    pub fn volume_is_local(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeIsReadOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsReadOnly"))]
+    pub fn volume_is_read_only(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeCreationDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeCreationDate"))]
+    pub fn volume_creation_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeURLForRemounting`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeURLForRemounting"))]
+    pub fn volume_url_for_remounting(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeUUIDString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeUUIDString"))]
+    pub fn volume_uuid_string(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeName"))]
+    pub fn volume_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLResourceValues.volumeName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeName", set))]
+    pub fn set_volume_name(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeLocalizedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeLocalizedName"))]
+    pub fn volume_localized_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+}
+
+impl UrlResourceValues {
+    /// `Foundation.URLResourceValues.volumeIsEncrypted`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsEncrypted"))]
+    pub fn volume_is_encrypted(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeIsRootFileSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsRootFileSystem"))]
+    pub fn volume_is_root_file_system(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeSupportsCompression`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsCompression"))]
+    pub fn volume_supports_compression(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeSupportsFileCloning`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsFileCloning"))]
+    pub fn volume_supports_file_cloning(&self) -> Option<bool> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.volumeSupportsSwapRenaming`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "streamTask(withHostName:port:)")
+        rydshift_tool::apple(property = "volumeSupportsSwapRenaming")
     )]
-    pub fn stream_task(&self, hostname: &str, port: isize) -> UrlSessionStreamTask {
-        let _ = (hostname, port);
+    pub fn volume_supports_swap_renaming(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.webSocketTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
-    pub fn web_socket_task_with_url(&self, url: &Url) -> UrlSessionWebSocketTask {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLSession.webSocketTask(with:protocols:)`.
+    /// `Foundation.URLResourceValues.volumeSupportsExclusiveRenaming`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "webSocketTask(with:protocols:)")
+        rydshift_tool::apple(property = "volumeSupportsExclusiveRenaming")
     )]
-    pub fn web_socket_task_with_protocols(
-        &self,
-        url: &Url,
-        protocols: &[&str],
-    ) -> UrlSessionWebSocketTask {
-        let _ = (url, protocols);
+    pub fn volume_supports_exclusive_renaming(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.webSocketTask(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
-    pub fn web_socket_task_with_url_request(
-        &self,
-        request: &UrlRequest,
-    ) -> UrlSessionWebSocketTask {
-        let _ = request;
-        match self.absent {}
-    }
-}
-
-/// `Foundation.URLSession.AsyncBytes`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URLSession.AsyncBytes")
-)]
-pub struct UrlSessionAsyncBytes {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlSessionAsyncBytes {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlSessionAsyncBytes {
-    /// `Foundation.URLSession.AsyncBytes.task`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "task"))]
-    pub fn task(&self) -> UrlSessionDataTask {
+    /// `Foundation.URLResourceValues.volumeSupportsImmutableFiles`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "volumeSupportsImmutableFiles")
+    )]
+    pub fn volume_supports_immutable_files(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.AsyncBytes.makeAsyncIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
-    pub fn make_async_iterator(&self) -> UrlSessionAsyncBytesIterator {
+    /// `Foundation.URLResourceValues.volumeSupportsAccessPermissions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "volumeSupportsAccessPermissions")
+    )]
+    pub fn volume_supports_access_permissions(&self) -> Option<bool> {
         match self.absent {}
     }
-}
 
-/// `Foundation.URLSession.AsyncBytes.Iterator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URLSession.AsyncBytes.Iterator")
-)]
-pub struct UrlSessionAsyncBytesIterator {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlSessionAsyncBytesIterator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.URLResourceValues.volumeTypeName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeTypeName"))]
+    pub fn volume_type_name(&self) -> Option<String> {
         match self.absent {}
     }
-}
 
-/// `Foundation.URLSession.AuthChallengeDisposition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.URLSession.AuthChallengeDisposition")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UrlSessionAuthChallengeDisposition(pub isize);
-
-impl UrlSessionAuthChallengeDisposition {
-    /// `Foundation.URLSession.AuthChallengeDisposition.useCredential`.
-    pub const USE_CREDENTIAL: UrlSessionAuthChallengeDisposition =
-        UrlSessionAuthChallengeDisposition(0);
-
-    /// `Foundation.URLSession.AuthChallengeDisposition.performDefaultHandling`.
-    pub const PERFORM_DEFAULT_HANDLING: UrlSessionAuthChallengeDisposition =
-        UrlSessionAuthChallengeDisposition(1);
-
-    /// `Foundation.URLSession.AuthChallengeDisposition.cancelAuthenticationChallenge`.
-    pub const CANCEL_AUTHENTICATION_CHALLENGE: UrlSessionAuthChallengeDisposition =
-        UrlSessionAuthChallengeDisposition(2);
-
-    /// `Foundation.URLSession.AuthChallengeDisposition.rejectProtectionSpace`.
-    pub const REJECT_PROTECTION_SPACE: UrlSessionAuthChallengeDisposition =
-        UrlSessionAuthChallengeDisposition(3);
+    /// `Foundation.URLResourceValues.volumeSubtype`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSubtype"))]
+    pub fn volume_subtype(&self) -> Option<isize> {
+        match self.absent {}
+    }
 }

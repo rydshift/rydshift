@@ -18,6 +18,7 @@ describe("availability", () => {
 			access: "open",
 			extended: null,
 			generic: false,
+			generics: { parameters: [], constraints: [] },
 		};
 		expect(sinceOn(symbol, "ios")).toEqual(since(26));
 		expect(sinceOn(symbol, "catalyst")).toEqual(since(26));

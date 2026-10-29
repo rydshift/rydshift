@@ -4,74 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.orderFront(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFront(_:)"))]
-    pub fn order_front(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderBack(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderBack(_:)"))]
-    pub fn order_back(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderOut(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderOut(_:)"))]
-    pub fn order_out(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.order(_:relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "order(_:relativeTo:)"))]
-    pub fn order(&self, place: NsWindowOrderingMode, other_win: isize) {
-        let _ = (place, other_win);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.orderFrontRegardless()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontRegardless()"))]
-    pub fn order_front_regardless(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.miniwindowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage"))]
-    pub fn miniwindow_image(&self) -> Option<NsImage> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.miniwindowImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage", set))]
-    pub fn set_miniwindow_image(&self, value: Option<&NsImage>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.miniwindowTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle"))]
-    pub fn miniwindow_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.miniwindowTitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle", set))]
-    pub fn set_miniwindow_title(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.dockTile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dockTile"))]
-    pub fn dock_tile(&self) -> NsDockTile {
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.isDocumentEdited`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDocumentEdited"))]
     pub fn is_document_edited(&self) -> bool {
@@ -203,6 +135,77 @@ impl NsWindow {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPoint(fromScreen:)"))]
     pub fn convert_point_from_screen(&self, point: CgPoint) -> CgPoint {
         let _ = point;
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.convertPointToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointToBacking(_:)"))]
+    pub fn convert_point_to_backing(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.convertPointFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertPointFromBacking(_:)"))]
+    pub fn convert_point_from_backing(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.backingScaleFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingScaleFactor"))]
+    pub fn backing_scale_factor(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.performClose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performClose(_:)"))]
+    pub fn perform_close(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.performMiniaturize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performMiniaturize(_:)"))]
+    pub fn perform_miniaturize(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.performZoom(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performZoom(_:)"))]
+    pub fn perform_zoom(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.dataWithEPS(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithEPS(inside:)"))]
+    pub fn data_with_eps(&self, rect: CgRect) -> Vec<u8> {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.dataWithPDF(inside:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataWithPDF(inside:)"))]
+    pub fn data_with_pdf(&self, rect: CgRect) -> Vec<u8> {
+        let _ = rect;
         match self.absent {}
     }
 }

@@ -129,6 +129,12 @@ impl NsCollectionLayoutBoundarySupplementaryItem {
         let _ = (layout_size, supplementary_items);
         main.never()
     }
+
+    /// `UIKit.NSCollectionLayoutBoundarySupplementaryItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsCollectionLayoutBoundarySupplementaryItem {
+        main.never()
+    }
 }
 
 /// `any UIKit.NSCollectionLayoutContainer`.

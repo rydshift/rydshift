@@ -3,174 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Url {
-    /// `Foundation.URL.moviesDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "moviesDirectory"))]
-    pub fn movies_directory(platform: Platform) -> Url {
+impl UnitVolume {
+    /// `Foundation.UnitVolume.cups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cups"))]
+    pub fn cups(platform: Platform) -> UnitVolume {
         platform.never()
     }
 
-    /// `Foundation.URL.musicDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "musicDirectory"))]
-    pub fn music_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitVolume.pints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pints"))]
+    pub fn pints(platform: Platform) -> UnitVolume {
         platform.never()
     }
 
-    /// `Foundation.URL.picturesDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picturesDirectory"))]
-    pub fn pictures_directory(platform: Platform) -> Url {
+    /// `Foundation.UnitVolume.quarts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quarts"))]
+    pub fn quarts(platform: Platform) -> UnitVolume {
         platform.never()
     }
 
-    /// `Foundation.URL.sharedPublicDirectory`.
+    /// `Foundation.UnitVolume.gallons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gallons"))]
+    pub fn gallons(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.imperialTeaspoons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialTeaspoons"))]
+    pub fn imperial_teaspoons(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.imperialTablespoons`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "sharedPublicDirectory")
+        rydshift_tool::apple(static_property = "imperialTablespoons")
     )]
-    pub fn shared_public_directory(platform: Platform) -> Url {
+    pub fn imperial_tablespoons(platform: Platform) -> UnitVolume {
         platform.never()
     }
 
-    /// `Foundation.URL.trashDirectory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashDirectory"))]
-    pub fn trash_directory(platform: Platform) -> Url {
-        platform.never()
-    }
-
-    /// `Foundation.URL.init(for:in:appropriateFor:create:)`.
+    /// `Foundation.UnitVolume.imperialFluidOunces`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(for:in:appropriateFor:create:)", throws)
+        rydshift_tool::apple(static_property = "imperialFluidOunces")
     )]
-    pub fn with_for_in_appropriate_for_create(
+    pub fn imperial_fluid_ounces(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.imperialPints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialPints"))]
+    pub fn imperial_pints(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.imperialQuarts`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialQuarts"))]
+    pub fn imperial_quarts(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.imperialGallons`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imperialGallons"))]
+    pub fn imperial_gallons(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+}
+
+impl UnitVolume {
+    /// `Foundation.UnitVolume.metricCups`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metricCups"))]
+    pub fn metric_cups(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.init(forLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitVolume {
+        let _ = for_locale;
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.init(symbol:converter:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
+    pub fn with_symbol_converter(
         platform: Platform,
-        directory: FileManagerSearchPathDirectory,
-        domain: FileManagerSearchPathDomainMask,
-        url: Option<&Url>,
-        should_create: bool,
-    ) -> Result<Url, Error> {
-        let _ = (directory, domain, url, should_create);
+        symbol: &str,
+        converter: &UnitConverter,
+    ) -> UnitVolume {
+        let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.URL.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.init(fileReferenceLiteralResourceName:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(fileReferenceLiteralResourceName:)")
-    )]
-    pub fn with_file_reference_literal_resource_name(platform: Platform, name: &str) -> Url {
-        let _ = name;
+    /// `Foundation.UnitVolume.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitVolume {
+        let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.URL.formatted()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
-    pub fn formatted(&self) -> String {
+    /// `Foundation.UnitVolume.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitVolume> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.UnitVolume.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UnitVolume {
+        platform.never()
+    }
+}
+
+/// `Foundation.URL`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URL"))]
+pub struct Url {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for Url {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl Url {
-    /// `Foundation.URL.resourceBytes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourceBytes"))]
-    pub fn resource_bytes(&self) -> UrlAsyncBytes {
-        match self.absent {}
-    }
-
-    /// `Foundation.URL.init(resource:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(resource:)"))]
-    pub fn with_resource(platform: Platform, resource: &UrlResource) -> Option<Url> {
-        let _ = resource;
+    /// `Foundation.URL.init(string:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
+    pub fn with_string(platform: Platform, string: &str) -> Option<Url> {
+        let _ = string;
         platform.never()
     }
-}
 
-/// `Foundation.URL.AsyncBytes`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URL.AsyncBytes")
-)]
-pub struct UrlAsyncBytes {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlAsyncBytes {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `Foundation.URL.init(string:relativeTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:relativeTo:)"))]
+    pub fn with_string_relative_to(
+        platform: Platform,
+        string: &str,
+        url: Option<&Url>,
+    ) -> Option<Url> {
+        let _ = (string, url);
+        platform.never()
     }
-}
 
-impl UrlAsyncBytes {
-    /// `Foundation.URL.AsyncBytes.makeAsyncIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
-    pub fn make_async_iterator(&self) -> UrlAsyncBytesAsyncIterator {
-        match self.absent {}
+    /// `Foundation.URL.init(string:encodingInvalidCharacters:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
+    )]
+    pub fn with_string_encoding_invalid_characters(
+        platform: Platform,
+        string: &str,
+        encoding_invalid_characters: bool,
+    ) -> Option<Url> {
+        let _ = (string, encoding_invalid_characters);
+        platform.never()
     }
-}
 
-/// `Foundation.URL.AsyncBytes.AsyncIterator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.URL.AsyncBytes.AsyncIterator")
-)]
-pub struct UrlAsyncBytesAsyncIterator {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlAsyncBytesAsyncIterator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `Foundation.URL.init(dataRepresentation:relativeTo:isAbsolute:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:isAbsolute:)")
+    )]
+    pub fn with_data_representation_relative_to_is_absolute(
+        platform: Platform,
+        data_representation: &[u8],
+        base: Option<&Url>,
+        is_absolute: bool,
+    ) -> Option<Url> {
+        let _ = (data_representation, base, is_absolute);
+        platform.never()
     }
-}
 
-/// `Foundation.URLAuthenticationChallenge`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.URLAuthenticationChallenge")
-)]
-pub struct UrlAuthenticationChallenge {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlAuthenticationChallenge {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
+    /// `Foundation.URL.init(resolvingAliasFileAt:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(resolvingAliasFileAt:options:)", throws)
+    )]
+    pub fn with_resolving_alias_file_at_options(
+        platform: Platform,
+        url: &Url,
+        options: NsurlBookmarkResolutionOptions,
+    ) -> Result<Url, Error> {
+        let _ = (url, options);
+        platform.never()
     }
-}
 
-impl UrlAuthenticationChallenge {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `Foundation.URL.dataRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
+    pub fn data_representation(&self) -> Vec<u8> {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.URLAuthenticationChallenge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UrlAuthenticationChallenge> {
-        let _ = object;
-        None
+    /// `Foundation.URL.absoluteString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
+    pub fn absolute_string(&self) -> String {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UrlAuthenticationChallenge) -> bool {
-        let _ = other;
+    /// `Foundation.URL.relativeString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
+    pub fn relative_string(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.baseURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
+    pub fn base_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.absoluteURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
+    pub fn absolute_url(&self) -> Url {
         match self.absent {}
     }
 }

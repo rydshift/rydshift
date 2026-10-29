@@ -108,23 +108,6 @@ impl NsDecimalNumber {
         platform.never()
     }
 
-    /// `Foundation.NSDecimalNumber.init(range:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
-    pub fn with_range(platform: Platform, range: NsRange) -> NsDecimalNumber {
-        let _ = range;
-        platform.never()
-    }
-
-    /// `Foundation.NSDecimalNumber.init(nonretainedObject:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nonretainedObject:)"))]
-    pub fn with_nonretained_object(
-        platform: Platform,
-        an_object: Option<&NsObject>,
-    ) -> NsDecimalNumber {
-        let _ = an_object;
-        platform.never()
-    }
-
     /// `Foundation.NSDecimalNumber.init(point:)`.
     #[cfg_attr(
         rydshift,
@@ -165,6 +148,23 @@ impl NsDecimalNumber {
     )]
     pub fn with_edge_insets(platform: Platform, insets: NsEdgeInsets) -> NsDecimalNumber {
         let _ = insets;
+        platform.never()
+    }
+
+    /// `Foundation.NSDecimalNumber.init(range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
+    pub fn with_range(platform: Platform, range: NsRange) -> NsDecimalNumber {
+        let _ = range;
+        platform.never()
+    }
+
+    /// `Foundation.NSDecimalNumber.init(nonretainedObject:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nonretainedObject:)"))]
+    pub fn with_nonretained_object(
+        platform: Platform,
+        an_object: Option<&NsObject>,
+    ) -> NsDecimalNumber {
+        let _ = an_object;
         platform.never()
     }
 

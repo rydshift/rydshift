@@ -4,25 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsArray {
-    /// `Foundation.NSArray.reverseObjectEnumerator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reverseObjectEnumerator()"))]
-    pub fn reverse_object_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSArray.sortedArrayHint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortedArrayHint"))]
-    pub fn sorted_array_hint(&self) -> Vec<u8> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSArray.write(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(to:)", throws))]
-    pub fn write(&self, url: &Url) -> Result<(), Error> {
-        let _ = url;
-        match self.absent {}
-    }
-
     /// `Foundation.NSArray.init(object:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:)"))]
     pub fn with_object(platform: Platform, an_object: &NsObject) -> NsArray {
@@ -42,6 +23,38 @@ impl NsArray {
     pub fn with_array_copy_items(platform: Platform, array: &[&NsObject], flag: bool) -> NsArray {
         let _ = (array, flag);
         platform.never()
+    }
+
+    /// `Foundation.NSArray.removeObserver(_:fromObjectsAt:forKeyPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeObserver(_:fromObjectsAt:forKeyPath:)")
+    )]
+    pub fn remove_observer_from_objects_at_for_key_path(
+        &self,
+        observer: &NsObject,
+        indexes: &IndexSet,
+        key_path: &str,
+    ) {
+        let _ = (observer, indexes, key_path);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSArray.removeObserver(_:forKeyPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeObserver(_:forKeyPath:)")
+    )]
+    pub fn remove_observer_for_key_path(&self, observer: &NsObject, key_path: &str) {
+        let _ = (observer, key_path);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSArray.pathsMatchingExtensions(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pathsMatchingExtensions(_:)"))]
+    pub fn paths_matching_extensions(&self, filter_types: &[&str]) -> Vec<String> {
+        let _ = filter_types;
+        match self.absent {}
     }
 
     /// `Foundation.NSArray.setValue(_:forKey:)`.

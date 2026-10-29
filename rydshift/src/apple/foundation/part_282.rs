@@ -3,172 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitArea {
-    /// `Foundation.UnitArea.squareMegameters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMegameters"))]
-    pub fn square_megameters(platform: Platform) -> UnitArea {
-        platform.never()
+impl UndoManager {
+    /// `Foundation.UndoManager.setActionName(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
+    pub fn set_action_name_option_localized_string_resource(
+        &self,
+        action_name_resource: Option<&LocalizedStringResource>,
+    ) {
+        let _ = action_name_resource;
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareKilometers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareKilometers"))]
-    pub fn square_kilometers(platform: Platform) -> UnitArea {
-        platform.never()
+    /// `Foundation.UndoManager.beginUndoGrouping()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUndoGrouping()"))]
+    pub fn begin_undo_grouping(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareMeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMeters"))]
-    pub fn square_meters(platform: Platform) -> UnitArea {
-        platform.never()
+    /// `Foundation.UndoManager.endUndoGrouping()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUndoGrouping()"))]
+    pub fn end_undo_grouping(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareCentimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareCentimeters"))]
-    pub fn square_centimeters(platform: Platform) -> UnitArea {
-        platform.never()
+    /// `Foundation.UndoManager.groupingLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingLevel"))]
+    pub fn grouping_level(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareMillimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMillimeters"))]
-    pub fn square_millimeters(platform: Platform) -> UnitArea {
-        platform.never()
+    /// `Foundation.UndoManager.disableUndoRegistration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableUndoRegistration()"))]
+    pub fn disable_undo_registration(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareMicrometers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMicrometers"))]
-    pub fn square_micrometers(platform: Platform) -> UnitArea {
-        platform.never()
+    /// `Foundation.UndoManager.enableUndoRegistration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableUndoRegistration()"))]
+    pub fn enable_undo_registration(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareNanometers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareNanometers"))]
-    pub fn square_nanometers(platform: Platform) -> UnitArea {
-        platform.never()
+    /// `Foundation.UndoManager.isUndoRegistrationEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoRegistrationEnabled"))]
+    pub fn is_undo_registration_enabled(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareInches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareInches"))]
-    pub fn square_inches(platform: Platform) -> UnitArea {
-        platform.never()
+    /// `Foundation.UndoManager.groupsByEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent"))]
+    pub fn groups_by_event(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareFeet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareFeet"))]
-    pub fn square_feet(platform: Platform) -> UnitArea {
-        platform.never()
+    /// Sets `Foundation.UndoManager.groupsByEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent", set))]
+    pub fn set_groups_by_event(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.UnitArea.squareYards`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareYards"))]
-    pub fn square_yards(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-}
-
-impl UnitArea {
-    /// `Foundation.UnitArea.squareMiles`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "squareMiles"))]
-    pub fn square_miles(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.acres`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "acres"))]
-    pub fn acres(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.ares`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ares"))]
-    pub fn ares(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.hectares`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hectares"))]
-    pub fn hectares(platform: Platform) -> UnitArea {
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.init(forLocale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitArea {
-        let _ = for_locale;
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.init(symbol:converter:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
-    pub fn with_symbol_converter(
-        platform: Platform,
-        symbol: &str,
-        converter: &UnitConverter,
-    ) -> UnitArea {
-        let _ = (symbol, converter);
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.init(symbol:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitArea {
-        let _ = symbol;
-        platform.never()
-    }
-
-    /// `Foundation.UnitArea.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitArea> {
-        let _ = coder;
-        platform.never()
-    }
-}
-
-/// `Foundation.UnitConcentrationMass`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.UnitConcentrationMass")
-)]
-pub struct UnitConcentrationMass {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UnitConcentrationMass {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.UndoManager.levelsOfUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo"))]
+    pub fn levels_of_undo(&self) -> isize {
         match self.absent {}
     }
 }
 
-impl UnitConcentrationMass {
-    /// The value as a `Foundation.Dimension`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_dimension(&self) -> Dimension {
+impl UndoManager {
+    /// Sets `Foundation.UndoManager.levelsOfUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo", set))]
+    pub fn set_levels_of_undo(&self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `Foundation.Unit`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_unit(&self) -> Unit {
+    /// `Foundation.UndoManager.runLoopModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModes"))]
+    pub fn run_loop_modes(&self) -> Vec<RunLoopMode> {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `Foundation.UndoManager.runLoopModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModes", set))]
+    pub fn set_run_loop_modes(&self, value: &[&RunLoopMode]) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.UnitConcentrationMass`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitConcentrationMass> {
-        let _ = object;
-        None
+    /// `Foundation.UndoManager.undo()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undo()"))]
+    pub fn undo(&self) {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitConcentrationMass) -> bool {
-        let _ = other;
+    /// `Foundation.UndoManager.redo()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "redo()"))]
+    pub fn redo(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoNestedGroup()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undoNestedGroup()"))]
+    pub fn undo_nested_group(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.canUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canUndo"))]
+    pub fn can_undo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.canRedo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRedo"))]
+    pub fn can_redo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoCount"))]
+    pub fn undo_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoCount"))]
+    pub fn redo_count(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+impl UndoManager {
+    /// `Foundation.UndoManager.isUndoing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoing"))]
+    pub fn is_undoing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.isRedoing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRedoing"))]
+    pub fn is_redoing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.removeAllActions()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllActions()"))]
+    pub fn remove_all_actions(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.removeAllActions(withTarget:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeAllActions(withTarget:)")
+    )]
+    pub fn remove_all_actions_with_target(&self, target: &NsObject) {
+        let _ = target;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.setActionIsDiscardable(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionIsDiscardable(_:)"))]
+    pub fn set_action_is_discardable(&self, discardable: bool) {
+        let _ = discardable;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoActionIsDiscardable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoActionIsDiscardable"))]
+    pub fn undo_action_is_discardable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoActionIsDiscardable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoActionIsDiscardable"))]
+    pub fn redo_action_is_discardable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoActionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoActionName"))]
+    pub fn undo_action_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoActionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoActionName"))]
+    pub fn redo_action_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.setActionName(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
+    pub fn set_action_name_str(&self, action_name: &str) {
+        let _ = action_name;
         match self.absent {}
     }
 }

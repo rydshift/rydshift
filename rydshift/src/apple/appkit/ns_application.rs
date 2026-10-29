@@ -69,27 +69,6 @@ impl NsApplication {
         match self.absent {}
     }
 
-    /// `AppKit.NSApplication.activateContextHelpMode(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activateContextHelpMode(_:)"))]
-    pub fn activate_context_help_mode(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.showHelp(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showHelp(_:)"))]
-    pub fn show_help(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.runPageLayout(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runPageLayout(_:)"))]
-    pub fn run_page_layout(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
     /// `AppKit.NSApplication.shared`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
     pub fn shared(main: MainThread) -> NsApplication {
@@ -115,9 +94,7 @@ impl NsApplication {
         let _ = sender;
         match self.absent {}
     }
-}
 
-impl NsApplication {
     /// `AppKit.NSApplication.unhide(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "unhide(_:)"))]
     pub fn unhide(&self, sender: Option<&NsObject>) {
@@ -137,7 +114,9 @@ impl NsApplication {
         let _ = window_num;
         match self.absent {}
     }
+}
 
+impl NsApplication {
     /// `AppKit.NSApplication.mainWindow`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "mainWindow"))]
     pub fn main_window(&self) -> Option<NsWindow> {
@@ -187,6 +166,29 @@ impl NsApplication {
     /// `AppKit.NSApplication.deactivate()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "deactivate()"))]
     pub fn deactivate(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.activate()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate()"))]
+    pub fn activate(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.yieldActivation(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "yieldActivation(to:)"))]
+    pub fn yield_activation_to(&self, application: &NsRunningApplication) {
+        let _ = application;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.yieldActivation(toApplicationWithBundleIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "yieldActivation(toApplicationWithBundleIdentifier:)")
+    )]
+    pub fn yield_activation_to_application_with_bundle_identifier(&self, bundle_identifier: &str) {
+        let _ = bundle_identifier;
         match self.absent {}
     }
 }

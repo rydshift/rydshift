@@ -7,7 +7,7 @@ import type { Availability } from "./model.ts";
 import { type BoundType, existentialName, type RustModule, RUST_MODULES } from "./plan.ts";
 import { bindingKey } from "./probe.ts";
 import type { Requirement } from "./protocols.ts";
-import { renderAdapting, renderBinding, renderCasts, renderConstants, renderToken, renderTrait, renderType } from "./render.ts";
+import { closureAliases, renderAdapting, renderBinding, renderCasts, renderClosureAlias, renderConstants, renderToken, renderTrait, renderType } from "./render.ts";
 import { grouped, includes, type Item, parts } from "../bindings/files.ts";
 import { codeUnitOrder } from "../bindings/order.ts";
 
@@ -128,7 +128,14 @@ export function rustFiles(generated: Generated): Map<string, string> {
 			if (binding.owner === null) free.push(binding);
 			else byOwner.set(binding.owner, [...(byOwner.get(binding.owner) ?? []), binding]);
 		}
-		const rendered = (binding: Binding, indent: string) => renderBinding(binding, names.get(bindingKey(binding)) ?? "", indent);
+		// A closure too complex to write in a signature is named by an alias beside its binding's.
+		const rendered = (binding: Binding, indent: string) => {
+			const name = names.get(bindingKey(binding)) ?? "";
+			const owner = binding.owner === null ? "" : (types.get(binding.owner)?.rust ?? "");
+			const aliases = closureAliases(binding, name, owner);
+			for (const { alias, rust } of aliases.values()) items.push({ text: renderClosureAlias(binding, alias, rust), defines: [alias] });
+			return renderBinding(binding, name, indent, aliases);
+		};
 		const owned = [...types.values()].filter((type) => type.module === config.name).sort((first, second) => codeUnitOrder(first.rust, second.rust));
 		for (const type of owned) {
 			if (type.kind.kind === "protocol") {

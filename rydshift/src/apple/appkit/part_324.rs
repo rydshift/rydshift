@@ -139,6 +139,45 @@ impl NsResponder {
 }
 
 impl NsResponder {
+    /// `AppKit.NSResponder.touchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar"))]
+    pub fn touch_bar(&self) -> Option<NsTouchBar> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.touchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar", set))]
+    pub fn set_touch_bar(&self, value: Option<&NsTouchBar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.makeTouchBar()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeTouchBar()"))]
+    pub fn make_touch_bar(&self) -> Option<NsTouchBar> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
+    pub fn user_activity(&self) -> Option<NsUserActivity> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
+    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.updateUserActivityState(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
+    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
+        let _ = user_activity;
+        match self.absent {}
+    }
+
     /// `AppKit.NSResponder.encodeRestorableState(with:)`.
     #[cfg_attr(
         rydshift,
@@ -173,47 +212,6 @@ impl NsResponder {
     /// `AppKit.NSResponder.invalidateRestorableState()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateRestorableState()"))]
     pub fn invalidate_restorable_state(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.restorableStateKeyPaths`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
-    )]
-    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSResponder.touchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar"))]
-    pub fn touch_bar(&self) -> Option<NsTouchBar> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSResponder.touchBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar", set))]
-    pub fn set_touch_bar(&self, value: Option<&NsTouchBar>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.makeTouchBar()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeTouchBar()"))]
-    pub fn make_touch_bar(&self) -> Option<NsTouchBar> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSResponder.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
-        let _ = value;
         match self.absent {}
     }
 }

@@ -3,226 +3,232 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiToolbar {
-    /// `UIKit.UIToolbar.barStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle"))]
-    pub fn bar_style(&self) -> UiBarStyle {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIToolbar.barStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barStyle", set))]
-    pub fn set_bar_style(&self, value: UiBarStyle) {
+impl UiTextView {
+    /// Sets `UIKit.UITextView.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
+    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items"))]
-    pub fn items(&self) -> Option<Vec<UiBarButtonItem>> {
+    /// `UIKit.UITextView.spellCheckingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType"))]
+    pub fn spell_checking_type(&self) -> UiTextSpellCheckingType {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIToolbar.items`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "items", set))]
-    pub fn set_items(&self, value: Option<&[&UiBarButtonItem]>) {
+    /// Sets `UIKit.UITextView.spellCheckingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType", set))]
+    pub fn set_spell_checking_type(&self, value: UiTextSpellCheckingType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.isTranslucent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent"))]
-    pub fn is_translucent(&self) -> bool {
+    /// `UIKit.UITextView.smartQuotesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType"))]
+    pub fn smart_quotes_type(&self) -> UiTextSmartQuotesType {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIToolbar.isTranslucent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTranslucent", set))]
-    pub fn set_is_translucent(&self, value: bool) {
+    /// Sets `UIKit.UITextView.smartQuotesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType", set))]
+    pub fn set_smart_quotes_type(&self, value: UiTextSmartQuotesType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.setItems(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setItems(_:animated:)"))]
-    pub fn set_items_animated(&self, items: Option<&[&UiBarButtonItem]>, animated: bool) {
-        let _ = (items, animated);
+    /// `UIKit.UITextView.smartDashesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType"))]
+    pub fn smart_dashes_type(&self) -> UiTextSmartDashesType {
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor"))]
-    pub fn tint_color(&self) -> Option<UiColor> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIToolbar.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tintColor", set))]
-    pub fn set_tint_color(&self, value: Option<&UiColor>) {
+    /// Sets `UIKit.UITextView.smartDashesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType", set))]
+    pub fn set_smart_dashes_type(&self, value: UiTextSmartDashesType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.barTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor"))]
-    pub fn bar_tint_color(&self) -> Option<UiColor> {
+    /// `UIKit.UITextView.smartInsertDeleteType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteType"))]
+    pub fn smart_insert_delete_type(&self) -> UiTextSmartInsertDeleteType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.smartInsertDeleteType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "smartInsertDeleteType", set)
+    )]
+    pub fn set_smart_insert_delete_type(&self, value: UiTextSmartInsertDeleteType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
+    pub fn inline_prediction_type(&self) -> UiTextInlinePredictionType {
         match self.absent {}
     }
 }
 
-impl UiToolbar {
-    /// Sets `UIKit.UIToolbar.barTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barTintColor", set))]
-    pub fn set_bar_tint_color(&self, value: Option<&UiColor>) {
+impl UiTextView {
+    /// Sets `UIKit.UITextView.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
+    pub fn set_inline_prediction_type(&self, value: UiTextInlinePredictionType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.setBackgroundImage(_:forToolbarPosition:barMetrics:)`.
+    /// `UIKit.UITextView.mathExpressionCompletionType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setBackgroundImage(_:forToolbarPosition:barMetrics:)")
+        rydshift_tool::apple(property = "mathExpressionCompletionType")
     )]
-    pub fn set_background_image(
-        &self,
-        background_image: Option<&UiImage>,
-        top_or_bottom: UiBarPosition,
-        bar_metrics: UiBarMetrics,
-    ) {
-        let _ = (background_image, top_or_bottom, bar_metrics);
+    pub fn math_expression_completion_type(&self) -> UiTextMathExpressionCompletionType {
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.backgroundImage(forToolbarPosition:barMetrics:)`.
+    /// Sets `UIKit.UITextView.mathExpressionCompletionType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "backgroundImage(forToolbarPosition:barMetrics:)")
+        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
     )]
-    pub fn background_image(
-        &self,
-        top_or_bottom: UiBarPosition,
-        bar_metrics: UiBarMetrics,
-    ) -> Option<UiImage> {
-        let _ = (top_or_bottom, bar_metrics);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolbar.setShadowImage(_:forToolbarPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setShadowImage(_:forToolbarPosition:)")
-    )]
-    pub fn set_shadow_image(&self, shadow_image: Option<&UiImage>, top_or_bottom: UiBarPosition) {
-        let _ = (shadow_image, top_or_bottom);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolbar.shadowImage(forToolbarPosition:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shadowImage(forToolbarPosition:)")
-    )]
-    pub fn shadow_image(&self, top_or_bottom: UiBarPosition) -> Option<UiImage> {
-        let _ = top_or_bottom;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolbar.standardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance"))]
-    pub fn standard_appearance(&self) -> UiToolbarAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIToolbar.standardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardAppearance", set))]
-    pub fn set_standard_appearance(&self, value: &UiToolbarAppearance) {
+    pub fn set_math_expression_completion_type(&self, value: UiTextMathExpressionCompletionType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.compactAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance"))]
-    pub fn compact_appearance(&self) -> Option<UiToolbarAppearance> {
+    /// `UIKit.UITextView.keyboardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType"))]
+    pub fn keyboard_type(&self) -> UiKeyboardType {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIToolbar.compactAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compactAppearance", set))]
-    pub fn set_compact_appearance(&self, value: Option<&UiToolbarAppearance>) {
+    /// Sets `UIKit.UITextView.keyboardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType", set))]
+    pub fn set_keyboard_type(&self, value: UiKeyboardType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.scrollEdgeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance"))]
-    pub fn scroll_edge_appearance(&self) -> Option<UiToolbarAppearance> {
+    /// `UIKit.UITextView.keyboardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance"))]
+    pub fn keyboard_appearance(&self) -> UiKeyboardAppearance {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.keyboardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance", set))]
+    pub fn set_keyboard_appearance(&self, value: UiKeyboardAppearance) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.returnKeyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType"))]
+    pub fn return_key_type(&self) -> UiReturnKeyType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.returnKeyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
+    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.enablesReturnKeyAutomatically`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
+    )]
+    pub fn enables_return_key_automatically(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl UiToolbar {
-    /// Sets `UIKit.UIToolbar.scrollEdgeAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollEdgeAppearance", set))]
-    pub fn set_scroll_edge_appearance(&self, value: Option<&UiToolbarAppearance>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolbar.compactScrollEdgeAppearance`.
+impl UiTextView {
+    /// Sets `UIKit.UITextView.enablesReturnKeyAutomatically`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "compactScrollEdgeAppearance")
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
     )]
-    pub fn compact_scroll_edge_appearance(&self) -> Option<UiToolbarAppearance> {
+    pub fn set_enables_return_key_automatically(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIToolbar.compactScrollEdgeAppearance`.
+    /// `UIKit.UITextView.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
+    pub fn is_secure_text_entry(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
+    pub fn set_is_secure_text_entry(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
+    pub fn text_content_type(&self) -> Option<UiTextContentType> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
+    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
+    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
+    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.allowsNumberPadPopover`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "compactScrollEdgeAppearance", set)
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn set_compact_scroll_edge_appearance(&self, value: Option<&UiToolbarAppearance>) {
-        let _ = value;
+    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolbar.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiToolbarDelegate> {
+    /// Sets `UIKit.UITextView.allowsNumberPadPopover`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "allowsNumberPadPopover",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIToolbar.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiToolbarDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolbar.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiToolbar {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIToolbar.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiToolbar> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIToolbar.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiToolbar {
-        main.never()
-    }
-
-    /// `UIKit.UIToolbar.barPosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "barPosition"))]
-    pub fn bar_position(&self) -> UiBarPosition {
+    /// `UIKit.UITextView.pasteDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteDelegate"))]
+    pub fn paste_delegate(&self) -> Option<AnyUiTextPasteDelegate> {
         match self.absent {}
     }
 }

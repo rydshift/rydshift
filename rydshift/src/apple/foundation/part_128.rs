@@ -3,98 +3,6 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsComparisonPredicate {
-    /// `Foundation.NSComparisonPredicate.init(leftExpression:rightExpression:modifier:type:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(leftExpression:rightExpression:modifier:type:options:)")
-    )]
-    pub fn with_left_expression_right_expression_modifier_type_options(
-        platform: Platform,
-        lhs: &NsExpression,
-        rhs: &NsExpression,
-        modifier: NsComparisonPredicateModifier,
-        type_: NsComparisonPredicateOperator,
-        options: NsComparisonPredicateOptions,
-    ) -> NsComparisonPredicate {
-        let _ = (lhs, rhs, modifier, type_, options);
-        platform.never()
-    }
-
-    /// `Foundation.NSComparisonPredicate.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsComparisonPredicate> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSComparisonPredicate.predicateOperatorType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicateOperatorType"))]
-    pub fn predicate_operator_type(&self) -> NsComparisonPredicateOperator {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSComparisonPredicate.comparisonPredicateModifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "comparisonPredicateModifier")
-    )]
-    pub fn comparison_predicate_modifier(&self) -> NsComparisonPredicateModifier {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSComparisonPredicate.leftExpression`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftExpression"))]
-    pub fn left_expression(&self) -> NsExpression {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSComparisonPredicate.rightExpression`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightExpression"))]
-    pub fn right_expression(&self) -> NsExpression {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSComparisonPredicate.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
-    pub fn options(&self) -> NsComparisonPredicateOptions {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSComparisonPredicate.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsComparisonPredicate {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSComparisonPredicate.Modifier`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSComparisonPredicate.Modifier")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsComparisonPredicateModifier(pub usize);
-
-impl NsComparisonPredicateModifier {
-    /// `Foundation.NSComparisonPredicate.Modifier.direct`.
-    pub const DIRECT: NsComparisonPredicateModifier = NsComparisonPredicateModifier(0);
-
-    /// `Foundation.NSComparisonPredicate.Modifier.all`.
-    pub const ALL: NsComparisonPredicateModifier = NsComparisonPredicateModifier(1);
-
-    /// `Foundation.NSComparisonPredicate.Modifier.any`.
-    pub const ANY: NsComparisonPredicateModifier = NsComparisonPredicateModifier(2);
-}
-
-/// `Foundation.NSComparisonPredicate.Operator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSComparisonPredicate.Operator")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsComparisonPredicateOperator(pub usize);
-
 impl NsComparisonPredicateOperator {
     /// `Foundation.NSComparisonPredicate.Operator.lessThan`.
     pub const LESS_THAN: NsComparisonPredicateOperator = NsComparisonPredicateOperator(0);
@@ -211,3 +119,113 @@ impl NsCompoundPredicate {
         match self.absent {}
     }
 }
+
+impl NsCompoundPredicate {
+    /// `Foundation.NSCompoundPredicate.init(type:subpredicates:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:subpredicates:)"))]
+    pub fn with_type_subpredicates(
+        platform: Platform,
+        type_: NsCompoundPredicateLogicalType,
+        subpredicates: &[&NsPredicate],
+    ) -> NsCompoundPredicate {
+        let _ = (type_, subpredicates);
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsCompoundPredicate> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.compoundPredicateType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compoundPredicateType"))]
+    pub fn compound_predicate_type(&self) -> NsCompoundPredicateLogicalType {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSCompoundPredicate.init(andPredicateWithSubpredicates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(andPredicateWithSubpredicates:)")
+    )]
+    pub fn with_and_predicate_with_subpredicates(
+        platform: Platform,
+        subpredicates: &[&NsPredicate],
+    ) -> NsCompoundPredicate {
+        let _ = subpredicates;
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.init(orPredicateWithSubpredicates:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(orPredicateWithSubpredicates:)")
+    )]
+    pub fn with_or_predicate_with_subpredicates(
+        platform: Platform,
+        subpredicates: &[&NsPredicate],
+    ) -> NsCompoundPredicate {
+        let _ = subpredicates;
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.init(notPredicateWithSubpredicate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(notPredicateWithSubpredicate:)")
+    )]
+    pub fn with_not_predicate_with_subpredicate(
+        platform: Platform,
+        predicate: &NsPredicate,
+    ) -> NsCompoundPredicate {
+        let _ = predicate;
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.init(format:argumentArray:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(format:argumentArray:)"))]
+    pub fn with_format_argument_array(
+        platform: Platform,
+        predicate_format: &str,
+        arguments: Option<&[&NsObject]>,
+    ) -> NsCompoundPredicate {
+        let _ = (predicate_format, arguments);
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.init(fromMetadataQueryString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(fromMetadataQueryString:)", available = "macOS 15.0")
+    )]
+    pub fn with_from_metadata_query_string(
+        platform: Platform,
+        query_string: &str,
+    ) -> Option<NsCompoundPredicate> {
+        let _ = query_string;
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value(platform: Platform, value: bool) -> NsCompoundPredicate {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSCompoundPredicate.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsCompoundPredicate {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSCompoundPredicate.LogicalType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.NSCompoundPredicate.LogicalType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsCompoundPredicateLogicalType(pub usize);

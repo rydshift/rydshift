@@ -4,202 +4,240 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiViewController {
-    /// `UIKit.UIViewController.setNeedsTouchBarUpdate()`.
+    /// Sets `UIKit.UIViewController.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.didReceiveMemoryWarning()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didReceiveMemoryWarning()"))]
+    pub fn did_receive_memory_warning(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.presentedViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedViewController"))]
+    pub fn presented_view_controller(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.presentingViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentingViewController"))]
+    pub fn presenting_view_controller(&self) -> Option<UiViewController> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.definesPresentationContext`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setNeedsTouchBarUpdate()", available = "macCatalyst 18.0")
+        rydshift_tool::apple(property = "definesPresentationContext")
     )]
-    pub fn set_needs_touch_bar_update(&self) {
+    pub fn defines_presentation_context(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiViewController {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.preferredContentSizeDidChange(forChildContentContainer:)`.
+    /// Sets `UIKit.UIViewController.definesPresentationContext`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "preferredContentSizeDidChange(forChildContentContainer:)")
+        rydshift_tool::apple(property = "definesPresentationContext", set)
     )]
-    pub fn preferred_content_size_did_change(&self, container: &AnyUiContentContainer) {
-        let _ = container;
+    pub fn set_defines_presentation_context(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.systemLayoutFittingSizeDidChange(forChildContentContainer:)`.
+    /// `UIKit.UIViewController.providesPresentationContextTransitionStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "systemLayoutFittingSizeDidChange(forChildContentContainer:)"
-        )
+        rydshift_tool::apple(property = "providesPresentationContextTransitionStyle")
     )]
-    pub fn system_layout_fitting_size_did_change(&self, container: &AnyUiContentContainer) {
-        let _ = container;
+    pub fn provides_presentation_context_transition_style(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.size(forChildContentContainer:withParentContainerSize:)`.
+    /// Sets `UIKit.UIViewController.providesPresentationContextTransitionStyle`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "size(forChildContentContainer:withParentContainerSize:)")
+        rydshift_tool::apple(property = "providesPresentationContextTransitionStyle", set)
     )]
-    pub fn size(&self, container: &AnyUiContentContainer, parent_size: CgSize) -> CgSize {
-        let _ = (container, parent_size);
+    pub fn set_provides_presentation_context_transition_style(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.viewWillTransition(to:with:)`.
+    /// `UIKit.UIViewController.restoresFocusAfterTransition`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "viewWillTransition(to:with:)")
+        rydshift_tool::apple(property = "restoresFocusAfterTransition")
     )]
-    pub fn view_will_transition(
-        &self,
-        size: CgSize,
-        coordinator: &AnyUiViewControllerTransitionCoordinator,
-    ) {
-        let _ = (size, coordinator);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.willTransition(to:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willTransition(to:with:)"))]
-    pub fn will_transition(
-        &self,
-        new_collection: &UiTraitCollection,
-        coordinator: &AnyUiViewControllerTransitionCoordinator,
-    ) {
-        let _ = (new_collection, coordinator);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, environment: &AnyUiFocusEnvironment) -> bool {
-        let _ = environment;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.preferredFocusEnvironments`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredFocusEnvironments")
-    )]
-    pub fn preferred_focus_environments(&self) -> Vec<AnyUiFocusEnvironment> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.parentFocusEnvironment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parentFocusEnvironment"))]
-    pub fn parent_focus_environment(&self) -> Option<AnyUiFocusEnvironment> {
+    pub fn restores_focus_after_transition(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl UiViewController {
-    /// `UIKit.UIViewController.focusItemContainer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusItemContainer"))]
-    pub fn focus_item_container(&self) -> Option<AnyUiFocusItemContainer> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.setNeedsFocusUpdate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsFocusUpdate()"))]
-    pub fn set_needs_focus_update(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.updateFocusIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFocusIfNeeded()"))]
-    pub fn update_focus_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.shouldUpdateFocus(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldUpdateFocus(in:)"))]
-    pub fn should_update_focus(&self, context: &UiFocusUpdateContext) -> bool {
-        let _ = context;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.didUpdateFocus(in:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didUpdateFocus(in:with:)"))]
-    pub fn did_update_focus(
-        &self,
-        context: &UiFocusUpdateContext,
-        coordinator: &UiFocusAnimationCoordinator,
-    ) {
-        let _ = (context, coordinator);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.restorationParent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "restorationParent"))]
-    pub fn restoration_parent(&self) -> Option<AnyUiStateRestoring> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.beginRequest(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginRequest(with:)"))]
-    pub fn begin_request(&self, context: &NsExtensionContext) {
-        let _ = context;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UIViewControllerAnimatedTransitioning`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIViewControllerAnimatedTransitioning", main_actor)
-)]
-pub struct AnyUiViewControllerAnimatedTransitioning {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiViewControllerAnimatedTransitioning {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiViewControllerAnimatedTransitioning {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiViewControllerAnimatedTransitioning) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiViewControllerAnimatedTransitioning {
-    /// An object that conforms to `UIKit.UIViewControllerAnimatedTransitioning` by `value`'s impl of `UiViewControllerAnimatedTransitioning`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiViewControllerAnimatedTransitioning>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiViewControllerAnimatedTransitioning {
+    /// Sets `UIKit.UIViewController.restoresFocusAfterTransition`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "restoresFocusAfterTransition", set)
+    )]
+    pub fn set_restores_focus_after_transition(&self, value: bool) {
         let _ = value;
-        main.never()
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.focusGroupIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupIdentifier"))]
+    pub fn focus_group_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.focusGroupIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "focusGroupIdentifier", set))]
+    pub fn set_focus_group_identifier(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.interactionActivityTrackingBaseName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "interactionActivityTrackingBaseName")
+    )]
+    pub fn interaction_activity_tracking_base_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.interactionActivityTrackingBaseName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "interactionActivityTrackingBaseName", set)
+    )]
+    pub fn set_interaction_activity_tracking_base_name(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.isBeingPresented`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBeingPresented"))]
+    pub fn is_being_presented(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.isBeingDismissed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBeingDismissed"))]
+    pub fn is_being_dismissed(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.isMovingToParent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovingToParent"))]
+    pub fn is_moving_to_parent(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.isMovingFromParent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMovingFromParent"))]
+    pub fn is_moving_from_parent(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.modalTransitionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalTransitionStyle"))]
+    pub fn modal_transition_style(&self) -> UiModalTransitionStyle {
+        match self.absent {}
+    }
+}
+
+impl UiViewController {
+    /// Sets `UIKit.UIViewController.modalTransitionStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalTransitionStyle", set))]
+    pub fn set_modal_transition_style(&self, value: UiModalTransitionStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.preferredTransition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredTransition"))]
+    pub fn preferred_transition(&self) -> Option<UiViewControllerTransition> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.preferredTransition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredTransition", set))]
+    pub fn set_preferred_transition(&self, value: Option<&UiViewControllerTransition>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.modalPresentationStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modalPresentationStyle"))]
+    pub fn modal_presentation_style(&self) -> UiModalPresentationStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.modalPresentationStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "modalPresentationStyle", set)
+    )]
+    pub fn set_modal_presentation_style(&self, value: UiModalPresentationStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.modalPresentationCapturesStatusBarAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "modalPresentationCapturesStatusBarAppearance")
+    )]
+    pub fn modal_presentation_captures_status_bar_appearance(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.modalPresentationCapturesStatusBarAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "modalPresentationCapturesStatusBarAppearance", set)
+    )]
+    pub fn set_modal_presentation_captures_status_bar_appearance(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.disablesAutomaticKeyboardDismissal`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "disablesAutomaticKeyboardDismissal")
+    )]
+    pub fn disables_automatic_keyboard_dismissal(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.extendedLayoutIncludesOpaqueBars`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "extendedLayoutIncludesOpaqueBars")
+    )]
+    pub fn extended_layout_includes_opaque_bars(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.extendedLayoutIncludesOpaqueBars`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "extendedLayoutIncludesOpaqueBars", set)
+    )]
+    pub fn set_extended_layout_includes_opaque_bars(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }

@@ -4,6 +4,86 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsArrayController {
+    /// `AppKit.NSArrayController.rearrangeObjects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rearrangeObjects()"))]
+    pub fn rearrange_objects(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.automaticallyRearrangesObjects`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyRearrangesObjects")
+    )]
+    pub fn automatically_rearranges_objects(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSArrayController.automaticallyRearrangesObjects`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticallyRearrangesObjects", set)
+    )]
+    pub fn set_automatically_rearranges_objects(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.automaticRearrangementKeyPaths`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "automaticRearrangementKeyPaths")
+    )]
+    pub fn automatic_rearrangement_key_paths(&self) -> Option<Vec<String>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.didChangeArrangementCriteria()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "didChangeArrangementCriteria()")
+    )]
+    pub fn did_change_arrangement_criteria(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.sortDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors"))]
+    pub fn sort_descriptors(&self) -> Vec<NsSortDescriptor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSArrayController.sortDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors", set))]
+    pub fn set_sort_descriptors(&self, value: &[&NsSortDescriptor]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.filterPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate"))]
+    pub fn filter_predicate(&self) -> Option<NsPredicate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSArrayController.filterPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate", set))]
+    pub fn set_filter_predicate(&self, value: Option<&NsPredicate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion")
+    )]
+    pub fn clears_filter_predicate_on_insertion(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsArrayController {
     /// Sets `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
     #[cfg_attr(
         rydshift,

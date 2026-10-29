@@ -3,192 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Scanner {
-    /// `Foundation.Scanner.scanInt(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanInt(representation:)"))]
-    pub fn scan_int(&self, representation: ScannerNumberRepresentation) -> Option<isize> {
-        let _ = representation;
+impl RelativeDateTimeFormatter {
+    /// `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle"))]
+    pub fn date_time_style(&self) -> RelativeDateTimeFormatterDateTimeStyle {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanInt32(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanInt32(representation:)"))]
-    pub fn scan_int32(&self, representation: ScannerNumberRepresentation) -> Option<i32> {
-        let _ = representation;
+    /// Sets `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle", set))]
+    pub fn set_date_time_style(&self, value: RelativeDateTimeFormatterDateTimeStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanInt64(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanInt64(representation:)"))]
-    pub fn scan_int64(&self, representation: ScannerNumberRepresentation) -> Option<i64> {
-        let _ = representation;
+    /// `Foundation.RelativeDateTimeFormatter.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
+    pub fn units_style(&self) -> RelativeDateTimeFormatterUnitsStyle {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanUInt64(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanUInt64(representation:)"))]
-    pub fn scan_u_int64(&self, representation: ScannerNumberRepresentation) -> Option<u64> {
-        let _ = representation;
+    /// Sets `Foundation.RelativeDateTimeFormatter.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
+    pub fn set_units_style(&self, value: RelativeDateTimeFormatterUnitsStyle) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanFloat(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanFloat(representation:)"))]
-    pub fn scan_float(&self, representation: ScannerNumberRepresentation) -> Option<f32> {
-        let _ = representation;
+    /// `Foundation.RelativeDateTimeFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
+    pub fn formatting_context(&self) -> FormatterContext {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanDouble(representation:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanDouble(representation:)"))]
-    pub fn scan_double(&self, representation: ScannerNumberRepresentation) -> Option<f64> {
-        let _ = representation;
+    /// Sets `Foundation.RelativeDateTimeFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
+    pub fn set_formatting_context(&self, value: FormatterContext) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanDecimal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanDecimal()"))]
-    pub fn scan_decimal(&self) -> Option<Decimal> {
+    /// `Foundation.RelativeDateTimeFormatter.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanString(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanString(_:)"))]
-    pub fn scan_string(&self, search_string: &str) -> Option<String> {
-        let _ = search_string;
+    /// Sets `Foundation.RelativeDateTimeFormatter.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&self, value: Option<&Calendar>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanCharacters(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanCharacters(from:)"))]
-    pub fn scan_characters(&self, set: &CharacterSet) -> Option<String> {
-        let _ = set;
+    /// `Foundation.RelativeDateTimeFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.scanUpToString(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanUpToString(_:)"))]
-    pub fn scan_up_to_string(&self, substring: &str) -> Option<String> {
-        let _ = substring;
+    /// Sets `Foundation.RelativeDateTimeFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl Scanner {
-    /// `Foundation.Scanner.scanUpToCharacters(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scanUpToCharacters(from:)"))]
-    pub fn scan_up_to_characters(&self, set: &CharacterSet) -> Option<String> {
-        let _ = set;
+impl RelativeDateTimeFormatter {
+    /// `Foundation.RelativeDateTimeFormatter.localizedString(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedString(from:)"))]
+    pub fn localized_string_from(&self, date_components: &DateComponents) -> String {
+        let _ = date_components;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Scanner.charactersToBeSkipped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "charactersToBeSkipped"))]
-    pub fn characters_to_be_skipped(&self) -> Option<CharacterSet> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Scanner.charactersToBeSkipped`.
+    /// `Foundation.RelativeDateTimeFormatter.localizedString(fromTimeInterval:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "charactersToBeSkipped", set)
+        rydshift_tool::apple(method = "localizedString(fromTimeInterval:)")
     )]
-    pub fn set_characters_to_be_skipped(&self, value: Option<&CharacterSet>) {
-        let _ = value;
+    pub fn localized_string_from_time_interval(&self, time_interval: f64) -> String {
+        let _ = time_interval;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.caseSensitive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "caseSensitive"))]
-    pub fn case_sensitive(&self) -> bool {
+    /// `Foundation.RelativeDateTimeFormatter.localizedString(for:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedString(for:relativeTo:)")
+    )]
+    pub fn localized_string_for_relative_to(&self, date: &Date, reference_date: &Date) -> String {
+        let _ = (date, reference_date);
         match self.absent {}
     }
 
-    /// Sets `Foundation.Scanner.caseSensitive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "caseSensitive", set))]
-    pub fn set_case_sensitive(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.RelativeDateTimeFormatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
         match self.absent {}
     }
 
-    /// `Foundation.Scanner.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, string: &str) -> Scanner {
-        let _ = string;
+    /// `Foundation.RelativeDateTimeFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<RelativeDateTimeFormatter> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.Scanner.isAtEnd`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAtEnd"))]
-    pub fn is_at_end(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Scanner.init()`.
+    /// `Foundation.RelativeDateTimeFormatter.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Scanner {
+    pub fn new(platform: Platform) -> RelativeDateTimeFormatter {
         platform.never()
     }
 }
 
-/// `Foundation.Scanner.NumberRepresentation`.
+/// `Foundation.RelativeDateTimeFormatter.DateTimeStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.Scanner.NumberRepresentation")
+    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.DateTimeStyle")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum ScannerNumberRepresentation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "decimal"))]
-    Decimal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "hexadecimal"))]
-    Hexadecimal,
+pub struct RelativeDateTimeFormatterDateTimeStyle(pub isize);
+
+impl RelativeDateTimeFormatterDateTimeStyle {
+    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.numeric`.
+    pub const NUMERIC: RelativeDateTimeFormatterDateTimeStyle =
+        RelativeDateTimeFormatterDateTimeStyle(0);
+
+    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.named`.
+    pub const NAMED: RelativeDateTimeFormatterDateTimeStyle =
+        RelativeDateTimeFormatterDateTimeStyle(1);
 }
 
-/// `Foundation.SocketPort`.
+/// `Foundation.RelativeDateTimeFormatter.UnitsStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.SocketPort", available = "macOS 15.0")
+    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.UnitsStyle")
 )]
-pub struct SocketPort {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct RelativeDateTimeFormatterUnitsStyle(pub isize);
+
+impl RelativeDateTimeFormatterUnitsStyle {
+    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.full`.
+    pub const FULL: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(0);
+
+    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.spellOut`.
+    pub const SPELL_OUT: RelativeDateTimeFormatterUnitsStyle =
+        RelativeDateTimeFormatterUnitsStyle(1);
+
+    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.short`.
+    pub const SHORT: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(2);
+
+    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.abbreviated`.
+    pub const ABBREVIATED: RelativeDateTimeFormatterUnitsStyle =
+        RelativeDateTimeFormatterUnitsStyle(3);
+}
+
+/// `Foundation.RunLoop`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.RunLoop"))]
+pub struct RunLoop {
     pub(crate) absent: Absent,
 }
 
-impl Clone for SocketPort {
+impl Clone for RunLoop {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl SocketPort {
-    /// The value as a `Foundation.Port`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_port(&self) -> Port {
-        match self.absent {}
-    }
-
+impl RunLoop {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.SocketPort`.
+    /// The value, where `object` is a `Foundation.RunLoop`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<SocketPort> {
+    pub fn downcast(object: &NsObject) -> Option<RunLoop> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &SocketPort) -> bool {
+    pub fn identical(&self, other: &RunLoop) -> bool {
         let _ = other;
         match self.absent {}
     }

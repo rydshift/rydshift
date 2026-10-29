@@ -216,4 +216,10 @@ impl UiSceneOpenUrlOptions {
     pub fn event_attribution(&self) -> Option<UiEventAttribution> {
         match self.absent {}
     }
+
+    /// `UIKit.UIScene.OpenURLOptions.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSceneOpenUrlOptions {
+        main.never()
+    }
 }

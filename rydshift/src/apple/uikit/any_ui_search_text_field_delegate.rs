@@ -140,4 +140,10 @@ impl UiSearchToken {
         let _ = (icon, text);
         main.never()
     }
+
+    /// `UIKit.UISearchToken.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSearchToken {
+        main.never()
+    }
 }

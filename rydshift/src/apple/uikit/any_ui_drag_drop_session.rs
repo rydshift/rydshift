@@ -127,6 +127,12 @@ impl UiDragInteraction {
         main.never()
     }
 
+    /// `UIKit.UIDragInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDragInteraction {
+        main.never()
+    }
+
     /// `UIKit.UIDragInteraction.view`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
     pub fn view(&self) -> Option<UiView> {
@@ -139,7 +145,9 @@ impl UiDragInteraction {
         let _ = view;
         match self.absent {}
     }
+}
 
+impl UiDragInteraction {
     /// `UIKit.UIDragInteraction.didMove(to:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
     pub fn did_move(&self, view: Option<&UiView>) {

@@ -4,98 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.didUpdateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUpdateNotification")
-    )]
-    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.willCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willCloseNotification")
-    )]
-    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.willMiniaturizeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willMiniaturizeNotification")
-    )]
-    pub fn will_miniaturize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.willMoveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willMoveNotification")
-    )]
-    pub fn will_move_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.willBeginSheetNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willBeginSheetNotification")
-    )]
-    pub fn will_begin_sheet_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didEndSheetNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEndSheetNotification")
-    )]
-    pub fn did_end_sheet_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didChangeBackingPropertiesNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeBackingPropertiesNotification")
-    )]
-    pub fn did_change_backing_properties_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.oldScaleFactorUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldScaleFactorUserInfoKey")
-    )]
-    pub fn old_scale_factor_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.oldColorSpaceUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldColorSpaceUserInfoKey")
-    )]
-    pub fn old_color_space_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didChangeScreenProfileNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeScreenProfileNotification")
-    )]
-    pub fn did_change_screen_profile_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.willStartLiveResizeNotification`.
     #[cfg_attr(
         rydshift,
@@ -184,5 +92,96 @@ impl NsWindow {
     )]
     pub fn did_exit_version_browser_notification(main: MainThread) -> NsNotificationName {
         main.never()
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.didChangeOcclusionStateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeOcclusionStateNotification")
+    )]
+    pub fn did_change_occlusion_state_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsWindow {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.accessibilityLayoutPoint(forScreenPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+    )]
+    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityLayoutSize(forScreenSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
+    )]
+    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityScreenPoint(forLayoutPoint:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
+    )]
+    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityScreenSize(forLayoutSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
+    )]
+    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityAttributedString(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
+    )]
+    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityRange(forLine:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
+    )]
+    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
+        let _ = line;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
+    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.accessibilityRange(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
+    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
+        let _ = point;
+        match self.absent {}
     }
 }

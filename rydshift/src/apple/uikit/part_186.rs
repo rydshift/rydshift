@@ -85,6 +85,10 @@ impl UiFieldBehavior {
     }
 }
 
+/// What `UIKit.UIFieldBehavior.field(evaluationBlock:)` calls.
+pub type UiFieldBehaviorFieldBlock =
+    Box<dyn FnMut(UiFieldBehavior, CgPoint, CgVector, f64, f64, f64) -> CgVector>;
+
 impl UiFieldBehavior {
     /// `UIKit.UIFieldBehavior.addItem(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "addItem(_:)"))]
@@ -149,72 +153,5 @@ impl UiFieldBehavior {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "falloff"))]
     pub fn falloff(&self) -> f64 {
         match self.absent {}
-    }
-}
-
-impl UiFieldBehavior {
-    /// Sets `UIKit.UIFieldBehavior.falloff`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "falloff", set))]
-    pub fn set_falloff(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.minimumRadius`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumRadius"))]
-    pub fn minimum_radius(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFieldBehavior.minimumRadius`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumRadius", set))]
-    pub fn set_minimum_radius(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction"))]
-    pub fn direction(&self) -> CgVector {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFieldBehavior.direction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "direction", set))]
-    pub fn set_direction(&self, value: CgVector) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.smoothness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smoothness"))]
-    pub fn smoothness(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFieldBehavior.smoothness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smoothness", set))]
-    pub fn set_smoothness(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.animationSpeed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationSpeed"))]
-    pub fn animation_speed(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIFieldBehavior.animationSpeed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "animationSpeed", set))]
-    pub fn set_animation_speed(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFieldBehavior.dragField()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "dragField()"))]
-    pub fn drag_field(main: MainThread) -> UiFieldBehavior {
-        main.never()
     }
 }

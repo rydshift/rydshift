@@ -4,22 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiCollectionView {
-    /// `UIKit.UICollectionView.prefetchDataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource"))]
-    pub fn prefetch_data_source(&self) -> Option<AnyUiCollectionViewDataSourcePrefetching> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UICollectionView.prefetchDataSource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource", set))]
-    pub fn set_prefetch_data_source(
-        &self,
-        value: Option<&AnyUiCollectionViewDataSourcePrefetching>,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
     /// `UIKit.UICollectionView.isPrefetchingEnabled`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPrefetchingEnabled"))]
     pub fn is_prefetching_enabled(&self) -> bool {
@@ -74,9 +58,7 @@ impl UiCollectionView {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl UiCollectionView {
     /// `UIKit.UICollectionView.contextMenuInteraction`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "contextMenuInteraction"))]
     pub fn context_menu_interaction(&self) -> Option<UiContextMenuInteraction> {
@@ -88,7 +70,9 @@ impl UiCollectionView {
     pub fn reordering_cadence(&self) -> UiCollectionViewReorderingCadence {
         match self.absent {}
     }
+}
 
+impl UiCollectionView {
     /// Sets `UIKit.UICollectionView.reorderingCadence`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "reorderingCadence", set))]
     pub fn set_reordering_cadence(&self, value: UiCollectionViewReorderingCadence) {
@@ -163,6 +147,29 @@ impl UiCollectionView {
         index_path: &IndexPath,
     ) -> UiCollectionViewCell {
         let _ = (identifier, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.dequeueReusableSupplementaryView(ofKind:withReuseIdentifier:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "dequeueReusableSupplementaryView(ofKind:withReuseIdentifier:for:)"
+        )
+    )]
+    pub fn dequeue_reusable_supplementary_view(
+        &self,
+        element_kind: &str,
+        identifier: &str,
+        index_path: &IndexPath,
+    ) -> UiCollectionReusableView {
+        let _ = (element_kind, identifier, index_path);
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.allowsSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection"))]
+    pub fn allows_selection(&self) -> bool {
         match self.absent {}
     }
 }

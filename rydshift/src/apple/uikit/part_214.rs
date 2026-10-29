@@ -152,6 +152,12 @@ impl UiImageConfiguration {
         platform.never()
     }
 
+    /// `UIKit.UIImage.Configuration.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiImageConfiguration {
+        platform.never()
+    }
+
     /// `UIKit.UIImage.Configuration.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
@@ -192,29 +198,3 @@ impl UiImageDynamicRange {
 #[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIImage.Orientation"))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UiImageOrientation(pub isize);
-
-impl UiImageOrientation {
-    /// `UIKit.UIImage.Orientation.up`.
-    pub const UP: UiImageOrientation = UiImageOrientation(0);
-
-    /// `UIKit.UIImage.Orientation.down`.
-    pub const DOWN: UiImageOrientation = UiImageOrientation(1);
-
-    /// `UIKit.UIImage.Orientation.left`.
-    pub const LEFT: UiImageOrientation = UiImageOrientation(2);
-
-    /// `UIKit.UIImage.Orientation.right`.
-    pub const RIGHT: UiImageOrientation = UiImageOrientation(3);
-
-    /// `UIKit.UIImage.Orientation.upMirrored`.
-    pub const UP_MIRRORED: UiImageOrientation = UiImageOrientation(4);
-
-    /// `UIKit.UIImage.Orientation.downMirrored`.
-    pub const DOWN_MIRRORED: UiImageOrientation = UiImageOrientation(5);
-
-    /// `UIKit.UIImage.Orientation.leftMirrored`.
-    pub const LEFT_MIRRORED: UiImageOrientation = UiImageOrientation(6);
-
-    /// `UIKit.UIImage.Orientation.rightMirrored`.
-    pub const RIGHT_MIRRORED: UiImageOrientation = UiImageOrientation(7);
-}

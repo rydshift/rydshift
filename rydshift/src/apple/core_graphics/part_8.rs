@@ -4,29 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgContext {
-    /// `CoreGraphics.CGContext.setShadow(offset:blur:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setShadow(offset:blur:)"))]
-    pub fn set_shadow_offset_blur(&self, offset: CgSize, blur: f64) {
-        let _ = (offset, blur);
-        match self.absent {}
-    }
-
-    /// `CoreGraphics.CGContext.drawLinearGradient(_:start:end:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "drawLinearGradient(_:start:end:options:)")
-    )]
-    pub fn draw_linear_gradient(
-        &self,
-        gradient: &CgGradient,
-        start_point: CgPoint,
-        end_point: CgPoint,
-        options: CgGradientDrawingOptions,
-    ) {
-        let _ = (gradient, start_point, end_point, options);
-        match self.absent {}
-    }
-
     /// `CoreGraphics.CGContext.drawRadialGradient(_:startCenter:startRadius:endCenter:endRadius:options:)`.
     #[cfg_attr(
         rydshift,
@@ -101,9 +78,7 @@ impl CgContext {
         let _ = size;
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.drawPDFPage(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawPDFPage(_:)"))]
     pub fn draw_pdf_page(&self, page: &CgpdfPage) {
@@ -116,7 +91,9 @@ impl CgContext {
     pub fn end_page(&self) {
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.flush()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "flush()"))]
     pub fn flush(&self) {
@@ -177,6 +154,26 @@ impl CgContext {
     )]
     pub fn set_should_subpixel_position_fonts(&self, should_subpixel_position_fonts: bool) {
         let _ = should_subpixel_position_fonts;
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.setAllowsFontSubpixelPositioning(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAllowsFontSubpixelPositioning(_:)")
+    )]
+    pub fn set_allows_font_subpixel_positioning(&self, allows_font_subpixel_positioning: bool) {
+        let _ = allows_font_subpixel_positioning;
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.setShouldSubpixelQuantizeFonts(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setShouldSubpixelQuantizeFonts(_:)")
+    )]
+    pub fn set_should_subpixel_quantize_fonts(&self, should_subpixel_quantize_fonts: bool) {
+        let _ = should_subpixel_quantize_fonts;
         match self.absent {}
     }
 }

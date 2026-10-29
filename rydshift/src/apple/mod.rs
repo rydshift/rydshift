@@ -20,6 +20,8 @@ pub mod foundation;
 pub mod host;
 #[cfg(feature = "foundation")]
 pub mod notifications;
+#[cfg(feature = "swiftui")]
+pub mod swiftui;
 #[cfg(feature = "foundation")]
 pub mod timers;
 #[cfg(feature = "uikit")]

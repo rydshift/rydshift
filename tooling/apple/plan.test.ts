@@ -6,7 +6,7 @@ import { chooseTypes, rawCandidates } from "./plan.ts";
 const text = (spelling: string): Fragment => ({ kind: "text", spelling, precise: null });
 
 function symbol(kind: string, precise: string, path: string[], fragments: Fragment[] = []): Symbol {
-	return { kind, precise, path, fragments, parameters: null, returns: null, availability: [], access: "public", extended: null, generic: false };
+	return { kind, precise, path, fragments, parameters: null, returns: null, availability: [], access: "public", extended: null, generic: false, generics: { parameters: [], constraints: [] } };
 }
 
 const field = (precise: string, path: string[], type: Fragment): Symbol =>

@@ -3,176 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWorkspaceDesktopImageOptionKey {
-    /// `AppKit.NSWorkspace.DesktopImageOptionKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsWorkspaceDesktopImageOptionKey {
-        let _ = raw_value;
-        platform.never()
-    }
+impl NsWritingDirection {
+    /// `AppKit.NSWritingDirection.natural`.
+    pub const NATURAL: NsWritingDirection = NsWritingDirection(-1);
 
-    /// `AppKit.NSWorkspace.DesktopImageOptionKey.imageScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageScaling"))]
-    pub fn image_scaling(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
-        platform.never()
-    }
+    /// `AppKit.NSWritingDirection.leftToRight`.
+    pub const LEFT_TO_RIGHT: NsWritingDirection = NsWritingDirection(0);
 
-    /// `AppKit.NSWorkspace.DesktopImageOptionKey.allowClipping`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowClipping"))]
-    pub fn allow_clipping(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSWorkspace.DesktopImageOptionKey.fillColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fillColor"))]
-    pub fn fill_color(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
-        platform.never()
-    }
+    /// `AppKit.NSWritingDirection.rightToLeft`.
+    pub const RIGHT_TO_LEFT: NsWritingDirection = NsWritingDirection(1);
 }
 
-/// `AppKit.NSWorkspace.IconCreationOptions`.
+/// `AppKit.NSWritingDirectionFormatType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSWorkspace.IconCreationOptions", options)
+    rydshift_tool::apple(raw = "AppKit.NSWritingDirectionFormatType")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWorkspaceIconCreationOptions(pub usize);
+pub struct NsWritingDirectionFormatType(pub isize);
 
-impl std::ops::BitOr for NsWorkspaceIconCreationOptions {
-    type Output = NsWorkspaceIconCreationOptions;
+impl NsWritingDirectionFormatType {
+    /// `AppKit.NSWritingDirectionFormatType.embedding`.
+    pub const EMBEDDING: NsWritingDirectionFormatType = NsWritingDirectionFormatType(0);
 
-    fn bitor(self, other: NsWorkspaceIconCreationOptions) -> NsWorkspaceIconCreationOptions {
-        NsWorkspaceIconCreationOptions(self.0 | other.0)
-    }
+    /// `AppKit.NSWritingDirectionFormatType.override`.
+    pub const OVERRIDE: NsWritingDirectionFormatType = NsWritingDirectionFormatType(2);
 }
 
-impl NsWorkspaceIconCreationOptions {
-    /// `AppKit.NSWorkspace.IconCreationOptions.excludeQuickDrawElementsIconCreationOption`.
-    pub const EXCLUDE_QUICK_DRAW_ELEMENTS_ICON_CREATION_OPTION: NsWorkspaceIconCreationOptions =
-        NsWorkspaceIconCreationOptions(2);
+/// `AppKit.NSWritingToolsBehavior`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWritingToolsBehavior"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWritingToolsBehavior(pub isize);
 
-    /// `AppKit.NSWorkspace.IconCreationOptions.exclude10_4ElementsIconCreationOption`.
-    pub const EXCLUDE_10_4_ELEMENTS_ICON_CREATION_OPTION: NsWorkspaceIconCreationOptions =
-        NsWorkspaceIconCreationOptions(4);
+impl NsWritingToolsBehavior {
+    /// `AppKit.NSWritingToolsBehavior.none`.
+    pub const NONE: NsWritingToolsBehavior = NsWritingToolsBehavior(-1);
+
+    /// `AppKit.NSWritingToolsBehavior.default`.
+    pub const DEFAULT: NsWritingToolsBehavior = NsWritingToolsBehavior(0);
+
+    /// `AppKit.NSWritingToolsBehavior.complete`.
+    pub const COMPLETE: NsWritingToolsBehavior = NsWritingToolsBehavior(1);
+
+    /// `AppKit.NSWritingToolsBehavior.limited`.
+    pub const LIMITED: NsWritingToolsBehavior = NsWritingToolsBehavior(2);
 }
 
-/// `AppKit.NSWorkspace.LaunchOptions`.
+/// `AppKit.NSWritingToolsResultOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSWorkspace.LaunchOptions", options)
+    rydshift_tool::apple(raw = "AppKit.NSWritingToolsResultOptions", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWorkspaceLaunchOptions(pub usize);
+pub struct NsWritingToolsResultOptions(pub usize);
 
-impl std::ops::BitOr for NsWorkspaceLaunchOptions {
-    type Output = NsWorkspaceLaunchOptions;
+impl std::ops::BitOr for NsWritingToolsResultOptions {
+    type Output = NsWritingToolsResultOptions;
 
-    fn bitor(self, other: NsWorkspaceLaunchOptions) -> NsWorkspaceLaunchOptions {
-        NsWorkspaceLaunchOptions(self.0 | other.0)
+    fn bitor(self, other: NsWritingToolsResultOptions) -> NsWritingToolsResultOptions {
+        NsWritingToolsResultOptions(self.0 | other.0)
     }
 }
 
-/// `AppKit.NSWorkspace.OpenConfiguration`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSWorkspace.OpenConfiguration")
-)]
-pub struct NsWorkspaceOpenConfiguration {
+impl NsWritingToolsResultOptions {
+    /// `AppKit.NSWritingToolsResultOptions.plainText`.
+    pub const PLAIN_TEXT: NsWritingToolsResultOptions = NsWritingToolsResultOptions(1);
+
+    /// `AppKit.NSWritingToolsResultOptions.richText`.
+    pub const RICH_TEXT: NsWritingToolsResultOptions = NsWritingToolsResultOptions(2);
+
+    /// `AppKit.NSWritingToolsResultOptions.list`.
+    pub const LIST: NsWritingToolsResultOptions = NsWritingToolsResultOptions(4);
+
+    /// `AppKit.NSWritingToolsResultOptions.table`.
+    pub const TABLE: NsWritingToolsResultOptions = NsWritingToolsResultOptions(8);
+
+    /// `AppKit.NSWritingToolsResultOptions.presentationIntent`.
+    pub const PRESENTATION_INTENT: NsWritingToolsResultOptions = NsWritingToolsResultOptions(16);
+}
+
+/// `AppKit.NSATSTypesetter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSATSTypesetter"))]
+pub struct NsatsTypesetter {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsWorkspaceOpenConfiguration {
+impl Clone for NsatsTypesetter {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWorkspaceOpenConfiguration {
+impl NsatsTypesetter {
+    /// The value as a `AppKit.NSTypesetter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_typesetter(&self) -> NsTypesetter {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWorkspace.OpenConfiguration`.
+    /// The value, where `object` is a `AppKit.NSATSTypesetter`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWorkspaceOpenConfiguration> {
+    pub fn downcast(object: &NsObject) -> Option<NsatsTypesetter> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWorkspaceOpenConfiguration) -> bool {
+    pub fn identical(&self, other: &NsatsTypesetter) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsWorkspaceOpenConfiguration {
-    /// `AppKit.NSWorkspace.OpenConfiguration.promptsUserIfNeeded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "promptsUserIfNeeded"))]
-    pub fn prompts_user_if_needed(&self) -> bool {
+impl NsatsTypesetter {
+    /// `AppKit.NSATSTypesetter.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsatsTypesetter {
+        platform.never()
+    }
+
+    /// `AppKit.NSATSTypesetter.usesFontLeading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading"))]
+    pub fn uses_font_leading(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.promptsUserIfNeeded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "promptsUserIfNeeded", set))]
-    pub fn set_prompts_user_if_needed(&self, value: bool) {
+    /// Sets `AppKit.NSATSTypesetter.usesFontLeading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading", set))]
+    pub fn set_uses_font_leading(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.OpenConfiguration.addsToRecentItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "addsToRecentItems"))]
-    pub fn adds_to_recent_items(&self) -> bool {
+    /// `AppKit.NSATSTypesetter.typesetterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior"))]
+    pub fn typesetter_behavior(&self) -> NsLayoutManagerTypesetterBehavior {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.addsToRecentItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "addsToRecentItems", set))]
-    pub fn set_adds_to_recent_items(&self, value: bool) {
+    /// Sets `AppKit.NSATSTypesetter.typesetterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "typesetterBehavior", set))]
+    pub fn set_typesetter_behavior(&self, value: NsLayoutManagerTypesetterBehavior) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.OpenConfiguration.activates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activates"))]
-    pub fn activates(&self) -> bool {
+    /// `AppKit.NSATSTypesetter.hyphenationFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor"))]
+    pub fn hyphenation_factor(&self) -> f32 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.activates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activates", set))]
-    pub fn set_activates(&self, value: bool) {
+    /// Sets `AppKit.NSATSTypesetter.hyphenationFactor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hyphenationFactor", set))]
+    pub fn set_hyphenation_factor(&self, value: f32) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.OpenConfiguration.hides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hides"))]
-    pub fn hides(&self) -> bool {
+    /// `AppKit.NSATSTypesetter.lineFragmentPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineFragmentPadding"))]
+    pub fn line_fragment_padding(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.hides`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hides", set))]
-    pub fn set_hides(&self, value: bool) {
+    /// Sets `AppKit.NSATSTypesetter.lineFragmentPadding`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineFragmentPadding", set))]
+    pub fn set_line_fragment_padding(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.OpenConfiguration.hidesOthers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOthers"))]
-    pub fn hides_others(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWorkspace.OpenConfiguration.hidesOthers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesOthers", set))]
-    pub fn set_hides_others(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSATSTypesetter.substituteFont(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "substituteFont(for:)"))]
+    pub fn substitute_font(&self, original_font: &NsFont) -> NsFont {
+        let _ = original_font;
         match self.absent {}
     }
 }

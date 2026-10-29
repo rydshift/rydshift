@@ -127,6 +127,27 @@ impl NsuiViewToolbarItem {
     }
 }
 
+impl NsuiViewToolbarItem {
+    /// `UIKit.NSUIViewToolbarItem.uiView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "uiView", available = "macCatalyst 18.0")
+    )]
+    pub fn ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.NSUIViewToolbarItem.uiView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "uiView", set, available = "macCatalyst 18.0")
+    )]
+    pub fn set_ui_view(&self, value: &UiView) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
 /// `UIKit.UIAccessibility`.
 #[cfg_attr(rydshift, rydshift_tool::apple(structure = "UIKit.UIAccessibility"))]
 pub struct UiAccessibility {

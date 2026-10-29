@@ -214,12 +214,10 @@ impl UiCollectionViewPlaceholder {
         let _ = (insertion_index_path, reuse_identifier);
         main.never()
     }
-}
 
-/// `UIKit.UICollectionView.ReorderingCadence`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UICollectionView.ReorderingCadence")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiCollectionViewReorderingCadence(pub isize);
+    /// `UIKit.UICollectionViewPlaceholder.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewPlaceholder {
+        main.never()
+    }
+}

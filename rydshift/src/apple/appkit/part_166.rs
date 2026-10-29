@@ -4,6 +4,86 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocument {
+    /// `AppKit.NSDocument.runPageLayout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runPageLayout(_:)"))]
+    pub fn run_page_layout(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.preparePageLayout(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preparePageLayout(_:)"))]
+    pub fn prepare_page_layout(&self, page_layout: &NsPageLayout) -> bool {
+        let _ = page_layout;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.shouldChangePrintInfo(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldChangePrintInfo(_:)"))]
+    pub fn should_change_print_info(&self, new_print_info: &NsPrintInfo) -> bool {
+        let _ = new_print_info;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
+    pub fn print_info(&self) -> NsPrintInfo {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSDocument.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
+    pub fn set_print_info(&self, value: &NsPrintInfo) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.printDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printDocument(_:)"))]
+    pub fn print_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.saveToPDF(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveToPDF(_:)"))]
+    pub fn save_to_pdf(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.pdfPrintOperation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfPrintOperation"))]
+    pub fn pdf_print_operation(&self) -> NsPrintOperation {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.allowsDocumentSharing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsDocumentSharing"))]
+    pub fn allows_document_sharing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.prepare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(_:)"))]
+    pub fn prepare(&self, sharing_service_picker: &NsSharingServicePicker) {
+        let _ = sharing_service_picker;
+        match self.absent {}
+    }
+}
+
+impl NsDocument {
+    /// `AppKit.NSDocument.previewRepresentableActivityItems`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "previewRepresentableActivityItems")
+    )]
+    pub fn preview_representable_activity_items(
+        &self,
+    ) -> Option<Vec<AnyNsPreviewRepresentableActivityItem>> {
+        match self.absent {}
+    }
+
     /// Sets `AppKit.NSDocument.previewRepresentableActivityItems`.
     #[cfg_attr(
         rydshift,
@@ -75,15 +155,15 @@ impl NsDocument {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl NsDocument {
     /// `AppKit.NSDocument.makeWindowControllers()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeWindowControllers()"))]
     pub fn make_window_controllers(&self) {
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.windowControllerWillLoadNib(_:)`.
     #[cfg_attr(
         rydshift,
@@ -147,92 +227,6 @@ impl NsDocument {
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName", set))]
     pub fn set_display_name(&self, value: Option<&str>) {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.defaultDraftName()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultDraftName()"))]
-    pub fn default_draft_name(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl NsDocument {
-    /// `AppKit.NSDocument.windowForSheet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowForSheet"))]
-    pub fn window_for_sheet(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.readableTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "readableTypes"))]
-    pub fn readable_types(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.writableTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "writableTypes"))]
-    pub fn writable_types(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.isNativeType(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isNativeType(_:)"))]
-    pub fn is_native_type(main: MainThread, type_: &str) -> bool {
-        let _ = type_;
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.writableTypes(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writableTypes(for:)"))]
-    pub fn writable_types_for(&self, save_operation: NsDocumentSaveOperationType) -> Vec<String> {
-        let _ = save_operation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.fileNameExtension(forType:saveOperation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fileNameExtension(forType:saveOperation:)")
-    )]
-    pub fn file_name_extension(
-        &self,
-        type_name: &str,
-        save_operation: NsDocumentSaveOperationType,
-    ) -> Option<String> {
-        let _ = (type_name, save_operation);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.validateUserInterfaceItem(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
-    )]
-    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.usesUbiquitousStorage`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "usesUbiquitousStorage")
-    )]
-    pub fn uses_ubiquitous_storage(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `AppKit.NSDocument.presentedItemURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedItemURL"))]
-    pub fn presented_item_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.presentedItemDidMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentedItemDidMove(to:)"))]
-    pub fn presented_item_did_move(&self, new_url: &Url) {
-        let _ = new_url;
         match self.absent {}
     }
 }

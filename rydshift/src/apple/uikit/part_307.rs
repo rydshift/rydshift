@@ -3,114 +3,124 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiScene {
-    /// `UIKit.UIScene.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
-    pub fn subtitle(&self) -> String {
+impl UiResponder {
+    /// `UIKit.UIResponder.findNext(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findNext(_:)"))]
+    pub fn find_next(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScene.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
-    pub fn set_subtitle(&self, value: &str) {
-        let _ = value;
+    /// `UIKit.UIResponder.findPrevious(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findPrevious(_:)"))]
+    pub fn find_previous(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UIScene.activationConditions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationConditions"))]
-    pub fn activation_conditions(&self) -> UiSceneActivationConditions {
+    /// `UIKit.UIResponder.useSelectionForFind(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "useSelectionForFind(_:)"))]
+    pub fn use_selection_for_find(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIScene.activationConditions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activationConditions", set))]
-    pub fn set_activation_conditions(&self, value: &UiSceneActivationConditions) {
-        let _ = value;
+    /// `UIKit.UIResponder.printContent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "printContent(_:)"))]
+    pub fn print_content(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UIScene.willConnectNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willConnectNotification")
-    )]
-    pub fn will_connect_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIScene.didDisconnectNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didDisconnectNotification")
-    )]
-    pub fn did_disconnect_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIScene.didActivateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didActivateNotification")
-    )]
-    pub fn did_activate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIScene.willDeactivateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willDeactivateNotification")
-    )]
-    pub fn will_deactivate_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIScene.willEnterForegroundNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willEnterForegroundNotification")
-    )]
-    pub fn will_enter_foreground_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIScene.didEnterBackgroundNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEnterBackgroundNotification")
-    )]
-    pub fn did_enter_background_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-}
-
-impl UiScene {
-    /// `UIKit.UIScene.extendStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendStateRestoration()"))]
-    pub fn extend_state_restoration(&self) {
+    /// `UIKit.UIResponder.rename(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rename(_:)"))]
+    pub fn rename(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `UIKit.UIScene.completeStateRestoration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "completeStateRestoration()"))]
-    pub fn complete_state_restoration(&self) {
+    /// `UIKit.UIResponder.duplicate(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "duplicate(_:)"))]
+    pub fn duplicate(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.move(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "move(_:)"))]
+    pub fn move_(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.export(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "export(_:)"))]
+    pub fn export(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.toggleSidebar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSidebar(_:)"))]
+    pub fn toggle_sidebar(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.toggleInspector(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "toggleInspector(_:)",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn toggle_inspector(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
+        let _ = (since, sender);
         match self.absent {}
     }
 }
 
-/// `UIKit.UISceneActivationConditions`.
+impl UiResponder {
+    /// `UIKit.UIResponder.performClose(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "performClose(_:)",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn perform_close(&self, since: SinceIos26_0Catalyst26_0, sender: Option<&NsObject>) {
+        let _ = (since, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIResponder.showWritingTools(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "showWritingTools(_:)",
+            available = "iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn show_writing_tools(&self, since: SinceIos18_2Catalyst18_2, sender: &NsObject) {
+        let _ = (since, sender);
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIResponderStandardEditActions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UISceneActivationConditions", main_actor)
+    rydshift_tool::apple(protocol = "UIKit.UIResponderStandardEditActions", main_actor)
 )]
-pub struct UiSceneActivationConditions {
+pub struct AnyUiResponderStandardEditActions {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiSceneActivationConditions {
+impl Clone for AnyUiResponderStandardEditActions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -118,102 +128,74 @@ impl Clone for UiSceneActivationConditions {
     }
 }
 
-impl UiSceneActivationConditions {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UISceneActivationConditions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSceneActivationConditions> {
-        let _ = object;
-        None
-    }
-
+impl AnyUiResponderStandardEditActions {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSceneActivationConditions) -> bool {
+    pub fn identical(&self, other: &AnyUiResponderStandardEditActions) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiSceneActivationConditions {
-    /// `UIKit.UISceneActivationConditions.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSceneActivationConditions {
-        main.never()
-    }
-
-    /// `UIKit.UISceneActivationConditions.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
+impl AnyUiResponderStandardEditActions {
+    /// An object that conforms to `UIKit.UIResponderStandardEditActions` by `value`'s impl of `UiResponderStandardEditActions`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiResponderStandardEditActions>(
         main: MainThread,
-        a_decoder: &NsCoder,
-    ) -> Option<UiSceneActivationConditions> {
-        let _ = a_decoder;
+        value: T,
+    ) -> AnyUiResponderStandardEditActions {
+        let _ = value;
         main.never()
     }
+}
 
-    /// `UIKit.UISceneActivationConditions.canActivateForTargetContentIdentifierPredicate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canActivateForTargetContentIdentifierPredicate")
-    )]
-    pub fn can_activate_for_target_content_identifier_predicate(&self) -> NsPredicate {
-        match self.absent {}
-    }
+/// `UIKit.UIResponderStandardEditActions`, which a type conforms to through an adapter: `AnyUiResponderStandardEditActions::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UIResponderStandardEditActions")
+)]
+pub trait UiResponderStandardEditActions: Sized + 'static {}
 
-    /// Sets `UIKit.UISceneActivationConditions.canActivateForTargetContentIdentifierPredicate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canActivateForTargetContentIdentifierPredicate", set)
-    )]
-    pub fn set_can_activate_for_target_content_identifier_predicate(&self, value: &NsPredicate) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `UIKit.UIReturnKeyType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIReturnKeyType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiReturnKeyType(pub isize);
 
-    /// `UIKit.UISceneActivationConditions.prefersToActivateForTargetContentIdentifierPredicate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "prefersToActivateForTargetContentIdentifierPredicate")
-    )]
-    pub fn prefers_to_activate_for_target_content_identifier_predicate(&self) -> NsPredicate {
-        match self.absent {}
-    }
+impl UiReturnKeyType {
+    /// `UIKit.UIReturnKeyType.default`.
+    pub const DEFAULT: UiReturnKeyType = UiReturnKeyType(0);
 
-    /// Sets `UIKit.UISceneActivationConditions.prefersToActivateForTargetContentIdentifierPredicate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "prefersToActivateForTargetContentIdentifierPredicate",
-            set
-        )
-    )]
-    pub fn set_prefers_to_activate_for_target_content_identifier_predicate(
-        &self,
-        value: &NsPredicate,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIReturnKeyType.go`.
+    pub const GO: UiReturnKeyType = UiReturnKeyType(1);
 
-    /// `UIKit.UISceneActivationConditions.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
+    /// `UIKit.UIReturnKeyType.google`.
+    pub const GOOGLE: UiReturnKeyType = UiReturnKeyType(2);
 
-    /// `UIKit.UISceneActivationConditions.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(main: MainThread) -> bool {
-        main.never()
-    }
+    /// `UIKit.UIReturnKeyType.join`.
+    pub const JOIN: UiReturnKeyType = UiReturnKeyType(3);
+
+    /// `UIKit.UIReturnKeyType.next`.
+    pub const NEXT: UiReturnKeyType = UiReturnKeyType(4);
+
+    /// `UIKit.UIReturnKeyType.route`.
+    pub const ROUTE: UiReturnKeyType = UiReturnKeyType(5);
+
+    /// `UIKit.UIReturnKeyType.search`.
+    pub const SEARCH: UiReturnKeyType = UiReturnKeyType(6);
+
+    /// `UIKit.UIReturnKeyType.send`.
+    pub const SEND: UiReturnKeyType = UiReturnKeyType(7);
+
+    /// `UIKit.UIReturnKeyType.yahoo`.
+    pub const YAHOO: UiReturnKeyType = UiReturnKeyType(8);
+
+    /// `UIKit.UIReturnKeyType.done`.
+    pub const DONE: UiReturnKeyType = UiReturnKeyType(9);
+
+    /// `UIKit.UIReturnKeyType.emergencyCall`.
+    pub const EMERGENCY_CALL: UiReturnKeyType = UiReturnKeyType(10);
+
+    /// `UIKit.UIReturnKeyType.continue`.
+    pub const CONTINUE: UiReturnKeyType = UiReturnKeyType(11);
 }

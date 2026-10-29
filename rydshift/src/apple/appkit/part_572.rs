@@ -3,215 +3,202 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.appKitIgnoredException`.
+impl NsString {
+    /// `Foundation.NSString.readableTypes(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "appKitIgnoredException", module = "AppKit")
+        rydshift_tool::apple(static_method = "readableTypes(for:)", module = "AppKit")
     )]
-    pub fn app_kit_ignored_exception(platform: Platform) -> NsExceptionName {
+    pub fn readable_types(
+        platform: Platform,
+        pasteboard: &NsPasteboard,
+    ) -> Vec<NsPasteboardPasteboardType> {
+        let _ = pasteboard;
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.badComparisonException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "badComparisonException", module = "AppKit")
-    )]
-    pub fn bad_comparison_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.imageCacheException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "imageCacheException", module = "AppKit")
-    )]
-    pub fn image_cache_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.nibLoadingException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "nibLoadingException", module = "AppKit")
-    )]
-    pub fn nib_loading_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.browserIllegalDelegateException`.
+    /// `Foundation.NSString.readingOptions(forType:pasteboard:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "browserIllegalDelegateException",
+            static_method = "readingOptions(forType:pasteboard:)",
             module = "AppKit"
         )
     )]
-    pub fn browser_illegal_delegate_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.printOperationExistsException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "printOperationExistsException", module = "AppKit")
-    )]
-    pub fn print_operation_exists_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-}
-
-impl NsIndexPath {
-    /// `Foundation.NSIndexPath.init(forItem:inSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(forItem:inSection:)", module = "AppKit")
-    )]
-    pub fn with_for_item_in_section(
+    pub fn reading_options(
         platform: Platform,
-        item: isize,
-        section: isize,
-    ) -> NsIndexPath {
-        let _ = (item, section);
+        type_: &NsPasteboardPasteboardType,
+        pasteboard: &NsPasteboard,
+    ) -> NsPasteboardReadingOptions {
+        let _ = (type_, pasteboard);
         platform.never()
     }
-}
 
-impl NsItemProvider {
-    /// `Foundation.NSItemProvider.sourceFrame`.
+    /// `Foundation.NSString.init(pasteboardPropertyList:ofType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "sourceFrame", module = "AppKit")
+        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)", module = "AppKit")
     )]
-    pub fn source_frame(&self) -> CgRect {
+    pub fn with_pasteboard_property_list_of_type(
+        platform: Platform,
+        property_list: &NsObject,
+        type_: &NsPasteboardPasteboardType,
+    ) -> Option<NsString> {
+        let _ = (property_list, type_);
+        platform.never()
+    }
+
+    /// `Foundation.NSString.writableTypes(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "writableTypes(for:)", module = "AppKit")
+    )]
+    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
+        let _ = pasteboard;
         match self.absent {}
     }
 
-    /// `Foundation.NSItemProvider.containerFrame`.
+    /// `Foundation.NSString.writingOptions(forType:pasteboard:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "containerFrame", module = "AppKit")
+        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)", module = "AppKit")
     )]
-    pub fn container_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-}
-
-impl NsMutableAttributedString {
-    /// `Foundation.NSMutableAttributedString.fixFontAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixFontAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_font_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.fixParagraphStyleAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixParagraphStyleAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_paragraph_style_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.fixAttachmentAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixAttachmentAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_attachment_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.superscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "superscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn superscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.subscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "subscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn subscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.unscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn unscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.applyFontTraits(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applyFontTraits(_:range:)", module = "AppKit")
-    )]
-    pub fn apply_font_traits(&self, trait_mask: NsFontTraitMask, range: NsRange) {
-        let _ = (trait_mask, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.setAlignment(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAlignment(_:range:)", module = "AppKit")
-    )]
-    pub fn set_alignment(&self, alignment: NsTextAlignment, range: NsRange) {
-        let _ = (alignment, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.setBaseWritingDirection(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBaseWritingDirection(_:range:)", module = "AppKit")
-    )]
-    pub fn set_base_writing_direction(
+    pub fn writing_options(
         &self,
-        writing_direction: NsWritingDirection,
-        range: NsRange,
-    ) {
-        let _ = (writing_direction, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.updateAttachments(fromPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateAttachments(fromPath:)", module = "AppKit")
-    )]
-    pub fn update_attachments(&self, path: &str) {
-        let _ = path;
+        type_: &NsPasteboardPasteboardType,
+        pasteboard: &NsPasteboard,
+    ) -> NsPasteboardWritingOptions {
+        let _ = (type_, pasteboard);
         match self.absent {}
     }
 }
 
-impl NsMutableAttributedString {
-    /// `Foundation.NSMutableAttributedString.init(attachment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attachment:)"))]
-    pub fn with_attachment(
-        platform: Platform,
-        attachment: &NsTextAttachment,
-    ) -> NsMutableAttributedString {
-        let _ = attachment;
+impl Nsurl {
+    /// `Foundation.NSURL.init(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(from:)", module = "AppKit")
+    )]
+    pub fn with_from(platform: Platform, paste_board: &NsPasteboard) -> Option<Nsurl> {
+        let _ = paste_board;
         platform.never()
+    }
+
+    /// `Foundation.NSURL.write(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "write(to:)", module = "AppKit")
+    )]
+    pub fn write(&self, paste_board: &NsPasteboard) {
+        let _ = paste_board;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.readableTypes(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "readableTypes(for:)", module = "AppKit")
+    )]
+    pub fn readable_types(
+        platform: Platform,
+        pasteboard: &NsPasteboard,
+    ) -> Vec<NsPasteboardPasteboardType> {
+        let _ = pasteboard;
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.readingOptions(forType:pasteboard:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_method = "readingOptions(forType:pasteboard:)",
+            module = "AppKit"
+        )
+    )]
+    pub fn reading_options(
+        platform: Platform,
+        type_: &NsPasteboardPasteboardType,
+        pasteboard: &NsPasteboard,
+    ) -> NsPasteboardReadingOptions {
+        let _ = (type_, pasteboard);
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.init(pasteboardPropertyList:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)", module = "AppKit")
+    )]
+    pub fn with_pasteboard_property_list_of_type(
+        platform: Platform,
+        property_list: &NsObject,
+        type_: &NsPasteboardPasteboardType,
+    ) -> Option<Nsurl> {
+        let _ = (property_list, type_);
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.writableTypes(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "writableTypes(for:)", module = "AppKit")
+    )]
+    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
+        let _ = pasteboard;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURL.writingOptions(forType:pasteboard:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)", module = "AppKit")
+    )]
+    pub fn writing_options(
+        &self,
+        type_: &NsPasteboardPasteboardType,
+        pasteboard: &NsPasteboard,
+    ) -> NsPasteboardWritingOptions {
+        let _ = (type_, pasteboard);
+        match self.absent {}
+    }
+}
+
+impl RunLoopMode {
+    /// `Foundation.RunLoop.Mode.modalPanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "modalPanel", module = "AppKit")
+    )]
+    pub fn modal_panel(platform: Platform) -> RunLoopMode {
+        platform.never()
+    }
+
+    /// `Foundation.RunLoop.Mode.eventTracking`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "eventTracking", module = "AppKit")
+    )]
+    pub fn event_tracking(platform: Platform) -> RunLoopMode {
+        platform.never()
+    }
+}
+
+impl UrlResourceValues {
+    /// `Foundation.URLResourceValues.labelColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "labelColor", module = "AppKit")
+    )]
+    pub fn label_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLResourceValues.customIcon`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customIcon", module = "AppKit")
+    )]
+    pub fn custom_icon(&self) -> Option<NsImage> {
+        match self.absent {}
     }
 }

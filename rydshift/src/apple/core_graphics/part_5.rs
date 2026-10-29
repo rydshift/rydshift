@@ -148,21 +148,22 @@ impl CgContext {
         match self.absent {}
     }
 
-    /// `CoreGraphics.CGContext.closePDF()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closePDF()"))]
-    pub fn close_pdf(&self) {
-        match self.absent {}
-    }
-
-    /// `CoreGraphics.CGContext.endPDFPage()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endPDFPage()"))]
-    pub fn end_pdf_page(&self) {
-        match self.absent {}
-    }
-
     /// `CoreGraphics.CGContext.saveGState()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "saveGState()"))]
     pub fn save_g_state(&self) {
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.restoreGState()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "restoreGState()"))]
+    pub fn restore_g_state(&self) {
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.scaleBy(x:y:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaleBy(x:y:)"))]
+    pub fn scale_by(&self, sx: f64, sy: f64) {
+        let _ = (sx, sy);
         match self.absent {}
     }
 }

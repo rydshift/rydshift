@@ -3,155 +3,194 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextFormattingViewControllerFormattingStyle {
-    /// `UIKit.UITextFormattingViewController.FormattingStyle.styleKey`.
+impl UiTextFormattingViewControllerComponent {
+    /// `UIKit.UITextFormattingViewController.Component.componentKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "styleKey", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(property = "componentKey", available = "iOS 18.0")
     )]
-    pub fn style_key(&self, main: MainThread) -> String {
-        main.never()
+    pub fn component_key(&self) -> UiTextFormattingViewControllerComponentKey {
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.FormattingStyle.title`.
+    /// `UIKit.UITextFormattingViewController.Component.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "title", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(init = "init(coder:)", available = "iOS 18.0")
     )]
-    pub fn title(&self, main: MainThread) -> LocalizedStringResource {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.FormattingStyle.attributes`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "attributes", main_actor, available = "iOS 18.0")
-    )]
-    pub fn attributes(&self, main: MainThread) -> AttributeContainer {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.FormattingStyle.init(styleKey:title:attributes:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(styleKey:title:attributes:)",
-            main_actor,
-            available = "iOS 18.0"
-        )
-    )]
-    pub fn with_style_key_title_attributes(
+    pub fn with_coder(
         main: MainThread,
-        style_key: &str,
-        title: &LocalizedStringResource,
-        attributes: &AttributeContainer,
-    ) -> UiTextFormattingViewControllerFormattingStyle {
-        let _ = (style_key, title, attributes);
+        coder: &NsCoder,
+    ) -> Option<UiTextFormattingViewControllerComponent> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.Component.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
+    )]
+    pub fn new(main: MainThread) -> UiTextFormattingViewControllerComponent {
+        main.never()
+    }
+
+    /// `UIKit.UITextFormattingViewController.Component.encode(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(with:)", available = "iOS 18.0")
+    )]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextFormattingViewController.Component.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding", available = "iOS 18.0")
+    )]
+    pub fn supports_secure_coding(main: MainThread) -> bool {
         main.never()
     }
 }
 
-/// `UIKit.UITextFormattingViewController.Highlight`.
+/// `UIKit.UITextFormattingViewController.ComponentGroup`.
 #[cfg_attr(
     rydshift,
     rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.Highlight",
+        class = "UIKit.UITextFormattingViewController.ComponentGroup",
+        main_actor,
         available = "iOS 18.0"
     )
 )]
-pub struct UiTextFormattingViewControllerHighlight {
+pub struct UiTextFormattingViewControllerComponentGroup {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiTextFormattingViewControllerHighlight {
+impl Clone for UiTextFormattingViewControllerComponentGroup {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTextFormattingViewControllerHighlight {
-    /// `UIKit.UITextFormattingViewController.Highlight.init(rawValue:)`.
+impl UiTextFormattingViewControllerComponentGroup {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITextFormattingViewController.ComponentGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextFormattingViewControllerComponentGroup> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextFormattingViewControllerComponentGroup) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextFormattingViewControllerComponentGroup {
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.group(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(rawValue:)", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(static_method = "group(_:)", available = "iOS 18.0")
     )]
-    pub fn with_raw_value(
+    pub fn group(
         main: MainThread,
-        raw_value: &str,
-    ) -> UiTextFormattingViewControllerHighlight {
-        let _ = raw_value;
+        components: &[&UiTextFormattingViewControllerComponent],
+    ) -> UiTextFormattingViewControllerComponentGroup {
+        let _ = components;
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.default`.
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.components`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "default", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(property = "components", available = "iOS 18.0")
     )]
-    pub fn default(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+    pub fn components(&self) -> Vec<UiTextFormattingViewControllerComponent> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.init(components:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(components:)", available = "iOS 18.0")
+    )]
+    pub fn with_components(
+        main: MainThread,
+        components: &[&UiTextFormattingViewControllerComponent],
+    ) -> UiTextFormattingViewControllerComponentGroup {
+        let _ = components;
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.purple`.
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.init(coder:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "purple", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(init = "init(coder:)", available = "iOS 18.0")
     )]
-    pub fn purple(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+    pub fn with_coder(
+        main: MainThread,
+        coder: &NsCoder,
+    ) -> Option<UiTextFormattingViewControllerComponentGroup> {
+        let _ = coder;
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.pink`.
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.init()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "pink", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(init = "init()", available = "iOS 18.0")
     )]
-    pub fn pink(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+    pub fn new(main: MainThread) -> UiTextFormattingViewControllerComponentGroup {
         main.never()
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.orange`.
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.encode(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "orange", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(method = "encode(with:)", available = "iOS 18.0")
     )]
-    pub fn orange(main: MainThread) -> UiTextFormattingViewControllerHighlight {
-        main.never()
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 
-    /// `UIKit.UITextFormattingViewController.Highlight.mint`.
+    /// `UIKit.UITextFormattingViewController.ComponentGroup.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "mint", main_actor, available = "iOS 18.0")
+        rydshift_tool::apple(static_property = "supportsSecureCoding", available = "iOS 18.0")
     )]
-    pub fn mint(main: MainThread) -> UiTextFormattingViewControllerHighlight {
-        main.never()
-    }
-
-    /// `UIKit.UITextFormattingViewController.Highlight.blue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "blue", main_actor, available = "iOS 18.0")
-    )]
-    pub fn blue(main: MainThread) -> UiTextFormattingViewControllerHighlight {
+    pub fn supports_secure_coding(main: MainThread) -> bool {
         main.never()
     }
 }
 
-/// `UIKit.UITextFormattingViewController.TextAlignment`.
+/// `UIKit.UITextFormattingViewController.ComponentKey`.
 #[cfg_attr(
     rydshift,
     rydshift_tool::apple(
-        structure = "UIKit.UITextFormattingViewController.TextAlignment",
+        structure = "UIKit.UITextFormattingViewController.ComponentKey",
         available = "iOS 18.0"
     )
 )]
-pub struct UiTextFormattingViewControllerTextAlignment {
+pub struct UiTextFormattingViewControllerComponentKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UiTextFormattingViewControllerTextAlignment {
+impl Clone for UiTextFormattingViewControllerComponentKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

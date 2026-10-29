@@ -3,159 +3,172 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiResponder {
-    /// `UIKit.UIResponder.inputAccessoryViewController`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "inputAccessoryViewController")
-    )]
-    pub fn input_accessory_view_controller(&self) -> Option<UiInputViewController> {
+impl UiRefreshControl {
+    /// `UIKit.UIRefreshControl.init(frame:primaryAction:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
+    pub fn with_frame_primary_action(
+        main: MainThread,
+        frame: CgRect,
+        primary_action: Option<&UiAction>,
+    ) -> UiRefreshControl {
+        let _ = (frame, primary_action);
+        main.never()
+    }
+}
+
+/// `UIKit.UIRegion`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIRegion", main_actor))]
+pub struct UiRegion {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiRegion {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiRegion {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.textInputMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputMode"))]
-    pub fn text_input_mode(&self) -> Option<UiTextInputMode> {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIRegion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiRegion> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIResponder.textInputContextIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "textInputContextIdentifier")
-    )]
-    pub fn text_input_context_identifier(&self) -> Option<String> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiRegion) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UIResponder.clearTextInputContextIdentifier(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "clearTextInputContextIdentifier(_:)")
-    )]
-    pub fn clear_text_input_context_identifier(main: MainThread, identifier: &str) {
-        let _ = identifier;
+impl UiRegion {
+    /// `UIKit.UIRegion.infinite`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "infinite"))]
+    pub fn infinite(main: MainThread) -> UiRegion {
         main.never()
     }
 
-    /// `UIKit.UIResponder.reloadInputViews()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadInputViews()"))]
-    pub fn reload_input_views(&self) {
+    /// `UIKit.UIRegion.init(radius:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(radius:)"))]
+    pub fn with_radius(main: MainThread, radius: f64) -> UiRegion {
+        let _ = radius;
+        main.never()
+    }
+
+    /// `UIKit.UIRegion.init(size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(size:)"))]
+    pub fn with_size(main: MainThread, size: CgSize) -> UiRegion {
+        let _ = size;
+        main.never()
+    }
+
+    /// `UIKit.UIRegion.inverse()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inverse()"))]
+    pub fn inverse(&self) -> UiRegion {
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
-    pub fn user_activity(&self) -> Option<NsUserActivity> {
+    /// `UIKit.UIRegion.byUnion(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "byUnion(with:)"))]
+    pub fn by_union(&self, region: &UiRegion) -> UiRegion {
+        let _ = region;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIResponder.userActivity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
-    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
-        let _ = value;
+    /// `UIKit.UIRegion.byDifference(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "byDifference(from:)"))]
+    pub fn by_difference(&self, region: &UiRegion) -> UiRegion {
+        let _ = region;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.updateUserActivityState(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
-    pub fn update_user_activity_state(&self, activity: &NsUserActivity) {
-        let _ = activity;
+    /// `UIKit.UIRegion.byIntersection(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "byIntersection(with:)"))]
+    pub fn by_intersection(&self, region: &UiRegion) -> UiRegion {
+        let _ = region;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.restoreUserActivityState(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "restoreUserActivityState(_:)")
-    )]
-    pub fn restore_user_activity_state(&self, activity: &NsUserActivity) {
-        let _ = activity;
+    /// `UIKit.UIRegion.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, point: CgPoint) -> bool {
+        let _ = point;
         match self.absent {}
     }
 
-    /// `UIKit.UIResponder.captureTextFromCamera(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "captureTextFromCamera(_:)"))]
-    pub fn capture_text_from_camera(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `UIKit.UIRegion.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiRegion> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `UIKit.UIRegion.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiRegion {
+        main.never()
+    }
+}
+
+impl UiRegion {
+    /// `UIKit.UIRegion.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UIResponder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIResponder", main_actor)
+)]
+pub struct UiResponder {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiResponder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
 impl UiResponder {
-    /// `UIKit.UIResponder.activityItemsConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "activityItemsConfiguration")
-    )]
-    pub fn activity_items_configuration(&self) -> Option<AnyUiActivityItemsConfigurationReading> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIResponder.activityItemsConfiguration`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "activityItemsConfiguration", set)
-    )]
-    pub fn set_activity_items_configuration(
-        &self,
-        value: Option<&AnyUiActivityItemsConfigurationReading>,
-    ) {
-        let _ = value;
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiResponder> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIResponder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiResponder {
-        main.never()
-    }
-
-    /// `UIKit.UIResponder.pasteConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteConfiguration"))]
-    pub fn paste_configuration(&self) -> Option<UiPasteConfiguration> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIResponder.pasteConfiguration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteConfiguration", set))]
-    pub fn set_paste_configuration(&self, value: Option<&UiPasteConfiguration>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.paste(itemProviders:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(itemProviders:)"))]
-    pub fn paste_item_providers(&self, item_providers: &[&NsItemProvider]) {
-        let _ = item_providers;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.canPaste(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPaste(_:)"))]
-    pub fn can_paste(&self, item_providers: &[&NsItemProvider]) -> bool {
-        let _ = item_providers;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.cut(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cut(_:)"))]
-    pub fn cut(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.copy(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "copy(_:)"))]
-    pub fn copy(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIResponder.paste(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paste(_:)"))]
-    pub fn paste(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiResponder) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

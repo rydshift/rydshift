@@ -3,130 +3,165 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScriptObjectSpecifier {
-    /// `Foundation.NSScriptObjectSpecifier.init(descriptor:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(descriptor:)", available = "macOS 15.0")
-    )]
-    pub fn with_descriptor(
-        platform: Platform,
-        descriptor: &NsAppleEventDescriptor,
-    ) -> Option<NsScriptObjectSpecifier> {
-        let _ = descriptor;
-        platform.never()
-    }
-
-    /// `Foundation.NSScriptObjectSpecifier.init(containerSpecifier:key:)`.
+impl NsScriptCommand {
+    /// `Foundation.NSScriptCommand.scriptErrorExpectedTypeDescriptor`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            init = "init(containerSpecifier:key:)",
-            available = "macOS 15.0, macCatalyst 18.0"
+            property = "scriptErrorExpectedTypeDescriptor",
+            available = "macOS 15.0"
         )
     )]
-    pub fn with_container_specifier_key(
-        platform: Platform,
-        container: &NsScriptObjectSpecifier,
-        property: &str,
-    ) -> NsScriptObjectSpecifier {
-        let _ = (container, property);
-        platform.never()
-    }
-
-    /// `Foundation.NSScriptObjectSpecifier.init(containerClassDescription:containerSpecifier:key:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(containerClassDescription:containerSpecifier:key:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_container_class_description_container_specifier_key(
-        platform: Platform,
-        class_desc: &NsScriptClassDescription,
-        container: Option<&NsScriptObjectSpecifier>,
-        property: &str,
-    ) -> NsScriptObjectSpecifier {
-        let _ = (class_desc, container, property);
-        platform.never()
-    }
-
-    /// `Foundation.NSScriptObjectSpecifier.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsScriptObjectSpecifier> {
-        let _ = in_coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSScriptObjectSpecifier.child`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "child", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn child(&self) -> Option<NsScriptObjectSpecifier> {
+    pub fn script_error_expected_type_descriptor(&self) -> Option<NsAppleEventDescriptor> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSScriptObjectSpecifier.child`.
+    /// Sets `Foundation.NSScriptCommand.scriptErrorExpectedTypeDescriptor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "child", set, available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(
+            property = "scriptErrorExpectedTypeDescriptor",
+            set,
+            available = "macOS 15.0"
+        )
     )]
-    pub fn set_child(&self, value: Option<&NsScriptObjectSpecifier>) {
+    pub fn set_script_error_expected_type_descriptor(
+        &self,
+        value: Option<&NsAppleEventDescriptor>,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptObjectSpecifier.container`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "container", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn container(&self) -> Option<NsScriptObjectSpecifier> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSScriptObjectSpecifier.container`.
+    /// `Foundation.NSScriptCommand.scriptErrorString`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "container",
+            property = "scriptErrorString",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn script_error_string(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSScriptCommand.scriptErrorString`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "scriptErrorString",
             set,
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn set_container(&self, value: Option<&NsScriptObjectSpecifier>) {
+    pub fn set_script_error_string(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSScriptObjectSpecifier.containerIsObjectBeingTested`.
+    /// `Foundation.NSScriptCommand.current()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "containerIsObjectBeingTested",
+            static_method = "current()",
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn container_is_object_being_tested(&self) -> bool {
+    pub fn current(platform: Platform) -> Option<NsScriptCommand> {
+        platform.never()
+    }
+
+    /// `Foundation.NSScriptCommand.appleEvent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "appleEvent", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn apple_event(&self) -> Option<NsAppleEventDescriptor> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSScriptObjectSpecifier.containerIsObjectBeingTested`.
+    /// `Foundation.NSScriptCommand.suspendExecution()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "containerIsObjectBeingTested",
-            set,
+            method = "suspendExecution()",
             available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn set_container_is_object_being_tested(&self, value: bool) {
-        let _ = value;
+    pub fn suspend_execution(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommand.resumeExecution(withResult:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "resumeExecution(withResult:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn resume_execution(&self, result: Option<&NsObject>) {
+        let _ = result;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSScriptCommand.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsScriptCommand {
+        platform.never()
+    }
+
+    /// `Foundation.NSScriptCommand.encode(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(with:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `Foundation.NSScriptCommandDescription`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        class = "Foundation.NSScriptCommandDescription",
+        available = "macOS 15.0, macCatalyst 18.0"
+    )
+)]
+pub struct NsScriptCommandDescription {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsScriptCommandDescription {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsScriptCommandDescription {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSScriptCommandDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsScriptCommandDescription> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsScriptCommandDescription) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

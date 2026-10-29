@@ -3,72 +3,72 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UnitTemperature {
-    /// `Foundation.UnitTemperature.kelvin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kelvin"))]
-    pub fn kelvin(platform: Platform) -> UnitTemperature {
+impl UnitLength {
+    /// `Foundation.UnitLength.astronomicalUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "astronomicalUnits"))]
+    pub fn astronomical_units(platform: Platform) -> UnitLength {
         platform.never()
     }
 
-    /// `Foundation.UnitTemperature.celsius`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "celsius"))]
-    pub fn celsius(platform: Platform) -> UnitTemperature {
+    /// `Foundation.UnitLength.parsecs`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "parsecs"))]
+    pub fn parsecs(platform: Platform) -> UnitLength {
         platform.never()
     }
 
-    /// `Foundation.UnitTemperature.fahrenheit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fahrenheit"))]
-    pub fn fahrenheit(platform: Platform) -> UnitTemperature {
-        platform.never()
-    }
-
-    /// `Foundation.UnitTemperature.init(forLocale:)`.
+    /// `Foundation.UnitLength.init(forLocale:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(forLocale:)"))]
-    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitTemperature {
+    pub fn with_for_locale(platform: Platform, for_locale: &Locale) -> UnitLength {
         let _ = for_locale;
         platform.never()
     }
 
-    /// `Foundation.UnitTemperature.init(symbol:converter:)`.
+    /// `Foundation.UnitLength.init(symbol:converter:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:converter:)"))]
     pub fn with_symbol_converter(
         platform: Platform,
         symbol: &str,
         converter: &UnitConverter,
-    ) -> UnitTemperature {
+    ) -> UnitLength {
         let _ = (symbol, converter);
         platform.never()
     }
 
-    /// `Foundation.UnitTemperature.init(symbol:)`.
+    /// `Foundation.UnitLength.init(symbol:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
-    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitTemperature {
+    pub fn with_symbol(platform: Platform, symbol: &str) -> UnitLength {
         let _ = symbol;
         platform.never()
     }
 
-    /// `Foundation.UnitTemperature.init(coder:)`.
+    /// `Foundation.UnitLength.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitTemperature> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UnitLength> {
         let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.UnitLength.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UnitLength {
         platform.never()
     }
 }
 
-/// `Foundation.UnitVolume`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitVolume"))]
-pub struct UnitVolume {
+/// `Foundation.UnitMass`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UnitMass"))]
+pub struct UnitMass {
     pub(crate) absent: Absent,
 }
 
-impl Clone for UnitVolume {
+impl Clone for UnitMass {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl UnitVolume {
+impl UnitMass {
     /// The value as a `Foundation.Dimension`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_dimension(&self) -> Dimension {
@@ -87,79 +87,79 @@ impl UnitVolume {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.UnitVolume`.
+    /// The value, where `object` is a `Foundation.UnitMass`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UnitVolume> {
+    pub fn downcast(object: &NsObject) -> Option<UnitMass> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UnitVolume) -> bool {
+    pub fn identical(&self, other: &UnitMass) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UnitVolume {
-    /// `Foundation.UnitVolume.megaliters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "megaliters"))]
-    pub fn megaliters(platform: Platform) -> UnitVolume {
+impl UnitMass {
+    /// `Foundation.UnitMass.kilograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kilograms"))]
+    pub fn kilograms(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.kiloliters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kiloliters"))]
-    pub fn kiloliters(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.grams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "grams"))]
+    pub fn grams(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.liters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "liters"))]
-    pub fn liters(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.decigrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decigrams"))]
+    pub fn decigrams(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.deciliters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deciliters"))]
-    pub fn deciliters(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.centigrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centigrams"))]
+    pub fn centigrams(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.centiliters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "centiliters"))]
-    pub fn centiliters(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.milligrams`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "milligrams"))]
+    pub fn milligrams(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.milliliters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "milliliters"))]
-    pub fn milliliters(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.micrograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "micrograms"))]
+    pub fn micrograms(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.cubicKilometers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicKilometers"))]
-    pub fn cubic_kilometers(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.nanograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nanograms"))]
+    pub fn nanograms(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.cubicMeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicMeters"))]
-    pub fn cubic_meters(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.picograms`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picograms"))]
+    pub fn picograms(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.cubicDecimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicDecimeters"))]
-    pub fn cubic_decimeters(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.ounces`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ounces"))]
+    pub fn ounces(platform: Platform) -> UnitMass {
         platform.never()
     }
 
-    /// `Foundation.UnitVolume.cubicCentimeters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cubicCentimeters"))]
-    pub fn cubic_centimeters(platform: Platform) -> UnitVolume {
+    /// `Foundation.UnitMass.pounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pounds"))]
+    pub fn pounds(platform: Platform) -> UnitMass {
         platform.never()
     }
 }

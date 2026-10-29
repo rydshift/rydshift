@@ -4,29 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiCollectionView {
-    /// `UIKit.UICollectionView.dequeueReusableSupplementaryView(ofKind:withReuseIdentifier:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "dequeueReusableSupplementaryView(ofKind:withReuseIdentifier:for:)"
-        )
-    )]
-    pub fn dequeue_reusable_supplementary_view(
-        &self,
-        element_kind: &str,
-        identifier: &str,
-        index_path: &IndexPath,
-    ) -> UiCollectionReusableView {
-        let _ = (element_kind, identifier, index_path);
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.allowsSelection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection"))]
-    pub fn allows_selection(&self) -> bool {
-        match self.absent {}
-    }
-
     /// Sets `UIKit.UICollectionView.allowsSelection`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsSelection", set))]
     pub fn set_allows_selection(&self, value: bool) {
@@ -92,9 +69,7 @@ impl UiCollectionView {
     pub fn reload_data(&self) {
         match self.absent {}
     }
-}
 
-impl UiCollectionView {
     /// `UIKit.UICollectionView.setCollectionViewLayout(_:animated:)`.
     #[cfg_attr(
         rydshift,
@@ -117,7 +92,9 @@ impl UiCollectionView {
     pub fn finish_interactive_transition(&self) {
         match self.absent {}
     }
+}
 
+impl UiCollectionView {
     /// `UIKit.UICollectionView.cancelInteractiveTransition()`.
     #[cfg_attr(
         rydshift,
@@ -191,6 +168,19 @@ impl UiCollectionView {
         supplementary_view: &UiCollectionReusableView,
     ) -> Option<IndexPath> {
         let _ = supplementary_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.cellForItem(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellForItem(at:)"))]
+    pub fn cell_for_item(&self, index_path: &IndexPath) -> Option<UiCollectionViewCell> {
+        let _ = index_path;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.visibleCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleCells"))]
+    pub fn visible_cells(&self) -> Vec<UiCollectionViewCell> {
         match self.absent {}
     }
 }

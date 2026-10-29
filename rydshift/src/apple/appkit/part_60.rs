@@ -3,6 +3,39 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl NsApplicationPrintReply {
+    /// `AppKit.NSApplication.PrintReply.printingCancelled`.
+    pub const PRINTING_CANCELLED: NsApplicationPrintReply = NsApplicationPrintReply(0);
+
+    /// `AppKit.NSApplication.PrintReply.printingSuccess`.
+    pub const PRINTING_SUCCESS: NsApplicationPrintReply = NsApplicationPrintReply(1);
+
+    /// `AppKit.NSApplication.PrintReply.printingReplyLater`.
+    pub const PRINTING_REPLY_LATER: NsApplicationPrintReply = NsApplicationPrintReply(2);
+
+    /// `AppKit.NSApplication.PrintReply.printingFailure`.
+    pub const PRINTING_FAILURE: NsApplicationPrintReply = NsApplicationPrintReply(3);
+}
+
+/// `AppKit.NSApplication.RemoteNotificationType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSApplication.RemoteNotificationType", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsApplicationRemoteNotificationType(pub usize);
+
+impl std::ops::BitOr for NsApplicationRemoteNotificationType {
+    type Output = NsApplicationRemoteNotificationType;
+
+    fn bitor(
+        self,
+        other: NsApplicationRemoteNotificationType,
+    ) -> NsApplicationRemoteNotificationType {
+        NsApplicationRemoteNotificationType(self.0 | other.0)
+    }
+}
+
 impl NsApplicationRemoteNotificationType {
     /// `AppKit.NSApplication.RemoteNotificationType.badge`.
     pub const BADGE: NsApplicationRemoteNotificationType = NsApplicationRemoteNotificationType(1);
@@ -116,86 +149,6 @@ impl NsArrayController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
     pub fn identical(&self, other: &NsArrayController) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsArrayController {
-    /// `AppKit.NSArrayController.rearrangeObjects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rearrangeObjects()"))]
-    pub fn rearrange_objects(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.automaticallyRearrangesObjects`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyRearrangesObjects")
-    )]
-    pub fn automatically_rearranges_objects(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.automaticallyRearrangesObjects`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyRearrangesObjects", set)
-    )]
-    pub fn set_automatically_rearranges_objects(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.automaticRearrangementKeyPaths`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticRearrangementKeyPaths")
-    )]
-    pub fn automatic_rearrangement_key_paths(&self) -> Option<Vec<String>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.didChangeArrangementCriteria()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "didChangeArrangementCriteria()")
-    )]
-    pub fn did_change_arrangement_criteria(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors"))]
-    pub fn sort_descriptors(&self) -> Vec<NsSortDescriptor> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.sortDescriptors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortDescriptors", set))]
-    pub fn set_sort_descriptors(&self, value: &[&NsSortDescriptor]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.filterPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate"))]
-    pub fn filter_predicate(&self) -> Option<NsPredicate> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSArrayController.filterPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filterPredicate", set))]
-    pub fn set_filter_predicate(&self, value: Option<&NsPredicate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSArrayController.clearsFilterPredicateOnInsertion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "clearsFilterPredicateOnInsertion")
-    )]
-    pub fn clears_filter_predicate_on_insertion(&self) -> bool {
         match self.absent {}
     }
 }

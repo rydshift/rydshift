@@ -139,24 +139,6 @@ impl UiCollectionView {
 }
 
 impl UiCollectionView {
-    /// `UIKit.UICollectionView.elementKindSectionHeader`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "elementKindSectionHeader")
-    )]
-    pub fn element_kind_section_header(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `UIKit.UICollectionView.elementKindSectionFooter`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "elementKindSectionFooter")
-    )]
-    pub fn element_kind_section_footer(main: MainThread) -> String {
-        main.never()
-    }
-
     /// `UIKit.UICollectionView.init(frame:collectionViewLayout:)`.
     #[cfg_attr(
         rydshift,
@@ -213,6 +195,22 @@ impl UiCollectionView {
     /// Sets `UIKit.UICollectionView.dataSource`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataSource", set))]
     pub fn set_data_source(&self, value: Option<&AnyUiCollectionViewDataSource>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.prefetchDataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource"))]
+    pub fn prefetch_data_source(&self) -> Option<AnyUiCollectionViewDataSourcePrefetching> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionView.prefetchDataSource`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prefetchDataSource", set))]
+    pub fn set_prefetch_data_source(
+        &self,
+        value: Option<&AnyUiCollectionViewDataSourcePrefetching>,
+    ) {
         let _ = value;
         match self.absent {}
     }

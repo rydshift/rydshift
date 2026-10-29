@@ -75,6 +75,12 @@ impl NsTextAttachmentViewProvider {
         let _ = value;
         match self.absent {}
     }
+
+    /// `UIKit.NSTextAttachmentViewProvider.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextAttachmentViewProvider {
+        platform.never()
+    }
 }
 
 /// `UIKit.NSTextContainer`.

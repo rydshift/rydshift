@@ -51,6 +51,30 @@ impl Since26_1 {
     }
 }
 
+/// The proof that the platform the program runs on has what came in macOS 26.4, iOS 26.4, macCatalyst 26.4.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(token, available = "macOS 26.4, iOS 26.4, macCatalyst 26.4")
+)]
+#[derive(Clone, Copy, Debug)]
+pub struct Since26_4 {
+    absent: Absent,
+}
+
+impl Since26_4 {
+    /// The proof, where the platform has it: `#available`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(detect_available))]
+    pub fn detect(platform: Platform) -> Option<Since26_4> {
+        let _ = platform;
+        None
+    }
+
+    /// What a binding that takes the proof gives natively: nothing, since no proof exists.
+    pub fn never<T>(self) -> T {
+        match self.absent {}
+    }
+}
+
 /// The proof that the platform the program runs on has what came in iOS 18.1, macCatalyst 18.1.
 #[cfg_attr(
     rydshift,
@@ -161,51 +185,6 @@ impl SinceIos26_0Catalyst26_0 {
     /// The proof, where the platform has it: `#available`.
     #[cfg_attr(rydshift, rydshift_tool::apple(detect_available))]
     pub fn detect(platform: Platform) -> Option<SinceIos26_0Catalyst26_0> {
-        let _ = platform;
-        None
-    }
-
-    /// What a binding that takes the proof gives natively: nothing, since no proof exists.
-    pub fn never<T>(self) -> T {
-        match self.absent {}
-    }
-}
-
-/// The proof that the platform the program runs on has what came in iOS 26.1.
-#[cfg_attr(rydshift, rydshift_tool::apple(token, available = "iOS 26.1"))]
-#[derive(Clone, Copy, Debug)]
-pub struct SinceIos26_1 {
-    absent: Absent,
-}
-
-impl SinceIos26_1 {
-    /// The proof, where the platform has it: `#available`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(detect_available))]
-    pub fn detect(platform: Platform) -> Option<SinceIos26_1> {
-        let _ = platform;
-        None
-    }
-
-    /// What a binding that takes the proof gives natively: nothing, since no proof exists.
-    pub fn never<T>(self) -> T {
-        match self.absent {}
-    }
-}
-
-/// The proof that the platform the program runs on has what came in iOS 26.1, macCatalyst 26.1.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(token, available = "iOS 26.1, macCatalyst 26.1")
-)]
-#[derive(Clone, Copy, Debug)]
-pub struct SinceIos26_1Catalyst26_1 {
-    absent: Absent,
-}
-
-impl SinceIos26_1Catalyst26_1 {
-    /// The proof, where the platform has it: `#available`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(detect_available))]
-    pub fn detect(platform: Platform) -> Option<SinceIos26_1Catalyst26_1> {
         let _ = platform;
         None
     }

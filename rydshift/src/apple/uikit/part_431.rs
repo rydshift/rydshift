@@ -4,235 +4,175 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextView {
-    /// `UIKit.UITextView.insert(_:replacementRange:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
-    pub fn insert(
-        &self,
-        adaptive_image_glyph: &NsAdaptiveImageGlyph,
-        replacement_range: &UiTextRange,
-    ) {
-        let _ = (adaptive_image_glyph, replacement_range);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.insertAttributedText(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
-    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.attributedText(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
-    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.replace(_:withAttributedText:)`.
+    /// Sets `UIKit.UITextView.usesStandardTextScaling`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
+        rydshift_tool::apple(property = "usesStandardTextScaling", set)
     )]
-    pub fn replace_with_attributed_text(
+    pub fn set_uses_standard_text_scaling(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.findInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "findInteraction"))]
+    pub fn find_interaction(&self) -> Option<UiFindInteraction> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.isFindInteractionEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFindInteractionEnabled"))]
+    pub fn is_find_interaction_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.isFindInteractionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isFindInteractionEnabled", set)
+    )]
+    pub fn set_is_find_interaction_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.borderStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle"))]
+    pub fn border_style(&self) -> UiTextViewBorderStyle {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.borderStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "borderStyle", set))]
+    pub fn set_border_style(&self, value: UiTextViewBorderStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.drawTextHighlightBackground(for:origin:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawTextHighlightBackground(for:origin:)")
+    )]
+    pub fn draw_text_highlight_background(&self, text_range: &NsTextRange, origin: CgPoint) {
+        let _ = (text_range, origin);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.isWritingToolsActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWritingToolsActive"))]
+    pub fn is_writing_tools_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
+    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
+    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTextView {
+    /// `UIKit.UITextView.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
+    )]
+    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
+    )]
+    pub fn set_allowed_writing_tools_result_options(&self, value: UiWritingToolsResultOptions) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textFormattingConfiguration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "textFormattingConfiguration", available = "iOS 18.0")
+    )]
+    pub fn text_formatting_configuration(
         &self,
-        range: &UiTextRange,
-        attributed_text: &NsAttributedString,
-    ) {
-        let _ = (range, attributed_text);
+    ) -> Option<UiTextFormattingViewControllerConfiguration> {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.willPresentWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
-    pub fn will_present_writing_tools(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.didDismissWritingTools()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
-    pub fn did_dismiss_writing_tools(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.unobscuredContentRect`.
+    /// Sets `UIKit.UITextView.textFormattingConfiguration`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "unobscuredContentRect",
-            available = "iOS 26.4, macCatalyst 26.4"
+            property = "textFormattingConfiguration",
+            set,
+            available = "iOS 18.0"
         )
     )]
-    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
-        let _ = since;
+    pub fn set_text_formatting_configuration(
+        &self,
+        value: Option<&UiTextFormattingViewControllerConfiguration>,
+    ) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.autocapitalizationType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
-    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.autocapitalizationType`.
+    /// `UIKit.UITextView.textDidBeginEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "autocapitalizationType", set)
+        rydshift_tool::apple(static_property = "textDidBeginEditingNotification")
     )]
-    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
-        let _ = value;
-        match self.absent {}
+    pub fn text_did_begin_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UITextView.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
-    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
-        match self.absent {}
-    }
-}
-
-impl UiTextView {
-    /// Sets `UIKit.UITextView.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
-    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType"))]
-    pub fn spell_checking_type(&self) -> UiTextSpellCheckingType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType", set))]
-    pub fn set_spell_checking_type(&self, value: UiTextSpellCheckingType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType"))]
-    pub fn smart_quotes_type(&self) -> UiTextSmartQuotesType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType", set))]
-    pub fn set_smart_quotes_type(&self, value: UiTextSmartQuotesType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType"))]
-    pub fn smart_dashes_type(&self) -> UiTextSmartDashesType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType", set))]
-    pub fn set_smart_dashes_type(&self, value: UiTextSmartDashesType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.smartInsertDeleteType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteType"))]
-    pub fn smart_insert_delete_type(&self) -> UiTextSmartInsertDeleteType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.smartInsertDeleteType`.
+    /// `UIKit.UITextView.textDidChangeNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteType", set)
+        rydshift_tool::apple(static_property = "textDidChangeNotification")
     )]
-    pub fn set_smart_insert_delete_type(&self, value: UiTextSmartInsertDeleteType) {
-        let _ = value;
-        match self.absent {}
+    pub fn text_did_change_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// `UIKit.UITextView.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
-    pub fn inline_prediction_type(&self) -> UiTextInlinePredictionType {
-        match self.absent {}
-    }
-}
-
-impl UiTextView {
-    /// Sets `UIKit.UITextView.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
-    pub fn set_inline_prediction_type(&self, value: UiTextInlinePredictionType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.mathExpressionCompletionType`.
+    /// `UIKit.UITextView.textDidEndEditingNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType")
+        rydshift_tool::apple(static_property = "textDidEndEditingNotification")
     )]
-    pub fn math_expression_completion_type(&self) -> UiTextMathExpressionCompletionType {
-        match self.absent {}
+    pub fn text_did_end_editing_notification(main: MainThread) -> NsNotificationName {
+        main.never()
     }
 
-    /// Sets `UIKit.UITextView.mathExpressionCompletionType`.
+    /// `UIKit.UITextView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiTextView {
+        let _ = frame;
+        main.never()
+    }
+
+    /// `UIKit.UITextView.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextView {
+        main.never()
+    }
+
+    /// `UIKit.UITextView.adjustsFontForContentSizeCategory`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory")
     )]
-    pub fn set_math_expression_completion_type(&self, value: UiTextMathExpressionCompletionType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType"))]
-    pub fn keyboard_type(&self) -> UiKeyboardType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType", set))]
-    pub fn set_keyboard_type(&self, value: UiKeyboardType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance"))]
-    pub fn keyboard_appearance(&self) -> UiKeyboardAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance", set))]
-    pub fn set_keyboard_appearance(&self, value: UiKeyboardAppearance) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType"))]
-    pub fn return_key_type(&self) -> UiReturnKeyType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
-    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.enablesReturnKeyAutomatically`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
-    )]
-    pub fn enables_return_key_automatically(&self) -> bool {
+    pub fn adjusts_font_for_content_size_category(&self) -> bool {
         match self.absent {}
     }
 }

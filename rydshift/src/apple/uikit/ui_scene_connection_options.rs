@@ -62,6 +62,12 @@ impl UiSceneConnectionOptions {
     pub fn shortcut_item(&self) -> Option<UiApplicationShortcutItem> {
         match self.absent {}
     }
+
+    /// `UIKit.UIScene.ConnectionOptions.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSceneConnectionOptions {
+        main.never()
+    }
 }
 
 /// `any UIKit.UISceneDelegate`.

@@ -106,6 +106,12 @@ impl NsCollectionLayoutItem {
     pub fn supplementary_items(&self) -> Vec<NsCollectionLayoutSupplementaryItem> {
         match self.absent {}
     }
+
+    /// `UIKit.NSCollectionLayoutItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsCollectionLayoutItem {
+        main.never()
+    }
 }
 
 /// `UIKit.NSCollectionLayoutSection`.

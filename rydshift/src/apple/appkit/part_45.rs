@@ -4,33 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsApplication {
-    /// `AppKit.NSApplication.reply(toApplicationShouldTerminate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reply(toApplicationShouldTerminate:)")
-    )]
-    pub fn reply_to_application_should_terminate(&self, should_terminate: bool) {
-        let _ = should_terminate;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.reply(toOpenOrPrint:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reply(toOpenOrPrint:)"))]
-    pub fn reply_to_open_or_print(&self, reply: NsApplicationDelegateReply) {
-        let _ = reply;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSApplication.orderFrontCharacterPalette(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "orderFrontCharacterPalette(_:)")
-    )]
-    pub fn order_front_character_palette(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
     /// `AppKit.NSApplication.presentationOptions`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentationOptions"))]
     pub fn presentation_options(&self) -> NsApplicationPresentationOptions {
@@ -77,9 +50,7 @@ impl NsApplication {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl NsApplication {
     /// `AppKit.NSApplication.effectiveAppearance`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "effectiveAppearance"))]
     pub fn effective_appearance(&self) -> NsAppearance {
@@ -99,7 +70,9 @@ impl NsApplication {
         let _ = (event, at_start);
         match self.absent {}
     }
+}
 
+impl NsApplication {
     /// `AppKit.NSApplication.currentEvent`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentEvent"))]
     pub fn current_event(&self) -> Option<NsEvent> {
@@ -158,9 +131,7 @@ impl NsApplication {
         let _ = win;
         match self.absent {}
     }
-}
 
-impl NsApplication {
     /// `AppKit.NSApplication.addWindowsItem(_:title:filename:)`.
     #[cfg_attr(
         rydshift,
@@ -187,7 +158,9 @@ impl NsApplication {
         let _ = win;
         match self.absent {}
     }
+}
 
+impl NsApplication {
     /// `AppKit.NSApplication.miniaturizeAll(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "miniaturizeAll(_:)"))]
     pub fn miniaturize_all(&self, sender: Option<&NsObject>) {
@@ -247,6 +220,27 @@ impl NsApplication {
         rydshift_tool::apple(property = "userInterfaceLayoutDirection")
     )]
     pub fn user_interface_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.disableRelaunchOnLogin()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableRelaunchOnLogin()"))]
+    pub fn disable_relaunch_on_login(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.enableRelaunchOnLogin()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableRelaunchOnLogin()"))]
+    pub fn enable_relaunch_on_login(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSApplication.registerForRemoteNotifications()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "registerForRemoteNotifications()")
+    )]
+    pub fn register_for_remote_notifications(&self) {
         match self.absent {}
     }
 }

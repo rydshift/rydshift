@@ -3,228 +3,238 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlProtocol {
-    /// `Foundation.URLProtocol.init(request:cachedResponse:client:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(request:cachedResponse:client:)")
-    )]
-    pub fn with_request_cached_response_client(
-        platform: Platform,
-        request: &UrlRequest,
-        cached_response: Option<&CachedUrlResponse>,
-        client: Option<&AnyUrlProtocolClient>,
-    ) -> UrlProtocol {
-        let _ = (request, cached_response, client);
+impl UrlErrorCode {
+    /// `Foundation.URLError.Code.cannotMoveFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cannotMoveFile"))]
+    pub fn cannot_move_file(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.client`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "client"))]
-    pub fn client(&self) -> Option<AnyUrlProtocolClient> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtocol.request`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "request"))]
-    pub fn request(&self) -> UrlRequest {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtocol.cachedResponse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cachedResponse"))]
-    pub fn cached_response(&self) -> Option<CachedUrlResponse> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtocol.canInit(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
-    pub fn can_init_with_url_request(platform: Platform, request: &UrlRequest) -> bool {
-        let _ = request;
+    /// `Foundation.URLError.Code.downloadDecodingFailedMidStream`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "downloadDecodingFailedMidStream")
+    )]
+    pub fn download_decoding_failed_mid_stream(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.canonicalRequest(for:)`.
+    /// `Foundation.URLError.Code.downloadDecodingFailedToComplete`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "canonicalRequest(for:)")
+        rydshift_tool::apple(static_property = "downloadDecodingFailedToComplete")
     )]
-    pub fn canonical_request(platform: Platform, request: &UrlRequest) -> UrlRequest {
-        let _ = request;
+    pub fn download_decoding_failed_to_complete(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.requestIsCacheEquivalent(_:to:)`.
+    /// `Foundation.URLError.Code.internationalRoamingOff`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "requestIsCacheEquivalent(_:to:)")
+        rydshift_tool::apple(static_property = "internationalRoamingOff")
     )]
-    pub fn request_is_cache_equivalent(platform: Platform, a: &UrlRequest, b: &UrlRequest) -> bool {
-        let _ = (a, b);
+    pub fn international_roaming_off(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 
-    /// `Foundation.URLProtocol.startLoading()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startLoading()"))]
-    pub fn start_loading(&self) {
-        match self.absent {}
+    /// `Foundation.URLError.Code.callIsActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callIsActive"))]
+    pub fn call_is_active(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.URLProtocol.stopLoading()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stopLoading()"))]
-    pub fn stop_loading(&self) {
-        match self.absent {}
+    /// `Foundation.URLError.Code.dataNotAllowed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dataNotAllowed"))]
+    pub fn data_not_allowed(platform: Platform) -> UrlErrorCode {
+        platform.never()
     }
 
-    /// `Foundation.URLProtocol.setProperty(_:forKey:in:)`.
+    /// `Foundation.URLError.Code.requestBodyStreamExhausted`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "setProperty(_:forKey:in:)")
+        rydshift_tool::apple(static_property = "requestBodyStreamExhausted")
     )]
-    pub fn set_property(
-        platform: Platform,
-        value: &NsObject,
-        key: &str,
-        request: &NsMutableUrlRequest,
-    ) {
-        let _ = (value, key, request);
+    pub fn request_body_stream_exhausted(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.backgroundSessionRequiresSharedContainer`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundSessionRequiresSharedContainer")
+    )]
+    pub fn background_session_requires_shared_container(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.backgroundSessionInUseByAnotherProcess`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundSessionInUseByAnotherProcess")
+    )]
+    pub fn background_session_in_use_by_another_process(platform: Platform) -> UrlErrorCode {
+        platform.never()
+    }
+
+    /// `Foundation.URLError.Code.backgroundSessionWasDisconnected`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "backgroundSessionWasDisconnected")
+    )]
+    pub fn background_session_was_disconnected(platform: Platform) -> UrlErrorCode {
         platform.never()
     }
 }
 
-impl UrlProtocol {
-    /// `Foundation.URLProtocol.removeProperty(forKey:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "removeProperty(forKey:in:)")
-    )]
-    pub fn remove_property(platform: Platform, key: &str, request: &NsMutableUrlRequest) {
-        let _ = (key, request);
-        platform.never()
-    }
-
-    /// `Foundation.URLProtocol.canInit(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "canInit(with:)"))]
-    pub fn can_init_with_url_session_task(platform: Platform, task: &UrlSessionTask) -> bool {
-        let _ = task;
-        platform.never()
-    }
-
-    /// `Foundation.URLProtocol.init(task:cachedResponse:client:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(task:cachedResponse:client:)")
-    )]
-    pub fn with_task_cached_response_client(
-        platform: Platform,
-        task: &UrlSessionTask,
-        cached_response: Option<&CachedUrlResponse>,
-        client: Option<&AnyUrlProtocolClient>,
-    ) -> UrlProtocol {
-        let _ = (task, cached_response, client);
-        platform.never()
-    }
-
-    /// `Foundation.URLProtocol.task`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "task"))]
-    pub fn task(&self) -> Option<UrlSessionTask> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLProtocol.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UrlProtocol {
-        platform.never()
-    }
-}
-
-/// `any Foundation.URLProtocolClient`.
+/// `Foundation.URLFileProtection`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "Foundation.URLProtocolClient")
+    rydshift_tool::apple(structure = "Foundation.URLFileProtection")
 )]
-pub struct AnyUrlProtocolClient {
+pub struct UrlFileProtection {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AnyUrlProtocolClient {
+impl Clone for UrlFileProtection {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl AnyUrlProtocolClient {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUrlProtocolClient) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `Foundation.URLQueryItem`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URLQueryItem"))]
-pub struct UrlQueryItem {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UrlQueryItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl UrlQueryItem {
-    /// `Foundation.URLQueryItem.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLQueryItem.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&mut self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLQueryItem.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value"))]
-    pub fn value(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLQueryItem.value`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "value", set))]
-    pub fn set_value(&mut self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.URLQueryItem.init(name:value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:value:)"))]
-    pub fn with_name_value(platform: Platform, name: &str, value: Option<&str>) -> UrlQueryItem {
-        let _ = (name, value);
+impl UrlFileProtection {
+    /// `Foundation.URLFileProtection.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UrlFileProtection {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.URLQueryItem.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.URLFileProtection.none`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "none"))]
+    pub fn none(platform: Platform) -> UrlFileProtection {
+        platform.never()
     }
 
-    /// `Foundation.URLQueryItem.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
+    /// `Foundation.URLFileProtection.complete`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "complete"))]
+    pub fn complete(platform: Platform) -> UrlFileProtection {
+        platform.never()
     }
 
-    /// `Foundation.URLQueryItem.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.URLFileProtection.completeUnlessOpen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "completeUnlessOpen"))]
+    pub fn complete_unless_open(platform: Platform) -> UrlFileProtection {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileProtection.completeUntilFirstUserAuthentication`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "completeUntilFirstUserAuthentication")
+    )]
+    pub fn complete_until_first_user_authentication(platform: Platform) -> UrlFileProtection {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileProtection.completeWhenUserInactive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "completeWhenUserInactive",
+            available = "iOS 18.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn complete_when_user_inactive(platform: Platform) -> UrlFileProtection {
+        platform.never()
+    }
+}
+
+/// `Foundation.URLFileResourceType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLFileResourceType")
+)]
+pub struct UrlFileResourceType {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlFileResourceType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlFileResourceType {
+    /// `Foundation.URLFileResourceType.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UrlFileResourceType {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.namedPipe`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "namedPipe"))]
+    pub fn named_pipe(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.characterSpecial`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "characterSpecial"))]
+    pub fn character_special(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.directory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "directory"))]
+    pub fn directory(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.blockSpecial`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "blockSpecial"))]
+    pub fn block_special(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.regular`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "regular"))]
+    pub fn regular(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.symbolicLink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbolicLink"))]
+    pub fn symbolic_link(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.socket`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "socket"))]
+    pub fn socket(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+
+    /// `Foundation.URLFileResourceType.unknown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
+    pub fn unknown(platform: Platform) -> UrlFileResourceType {
+        platform.never()
+    }
+}
+
+/// `Foundation.URL.FormatStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URL.FormatStyle")
+)]
+pub struct UrlFormatStyle {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlFormatStyle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

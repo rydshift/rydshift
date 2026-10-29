@@ -4,90 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.nextEvent(matching:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "nextEvent(matching:)"))]
-    pub fn next_event_matching(&self, mask: NsEventEventTypeMask) -> Option<NsEvent> {
-        let _ = mask;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.nextEvent(matching:until:inMode:dequeue:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "nextEvent(matching:until:inMode:dequeue:)")
-    )]
-    pub fn next_event_matching_until_in_mode_dequeue(
-        &self,
-        mask: NsEventEventTypeMask,
-        expiration: Option<&Date>,
-        mode: &RunLoopMode,
-        deq_flag: bool,
-    ) -> Option<NsEvent> {
-        let _ = (mask, expiration, mode, deq_flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.discardEvents(matching:before:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "discardEvents(matching:before:)")
-    )]
-    pub fn discard_events(&self, mask: NsEventEventTypeMask, last_event: Option<&NsEvent>) {
-        let _ = (mask, last_event);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.postEvent(_:atStart:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "postEvent(_:atStart:)"))]
-    pub fn post_event(&self, event: &NsEvent, flag: bool) {
-        let _ = (event, flag);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.sendEvent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
-    pub fn send_event(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.currentEvent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentEvent"))]
-    pub fn current_event(&self) -> Option<NsEvent> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.acceptsMouseMovedEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsMouseMovedEvents"))]
-    pub fn accepts_mouse_moved_events(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.acceptsMouseMovedEvents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "acceptsMouseMovedEvents", set)
-    )]
-    pub fn set_accepts_mouse_moved_events(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.ignoresMouseEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoresMouseEvents"))]
-    pub fn ignores_mouse_events(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.ignoresMouseEvents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoresMouseEvents", set))]
-    pub fn set_ignores_mouse_events(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.mouseLocationOutsideOfEventStream`.
     #[cfg_attr(
         rydshift,
@@ -251,6 +167,98 @@ impl NsWindow {
         rydshift_tool::apple(static_property = "didResizeNotification")
     )]
     pub fn did_resize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.didUpdateNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didUpdateNotification")
+    )]
+    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.willCloseNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willCloseNotification")
+    )]
+    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.willMiniaturizeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willMiniaturizeNotification")
+    )]
+    pub fn will_miniaturize_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.willMoveNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willMoveNotification")
+    )]
+    pub fn will_move_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.willBeginSheetNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "willBeginSheetNotification")
+    )]
+    pub fn will_begin_sheet_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didEndSheetNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didEndSheetNotification")
+    )]
+    pub fn did_end_sheet_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didChangeBackingPropertiesNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeBackingPropertiesNotification")
+    )]
+    pub fn did_change_backing_properties_notification(main: MainThread) -> NsNotificationName {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.oldScaleFactorUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "oldScaleFactorUserInfoKey")
+    )]
+    pub fn old_scale_factor_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.oldColorSpaceUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "oldColorSpaceUserInfoKey")
+    )]
+    pub fn old_color_space_user_info_key(main: MainThread) -> String {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.didChangeScreenProfileNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeScreenProfileNotification")
+    )]
+    pub fn did_change_screen_profile_notification(main: MainThread) -> NsNotificationName {
         main.never()
     }
 }

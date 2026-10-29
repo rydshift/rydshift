@@ -3,201 +3,172 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UndoManager {
-    /// `Foundation.UndoManager.setActionName(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
-    pub fn set_action_name_option_localized_string_resource(
-        &self,
-        action_name_resource: Option<&LocalizedStringResource>,
-    ) {
-        let _ = action_name_resource;
-        match self.absent {}
+impl Thread {
+    /// `Foundation.Thread.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> Thread {
+        platform.never()
     }
 
-    /// `Foundation.UndoManager.beginUndoGrouping()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUndoGrouping()"))]
-    pub fn begin_undo_grouping(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.endUndoGrouping()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUndoGrouping()"))]
-    pub fn end_undo_grouping(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.groupingLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingLevel"))]
-    pub fn grouping_level(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.disableUndoRegistration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableUndoRegistration()"))]
-    pub fn disable_undo_registration(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.enableUndoRegistration()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableUndoRegistration()"))]
-    pub fn enable_undo_registration(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.isUndoRegistrationEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoRegistrationEnabled"))]
-    pub fn is_undo_registration_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.groupsByEvent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent"))]
-    pub fn groups_by_event(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.UndoManager.groupsByEvent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent", set))]
-    pub fn set_groups_by_event(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.levelsOfUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo"))]
-    pub fn levels_of_undo(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-impl UndoManager {
-    /// Sets `Foundation.UndoManager.levelsOfUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo", set))]
-    pub fn set_levels_of_undo(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.runLoopModes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModes"))]
-    pub fn run_loop_modes(&self) -> Vec<RunLoopMode> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.UndoManager.runLoopModes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModes", set))]
-    pub fn set_run_loop_modes(&self, value: &[&RunLoopMode]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.undo()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undo()"))]
-    pub fn undo(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.redo()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "redo()"))]
-    pub fn redo(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.undoNestedGroup()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undoNestedGroup()"))]
-    pub fn undo_nested_group(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.canUndo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canUndo"))]
-    pub fn can_undo(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.canRedo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRedo"))]
-    pub fn can_redo(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.undoCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoCount"))]
-    pub fn undo_count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.redoCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoCount"))]
-    pub fn redo_count(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-impl UndoManager {
-    /// `Foundation.UndoManager.isUndoing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoing"))]
-    pub fn is_undoing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.isRedoing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRedoing"))]
-    pub fn is_redoing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.removeAllActions()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllActions()"))]
-    pub fn remove_all_actions(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.UndoManager.removeAllActions(withTarget:)`.
+    /// `Foundation.Thread.detachNewThread(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "removeAllActions(withTarget:)")
+        rydshift_tool::apple(static_method = "detachNewThread(_:)", callback = "hopped")
     )]
-    pub fn remove_all_actions_with_target(&self, target: &NsObject) {
-        let _ = target;
+    pub fn detach_new_thread(platform: Platform, block: Box<dyn FnMut()>) {
+        let _ = block;
+        platform.never()
+    }
+
+    /// `Foundation.Thread.isMultiThreaded()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isMultiThreaded()"))]
+    pub fn is_multi_threaded(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `Foundation.Thread.threadDictionary`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "threadDictionary"))]
+    pub fn thread_dictionary(&self) -> NsMutableDictionary {
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.setActionIsDiscardable(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionIsDiscardable(_:)"))]
-    pub fn set_action_is_discardable(&self, discardable: bool) {
-        let _ = discardable;
+    /// `Foundation.Thread.sleep(until:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "sleep(until:)"))]
+    pub fn sleep_until(platform: Platform, date: &Date) {
+        let _ = date;
+        platform.never()
+    }
+
+    /// `Foundation.Thread.sleep(forTimeInterval:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "sleep(forTimeInterval:)")
+    )]
+    pub fn sleep_for_time_interval(platform: Platform, ti: f64) {
+        let _ = ti;
+        platform.never()
+    }
+
+    /// `Foundation.Thread.exit()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "exit()"))]
+    pub fn exit(platform: Platform) {
+        platform.never()
+    }
+
+    /// `Foundation.Thread.qualityOfService`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService"))]
+    pub fn quality_of_service(&self) -> QualityOfService {
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.undoActionIsDiscardable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoActionIsDiscardable"))]
-    pub fn undo_action_is_discardable(&self) -> bool {
+    /// Sets `Foundation.Thread.qualityOfService`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService", set))]
+    pub fn set_quality_of_service(&self, value: QualityOfService) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.redoActionIsDiscardable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoActionIsDiscardable"))]
-    pub fn redo_action_is_discardable(&self) -> bool {
+    /// `Foundation.Thread.callStackReturnAddresses`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "callStackReturnAddresses")
+    )]
+    pub fn call_stack_return_addresses(platform: Platform) -> Vec<NsNumber> {
+        platform.never()
+    }
+}
+
+impl Thread {
+    /// `Foundation.Thread.callStackSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callStackSymbols"))]
+    pub fn call_stack_symbols(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `Foundation.Thread.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.undoActionName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoActionName"))]
-    pub fn undo_action_name(&self) -> String {
+    /// Sets `Foundation.Thread.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.redoActionName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoActionName"))]
-    pub fn redo_action_name(&self) -> String {
+    /// `Foundation.Thread.stackSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackSize"))]
+    pub fn stack_size(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.UndoManager.setActionName(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
-    pub fn set_action_name_str(&self, action_name: &str) {
-        let _ = action_name;
+    /// Sets `Foundation.Thread.stackSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackSize", set))]
+    pub fn set_stack_size(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Thread {
+        platform.never()
+    }
+
+    /// `Foundation.Thread.init(block:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(block:)", callback = "hopped")
+    )]
+    pub fn with_block(platform: Platform, block: Box<dyn FnMut()>) -> Thread {
+        let _ = block;
+        platform.never()
+    }
+
+    /// `Foundation.Thread.isExecuting`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExecuting"))]
+    pub fn is_executing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.isFinished`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinished"))]
+    pub fn is_finished(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.isCancelled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCancelled"))]
+    pub fn is_cancelled(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl Thread {
+    /// `Foundation.Thread.cancel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
+    pub fn cancel(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.Thread.start()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "start()"))]
+    pub fn start(&self) {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.TimeZone`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TimeZone"))]
+pub struct TimeZone {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for TimeZone {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

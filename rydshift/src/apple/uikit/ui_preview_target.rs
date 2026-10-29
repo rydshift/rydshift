@@ -88,6 +88,12 @@ impl UiPreviewTarget {
     pub fn transform(&self) -> CgAffineTransform {
         match self.absent {}
     }
+
+    /// `UIKit.UIPreviewTarget.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiPreviewTarget {
+        main.never()
+    }
 }
 
 /// `UIKit.UIPrintError`.

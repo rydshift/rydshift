@@ -4,19 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgContext {
-    /// `CoreGraphics.CGContext.strokeEllipse(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "strokeEllipse(in:)"))]
-    pub fn stroke_ellipse(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `CoreGraphics.CGContext.resetClip()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetClip()"))]
-    pub fn reset_clip(&self) {
-        match self.absent {}
-    }
-
     /// `CoreGraphics.CGContext.clip(to:mask:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "clip(to:mask:)"))]
     pub fn clip_to_mask(&self, rect: CgRect, mask: &CgImage) {
@@ -71,9 +58,7 @@ impl CgContext {
         let _ = (gray, alpha);
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.setStrokeColor(gray:alpha:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "setStrokeColor(gray:alpha:)"))]
     pub fn set_stroke_color_gray_alpha(&self, gray: f64, alpha: f64) {
@@ -90,7 +75,9 @@ impl CgContext {
         let _ = (red, green, blue, alpha);
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.setStrokeColor(red:green:blue:alpha:)`.
     #[cfg_attr(
         rydshift,
@@ -175,6 +162,29 @@ impl CgContext {
     )]
     pub fn set_shadow_offset_blur_color(&self, offset: CgSize, blur: f64, color: Option<&CgColor>) {
         let _ = (offset, blur, color);
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.setShadow(offset:blur:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setShadow(offset:blur:)"))]
+    pub fn set_shadow_offset_blur(&self, offset: CgSize, blur: f64) {
+        let _ = (offset, blur);
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.drawLinearGradient(_:start:end:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "drawLinearGradient(_:start:end:options:)")
+    )]
+    pub fn draw_linear_gradient(
+        &self,
+        gradient: &CgGradient,
+        start_point: CgPoint,
+        end_point: CgPoint,
+        options: CgGradientDrawingOptions,
+    ) {
+        let _ = (gradient, start_point, end_point, options);
         match self.absent {}
     }
 }

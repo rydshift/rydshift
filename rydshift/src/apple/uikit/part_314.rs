@@ -3,86 +3,62 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiScreen {
-    /// `UIKit.UIScreen.potentialEDRHeadroom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "potentialEDRHeadroom"))]
-    pub fn potential_edr_headroom(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.snapshotView(afterScreenUpdates:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "snapshotView(afterScreenUpdates:)")
-    )]
-    pub fn snapshot_view(&self, after_updates: bool) -> UiView {
-        let _ = after_updates;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreen.modeDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "modeDidChangeNotification")
-    )]
-    pub fn mode_did_change_notification(main: MainThread) -> NsNotificationName {
+impl UiSceneSessionRole {
+    /// `UIKit.UISceneSession.Role.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiSceneSessionRole {
+        let _ = raw_value;
         main.never()
     }
 
-    /// `UIKit.UIScreen.brightnessDidChangeNotification`.
+    /// `UIKit.UISceneSession.Role.windowApplication`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "brightnessDidChangeNotification")
+        rydshift_tool::apple(static_property = "windowApplication", main_actor)
     )]
-    pub fn brightness_did_change_notification(main: MainThread) -> NsNotificationName {
+    pub fn window_application(main: MainThread) -> UiSceneSessionRole {
         main.never()
     }
 
-    /// `UIKit.UIScreen.capturedDidChangeNotification`.
+    /// `UIKit.UISceneSession.Role.windowExternalDisplayNonInteractive`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "capturedDidChangeNotification")
+        rydshift_tool::apple(static_property = "windowExternalDisplayNonInteractive", main_actor)
     )]
-    pub fn captured_did_change_notification(main: MainThread) -> NsNotificationName {
+    pub fn window_external_display_non_interactive(main: MainThread) -> UiSceneSessionRole {
         main.never()
     }
 
-    /// `UIKit.UIScreen.referenceDisplayModeStatusDidChangeNotification`.
+    /// `UIKit.UISceneSession.Role.windowAssistiveAccessApplication`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "referenceDisplayModeStatusDidChangeNotification")
+        rydshift_tool::apple(
+            static_property = "windowAssistiveAccessApplication",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn reference_display_mode_status_did_change_notification(
+    pub fn window_assistive_access_application(
         main: MainThread,
-    ) -> NsNotificationName {
+        since: SinceIos26_0Catalyst26_0,
+    ) -> UiSceneSessionRole {
+        let _ = since;
         main.never()
-    }
-
-    /// `UIKit.UIScreen.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiScreen {
-        main.never()
-    }
-
-    /// `UIKit.UIScreen.traitCollection`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitCollection"))]
-    pub fn trait_collection(&self) -> UiTraitCollection {
-        match self.absent {}
     }
 }
 
-/// `UIKit.UIScreenEdgePanGestureRecognizer`.
+/// `UIKit.UISceneSizeRestrictions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIScreenEdgePanGestureRecognizer", main_actor)
+    rydshift_tool::apple(class = "UIKit.UISceneSizeRestrictions", main_actor)
 )]
-pub struct UiScreenEdgePanGestureRecognizer {
+pub struct UiSceneSizeRestrictions {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiScreenEdgePanGestureRecognizer {
+impl Clone for UiSceneSizeRestrictions {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -90,136 +66,129 @@ impl Clone for UiScreenEdgePanGestureRecognizer {
     }
 }
 
-impl UiScreenEdgePanGestureRecognizer {
-    /// The value as a `UIKit.UIPanGestureRecognizer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_pan_gesture_recognizer(&self) -> UiPanGestureRecognizer {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIGestureRecognizer`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_gesture_recognizer(&self) -> UiGestureRecognizer {
-        match self.absent {}
-    }
-
+impl UiSceneSizeRestrictions {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIScreenEdgePanGestureRecognizer`.
+    /// The value, where `object` is a `UIKit.UISceneSizeRestrictions`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiScreenEdgePanGestureRecognizer> {
+    pub fn downcast(object: &NsObject) -> Option<UiSceneSizeRestrictions> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiScreenEdgePanGestureRecognizer) -> bool {
+    pub fn identical(&self, other: &UiSceneSizeRestrictions) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiScreenEdgePanGestureRecognizer {
-    /// `UIKit.UIScreenEdgePanGestureRecognizer.init()`.
+impl UiSceneSizeRestrictions {
+    /// `UIKit.UISceneSizeRestrictions.minimumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSize"))]
+    pub fn minimum_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISceneSizeRestrictions.minimumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSize", set))]
+    pub fn set_minimum_size(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISceneSizeRestrictions.maximumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSize"))]
+    pub fn maximum_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISceneSizeRestrictions.maximumSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSize", set))]
+    pub fn set_maximum_size(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISceneSizeRestrictions.allowsFullScreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFullScreen"))]
+    pub fn allows_full_screen(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISceneSizeRestrictions.allowsFullScreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFullScreen", set))]
+    pub fn set_allows_full_screen(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISceneSizeRestrictions.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiScreenEdgePanGestureRecognizer {
-        main.never()
-    }
-
-    /// `UIKit.UIScreenEdgePanGestureRecognizer.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<UiScreenEdgePanGestureRecognizer> {
-        let _ = coder;
+    pub fn new(main: MainThread) -> UiSceneSizeRestrictions {
         main.never()
     }
 }
 
-/// `UIKit.UIScreenMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIScreenMode"))]
-pub struct UiScreenMode {
+/// `UIKit.UIScene.SystemProtectionManager`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIScene.SystemProtectionManager", main_actor)
+)]
+pub struct UiSceneSystemProtectionManager {
     pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-impl Clone for UiScreenMode {
+impl Clone for UiSceneSystemProtectionManager {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiScreenMode {
+impl UiSceneSystemProtectionManager {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIScreenMode`.
+    /// The value, where `object` is a `UIKit.UIScene.SystemProtectionManager`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiScreenMode> {
+    pub fn downcast(object: &NsObject) -> Option<UiSceneSystemProtectionManager> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiScreenMode) -> bool {
+    pub fn identical(&self, other: &UiSceneSystemProtectionManager) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiScreenMode {
-    /// `UIKit.UIScreenMode.size`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "size"))]
-    pub fn size(&self) -> CgSize {
+impl UiSceneSystemProtectionManager {
+    /// `UIKit.UIScene.SystemProtectionManager.isUserAuthenticationEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isUserAuthenticationEnabled")
+    )]
+    pub fn is_user_authentication_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `UIKit.UIScreenMode.pixelAspectRatio`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pixelAspectRatio"))]
-    pub fn pixel_aspect_ratio(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIScreenMode.init()`.
+    /// `UIKit.UIScene.SystemProtectionManager.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> UiScreenMode {
-        platform.never()
+    pub fn new(main: MainThread) -> UiSceneSystemProtectionManager {
+        main.never()
     }
 }
-
-/// `UIKit.UIScreen.OverscanCompensation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIScreen.OverscanCompensation")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiScreenOverscanCompensation(pub isize);
-
-impl UiScreenOverscanCompensation {
-    /// `UIKit.UIScreen.OverscanCompensation.scale`.
-    pub const SCALE: UiScreenOverscanCompensation = UiScreenOverscanCompensation(0);
-
-    /// `UIKit.UIScreen.OverscanCompensation.insetBounds`.
-    pub const INSET_BOUNDS: UiScreenOverscanCompensation = UiScreenOverscanCompensation(1);
-
-    /// `UIKit.UIScreen.OverscanCompensation.none`.
-    pub const NONE: UiScreenOverscanCompensation = UiScreenOverscanCompensation(2);
-}
-
-/// `UIKit.UIScreen.ReferenceDisplayModeStatus`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIScreen.ReferenceDisplayModeStatus")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiScreenReferenceDisplayModeStatus(pub isize);

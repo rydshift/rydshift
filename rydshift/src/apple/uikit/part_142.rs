@@ -4,185 +4,192 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiColor {
-    /// `UIKit.UIColor.systemGray2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray2"))]
-    pub fn system_gray2(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.lightGray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lightGray"))]
+    pub fn light_gray(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.systemGray3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray3"))]
-    pub fn system_gray3(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.white`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "white"))]
+    pub fn white(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.systemGray4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray4"))]
-    pub fn system_gray4(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.gray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gray"))]
+    pub fn gray(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.systemGray5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray5"))]
-    pub fn system_gray5(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.red`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "red"))]
+    pub fn red(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.systemGray6`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemGray6"))]
-    pub fn system_gray6(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.green`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "green"))]
+    pub fn green(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.tintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tintColor"))]
-    pub fn tint_color(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.blue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "blue"))]
+    pub fn blue(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "label"))]
-    pub fn label(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.cyan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cyan"))]
+    pub fn cyan(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.secondaryLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "secondaryLabel"))]
-    pub fn secondary_label(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.yellow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yellow"))]
+    pub fn yellow(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.tertiaryLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiaryLabel"))]
-    pub fn tertiary_label(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.magenta`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "magenta"))]
+    pub fn magenta(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.quaternaryLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quaternaryLabel"))]
-    pub fn quaternary_label(platform: Platform) -> UiColor {
-        platform.never()
-    }
-}
-
-impl UiColor {
-    /// `UIKit.UIColor.link`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "link"))]
-    pub fn link(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.placeholderText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "placeholderText"))]
-    pub fn placeholder_text(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.separator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "separator"))]
-    pub fn separator(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.opaqueSeparator`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "opaqueSeparator"))]
-    pub fn opaque_separator(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.systemBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemBackground"))]
-    pub fn system_background(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.secondarySystemBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "secondarySystemBackground")
-    )]
-    pub fn secondary_system_background(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.tertiarySystemBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "tertiarySystemBackground")
-    )]
-    pub fn tertiary_system_background(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.systemGroupedBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "systemGroupedBackground")
-    )]
-    pub fn system_grouped_background(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.secondarySystemGroupedBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "secondarySystemGroupedBackground")
-    )]
-    pub fn secondary_system_grouped_background(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.tertiarySystemGroupedBackground`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "tertiarySystemGroupedBackground")
-    )]
-    pub fn tertiary_system_grouped_background(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.orange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "orange"))]
+    pub fn orange(platform: Platform) -> UiColor {
         platform.never()
     }
 }
 
 impl UiColor {
-    /// `UIKit.UIColor.systemFill`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemFill"))]
-    pub fn system_fill(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.purple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "purple"))]
+    pub fn purple(platform: Platform) -> UiColor {
         platform.never()
     }
 
-    /// `UIKit.UIColor.secondarySystemFill`.
+    /// `UIKit.UIColor.brown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "brown"))]
+    pub fn brown(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.clear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clear"))]
+    pub fn clear(platform: Platform) -> UiColor {
+        platform.never()
+    }
+
+    /// `UIKit.UIColor.set()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
+    pub fn set(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.setFill()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFill()"))]
+    pub fn set_fill(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.setStroke()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setStroke()"))]
+    pub fn set_stroke(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.withAlphaComponent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withAlphaComponent(_:)"))]
+    pub fn with_alpha_component(&self, alpha: f64) -> UiColor {
+        let _ = alpha;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.cgColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgColor"))]
+    pub fn cg_color(&self) -> CgColor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.linearExposure`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "secondarySystemFill")
+        rydshift_tool::apple(
+            property = "linearExposure",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn secondary_system_fill(platform: Platform) -> UiColor {
-        platform.never()
+    pub fn linear_exposure(&self, since: SinceIos26_0Catalyst26_0) -> f64 {
+        let _ = since;
+        match self.absent {}
     }
 
-    /// `UIKit.UIColor.tertiarySystemFill`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tertiarySystemFill"))]
-    pub fn tertiary_system_fill(platform: Platform) -> UiColor {
-        platform.never()
-    }
-
-    /// `UIKit.UIColor.quaternarySystemFill`.
+    /// `UIKit.UIColor.standardDynamicRange`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "quaternarySystemFill")
+        rydshift_tool::apple(
+            property = "standardDynamicRange",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn quaternary_system_fill(platform: Platform) -> UiColor {
+    pub fn standard_dynamic_range(&self, since: SinceIos26_0Catalyst26_0) -> UiColor {
+        let _ = since;
+        match self.absent {}
+    }
+}
+
+impl UiColor {
+    /// `UIKit.UIColor.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiColor> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `UIKit.UIColor.lightText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lightText"))]
-    pub fn light_text(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.init(named:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(named:)"))]
+    pub fn with_named(platform: Platform, name: &str) -> Option<UiColor> {
+        let _ = name;
         platform.never()
     }
 
-    /// `UIKit.UIColor.darkText`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "darkText"))]
-    pub fn dark_text(platform: Platform) -> UiColor {
+    /// `UIKit.UIColor.init(named:in:compatibleWith:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(named:in:compatibleWith:)")
+    )]
+    pub fn with_named_in_compatible_with(
+        platform: Platform,
+        name: &str,
+        bundle: Option<&Bundle>,
+        trait_collection: Option<&UiTraitCollection>,
+    ) -> Option<UiColor> {
+        let _ = (name, bundle, trait_collection);
         platform.never()
+    }
+
+    /// `UIKit.UIColor.resolvedColor(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvedColor(with:)"))]
+    pub fn resolved_color(&self, trait_collection: &UiTraitCollection) -> UiColor {
+        let _ = trait_collection;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.withProminence(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withProminence(_:)"))]
+    pub fn with_prominence(&self, prominence: UiColorProminence) -> UiColor {
+        let _ = prominence;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIColor.prominence`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prominence"))]
+    pub fn prominence(&self) -> UiColorProminence {
+        match self.absent {}
     }
 
     /// `UIKit.UIColor.accessibilityName`.

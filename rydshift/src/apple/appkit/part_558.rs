@@ -4,175 +4,211 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWorkspace {
-    /// `AppKit.NSWorkspace.fileLabels`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileLabels"))]
-    pub fn file_labels(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.fileLabelColors`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileLabelColors"))]
-    pub fn file_label_colors(&self) -> Vec<NsColor> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.unmountAndEjectDevice(atPath:)`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldIncreaseContrast`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "unmountAndEjectDevice(atPath:)")
+        rydshift_tool::apple(property = "accessibilityDisplayShouldIncreaseContrast")
     )]
-    pub fn unmount_and_eject_device_at_path(&self, path: &str) -> bool {
-        let _ = path;
+    pub fn accessibility_display_should_increase_contrast(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.unmountAndEjectDevice(at:)`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldDifferentiateWithoutColor`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "unmountAndEjectDevice(at:)", throws)
+        rydshift_tool::apple(property = "accessibilityDisplayShouldDifferentiateWithoutColor")
     )]
-    pub fn unmount_and_eject_device_at(&self, url: &Url) -> Result<(), Error> {
-        let _ = url;
+    pub fn accessibility_display_should_differentiate_without_color(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.extendPowerOff(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendPowerOff(by:)"))]
-    pub fn extend_power_off(&self, requested: isize) -> isize {
-        let _ = requested;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.hideOtherApplications()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hideOtherApplications()"))]
-    pub fn hide_other_applications(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.urlForApplication(withBundleIdentifier:)`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldReduceTransparency`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "urlForApplication(withBundleIdentifier:)")
+        rydshift_tool::apple(property = "accessibilityDisplayShouldReduceTransparency")
     )]
-    pub fn url_for_application_with_bundle_identifier(
-        &self,
-        bundle_identifier: &str,
-    ) -> Option<Url> {
-        let _ = bundle_identifier;
+    pub fn accessibility_display_should_reduce_transparency(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.urlsForApplications(withBundleIdentifier:)`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldReduceMotion`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "urlsForApplications(withBundleIdentifier:)")
+        rydshift_tool::apple(property = "accessibilityDisplayShouldReduceMotion")
     )]
-    pub fn urls_for_applications_with_bundle_identifier(
-        &self,
-        bundle_identifier: &str,
-    ) -> Vec<Url> {
-        let _ = bundle_identifier;
+    pub fn accessibility_display_should_reduce_motion(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.urlForApplication(toOpen:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urlForApplication(toOpen:)"))]
-    pub fn url_for_application_to_open(&self, url: &Url) -> Option<Url> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWorkspace.urlsForApplications(toOpen:)`.
+    /// `AppKit.NSWorkspace.accessibilityDisplayShouldInvertColors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "urlsForApplications(toOpen:)")
+        rydshift_tool::apple(property = "accessibilityDisplayShouldInvertColors")
     )]
-    pub fn urls_for_applications_to_open(&self, url: &Url) -> Vec<Url> {
-        let _ = url;
+    pub fn accessibility_display_should_invert_colors(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.isVoiceOverEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVoiceOverEnabled"))]
+    pub fn is_voice_over_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.isSwitchControlEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSwitchControlEnabled"))]
+    pub fn is_switch_control_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.accessibilityDisplayOptionsDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityDisplayOptionsDidChangeNotification")
+    )]
+    pub fn accessibility_display_options_did_change_notification(
+        platform: Platform,
+    ) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `AppKit.NSWorkspace.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsWorkspace {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSWorkspace.Authorization`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSWorkspace.Authorization")
+)]
+pub struct NsWorkspaceAuthorization {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsWorkspaceAuthorization {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsWorkspace {
-    /// `AppKit.NSWorkspace.frontmostApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frontmostApplication"))]
-    pub fn frontmost_application(&self) -> Option<NsRunningApplication> {
+impl NsWorkspaceAuthorization {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSWorkspace.menuBarOwningApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "menuBarOwningApplication"))]
-    pub fn menu_bar_owning_application(&self) -> Option<NsRunningApplication> {
+    /// The value, where `object` is a `AppKit.NSWorkspace.Authorization`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsWorkspaceAuthorization> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsWorkspaceAuthorization) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSWorkspace.desktopImageURL(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "desktopImageURL(for:)"))]
-    pub fn desktop_image_url(&self, screen: &NsScreen) -> Option<Url> {
-        let _ = screen;
+impl NsWorkspaceAuthorization {
+    /// `AppKit.NSWorkspace.Authorization.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsWorkspaceAuthorization {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSWorkspace.AuthorizationType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWorkspace.AuthorizationType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWorkspaceAuthorizationType(pub isize);
+
+impl NsWorkspaceAuthorizationType {
+    /// `AppKit.NSWorkspace.AuthorizationType.createSymbolicLink`.
+    pub const CREATE_SYMBOLIC_LINK: NsWorkspaceAuthorizationType = NsWorkspaceAuthorizationType(0);
+
+    /// `AppKit.NSWorkspace.AuthorizationType.setAttributes`.
+    pub const SET_ATTRIBUTES: NsWorkspaceAuthorizationType = NsWorkspaceAuthorizationType(1);
+
+    /// `AppKit.NSWorkspace.AuthorizationType.replaceFile`.
+    pub const REPLACE_FILE: NsWorkspaceAuthorizationType = NsWorkspaceAuthorizationType(2);
+}
+
+/// `AppKit.NSWorkspace.DesktopImageOptionKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSWorkspace.DesktopImageOptionKey")
+)]
+pub struct NsWorkspaceDesktopImageOptionKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsWorkspaceDesktopImageOptionKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSWorkspace.applicationUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "applicationUserInfoKey")
-    )]
-    pub fn application_user_info_key(platform: Platform) -> String {
+impl NsWorkspaceDesktopImageOptionKey {
+    /// `AppKit.NSWorkspace.DesktopImageOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsWorkspaceDesktopImageOptionKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSWorkspace.willLaunchApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willLaunchApplicationNotification")
-    )]
-    pub fn will_launch_application_notification(platform: Platform) -> NsNotificationName {
+    /// `AppKit.NSWorkspace.DesktopImageOptionKey.imageScaling`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "imageScaling"))]
+    pub fn image_scaling(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
         platform.never()
     }
 
-    /// `AppKit.NSWorkspace.didLaunchApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didLaunchApplicationNotification")
-    )]
-    pub fn did_launch_application_notification(platform: Platform) -> NsNotificationName {
+    /// `AppKit.NSWorkspace.DesktopImageOptionKey.allowClipping`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allowClipping"))]
+    pub fn allow_clipping(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
         platform.never()
     }
 
-    /// `AppKit.NSWorkspace.didTerminateApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didTerminateApplicationNotification")
-    )]
-    pub fn did_terminate_application_notification(platform: Platform) -> NsNotificationName {
+    /// `AppKit.NSWorkspace.DesktopImageOptionKey.fillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fillColor"))]
+    pub fn fill_color(platform: Platform) -> NsWorkspaceDesktopImageOptionKey {
         platform.never()
     }
+}
 
-    /// `AppKit.NSWorkspace.didHideApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didHideApplicationNotification")
-    )]
-    pub fn did_hide_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+/// `AppKit.NSWorkspace.IconCreationOptions`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSWorkspace.IconCreationOptions", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsWorkspaceIconCreationOptions(pub usize);
 
-    /// `AppKit.NSWorkspace.didUnhideApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUnhideApplicationNotification")
-    )]
-    pub fn did_unhide_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
+impl std::ops::BitOr for NsWorkspaceIconCreationOptions {
+    type Output = NsWorkspaceIconCreationOptions;
 
-    /// `AppKit.NSWorkspace.didActivateApplicationNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didActivateApplicationNotification")
-    )]
-    pub fn did_activate_application_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    fn bitor(self, other: NsWorkspaceIconCreationOptions) -> NsWorkspaceIconCreationOptions {
+        NsWorkspaceIconCreationOptions(self.0 | other.0)
     }
+}
+
+impl NsWorkspaceIconCreationOptions {
+    /// `AppKit.NSWorkspace.IconCreationOptions.excludeQuickDrawElementsIconCreationOption`.
+    pub const EXCLUDE_QUICK_DRAW_ELEMENTS_ICON_CREATION_OPTION: NsWorkspaceIconCreationOptions =
+        NsWorkspaceIconCreationOptions(2);
+
+    /// `AppKit.NSWorkspace.IconCreationOptions.exclude10_4ElementsIconCreationOption`.
+    pub const EXCLUDE_10_4_ELEMENTS_ICON_CREATION_OPTION: NsWorkspaceIconCreationOptions =
+        NsWorkspaceIconCreationOptions(4);
 }

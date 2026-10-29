@@ -4,172 +4,183 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsString {
-    /// `Foundation.NSString.uppercased(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uppercased(with:)"))]
-    pub fn uppercased_with(&self, locale: Option<&Locale>) -> String {
-        let _ = locale;
+    /// `Foundation.NSString.hasPrefix(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasPrefix(_:)"))]
+    pub fn has_prefix(&self, str: &str) -> bool {
+        let _ = str;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.lowercased(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowercased(with:)"))]
-    pub fn lowercased_with(&self, locale: Option<&Locale>) -> String {
-        let _ = locale;
+    /// `Foundation.NSString.hasSuffix(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasSuffix(_:)"))]
+    pub fn has_suffix(&self, str: &str) -> bool {
+        let _ = str;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.capitalized(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "capitalized(with:)"))]
-    pub fn capitalized_with(&self, locale: Option<&Locale>) -> String {
-        let _ = locale;
+    /// `Foundation.NSString.commonPrefix(with:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "commonPrefix(with:options:)"))]
+    pub fn common_prefix(&self, str: &str, mask: NsStringCompareOptions) -> String {
+        let _ = (str, mask);
         match self.absent {}
     }
 
-    /// `Foundation.NSString.lineRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lineRange(for:)"))]
-    pub fn line_range(&self, range: NsRange) -> NsRange {
-        let _ = range;
+    /// `Foundation.NSString.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, str: &str) -> bool {
+        let _ = str;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.paragraphRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "paragraphRange(for:)"))]
-    pub fn paragraph_range(&self, range: NsRange) -> NsRange {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.decomposedStringWithCanonicalMapping`.
+    /// `Foundation.NSString.localizedCaseInsensitiveContains(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "decomposedStringWithCanonicalMapping")
+        rydshift_tool::apple(method = "localizedCaseInsensitiveContains(_:)")
     )]
-    pub fn decomposed_string_with_canonical_mapping(&self) -> String {
+    pub fn localized_case_insensitive_contains(&self, str: &str) -> bool {
+        let _ = str;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.precomposedStringWithCanonicalMapping`.
+    /// `Foundation.NSString.localizedStandardContains(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "precomposedStringWithCanonicalMapping")
+        rydshift_tool::apple(method = "localizedStandardContains(_:)")
     )]
-    pub fn precomposed_string_with_canonical_mapping(&self) -> String {
+    pub fn localized_standard_contains(&self, str: &str) -> bool {
+        let _ = str;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.decomposedStringWithCompatibilityMapping`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "decomposedStringWithCompatibilityMapping")
-    )]
-    pub fn decomposed_string_with_compatibility_mapping(&self) -> String {
+    /// `Foundation.NSString.localizedStandardRange(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedStandardRange(of:)"))]
+    pub fn localized_standard_range(&self, str: &str) -> NsRange {
+        let _ = str;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.precomposedStringWithCompatibilityMapping`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "precomposedStringWithCompatibilityMapping")
-    )]
-    pub fn precomposed_string_with_compatibility_mapping(&self) -> String {
+    /// `Foundation.NSString.range(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:)"))]
+    pub fn range_of(&self, search_string: &str) -> NsRange {
+        let _ = search_string;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.components(separatedBy:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(separatedBy:)"))]
-    pub fn components_separated_by_str(&self, separator: &str) -> Vec<String> {
-        let _ = separator;
+    /// `Foundation.NSString.range(of:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:options:)"))]
+    pub fn range_of_options(&self, search_string: &str, mask: NsStringCompareOptions) -> NsRange {
+        let _ = (search_string, mask);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.range(of:options:range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(of:options:range:)"))]
+    pub fn range_of_options_range(
+        &self,
+        search_string: &str,
+        mask: NsStringCompareOptions,
+        range_of_receiver_to_search: NsRange,
+    ) -> NsRange {
+        let _ = (search_string, mask, range_of_receiver_to_search);
         match self.absent {}
     }
 }
 
 impl NsString {
-    /// `Foundation.NSString.components(separatedBy:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "components(separatedBy:)"))]
-    pub fn components_separated_by_character_set(&self, separator: &CharacterSet) -> Vec<String> {
-        let _ = separator;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.trimmingCharacters(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trimmingCharacters(in:)"))]
-    pub fn trimming_characters(&self, set: &CharacterSet) -> String {
-        let _ = set;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.padding(toLength:withPad:startingAt:)`.
+    /// `Foundation.NSString.range(of:options:range:locale:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "padding(toLength:withPad:startingAt:)")
+        rydshift_tool::apple(method = "range(of:options:range:locale:)")
     )]
-    pub fn padding(&self, new_length: isize, pad_string: &str, pad_index: isize) -> String {
-        let _ = (new_length, pad_string, pad_index);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.folding(options:locale:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "folding(options:locale:)"))]
-    pub fn folding(&self, options: NsStringCompareOptions, locale: Option<&Locale>) -> String {
-        let _ = (options, locale);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.replacingOccurrences(of:with:options:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "replacingOccurrences(of:with:options:range:)")
-    )]
-    pub fn replacing_occurrences_of_with_options_range(
+    pub fn range_of_options_range_locale(
         &self,
-        target: &str,
-        replacement: &str,
-        options: NsStringCompareOptions,
-        search_range: NsRange,
-    ) -> String {
-        let _ = (target, replacement, options, search_range);
+        search_string: &str,
+        mask: NsStringCompareOptions,
+        range_of_receiver_to_search: NsRange,
+        locale: Option<&Locale>,
+    ) -> NsRange {
+        let _ = (search_string, mask, range_of_receiver_to_search, locale);
         match self.absent {}
     }
 
-    /// `Foundation.NSString.replacingOccurrences(of:with:)`.
+    /// `Foundation.NSString.rangeOfCharacter(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rangeOfCharacter(from:)"))]
+    pub fn range_of_character_from(&self, search_set: &CharacterSet) -> NsRange {
+        let _ = search_set;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.rangeOfCharacter(from:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "replacingOccurrences(of:with:)")
+        rydshift_tool::apple(method = "rangeOfCharacter(from:options:)")
     )]
-    pub fn replacing_occurrences_of_with(&self, target: &str, replacement: &str) -> String {
-        let _ = (target, replacement);
+    pub fn range_of_character_from_options(
+        &self,
+        search_set: &CharacterSet,
+        mask: NsStringCompareOptions,
+    ) -> NsRange {
+        let _ = (search_set, mask);
         match self.absent {}
     }
 
-    /// `Foundation.NSString.replacingCharacters(in:with:)`.
+    /// `Foundation.NSString.rangeOfCharacter(from:options:range:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "replacingCharacters(in:with:)")
+        rydshift_tool::apple(method = "rangeOfCharacter(from:options:range:)")
     )]
-    pub fn replacing_characters(&self, range: NsRange, replacement: &str) -> String {
-        let _ = (range, replacement);
+    pub fn range_of_character_from_options_range(
+        &self,
+        search_set: &CharacterSet,
+        mask: NsStringCompareOptions,
+        range_of_receiver_to_search: NsRange,
+    ) -> NsRange {
+        let _ = (search_set, mask, range_of_receiver_to_search);
         match self.absent {}
     }
 
-    /// `Foundation.NSString.applyingTransform(_:reverse:)`.
+    /// `Foundation.NSString.rangeOfComposedCharacterSequence(at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "applyingTransform(_:reverse:)")
+        rydshift_tool::apple(method = "rangeOfComposedCharacterSequence(at:)")
     )]
-    pub fn applying_transform(&self, transform: &StringTransform, reverse: bool) -> Option<String> {
-        let _ = (transform, reverse);
+    pub fn range_of_composed_character_sequence(&self, index: isize) -> NsRange {
+        let _ = index;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// `Foundation.NSString.rangeOfComposedCharacterSequences(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "rangeOfComposedCharacterSequences(for:)")
+    )]
+    pub fn range_of_composed_character_sequences(&self, range: NsRange) -> NsRange {
+        let _ = range;
         match self.absent {}
     }
 
-    /// `Foundation.NSString.hash`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hash"))]
-    pub fn hash_(&self) -> isize {
+    /// `Foundation.NSString.appending(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appending(_:)"))]
+    pub fn appending(&self, a_string: &str) -> String {
+        let _ = a_string;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
+    pub fn float_value(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSString.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
+    pub fn int_value(&self) -> i32 {
         match self.absent {}
     }
 }

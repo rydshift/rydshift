@@ -3,210 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeSupportsRootDirectoryDates`.
+impl UrlResourceKey {
+    /// `Foundation.URLResourceKey.ubiquitousItemDownloadingStatusKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "volumeSupportsRootDirectoryDates")
+        rydshift_tool::apple(static_property = "ubiquitousItemDownloadingStatusKey")
     )]
-    pub fn volume_supports_root_directory_dates(&self) -> Option<bool> {
-        match self.absent {}
+    pub fn ubiquitous_item_downloading_status_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsVolumeSizes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsVolumeSizes"))]
-    pub fn volume_supports_volume_sizes(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeSupportsRenaming`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsRenaming"))]
-    pub fn volume_supports_renaming(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeSupportsAdvisoryFileLocking`.
+    /// `Foundation.URLResourceKey.ubiquitousItemDownloadingErrorKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "volumeSupportsAdvisoryFileLocking")
+        rydshift_tool::apple(static_property = "ubiquitousItemDownloadingErrorKey")
     )]
-    pub fn volume_supports_advisory_file_locking(&self) -> Option<bool> {
-        match self.absent {}
+    pub fn ubiquitous_item_downloading_error_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsExtendedSecurity`.
+    /// `Foundation.URLResourceKey.ubiquitousItemUploadingErrorKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "volumeSupportsExtendedSecurity")
+        rydshift_tool::apple(static_property = "ubiquitousItemUploadingErrorKey")
     )]
-    pub fn volume_supports_extended_security(&self) -> Option<bool> {
-        match self.absent {}
+    pub fn ubiquitous_item_uploading_error_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeIsBrowsable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsBrowsable"))]
-    pub fn volume_is_browsable(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.ubiquitousItemDownloadRequestedKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousItemDownloadRequestedKey")
+    )]
+    pub fn ubiquitous_item_download_requested_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeMaximumFileSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeMaximumFileSize"))]
-    pub fn volume_maximum_file_size(&self) -> Option<isize> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.ubiquitousItemContainerDisplayNameKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousItemContainerDisplayNameKey")
+    )]
+    pub fn ubiquitous_item_container_display_name_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeIsEjectable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsEjectable"))]
-    pub fn volume_is_ejectable(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.ubiquitousItemIsExcludedFromSyncKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousItemIsExcludedFromSyncKey")
+    )]
+    pub fn ubiquitous_item_is_excluded_from_sync_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeIsRemovable`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsRemovable"))]
-    pub fn volume_is_removable(&self) -> Option<bool> {
-        match self.absent {}
+    /// `Foundation.URLResourceKey.ubiquitousItemIsSharedKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousItemIsSharedKey")
+    )]
+    pub fn ubiquitous_item_is_shared_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
     }
 
-    /// `Foundation.URLResourceValues.volumeIsInternal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsInternal"))]
-    pub fn volume_is_internal(&self) -> Option<bool> {
+    /// `Foundation.URLResourceKey.ubiquitousSharedItemCurrentUserRoleKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousSharedItemCurrentUserRoleKey")
+    )]
+    pub fn ubiquitous_shared_item_current_user_role_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.ubiquitousSharedItemCurrentUserPermissionsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousSharedItemCurrentUserPermissionsKey")
+    )]
+    pub fn ubiquitous_shared_item_current_user_permissions_key(
+        platform: Platform,
+    ) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.ubiquitousSharedItemOwnerNameComponentsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "ubiquitousSharedItemOwnerNameComponentsKey")
+    )]
+    pub fn ubiquitous_shared_item_owner_name_components_key(platform: Platform) -> UrlResourceKey {
+        platform.never()
+    }
+}
+
+impl UrlResourceKey {
+    /// `Foundation.URLResourceKey.ubiquitousSharedItemMostRecentEditorNameComponentsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "ubiquitousSharedItemMostRecentEditorNameComponentsKey"
+        )
+    )]
+    pub fn ubiquitous_shared_item_most_recent_editor_name_components_key(
+        platform: Platform,
+    ) -> UrlResourceKey {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.ubiquitousItemSupportedSyncControlsKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "ubiquitousItemSupportedSyncControlsKey",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn ubiquitous_item_supported_sync_controls_key(
+        platform: Platform,
+        since: Since26_0,
+    ) -> UrlResourceKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceKey.ubiquitousItemIsSyncPausedKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "ubiquitousItemIsSyncPausedKey",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn ubiquitous_item_is_sync_paused_key(
+        platform: Platform,
+        since: Since26_0,
+    ) -> UrlResourceKey {
+        let _ = since;
+        platform.never()
+    }
+}
+
+/// `Foundation.URLResourceValues`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLResourceValues")
+)]
+pub struct UrlResourceValues {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlResourceValues {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeIsAutomounted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsAutomounted"))]
-    pub fn volume_is_automounted(&self) -> Option<bool> {
+    /// `Foundation.URLResourceValues.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UrlResourceValues {
+        platform.never()
+    }
+
+    /// `Foundation.URLResourceValues.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeIsLocal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsLocal"))]
-    pub fn volume_is_local(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeIsReadOnly`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsReadOnly"))]
-    pub fn volume_is_read_only(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeCreationDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeCreationDate"))]
-    pub fn volume_creation_date(&self) -> Option<Date> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeURLForRemounting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeURLForRemounting"))]
-    pub fn volume_url_for_remounting(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeUUIDString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeUUIDString"))]
-    pub fn volume_uuid_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeName"))]
-    pub fn volume_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.URLResourceValues.volumeName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeName", set))]
-    pub fn set_volume_name(&mut self, value: Option<&str>) {
+    /// Sets `Foundation.URLResourceValues.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&mut self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeLocalizedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeLocalizedName"))]
-    pub fn volume_localized_name(&self) -> Option<String> {
+    /// `Foundation.URLResourceValues.localizedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
+    pub fn localized_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeIsEncrypted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsEncrypted"))]
-    pub fn volume_is_encrypted(&self) -> Option<bool> {
-        match self.absent {}
-    }
-}
-
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.volumeIsRootFileSystem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeIsRootFileSystem"))]
-    pub fn volume_is_root_file_system(&self) -> Option<bool> {
+    /// `Foundation.URLResourceValues.isRegularFile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRegularFile"))]
+    pub fn is_regular_file(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsCompression`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsCompression"))]
-    pub fn volume_supports_compression(&self) -> Option<bool> {
+    /// `Foundation.URLResourceValues.isDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDirectory"))]
+    pub fn is_directory(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsFileCloning`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSupportsFileCloning"))]
-    pub fn volume_supports_file_cloning(&self) -> Option<bool> {
+    /// `Foundation.URLResourceValues.isSymbolicLink`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSymbolicLink"))]
+    pub fn is_symbolic_link(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsSwapRenaming`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsSwapRenaming")
-    )]
-    pub fn volume_supports_swap_renaming(&self) -> Option<bool> {
+    /// `Foundation.URLResourceValues.isVolume`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVolume"))]
+    pub fn is_volume(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsExclusiveRenaming`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsExclusiveRenaming")
-    )]
-    pub fn volume_supports_exclusive_renaming(&self) -> Option<bool> {
+    /// `Foundation.URLResourceValues.isPackage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPackage"))]
+    pub fn is_package(&self) -> Option<bool> {
         match self.absent {}
     }
 
-    /// `Foundation.URLResourceValues.volumeSupportsImmutableFiles`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsImmutableFiles")
-    )]
-    pub fn volume_supports_immutable_files(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeSupportsAccessPermissions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "volumeSupportsAccessPermissions")
-    )]
-    pub fn volume_supports_access_permissions(&self) -> Option<bool> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeTypeName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeTypeName"))]
-    pub fn volume_type_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeSubtype`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeSubtype"))]
-    pub fn volume_subtype(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.volumeMountFromLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "volumeMountFromLocation"))]
-    pub fn volume_mount_from_location(&self) -> Option<String> {
+    /// Sets `Foundation.URLResourceValues.isPackage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isPackage", set))]
+    pub fn set_is_package(&mut self, value: Option<bool>) {
+        let _ = value;
         match self.absent {}
     }
 }

@@ -4,6 +4,179 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.services`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "services", main_actor)
+    )]
+    pub fn services(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.hide`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hide", main_actor))]
+    pub fn hide(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.quit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "quit", main_actor))]
+    pub fn quit(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.newItem`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "newItem",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn new_item(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiMenuIdentifier {
+        let _ = since;
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.open`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "open", main_actor))]
+    pub fn open(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.openRecent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "openRecent", main_actor)
+    )]
+    pub fn open_recent(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.close`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "close", main_actor))]
+    pub fn close(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.print`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print", main_actor))]
+    pub fn print(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.document`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "document", main_actor)
+    )]
+    pub fn document(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.undoRedo`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "undoRedo", main_actor)
+    )]
+    pub fn undo_redo(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+impl UiMenuIdentifier {
+    /// `UIKit.UIMenu.Identifier.standardEdit`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "standardEdit", main_actor)
+    )]
+    pub fn standard_edit(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.find`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "find", main_actor))]
+    pub fn find(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.findPanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "findPanel",
+            main_actor,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn find_panel(main: MainThread, since: SinceIos26_0Catalyst26_0) -> UiMenuIdentifier {
+        let _ = since;
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.replace`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "replace", main_actor)
+    )]
+    pub fn replace(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.share`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "share", main_actor))]
+    pub fn share(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.textStyle`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textStyle", main_actor)
+    )]
+    pub fn text_style(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.spelling`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "spelling", main_actor)
+    )]
+    pub fn spelling(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.spellingPanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "spellingPanel", main_actor)
+    )]
+    pub fn spelling_panel(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.spellingOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "spellingOptions", main_actor)
+    )]
+    pub fn spelling_options(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UIMenu.Identifier.substitutions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "substitutions", main_actor)
+    )]
+    pub fn substitutions(main: MainThread) -> UiMenuIdentifier {
+        main.never()
+    }
+}
+
+impl UiMenuIdentifier {
     /// `UIKit.UIMenu.Identifier.substitutionsPanel`.
     #[cfg_attr(
         rydshift,
@@ -78,156 +251,4 @@ impl UiMenuIdentifier {
     pub fn text_size(main: MainThread) -> UiMenuIdentifier {
         main.never()
     }
-}
-
-impl UiMenuIdentifier {
-    /// `UIKit.UIMenu.Identifier.textColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textColor", main_actor)
-    )]
-    pub fn text_color(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.textStylePasteboard`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textStylePasteboard", main_actor)
-    )]
-    pub fn text_style_pasteboard(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.text`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "text", main_actor))]
-    pub fn text(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.writingDirection`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "writingDirection", main_actor)
-    )]
-    pub fn writing_direction(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.alignment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "alignment", main_actor)
-    )]
-    pub fn alignment(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.toolbar`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "toolbar", main_actor)
-    )]
-    pub fn toolbar(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.sidebar`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sidebar", main_actor)
-    )]
-    pub fn sidebar(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.fullscreen`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fullscreen", main_actor)
-    )]
-    pub fn fullscreen(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.minimizeAndZoom`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "minimizeAndZoom", main_actor)
-    )]
-    pub fn minimize_and_zoom(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIMenu.Identifier.bringAllToFront`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "bringAllToFront", main_actor)
-    )]
-    pub fn bring_all_to_front(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-}
-
-impl UiMenuIdentifier {
-    /// `UIKit.UIMenu.Identifier.root`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "root", main_actor))]
-    pub fn root(main: MainThread) -> UiMenuIdentifier {
-        main.never()
-    }
-}
-
-/// `any UIKit.UIMenuLeaf`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIMenuLeaf", main_actor)
-)]
-pub struct AnyUiMenuLeaf {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiMenuLeaf {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiMenuLeaf {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiMenuLeaf) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-/// `UIKit.UIMenu.Options`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIMenu.Options", options))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiMenuOptions(pub usize);
-
-impl std::ops::BitOr for UiMenuOptions {
-    type Output = UiMenuOptions;
-
-    fn bitor(self, other: UiMenuOptions) -> UiMenuOptions {
-        UiMenuOptions(self.0 | other.0)
-    }
-}
-
-impl UiMenuOptions {
-    /// `UIKit.UIMenu.Options.displayInline`.
-    pub const DISPLAY_INLINE: UiMenuOptions = UiMenuOptions(1);
-
-    /// `UIKit.UIMenu.Options.destructive`.
-    pub const DESTRUCTIVE: UiMenuOptions = UiMenuOptions(2);
-
-    /// `UIKit.UIMenu.Options.singleSelection`.
-    pub const SINGLE_SELECTION: UiMenuOptions = UiMenuOptions(32);
-
-    /// `UIKit.UIMenu.Options.displayAsPalette`.
-    pub const DISPLAY_AS_PALETTE: UiMenuOptions = UiMenuOptions(128);
 }

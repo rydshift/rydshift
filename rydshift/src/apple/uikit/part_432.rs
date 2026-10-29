@@ -4,142 +4,156 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextView {
-    /// Sets `UIKit.UITextView.enablesReturnKeyAutomatically`.
+    /// Sets `UIKit.UITextView.adjustsFontForContentSizeCategory`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
+        rydshift_tool::apple(property = "adjustsFontForContentSizeCategory", set)
     )]
-    pub fn set_enables_return_key_automatically(&self, value: bool) {
+    pub fn set_adjusts_font_for_content_size_category(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.isSecureTextEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
-    pub fn is_secure_text_entry(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.isSecureTextEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
-    pub fn set_is_secure_text_entry(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textContentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
-    pub fn text_content_type(&self) -> Option<UiTextContentType> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.textContentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
-    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.passwordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
-    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.passwordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
-    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.allowsNumberPadPopover`.
+    /// `UIKit.UITextView.findInteraction(_:sessionFor:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "allowsNumberPadPopover",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "findInteraction(_:sessionFor:)")
     )]
-    pub fn allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
+    pub fn find_interaction_session_for(
+        &self,
+        interaction: &UiFindInteraction,
+        view: &UiView,
+    ) -> Option<UiFindSession> {
+        let _ = (interaction, view);
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextView.allowsNumberPadPopover`.
+    /// `UIKit.UITextView.findInteraction(_:didBegin:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "allowsNumberPadPopover",
-            set,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "findInteraction(_:didBegin:)")
     )]
-    pub fn set_allows_number_pad_popover(&self, since: SinceIos26_0Catalyst26_0, value: bool) {
-        let _ = (since, value);
+    pub fn find_interaction_did_begin(
+        &self,
+        interaction: &UiFindInteraction,
+        session: &UiFindSession,
+    ) {
+        let _ = (interaction, session);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.pasteDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteDelegate"))]
-    pub fn paste_delegate(&self) -> Option<AnyUiTextPasteDelegate> {
+    /// `UIKit.UITextView.findInteraction(_:didEnd:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "findInteraction(_:didEnd:)"))]
+    pub fn find_interaction_did_end(
+        &self,
+        interaction: &UiFindInteraction,
+        session: &UiFindSession,
+    ) {
+        let _ = (interaction, session);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.hasText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasText"))]
+    pub fn has_text(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.insertText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertText(_:)"))]
+    pub fn insert_text(&self, text: &str) {
+        let _ = text;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.deleteBackward()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward()"))]
+    pub fn delete_backward(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule"))]
+    pub fn sizing_rule(&self) -> UiLetterformAwareSizingRule {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.sizingRule`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sizingRule", set))]
+    pub fn set_sizing_rule(&self, value: UiLetterformAwareSizingRule) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textDragDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate"))]
+    pub fn text_drag_delegate(&self) -> Option<AnyUiTextDragDelegate> {
         match self.absent {}
     }
 }
 
 impl UiTextView {
-    /// Sets `UIKit.UITextView.pasteDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteDelegate", set))]
-    pub fn set_paste_delegate(&self, value: Option<&AnyUiTextPasteDelegate>) {
+    /// Sets `UIKit.UITextView.textDragDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate", set))]
+    pub fn set_text_drag_delegate(&self, value: Option<&AnyUiTextDragDelegate>) {
         let _ = value;
         match self.absent {}
     }
-}
 
-/// `UIKit.UITextView.BorderStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextView.BorderStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiTextViewBorderStyle(pub isize);
-
-impl UiTextViewBorderStyle {
-    /// `UIKit.UITextView.BorderStyle.none`.
-    pub const NONE: UiTextViewBorderStyle = UiTextViewBorderStyle(0);
-}
-
-/// `any UIKit.UITextViewDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UITextViewDelegate", main_actor)
-)]
-pub struct AnyUiTextViewDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiTextViewDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `UIKit.UITextView.textDragInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragInteraction"))]
+    pub fn text_drag_interaction(&self) -> Option<UiDragInteraction> {
         match self.absent {}
     }
-}
 
-impl AnyUiTextViewDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiTextViewDelegate) -> bool {
-        let _ = other;
+    /// `UIKit.UITextView.isTextDragActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDragActive"))]
+    pub fn is_text_drag_active(&self) -> bool {
         match self.absent {}
     }
-}
 
-impl AnyUiTextViewDelegate {
-    /// An object that conforms to `UIKit.UITextViewDelegate` by `value`'s impl of `UiTextViewDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiTextViewDelegate>(main: MainThread, value: T) -> AnyUiTextViewDelegate {
+    /// `UIKit.UITextView.textDragOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions"))]
+    pub fn text_drag_options(&self) -> UiTextDragOptions {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.textDragOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
+    pub fn set_text_drag_options(&self, value: UiTextDragOptions) {
         let _ = value;
-        main.never()
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textDropDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate"))]
+    pub fn text_drop_delegate(&self) -> Option<AnyUiTextDropDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.textDropDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate", set))]
+    pub fn set_text_drop_delegate(&self, value: Option<&AnyUiTextDropDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textDropInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
+    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.isTextDropActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
+    pub fn is_text_drop_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.text(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
+    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
     }
 }

@@ -4,79 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// Sets `AppKit.NSWindow.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
-    pub fn subtitle(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.subtitle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
-    pub fn set_subtitle(&self, value: &str) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.titleVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility"))]
-    pub fn title_visibility(&self) -> NsWindowTitleVisibility {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.titleVisibility`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "titleVisibility", set))]
-    pub fn set_title_visibility(&self, value: NsWindowTitleVisibility) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.titlebarAppearsTransparent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarAppearsTransparent")
-    )]
-    pub fn titlebar_appears_transparent(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.titlebarAppearsTransparent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "titlebarAppearsTransparent", set)
-    )]
-    pub fn set_titlebar_appears_transparent(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.toolbarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle"))]
-    pub fn toolbar_style(&self) -> NsWindowToolbarStyle {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.toolbarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarStyle", set))]
-    pub fn set_toolbar_style(&self, value: NsWindowToolbarStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.contentLayoutRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentLayoutRect"))]
-    pub fn content_layout_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.titlebarAccessoryViewControllers`.
     #[cfg_attr(
         rydshift,
@@ -169,6 +96,76 @@ impl NsWindow {
     )]
     pub fn set_title_with_represented_filename(&self, filename: &str) {
         let _ = filename;
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.isExcludedFromWindowsMenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExcludedFromWindowsMenu"))]
+    pub fn is_excluded_from_windows_menu(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.isExcludedFromWindowsMenu`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isExcludedFromWindowsMenu", set)
+    )]
+    pub fn set_is_excluded_from_windows_menu(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.contentView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView"))]
+    pub fn content_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.contentView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "contentView", set))]
+    pub fn set_content_view(&self, value: Option<&NsView>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsWindowDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsWindowDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.windowNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNumber"))]
+    pub fn window_number(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.styleMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask"))]
+    pub fn style_mask(&self) -> NsWindowStyleMask {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.styleMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "styleMask", set))]
+    pub fn set_style_mask(&self, value: NsWindowStyleMask) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.fieldEditor(_:for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fieldEditor(_:for:)"))]
+    pub fn field_editor(&self, create_flag: bool, object: Option<&NsObject>) -> Option<NsText> {
+        let _ = (create_flag, object);
         match self.absent {}
     }
 }

@@ -4,153 +4,128 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsObject {
-    /// `ObjectiveC.NSObject.accessibilityTextualContext`.
+    /// `ObjectiveC.NSObject.accessibilityCustomRotors`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityTextualContext",
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(property = "accessibilityCustomRotors", main_actor, module = "UIKit")
     )]
-    pub fn accessibility_textual_context(
+    pub fn accessibility_custom_rotors(
         &self,
         main: MainThread,
-    ) -> Option<UiAccessibilityTextualContext> {
+    ) -> Option<Vec<UiAccessibilityCustomRotor>> {
         main.never()
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityTextualContext`.
+    /// Sets `ObjectiveC.NSObject.accessibilityCustomRotors`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "accessibilityTextualContext",
+            property = "accessibilityCustomRotors",
             set,
             main_actor,
             module = "UIKit"
         )
     )]
-    pub fn set_accessibility_textual_context(
+    pub fn set_accessibility_custom_rotors(
         &self,
         main: MainThread,
-        value: Option<&UiAccessibilityTextualContext>,
+        value: Option<&[&UiAccessibilityCustomRotor]>,
     ) {
         let _ = value;
         main.never()
     }
 
-    /// `ObjectiveC.NSObject.accessibilityDirectTouchOptions`.
+    /// `ObjectiveC.NSObject.isAccessibilityElement`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityDirectTouchOptions",
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(property = "isAccessibilityElement", main_actor, module = "UIKit")
     )]
-    pub fn accessibility_direct_touch_options(
-        &self,
-        main: MainThread,
-    ) -> UiAccessibilityDirectTouchOptions {
+    pub fn is_accessibility_element(&self, main: MainThread) -> bool {
         main.never()
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityDirectTouchOptions`.
+    /// Sets `ObjectiveC.NSObject.isAccessibilityElement`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "accessibilityDirectTouchOptions",
+            property = "isAccessibilityElement",
             set,
             main_actor,
             module = "UIKit"
         )
     )]
-    pub fn set_accessibility_direct_touch_options(
-        &self,
-        main: MainThread,
-        value: UiAccessibilityDirectTouchOptions,
-    ) {
+    pub fn set_is_accessibility_element(&self, main: MainThread, value: bool) {
         let _ = value;
         main.never()
     }
 
-    /// `ObjectiveC.NSObject.accessibilityExpandedStatus`.
+    /// `ObjectiveC.NSObject.accessibilityLabel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityLabel", main_actor, module = "UIKit")
+    )]
+    pub fn accessibility_label(&self, main: MainThread) -> Option<String> {
+        main.never()
+    }
+
+    /// Sets `ObjectiveC.NSObject.accessibilityLabel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityLabel", set, main_actor, module = "UIKit")
+    )]
+    pub fn set_accessibility_label(&self, main: MainThread, value: Option<&str>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `ObjectiveC.NSObject.accessibilityAttributedLabel`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "accessibilityExpandedStatus",
+            property = "accessibilityAttributedLabel",
             main_actor,
             module = "UIKit"
         )
     )]
-    pub fn accessibility_expanded_status(&self, main: MainThread) -> UiAccessibilityExpandedStatus {
+    pub fn accessibility_attributed_label(&self, main: MainThread) -> Option<NsAttributedString> {
         main.never()
     }
 
-    /// Sets `ObjectiveC.NSObject.accessibilityExpandedStatus`.
+    /// Sets `ObjectiveC.NSObject.accessibilityAttributedLabel`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "accessibilityExpandedStatus",
+            property = "accessibilityAttributedLabel",
             set,
             main_actor,
             module = "UIKit"
         )
     )]
-    pub fn set_accessibility_expanded_status(
+    pub fn set_accessibility_attributed_label(
         &self,
         main: MainThread,
-        value: UiAccessibilityExpandedStatus,
+        value: Option<&NsAttributedString>,
     ) {
         let _ = value;
         main.never()
     }
 
-    /// `ObjectiveC.NSObject.accessibilityElementDidBecomeFocused()`.
+    /// `ObjectiveC.NSObject.accessibilityHint`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "accessibilityElementDidBecomeFocused()",
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(property = "accessibilityHint", main_actor, module = "UIKit")
     )]
-    pub fn accessibility_element_did_become_focused(&self, main: MainThread) {
+    pub fn accessibility_hint(&self, main: MainThread) -> Option<String> {
         main.never()
     }
 
-    /// `ObjectiveC.NSObject.accessibilityElementDidLoseFocus()`.
+    /// Sets `ObjectiveC.NSObject.accessibilityHint`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "accessibilityElementDidLoseFocus()",
-            main_actor,
-            module = "UIKit"
-        )
+        rydshift_tool::apple(property = "accessibilityHint", set, main_actor, module = "UIKit")
     )]
-    pub fn accessibility_element_did_lose_focus(&self, main: MainThread) {
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityElementIsFocused()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "accessibilityElementIsFocused()",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_element_is_focused(&self, main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityActivate()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityActivate()", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_activate(&self, main: MainThread) -> bool {
+    pub fn set_accessibility_hint(&self, main: MainThread, value: Option<&str>) {
+        let _ = value;
         main.never()
     }
 }

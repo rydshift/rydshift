@@ -129,6 +129,12 @@ impl UiSpringLoadedInteraction {
         match self.absent {}
     }
 
+    /// `UIKit.UISpringLoadedInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiSpringLoadedInteraction {
+        main.never()
+    }
+
     /// `UIKit.UISpringLoadedInteraction.view`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
     pub fn view(&self) -> Option<UiView> {

@@ -4,186 +4,229 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.updateConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConstraints()"))]
-    pub fn update_constraints(&self) {
+    /// `AppKit.NSView.viewDidHide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidHide()"))]
+    pub fn view_did_hide(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.needsUpdateConstraints`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsUpdateConstraints"))]
-    pub fn needs_update_constraints(&self) -> bool {
+    /// `AppKit.NSView.viewDidUnhide()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidUnhide()"))]
+    pub fn view_did_unhide(&self) {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.needsUpdateConstraints`.
+    /// `AppKit.NSView.addSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSubview(_:)"))]
+    pub fn add_subview(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.addSubview(_:positioned:relativeTo:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "needsUpdateConstraints", set)
+        rydshift_tool::apple(method = "addSubview(_:positioned:relativeTo:)")
     )]
-    pub fn set_needs_update_constraints(&self, value: bool) {
-        let _ = value;
+    pub fn add_subview_positioned_relative_to(
+        &self,
+        view: &NsView,
+        place: NsWindowOrderingMode,
+        other_view: Option<&NsView>,
+    ) {
+        let _ = (view, place, other_view);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints")
-    )]
-    pub fn translates_autoresizing_mask_into_constraints(&self) -> bool {
+    /// `AppKit.NSView.viewWillMove(toWindow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillMove(toWindow:)"))]
+    pub fn view_will_move_to_window(&self, new_window: Option<&NsWindow>) {
+        let _ = new_window;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints", set)
-    )]
-    pub fn set_translates_autoresizing_mask_into_constraints(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.viewDidMoveToWindow()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidMoveToWindow()"))]
+    pub fn view_did_move_to_window(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.requiresConstraintBasedLayout`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "requiresConstraintBasedLayout")
-    )]
-    pub fn requires_constraint_based_layout(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `AppKit.NSView.alignmentRect(forFrame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignmentRect(forFrame:)"))]
-    pub fn alignment_rect(&self, frame: CgRect) -> CgRect {
-        let _ = frame;
+    /// `AppKit.NSView.viewWillMove(toSuperview:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillMove(toSuperview:)"))]
+    pub fn view_will_move_to_superview(&self, new_superview: Option<&NsView>) {
+        let _ = new_superview;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.frame(forAlignmentRect:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(forAlignmentRect:)"))]
-    pub fn frame_for_alignment_rect(&self, alignment_rect: CgRect) -> CgRect {
-        let _ = alignment_rect;
+    /// `AppKit.NSView.viewDidMoveToSuperview()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidMoveToSuperview()"))]
+    pub fn view_did_move_to_superview(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.alignmentRectInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
-    pub fn alignment_rect_insets(&self) -> NsEdgeInsets {
+    /// `AppKit.NSView.didAddSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didAddSubview(_:)"))]
+    pub fn did_add_subview(&self, subview: &NsView) {
+        let _ = subview;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.firstBaselineOffsetFromTop`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "firstBaselineOffsetFromTop")
-    )]
-    pub fn first_baseline_offset_from_top(&self) -> f64 {
+    /// `AppKit.NSView.willRemoveSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willRemoveSubview(_:)"))]
+    pub fn will_remove_subview(&self, subview: &NsView) {
+        let _ = subview;
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.lastBaselineOffsetFromBottom`.
+    /// `AppKit.NSView.removeFromSuperview()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromSuperview()"))]
+    pub fn remove_from_superview(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.replaceSubview(_:with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceSubview(_:with:)"))]
+    pub fn replace_subview(&self, old_view: &NsView, new_view: &NsView) {
+        let _ = (old_view, new_view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.removeFromSuperviewWithoutNeedingDisplay()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "lastBaselineOffsetFromBottom")
+        rydshift_tool::apple(method = "removeFromSuperviewWithoutNeedingDisplay()")
     )]
-    pub fn last_baseline_offset_from_bottom(&self) -> f64 {
+    pub fn remove_from_superview_without_needing_display(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.baselineOffsetFromBottom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineOffsetFromBottom"))]
-    pub fn baseline_offset_from_bottom(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.intrinsicContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intrinsicContentSize"))]
-    pub fn intrinsic_content_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.invalidateIntrinsicContentSize()`.
+    /// `AppKit.NSView.viewDidChangeBackingProperties()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "invalidateIntrinsicContentSize()")
+        rydshift_tool::apple(method = "viewDidChangeBackingProperties()")
     )]
-    pub fn invalidate_intrinsic_content_size(&self) {
+    pub fn view_did_change_backing_properties(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.contentHuggingPriority(for:)`.
+    /// `AppKit.NSView.postsFrameChangedNotifications`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "contentHuggingPriority(for:)")
+        rydshift_tool::apple(property = "postsFrameChangedNotifications")
     )]
-    pub fn content_hugging_priority(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> NsLayoutConstraintPriority {
-        let _ = orientation;
+    pub fn posts_frame_changed_notifications(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setContentHuggingPriority(_:for:)`.
+    /// Sets `AppKit.NSView.postsFrameChangedNotifications`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setContentHuggingPriority(_:for:)")
+        rydshift_tool::apple(property = "postsFrameChangedNotifications", set)
     )]
-    pub fn set_content_hugging_priority(
-        &self,
-        priority: &NsLayoutConstraintPriority,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (priority, orientation);
+    pub fn set_posts_frame_changed_notifications(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.contentCompressionResistancePriority(for:)`.
+    /// `AppKit.NSView.resizeSubviews(withOldSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "contentCompressionResistancePriority(for:)")
+        rydshift_tool::apple(method = "resizeSubviews(withOldSize:)")
     )]
-    pub fn content_compression_resistance_priority(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> NsLayoutConstraintPriority {
-        let _ = orientation;
+    pub fn resize_subviews(&self, old_size: CgSize) {
+        let _ = old_size;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setContentCompressionResistancePriority(_:for:)`.
+    /// `AppKit.NSView.resize(withOldSuperviewSize:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setContentCompressionResistancePriority(_:for:)")
+        rydshift_tool::apple(method = "resize(withOldSuperviewSize:)")
     )]
-    pub fn set_content_compression_resistance_priority(
-        &self,
-        priority: &NsLayoutConstraintPriority,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (priority, orientation);
+    pub fn resize(&self, old_size: CgSize) {
+        let _ = old_size;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isHorizontalContentSizeConstraintActive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isHorizontalContentSizeConstraintActive")
-    )]
-    pub fn is_horizontal_content_size_constraint_active(&self) -> bool {
+    /// `AppKit.NSView.autoresizesSubviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizesSubviews"))]
+    pub fn autoresizes_subviews(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.isHorizontalContentSizeConstraintActive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isHorizontalContentSizeConstraintActive", set)
-    )]
-    pub fn set_is_horizontal_content_size_constraint_active(&self, value: bool) {
+    /// Sets `AppKit.NSView.autoresizesSubviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizesSubviews", set))]
+    pub fn set_autoresizes_subviews(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.autoresizingMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizingMask"))]
+    pub fn autoresizing_mask(&self) -> NsViewAutoresizingMask {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.autoresizingMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autoresizingMask", set))]
+    pub fn set_autoresizing_mask(&self, value: NsViewAutoresizingMask) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setFrameOrigin(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameOrigin(_:)"))]
+    pub fn set_frame_origin(&self, new_origin: CgPoint) {
+        let _ = new_origin;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setFrameSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFrameSize(_:)"))]
+    pub fn set_frame_size(&self, new_size: CgSize) {
+        let _ = new_size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame", set))]
+    pub fn set_frame(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.frameRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameRotation"))]
+    pub fn frame_rotation(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.frameRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameRotation", set))]
+    pub fn set_frame_rotation(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.frameCenterRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameCenterRotation"))]
+    pub fn frame_center_rotation(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.frameCenterRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frameCenterRotation", set))]
+    pub fn set_frame_center_rotation(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }

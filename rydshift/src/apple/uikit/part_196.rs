@@ -3,6 +3,128 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
+impl UiFont {
+    /// `UIKit.UIFont.descender`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "descender"))]
+    pub fn descender(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFont.capHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capHeight"))]
+    pub fn cap_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFont.xHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xHeight"))]
+    pub fn x_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFont.lineHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lineHeight"))]
+    pub fn line_height(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFont.leading`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading"))]
+    pub fn leading(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFont.withSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSize(_:)"))]
+    pub fn with_size(&self, font_size: f64) -> UiFont {
+        let _ = font_size;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFont.init(descriptor:size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(descriptor:size:)"))]
+    pub fn with_descriptor_size(
+        platform: Platform,
+        descriptor: &UiFontDescriptor,
+        point_size: f64,
+    ) -> UiFont {
+        let _ = (descriptor, point_size);
+        platform.never()
+    }
+
+    /// `UIKit.UIFont.fontDescriptor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontDescriptor"))]
+    pub fn font_descriptor(&self) -> UiFontDescriptor {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFont.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<UiFont> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `UIKit.UIFont.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UiFont {
+        platform.never()
+    }
+}
+
+impl UiFont {
+    /// `UIKit.UIFont.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIFont.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIFontDescriptor`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIFontDescriptor"))]
+pub struct UiFontDescriptor {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiFontDescriptor {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiFontDescriptor {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UIFontDescriptor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiFontDescriptor> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiFontDescriptor) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
 impl UiFontDescriptor {
     /// `UIKit.UIFontDescriptor.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
@@ -89,87 +211,5 @@ impl UiFontDescriptor {
     ) -> UiFontDescriptor {
         let _ = (style, trait_collection);
         platform.never()
-    }
-}
-
-impl UiFontDescriptor {
-    /// `UIKit.UIFontDescriptor.withSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSize(_:)"))]
-    pub fn with_size(&self, new_point_size: f64) -> UiFontDescriptor {
-        let _ = new_point_size;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontDescriptor.withMatrix(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "withMatrix(_:)", available = "iOS 18.0")
-    )]
-    pub fn with_matrix(&self, matrix: CgAffineTransform) -> UiFontDescriptor {
-        let _ = matrix;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontDescriptor.withFace(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withFace(_:)"))]
-    pub fn with_face(&self, new_face: &str) -> UiFontDescriptor {
-        let _ = new_face;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontDescriptor.withFamily(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withFamily(_:)"))]
-    pub fn with_family(&self, new_family: &str) -> UiFontDescriptor {
-        let _ = new_family;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontDescriptor.withSymbolicTraits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSymbolicTraits(_:)"))]
-    pub fn with_symbolic_traits(
-        &self,
-        symbolic_traits: UiFontDescriptorSymbolicTraits,
-    ) -> Option<UiFontDescriptor> {
-        let _ = symbolic_traits;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontDescriptor.withDesign(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withDesign(_:)"))]
-    pub fn with_design(&self, design: &UiFontDescriptorSystemDesign) -> Option<UiFontDescriptor> {
-        let _ = design;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontDescriptor.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIFontDescriptor.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIFontDescriptor.AttributeName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIFontDescriptor.AttributeName")
-)]
-pub struct UiFontDescriptorAttributeName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiFontDescriptorAttributeName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

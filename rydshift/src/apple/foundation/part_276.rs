@@ -3,172 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Thread {
-    /// `Foundation.Thread.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Thread {
+impl StreamPropertyKey {
+    /// `Foundation.Stream.PropertyKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> StreamPropertyKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.Thread.detachNewThread(_:)`.
+    /// `Foundation.Stream.PropertyKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamPropertyKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.Stream.PropertyKey.socketSecurityLevelKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "detachNewThread(_:)", callback = "hopped")
+        rydshift_tool::apple(static_property = "socketSecurityLevelKey")
     )]
-    pub fn detach_new_thread(platform: Platform, block: Box<dyn FnMut()>) {
-        let _ = block;
+    pub fn socket_security_level_key(platform: Platform) -> StreamPropertyKey {
         platform.never()
     }
 
-    /// `Foundation.Thread.isMultiThreaded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "isMultiThreaded()"))]
-    pub fn is_multi_threaded(platform: Platform) -> bool {
-        platform.never()
-    }
-
-    /// `Foundation.Thread.threadDictionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "threadDictionary"))]
-    pub fn thread_dictionary(&self) -> NsMutableDictionary {
-        match self.absent {}
-    }
-
-    /// `Foundation.Thread.sleep(until:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "sleep(until:)"))]
-    pub fn sleep_until(platform: Platform, date: &Date) {
-        let _ = date;
-        platform.never()
-    }
-
-    /// `Foundation.Thread.sleep(forTimeInterval:)`.
+    /// `Foundation.Stream.PropertyKey.socksProxyConfigurationKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "sleep(forTimeInterval:)")
+        rydshift_tool::apple(static_property = "socksProxyConfigurationKey")
     )]
-    pub fn sleep_for_time_interval(platform: Platform, ti: f64) {
-        let _ = ti;
+    pub fn socks_proxy_configuration_key(platform: Platform) -> StreamPropertyKey {
         platform.never()
     }
 
-    /// `Foundation.Thread.exit()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "exit()"))]
-    pub fn exit(platform: Platform) {
-        platform.never()
-    }
-
-    /// `Foundation.Thread.qualityOfService`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService"))]
-    pub fn quality_of_service(&self) -> QualityOfService {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Thread.qualityOfService`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "qualityOfService", set))]
-    pub fn set_quality_of_service(&self, value: QualityOfService) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Thread.callStackReturnAddresses`.
+    /// `Foundation.Stream.PropertyKey.dataWrittenToMemoryStreamKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "callStackReturnAddresses")
+        rydshift_tool::apple(static_property = "dataWrittenToMemoryStreamKey")
     )]
-    pub fn call_stack_return_addresses(platform: Platform) -> Vec<NsNumber> {
+    pub fn data_written_to_memory_stream_key(platform: Platform) -> StreamPropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.Stream.PropertyKey.fileCurrentOffsetKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fileCurrentOffsetKey")
+    )]
+    pub fn file_current_offset_key(platform: Platform) -> StreamPropertyKey {
+        platform.never()
+    }
+
+    /// `Foundation.Stream.PropertyKey.networkServiceType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "networkServiceType"))]
+    pub fn network_service_type(platform: Platform) -> StreamPropertyKey {
         platform.never()
     }
 }
 
-impl Thread {
-    /// `Foundation.Thread.callStackSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "callStackSymbols"))]
-    pub fn call_stack_symbols(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-
-    /// `Foundation.Thread.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Thread.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Thread.stackSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackSize"))]
-    pub fn stack_size(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Thread.stackSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stackSize", set))]
-    pub fn set_stack_size(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Thread.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Thread {
-        platform.never()
-    }
-
-    /// `Foundation.Thread.init(block:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(block:)", callback = "hopped")
-    )]
-    pub fn with_block(platform: Platform, block: Box<dyn FnMut()>) -> Thread {
-        let _ = block;
-        platform.never()
-    }
-
-    /// `Foundation.Thread.isExecuting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isExecuting"))]
-    pub fn is_executing(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Thread.isFinished`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFinished"))]
-    pub fn is_finished(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Thread.isCancelled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCancelled"))]
-    pub fn is_cancelled(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl Thread {
-    /// `Foundation.Thread.cancel()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
-    pub fn cancel(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.Thread.start()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "start()"))]
-    pub fn start(&self) {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.TimeZone`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TimeZone"))]
-pub struct TimeZone {
+/// `Foundation.StreamSocketSecurityLevel`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StreamSocketSecurityLevel")
+)]
+pub struct StreamSocketSecurityLevel {
     pub(crate) absent: Absent,
 }
 
-impl Clone for TimeZone {
+impl Clone for StreamSocketSecurityLevel {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
+
+impl StreamSocketSecurityLevel {
+    /// `Foundation.StreamSocketSecurityLevel.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamSocketSecurityLevel {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.none`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "none"))]
+    pub fn none(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.ssLv2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ssLv2"))]
+    pub fn ss_lv2(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.ssLv3`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ssLv3"))]
+    pub fn ss_lv3(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.tlSv1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tlSv1"))]
+    pub fn tl_sv1(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSocketSecurityLevel.negotiatedSSL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "negotiatedSSL"))]
+    pub fn negotiated_ssl(platform: Platform) -> StreamSocketSecurityLevel {
+        platform.never()
+    }
+}
+
+/// `Foundation.StreamSOCKSProxyConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StreamSOCKSProxyConfiguration")
+)]
+pub struct StreamSocksProxyConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for StreamSocksProxyConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl StreamSocksProxyConfiguration {
+    /// `Foundation.StreamSOCKSProxyConfiguration.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamSocksProxyConfiguration {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.hostKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hostKey"))]
+    pub fn host_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.portKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "portKey"))]
+    pub fn port_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.versionKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "versionKey"))]
+    pub fn version_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.userKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userKey"))]
+    pub fn user_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyConfiguration.passwordKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "passwordKey"))]
+    pub fn password_key(platform: Platform) -> StreamSocksProxyConfiguration {
+        platform.never()
+    }
+}
+
+/// `Foundation.StreamSOCKSProxyVersion`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.StreamSOCKSProxyVersion")
+)]
+pub struct StreamSocksProxyVersion {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for StreamSocksProxyVersion {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl StreamSocksProxyVersion {
+    /// `Foundation.StreamSOCKSProxyVersion.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> StreamSocksProxyVersion {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyVersion.version4`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "version4"))]
+    pub fn version4(platform: Platform) -> StreamSocksProxyVersion {
+        platform.never()
+    }
+
+    /// `Foundation.StreamSOCKSProxyVersion.version5`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "version5"))]
+    pub fn version5(platform: Platform) -> StreamSocksProxyVersion {
+        platform.never()
+    }
+}
+
+/// `Foundation.Stream.Status`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.Stream.Status"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct StreamStatus(pub usize);

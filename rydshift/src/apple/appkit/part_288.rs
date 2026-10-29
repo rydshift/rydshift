@@ -4,19 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsPasteboardPasteboardType {
-    /// `AppKit.NSPasteboard.PasteboardType.fileNameType(forPathExtension:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "fileNameType(forPathExtension:)")
-    )]
-    pub fn file_name_type(
-        platform: Platform,
-        file_type: &str,
-    ) -> Option<NsPasteboardPasteboardType> {
-        let _ = file_type;
-        platform.never()
-    }
-
     /// `AppKit.NSPasteboard.PasteboardType.fileContentsType(forPathExtension:)`.
     #[cfg_attr(
         rydshift,
@@ -46,6 +33,15 @@ impl NsPasteboardPasteboardType {
         pboard_types: &[&NsPasteboardPasteboardType],
     ) -> Option<Vec<String>> {
         let _ = pboard_types;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.PasteboardType.findPanelSearchOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "findPanelSearchOptions")
+    )]
+    pub fn find_panel_search_options(platform: Platform) -> NsPasteboardPasteboardType {
         platform.never()
     }
 }
@@ -236,4 +232,18 @@ impl std::ops::BitOr for NsPasteboardReadingOptions {
     fn bitor(self, other: NsPasteboardReadingOptions) -> NsPasteboardReadingOptions {
         NsPasteboardReadingOptions(self.0 | other.0)
     }
+}
+
+impl NsPasteboardReadingOptions {
+    /// `AppKit.NSPasteboard.ReadingOptions.asData`.
+    pub const AS_DATA: NsPasteboardReadingOptions = NsPasteboardReadingOptions(0);
+
+    /// `AppKit.NSPasteboard.ReadingOptions.asString`.
+    pub const AS_STRING: NsPasteboardReadingOptions = NsPasteboardReadingOptions(1);
+
+    /// `AppKit.NSPasteboard.ReadingOptions.asPropertyList`.
+    pub const AS_PROPERTY_LIST: NsPasteboardReadingOptions = NsPasteboardReadingOptions(2);
+
+    /// `AppKit.NSPasteboard.ReadingOptions.asKeyedArchive`.
+    pub const AS_KEYED_ARCHIVE: NsPasteboardReadingOptions = NsPasteboardReadingOptions(4);
 }

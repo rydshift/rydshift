@@ -128,6 +128,12 @@ impl UiCommand {
         main.never()
     }
 
+    /// `UIKit.UICommand.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCommand {
+        main.never()
+    }
+
     /// `UIKit.UICommand.selectedImage`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedImage"))]
     pub fn selected_image(&self) -> Option<UiImage> {

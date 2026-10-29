@@ -3,146 +3,35 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiStepper {
-    /// `UIKit.UIStepper.maximumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue"))]
-    pub fn maximum_value(&self) -> f64 {
-        match self.absent {}
-    }
+impl UiStackViewDistribution {
+    /// `UIKit.UIStackView.Distribution.fill`.
+    pub const FILL: UiStackViewDistribution = UiStackViewDistribution(0);
 
-    /// Sets `UIKit.UIStepper.maximumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumValue", set))]
-    pub fn set_maximum_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIStackView.Distribution.fillEqually`.
+    pub const FILL_EQUALLY: UiStackViewDistribution = UiStackViewDistribution(1);
 
-    /// `UIKit.UIStepper.stepValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stepValue"))]
-    pub fn step_value(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `UIKit.UIStackView.Distribution.fillProportionally`.
+    pub const FILL_PROPORTIONALLY: UiStackViewDistribution = UiStackViewDistribution(2);
 
-    /// Sets `UIKit.UIStepper.stepValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stepValue", set))]
-    pub fn set_step_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIStackView.Distribution.equalSpacing`.
+    pub const EQUAL_SPACING: UiStackViewDistribution = UiStackViewDistribution(3);
 
-    /// `UIKit.UIStepper.setBackgroundImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBackgroundImage(_:for:)"))]
-    pub fn set_background_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.backgroundImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "backgroundImage(for:)"))]
-    pub fn background_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.setDividerImage(_:forLeftSegmentState:rightSegmentState:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDividerImage(_:forLeftSegmentState:rightSegmentState:)")
-    )]
-    pub fn set_divider_image(
-        &self,
-        image: Option<&UiImage>,
-        left_state: UiControlState,
-        right_state: UiControlState,
-    ) {
-        let _ = (image, left_state, right_state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.dividerImage(forLeftSegmentState:rightSegmentState:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "dividerImage(forLeftSegmentState:rightSegmentState:)")
-    )]
-    pub fn divider_image(&self, state: UiControlState, state_: UiControlState) -> Option<UiImage> {
-        let _ = (state, state_);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.setIncrementImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIncrementImage(_:for:)"))]
-    pub fn set_increment_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.incrementImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "incrementImage(for:)"))]
-    pub fn increment_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
+    /// `UIKit.UIStackView.Distribution.equalCentering`.
+    pub const EQUAL_CENTERING: UiStackViewDistribution = UiStackViewDistribution(4);
 }
 
-impl UiStepper {
-    /// `UIKit.UIStepper.setDecrementImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDecrementImage(_:for:)"))]
-    pub fn set_decrement_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.decrementImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "decrementImage(for:)"))]
-    pub fn decrement_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStepper.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStepper {
-        let _ = frame;
-        main.never()
-    }
-
-    /// `UIKit.UIStepper.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiStepper> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIStepper.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiStepper {
-        let _ = (frame, primary_action);
-        main.never()
-    }
-
-    /// `UIKit.UIStepper.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiStepper {
-        main.never()
-    }
-}
-
-/// `UIKit.UIStoryboard`.
+/// `UIKit.UIStandardTextCursorView`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UIStoryboard", main_actor)
+    rydshift_tool::apple(class = "UIKit.UIStandardTextCursorView", main_actor)
 )]
-pub struct UiStoryboard {
+pub struct UiStandardTextCursorView {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiStoryboard {
+impl Clone for UiStandardTextCursorView {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -150,62 +39,139 @@ impl Clone for UiStoryboard {
     }
 }
 
-impl UiStoryboard {
+impl UiStandardTextCursorView {
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
+        match self.absent {}
+    }
+
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UIStoryboard`.
+    /// The value, where `object` is a `UIKit.UIStandardTextCursorView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiStoryboard> {
+    pub fn downcast(object: &NsObject) -> Option<UiStandardTextCursorView> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiStoryboard) -> bool {
+    pub fn identical(&self, other: &UiStandardTextCursorView) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl UiStoryboard {
-    /// `UIKit.UIStoryboard.init(name:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:bundle:)"))]
-    pub fn with_name_bundle(
-        main: MainThread,
-        name: &str,
-        storyboard_bundle_or_nil: Option<&Bundle>,
-    ) -> UiStoryboard {
-        let _ = (name, storyboard_bundle_or_nil);
+impl UiStandardTextCursorView {
+    /// `UIKit.UIStandardTextCursorView.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame: CgRect) -> UiStandardTextCursorView {
+        let _ = frame;
         main.never()
     }
 
-    /// `UIKit.UIStoryboard.instantiateInitialViewController()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "instantiateInitialViewController()")
-    )]
-    pub fn instantiate_initial_view_controller(&self) -> Option<UiViewController> {
-        match self.absent {}
+    /// `UIKit.UIStandardTextCursorView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiStandardTextCursorView> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `UIKit.UIStoryboard.instantiateViewController(withIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "instantiateViewController(withIdentifier:)")
-    )]
-    pub fn instantiate_view_controller(&self, identifier: &str) -> UiViewController {
-        let _ = identifier;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIStoryboard.init()`.
+    /// `UIKit.UIStandardTextCursorView.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiStoryboard {
+    pub fn new(main: MainThread) -> UiStandardTextCursorView {
         main.never()
     }
+
+    /// `UIKit.UIStandardTextCursorView.isBlinking`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBlinking"))]
+    pub fn is_blinking(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIStandardTextCursorView.isBlinking`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isBlinking", set))]
+    pub fn set_is_blinking(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIStandardTextCursorView.resetBlinkAnimation()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetBlinkAnimation()"))]
+    pub fn reset_blink_animation(&self) {
+        match self.absent {}
+    }
+}
+
+/// `any UIKit.UIStateRestoring`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UIStateRestoring", main_actor)
+)]
+pub struct AnyUiStateRestoring {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiStateRestoring {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiStateRestoring {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiStateRestoring) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyUiStateRestoring {
+    /// An object that conforms to `UIKit.UIStateRestoring` by `value`'s impl of `UiStateRestoring`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiStateRestoring>(main: MainThread, value: T) -> AnyUiStateRestoring {
+        let _ = value;
+        main.never()
+    }
+}
+
+/// `UIKit.UIStateRestoring`, which a type conforms to through an adapter: `AnyUiStateRestoring::new`.
+#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "UIKit.UIStateRestoring"))]
+pub trait UiStateRestoring: Sized + 'static {
+    optional_requirement!("applicationFinishedRestoringState()" fn application_finished_restoring_state(&self, main: MainThread));
+    optional_requirement!("decodeRestorableState(with:)" fn decode_restorable_state(&self, main: MainThread, coder: NsCoder));
+    optional_requirement!("encodeRestorableState(with:)" fn encode_restorable_state(&self, main: MainThread, coder: NsCoder));
+}
+
+/// `UIKit.UIStatusBarAnimation`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UIStatusBarAnimation"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiStatusBarAnimation(pub isize);
+
+impl UiStatusBarAnimation {
+    /// `UIKit.UIStatusBarAnimation.none`.
+    pub const NONE: UiStatusBarAnimation = UiStatusBarAnimation(0);
+
+    /// `UIKit.UIStatusBarAnimation.fade`.
+    pub const FADE: UiStatusBarAnimation = UiStatusBarAnimation(1);
+
+    /// `UIKit.UIStatusBarAnimation.slide`.
+    pub const SLIDE: UiStatusBarAnimation = UiStatusBarAnimation(2);
 }

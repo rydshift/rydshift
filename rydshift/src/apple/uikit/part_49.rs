@@ -4,51 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiAccessibility {
-    /// `UIKit.UIAccessibility.isSpeakScreenEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isSpeakScreenEnabled", main_actor)
-    )]
-    pub fn is_speak_screen_enabled(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UIAccessibility.speakScreenStatusDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "speakScreenStatusDidChangeNotification")
-    )]
-    pub fn speak_screen_status_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.isShakeToUndoEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isShakeToUndoEnabled", main_actor)
-    )]
-    pub fn is_shake_to_undo_enabled(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UIAccessibility.shakeToUndoDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "shakeToUndoDidChangeNotification")
-    )]
-    pub fn shake_to_undo_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.isAssistiveTouchRunning`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isAssistiveTouchRunning", main_actor)
-    )]
-    pub fn is_assistive_touch_running(main: MainThread) -> bool {
-        main.never()
-    }
-
     /// `UIKit.UIAccessibility.assistiveTouchStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
@@ -97,9 +52,7 @@ impl UiAccessibility {
     pub fn on_off_switch_labels_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
-}
 
-impl UiAccessibility {
     /// `UIKit.UIAccessibility.hearingDevicePairedEar`.
     #[cfg_attr(
         rydshift,
@@ -120,28 +73,69 @@ impl UiAccessibility {
         platform.never()
     }
 
-    /// `UIKit.UIAccessibility.zoomFocusChanged(zoomType:toFrame:in:)`.
+    /// `UIKit.UIAccessibility.announcementDidFinishNotification`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "zoomFocusChanged(zoomType:toFrame:in:)", main_actor)
+        rydshift_tool::apple(static_property = "announcementDidFinishNotification")
     )]
-    pub fn zoom_focus_changed(
-        main: MainThread,
-        type_: UiAccessibilityZoomType,
-        frame: CgRect,
-        view: &UiView,
-    ) {
-        let _ = (type_, frame, view);
-        main.never()
+    pub fn announcement_did_finish_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
     }
 
-    /// `UIKit.UIAccessibility.registerGestureConflictWithZoom()`.
+    /// `UIKit.UIAccessibility.announcementStringValueUserInfoKey`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "registerGestureConflictWithZoom()", main_actor)
+        rydshift_tool::apple(static_property = "announcementStringValueUserInfoKey")
     )]
-    pub fn register_gesture_conflict_with_zoom(main: MainThread) {
-        main.never()
+    pub fn announcement_string_value_user_info_key(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.announcementWasSuccessfulUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "announcementWasSuccessfulUserInfoKey")
+    )]
+    pub fn announcement_was_successful_user_info_key(platform: Platform) -> String {
+        platform.never()
+    }
+}
+
+impl UiAccessibility {
+    /// `UIKit.UIAccessibility.elementFocusedNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "elementFocusedNotification")
+    )]
+    pub fn element_focused_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.focusedElementUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "focusedElementUserInfoKey")
+    )]
+    pub fn focused_element_user_info_key(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.unfocusedElementUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "unfocusedElementUserInfoKey")
+    )]
+    pub fn unfocused_element_user_info_key(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.assistiveTechnologyUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "assistiveTechnologyUserInfoKey")
+    )]
+    pub fn assistive_technology_user_info_key(platform: Platform) -> String {
+        platform.never()
     }
 }
 
@@ -220,5 +214,18 @@ impl AnyUiAccessibilityContainerDataTable {
     pub fn identical(&self, other: &AnyUiAccessibilityContainerDataTable) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl AnyUiAccessibilityContainerDataTable {
+    /// An object that conforms to `UIKit.UIAccessibilityContainerDataTable` by `value`'s impl of `UiAccessibilityContainerDataTable`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiAccessibilityContainerDataTable>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiAccessibilityContainerDataTable {
+        let _ = value;
+        main.never()
     }
 }

@@ -207,6 +207,12 @@ impl NsTextSelectionNavigation {
         let _ = (text_selection, direction, destination, allows_decomposition);
         match self.absent {}
     }
+
+    /// `UIKit.NSTextSelectionNavigation.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextSelectionNavigation {
+        platform.never()
+    }
 }
 
 /// `UIKit.NSTextSelectionNavigation.Destination`.
@@ -244,11 +250,3 @@ impl NsTextSelectionNavigationDestination {
     pub const DOCUMENT: NsTextSelectionNavigationDestination =
         NsTextSelectionNavigationDestination(6);
 }
-
-/// `UIKit.NSTextSelectionNavigation.Direction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.NSTextSelectionNavigation.Direction")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTextSelectionNavigationDirection(pub isize);

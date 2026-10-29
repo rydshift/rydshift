@@ -3,245 +3,171 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiViewController {
-    /// `UIKit.UIViewController.preferredInterfaceOrientationForPresentation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preferredInterfaceOrientationForPresentation")
-    )]
-    pub fn preferred_interface_orientation_for_presentation(&self) -> UiInterfaceOrientation {
-        match self.absent {}
-    }
+impl UiViewContentMode {
+    /// `UIKit.UIView.ContentMode.scaleToFill`.
+    pub const SCALE_TO_FILL: UiViewContentMode = UiViewContentMode(0);
 
-    /// `UIKit.UIViewController.setNeedsUpdateOfSupportedInterfaceOrientations()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNeedsUpdateOfSupportedInterfaceOrientations()")
-    )]
-    pub fn set_needs_update_of_supported_interface_orientations(&self) {
-        match self.absent {}
-    }
+    /// `UIKit.UIView.ContentMode.scaleAspectFit`.
+    pub const SCALE_ASPECT_FIT: UiViewContentMode = UiViewContentMode(1);
 
-    /// `UIKit.UIViewController.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing"))]
-    pub fn is_editing(&self) -> bool {
-        match self.absent {}
-    }
+    /// `UIKit.UIView.ContentMode.scaleAspectFill`.
+    pub const SCALE_ASPECT_FILL: UiViewContentMode = UiViewContentMode(2);
 
-    /// Sets `UIKit.UIViewController.isEditing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditing", set))]
-    pub fn set_is_editing(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `UIKit.UIView.ContentMode.redraw`.
+    pub const REDRAW: UiViewContentMode = UiViewContentMode(3);
 
-    /// `UIKit.UIViewController.setEditing(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEditing(_:animated:)"))]
-    pub fn set_editing(&self, editing: bool, animated: bool) {
-        let _ = (editing, animated);
-        match self.absent {}
-    }
+    /// `UIKit.UIView.ContentMode.center`.
+    pub const CENTER: UiViewContentMode = UiViewContentMode(4);
 
-    /// `UIKit.UIViewController.editButtonItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "editButtonItem"))]
-    pub fn edit_button_item(&self) -> UiBarButtonItem {
-        match self.absent {}
-    }
+    /// `UIKit.UIView.ContentMode.top`.
+    pub const TOP: UiViewContentMode = UiViewContentMode(5);
 
-    /// `UIKit.UIViewController.children`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "children"))]
-    pub fn children(&self) -> Vec<UiViewController> {
-        match self.absent {}
-    }
+    /// `UIKit.UIView.ContentMode.bottom`.
+    pub const BOTTOM: UiViewContentMode = UiViewContentMode(6);
 
-    /// `UIKit.UIViewController.addChild(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addChild(_:)"))]
-    pub fn add_child(&self, child_controller: &UiViewController) {
-        let _ = child_controller;
-        match self.absent {}
-    }
+    /// `UIKit.UIView.ContentMode.left`.
+    pub const LEFT: UiViewContentMode = UiViewContentMode(7);
 
-    /// `UIKit.UIViewController.removeFromParent()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFromParent()"))]
-    pub fn remove_from_parent(&self) {
-        match self.absent {}
-    }
+    /// `UIKit.UIView.ContentMode.right`.
+    pub const RIGHT: UiViewContentMode = UiViewContentMode(8);
 
-    /// `UIKit.UIViewController.beginAppearanceTransition(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "beginAppearanceTransition(_:animated:)")
-    )]
-    pub fn begin_appearance_transition(&self, is_appearing: bool, animated: bool) {
-        let _ = (is_appearing, animated);
+    /// `UIKit.UIView.ContentMode.topLeft`.
+    pub const TOP_LEFT: UiViewContentMode = UiViewContentMode(9);
+
+    /// `UIKit.UIView.ContentMode.topRight`.
+    pub const TOP_RIGHT: UiViewContentMode = UiViewContentMode(10);
+
+    /// `UIKit.UIView.ContentMode.bottomLeft`.
+    pub const BOTTOM_LEFT: UiViewContentMode = UiViewContentMode(11);
+
+    /// `UIKit.UIView.ContentMode.bottomRight`.
+    pub const BOTTOM_RIGHT: UiViewContentMode = UiViewContentMode(12);
+}
+
+/// `UIKit.UIViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UIViewController", main_actor)
+)]
+pub struct UiViewController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiViewController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
 impl UiViewController {
-    /// `UIKit.UIViewController.endAppearanceTransition()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endAppearanceTransition()"))]
-    pub fn end_appearance_transition(&self) {
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childForStatusBarStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childForStatusBarStyle"))]
-    pub fn child_for_status_bar_style(&self) -> Option<UiViewController> {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.childForStatusBarHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childForStatusBarHidden"))]
-    pub fn child_for_status_bar_hidden(&self) -> Option<UiViewController> {
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UIViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiViewController> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UIViewController.shouldAutomaticallyForwardAppearanceMethods`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldAutomaticallyForwardAppearanceMethods")
-    )]
-    pub fn should_automatically_forward_appearance_methods(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.willMove(toParent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(toParent:)"))]
-    pub fn will_move(&self, parent: Option<&UiViewController>) {
-        let _ = parent;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.didMove(toParent:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(toParent:)"))]
-    pub fn did_move(&self, parent: Option<&UiViewController>) {
-        let _ = parent;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.restorationIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "restorationIdentifier"))]
-    pub fn restoration_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.restorationIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "restorationIdentifier", set)
-    )]
-    pub fn set_restoration_identifier(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.encodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encodeRestorableState(with:)")
-    )]
-    pub fn encode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.decodeRestorableState(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "decodeRestorableState(with:)")
-    )]
-    pub fn decode_restorable_state(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiViewController) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
 impl UiViewController {
-    /// `UIKit.UIViewController.applicationFinishedRestoringState()`.
+    /// `UIKit.UIViewController.unregisterForTraitChanges(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "applicationFinishedRestoringState()")
+        rydshift_tool::apple(method = "unregisterForTraitChanges(_:)")
     )]
-    pub fn application_finished_restoring_state(&self) {
+    pub fn unregister_for_trait_changes(&self, registration: &AnyUiTraitChangeRegistration) {
+        let _ = registration;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.updateViewConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateViewConstraints()"))]
-    pub fn update_view_constraints(&self) {
+    /// `UIKit.UIViewController.traitOverrides`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitOverrides"))]
+    pub fn trait_overrides(&self) -> UiTraitOverrides {
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.transitioningDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transitioningDelegate"))]
-    pub fn transitioning_delegate(&self) -> Option<AnyUiViewControllerTransitioningDelegate> {
+    /// Sets `UIKit.UIViewController.traitOverrides`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "traitOverrides", set))]
+    pub fn set_trait_overrides(&self, value: &UiTraitOverrides) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewController.transitioningDelegate`.
+    /// `UIKit.UIViewController.setContentScrollView(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setContentScrollView(_:)"))]
+    pub fn set_content_scroll_view(&self, scroll_view: Option<&UiScrollView>) {
+        let _ = scroll_view;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.contentUnavailableConfigurationState`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "transitioningDelegate", set)
+        rydshift_tool::apple(property = "contentUnavailableConfigurationState")
     )]
-    pub fn set_transitioning_delegate(
+    pub fn content_unavailable_configuration_state(
         &self,
-        value: Option<&AnyUiViewControllerTransitioningDelegate>,
+    ) -> UiContentUnavailableConfigurationState {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.updateContentUnavailableConfiguration(using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "updateContentUnavailableConfiguration(using:)")
+    )]
+    pub fn update_content_unavailable_configuration(
+        &self,
+        state: &UiContentUnavailableConfigurationState,
     ) {
+        let _ = state;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.tabBarItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarItem"))]
+    pub fn tab_bar_item(&self) -> Option<UiTabBarItem> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UIViewController.tabBarItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarItem", set))]
+    pub fn set_tab_bar_item(&self, value: Option<&UiTabBarItem>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.additionalSafeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "additionalSafeAreaInsets"))]
-    pub fn additional_safe_area_insets(&self) -> UiEdgeInsets {
+    /// `UIKit.UIViewController.tabBarController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarController"))]
+    pub fn tab_bar_controller(&self) -> Option<UiTabBarController> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewController.additionalSafeAreaInsets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "additionalSafeAreaInsets", set)
-    )]
-    pub fn set_additional_safe_area_insets(&self, value: UiEdgeInsets) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.systemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "systemMinimumLayoutMargins")
-    )]
-    pub fn system_minimum_layout_margins(&self) -> NsDirectionalEdgeInsets {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewRespectsSystemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "viewRespectsSystemMinimumLayoutMargins")
-    )]
-    pub fn view_respects_system_minimum_layout_margins(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.viewRespectsSystemMinimumLayoutMargins`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "viewRespectsSystemMinimumLayoutMargins", set)
-    )]
-    pub fn set_view_respects_system_minimum_layout_margins(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.viewLayoutMarginsDidChange()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "viewLayoutMarginsDidChange()")
-    )]
-    pub fn view_layout_margins_did_change(&self) {
+    /// `UIKit.UIViewController.navigationItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationItem"))]
+    pub fn navigation_item(&self) -> UiNavigationItem {
         match self.absent {}
     }
 }

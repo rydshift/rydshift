@@ -177,35 +177,3 @@ impl UiContentUnavailableView {
         match self.absent {}
     }
 }
-
-impl UiContentUnavailableView {
-    /// `UIKit.UIContentUnavailableView.init(configuration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(configuration:)"))]
-    pub fn with_configuration(
-        main: MainThread,
-        configuration: &UiContentUnavailableConfiguration,
-    ) -> UiContentUnavailableView {
-        let _ = configuration;
-        main.never()
-    }
-
-    /// `UIKit.UIContentUnavailableView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> UiContentUnavailableView {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UIContentUnavailableView.isScrollEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled"))]
-    pub fn is_scroll_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIContentUnavailableView.isScrollEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isScrollEnabled", set))]
-    pub fn set_is_scroll_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}

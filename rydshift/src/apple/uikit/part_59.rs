@@ -3,100 +3,6 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiActionIdentifier {
-    /// `UIKit.UIAction.Identifier.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> UiActionIdentifier {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UiActionIdentifier {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.paste`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "paste", main_actor))]
-    pub fn paste(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndMatchStyle`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndMatchStyle", main_actor)
-    )]
-    pub fn paste_and_match_style(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndGo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndGo", main_actor)
-    )]
-    pub fn paste_and_go(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.pasteAndSearch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "pasteAndSearch", main_actor)
-    )]
-    pub fn paste_and_search(main: MainThread) -> UiActionIdentifier {
-        main.never()
-    }
-
-    /// `UIKit.UIAction.Identifier.newFromPasteboard`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "newFromPasteboard",
-            main_actor,
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn new_from_pasteboard(
-        main: MainThread,
-        since: SinceIos26_0Catalyst26_0,
-    ) -> UiActionIdentifier {
-        let _ = since;
-        main.never()
-    }
-}
-
-/// `any UIKit.UIActionSheetDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIActionSheetDelegate", main_actor)
-)]
-pub struct AnyUiActionSheetDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiActionSheetDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiActionSheetDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiActionSheetDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
 impl AnyUiActionSheetDelegate {
     /// An object that conforms to `UIKit.UIActionSheetDelegate` by `value`'s impl of `UiActionSheetDelegate`, holding `value` until
     /// the platform and Rust let go of it.
@@ -213,6 +119,86 @@ impl UiActivity {
     /// `UIKit.UIActivity.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> UiActivity {
+        platform.never()
+    }
+}
+
+/// `UIKit.UIActivity.ActivityType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "UIKit.UIActivity.ActivityType")
+)]
+pub struct UiActivityActivityType {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiActivityActivityType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiActivityActivityType {
+    /// `UIKit.UIActivity.ActivityType.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> UiActivityActivityType {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> UiActivityActivityType {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.postToFacebook`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postToFacebook"))]
+    pub fn post_to_facebook(platform: Platform) -> UiActivityActivityType {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.postToTwitter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postToTwitter"))]
+    pub fn post_to_twitter(platform: Platform) -> UiActivityActivityType {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.postToWeibo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postToWeibo"))]
+    pub fn post_to_weibo(platform: Platform) -> UiActivityActivityType {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.message`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "message"))]
+    pub fn message(platform: Platform) -> UiActivityActivityType {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.mail`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mail"))]
+    pub fn mail(platform: Platform) -> UiActivityActivityType {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.print`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "print"))]
+    pub fn print(platform: Platform) -> UiActivityActivityType {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.copyToPasteboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copyToPasteboard"))]
+    pub fn copy_to_pasteboard(platform: Platform) -> UiActivityActivityType {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivity.ActivityType.assignToContact`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "assignToContact"))]
+    pub fn assign_to_contact(platform: Platform) -> UiActivityActivityType {
         platform.never()
     }
 }

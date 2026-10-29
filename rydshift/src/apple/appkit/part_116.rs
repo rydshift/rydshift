@@ -4,21 +4,12 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsCollectionView {
-    /// `AppKit.NSCollectionView.elementKindSectionHeader`.
+    /// `AppKit.NSCollectionView.elementKindInterItemGapIndicator`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "elementKindSectionHeader")
+        rydshift_tool::apple(static_property = "elementKindInterItemGapIndicator")
     )]
-    pub fn element_kind_section_header(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `AppKit.NSCollectionView.elementKindSectionFooter`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "elementKindSectionFooter")
-    )]
-    pub fn element_kind_section_footer(main: MainThread) -> String {
+    pub fn element_kind_inter_item_gap_indicator(main: MainThread) -> String {
         main.never()
     }
 
@@ -72,16 +63,16 @@ impl NsCollectionView {
     pub fn background_view(&self) -> Option<NsView> {
         match self.absent {}
     }
-}
 
-impl NsCollectionView {
     /// Sets `AppKit.NSCollectionView.backgroundView`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundView", set))]
     pub fn set_background_view(&self, value: Option<&NsView>) {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl NsCollectionView {
     /// `AppKit.NSCollectionView.backgroundViewScrollsWithContent`.
     #[cfg_attr(
         rydshift,
@@ -160,15 +151,15 @@ impl NsCollectionView {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl NsCollectionView {
     /// `AppKit.NSCollectionView.numberOfSections`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfSections"))]
     pub fn number_of_sections(&self) -> isize {
         match self.absent {}
     }
+}
 
+impl NsCollectionView {
     /// `AppKit.NSCollectionView.numberOfItems(inSection:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "numberOfItems(inSection:)"))]
     pub fn number_of_items(&self, section: isize) -> isize {
@@ -227,6 +218,13 @@ impl NsCollectionView {
     /// `AppKit.NSCollectionView.selectionIndexes`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes"))]
     pub fn selection_indexes(&self) -> IndexSet {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSCollectionView.selectionIndexes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionIndexes", set))]
+    pub fn set_selection_indexes(&self, value: &IndexSet) {
+        let _ = value;
         match self.absent {}
     }
 }

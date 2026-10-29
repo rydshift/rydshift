@@ -4,193 +4,172 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiViewController {
-    /// `UIKit.UIViewController.childForInterfaceOrientationLock`.
+    /// `UIKit.UIViewController.nibName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibName"))]
+    pub fn nib_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.nibBundle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibBundle"))]
+    pub fn nib_bundle(&self) -> Option<Bundle> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.storyboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storyboard"))]
+    pub fn storyboard(&self) -> Option<UiStoryboard> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.performSegue(withIdentifier:sender:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "childForInterfaceOrientationLock",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
+        rydshift_tool::apple(method = "performSegue(withIdentifier:sender:)")
     )]
-    pub fn child_for_interface_orientation_lock(
+    pub fn perform_segue(&self, identifier: &str, sender: Option<&NsObject>) {
+        let _ = (identifier, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.shouldPerformSegue(withIdentifier:sender:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "shouldPerformSegue(withIdentifier:sender:)")
+    )]
+    pub fn should_perform_segue(&self, identifier: &str, sender: Option<&NsObject>) -> bool {
+        let _ = (identifier, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.prepare(for:sender:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "prepare(for:sender:)"))]
+    pub fn prepare(&self, segue: &UiStoryboardSegue, sender: Option<&NsObject>) {
+        let _ = (segue, sender);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.allowedChildrenForUnwinding(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "allowedChildrenForUnwinding(from:)")
+    )]
+    pub fn allowed_children_for_unwinding(
         &self,
-        since: SinceIos26_0Catalyst26_0,
+        source: &UiStoryboardUnwindSegueSource,
+    ) -> Vec<UiViewController> {
+        let _ = source;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.childContaining(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "childContaining(_:)"))]
+    pub fn child_containing(
+        &self,
+        source: &UiStoryboardUnwindSegueSource,
     ) -> Option<UiViewController> {
-        let _ = since;
+        let _ = source;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.prefersInterfaceOrientationLocked`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "prefersInterfaceOrientationLocked",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn prefers_interface_orientation_locked(&self, since: SinceIos26_0Catalyst26_0) -> bool {
-        let _ = since;
+    /// `UIKit.UIViewController.unwind(for:towards:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unwind(for:towards:)"))]
+    pub fn unwind(&self, unwind_segue: &UiStoryboardSegue, subsequent_vc: &UiViewController) {
+        let _ = (unwind_segue, subsequent_vc);
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.setNeedsUpdateOfPrefersInterfaceOrientationLocked()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setNeedsUpdateOfPrefersInterfaceOrientationLocked()",
-            available = "iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn set_needs_update_of_prefers_interface_orientation_locked(
-        &self,
-        since: SinceIos26_0Catalyst26_0,
-    ) {
-        let _ = since;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.updateTraitsIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTraitsIfNeeded()"))]
-    pub fn update_traits_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.showDetailTargetDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "showDetailTargetDidChangeNotification")
-    )]
-    pub fn show_detail_target_did_change_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.hierarchyInconsistencyException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "hierarchyInconsistencyException")
-    )]
-    pub fn hierarchy_inconsistency_exception(main: MainThread) -> NsExceptionName {
-        main.never()
-    }
-
-    /// `UIKit.UIViewController.navigationItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationItem"))]
-    pub fn navigation_item(&self) -> UiNavigationItem {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.hidesBottomBarWhenPushed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hidesBottomBarWhenPushed"))]
-    pub fn hides_bottom_bar_when_pushed(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.hidesBottomBarWhenPushed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "hidesBottomBarWhenPushed", set)
-    )]
-    pub fn set_hides_bottom_bar_when_pushed(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.navigationController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "navigationController"))]
-    pub fn navigation_controller(&self) -> Option<UiNavigationController> {
+    /// `UIKit.UIViewController.viewWillAppear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear(_:)"))]
+    pub fn view_will_appear(&self, animated: bool) {
+        let _ = animated;
         match self.absent {}
     }
 }
 
 impl UiViewController {
-    /// `UIKit.UIViewController.toolbarItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarItems"))]
-    pub fn toolbar_items(&self) -> Option<Vec<UiBarButtonItem>> {
+    /// `UIKit.UIViewController.viewIsAppearing(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewIsAppearing(_:)"))]
+    pub fn view_is_appearing(&self, animated: bool) {
+        let _ = animated;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIViewController.toolbarItems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbarItems", set))]
-    pub fn set_toolbar_items(&self, value: Option<&[&UiBarButtonItem]>) {
-        let _ = value;
+    /// `UIKit.UIViewController.viewDidAppear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear(_:)"))]
+    pub fn view_did_appear(&self, animated: bool) {
+        let _ = animated;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.setToolbarItems(_:animated:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setToolbarItems(_:animated:)")
-    )]
-    pub fn set_toolbar_items_animated(
-        &self,
-        toolbar_items: Option<&[&UiBarButtonItem]>,
-        animated: bool,
-    ) {
-        let _ = (toolbar_items, animated);
+    /// `UIKit.UIViewController.viewWillDisappear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDisappear(_:)"))]
+    pub fn view_will_disappear(&self, animated: bool) {
+        let _ = animated;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.splitViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitViewController"))]
-    pub fn split_view_controller(&self) -> Option<UiSplitViewController> {
+    /// `UIKit.UIViewController.viewDidDisappear(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear(_:)"))]
+    pub fn view_did_disappear(&self, animated: bool) {
+        let _ = animated;
         match self.absent {}
     }
 
-    /// `UIKit.UIViewController.collapseSecondaryViewController(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "collapseSecondaryViewController(_:for:)")
-    )]
-    pub fn collapse_secondary_view_controller(
-        &self,
-        secondary_view_controller: &UiViewController,
-        split_view_controller: &UiSplitViewController,
-    ) {
-        let _ = (secondary_view_controller, split_view_controller);
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.separateSecondaryViewController(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "separateSecondaryViewController(for:)")
-    )]
-    pub fn separate_secondary_view_controller(
-        &self,
-        split_view_controller: &UiSplitViewController,
-    ) -> Option<UiViewController> {
-        let _ = split_view_controller;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.tabBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarItem"))]
-    pub fn tab_bar_item(&self) -> Option<UiTabBarItem> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIViewController.tabBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarItem", set))]
-    pub fn set_tab_bar_item(&self, value: Option<&UiTabBarItem>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.tabBarController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabBarController"))]
-    pub fn tab_bar_controller(&self) -> Option<UiTabBarController> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIViewController.childViewControllerForTouchBar`.
+    /// `UIKit.UIViewController.setNeedsUpdateProperties()`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "childViewControllerForTouchBar",
-            available = "macCatalyst 18.0"
+            method = "setNeedsUpdateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
         )
     )]
-    pub fn child_view_controller_for_touch_bar(&self) -> Option<UiViewController> {
+    pub fn set_needs_update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.updateProperties()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updateProperties()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.updatePropertiesIfNeeded()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "updatePropertiesIfNeeded()",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn update_properties_if_needed(&self, since: SinceIos26_0Catalyst26_0) {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.viewWillLayoutSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillLayoutSubviews()"))]
+    pub fn view_will_layout_subviews(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.viewDidLayoutSubviews()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLayoutSubviews()"))]
+    pub fn view_did_layout_subviews(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UIViewController.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> Option<String> {
         match self.absent {}
     }
 }

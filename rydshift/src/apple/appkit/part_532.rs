@@ -4,77 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.viewsNeedDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay"))]
-    pub fn views_need_display(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.viewsNeedDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewsNeedDisplay", set))]
-    pub fn set_views_need_display(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.displayIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
-    pub fn display_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.display()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
-    pub fn display(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize")
-    )]
-    pub fn preserves_content_during_live_resize(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindow.preservesContentDuringLiveResize`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "preservesContentDuringLiveResize", set)
-    )]
-    pub fn set_preserves_content_during_live_resize(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.update()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update()"))]
-    pub fn update(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.makeFirstResponder(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeFirstResponder(_:)"))]
-    pub fn make_first_responder(&self, responder: Option<&NsResponder>) -> bool {
-        let _ = responder;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.firstResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstResponder"))]
-    pub fn first_responder(&self) -> Option<NsResponder> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.resizeFlags`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizeFlags"))]
-    pub fn resize_flags(&self) -> NsEventModifierFlags {
-        match self.absent {}
-    }
-}
-
-impl NsWindow {
     /// `AppKit.NSWindow.close()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
     pub fn close(&self) {
@@ -210,6 +139,74 @@ impl NsWindow {
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeKeyAndOrderFront(_:)"))]
     pub fn make_key_and_order_front(&self, sender: Option<&NsObject>) {
         let _ = sender;
+        match self.absent {}
+    }
+}
+
+impl NsWindow {
+    /// `AppKit.NSWindow.orderFront(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFront(_:)"))]
+    pub fn order_front(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.orderBack(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderBack(_:)"))]
+    pub fn order_back(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.orderOut(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderOut(_:)"))]
+    pub fn order_out(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.order(_:relativeTo:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "order(_:relativeTo:)"))]
+    pub fn order(&self, place: NsWindowOrderingMode, other_win: isize) {
+        let _ = (place, other_win);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.orderFrontRegardless()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "orderFrontRegardless()"))]
+    pub fn order_front_regardless(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.miniwindowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage"))]
+    pub fn miniwindow_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.miniwindowImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowImage", set))]
+    pub fn set_miniwindow_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.miniwindowTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle"))]
+    pub fn miniwindow_title(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.miniwindowTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "miniwindowTitle", set))]
+    pub fn set_miniwindow_title(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.dockTile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dockTile"))]
+    pub fn dock_tile(&self) -> NsDockTile {
         match self.absent {}
     }
 }

@@ -17,6 +17,8 @@ export const EXTRACTED: readonly { readonly module: string; readonly on: readonl
 	{ module: "CoreFoundation", on: PLATFORMS },
 	{ module: "CoreGraphics", on: PLATFORMS },
 	{ module: "Foundation", on: PLATFORMS },
+	{ module: "SwiftUICore", on: PLATFORMS },
+	{ module: "SwiftUI", on: PLATFORMS },
 	{ module: "AppKit", on: ["macos"] },
 	{ module: "UIKit", on: ["ios", "catalyst"] },
 ];

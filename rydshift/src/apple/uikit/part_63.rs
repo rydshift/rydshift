@@ -3,68 +3,10 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiActivityItemsConfigurationInteraction {
-    /// `UIKit.UIActivityItemsConfigurationInteraction.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> UiActivityItemsConfigurationInteraction {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIActivityItemsConfigurationInteraction.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> UiActivityItemsConfigurationInteraction {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `UIKit.UIActivityItemsConfigurationInteraction.share`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "share"))]
-    pub fn share(platform: Platform) -> UiActivityItemsConfigurationInteraction {
-        platform.never()
-    }
-
-    /// `UIKit.UIActivityItemsConfigurationInteraction.copy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "copy"))]
-    pub fn copy(platform: Platform) -> UiActivityItemsConfigurationInteraction {
-        platform.never()
-    }
-}
-
-/// `UIKit.UIActivityItemsConfigurationMetadataKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "UIKit.UIActivityItemsConfigurationMetadataKey")
-)]
-pub struct UiActivityItemsConfigurationMetadataKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for UiActivityItemsConfigurationMetadataKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
 impl UiActivityItemsConfigurationMetadataKey {
     /// `UIKit.UIActivityItemsConfigurationMetadataKey.shareRecipients`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shareRecipients"))]
     pub fn share_recipients(platform: Platform) -> UiActivityItemsConfigurationMetadataKey {
-        platform.never()
-    }
-
-    /// `UIKit.UIActivityItemsConfigurationMetadataKey.collaborationModeRestrictions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "collaborationModeRestrictions")
-    )]
-    pub fn collaboration_mode_restrictions(
-        platform: Platform,
-    ) -> UiActivityItemsConfigurationMetadataKey {
         platform.never()
     }
 
@@ -103,6 +45,17 @@ impl UiActivityItemsConfigurationMetadataKey {
         rydshift_tool::apple(static_property = "linkPresentationMetadata")
     )]
     pub fn link_presentation_metadata(
+        platform: Platform,
+    ) -> UiActivityItemsConfigurationMetadataKey {
+        platform.never()
+    }
+
+    /// `UIKit.UIActivityItemsConfigurationMetadataKey.collaborationModeRestrictions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "collaborationModeRestrictions")
+    )]
+    pub fn collaboration_mode_restrictions(
         platform: Platform,
     ) -> UiActivityItemsConfigurationMetadataKey {
         platform.never()
@@ -223,4 +176,9 @@ impl std::ops::BitOr for UiActivitySectionTypes {
     fn bitor(self, other: UiActivitySectionTypes) -> UiActivitySectionTypes {
         UiActivitySectionTypes(self.0 | other.0)
     }
+}
+
+impl UiActivitySectionTypes {
+    /// `UIKit.UIActivitySectionTypes.peopleSuggestions`.
+    pub const PEOPLE_SUGGESTIONS: UiActivitySectionTypes = UiActivitySectionTypes(1);
 }

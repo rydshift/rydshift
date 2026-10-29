@@ -4,51 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiAccessibility {
-    /// `UIKit.UIAccessibility.isGuidedAccessEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isGuidedAccessEnabled", main_actor)
-    )]
-    pub fn is_guided_access_enabled(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UIAccessibility.guidedAccessStatusDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "guidedAccessStatusDidChangeNotification")
-    )]
-    pub fn guided_access_status_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.isBoldTextEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isBoldTextEnabled", main_actor)
-    )]
-    pub fn is_bold_text_enabled(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `UIKit.UIAccessibility.boldTextStatusDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "boldTextStatusDidChangeNotification")
-    )]
-    pub fn bold_text_status_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `UIKit.UIAccessibility.isGrayscaleEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isGrayscaleEnabled", main_actor)
-    )]
-    pub fn is_grayscale_enabled(main: MainThread) -> bool {
-        main.never()
-    }
-
     /// `UIKit.UIAccessibility.grayscaleStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
@@ -95,9 +50,7 @@ impl UiAccessibility {
     pub fn reduce_motion_status_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
-}
 
-impl UiAccessibility {
     /// `UIKit.UIAccessibility.prefersCrossFadeTransitions`.
     #[cfg_attr(
         rydshift,
@@ -144,7 +97,9 @@ impl UiAccessibility {
     pub fn is_darker_system_colors_enabled(main: MainThread) -> bool {
         main.never()
     }
+}
 
+impl UiAccessibility {
     /// `UIKit.UIAccessibility.darkerSystemColorsStatusDidChangeNotification`.
     #[cfg_attr(
         rydshift,
@@ -192,5 +147,50 @@ impl UiAccessibility {
         platform: Platform,
     ) -> NsNotificationName {
         platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isSpeakScreenEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isSpeakScreenEnabled", main_actor)
+    )]
+    pub fn is_speak_screen_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.speakScreenStatusDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "speakScreenStatusDidChangeNotification")
+    )]
+    pub fn speak_screen_status_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isShakeToUndoEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isShakeToUndoEnabled", main_actor)
+    )]
+    pub fn is_shake_to_undo_enabled(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// `UIKit.UIAccessibility.shakeToUndoDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "shakeToUndoDidChangeNotification")
+    )]
+    pub fn shake_to_undo_did_change_notification(platform: Platform) -> NsNotificationName {
+        platform.never()
+    }
+
+    /// `UIKit.UIAccessibility.isAssistiveTouchRunning`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isAssistiveTouchRunning", main_actor)
+    )]
+    pub fn is_assistive_touch_running(main: MainThread) -> bool {
+        main.never()
     }
 }

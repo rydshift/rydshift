@@ -104,6 +104,12 @@ impl UiTabSidebarItem {
         let _ = request;
         main.never()
     }
+
+    /// `UIKit.UITabSidebarItem.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabSidebarItem {
+        main.never()
+    }
 }
 
 /// `UIKit.UITabSidebarItem.Request`.
@@ -144,6 +150,14 @@ impl UiTabSidebarItemRequest {
     pub fn identical(&self, other: &UiTabSidebarItemRequest) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl UiTabSidebarItemRequest {
+    /// `UIKit.UITabSidebarItem.Request.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTabSidebarItemRequest {
+        main.never()
     }
 }
 

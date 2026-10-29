@@ -51,6 +51,12 @@ impl UiBarButtonItemStateAppearance {
         let _ = value;
         match self.absent {}
     }
+
+    /// `UIKit.UIBarButtonItemStateAppearance.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiBarButtonItemStateAppearance {
+        main.never()
+    }
 }
 
 /// `UIKit.UIBarButtonItem.Style`.

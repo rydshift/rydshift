@@ -147,7 +147,11 @@ impl CgPoint {
         rydshift,
         rydshift_tool::apple(method = "applying(_:)", module = "CoreGraphics")
     )]
-    pub fn applying(&self, platform: Platform, t: CgAffineTransform) -> CgPoint {
+    pub fn applying_cg_affine_transform(
+        &self,
+        platform: Platform,
+        t: CgAffineTransform,
+    ) -> CgPoint {
         let _ = t;
         platform.never()
     }

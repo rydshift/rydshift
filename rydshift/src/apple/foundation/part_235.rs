@@ -3,207 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsurlComponents {
-    /// Sets `Foundation.NSURLComponents.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "user", set))]
-    pub fn set_user(&self, value: Option<&str>) {
-        let _ = value;
+impl Nsurl {
+    /// `Foundation.NSURL.isFileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFileURL"))]
+    pub fn is_file_url(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password"))]
-    pub fn password(&self) -> Option<String> {
+    /// `Foundation.NSURL.standardized`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardized"))]
+    pub fn standardized(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSURLComponents.password`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "password", set))]
-    pub fn set_password(&self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.isFileReferenceURL()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isFileReferenceURL()"))]
+    pub fn is_file_reference_url(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.host`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host"))]
-    pub fn host(&self) -> Option<String> {
+    /// `Foundation.NSURL.fileReferenceURL()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileReferenceURL()"))]
+    pub fn file_reference_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSURLComponents.host`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "host", set))]
-    pub fn set_host(&self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.filePathURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filePathURL"))]
+    pub fn file_path_url(&self) -> Option<Url> {
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port"))]
-    pub fn port(&self) -> Option<NsNumber> {
+    /// `Foundation.NSURL.setResourceValue(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setResourceValue(_:forKey:)", throws)
+    )]
+    pub fn set_resource_value(
+        &self,
+        value: Option<&NsObject>,
+        key: &UrlResourceKey,
+    ) -> Result<(), Error> {
+        let _ = (value, key);
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSURLComponents.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "port", set))]
-    pub fn set_port(&self, value: Option<&NsNumber>) {
-        let _ = value;
+    /// `Foundation.NSURL.removeCachedResourceValue(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeCachedResourceValue(forKey:)")
+    )]
+    pub fn remove_cached_resource_value(&self, key: &UrlResourceKey) {
+        let _ = key;
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.path`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path"))]
-    pub fn path(&self) -> Option<String> {
+    /// `Foundation.NSURL.removeAllCachedResourceValues()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeAllCachedResourceValues()")
+    )]
+    pub fn remove_all_cached_resource_values(&self) {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSURLComponents.path`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "path", set))]
-    pub fn set_path(&self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.bookmarkData(options:includingResourceValuesForKeys:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "bookmarkData(options:includingResourceValuesForKeys:relativeTo:)",
+            throws
+        )
+    )]
+    pub fn bookmark_data_options_including_resource_values_for_keys_relative_to(
+        &self,
+        options: NsurlBookmarkCreationOptions,
+        keys: Option<&[&UrlResourceKey]>,
+        relative_url: Option<&Url>,
+    ) -> Result<Vec<u8>, Error> {
+        let _ = (options, keys, relative_url);
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.query`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query"))]
-    pub fn query(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSURL.writeBookmarkData(_:to:options:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "writeBookmarkData(_:to:options:)", throws)
+    )]
+    pub fn write_bookmark_data(
+        platform: Platform,
+        bookmark_data: &[u8],
+        bookmark_file_url: &Url,
+        options: isize,
+    ) -> Result<(), Error> {
+        let _ = (bookmark_data, bookmark_file_url, options);
+        platform.never()
     }
 }
 
-impl NsurlComponents {
-    /// Sets `Foundation.NSURLComponents.query`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "query", set))]
-    pub fn set_query(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.fragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment"))]
-    pub fn fragment(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.fragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fragment", set))]
-    pub fn set_fragment(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.percentEncodedUser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser"))]
-    pub fn percent_encoded_user(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.percentEncodedUser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedUser", set))]
-    pub fn set_percent_encoded_user(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.percentEncodedPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPassword"))]
-    pub fn percent_encoded_password(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.percentEncodedPassword`.
+impl Nsurl {
+    /// `Foundation.NSURL.bookmarkData(withContentsOf:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "percentEncodedPassword", set)
+        rydshift_tool::apple(static_method = "bookmarkData(withContentsOf:)", throws)
     )]
-    pub fn set_percent_encoded_password(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
+    pub fn bookmark_data_with_contents_of(
+        platform: Platform,
+        bookmark_file_url: &Url,
+    ) -> Result<Vec<u8>, Error> {
+        let _ = bookmark_file_url;
+        platform.never()
     }
 
-    /// `Foundation.NSURLComponents.percentEncodedPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath"))]
-    pub fn percent_encoded_path(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.percentEncodedPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedPath", set))]
-    pub fn set_percent_encoded_path(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.percentEncodedQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery"))]
-    pub fn percent_encoded_query(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl NsurlComponents {
-    /// Sets `Foundation.NSURLComponents.percentEncodedQuery`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedQuery", set))]
-    pub fn set_percent_encoded_query(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.percentEncodedFragment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "percentEncodedFragment"))]
-    pub fn percent_encoded_fragment(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.NSURLComponents.percentEncodedFragment`.
+    /// `Foundation.NSURL.init(resolvingAliasFileAt:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "percentEncodedFragment", set)
+        rydshift_tool::apple(init = "init(resolvingAliasFileAt:options:)", throws)
     )]
-    pub fn set_percent_encoded_fragment(&self, value: Option<&str>) {
-        let _ = value;
+    pub fn with_resolving_alias_file_at_options(
+        platform: Platform,
+        url: &Url,
+        options: NsurlBookmarkResolutionOptions,
+    ) -> Result<Nsurl, Error> {
+        let _ = (url, options);
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.startAccessingSecurityScopedResource()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "startAccessingSecurityScopedResource()")
+    )]
+    pub fn start_accessing_security_scoped_resource(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.encodedHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost"))]
-    pub fn encoded_host(&self) -> Option<String> {
+    /// `Foundation.NSURL.stopAccessingSecurityScopedResource()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "stopAccessingSecurityScopedResource()")
+    )]
+    pub fn stop_accessing_security_scoped_resource(&self) {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSURLComponents.encodedHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "encodedHost", set))]
-    pub fn set_encoded_host(&self, value: Option<&str>) {
-        let _ = value;
+    /// `Foundation.NSURL.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Nsurl> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.fileURL(withPathComponents:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "fileURL(withPathComponents:)")
+    )]
+    pub fn file_url_with_path_components(platform: Platform, components: &[&str]) -> Option<Url> {
+        let _ = components;
+        platform.never()
+    }
+
+    /// `Foundation.NSURL.pathComponents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathComponents"))]
+    pub fn path_components(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.rangeOfScheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfScheme"))]
-    pub fn range_of_scheme(&self) -> NsRange {
+    /// `Foundation.NSURL.lastPathComponent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastPathComponent"))]
+    pub fn last_path_component(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.rangeOfUser`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfUser"))]
-    pub fn range_of_user(&self) -> NsRange {
+    /// `Foundation.NSURL.pathExtension`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pathExtension"))]
+    pub fn path_extension(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSURLComponents.rangeOfPassword`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPassword"))]
-    pub fn range_of_password(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfHost`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfHost"))]
-    pub fn range_of_host(&self) -> NsRange {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURLComponents.rangeOfPort`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeOfPort"))]
-    pub fn range_of_port(&self) -> NsRange {
+    /// `Foundation.NSURL.appendingPathComponent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "appendingPathComponent(_:)"))]
+    pub fn appending_path_component(&self, path_component: &str) -> Option<Url> {
+        let _ = path_component;
         match self.absent {}
     }
 }

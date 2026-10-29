@@ -50,6 +50,12 @@ impl UiCalendarSelection {
     pub fn update_selectable_dates(&self) {
         match self.absent {}
     }
+
+    /// `UIKit.UICalendarSelection.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCalendarSelection {
+        main.never()
+    }
 }
 
 /// `UIKit.UICalendarSelectionMultiDate`.
@@ -136,6 +142,12 @@ impl UiCalendarSelectionMultiDate {
         delegate: Option<&AnyUiCalendarSelectionMultiDateDelegate>,
     ) -> UiCalendarSelectionMultiDate {
         let _ = delegate;
+        main.never()
+    }
+
+    /// `UIKit.UICalendarSelectionMultiDate.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCalendarSelectionMultiDate {
         main.never()
     }
 }

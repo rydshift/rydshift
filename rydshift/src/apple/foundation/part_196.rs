@@ -3,191 +3,186 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPositionalSpecifier {
-    /// `Foundation.NSPositionalSpecifier.objectSpecifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "objectSpecifier", available = "macOS 15.0")
-    )]
-    pub fn object_specifier(&self) -> NsScriptObjectSpecifier {
+impl NsPersonNameComponents {
+    /// `Foundation.NSPersonNameComponents.nickname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname"))]
+    pub fn nickname(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSPositionalSpecifier.setInsertionClassDescription(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setInsertionClassDescription(_:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_insertion_class_description(&self, class_description: &NsScriptClassDescription) {
-        let _ = class_description;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSPositionalSpecifier.evaluate()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "evaluate()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn evaluate(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSPositionalSpecifier.insertionKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "insertionKey",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn insertion_key(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSPositionalSpecifier.insertionIndex`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "insertionIndex",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn insertion_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSPositionalSpecifier.insertionReplaces`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "insertionReplaces",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn insertion_replaces(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSPositionalSpecifier.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsPositionalSpecifier {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSPredicate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSPredicate"))]
-pub struct NsPredicate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPredicate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsPredicate {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSPredicate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPredicate> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPredicate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsPredicate {
-    /// `Foundation.NSPredicate.init(format:argumentArray:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(format:argumentArray:)"))]
-    pub fn with_format_argument_array(
-        platform: Platform,
-        predicate_format: &str,
-        arguments: Option<&[&NsObject]>,
-    ) -> NsPredicate {
-        let _ = (predicate_format, arguments);
-        platform.never()
-    }
-
-    /// `Foundation.NSPredicate.init(fromMetadataQueryString:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(fromMetadataQueryString:)", available = "macOS 15.0")
-    )]
-    pub fn with_from_metadata_query_string(
-        platform: Platform,
-        query_string: &str,
-    ) -> Option<NsPredicate> {
-        let _ = query_string;
-        platform.never()
-    }
-
-    /// `Foundation.NSPredicate.init(value:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
-    pub fn with_value(platform: Platform, value: bool) -> NsPredicate {
+    /// Sets `Foundation.NSPersonNameComponents.nickname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname", set))]
+    pub fn set_nickname(&self, value: Option<&str>) {
         let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.NSPredicate.predicateFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "predicateFormat"))]
-    pub fn predicate_format(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.NSPredicate.evaluate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "evaluate(with:)"))]
-    pub fn evaluate(&self, object: Option<&NsObject>) -> bool {
-        let _ = object;
+    /// `Foundation.NSPersonNameComponents.phoneticRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneticRepresentation"))]
+    pub fn phonetic_representation(&self) -> Option<PersonNameComponents> {
         match self.absent {}
     }
 
-    /// `Foundation.NSPredicate.allowEvaluation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "allowEvaluation()"))]
-    pub fn allow_evaluation(&self) {
+    /// Sets `Foundation.NSPersonNameComponents.phoneticRepresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "phoneticRepresentation", set)
+    )]
+    pub fn set_phonetic_representation(&self, value: Option<&PersonNameComponents>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.NSPredicate.init(coder:)`.
+    /// `Foundation.NSPersonNameComponents.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPredicate> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPersonNameComponents> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSPredicate.init()`.
+    /// `Foundation.NSPersonNameComponents.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsPredicate {
+    pub fn new(platform: Platform) -> NsPersonNameComponents {
         platform.never()
     }
 
-    /// `Foundation.NSPredicate.encode(with:)`.
+    /// `Foundation.NSPersonNameComponents.encode(with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
     pub fn encode(&self, coder: &NsCoder) {
         let _ = coder;
         match self.absent {}
     }
 
-    /// `Foundation.NSPredicate.supportsSecureCoding`.
+    /// `Foundation.NSPersonNameComponents.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `Foundation.NSPointerArray`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSPointerArray"))]
+pub struct NsPointerArray {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPointerArray {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsPointerArray {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NSPointerArray`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPointerArray> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPointerArray) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPointerArray {
+    /// `Foundation.NSPointerArray.init(options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(options:)"))]
+    pub fn with_options(platform: Platform, options: NsPointerFunctionsOptions) -> NsPointerArray {
+        let _ = options;
+        platform.never()
+    }
+
+    /// `Foundation.NSPointerArray.init(pointerFunctions:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(pointerFunctions:)"))]
+    pub fn with_pointer_functions(
+        platform: Platform,
+        functions: &NsPointerFunctions,
+    ) -> NsPointerArray {
+        let _ = functions;
+        platform.never()
+    }
+
+    /// `Foundation.NSPointerArray.pointerFunctions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointerFunctions"))]
+    pub fn pointer_functions(&self) -> NsPointerFunctions {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSPointerArray.removePointer(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removePointer(at:)"))]
+    pub fn remove_pointer(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSPointerArray.compact()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compact()"))]
+    pub fn compact(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSPointerArray.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NSPointerArray.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count", set))]
+    pub fn set_count(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSPointerArray.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPointerArray> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSPointerArray.strongObjects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "strongObjects()"))]
+    pub fn strong_objects(platform: Platform) -> NsPointerArray {
+        platform.never()
+    }
+
+    /// `Foundation.NSPointerArray.weakObjects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "weakObjects()"))]
+    pub fn weak_objects(platform: Platform) -> NsPointerArray {
+        platform.never()
+    }
+}
+
+impl NsPointerArray {
+    /// `Foundation.NSPointerArray.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsPointerArray {
+        platform.never()
+    }
+
+    /// `Foundation.NSPointerArray.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSPointerArray.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(static_property = "supportsSecureCoding")

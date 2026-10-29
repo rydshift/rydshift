@@ -4,6 +4,42 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsCharacterSet {
+    /// `Foundation.NSCharacterSet.letters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "letters"))]
+    pub fn letters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.lowercaseLetters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowercaseLetters"))]
+    pub fn lowercase_letters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.uppercaseLetters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uppercaseLetters"))]
+    pub fn uppercase_letters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.nonBaseCharacters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nonBaseCharacters"))]
+    pub fn non_base_characters(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.alphanumerics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "alphanumerics"))]
+    pub fn alphanumerics(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
+    /// `Foundation.NSCharacterSet.decomposables`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "decomposables"))]
+    pub fn decomposables(platform: Platform) -> CharacterSet {
+        platform.never()
+    }
+
     /// `Foundation.NSCharacterSet.illegalCharacters`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "illegalCharacters"))]
     pub fn illegal_characters(platform: Platform) -> CharacterSet {
@@ -30,7 +66,9 @@ impl NsCharacterSet {
     pub fn symbols(platform: Platform) -> CharacterSet {
         platform.never()
     }
+}
 
+impl NsCharacterSet {
     /// `Foundation.NSCharacterSet.newlines`.
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newlines"))]
     pub fn newlines(platform: Platform) -> CharacterSet {
@@ -71,9 +109,7 @@ impl NsCharacterSet {
         let _ = coder;
         platform.never()
     }
-}
 
-impl NsCharacterSet {
     /// `Foundation.NSCharacterSet.characterIsMember(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterIsMember(_:)"))]
     pub fn character_is_member(&self, a_character: u16) -> bool {
@@ -99,50 +135,14 @@ impl NsCharacterSet {
         let _ = the_other_set;
         match self.absent {}
     }
+}
 
+impl NsCharacterSet {
     /// `Foundation.NSCharacterSet.hasMemberInPlane(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasMemberInPlane(_:)"))]
     pub fn has_member_in_plane(&self, the_plane: u8) -> bool {
         let _ = the_plane;
         match self.absent {}
-    }
-
-    /// `Foundation.NSCharacterSet.urlUserAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlUserAllowed"))]
-    pub fn url_user_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.urlPasswordAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlPasswordAllowed"))]
-    pub fn url_password_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.urlHostAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlHostAllowed"))]
-    pub fn url_host_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.urlPathAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlPathAllowed"))]
-    pub fn url_path_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-
-    /// `Foundation.NSCharacterSet.urlQueryAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlQueryAllowed"))]
-    pub fn url_query_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
-    }
-}
-
-impl NsCharacterSet {
-    /// `Foundation.NSCharacterSet.urlFragmentAllowed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "urlFragmentAllowed"))]
-    pub fn url_fragment_allowed(platform: Platform) -> CharacterSet {
-        platform.never()
     }
 
     /// `Foundation.NSCharacterSet.init()`.

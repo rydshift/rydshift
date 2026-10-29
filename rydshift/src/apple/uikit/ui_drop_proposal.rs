@@ -86,6 +86,12 @@ impl UiDropProposal {
         let _ = value;
         match self.absent {}
     }
+
+    /// `UIKit.UIDropProposal.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDropProposal {
+        main.never()
+    }
 }
 
 /// `any UIKit.UIDropSession`.

@@ -4,6 +4,73 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsError {
+    /// `Foundation.NSError.domain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "domain"))]
+    pub fn domain(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.code`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "code"))]
+    pub fn code(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.localizedDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedDescription"))]
+    pub fn localized_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.localizedFailureReason`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedFailureReason"))]
+    pub fn localized_failure_reason(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.localizedRecoverySuggestion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "localizedRecoverySuggestion")
+    )]
+    pub fn localized_recovery_suggestion(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.localizedRecoveryOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedRecoveryOptions"))]
+    pub fn localized_recovery_options(&self) -> Option<Vec<String>> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.helpAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "helpAnchor"))]
+    pub fn help_anchor(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSError.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsError> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSError.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsError {
+        platform.never()
+    }
+
+    /// `Foundation.NSError.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+impl NsError {
     /// `Foundation.NSError.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
@@ -123,93 +190,5 @@ impl Clone for NsExceptionName {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
-    }
-}
-
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.invalidArchiveOperationException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidArchiveOperationException")
-    )]
-    pub fn invalid_archive_operation_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.invalidUnarchiveOperationException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidUnarchiveOperationException")
-    )]
-    pub fn invalid_unarchive_operation_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.characterConversionException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "characterConversionException")
-    )]
-    pub fn character_conversion_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.parseErrorException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "parseErrorException")
-    )]
-    pub fn parse_error_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsExceptionName {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsExceptionName {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.decimalNumberExactnessException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimalNumberExactnessException")
-    )]
-    pub fn decimal_number_exactness_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.decimalNumberOverflowException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimalNumberOverflowException")
-    )]
-    pub fn decimal_number_overflow_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.decimalNumberUnderflowException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimalNumberUnderflowException")
-    )]
-    pub fn decimal_number_underflow_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.decimalNumberDivideByZeroException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "decimalNumberDivideByZeroException")
-    )]
-    pub fn decimal_number_divide_by_zero_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
     }
 }

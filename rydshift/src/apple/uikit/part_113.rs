@@ -4,19 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiCollectionView {
-    /// `UIKit.UICollectionView.cellForItem(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellForItem(at:)"))]
-    pub fn cell_for_item(&self, index_path: &IndexPath) -> Option<UiCollectionViewCell> {
-        let _ = index_path;
-        match self.absent {}
-    }
-
-    /// `UIKit.UICollectionView.visibleCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleCells"))]
-    pub fn visible_cells(&self) -> Vec<UiCollectionViewCell> {
-        match self.absent {}
-    }
-
     /// `UIKit.UICollectionView.indexPathsForVisibleItems`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexPathsForVisibleItems"))]
     pub fn index_paths_for_visible_items(&self) -> Vec<IndexPath> {
@@ -95,9 +82,7 @@ impl UiCollectionView {
         let _ = (section, new_section);
         match self.absent {}
     }
-}
 
-impl UiCollectionView {
     /// `UIKit.UICollectionView.reloadSections(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "reloadSections(_:)"))]
     pub fn reload_sections(&self, sections: &IndexSet) {
@@ -111,7 +96,9 @@ impl UiCollectionView {
         let _ = index_paths;
         match self.absent {}
     }
+}
 
+impl UiCollectionView {
     /// `UIKit.UICollectionView.deleteItems(at:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteItems(at:)"))]
     pub fn delete_items(&self, index_paths: &[&IndexPath]) {
@@ -169,6 +156,25 @@ impl UiCollectionView {
     /// `UIKit.UICollectionView.cancelInteractiveMovement()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancelInteractiveMovement()"))]
     pub fn cancel_interactive_movement(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UICollectionView.remembersLastFocusedIndexPath`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "remembersLastFocusedIndexPath")
+    )]
+    pub fn remembers_last_focused_index_path(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UICollectionView.remembersLastFocusedIndexPath`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "remembersLastFocusedIndexPath", set)
+    )]
+    pub fn set_remembers_last_focused_index_path(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }

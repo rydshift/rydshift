@@ -4,26 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl CgContext {
-    /// `CoreGraphics.CGContext.setAllowsFontSubpixelPositioning(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAllowsFontSubpixelPositioning(_:)")
-    )]
-    pub fn set_allows_font_subpixel_positioning(&self, allows_font_subpixel_positioning: bool) {
-        let _ = allows_font_subpixel_positioning;
-        match self.absent {}
-    }
-
-    /// `CoreGraphics.CGContext.setShouldSubpixelQuantizeFonts(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setShouldSubpixelQuantizeFonts(_:)")
-    )]
-    pub fn set_should_subpixel_quantize_fonts(&self, should_subpixel_quantize_fonts: bool) {
-        let _ = should_subpixel_quantize_fonts;
-        match self.absent {}
-    }
-
     /// `CoreGraphics.CGContext.setAllowsFontSubpixelQuantization(_:)`.
     #[cfg_attr(
         rydshift,
@@ -83,9 +63,7 @@ impl CgContext {
         let _ = rect;
         match self.absent {}
     }
-}
 
-impl CgContext {
     /// `CoreGraphics.CGContext.convertToUserSpace(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToUserSpace(_:)"))]
     pub fn convert_to_user_space_cg_rect(&self, rect: CgRect) -> CgRect {
@@ -98,7 +76,9 @@ impl CgContext {
     pub fn width(&self) -> isize {
         match self.absent {}
     }
+}
 
+impl CgContext {
     /// `CoreGraphics.CGContext.height`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "height"))]
     pub fn height(&self) -> isize {
@@ -144,6 +124,18 @@ impl CgContext {
     /// `CoreGraphics.CGContext.makeImage()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeImage()"))]
     pub fn make_image(&self) -> Option<CgImage> {
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.closePDF()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closePDF()"))]
+    pub fn close_pdf(&self) {
+        match self.absent {}
+    }
+
+    /// `CoreGraphics.CGContext.endPDFPage()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endPDFPage()"))]
+    pub fn end_pdf_page(&self) {
         match self.absent {}
     }
 }

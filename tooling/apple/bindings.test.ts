@@ -9,7 +9,7 @@ const keyword = (spelling: string): Fragment => ({ kind: "keyword", spelling, pr
 const string: Fragment = { kind: "typeIdentifier", spelling: "String", precise: "s:SS" };
 
 function symbol(kind: string, precise: string, path: string[], fragments: Fragment[] = [], parameters: Symbol["parameters"] = null): Symbol {
-	return { kind, precise, path, fragments, parameters, returns: parameters === null ? null : [text("()")], availability: [], access: "public", extended: null, generic: false };
+	return { kind, precise, path, fragments, parameters, returns: parameters === null ? null : [text("()")], availability: [], access: "public", extended: null, generic: false, generics: { parameters: [], constraints: [] } };
 }
 
 const identify = "c:objc(pl)NSIdentifiable(im)setIdentifier:";

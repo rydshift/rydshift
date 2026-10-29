@@ -4,220 +4,140 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl UiTextField {
-    /// Sets `UIKit.UITextField.autocapitalizationType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "autocapitalizationType", set)
-    )]
-    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
+    /// `UIKit.UITextField.textDragDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate"))]
+    pub fn text_drag_delegate(&self) -> Option<AnyUiTextDragDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.textDragDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate", set))]
+    pub fn set_text_drag_delegate(&self, value: Option<&AnyUiTextDragDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
-    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
+    /// `UIKit.UITextField.textDragInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragInteraction"))]
+    pub fn text_drag_interaction(&self) -> Option<UiDragInteraction> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.autocorrectionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType", set))]
-    pub fn set_autocorrection_type(&self, value: UiTextAutocorrectionType) {
+    /// `UIKit.UITextField.isTextDragActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDragActive"))]
+    pub fn is_text_drag_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.textDragOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions"))]
+    pub fn text_drag_options(&self) -> UiTextDragOptions {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.textDragOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
+    pub fn set_text_drag_options(&self, value: UiTextDragOptions) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType"))]
-    pub fn spell_checking_type(&self) -> UiTextSpellCheckingType {
+    /// `UIKit.UITextField.textDropDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate"))]
+    pub fn text_drop_delegate(&self) -> Option<AnyUiTextDropDelegate> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.spellCheckingType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType", set))]
-    pub fn set_spell_checking_type(&self, value: UiTextSpellCheckingType) {
+    /// Sets `UIKit.UITextField.textDropDelegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate", set))]
+    pub fn set_text_drop_delegate(&self, value: Option<&AnyUiTextDropDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType"))]
-    pub fn smart_quotes_type(&self) -> UiTextSmartQuotesType {
+    /// `UIKit.UITextField.textDropInteraction`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
+    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.smartQuotesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType", set))]
-    pub fn set_smart_quotes_type(&self, value: UiTextSmartQuotesType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType"))]
-    pub fn smart_dashes_type(&self) -> UiTextSmartDashesType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.smartDashesType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType", set))]
-    pub fn set_smart_dashes_type(&self, value: UiTextSmartDashesType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.smartInsertDeleteType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteType"))]
-    pub fn smart_insert_delete_type(&self) -> UiTextSmartInsertDeleteType {
+    /// `UIKit.UITextField.isTextDropActive`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
+    pub fn is_text_drop_active(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl UiTextField {
-    /// Sets `UIKit.UITextField.smartInsertDeleteType`.
+    /// `UIKit.UITextField.text(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
+    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.replace(_:withText:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replace(_:withText:)"))]
+    pub fn replace_with_text(&self, range: &UiTextRange, text: &str) {
+        let _ = (range, text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.selectedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange"))]
+    pub fn selected_text_range(&self) -> Option<UiTextRange> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextField.selectedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange", set))]
+    pub fn set_selected_text_range(&self, value: Option<&UiTextRange>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.markedTextRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markedTextRange"))]
+    pub fn marked_text_range(&self) -> Option<UiTextRange> {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextField.setMarkedText(_:selectedRange:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteType", set)
+        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:)")
     )]
-    pub fn set_smart_insert_delete_type(&self, value: UiTextSmartInsertDeleteType) {
-        let _ = value;
+    pub fn set_marked_text(&self, marked_text: Option<&str>, selected_range: NsRange) {
+        let _ = (marked_text, selected_range);
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
-    pub fn inline_prediction_type(&self) -> UiTextInlinePredictionType {
+    /// `UIKit.UITextField.unmarkText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
+    pub fn unmark_text(&self) {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
-    pub fn set_inline_prediction_type(&self, value: UiTextInlinePredictionType) {
-        let _ = value;
+    /// `UIKit.UITextField.beginningOfDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "beginningOfDocument"))]
+    pub fn beginning_of_document(&self) -> UiTextPosition {
         match self.absent {}
     }
 
-    /// `UIKit.UITextField.mathExpressionCompletionType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType")
-    )]
-    pub fn math_expression_completion_type(&self) -> UiTextMathExpressionCompletionType {
+    /// `UIKit.UITextField.endOfDocument`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endOfDocument"))]
+    pub fn end_of_document(&self) -> UiTextPosition {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UITextField.mathExpressionCompletionType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
-    )]
-    pub fn set_math_expression_completion_type(&self, value: UiTextMathExpressionCompletionType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType"))]
-    pub fn keyboard_type(&self) -> UiKeyboardType {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.keyboardType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType", set))]
-    pub fn set_keyboard_type(&self, value: UiKeyboardType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance"))]
-    pub fn keyboard_appearance(&self) -> UiKeyboardAppearance {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.keyboardAppearance`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance", set))]
-    pub fn set_keyboard_appearance(&self, value: UiKeyboardAppearance) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType"))]
-    pub fn return_key_type(&self) -> UiReturnKeyType {
-        match self.absent {}
-    }
-}
-
-impl UiTextField {
-    /// Sets `UIKit.UITextField.returnKeyType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
-    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.enablesReturnKeyAutomatically`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
-    )]
-    pub fn enables_return_key_automatically(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.enablesReturnKeyAutomatically`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
-    )]
-    pub fn set_enables_return_key_automatically(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.isSecureTextEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
-    pub fn is_secure_text_entry(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.isSecureTextEntry`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
-    pub fn set_is_secure_text_entry(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.textContentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
-    pub fn text_content_type(&self) -> Option<UiTextContentType> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.textContentType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
-    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.passwordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
-    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextField.passwordRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
-    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextField.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
-    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
+    /// `UIKit.UITextField.textRange(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRange(from:to:)"))]
+    pub fn text_range(
+        &self,
+        from_position: &UiTextPosition,
+        to_position: &UiTextPosition,
+    ) -> Option<UiTextRange> {
+        let _ = (from_position, to_position);
         match self.absent {}
     }
 }

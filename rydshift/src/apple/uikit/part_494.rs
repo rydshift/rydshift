@@ -4,132 +4,124 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsObject {
-    /// `ObjectiveC.NSObject.accessibilityIncrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityIncrement()", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_increment(&self, main: MainThread) {
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityDecrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityDecrement()", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_decrement(&self, main: MainThread) {
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityZoomIn(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityZoomIn(at:)", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_zoom_in(&self, main: MainThread, point: CgPoint) -> bool {
-        let _ = point;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityZoomOut(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityZoomOut(at:)", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_zoom_out(&self, main: MainThread, point: CgPoint) -> bool {
-        let _ = point;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityScroll(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScroll(_:)", main_actor, module = "UIKit")
-    )]
-    pub fn accessibility_scroll(
-        &self,
-        main: MainThread,
-        direction: UiAccessibilityScrollDirection,
-    ) -> bool {
-        let _ = direction;
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityPerformEscape()`.
+    /// `ObjectiveC.NSObject.accessibilityAttributedHint`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "accessibilityPerformEscape()",
+            property = "accessibilityAttributedHint",
             main_actor,
             module = "UIKit"
         )
     )]
-    pub fn accessibility_perform_escape(&self, main: MainThread) -> bool {
+    pub fn accessibility_attributed_hint(&self, main: MainThread) -> Option<NsAttributedString> {
         main.never()
     }
 
-    /// `ObjectiveC.NSObject.accessibilityPerformMagicTap()`.
+    /// Sets `ObjectiveC.NSObject.accessibilityAttributedHint`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "accessibilityPerformMagicTap()",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_perform_magic_tap(&self, main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityCustomActions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityCustomActions",
-            main_actor,
-            module = "UIKit"
-        )
-    )]
-    pub fn accessibility_custom_actions(
-        &self,
-        main: MainThread,
-    ) -> Option<Vec<UiAccessibilityCustomAction>> {
-        main.never()
-    }
-
-    /// Sets `ObjectiveC.NSObject.accessibilityCustomActions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "accessibilityCustomActions",
+            property = "accessibilityAttributedHint",
             set,
             main_actor,
             module = "UIKit"
         )
     )]
-    pub fn set_accessibility_custom_actions(
+    pub fn set_accessibility_attributed_hint(
         &self,
         main: MainThread,
-        value: Option<&[&UiAccessibilityCustomAction]>,
+        value: Option<&NsAttributedString>,
     ) {
         let _ = value;
         main.never()
     }
 
-    /// `ObjectiveC.NSObject.accessibilityDragSourceDescriptors`.
+    /// `ObjectiveC.NSObject.accessibilityValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityValue", main_actor, module = "UIKit")
+    )]
+    pub fn accessibility_value(&self, main: MainThread) -> Option<String> {
+        main.never()
+    }
+
+    /// Sets `ObjectiveC.NSObject.accessibilityValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityValue", set, main_actor, module = "UIKit")
+    )]
+    pub fn set_accessibility_value(&self, main: MainThread, value: Option<&str>) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `ObjectiveC.NSObject.accessibilityAttributedValue`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            property = "accessibilityDragSourceDescriptors",
+            property = "accessibilityAttributedValue",
             main_actor,
             module = "UIKit"
         )
     )]
-    pub fn accessibility_drag_source_descriptors(
+    pub fn accessibility_attributed_value(&self, main: MainThread) -> Option<NsAttributedString> {
+        main.never()
+    }
+
+    /// Sets `ObjectiveC.NSObject.accessibilityAttributedValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "accessibilityAttributedValue",
+            set,
+            main_actor,
+            module = "UIKit"
+        )
+    )]
+    pub fn set_accessibility_attributed_value(
         &self,
         main: MainThread,
-    ) -> Option<Vec<UiAccessibilityLocationDescriptor>> {
+        value: Option<&NsAttributedString>,
+    ) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `ObjectiveC.NSObject.accessibilityTraits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityTraits", main_actor, module = "UIKit")
+    )]
+    pub fn accessibility_traits(&self, main: MainThread) -> UiAccessibilityTraits {
+        main.never()
+    }
+
+    /// Sets `ObjectiveC.NSObject.accessibilityTraits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityTraits", set, main_actor, module = "UIKit")
+    )]
+    pub fn set_accessibility_traits(&self, main: MainThread, value: &UiAccessibilityTraits) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `ObjectiveC.NSObject.accessibilityFrame`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityFrame", main_actor, module = "UIKit")
+    )]
+    pub fn accessibility_frame(&self, main: MainThread) -> CgRect {
+        main.never()
+    }
+
+    /// Sets `ObjectiveC.NSObject.accessibilityFrame`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityFrame", set, main_actor, module = "UIKit")
+    )]
+    pub fn set_accessibility_frame(&self, main: MainThread, value: CgRect) {
+        let _ = value;
         main.never()
     }
 }

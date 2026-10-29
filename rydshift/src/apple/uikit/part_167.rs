@@ -30,6 +30,12 @@ impl UiDocumentBrowserTransitionController {
         match self.absent {}
     }
 
+    /// `UIKit.UIDocumentBrowserTransitionController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDocumentBrowserTransitionController {
+        main.never()
+    }
+
     /// `UIKit.UIDocumentBrowserTransitionController.transitionDuration(using:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "transitionDuration(using:)"))]
     pub fn transition_duration(

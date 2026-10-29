@@ -3,181 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSearchContainerViewController {
-    /// `UIKit.UISearchContainerViewController.searchController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchController"))]
-    pub fn search_controller(&self) -> UiSearchController {
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.spellCheckingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType"))]
+    pub fn spell_checking_type(&self) -> UiTextSpellCheckingType {
         match self.absent {}
     }
 
-    /// `UIKit.UISearchContainerViewController.init(searchController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(searchController:)"))]
-    pub fn with_search_controller(
-        main: MainThread,
-        search_controller: &UiSearchController,
-    ) -> UiSearchContainerViewController {
-        let _ = search_controller;
-        main.never()
-    }
-
-    /// `UIKit.UISearchContainerViewController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiSearchContainerViewController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UISearchContainerViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<UiSearchContainerViewController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UISearchContainerViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSearchContainerViewController {
-        main.never()
-    }
-}
-
-/// `UIKit.UISearchController`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "UIKit.UISearchController", main_actor)
-)]
-pub struct UiSearchController {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiSearchController {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiSearchController {
-    /// The value as a `UIKit.UIViewController`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view_controller(&self) -> UiViewController {
+    /// Sets `UIKit.UISearchBar.spellCheckingType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellCheckingType", set))]
+    pub fn set_spell_checking_type(&self, value: UiTextSpellCheckingType) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
+    /// `UIKit.UISearchBar.smartQuotesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType"))]
+    pub fn smart_quotes_type(&self) -> UiTextSmartQuotesType {
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// Sets `UIKit.UISearchBar.smartQuotesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartQuotesType", set))]
+    pub fn set_smart_quotes_type(&self, value: UiTextSmartQuotesType) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UISearchController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSearchController> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSearchController) -> bool {
-        let _ = other;
+    /// `UIKit.UISearchBar.smartDashesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType"))]
+    pub fn smart_dashes_type(&self) -> UiTextSmartDashesType {
         match self.absent {}
     }
-}
 
-impl UiSearchController {
-    /// `UIKit.UISearchController.init(searchResultsController:)`.
+    /// Sets `UIKit.UISearchBar.smartDashesType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartDashesType", set))]
+    pub fn set_smart_dashes_type(&self, value: UiTextSmartDashesType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.smartInsertDeleteType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteType"))]
+    pub fn smart_insert_delete_type(&self) -> UiTextSmartInsertDeleteType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.smartInsertDeleteType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(searchResultsController:)")
+        rydshift_tool::apple(property = "smartInsertDeleteType", set)
     )]
-    pub fn with_search_results_controller(
-        main: MainThread,
-        search_results_controller: Option<&UiViewController>,
-    ) -> UiSearchController {
-        let _ = search_results_controller;
-        main.never()
-    }
-
-    /// `UIKit.UISearchController.init(nibName:bundle:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nibName:bundle:)"))]
-    pub fn with_nib_name_bundle(
-        main: MainThread,
-        nib_name_or_nil: Option<&str>,
-        nib_bundle_or_nil: Option<&Bundle>,
-    ) -> UiSearchController {
-        let _ = (nib_name_or_nil, nib_bundle_or_nil);
-        main.never()
-    }
-
-    /// `UIKit.UISearchController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSearchController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `UIKit.UISearchController.searchResultsUpdater`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsUpdater"))]
-    pub fn search_results_updater(&self) -> Option<AnyUiSearchResultsUpdating> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchController.searchResultsUpdater`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "searchResultsUpdater", set))]
-    pub fn set_search_results_updater(&self, value: Option<&AnyUiSearchResultsUpdating>) {
+    pub fn set_smart_insert_delete_type(&self, value: UiTextSmartInsertDeleteType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UISearchController.isActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive"))]
-    pub fn is_active(&self) -> bool {
+    /// `UIKit.UISearchBar.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
+    pub fn inline_prediction_type(&self) -> UiTextInlinePredictionType {
         match self.absent {}
     }
 
-    /// Sets `UIKit.UISearchController.isActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isActive", set))]
-    pub fn set_is_active(&self, value: bool) {
+    /// Sets `UIKit.UISearchBar.inlinePredictionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
+    pub fn set_inline_prediction_type(&self, value: UiTextInlinePredictionType) {
         let _ = value;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UISearchController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiSearchControllerDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UISearchController.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiSearchControllerDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISearchController.obscuresBackgroundDuringPresentation`.
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.mathExpressionCompletionType`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "obscuresBackgroundDuringPresentation")
+        rydshift_tool::apple(property = "mathExpressionCompletionType")
     )]
-    pub fn obscures_background_during_presentation(&self) -> bool {
+    pub fn math_expression_completion_type(&self) -> UiTextMathExpressionCompletionType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.mathExpressionCompletionType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
+    )]
+    pub fn set_math_expression_completion_type(&self, value: UiTextMathExpressionCompletionType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.keyboardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType"))]
+    pub fn keyboard_type(&self) -> UiKeyboardType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.keyboardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardType", set))]
+    pub fn set_keyboard_type(&self, value: UiKeyboardType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.keyboardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance"))]
+    pub fn keyboard_appearance(&self) -> UiKeyboardAppearance {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.keyboardAppearance`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyboardAppearance", set))]
+    pub fn set_keyboard_appearance(&self, value: UiKeyboardAppearance) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.returnKeyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType"))]
+    pub fn return_key_type(&self) -> UiReturnKeyType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.returnKeyType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "returnKeyType", set))]
+    pub fn set_return_key_type(&self, value: UiReturnKeyType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.enablesReturnKeyAutomatically`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically")
+    )]
+    pub fn enables_return_key_automatically(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.enablesReturnKeyAutomatically`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "enablesReturnKeyAutomatically", set)
+    )]
+    pub fn set_enables_return_key_automatically(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiSearchBar {
+    /// `UIKit.UISearchBar.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry"))]
+    pub fn is_secure_text_entry(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.isSecureTextEntry`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSecureTextEntry", set))]
+    pub fn set_is_secure_text_entry(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType"))]
+    pub fn text_content_type(&self) -> Option<UiTextContentType> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.textContentType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentType", set))]
+    pub fn set_text_content_type(&self, value: Option<&UiTextContentType>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules"))]
+    pub fn password_rules(&self) -> Option<UiTextInputPasswordRules> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.passwordRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "passwordRules", set))]
+    pub fn set_password_rules(&self, value: Option<&UiTextInputPasswordRules>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
+    pub fn writing_tools_behavior(&self) -> UiWritingToolsBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.writingToolsBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
+    pub fn set_writing_tools_behavior(&self, value: UiWritingToolsBehavior) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UISearchBar.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
+    )]
+    pub fn allowed_writing_tools_result_options(&self) -> UiWritingToolsResultOptions {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISearchBar.allowedWritingToolsResultOptions`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
+    )]
+    pub fn set_allowed_writing_tools_result_options(&self, value: UiWritingToolsResultOptions) {
+        let _ = value;
         match self.absent {}
     }
 }

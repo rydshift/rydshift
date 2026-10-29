@@ -3,177 +3,172 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsWindowTabGroup {
-    /// `AppKit.NSWindowTabGroup.windows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windows"))]
-    pub fn windows(&self) -> Vec<NsWindow> {
+impl NsWorkspace {
+    /// `AppKit.NSWorkspace.runningApplications`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runningApplications"))]
+    pub fn running_applications(&self) -> Vec<NsRunningApplication> {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindowTabGroup.isOverviewVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOverviewVisible"))]
-    pub fn is_overview_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowTabGroup.isOverviewVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOverviewVisible", set))]
-    pub fn set_is_overview_visible(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.isTabBarVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTabBarVisible"))]
-    pub fn is_tab_bar_visible(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.selectedWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedWindow"))]
-    pub fn selected_window(&self) -> Option<NsWindow> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowTabGroup.selectedWindow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedWindow", set))]
-    pub fn set_selected_window(&self, value: Option<&NsWindow>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.addWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addWindow(_:)"))]
-    pub fn add_window(&self, window: &NsWindow) {
-        let _ = window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.insertWindow(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertWindow(_:at:)"))]
-    pub fn insert_window(&self, window: &NsWindow, index: isize) {
-        let _ = (window, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.removeWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeWindow(_:)"))]
-    pub fn remove_window(&self, window: &NsWindow) {
-        let _ = window;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowTabGroup.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsWindowTabGroup {
+    /// `AppKit.NSWorkspace.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsWorkspace {
         platform.never()
     }
-}
 
-/// `AppKit.NSWindow.TabbingMode`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.TabbingMode"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowTabbingMode(pub isize);
+    /// `AppKit.NSWorkspace.notificationCenter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "notificationCenter"))]
+    pub fn notification_center(&self) -> NotificationCenter {
+        match self.absent {}
+    }
 
-impl NsWindowTabbingMode {
-    /// `AppKit.NSWindow.TabbingMode.automatic`.
-    pub const AUTOMATIC: NsWindowTabbingMode = NsWindowTabbingMode(0);
+    /// `AppKit.NSWorkspace.open(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "open(_:)"))]
+    pub fn open(&self, url: &Url) -> bool {
+        let _ = url;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSWindow.TabbingMode.preferred`.
-    pub const PREFERRED: NsWindowTabbingMode = NsWindowTabbingMode(1);
+    /// `AppKit.NSWorkspace.selectFile(_:inFileViewerRootedAtPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "selectFile(_:inFileViewerRootedAtPath:)")
+    )]
+    pub fn select_file(&self, full_path: Option<&str>, root_full_path: &str) -> bool {
+        let _ = (full_path, root_full_path);
+        match self.absent {}
+    }
 
-    /// `AppKit.NSWindow.TabbingMode.disallowed`.
-    pub const DISALLOWED: NsWindowTabbingMode = NsWindowTabbingMode(2);
-}
+    /// `AppKit.NSWorkspace.activateFileViewerSelecting(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "activateFileViewerSelecting(_:)")
+    )]
+    pub fn activate_file_viewer_selecting(&self, file_ur_ls: &[&Url]) {
+        let _ = file_ur_ls;
+        match self.absent {}
+    }
 
-/// `AppKit.NSWindow.TitleVisibility`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSWindow.TitleVisibility")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowTitleVisibility(pub isize);
+    /// `AppKit.NSWorkspace.showSearchResults(forQueryString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "showSearchResults(forQueryString:)")
+    )]
+    pub fn show_search_results(&self, query_string: &str) -> bool {
+        let _ = query_string;
+        match self.absent {}
+    }
 
-impl NsWindowTitleVisibility {
-    /// `AppKit.NSWindow.TitleVisibility.visible`.
-    pub const VISIBLE: NsWindowTitleVisibility = NsWindowTitleVisibility(0);
+    /// `AppKit.NSWorkspace.noteFileSystemChanged(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteFileSystemChanged(_:)"))]
+    pub fn note_file_system_changed(&self, path: &str) {
+        let _ = path;
+        match self.absent {}
+    }
 
-    /// `AppKit.NSWindow.TitleVisibility.hidden`.
-    pub const HIDDEN: NsWindowTitleVisibility = NsWindowTitleVisibility(1);
-}
+    /// `AppKit.NSWorkspace.isFilePackage(atPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isFilePackage(atPath:)"))]
+    pub fn is_file_package(&self, full_path: &str) -> bool {
+        let _ = full_path;
+        match self.absent {}
+    }
 
-/// `AppKit.NSWindow.ToolbarStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSWindow.ToolbarStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowToolbarStyle(pub isize);
-
-impl NsWindowToolbarStyle {
-    /// `AppKit.NSWindow.ToolbarStyle.automatic`.
-    pub const AUTOMATIC: NsWindowToolbarStyle = NsWindowToolbarStyle(0);
-
-    /// `AppKit.NSWindow.ToolbarStyle.expanded`.
-    pub const EXPANDED: NsWindowToolbarStyle = NsWindowToolbarStyle(1);
-
-    /// `AppKit.NSWindow.ToolbarStyle.preference`.
-    pub const PREFERENCE: NsWindowToolbarStyle = NsWindowToolbarStyle(2);
-
-    /// `AppKit.NSWindow.ToolbarStyle.unified`.
-    pub const UNIFIED: NsWindowToolbarStyle = NsWindowToolbarStyle(3);
-
-    /// `AppKit.NSWindow.ToolbarStyle.unifiedCompact`.
-    pub const UNIFIED_COMPACT: NsWindowToolbarStyle = NsWindowToolbarStyle(4);
-}
-
-/// `AppKit.NSWindow.UserTabbingPreference`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSWindow.UserTabbingPreference")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsWindowUserTabbingPreference(pub isize);
-
-impl NsWindowUserTabbingPreference {
-    /// `AppKit.NSWindow.UserTabbingPreference.manual`.
-    pub const MANUAL: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(0);
-
-    /// `AppKit.NSWindow.UserTabbingPreference.always`.
-    pub const ALWAYS: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(1);
-
-    /// `AppKit.NSWindow.UserTabbingPreference.inFullScreen`.
-    pub const IN_FULL_SCREEN: NsWindowUserTabbingPreference = NsWindowUserTabbingPreference(2);
-}
-
-/// `AppKit.NSWorkspace`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSWorkspace"))]
-pub struct NsWorkspace {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsWorkspace {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSWorkspace.icon(forFile:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "icon(forFile:)"))]
+    pub fn icon_for_file(&self, full_path: &str) -> NsImage {
+        let _ = full_path;
         match self.absent {}
     }
 }
 
 impl NsWorkspace {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSWorkspace.icon(forFiles:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "icon(forFiles:)"))]
+    pub fn icon_for_files(&self, full_paths: &[&str]) -> Option<NsImage> {
+        let _ = full_paths;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSWorkspace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsWorkspace> {
-        let _ = object;
-        None
+    /// `AppKit.NSWorkspace.setIcon(_:forFile:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setIcon(_:forFile:options:)"))]
+    pub fn set_icon(
+        &self,
+        image: Option<&NsImage>,
+        full_path: &str,
+        options: NsWorkspaceIconCreationOptions,
+    ) -> bool {
+        let _ = (image, full_path, options);
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsWorkspace) -> bool {
-        let _ = other;
+    /// `AppKit.NSWorkspace.fileLabels`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileLabels"))]
+    pub fn file_labels(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.fileLabelColors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileLabelColors"))]
+    pub fn file_label_colors(&self) -> Vec<NsColor> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.unmountAndEjectDevice(atPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "unmountAndEjectDevice(atPath:)")
+    )]
+    pub fn unmount_and_eject_device_at_path(&self, path: &str) -> bool {
+        let _ = path;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.unmountAndEjectDevice(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "unmountAndEjectDevice(at:)", throws)
+    )]
+    pub fn unmount_and_eject_device_at(&self, url: &Url) -> Result<(), Error> {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.extendPowerOff(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "extendPowerOff(by:)"))]
+    pub fn extend_power_off(&self, requested: isize) -> isize {
+        let _ = requested;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.hideOtherApplications()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hideOtherApplications()"))]
+    pub fn hide_other_applications(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.urlForApplication(withBundleIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "urlForApplication(withBundleIdentifier:)")
+    )]
+    pub fn url_for_application_with_bundle_identifier(
+        &self,
+        bundle_identifier: &str,
+    ) -> Option<Url> {
+        let _ = bundle_identifier;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWorkspace.urlsForApplications(withBundleIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "urlsForApplications(withBundleIdentifier:)")
+    )]
+    pub fn urls_for_applications_with_bundle_identifier(
+        &self,
+        bundle_identifier: &str,
+    ) -> Vec<Url> {
+        let _ = bundle_identifier;
         match self.absent {}
     }
 }

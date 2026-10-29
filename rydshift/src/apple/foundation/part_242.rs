@@ -3,213 +3,199 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsxpcInterface {
-    /// `Foundation.NSXPCInterface.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsxpcInterface {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSXPCListener`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NSXPCListener"))]
-pub struct NsxpcListener {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsxpcListener {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsxpcListener {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.NSXPCListener`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsxpcListener> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsxpcListener) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsxpcListener {
-    /// `Foundation.NSXPCListener.service()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "service()"))]
-    pub fn service(platform: Platform) -> NsxpcListener {
-        platform.never()
-    }
-
-    /// `Foundation.NSXPCListener.anonymous()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "anonymous()"))]
-    pub fn anonymous(platform: Platform) -> NsxpcListener {
-        platform.never()
-    }
-
-    /// `Foundation.NSXPCListener.init(machServiceName:)`.
+impl NsurlRequest {
+    /// `Foundation.NSURLRequest.allowsConstrainedNetworkAccess`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(machServiceName:)", available = "macOS 15.0")
+        rydshift_tool::apple(property = "allowsConstrainedNetworkAccess")
     )]
-    pub fn with_mach_service_name(platform: Platform, name: &str) -> NsxpcListener {
-        let _ = name;
-        platform.never()
-    }
-
-    /// `Foundation.NSXPCListener.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsxpcListenerDelegate> {
+    pub fn allows_constrained_network_access(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.NSXPCListener.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsxpcListenerDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSXPCListener.endpoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endpoint"))]
-    pub fn endpoint(&self) -> NsxpcListenerEndpoint {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSXPCListener.resume()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
-    pub fn resume(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSXPCListener.suspend()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "suspend()"))]
-    pub fn suspend(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSXPCListener.activate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "activate()"))]
-    pub fn activate(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSXPCListener.invalidate()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidate()"))]
-    pub fn invalidate(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsxpcListener {
-    /// `Foundation.NSXPCListener.setConnectionCodeSigningRequirement(_:)`.
+    /// `Foundation.NSURLRequest.allowsUltraConstrainedNetworkAccess`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            method = "setConnectionCodeSigningRequirement(_:)",
-            available = "macOS 15.0"
+            property = "allowsUltraConstrainedNetworkAccess",
+            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
         )
     )]
-    pub fn set_connection_code_signing_requirement(&self, requirement: &str) {
-        let _ = requirement;
+    pub fn allows_ultra_constrained_network_access(&self, since: Since26_1) -> bool {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `Foundation.NSXPCListener.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsxpcListener {
+    /// `Foundation.NSURLRequest.assumesHTTP3Capable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable"))]
+    pub fn assumes_http3_capable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
+    pub fn attribution(&self) -> NsurlRequestAttribution {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.requiresDNSSECValidation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
+    pub fn requires_dnssec_validation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
+    pub fn allows_persistent_dns(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.cookiePartitionIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "cookiePartitionIdentifier",
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn cookie_partition_identifier(
+        &self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+    ) -> Option<String> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsurlRequest> {
+        let _ = coder;
         platform.never()
     }
+
+    /// `Foundation.NSURLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
+    pub fn http_method(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.value(forHTTPHeaderField:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forHTTPHeaderField:)"))]
+    pub fn value(&self, field: &str) -> Option<String> {
+        let _ = field;
+        match self.absent {}
+    }
 }
 
-/// `any Foundation.NSXPCListenerDelegate`.
+impl NsurlRequest {
+    /// `Foundation.NSURLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
+    pub fn http_body(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
+    pub fn http_body_stream(&self) -> Option<InputStream> {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
+    pub fn http_should_handle_cookies(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSURLRequest.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsurlRequest {
+        platform.never()
+    }
+
+    /// `Foundation.NSURLRequest.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `Foundation.NSURLRequest.Attribution`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "Foundation.NSXPCListenerDelegate")
+    rydshift_tool::apple(raw = "Foundation.NSURLRequest.Attribution")
 )]
-pub struct AnyNsxpcListenerDelegate {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsurlRequestAttribution(pub usize);
+
+impl NsurlRequestAttribution {
+    /// `Foundation.NSURLRequest.Attribution.developer`.
+    pub const DEVELOPER: NsurlRequestAttribution = NsurlRequestAttribution(0);
+
+    /// `Foundation.NSURLRequest.Attribution.user`.
+    pub const USER: NsurlRequestAttribution = NsurlRequestAttribution(1);
 }
 
-impl Clone for AnyNsxpcListenerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsxpcListenerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsxpcListenerDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsxpcListenerDelegate {
-    /// An object that conforms to `Foundation.NSXPCListenerDelegate` by `value`'s impl of `NsxpcListenerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsxpcListenerDelegate>(main: MainThread, value: T) -> AnyNsxpcListenerDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `Foundation.NSXPCListenerDelegate`, which a type conforms to through an adapter: `AnyNsxpcListenerDelegate::new`.
+/// `Foundation.NSURLRequest.CachePolicy`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "Foundation.NSXPCListenerDelegate")
+    rydshift_tool::apple(raw = "Foundation.NSURLRequest.CachePolicy")
 )]
-pub trait NsxpcListenerDelegate: Sized + 'static {}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsurlRequestCachePolicy(pub usize);
 
-/// `Foundation.NSXPCListenerEndpoint`.
+impl NsurlRequestCachePolicy {
+    /// `Foundation.NSURLRequest.CachePolicy.useProtocolCachePolicy`.
+    pub const USE_PROTOCOL_CACHE_POLICY: NsurlRequestCachePolicy = NsurlRequestCachePolicy(0);
+
+    /// `Foundation.NSURLRequest.CachePolicy.reloadIgnoringLocalCacheData`.
+    pub const RELOAD_IGNORING_LOCAL_CACHE_DATA: NsurlRequestCachePolicy =
+        NsurlRequestCachePolicy(1);
+
+    /// `Foundation.NSURLRequest.CachePolicy.reloadIgnoringLocalAndRemoteCacheData`.
+    pub const RELOAD_IGNORING_LOCAL_AND_REMOTE_CACHE_DATA: NsurlRequestCachePolicy =
+        NsurlRequestCachePolicy(4);
+
+    /// `Foundation.NSURLRequest.CachePolicy.returnCacheDataElseLoad`.
+    pub const RETURN_CACHE_DATA_ELSE_LOAD: NsurlRequestCachePolicy = NsurlRequestCachePolicy(2);
+
+    /// `Foundation.NSURLRequest.CachePolicy.returnCacheDataDontLoad`.
+    pub const RETURN_CACHE_DATA_DONT_LOAD: NsurlRequestCachePolicy = NsurlRequestCachePolicy(3);
+
+    /// `Foundation.NSURLRequest.CachePolicy.reloadRevalidatingCacheData`.
+    pub const RELOAD_REVALIDATING_CACHE_DATA: NsurlRequestCachePolicy = NsurlRequestCachePolicy(5);
+}
+
+/// `Foundation.NSURLRequest.NetworkServiceType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "Foundation.NSXPCListenerEndpoint")
+    rydshift_tool::apple(raw = "Foundation.NSURLRequest.NetworkServiceType")
 )]
-pub struct NsxpcListenerEndpoint {
-    pub(crate) absent: Absent,
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsurlRequestNetworkServiceType(pub usize);
 
-impl Clone for NsxpcListenerEndpoint {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
+impl NsurlRequestNetworkServiceType {
+    /// `Foundation.NSURLRequest.NetworkServiceType.default`.
+    pub const DEFAULT: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(0);
 
-impl NsxpcListenerEndpoint {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
+    /// `Foundation.NSURLRequest.NetworkServiceType.video`.
+    pub const VIDEO: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(2);
 
-    /// The value, where `object` is a `Foundation.NSXPCListenerEndpoint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsxpcListenerEndpoint> {
-        let _ = object;
-        None
-    }
+    /// `Foundation.NSURLRequest.NetworkServiceType.background`.
+    pub const BACKGROUND: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(3);
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsxpcListenerEndpoint) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
+    /// `Foundation.NSURLRequest.NetworkServiceType.voice`.
+    pub const VOICE: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(4);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.responsiveData`.
+    pub const RESPONSIVE_DATA: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(6);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.avStreaming`.
+    pub const AV_STREAMING: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(8);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.responsiveAV`.
+    pub const RESPONSIVE_AV: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(9);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.callSignaling`.
+    pub const CALL_SIGNALING: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(11);
 }

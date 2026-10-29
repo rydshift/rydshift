@@ -41,7 +41,16 @@ export type Symbol = {
 	readonly extended: string | null;
 	/** Whether it has generic parameters or constraints of its own or of what it is in. */
 	readonly generic: boolean;
+	/** Its generic parameters and constraints, and those of the extension that declares it. */
+	readonly generics: Generics;
 };
+
+/** A constraint of a generic declaration: `Content : View`, or `Value == Int`. */
+export type Constraint = { readonly kind: string; readonly lhs: string; readonly rhs: string; readonly rhsPrecise: string | null };
+
+/** What a declaration is generic over: its own parameters, and what its parameters and those of
+ * what it is in are held to. */
+export type Generics = { readonly parameters: readonly string[]; readonly constraints: readonly Constraint[] };
 
 export type Relationship = { readonly kind: string; readonly source: string; readonly target: string };
 
@@ -125,6 +134,19 @@ function symbol(value: unknown, what: string): Symbol {
 		access: text(fields.accessLevel, `${precise}.accessLevel`),
 		extended: typeof extension?.extendedModule === "string" ? extension.extendedModule : null,
 		generic: generics !== null || extensionConstraints.length > 0,
+		generics: {
+			parameters: generics === null ? [] : list(generics.parameters ?? [], `${precise}.swiftGenerics.parameters`).map((entry, index) => text(record(entry, `${precise}.swiftGenerics.parameters[${index}]`).name, `${precise}.swiftGenerics.parameters[${index}].name`)),
+			constraints: [...(generics === null ? [] : list(generics.constraints ?? [], `${precise}.swiftGenerics.constraints`)), ...extensionConstraints].map((entry, index) => {
+				const constraint = record(entry, `${precise}.constraints[${index}]`);
+				const rhsPrecise = constraint.rhsPrecise;
+				return {
+					kind: text(constraint.kind, `${precise}.constraints[${index}].kind`),
+					lhs: text(constraint.lhs, `${precise}.constraints[${index}].lhs`),
+					rhs: text(constraint.rhs, `${precise}.constraints[${index}].rhs`),
+					rhsPrecise: typeof rhsPrecise === "string" ? rhsPrecise : null,
+				};
+			}),
+		},
 	};
 }
 

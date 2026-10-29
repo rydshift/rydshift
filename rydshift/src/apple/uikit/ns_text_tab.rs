@@ -224,4 +224,10 @@ impl NsTextViewportLayoutController {
         let _ = vertical_offset;
         match self.absent {}
     }
+
+    /// `UIKit.NSTextViewportLayoutController.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTextViewportLayoutController {
+        platform.never()
+    }
 }

@@ -4,89 +4,6 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindowController {
-    /// `AppKit.NSWindowController.init(window:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(window:)"))]
-    pub fn with_window(main: MainThread, window: Option<&NsWindow>) -> NsWindowController {
-        let _ = window;
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsWindowController> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.init(windowNibPath:owner:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(windowNibPath:owner:)"))]
-    pub fn with_window_nib_path_owner(
-        main: MainThread,
-        window_nib_path: &str,
-        owner: &NsObject,
-    ) -> NsWindowController {
-        let _ = (window_nib_path, owner);
-        main.never()
-    }
-
-    /// `AppKit.NSWindowController.windowNibPath`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "windowNibPath"))]
-    pub fn window_nib_path(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.shouldCascadeWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows"))]
-    pub fn should_cascade_windows(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.shouldCascadeWindows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCascadeWindows", set))]
-    pub fn set_should_cascade_windows(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.previewRepresentableActivityItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "previewRepresentableActivityItems")
-    )]
-    pub fn preview_representable_activity_items(
-        &self,
-    ) -> Option<Vec<AnyNsPreviewRepresentableActivityItem>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSWindowController.previewRepresentableActivityItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "previewRepresentableActivityItems", set)
-    )]
-    pub fn set_preview_representable_activity_items(
-        &self,
-        value: Option<&[&AnyNsPreviewRepresentableActivityItem]>,
-    ) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.setDocumentEdited(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDocumentEdited(_:)"))]
-    pub fn set_document_edited(&self, dirty_flag: bool) {
-        let _ = dirty_flag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindowController.shouldCloseDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument"))]
-    pub fn should_close_document(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsWindowController {
     /// Sets `AppKit.NSWindowController.shouldCloseDocument`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldCloseDocument", set))]
     pub fn set_should_close_document(&self, value: bool) {
@@ -227,5 +144,15 @@ impl AnyNsWindowDelegate {
     pub fn identical(&self, other: &AnyNsWindowDelegate) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl AnyNsWindowDelegate {
+    /// An object that conforms to `AppKit.NSWindowDelegate` by `value`'s impl of `NsWindowDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsWindowDelegate>(main: MainThread, value: T) -> AnyNsWindowDelegate {
+        let _ = value;
+        main.never()
     }
 }

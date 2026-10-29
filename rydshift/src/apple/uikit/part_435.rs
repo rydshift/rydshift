@@ -3,178 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiToolTipInteraction {
-    /// `UIKit.UIToolTipInteraction.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyUiToolTipInteractionDelegate> {
+impl UiTextView {
+    /// `UIKit.UITextView.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&self, text_placeholder: &UiTextPlaceholder) {
+        let _ = text_placeholder;
         match self.absent {}
     }
 
-    /// Sets `UIKit.UIToolTipInteraction.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyUiToolTipInteractionDelegate>) {
+    /// `UIKit.UITextView.beginFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginFloatingCursor(at:)"))]
+    pub fn begin_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.updateFloatingCursor(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateFloatingCursor(at:)"))]
+    pub fn update_floating_cursor(&self, point: CgPoint) {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.endFloatingCursor()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endFloatingCursor()"))]
+    pub fn end_floating_cursor(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.caretTransform(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretTransform(for:)"))]
+    pub fn caret_transform(&self, position: &UiTextPosition) -> CgAffineTransform {
+        let _ = position;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.editMenu(for:suggestedActions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "editMenu(for:suggestedActions:)")
+    )]
+    pub fn edit_menu(
+        &self,
+        text_range: &UiTextRange,
+        suggested_actions: &[&UiMenuElement],
+    ) -> Option<UiMenu> {
+        let _ = (text_range, suggested_actions);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.willPresentEditMenu(animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "willPresentEditMenu(animator:)")
+    )]
+    pub fn will_present_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
+        let _ = animator;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.willDismissEditMenu(animator:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "willDismissEditMenu(animator:)")
+    )]
+    pub fn will_dismiss_edit_menu(&self, animator: &AnyUiEditMenuInteractionAnimating) {
+        let _ = animator;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph")
+    )]
+    pub fn supports_adaptive_image_glyph(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.supportsAdaptiveImageGlyph`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "supportsAdaptiveImageGlyph", set)
+    )]
+    pub fn set_supports_adaptive_image_glyph(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl UiTextView {
+    /// `UIKit.UITextView.insert(_:replacementRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insert(_:replacementRange:)"))]
+    pub fn insert(
+        &self,
+        adaptive_image_glyph: &NsAdaptiveImageGlyph,
+        replacement_range: &UiTextRange,
+    ) {
+        let _ = (adaptive_image_glyph, replacement_range);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.insertAttributedText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertAttributedText(_:)"))]
+    pub fn insert_attributed_text(&self, string: &NsAttributedString) {
+        let _ = string;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.attributedText(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedText(in:)"))]
+    pub fn attributed_text_in(&self, range: &UiTextRange) -> NsAttributedString {
+        let _ = range;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.replace(_:withAttributedText:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "replace(_:withAttributedText:)")
+    )]
+    pub fn replace_with_attributed_text(
+        &self,
+        range: &UiTextRange,
+        attributed_text: &NsAttributedString,
+    ) {
+        let _ = (range, attributed_text);
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.willPresentWritingTools()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willPresentWritingTools()"))]
+    pub fn will_present_writing_tools(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.didDismissWritingTools()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didDismissWritingTools()"))]
+    pub fn did_dismiss_writing_tools(&self) {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.unobscuredContentRect`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "unobscuredContentRect",
+            available = "iOS 26.4, macCatalyst 26.4"
+        )
+    )]
+    pub fn unobscured_content_rect(&self, since: SinceIos26_4Catalyst26_4) -> CgRect {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.autocapitalizationType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocapitalizationType"))]
+    pub fn autocapitalization_type(&self) -> UiTextAutocapitalizationType {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.autocapitalizationType`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "autocapitalizationType", set)
+    )]
+    pub fn set_autocapitalization_type(&self, value: UiTextAutocapitalizationType) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `UIKit.UIToolTipInteraction.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIToolTipInteraction.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolTipInteraction.defaultToolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultToolTip"))]
-    pub fn default_tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UIToolTipInteraction.defaultToolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultToolTip", set))]
-    pub fn set_default_tool_tip(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolTipInteraction.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiToolTipInteraction {
-        main.never()
-    }
-
-    /// `UIKit.UIToolTipInteraction.init(defaultToolTip:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(defaultToolTip:)"))]
-    pub fn with_default_tool_tip(main: MainThread, default_tool_tip: &str) -> UiToolTipInteraction {
-        let _ = default_tool_tip;
-        main.never()
-    }
-
-    /// `UIKit.UIToolTipInteraction.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<UiView> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UIToolTipInteraction.willMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willMove(to:)"))]
-    pub fn will_move(&self, view: Option<&UiView>) {
-        let _ = view;
-        match self.absent {}
-    }
-}
-
-impl UiToolTipInteraction {
-    /// `UIKit.UIToolTipInteraction.didMove(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didMove(to:)"))]
-    pub fn did_move(&self, view: Option<&UiView>) {
-        let _ = view;
-        match self.absent {}
-    }
-}
-
-/// `any UIKit.UIToolTipInteractionDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "UIKit.UIToolTipInteractionDelegate", main_actor)
-)]
-pub struct AnyUiToolTipInteractionDelegate {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for AnyUiToolTipInteractionDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl AnyUiToolTipInteractionDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyUiToolTipInteractionDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyUiToolTipInteractionDelegate {
-    /// An object that conforms to `UIKit.UIToolTipInteractionDelegate` by `value`'s impl of `UiToolTipInteractionDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: UiToolTipInteractionDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyUiToolTipInteractionDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `UIKit.UIToolTipInteractionDelegate`, which a type conforms to through an adapter: `AnyUiToolTipInteractionDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIToolTipInteractionDelegate")
-)]
-pub trait UiToolTipInteractionDelegate: Sized + 'static {
-    optional_requirement!("toolTipInteraction(_:configurationAt:)" fn tool_tip_interaction(&self, main: MainThread, interaction: UiToolTipInteraction, point: CgPoint) -> Option<UiToolTipConfiguration>);
-}
-
-/// `UIKit.UIToolbar`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UIToolbar", main_actor))]
-pub struct UiToolbar {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for UiToolbar {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl UiToolbar {
-    /// The value as a `UIKit.UIView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_view(&self) -> UiView {
-        match self.absent {}
-    }
-
-    /// The value as a `UIKit.UIResponder`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_responder(&self) -> UiResponder {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `UIKit.UIToolbar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiToolbar> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiToolbar) -> bool {
-        let _ = other;
+    /// `UIKit.UITextView.autocorrectionType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autocorrectionType"))]
+    pub fn autocorrection_type(&self) -> UiTextAutocorrectionType {
         match self.absent {}
     }
 }

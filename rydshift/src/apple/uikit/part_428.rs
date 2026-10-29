@@ -3,146 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextView {
-    /// Sets `UIKit.UITextView.textDragDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragDelegate", set))]
-    pub fn set_text_drag_delegate(&self, value: Option<&AnyUiTextDragDelegate>) {
+impl AnyUiTextSelectionDisplayInteractionDelegate {
+    /// An object that conforms to `UIKit.UITextSelectionDisplayInteractionDelegate` by `value`'s impl of `UiTextSelectionDisplayInteractionDelegate`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: UiTextSelectionDisplayInteractionDelegate>(
+        main: MainThread,
+        value: T,
+    ) -> AnyUiTextSelectionDisplayInteractionDelegate {
         let _ = value;
-        match self.absent {}
+        main.never()
     }
+}
 
-    /// `UIKit.UITextView.textDragInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragInteraction"))]
-    pub fn text_drag_interaction(&self) -> Option<UiDragInteraction> {
-        match self.absent {}
-    }
+/// `UIKit.UITextSelectionDisplayInteractionDelegate`, which a type conforms to through an adapter: `AnyUiTextSelectionDisplayInteractionDelegate::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "UIKit.UITextSelectionDisplayInteractionDelegate")
+)]
+pub trait UiTextSelectionDisplayInteractionDelegate: Sized + 'static {
+    optional_requirement!("selectionContainerViewBelowText(for:)" fn selection_container_view_below_text(&self, main: MainThread, interaction: UiTextSelectionDisplayInteraction) -> Option<UiView>);
+}
 
-    /// `UIKit.UITextView.isTextDragActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDragActive"))]
-    pub fn is_text_drag_active(&self) -> bool {
-        match self.absent {}
-    }
+/// `any UIKit.UITextSelectionHandleView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextSelectionHandleView", main_actor)
+)]
+pub struct AnyUiTextSelectionHandleView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// `UIKit.UITextView.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions"))]
-    pub fn text_drag_options(&self) -> UiTextDragOptions {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.textDragOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDragOptions", set))]
-    pub fn set_text_drag_options(&self, value: UiTextDragOptions) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textDropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate"))]
-    pub fn text_drop_delegate(&self) -> Option<AnyUiTextDropDelegate> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.textDropDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropDelegate", set))]
-    pub fn set_text_drop_delegate(&self, value: Option<&AnyUiTextDropDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textDropInteraction`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textDropInteraction"))]
-    pub fn text_drop_interaction(&self) -> Option<UiDropInteraction> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.isTextDropActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isTextDropActive"))]
-    pub fn is_text_drop_active(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.text(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "text(in:)"))]
-    pub fn text_in(&self, range: &UiTextRange) -> Option<String> {
-        let _ = range;
+impl Clone for AnyUiTextSelectionHandleView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
-impl UiTextView {
-    /// `UIKit.UITextView.replace(_:withText:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replace(_:withText:)"))]
-    pub fn replace_with_text(&self, range: &UiTextRange, text: &str) {
-        let _ = (range, text);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.selectedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange"))]
-    pub fn selected_text_range(&self) -> Option<UiTextRange> {
-        match self.absent {}
-    }
-
-    /// Sets `UIKit.UITextView.selectedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedTextRange", set))]
-    pub fn set_selected_text_range(&self, value: Option<&UiTextRange>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.markedTextRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markedTextRange"))]
-    pub fn marked_text_range(&self) -> Option<UiTextRange> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.setMarkedText(_:selectedRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setMarkedText(_:selectedRange:)")
-    )]
-    pub fn set_marked_text(&self, marked_text: Option<&str>, selected_range: NsRange) {
-        let _ = (marked_text, selected_range);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.unmarkText()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unmarkText()"))]
-    pub fn unmark_text(&self) {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.beginningOfDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "beginningOfDocument"))]
-    pub fn beginning_of_document(&self) -> UiTextPosition {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.endOfDocument`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endOfDocument"))]
-    pub fn end_of_document(&self) -> UiTextPosition {
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.textRange(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textRange(from:to:)"))]
-    pub fn text_range(
-        &self,
-        from_position: &UiTextPosition,
-        to_position: &UiTextPosition,
-    ) -> Option<UiTextRange> {
-        let _ = (from_position, to_position);
-        match self.absent {}
-    }
-
-    /// `UIKit.UITextView.position(from:offset:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:offset:)"))]
-    pub fn position_from_offset(
-        &self,
-        position: &UiTextPosition,
-        offset: isize,
-    ) -> Option<UiTextPosition> {
-        let _ = (position, offset);
+impl AnyUiTextSelectionHandleView {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextSelectionHandleView) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
+
+/// `any UIKit.UITextSelectionHighlightView`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "UIKit.UITextSelectionHighlightView", main_actor)
+)]
+pub struct AnyUiTextSelectionHighlightView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for AnyUiTextSelectionHighlightView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl AnyUiTextSelectionHighlightView {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyUiTextSelectionHighlightView) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UITextSelectionRect`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UITextSelectionRect", main_actor)
+)]
+pub struct UiTextSelectionRect {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextSelectionRect {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl UiTextSelectionRect {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `UIKit.UITextSelectionRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextSelectionRect> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextSelectionRect) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UiTextSelectionRect {
+    /// `UIKit.UITextSelectionRect.rect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rect"))]
+    pub fn rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionRect.writingDirection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingDirection"))]
+    pub fn writing_direction(&self) -> NsWritingDirection {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionRect.containsStart`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containsStart"))]
+    pub fn contains_start(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionRect.containsEnd`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containsEnd"))]
+    pub fn contains_end(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionRect.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
+    pub fn is_vertical(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionRect.transform`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "transform"))]
+    pub fn transform(&self) -> CgAffineTransform {
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextSelectionRect.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiTextSelectionRect {
+        main.never()
+    }
+}
+
+/// `UIKit.UITextSmartDashesType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextSmartDashesType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextSmartDashesType(pub isize);
+
+impl UiTextSmartDashesType {
+    /// `UIKit.UITextSmartDashesType.default`.
+    pub const DEFAULT: UiTextSmartDashesType = UiTextSmartDashesType(0);
+
+    /// `UIKit.UITextSmartDashesType.no`.
+    pub const NO: UiTextSmartDashesType = UiTextSmartDashesType(1);
+
+    /// `UIKit.UITextSmartDashesType.yes`.
+    pub const YES: UiTextSmartDashesType = UiTextSmartDashesType(2);
+}
+
+/// `UIKit.UITextSmartInsertDeleteType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "UIKit.UITextSmartInsertDeleteType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextSmartInsertDeleteType(pub isize);
+
+impl UiTextSmartInsertDeleteType {
+    /// `UIKit.UITextSmartInsertDeleteType.default`.
+    pub const DEFAULT: UiTextSmartInsertDeleteType = UiTextSmartInsertDeleteType(0);
+
+    /// `UIKit.UITextSmartInsertDeleteType.no`.
+    pub const NO: UiTextSmartInsertDeleteType = UiTextSmartInsertDeleteType(1);
+
+    /// `UIKit.UITextSmartInsertDeleteType.yes`.
+    pub const YES: UiTextSmartInsertDeleteType = UiTextSmartInsertDeleteType(2);
+}
+
+/// `UIKit.UITextSmartQuotesType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextSmartQuotesType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextSmartQuotesType(pub isize);

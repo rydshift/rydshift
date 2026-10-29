@@ -133,6 +133,25 @@ impl NsTextLayoutManager {
         match self.absent {}
     }
 
+    /// `UIKit.NSTextLayoutManager.enumerateTextSegments(in:type:options:using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "enumerateTextSegments(in:type:options:using:)",
+            callback = "during"
+        )
+    )]
+    pub fn enumerate_text_segments(
+        &self,
+        text_range: &NsTextRange,
+        type_: NsTextLayoutManagerSegmentType,
+        options: NsTextLayoutManagerSegmentOptions,
+        block: Box<dyn FnMut(Option<NsTextRange>, CgRect, f64, NsTextContainer) -> bool>,
+    ) {
+        let _ = (text_range, type_, options, block);
+        match self.absent {}
+    }
+
     /// `UIKit.NSTextLayoutManager.replaceContents(in:with:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceContents(in:with:)"))]
     pub fn replace_contents_in_with_ns_text_element(
@@ -188,57 +207,5 @@ impl NsTextLayoutManager {
     pub fn offset(&self, from: &AnyNsTextLocation, to: &AnyNsTextLocation) -> isize {
         let _ = (from, to);
         match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.baseWritingDirection(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "baseWritingDirection(at:)"))]
-    pub fn base_writing_direction(
-        &self,
-        location: &AnyNsTextLocation,
-    ) -> NsTextSelectionNavigationWritingDirection {
-        let _ = location;
-        match self.absent {}
-    }
-}
-
-impl NsTextLayoutManager {
-    /// `UIKit.NSTextLayoutManager.lineFragmentRange(for:inContainerAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "lineFragmentRange(for:inContainerAt:)")
-    )]
-    pub fn line_fragment_range(
-        &self,
-        point: CgPoint,
-        location: &AnyNsTextLocation,
-    ) -> Option<NsTextRange> {
-        let _ = (point, location);
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.textLayoutOrientation(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "textLayoutOrientation(at:)"))]
-    pub fn text_layout_orientation(
-        &self,
-        location: &AnyNsTextLocation,
-    ) -> NsTextSelectionNavigationLayoutOrientation {
-        let _ = location;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `UIKit.NSTextLayoutManager.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
     }
 }

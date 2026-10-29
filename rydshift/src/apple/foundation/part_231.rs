@@ -3,212 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Nsurl {
-    /// `Foundation.NSURL.init(fileURLWithPath:isDirectory:relativeTo:)`.
+impl NsValue {
+    /// `Foundation.NSValue.init(point:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(fileURLWithPath:isDirectory:relativeTo:)")
+        rydshift_tool::apple(init = "init(point:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn with_file_url_with_path_is_directory_relative_to(
-        platform: Platform,
-        path: &str,
-        is_dir: bool,
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (path, is_dir, base_url);
+    pub fn with_point(platform: Platform, point: CgPoint) -> NsValue {
+        let _ = point;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(fileURLWithPath:relativeTo:)`.
+    /// `Foundation.NSValue.init(size:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(fileURLWithPath:relativeTo:)")
+        rydshift_tool::apple(init = "init(size:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn with_file_url_with_path_relative_to(
-        platform: Platform,
-        path: &str,
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (path, base_url);
+    pub fn with_size(platform: Platform, size: CgSize) -> NsValue {
+        let _ = size;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(fileURLWithPath:isDirectory:)`.
+    /// `Foundation.NSValue.init(rect:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(fileURLWithPath:isDirectory:)")
+        rydshift_tool::apple(init = "init(rect:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn with_file_url_with_path_is_directory(
-        platform: Platform,
-        path: &str,
-        is_dir: bool,
-    ) -> Nsurl {
-        let _ = (path, is_dir);
+    pub fn with_rect(platform: Platform, rect: CgRect) -> NsValue {
+        let _ = rect;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(fileURLWithPath:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fileURLWithPath:)"))]
-    pub fn with_file_url_with_path(platform: Platform, path: &str) -> Nsurl {
-        let _ = path;
-        platform.never()
-    }
-
-    /// `Foundation.NSURL.fileURL(withPath:isDirectory:relativeTo:)`.
+    /// `Foundation.NSValue.init(edgeInsets:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "fileURL(withPath:isDirectory:relativeTo:)")
+        rydshift_tool::apple(
+            init = "init(edgeInsets:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn file_url_with_path_is_directory_relative_to(
-        platform: Platform,
-        path: &str,
-        is_dir: bool,
-        base_url: Option<&Url>,
-    ) -> Url {
-        let _ = (path, is_dir, base_url);
+    pub fn with_edge_insets(platform: Platform, insets: NsEdgeInsets) -> NsValue {
+        let _ = insets;
         platform.never()
     }
 
-    /// `Foundation.NSURL.fileURL(withPath:relativeTo:)`.
+    /// `Foundation.NSValue.pointValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "fileURL(withPath:relativeTo:)")
+        rydshift_tool::apple(property = "pointValue", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn file_url_with_path_relative_to(
-        platform: Platform,
-        path: &str,
-        base_url: Option<&Url>,
-    ) -> Url {
-        let _ = (path, base_url);
-        platform.never()
+    pub fn point_value(&self) -> CgPoint {
+        match self.absent {}
     }
 
-    /// `Foundation.NSURL.fileURL(withPath:isDirectory:)`.
+    /// `Foundation.NSValue.sizeValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "fileURL(withPath:isDirectory:)")
+        rydshift_tool::apple(property = "sizeValue", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn file_url_with_path_is_directory(platform: Platform, path: &str, is_dir: bool) -> Url {
-        let _ = (path, is_dir);
+    pub fn size_value(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSValue.rectValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "rectValue", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn rect_value(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSValue.edgeInsetsValue`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "edgeInsetsValue",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn edge_insets_value(&self) -> NsEdgeInsets {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSValue.init(range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
+    pub fn with_range(platform: Platform, range: NsRange) -> NsValue {
+        let _ = range;
         platform.never()
     }
 
-    /// `Foundation.NSURL.fileURL(withPath:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fileURL(withPath:)"))]
-    pub fn file_url_with_path(platform: Platform, path: &str) -> Url {
-        let _ = path;
+    /// `Foundation.NSValue.rangeValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeValue"))]
+    pub fn range_value(&self) -> NsRange {
+        match self.absent {}
+    }
+}
+
+impl NsValue {
+    /// `Foundation.NSValue.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsValue> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, url_string: &str) -> Option<Nsurl> {
-        let _ = url_string;
+    /// `Foundation.NSValue.init(nonretainedObject:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nonretainedObject:)"))]
+    pub fn with_nonretained_object(platform: Platform, an_object: Option<&NsObject>) -> NsValue {
+        let _ = an_object;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(string:relativeTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:relativeTo:)"))]
-    pub fn with_string_relative_to(
-        platform: Platform,
-        url_string: &str,
-        base_url: Option<&Url>,
-    ) -> Option<Nsurl> {
-        let _ = (url_string, base_url);
+    /// `Foundation.NSValue.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, value: &NsValue) -> bool {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSValue.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsValue {
+        platform.never()
+    }
+
+    /// `Foundation.NSValue.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSValue.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-impl Nsurl {
-    /// `Foundation.NSURL.init(string:encodingInvalidCharacters:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(string:encodingInvalidCharacters:)")
-    )]
-    pub fn with_string_encoding_invalid_characters(
-        platform: Platform,
-        url_string: &str,
-        encoding_invalid_characters: bool,
-    ) -> Option<Nsurl> {
-        let _ = (url_string, encoding_invalid_characters);
+/// `Foundation.NSValueTransformerName`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.NSValueTransformerName")
+)]
+pub struct NsValueTransformerName {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsValueTransformerName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsValueTransformerName {
+    /// `Foundation.NSValueTransformerName.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, raw_value: &str) -> NsValueTransformerName {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(dataRepresentation:relativeTo:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(dataRepresentation:relativeTo:)")
-    )]
-    pub fn with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (data, base_url);
+    /// `Foundation.NSValueTransformerName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsValueTransformerName {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(absoluteURLWithDataRepresentation:relativeTo:)`.
+    /// `Foundation.NSValueTransformerName.negateBooleanTransformerName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(absoluteURLWithDataRepresentation:relativeTo:)")
+        rydshift_tool::apple(static_property = "negateBooleanTransformerName")
     )]
-    pub fn with_absolute_url_with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Nsurl {
-        let _ = (data, base_url);
+    pub fn negate_boolean_transformer_name(platform: Platform) -> NsValueTransformerName {
         platform.never()
     }
 
-    /// `Foundation.NSURL.absoluteURL(withDataRepresentation:relativeTo:)`.
+    /// `Foundation.NSValueTransformerName.isNilTransformerName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "absoluteURL(withDataRepresentation:relativeTo:)")
+        rydshift_tool::apple(static_property = "isNilTransformerName")
     )]
-    pub fn absolute_url_with_data_representation_relative_to(
-        platform: Platform,
-        data: &[u8],
-        base_url: Option<&Url>,
-    ) -> Url {
-        let _ = (data, base_url);
+    pub fn is_nil_transformer_name(platform: Platform) -> NsValueTransformerName {
         platform.never()
     }
 
-    /// `Foundation.NSURL.dataRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dataRepresentation"))]
-    pub fn data_representation(&self) -> Vec<u8> {
-        match self.absent {}
+    /// `Foundation.NSValueTransformerName.isNotNilTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "isNotNilTransformerName")
+    )]
+    pub fn is_not_nil_transformer_name(platform: Platform) -> NsValueTransformerName {
+        platform.never()
     }
 
-    /// `Foundation.NSURL.absoluteString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteString"))]
-    pub fn absolute_string(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.relativeString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "relativeString"))]
-    pub fn relative_string(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.baseURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseURL"))]
-    pub fn base_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.absoluteURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteURL"))]
-    pub fn absolute_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.scheme`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scheme"))]
-    pub fn scheme(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.NSValueTransformerName.secureUnarchiveFromDataTransformerName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "secureUnarchiveFromDataTransformerName")
+    )]
+    pub fn secure_unarchive_from_data_transformer_name(
+        platform: Platform,
+    ) -> NsValueTransformerName {
+        platform.never()
     }
 }

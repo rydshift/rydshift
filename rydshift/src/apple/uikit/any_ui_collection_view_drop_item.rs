@@ -92,6 +92,12 @@ impl UiCollectionViewDropPlaceholder {
         let _ = (insertion_index_path, reuse_identifier);
         main.never()
     }
+
+    /// `UIKit.UICollectionViewDropPlaceholder.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewDropPlaceholder {
+        main.never()
+    }
 }
 
 /// `any UIKit.UICollectionViewDropPlaceholderContext`.
@@ -196,6 +202,12 @@ impl UiCollectionViewDropProposal {
         let _ = operation;
         main.never()
     }
+
+    /// `UIKit.UICollectionViewDropProposal.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiCollectionViewDropProposal {
+        main.never()
+    }
 }
 
 /// `UIKit.UICollectionViewDropProposal.Intent`.
@@ -205,17 +217,3 @@ impl UiCollectionViewDropProposal {
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct UiCollectionViewDropProposalIntent(pub isize);
-
-impl UiCollectionViewDropProposalIntent {
-    /// `UIKit.UICollectionViewDropProposal.Intent.unspecified`.
-    pub const UNSPECIFIED: UiCollectionViewDropProposalIntent =
-        UiCollectionViewDropProposalIntent(0);
-
-    /// `UIKit.UICollectionViewDropProposal.Intent.insertAtDestinationIndexPath`.
-    pub const INSERT_AT_DESTINATION_INDEX_PATH: UiCollectionViewDropProposalIntent =
-        UiCollectionViewDropProposalIntent(1);
-
-    /// `UIKit.UICollectionViewDropProposal.Intent.insertIntoDestinationIndexPath`.
-    pub const INSERT_INTO_DESTINATION_INDEX_PATH: UiCollectionViewDropProposalIntent =
-        UiCollectionViewDropProposalIntent(2);
-}

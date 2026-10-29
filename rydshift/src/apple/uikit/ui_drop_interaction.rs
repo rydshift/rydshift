@@ -80,6 +80,12 @@ impl UiDropInteraction {
         match self.absent {}
     }
 
+    /// `UIKit.UIDropInteraction.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UiDropInteraction {
+        main.never()
+    }
+
     /// `UIKit.UIDropInteraction.view`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
     pub fn view(&self) -> Option<UiView> {

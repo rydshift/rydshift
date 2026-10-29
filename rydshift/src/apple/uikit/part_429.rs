@@ -3,190 +3,182 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiTextView {
-    /// `UIKit.UITextView.position(from:in:offset:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "position(from:in:offset:)"))]
-    pub fn position_from_in_offset(
-        &self,
-        position: &UiTextPosition,
-        direction: UiTextLayoutDirection,
-        offset: isize,
-    ) -> Option<UiTextPosition> {
-        let _ = (position, direction, offset);
-        match self.absent {}
-    }
+impl UiTextSmartQuotesType {
+    /// `UIKit.UITextSmartQuotesType.default`.
+    pub const DEFAULT: UiTextSmartQuotesType = UiTextSmartQuotesType(0);
 
-    /// `UIKit.UITextView.compare(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:to:)"))]
-    pub fn compare(&self, position: &UiTextPosition, other: &UiTextPosition) -> ComparisonResult {
-        let _ = (position, other);
-        match self.absent {}
-    }
+    /// `UIKit.UITextSmartQuotesType.no`.
+    pub const NO: UiTextSmartQuotesType = UiTextSmartQuotesType(1);
 
-    /// `UIKit.UITextView.offset(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "offset(from:to:)"))]
-    pub fn offset(&self, from: &UiTextPosition, to_position: &UiTextPosition) -> isize {
-        let _ = (from, to_position);
-        match self.absent {}
-    }
+    /// `UIKit.UITextSmartQuotesType.yes`.
+    pub const YES: UiTextSmartQuotesType = UiTextSmartQuotesType(2);
+}
 
-    /// `UIKit.UITextView.inputDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputDelegate"))]
-    pub fn input_delegate(&self) -> Option<AnyUiTextInputDelegate> {
-        match self.absent {}
-    }
+/// `UIKit.UITextSpellCheckingType`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextSpellCheckingType"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextSpellCheckingType(pub isize);
 
-    /// Sets `UIKit.UITextView.inputDelegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inputDelegate", set))]
-    pub fn set_input_delegate(&self, value: Option<&AnyUiTextInputDelegate>) {
-        let _ = value;
-        match self.absent {}
-    }
+impl UiTextSpellCheckingType {
+    /// `UIKit.UITextSpellCheckingType.default`.
+    pub const DEFAULT: UiTextSpellCheckingType = UiTextSpellCheckingType(0);
 
-    /// `UIKit.UITextView.tokenizer`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenizer"))]
-    pub fn tokenizer(&self) -> AnyUiTextInputTokenizer {
-        match self.absent {}
-    }
+    /// `UIKit.UITextSpellCheckingType.no`.
+    pub const NO: UiTextSpellCheckingType = UiTextSpellCheckingType(1);
 
-    /// `UIKit.UITextView.position(within:farthestIn:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "position(within:farthestIn:)")
-    )]
-    pub fn position_within_farthest_in(
-        &self,
-        range: &UiTextRange,
-        direction: UiTextLayoutDirection,
-    ) -> Option<UiTextPosition> {
-        let _ = (range, direction);
-        match self.absent {}
-    }
+    /// `UIKit.UITextSpellCheckingType.yes`.
+    pub const YES: UiTextSpellCheckingType = UiTextSpellCheckingType(2);
+}
 
-    /// `UIKit.UITextView.characterRange(byExtending:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "characterRange(byExtending:in:)")
-    )]
-    pub fn character_range_by_extending_in(
-        &self,
-        position: &UiTextPosition,
-        direction: UiTextLayoutDirection,
-    ) -> Option<UiTextRange> {
-        let _ = (position, direction);
-        match self.absent {}
-    }
+/// `UIKit.UITextStorageDirection`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "UIKit.UITextStorageDirection"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct UiTextStorageDirection(pub isize);
 
-    /// `UIKit.UITextView.baseWritingDirection(for:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "baseWritingDirection(for:in:)")
-    )]
-    pub fn base_writing_direction(
-        &self,
-        position: &UiTextPosition,
-        direction: UiTextStorageDirection,
-    ) -> NsWritingDirection {
-        let _ = (position, direction);
-        match self.absent {}
-    }
+impl UiTextStorageDirection {
+    /// `UIKit.UITextStorageDirection.forward`.
+    pub const FORWARD: UiTextStorageDirection = UiTextStorageDirection(0);
 
-    /// `UIKit.UITextView.setBaseWritingDirection(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBaseWritingDirection(_:for:)")
-    )]
-    pub fn set_base_writing_direction(
-        &self,
-        writing_direction: NsWritingDirection,
-        range: &UiTextRange,
-    ) {
-        let _ = (writing_direction, range);
+    /// `UIKit.UITextStorageDirection.backward`.
+    pub const BACKWARD: UiTextStorageDirection = UiTextStorageDirection(1);
+}
+
+/// `UIKit.UITextView`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "UIKit.UITextView", main_actor))]
+pub struct UiTextView {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for UiTextView {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
 impl UiTextView {
-    /// `UIKit.UITextView.firstRect(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "firstRect(for:)"))]
-    pub fn first_rect(&self, range: &UiTextRange) -> CgRect {
-        let _ = range;
+    /// The value as a `UIKit.UIScrollView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_scroll_view(&self) -> UiScrollView {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.caretRect(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "caretRect(for:)"))]
-    pub fn caret_rect(&self, position: &UiTextPosition) -> CgRect {
-        let _ = position;
+    /// The value as a `UIKit.UIView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_view(&self) -> UiView {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.selectionRects(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectionRects(for:)"))]
-    pub fn selection_rects(&self, range: &UiTextRange) -> Vec<UiTextSelectionRect> {
-        let _ = range;
+    /// The value as a `UIKit.UIResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ui_responder(&self) -> UiResponder {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.closestPosition(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:)"))]
-    pub fn closest_position_to(&self, point: CgPoint) -> Option<UiTextPosition> {
-        let _ = point;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.closestPosition(to:within:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "closestPosition(to:within:)"))]
-    pub fn closest_position_to_within(
-        &self,
-        point: CgPoint,
-        range: &UiTextRange,
-    ) -> Option<UiTextPosition> {
-        let _ = (point, range);
-        match self.absent {}
+    /// The value, where `object` is a `UIKit.UITextView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UiTextView> {
+        let _ = object;
+        None
     }
 
-    /// `UIKit.UITextView.characterRange(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterRange(at:)"))]
-    pub fn character_range_at(&self, point: CgPoint) -> Option<UiTextRange> {
-        let _ = point;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UiTextView) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `UIKit.UITextView.shouldChangeText(in:replacementText:)`.
+impl UiTextView {
+    /// `UIKit.UITextView.replaceAll(queryString:options:withText:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "shouldChangeText(in:replacementText:)")
+        rydshift_tool::apple(method = "replaceAll(queryString:options:withText:)")
     )]
-    pub fn should_change_text(&self, range: &UiTextRange, text: &str) -> bool {
-        let _ = (range, text);
+    pub fn replace_all(&self, query_string: &str, options: &UiTextSearchOptions, text: &str) {
+        let _ = (query_string, options, text);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.position(within:atCharacterOffset:)`.
+    /// `UIKit.UITextView.selectedRanges`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "position(within:atCharacterOffset:)")
+        rydshift_tool::apple(
+            property = "selectedRanges",
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
     )]
-    pub fn position_within_at_character_offset(
-        &self,
-        range: &UiTextRange,
-        offset: isize,
-    ) -> Option<UiTextPosition> {
-        let _ = (range, offset);
+    pub fn selected_ranges(&self, since: SinceIos26_0Catalyst26_0) -> Vec<NsRange> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.characterOffset(of:within:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "characterOffset(of:within:)"))]
-    pub fn character_offset(&self, position: &UiTextPosition, range: &UiTextRange) -> isize {
-        let _ = (position, range);
+    /// Sets `UIKit.UITextView.selectedRanges`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "selectedRanges",
+            set,
+            available = "iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn set_selected_ranges(&self, since: SinceIos26_0Catalyst26_0, value: &[NsRange]) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `UIKit.UITextView.textInputView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textInputView"))]
-    pub fn text_input_view(&self) -> UiView {
+    /// `UIKit.UITextView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUiTextViewDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUiTextViewDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text"))]
+    pub fn text(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.text`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "text", set))]
+    pub fn set_text(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font"))]
+    pub fn font(&self) -> Option<UiFont> {
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UITextView.font`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "font", set))]
+    pub fn set_font(&self, value: Option<&UiFont>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `UIKit.UITextView.textColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textColor"))]
+    pub fn text_color(&self) -> Option<UiColor> {
         match self.absent {}
     }
 }

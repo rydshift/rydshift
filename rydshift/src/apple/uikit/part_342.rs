@@ -3,170 +3,114 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl UiSlider {
-    /// Sets `UIKit.UISlider.thumbTintColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thumbTintColor", set))]
-    pub fn set_thumb_tint_color(&self, value: Option<&UiColor>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.setValue(_:animated:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:animated:)"))]
-    pub fn set_value_animated(&self, value: f32, animated: bool) {
-        let _ = (value, animated);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.setThumbImage(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setThumbImage(_:for:)"))]
-    pub fn set_thumb_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.setMinimumTrackImage(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setMinimumTrackImage(_:for:)")
-    )]
-    pub fn set_minimum_track_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.setMaximumTrackImage(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setMaximumTrackImage(_:for:)")
-    )]
-    pub fn set_maximum_track_image(&self, image: Option<&UiImage>, state: UiControlState) {
-        let _ = (image, state);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.thumbImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "thumbImage(for:)"))]
-    pub fn thumb_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.minimumTrackImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "minimumTrackImage(for:)"))]
-    pub fn minimum_track_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.maximumTrackImage(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "maximumTrackImage(for:)"))]
-    pub fn maximum_track_image(&self, state: UiControlState) -> Option<UiImage> {
-        let _ = state;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.currentThumbImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentThumbImage"))]
-    pub fn current_thumb_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.currentMinimumTrackImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMinimumTrackImage"))]
-    pub fn current_minimum_track_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-}
-
-impl UiSlider {
-    /// `UIKit.UISlider.currentMaximumTrackImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMaximumTrackImage"))]
-    pub fn current_maximum_track_image(&self) -> Option<UiImage> {
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.minimumValueImageRect(forBounds:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "minimumValueImageRect(forBounds:)")
-    )]
-    pub fn minimum_value_image_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.maximumValueImageRect(forBounds:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "maximumValueImageRect(forBounds:)")
-    )]
-    pub fn maximum_value_image_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.trackRect(forBounds:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "trackRect(forBounds:)"))]
-    pub fn track_rect(&self, bounds: CgRect) -> CgRect {
-        let _ = bounds;
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.thumbRect(forBounds:trackRect:value:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "thumbRect(forBounds:trackRect:value:)")
-    )]
-    pub fn thumb_rect(&self, bounds: CgRect, rect: CgRect, value: f32) -> CgRect {
-        let _ = (bounds, rect, value);
-        match self.absent {}
-    }
-
-    /// `UIKit.UISlider.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame: CgRect) -> UiSlider {
-        let _ = frame;
+impl UiSheetPresentationControllerDetent {
+    /// `UIKit.UISheetPresentationController.Detent.medium()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "medium()"))]
+    pub fn medium(main: MainThread) -> UiSheetPresentationControllerDetent {
         main.never()
     }
 
-    /// `UIKit.UISlider.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<UiSlider> {
-        let _ = coder;
+    /// `UIKit.UISheetPresentationController.Detent.large()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "large()"))]
+    pub fn large(main: MainThread) -> UiSheetPresentationControllerDetent {
         main.never()
     }
 
-    /// `UIKit.UISlider.init(frame:primaryAction:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:primaryAction:)"))]
-    pub fn with_frame_primary_action(
-        main: MainThread,
-        frame: CgRect,
-        primary_action: Option<&UiAction>,
-    ) -> UiSlider {
-        let _ = (frame, primary_action);
-        main.never()
+    /// `UIKit.UISheetPresentationController.Detent.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> UiSheetPresentationControllerDetentIdentifier {
+        match self.absent {}
     }
 
-    /// `UIKit.UISlider.init()`.
+    /// `UIKit.UISheetPresentationController.Detent.backgroundEffect`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backgroundEffect", available = "iOS 26.1")
+    )]
+    pub fn background_effect(&self, since: SinceIos26_1) -> Option<UiVisualEffect> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `UIKit.UISheetPresentationController.Detent.backgroundEffect`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "backgroundEffect", set, available = "iOS 26.1")
+    )]
+    pub fn set_background_effect(&self, since: SinceIos26_1, value: Option<&UiVisualEffect>) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `UIKit.UISheetPresentationController.Detent.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> UiSlider {
+    pub fn new(main: MainThread) -> UiSheetPresentationControllerDetent {
         main.never()
     }
 }
 
-/// `UIKit.UISnapBehavior`.
+/// `UIKit.UISheetPresentationController.Detent.Identifier`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "UIKit.UISnapBehavior", main_actor)
+    rydshift_tool::apple(structure = "UIKit.UISheetPresentationController.Detent.Identifier")
 )]
-pub struct UiSnapBehavior {
+pub struct UiSheetPresentationControllerDetentIdentifier {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiSheetPresentationControllerDetentIdentifier {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiSheetPresentationControllerDetentIdentifier {
+    /// `UIKit.UISheetPresentationController.Detent.Identifier.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: &str) -> UiSheetPresentationControllerDetentIdentifier {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationController.Detent.Identifier.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(
+        main: MainThread,
+        raw_value: &str,
+    ) -> UiSheetPresentationControllerDetentIdentifier {
+        let _ = raw_value;
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationController.Detent.Identifier.medium`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "medium", main_actor))]
+    pub fn medium(main: MainThread) -> UiSheetPresentationControllerDetentIdentifier {
+        main.never()
+    }
+
+    /// `UIKit.UISheetPresentationController.Detent.Identifier.large`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "large", main_actor))]
+    pub fn large(main: MainThread) -> UiSheetPresentationControllerDetentIdentifier {
+        main.never()
+    }
+}
+
+/// `any UIKit.UISheetPresentationControllerDetentResolutionContext`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        protocol = "UIKit.UISheetPresentationControllerDetentResolutionContext",
+        main_actor
+    )
+)]
+pub struct AnyUiSheetPresentationControllerDetentResolutionContext {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for UiSnapBehavior {
+impl Clone for AnyUiSheetPresentationControllerDetentResolutionContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -174,10 +118,38 @@ impl Clone for UiSnapBehavior {
     }
 }
 
-impl UiSnapBehavior {
-    /// The value as a `UIKit.UIDynamicBehavior`, a class it descends from.
+impl AnyUiSheetPresentationControllerDetentResolutionContext {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(
+        &self,
+        other: &AnyUiSheetPresentationControllerDetentResolutionContext,
+    ) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+/// `UIKit.UISimpleTextPrintFormatter`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "UIKit.UISimpleTextPrintFormatter")
+)]
+pub struct UiSimpleTextPrintFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UiSimpleTextPrintFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UiSimpleTextPrintFormatter {
+    /// The value as a `UIKit.UIPrintFormatter`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ui_dynamic_behavior(&self) -> UiDynamicBehavior {
+    pub fn as_ui_print_formatter(&self) -> UiPrintFormatter {
         match self.absent {}
     }
 
@@ -187,16 +159,16 @@ impl UiSnapBehavior {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `UIKit.UISnapBehavior`.
+    /// The value, where `object` is a `UIKit.UISimpleTextPrintFormatter`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<UiSnapBehavior> {
+    pub fn downcast(object: &NsObject) -> Option<UiSimpleTextPrintFormatter> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &UiSnapBehavior) -> bool {
+    pub fn identical(&self, other: &UiSimpleTextPrintFormatter) -> bool {
         let _ = other;
         match self.absent {}
     }
