@@ -4,7 +4,7 @@
 
 use rydshift::apple::host::{MainThread, Platform};
 
-use crate::ui::{Text, View, padded};
+use crate::ui::{Text, VStack, View, padded};
 
 /// `view` with room around it, of any view.
 fn framed<V: View>(platform: Platform, view: V) -> impl View {
@@ -37,6 +37,36 @@ impl<V: View + Copy> View for Boxed<V> {
     }
 }
 
+/// A title above its framed text, in a stack built of a pair.
+pub struct Card {
+    platform: Platform,
+    title: &'static str,
+}
+
+impl View for Card {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        let title = Text::verbatim(self.platform, self.title);
+        let text = framed(self.platform, Text::verbatim(self.platform, "text"));
+        VStack::new(self.platform, (title, text))
+    }
+}
+
+/// Two views one after another, given as a pair, which the builder makes one view of.
+pub struct Pair {
+    platform: Platform,
+}
+
+impl View for Pair {
+    fn body(&self, main: MainThread) -> impl View {
+        let _ = main;
+        (
+            Text::verbatim(self.platform, "first"),
+            Text::verbatim(self.platform, "second"),
+        )
+    }
+}
+
 pub fn main() {
     let (Some(platform), Some(main)) = (Platform::detect(), MainThread::detect()) else {
         return;
@@ -53,4 +83,13 @@ pub fn main() {
     };
     let _boxed = boxed.body(main);
     println!("made the boxed view");
+    let card = Card {
+        platform,
+        title: "Title",
+    };
+    let _card = card.body(main);
+    println!("made the card of {}", card.title);
+    let pair = Pair { platform };
+    let _pair = pair.body(main);
+    println!("made the pair");
 }

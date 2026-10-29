@@ -177,6 +177,19 @@ type with drop glue, or one that changes behind a shared reference, is refused; 
 bounded by the protocol is held to that where it conforms itself. The platform's own conformances,
 which native code needs to type-check, are not translated.
 
+A structure of the platform's may be generic (`VStack<Content>`): the struct that stands for it
+is generic at its parameters, in their order, and Swift's type is at the same arguments. Content a
+result builder takes is Rust's own: a protocol's attribute names what its builder makes of a tuple
+and of `()` (`tuple = "SwiftUI.TupleView", empty = "SwiftUI.EmptyView"`), and where a value
+crosses to the platform as content, a binding's argument the attribute names (`builder =
+"content"`) or what a requirement of the protocol gives, a tuple is the builder's tuple of what
+it holds, `()` its empty view and an optional Swift's optional of what it holds. The argument is a
+closure that gives the content Rust made, in Rust's order, so no builder reorders or skips what
+Rust evaluates. A type argument of a structure's at a parameter the protocol bounds is spelled
+the same way (`VStack<(Text, Text)>` is `VStack<TupleView<(Text, Text)>>`). Rust holds content
+as tuples everywhere else, and the bindings' conformances of tuples, `()` and options, which
+native code needs, are the builder's and not translated.
+
 What a binding gives as `impl View` is a type only SwiftUI knows: a struct with `opaque =
 "SwiftUI.View"` (`SomeView`), which the binding gives natively and which every opaque type of the
 platform's reveals, is Swift's `some SwiftUI.View`. A function that gives one gives `some View`, a

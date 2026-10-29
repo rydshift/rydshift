@@ -127,7 +127,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .error(span, "rydshift: what a binding throws is handed to nothing");
                 return None;
             }
-            Conversion::Callback { .. } => {
+            Conversion::Callback { .. } | Conversion::Built(_) => {
                 self.module.error(
                     span,
                     "rydshift: a closure is handed to the platform only as a binding's argument",
@@ -231,7 +231,7 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             }
-            Conversion::Callback { .. } => {
+            Conversion::Callback { .. } | Conversion::Built(_) => {
                 self.module
                     .error(span, "rydshift: the platform gives a binding no closure");
                 return None;
@@ -272,6 +272,11 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 self.platform_type(inner, value, span)?
             }
+            Conversion::Built(builder) => SwiftType::Function {
+                params: Vec::new(),
+                throws: None,
+                output: Box::new(self.module.built_type(ty, builder, Some(span))?),
+            },
             Conversion::Callback {
                 arguments, output, ..
             } => {

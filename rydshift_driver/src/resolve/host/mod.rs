@@ -62,7 +62,7 @@ impl<'tcx> Resolver<'tcx> {
             }
             HostItem::Apple(AppleItem::Type(kind)) => {
                 Some(if self.reaches(HostPlatform::Apple, def_id, span) {
-                    self.swift_type(def_id, kind, span)
+                    self.swift_type(def_id, kind, args, span)
                 } else {
                     Type::Never
                 })

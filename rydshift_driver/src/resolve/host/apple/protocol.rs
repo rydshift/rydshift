@@ -5,12 +5,16 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{GenericArgs, Ty, TyKind, TypingEnv};
 use rustc_span::Span;
-use rydshift_ir::host::swift::conformance::{ConformanceKind, SwiftConformance, SwiftRequirement};
+use rydshift_ir::host::swift::conformance::{
+    BuilderTypes, ConformanceKind, SwiftConformance, SwiftRequirement,
+};
 use rydshift_ir::host::swift::{Operand, SwiftHostType, SwiftPath};
 use rydshift_ir::host::{HostPlatform, HostProtocol};
+use rydshift_ir::std_item::StdType;
 
 use crate::resolve::Resolver;
 use crate::resolve::host::attribute::{AppleItem, HostItem};
+use crate::resolve::paths::std_path;
 
 impl<'tcx> Resolver<'tcx> {
     /// The protocol of Swift's the trait `def_id` stands for, and how an impl conforms to it,
@@ -20,7 +24,9 @@ impl<'tcx> Resolver<'tcx> {
         def_id: DefId,
     ) -> Option<(SwiftPath, ConformanceKind)> {
         match self.host_item(def_id)? {
-            HostItem::Apple(AppleItem::Conformance { protocol, kind }) => Some((protocol, kind)),
+            HostItem::Apple(AppleItem::Conformance { protocol, kind, .. }) => {
+                Some((protocol, kind))
+            }
             HostItem::Apple(_) | HostItem::Web(_) | HostItem::Rejected => None,
         }
     }
@@ -98,15 +104,74 @@ impl<'tcx> Resolver<'tcx> {
         let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) else {
             return false;
         };
+        let trait_def = trait_ref.skip_binder().def_id;
         let direct = matches!(
-            self.conformance_of(trait_ref.skip_binder().def_id),
+            self.conformance_of(trait_def),
             Some((_, ConformanceKind::Direct))
         );
         let self_ty = tcx
             .type_of(impl_id)
             .instantiate_identity()
             .skip_normalization();
-        direct && matches!(self_ty.kind(), TyKind::Adt(adt, _) if self.is_host_type(adt.did()))
+        // Content a builder makes conform, a tuple, `()` or an optional, conforms as it makes it.
+        let built = self.builder_of(trait_def).is_some()
+            && match self_ty.kind() {
+                TyKind::Tuple(_) => true,
+                TyKind::Adt(adt, _) => {
+                    StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Option)
+                }
+                _ => false,
+            };
+        direct
+            && (built
+                || matches!(self_ty.kind(), TyKind::Adt(adt, _) if self.is_host_type(adt.did())))
+    }
+
+    /// What the builders of the protocol the trait `def_id` stands for make of tuples and `()`,
+    /// where it has builders.
+    pub(in crate::resolve) fn builder_of(&self, def_id: DefId) -> Option<BuilderTypes> {
+        match self.host_item(def_id)? {
+            HostItem::Apple(AppleItem::Conformance { builder, .. }) => builder,
+            HostItem::Apple(_) | HostItem::Web(_) | HostItem::Rejected => None,
+        }
+    }
+
+    /// What a builder makes of the type parameter `param` of the item `def_id`, where a protocol
+    /// with builders bounds it.
+    pub(in crate::resolve) fn param_builder(
+        &self,
+        def_id: DefId,
+        param: rustc_middle::ty::ParamTy,
+    ) -> Option<BuilderTypes> {
+        let tcx = self.tcx;
+        tcx.param_env(def_id)
+            .caller_bounds()
+            .filter_map(|clause| clause.as_trait_clause())
+            .map(|clause| tcx.instantiate_bound_regions_with_erased(clause))
+            .filter(|clause| matches!(clause.self_ty().kind(), TyKind::Param(bounded) if *bounded == param))
+            .find_map(|clause| self.builder_of(clause.def_id()))
+    }
+
+    /// What a builder makes of the parameter at `index` of the binding `def_id`, where it is
+    /// declared of a type parameter a protocol with builders bounds.
+    pub(in crate::resolve) fn declared_builder(
+        &self,
+        def_id: DefId,
+        index: usize,
+    ) -> Option<BuilderTypes> {
+        let tcx = self.tcx;
+        let declared = *tcx
+            .instantiate_bound_regions_with_erased(
+                tcx.fn_sig(def_id)
+                    .instantiate_identity()
+                    .skip_normalization(),
+            )
+            .inputs()
+            .get(index)?;
+        match declared.kind() {
+            TyKind::Param(param) => self.param_builder(def_id, *param),
+            _ => None,
+        }
     }
 
     /// The protocol of Swift's the trait `def_id` stands for, where an impl conforms to it
@@ -152,6 +217,7 @@ impl<'tcx> Resolver<'tcx> {
         Some(Some(HostProtocol::Swift(SwiftConformance {
             protocol,
             kind,
+            builder: self.builder_of(def_id.to_def_id()),
             requirements,
         })))
     }

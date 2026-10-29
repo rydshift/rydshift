@@ -3,6 +3,7 @@
 //! `RydshiftApple`, which stands between the frameworks and the runtime.
 
 mod adapter;
+mod builder;
 mod call;
 mod callback;
 mod conversion;
@@ -31,10 +32,25 @@ impl SwiftCodegen<'_> {
         Some(match host {
             SwiftHostType::Class {
                 path, availability, ..
-            }
-            | SwiftHostType::Structure { path, availability } => {
+            } => {
                 self.present(*availability, &path.written(), span)?;
                 self.framework_type(path, span)?
+            }
+            SwiftHostType::Structure {
+                path,
+                availability,
+                arguments,
+                built,
+            } => {
+                self.present(*availability, &path.written(), span)?;
+                let mut spelled = Vec::new();
+                for (index, argument) in arguments.iter().enumerate() {
+                    spelled.push(match built.get(index).and_then(Option::as_ref) {
+                        Some(builder) => self.built_type(argument, builder, span)?,
+                        None => self.swift_type(argument, span)?,
+                    });
+                }
+                self.framework_type_at(path, spelled, span)?
             }
             SwiftHostType::Existential {
                 path, availability, ..
@@ -98,12 +114,22 @@ impl SwiftCodegen<'_> {
         path: &SwiftPath,
         span: Option<SpanId>,
     ) -> Option<SwiftType> {
+        self.framework_type_at(path, Vec::new(), span)
+    }
+
+    /// The generic type at `path`, of a framework the platform has, at `arguments`.
+    pub(crate) fn framework_type_at(
+        &self,
+        path: &SwiftPath,
+        arguments: Vec<SwiftType>,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
         self.framework(&path.module, span)?;
         Some(SwiftType::Named {
             path: std::iter::once(path.module.clone())
                 .chain(path.names.iter().cloned())
                 .collect(),
-            arguments: Vec::new(),
+            arguments,
         })
     }
 

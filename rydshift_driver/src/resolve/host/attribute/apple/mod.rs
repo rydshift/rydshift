@@ -4,7 +4,7 @@
 pub(super) mod binding;
 
 use rustc_span::Span;
-use rydshift_ir::host::swift::conformance::{ConformanceKind, RequirementAccess};
+use rydshift_ir::host::swift::conformance::{BuilderTypes, ConformanceKind, RequirementAccess};
 use rydshift_ir::host::swift::{
     ApplePlatform, Availability, Isolation, RawKind, Since, SwiftHostType, SwiftPath, is_identifier,
 };
@@ -36,6 +36,7 @@ pub(in crate::resolve) enum AppleItem {
     Conformance {
         protocol: SwiftPath,
         kind: ConformanceKind,
+        builder: Option<BuilderTypes>,
     },
     /// A method of such a trait: the requirement the platform calls it for.
     Requirement {
@@ -81,21 +82,7 @@ impl Resolver<'_> {
                     _ => self.unknown(entry, "a variant"),
                 }
             }
-            Place::Trait => {
-                let entry = self.single(entries, span)?;
-                let kind = match (entry.key.as_str(), &entry.value) {
-                    ("adapter", Value::Text(_)) => ConformanceKind::Adapter,
-                    ("protocol", Value::Text(_)) => ConformanceKind::Direct,
-                    _ => return self.unknown(entry, "a trait"),
-                };
-                let Value::Text(path) = &entry.value else {
-                    return self.unknown(entry, "a trait");
-                };
-                Some(AppleItem::Conformance {
-                    protocol: self.swift_path(path, entry.span)?,
-                    kind,
-                })
-            }
+            Place::Trait => self.apple_trait(entries, span),
             Place::Function => {
                 match entries
                     .iter()
@@ -106,6 +93,66 @@ impl Resolver<'_> {
                 }
             }
         }
+    }
+
+    /// A trait's attribute: the protocol it stands for, how an impl conforms to it, and what the
+    /// protocol's builders make of tuples and `()`, where it has them.
+    fn apple_trait(&self, entries: &[Entry], span: Span) -> Option<AppleItem> {
+        let mut conformance = None;
+        let (mut tuple, mut empty) = (None, None);
+        for entry in entries {
+            let Value::Text(text) = &entry.value else {
+                return self.unknown(entry, "a trait");
+            };
+            let path = self.swift_path(text, entry.span)?;
+            let kind = match entry.key.as_str() {
+                "adapter" => ConformanceKind::Adapter,
+                "protocol" => ConformanceKind::Direct,
+                "tuple" => {
+                    tuple = Some(path);
+                    continue;
+                }
+                "empty" => {
+                    empty = Some(path);
+                    continue;
+                }
+                _ => return self.unknown(entry, "a trait"),
+            };
+            if conformance.replace((path, kind)).is_some() {
+                self.error(
+                    entry.span,
+                    "rydshift: a trait stands for one protocol of Swift's",
+                );
+                return None;
+            }
+        }
+        let Some((protocol, kind)) = conformance else {
+            self.error(
+                span,
+                "rydshift: a trait's attribute names the protocol it stands for: `protocol = \"..\"`",
+            );
+            return None;
+        };
+        let builder = match (tuple, empty, kind) {
+            (None, None, _) => None,
+            (Some(tuple), Some(empty), ConformanceKind::Direct) => {
+                Some(BuilderTypes { tuple, empty })
+            }
+            (Some(_), None, _)
+            | (None, Some(_), _)
+            | (Some(_), Some(_), ConformanceKind::Adapter) => {
+                self.error(
+                    span,
+                    "rydshift: a protocol's builders are named both, `tuple = \"..\", empty = \"..\"`, of a protocol a type conforms to itself",
+                );
+                return None;
+            }
+        };
+        Some(AppleItem::Conformance {
+            protocol,
+            kind,
+            builder,
+        })
     }
 
     /// A requirement's attribute, `named` its name as Swift writes it: `property` where the
@@ -251,9 +298,12 @@ impl Resolver<'_> {
                 isolation,
                 availability,
             }),
-            StructKind::Structure(path) => {
-                AppleItem::Type(SwiftHostType::Structure { path, availability })
-            }
+            StructKind::Structure(path) => AppleItem::Type(SwiftHostType::Structure {
+                path,
+                availability,
+                arguments: Vec::new(),
+                built: Vec::new(),
+            }),
             StructKind::Token => AppleItem::Type(SwiftHostType::Available(availability)),
             StructKind::Raw(platform) => AppleItem::Raw {
                 platform,

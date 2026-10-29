@@ -10,6 +10,8 @@ use crate::symbol::SymbolId;
 pub struct SwiftConformance {
     pub protocol: SwiftPath,
     pub kind: ConformanceKind,
+    /// What the protocol's builders make of Rust's tuples and `()`, where it has builders.
+    pub builder: Option<BuilderTypes>,
     /// Each method of the trait, a requirement of the protocol.
     pub requirements: Vec<SwiftRequirement>,
 }
@@ -46,4 +48,13 @@ pub enum RequirementAccess {
     Method,
     /// A property the protocol reads, which takes no argument.
     Property,
+}
+
+/// What a protocol's result builder makes of the values Rust holds content in, which conform to
+/// the protocol only so made: a tuple is SwiftUI's `TupleView` of it and `()` its `EmptyView`, and
+/// an optional is Swift's own.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub struct BuilderTypes {
+    pub tuple: SwiftPath,
+    pub empty: SwiftPath,
 }

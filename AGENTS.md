@@ -198,7 +198,10 @@ code in the parity suite and the vanilla playground.
   that stands for a protocol a type conforms to itself (`protocol = ..`, SwiftUI's `View`) has no
   protocol of its own: its impl is an extension of the type that conforms (`host/direct.rs`), and a
   bound by it a Swift constraint, handed no witness. What only the platform knows, a struct with
-  `opaque = ..`, is `some P`: a local of it is inferred, and one Swift must be told is an error. An impl of a type of the
+  `opaque = ..`, is `some P`: a local of it is inferred, and one Swift must be told is an error. A
+  protocol with builders makes content of Rust's tuples and `()` where it crosses to the platform
+  (`host/builder.rs`: `TupleView`, `EmptyView`), as a builder's argument, a closure of what Rust
+  made, and as what a requirement gives. An impl of a type of the
   platform's is a namespace of its own
   (`impl_<index>`), which nothing the framework declares can collide with. It declares three
   decisions of the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or

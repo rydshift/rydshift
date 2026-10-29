@@ -7,6 +7,7 @@ pub mod conformance;
 use super::CallbackKind;
 use crate::strategies;
 use crate::symbol::SymbolId;
+use crate::types::Type;
 
 strategies! {
     /// One of Apple's platforms, which a build is for.
@@ -235,10 +236,15 @@ pub enum SwiftHostType {
         isolation: Isolation,
         availability: Availability,
     },
-    /// A structure or an enum of a framework: a value is a copy.
+    /// A structure or an enum of a framework, at the type arguments of the struct that stands for
+    /// it, one for each of its generic parameters: a value is a copy.
     Structure {
         path: SwiftPath,
         availability: Availability,
+        arguments: Vec<Type>,
+        /// For each argument, what a builder makes of it where its parameter is bounded by a
+        /// protocol with builders: `VStack<(A, B)>` is `VStack<TupleView<(A, B)>>`.
+        built: Vec<Option<conformance::BuilderTypes>>,
     },
     /// What a binding that throws throws: `any Swift.Error`.
     Error,
@@ -403,6 +409,9 @@ pub enum Conversion {
     },
     /// `Result<T, Error>` of a binding that throws: what it gives, or what it threw.
     Throws(Box<Conversion>),
+    /// Content a result builder takes, of a type a protocol with builders bounds: handed as a
+    /// closure that gives it as the builder makes it of Rust's tuples and `()`, once Rust made it.
+    Built(conformance::BuilderTypes),
     /// A closure the platform calls, `Box<dyn FnMut(A) -> R>`: how each argument comes to Rust
     /// and what it gives goes back, and when the platform calls it.
     Callback {
@@ -456,41 +465,4 @@ pub struct RecordMember {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::{Availability, Since, Version};
-
-    #[test]
-    fn an_availability_is_read_as_an_attribute_writes_it() {
-        let read = Availability::parse("macOS 26.0, iOS 26.1");
-        assert_eq!(
-            read,
-            Some(Availability {
-                macos: Since::Version(Version {
-                    major: 26,
-                    minor: 0
-                }),
-                ios: Since::Version(Version {
-                    major: 26,
-                    minor: 1
-                }),
-                catalyst: Since::Never,
-            })
-        );
-        assert_eq!(Availability::parse("macOS 26, macOS 27"), None);
-        assert_eq!(Availability::parse("visionOS 2.0"), None);
-        assert_eq!(Availability::parse("macOS twenty"), None);
-    }
-
-    #[test]
-    fn a_proof_covers_what_it_proves_and_older() {
-        let proof = Availability::parse("macOS 26.0, iOS 26.0").unwrap_or(Availability::ALWAYS);
-        let older = Availability::parse("macOS 25.0").unwrap_or(Availability::ALWAYS);
-        let newer = Availability::parse("macOS 27.0").unwrap_or(Availability::ALWAYS);
-        let catalyst = Availability::parse("macCatalyst 26.0").unwrap_or(Availability::ALWAYS);
-        assert!(proof.covers(older));
-        assert!(!proof.covers(newer));
-        assert!(!proof.covers(catalyst));
-        assert!(proof.covers(Availability::ALWAYS));
-        assert!(!Availability::ALWAYS.covers(older));
-    }
-}
+mod tests;

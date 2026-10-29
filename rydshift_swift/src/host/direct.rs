@@ -11,6 +11,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::requirement::Conformer;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::generics::Witnesses;
@@ -103,9 +104,13 @@ impl<'ir> SwiftCodegen<'ir> {
             witness_arguments.push(self.swift_type(argument, Some(place))?);
         }
         witness_arguments.extend(handed);
-        let witness = SwiftType::Named {
-            path: witness_path,
-            arguments: witness_arguments,
+        let conformer = Conformer {
+            witness: SwiftType::Named {
+                path: witness_path,
+                arguments: witness_arguments,
+            },
+            value: Expression::SelfValue,
+            builder: conformance.builder.as_ref(),
         };
         let mut members = Vec::new();
         for function in &implementation.functions {
@@ -124,8 +129,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 function,
                 params,
                 requirement,
-                &witness,
-                Expression::SelfValue,
+                &conformer,
                 place,
             )?);
         }

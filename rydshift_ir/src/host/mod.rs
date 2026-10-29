@@ -72,7 +72,8 @@ impl HostType {
     /// The Rust types the platform's type is over.
     pub fn arguments(&self) -> &[Type] {
         match self {
-            Self::Web(web::WebType::Runtime { arguments, .. }) => arguments,
+            Self::Web(web::WebType::Runtime { arguments, .. })
+            | Self::Swift(swift::SwiftHostType::Structure { arguments, .. }) => arguments,
             Self::Web(
                 web::WebType::Interface(_) | web::WebType::Value | web::WebType::Function,
             )
@@ -89,6 +90,17 @@ impl HostType {
                     arguments: arguments.iter().map(map).collect(),
                 })
             }
+            Self::Swift(swift::SwiftHostType::Structure {
+                path,
+                availability,
+                arguments,
+                built,
+            }) => Self::Swift(swift::SwiftHostType::Structure {
+                path: path.clone(),
+                availability: *availability,
+                arguments: arguments.iter().map(map).collect(),
+                built: built.clone(),
+            }),
             Self::Web(
                 web::WebType::Interface(_) | web::WebType::Value | web::WebType::Function,
             )

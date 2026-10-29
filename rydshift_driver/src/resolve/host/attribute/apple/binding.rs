@@ -24,6 +24,8 @@ pub(in crate::resolve) struct AppleBinding {
     pub module: Option<String>,
     /// When the platform calls the closure it is handed, where it takes one.
     pub delivery: Option<Delivery>,
+    /// The labels of the arguments a result builder takes, each handed as a closure of it.
+    pub builders: Vec<String>,
 }
 
 /// A name as Swift writes it with its labels, `components(separatedBy:)`: each `None` a `_`.
@@ -89,6 +91,7 @@ impl Resolver<'_> {
         let mut module = None;
         let mut delivery = None;
         let mut adapt = None;
+        let mut builders = Vec::new();
         for entry in entries {
             let read = match (entry.key.as_str(), &entry.value) {
                 ("throws", Value::Word) => {
@@ -208,6 +211,10 @@ impl Resolver<'_> {
                     adapt = Some(entry);
                     continue;
                 }
+                ("builder", Value::Text(label)) => {
+                    builders.push(self.swift_name(label, entry.span)?);
+                    continue;
+                }
                 _ => return self.unknown(entry, "a function"),
             };
             if operation.replace(read).is_some() {
@@ -278,6 +285,7 @@ impl Resolver<'_> {
             availability,
             module,
             delivery,
+            builders,
         }))
     }
 

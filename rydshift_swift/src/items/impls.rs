@@ -142,7 +142,7 @@ impl<'ir> SwiftCodegen<'ir> {
         if let Type::Host(_) = &implementation.self_ty {
             let mut members = Vec::new();
             for function in &implementation.functions {
-                members.push(self.function(function, Member::Inherent(&implementation.generics))?);
+                members.push(self.function(function, Member::Platform(&implementation.generics))?);
             }
             for constant in &implementation.associated_constants {
                 members.push(self.constant(constant)?);

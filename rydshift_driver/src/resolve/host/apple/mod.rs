@@ -9,7 +9,7 @@ mod protocol;
 
 use rustc_hir::def_id::DefId;
 use rustc_infer::infer::TyCtxtInferExt;
-use rustc_middle::ty::TypingEnv;
+use rustc_middle::ty::{GenericArgs, GenericArgsRef, TyKind, TypingEnv};
 use rustc_span::Span;
 use rustc_trait_selection::traits::type_known_to_meet_bound_modulo_regions;
 use rydshift_ir::host::HostType;
@@ -20,10 +20,16 @@ use rydshift_ir::types::Type;
 use crate::resolve::Resolver;
 use crate::resolve::selection::std_trait_def;
 
-impl Resolver<'_> {
+impl<'tcx> Resolver<'tcx> {
     /// The Swift type `kind` is, of the struct `def_id`. A class of the main actor is held only
     /// by the thread that made it, which the main actor runs on, so its struct is not `Send`.
-    pub(super) fn swift_type(&self, def_id: DefId, kind: SwiftHostType, span: Span) -> Type {
+    pub(super) fn swift_type(
+        &self,
+        def_id: DefId,
+        kind: SwiftHostType,
+        args: GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Type {
         if let SwiftHostType::Class {
             path,
             isolation: Isolation::MainActor,
@@ -46,6 +52,36 @@ impl Resolver<'_> {
             );
             return Type::Never;
         }
+        // A structure of the platform's is at the arguments of the struct that stands for it.
+        let kind = match kind {
+            SwiftHostType::Structure {
+                path, availability, ..
+            } => {
+                // What a builder makes of each argument, where its parameter is a protocol's with
+                // builders.
+                let declared = GenericArgs::identity_for_item(self.tcx, def_id);
+                let built = declared
+                    .types()
+                    .map(|param| match param.kind() {
+                        TyKind::Param(param) => self.param_builder(def_id, *param),
+                        _ => None,
+                    })
+                    .collect();
+                SwiftHostType::Structure {
+                    path,
+                    availability,
+                    arguments: args.types().map(|ty| self.resolve_type(ty, span)).collect(),
+                    built,
+                }
+            }
+            SwiftHostType::Class { .. }
+            | SwiftHostType::Existential { .. }
+            | SwiftHostType::Error
+            | SwiftHostType::Platform
+            | SwiftHostType::MainThread
+            | SwiftHostType::Available(_)
+            | SwiftHostType::Opaque { .. } => kind,
+        };
         Type::Host(Box::new(HostType::Swift(kind)))
     }
 

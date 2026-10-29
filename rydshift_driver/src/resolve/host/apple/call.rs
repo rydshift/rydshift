@@ -234,6 +234,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut delivered = None;
         for (index, label) in arguments.iter().zip(labels) {
             let input = inputs.get(*index).copied()?;
+            // Content a result builder takes is handed as a closure of it, once Rust made it.
+            if let Some(label) = label
+                .as_ref()
+                .filter(|label| binding.builders.contains(label))
+            {
+                let Some(built) = resolver.declared_builder(def_id, *index) else {
+                    resolver.error(
+                        span,
+                        format!("rydshift: `builder = \"{label}\"` names an argument of a type parameter a protocol with builders bounds"),
+                    );
+                    return None;
+                };
+                if let Some(slot) = operands.get_mut(*index) {
+                    *slot = Operand::Argument {
+                        label: Some(label.clone()),
+                        conversion: Conversion::Built(built),
+                    };
+                }
+                continue;
+            }
             let conversion = match resolver.swift_callback(input, binding.delivery, span)? {
                 Some(callback) => {
                     delivered = binding.delivery;

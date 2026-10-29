@@ -109,6 +109,27 @@ impl<'ir> Lowering<'ir, '_> {
                         value,
                     });
                 }
+                // Content a builder takes is handed made, as a closure that gives it.
+                Operand::Argument {
+                    label,
+                    conversion: Conversion::Built(builder),
+                } => {
+                    let built = self.built_value(value, &argument.ty, builder, span, out)?;
+                    let made = if self.settled(&built) {
+                        built
+                    } else {
+                        self.spill(built, out)
+                    };
+                    handed.push(Argument {
+                        label: label.clone(),
+                        value: SwiftExpression::Closure {
+                            params: Vec::new(),
+                            throws: None,
+                            output: self.module.built_type(&argument.ty, builder, Some(span))?,
+                            body: vec![Statement::Return(Some(made))],
+                        },
+                    });
+                }
                 Operand::Argument { label, conversion } => {
                     let value = self.platform_value(conversion, value, &argument.ty, span)?;
                     let value = if self.settled(&value) {
@@ -426,7 +447,8 @@ impl<'ir> Lowering<'ir, '_> {
             | Conversion::Raw { .. }
             | Conversion::Cases { .. }
             | Conversion::Record { .. }
-            | Conversion::Callback { .. } => self.rust_value(output, called, ty, span),
+            | Conversion::Callback { .. }
+            | Conversion::Built(_) => self.rust_value(output, called, ty, span),
         }
     }
 }

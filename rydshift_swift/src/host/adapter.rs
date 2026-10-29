@@ -11,7 +11,7 @@ use rydshift_ir::host::swift::conformance::SwiftConformance;
 use rydshift_ir::item::{Code, Impl};
 use rydshift_ir::symbol::SpanId;
 
-use super::requirement::apple;
+use super::requirement::{Conformer, apple};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::decisions;
@@ -105,7 +105,11 @@ impl<'ir> SwiftCodegen<'ir> {
             },
             Some(place),
         )?;
-        let witness = self.impl_witness(implementation, &[], &[], place)?;
+        let conformer = Conformer {
+            witness: self.impl_witness(implementation, &[], &[], place)?,
+            value: held(),
+            builder: None,
+        };
         let mut members = vec![
             Declaration::Stored {
                 name: VALUE.to_owned(),
@@ -152,8 +156,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 function,
                 params,
                 requirement,
-                &witness,
-                held(),
+                &conformer,
                 place,
             )?);
         }

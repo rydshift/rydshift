@@ -4,7 +4,7 @@
 
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::conformance::{
-    RequirementAccess, SwiftConformance, SwiftRequirement,
+    BuilderTypes, RequirementAccess, SwiftConformance, SwiftRequirement,
 };
 use rydshift_ir::host::swift::{Operand, SwiftHostType};
 use rydshift_ir::item::{Function, Param as IrParam};
@@ -18,6 +18,14 @@ use crate::runtime::panic_type;
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };
+
+/// What meets a protocol's requirements: the witness of the impl whose methods are called, the
+/// value they are called on, and what the protocol's builder makes of content, where it has one.
+pub(super) struct Conformer<'a> {
+    pub(super) witness: SwiftType,
+    pub(super) value: Expression,
+    pub(super) builder: Option<&'a BuilderTypes>,
+}
 
 /// `RydshiftApple.name` as a value.
 pub(super) fn apple(name: &str) -> Expression {
@@ -50,8 +58,7 @@ impl<'ir> Lowering<'ir, '_> {
         function: &'ir Function,
         params: &'ir [IrParam],
         requirement: &'ir SwiftRequirement,
-        witness: &SwiftType,
-        conformer: Expression,
+        conformer: &Conformer<'_>,
         span: SpanId,
     ) -> Option<Declaration> {
         let Some(name) = self
@@ -77,7 +84,7 @@ impl<'ir> Lowering<'ir, '_> {
         let mut handed = Vec::new();
         for (operand, param) in requirement.operands.iter().zip(params) {
             handed.push(match operand {
-                Operand::Conformer => conformer.clone(),
+                Operand::Conformer => conformer.value.clone(),
                 Operand::Token => self.token(&param.ty, span)?,
                 Operand::Argument { label, conversion } => {
                     let name = self.fresh("handed");
@@ -96,26 +103,41 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             });
         }
-        let output = self.platform_type(&requirement.output, &function.output, span)?;
         let given = self.fresh("given");
-        let body = vec![
-            Statement::Let {
-                name: given.clone(),
-                ty: Some(self.ty(&function.output, span)?),
-                value: Some(
-                    Expression::TypeName(witness.clone())
-                        .member(&name)
-                        .call(handed)
-                        .tried(),
-                ),
-            },
-            Statement::Return(Some(self.platform_value(
-                &requirement.output,
-                Expression::Name(given),
-                &function.output,
-                span,
-            )?)),
-        ];
+        let mut body = vec![Statement::Let {
+            name: given.clone(),
+            ty: Some(self.ty(&function.output, span)?),
+            value: Some(
+                Expression::TypeName(conformer.witness.clone())
+                    .member(&name)
+                    .call(handed)
+                    .tried(),
+            ),
+        }];
+        // What the impl gives is content as the protocol's builder makes it, where it has one.
+        let (output, returned) = match conformer.builder {
+            Some(builder) => (
+                self.module
+                    .built_type(&function.output, builder, Some(span))?,
+                self.built_value(
+                    Expression::Name(given),
+                    &function.output,
+                    builder,
+                    span,
+                    &mut body,
+                )?,
+            ),
+            None => (
+                self.platform_type(&requirement.output, &function.output, span)?,
+                self.platform_value(
+                    &requirement.output,
+                    Expression::Name(given),
+                    &function.output,
+                    span,
+                )?,
+            ),
+        };
+        body.push(Statement::Return(Some(returned)));
         let entered = vec![Statement::Return(Some(
             apple("Boundary")
                 .member("entered")

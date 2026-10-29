@@ -31,6 +31,9 @@ pub(crate) enum Member<'ir> {
     Module,
     /// The type of an impl of no trait: it is handed the impl's and its own.
     Inherent(&'ir Generics),
+    /// The namespace of an impl of a type of the platform's, which no type of the crate's holds the
+    /// impl's parameters of: it declares them, and is handed the impl's witnesses and its own.
+    Platform(&'ir Generics),
     /// The witness of a trait impl, which holds the impl's: it is handed only its own, and
     /// is named as the trait's protocol names it.
     TraitImpl {
@@ -75,6 +78,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let parent = match member {
             Member::Module => None,
             Member::Inherent(parent)
+            | Member::Platform(parent)
             | Member::TraitImpl { parent, .. }
             | Member::TraitDefault(parent) => Some(parent),
         };
@@ -116,13 +120,23 @@ impl<'ir> SwiftCodegen<'ir> {
                 self.bound_witnesses(parent, 0, place, &mut witnesses)?;
                 Some(parent)
             }
+            Member::Platform(parent) => {
+                let own = std::mem::take(&mut witnesses.generics);
+                witnesses.generics = self.type_parameters(parent).generics;
+                witnesses.generics.extend(own);
+                self.bound_witnesses(parent, 0, place, &mut witnesses)?;
+                Some(parent)
+            }
             Member::TraitImpl { parent, .. } | Member::TraitDefault(parent) => Some(parent),
         };
         let offset = parent.map_or(0, |parent| parent.bounds.len());
         self.bound_witnesses(&function.generics, offset, place, &mut witnesses)?;
         let name = match member {
             Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
-            Member::Module | Member::Inherent(_) | Member::TraitDefault(_) => rust_name,
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => rust_name,
         };
         let mut lowering = Lowering::new(self, body, function.symbol);
         let mut swift_params = Vec::new();
