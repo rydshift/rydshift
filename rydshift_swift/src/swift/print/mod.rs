@@ -74,6 +74,22 @@ impl Printer {
                 self.members(members);
                 self.line("}");
             }
+            Declaration::Conformance {
+                path,
+                protocol,
+                requirements,
+                members,
+            } => {
+                let path: Vec<String> = path.iter().map(|part| identifier(part)).collect();
+                self.line(&format!(
+                    "{isolated}extension {}: {}{} {{",
+                    path.join("."),
+                    type_text(protocol),
+                    requirements_text(requirements)
+                ));
+                self.members(members);
+                self.line("}");
+            }
             Declaration::Struct {
                 name,
                 generics,
@@ -419,7 +435,12 @@ impl Printer {
         value: Option<&Expression>,
     ) {
         let mut text = format!("{keyword} {}", identifier(name));
-        if let Some(ty) = ty {
+        // An opaque type is the one its value's maker gives, which Swift infers: an annotation
+        // would be an opaque type of its own.
+        let inferred = value.is_some() && ty.is_some_and(Type::holds_opaque);
+        if let Some(ty) = ty
+            && !inferred
+        {
             text.push_str(&format!(": {}", type_text(ty)));
         }
         if let Some(value) = value {

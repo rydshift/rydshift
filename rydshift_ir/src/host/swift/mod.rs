@@ -2,7 +2,7 @@
 //! code calls as Swift calls them. Names are Swift's: a type by its module and the names in it
 //! (`Foundation.NSString`), a member by its base name, its labels apart.
 
-pub mod adapter;
+pub mod conformance;
 
 use super::CallbackKind;
 use crate::strategies;
@@ -249,6 +249,9 @@ pub enum SwiftHostType {
     MainThread,
     /// The runtime's proof that what has this availability is there where the program runs.
     Available(Availability),
+    /// A value of a type only the platform knows, which is each protocol here: `some View` of
+    /// what SwiftUI gives, and of what Rust gives back as `impl View`.
+    Opaque { protocols: Vec<SwiftPath> },
 }
 
 impl SwiftHostType {
@@ -259,7 +262,11 @@ impl SwiftHostType {
             Self::Class { path, .. }
             | Self::Existential { path, .. }
             | Self::Structure { path, .. } => Some(&path.module),
-            Self::Error | Self::Platform | Self::MainThread | Self::Available(_) => None,
+            Self::Error
+            | Self::Platform
+            | Self::MainThread
+            | Self::Available(_)
+            | Self::Opaque { .. } => None,
         }
     }
 }

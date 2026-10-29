@@ -57,6 +57,7 @@ impl MainThread {
 /// stands for the protocol: one line of what Swift names it and the method's signature. Its body
 /// runs nothing natively, since no proof exists, and only the platform calls it in a translation,
 /// where an impl leaves it out.
+#[cfg(any(feature = "appkit", feature = "uikit"))]
 macro_rules! optional_requirement {
     ($requirement:literal fn $name:ident(&self, $main:ident: MainThread $(, $param:ident: $ty:ty)*) $(-> $output:ty)?) => {
         #[doc = concat!("`", $requirement, "`.")]
@@ -67,6 +68,7 @@ macro_rules! optional_requirement {
         }
     };
 }
+#[cfg(any(feature = "appkit", feature = "uikit"))]
 pub(crate) use optional_requirement;
 
 /// What a binding that throws threw: Swift's `any Error`.

@@ -1,7 +1,10 @@
 //! Apple's bindings: what a call of one is, and how each value crosses between Rust and Swift.
 
+mod adapting;
 mod call;
 mod conversion;
+mod lookup;
+mod opaque;
 mod protocol;
 
 use rustc_hir::def_id::DefId;

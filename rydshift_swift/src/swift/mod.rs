@@ -1,5 +1,6 @@
 //! A small Swift syntax tree: what the back end builds, and `print` writes as source.
 
+mod build;
 mod print;
 pub mod throws;
 
@@ -30,6 +31,14 @@ pub enum Declaration {
     /// What a file adds to a type another declaration declares: the type at `path`.
     Extension {
         path: Vec<String>,
+        members: Vec<Declaration>,
+    },
+    /// The type at `path` made to conform to `protocol`, where `requirements` hold: a type of
+    /// the crate's that conforms to a protocol of Swift's itself.
+    Conformance {
+        path: Vec<String>,
+        protocol: Type,
+        requirements: Vec<Requirement>,
         members: Vec<Declaration>,
     },
     Struct {
@@ -105,10 +114,19 @@ pub struct Generic {
     pub conforms: Option<Type>,
 }
 
-/// `left == right`, of a `where` clause.
+/// `left == right` or `left: right`, of a `where` clause.
 pub struct Requirement {
     pub left: Type,
+    pub relation: Relation,
     pub right: Type,
+}
+
+/// What a `where` clause requires of its left type.
+pub enum Relation {
+    /// That it is the right one: `==`.
+    Same,
+    /// That it conforms to the right one, a protocol: `:`.
+    Conforms,
 }
 
 /// A case of an enum: its name and what it holds, each labelled or not.
@@ -158,6 +176,9 @@ pub enum Type {
     Conforming,
     /// A value of any type that conforms to a protocol: `any Swift.Error`.
     Existential(Box<Type>),
+    /// A value of one type only the code that made it knows, which conforms to each protocol:
+    /// `some SwiftUI.View`.
+    Opaque(Vec<Type>),
     /// A type declared in another, with its own generic arguments:
     /// `RydshiftMirror.Vec<Swift.Int32>.Debug<..>`.
     Member {
@@ -165,33 +186,6 @@ pub enum Type {
         name: String,
         arguments: Vec<Type>,
     },
-}
-
-impl Type {
-    /// The type `root.members`, which takes no arguments.
-    pub fn named(root: &str, members: &[&str]) -> Type {
-        Type::Named {
-            path: std::iter::once(root)
-                .chain(members.iter().copied())
-                .map(str::to_owned)
-                .collect(),
-            arguments: Vec::new(),
-        }
-    }
-
-    /// The type `name` declared in `self`, with `arguments`.
-    pub fn member(self, name: &str, arguments: Vec<Type>) -> Type {
-        Type::Member {
-            base: Box::new(self),
-            name: name.to_owned(),
-            arguments,
-        }
-    }
-
-    /// `()`.
-    pub fn unit() -> Type {
-        Type::Tuple(Vec::new())
-    }
 }
 
 #[derive(Clone, Debug)]
@@ -398,79 +392,4 @@ pub enum Literal {
     /// A Unicode scalar.
     Scalar(char),
     Nil,
-}
-
-impl Expression {
-    pub fn name(name: &str) -> Expression {
-        Expression::Name(name.to_owned())
-    }
-
-    /// The member `member` of `self`.
-    pub fn member(self, member: &str) -> Expression {
-        Expression::Member(Box::new(self), member.to_owned())
-    }
-
-    /// A call of `self` with `arguments`, none of them labelled.
-    /// A call of `self` with `arguments`, each labelled or not.
-    pub fn call_with(self, arguments: Vec<Argument>) -> Expression {
-        Expression::Call {
-            callee: Box::new(self),
-            arguments,
-        }
-    }
-
-    pub fn call(self, arguments: Vec<Expression>) -> Expression {
-        Expression::Call {
-            callee: Box::new(self),
-            arguments: arguments.into_iter().map(Argument::unlabelled).collect(),
-        }
-    }
-
-    /// A call of `self` with one argument, labelled `label`.
-    pub fn call_labelled(self, label: &str, value: Expression) -> Expression {
-        Expression::Call {
-            callee: Box::new(self),
-            arguments: vec![Argument {
-                label: Some(label.to_owned()),
-                value,
-            }],
-        }
-    }
-
-    pub fn tried(self) -> Expression {
-        Expression::Try(Box::new(self))
-    }
-
-    /// `index`, a position or a count, as a Swift `Int`. No platform's `usize` is wider than
-    /// 128 bits, so its magnitude always fits.
-    pub fn index(index: usize) -> Expression {
-        Expression::Typed {
-            literal: Literal::Integer {
-                magnitude: u128::try_from(index).unwrap_or(u128::MAX),
-                negative: false,
-            },
-            ty: Type::named("Swift", &["Int"]),
-        }
-    }
-
-    /// What `path` names, from its first part: `crate.shapes.describe`. None for an empty path.
-    pub fn qualified(path: &[String]) -> Option<Expression> {
-        let (root, members) = path.split_first()?;
-        Some(
-            members
-                .iter()
-                .fold(Expression::name(root), |expression, member| {
-                    expression.member(member)
-                }),
-        )
-    }
-
-    /// `root` and its members `members` as an expression: `RydshiftMirror.Io.print`.
-    pub fn path(root: &str, members: &[&str]) -> Expression {
-        members
-            .iter()
-            .fold(Expression::name(root), |expression, member| {
-                expression.member(member)
-            })
-    }
 }

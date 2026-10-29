@@ -37,7 +37,9 @@ impl<'tcx> Resolver<'tcx> {
             Some(
                 HostItem::Web(WebItem::Binding(_))
                     | HostItem::Apple(
-                        AppleItem::Binding(_) | AppleItem::Adapting(_) | AppleItem::Requirement(_)
+                        AppleItem::Binding(_)
+                            | AppleItem::Adapting(_)
+                            | AppleItem::Requirement { .. }
                     )
             )
         )

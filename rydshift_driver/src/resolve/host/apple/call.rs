@@ -2,22 +2,20 @@
 //! is to it, and where it runs.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{GenericArgs, GenericArgsRef, Ty, TyKind, Unnormalized};
+use rustc_middle::ty::{GenericArgs, GenericArgsRef, Ty};
 use rustc_span::Span;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::swift::{
     Access, Conversion, Delivery, Detection, Isolation, Operand, SwiftCall, SwiftHostType,
-    SwiftOperation, SwiftPath,
+    SwiftOperation,
 };
 use rydshift_ir::host::{HostCall, HostPlatform};
 use rydshift_ir::item::Param;
-use rydshift_ir::std_item::StdType;
 
 use crate::resolve::body::BodyResolver;
 use crate::resolve::calls::{CallOperands, CallSite};
-use crate::resolve::host::attribute::{AppleBinding, AppleItem, AppleOperation, HostItem};
-use crate::resolve::paths::std_path;
+use crate::resolve::host::attribute::{AppleBinding, AppleOperation};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The body of the Apple binding `def_id`: its operation over `params`, for where the
@@ -30,6 +28,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Expression {
         let tcx = self.resolver.tcx;
         let span = tcx.def_span(def_id);
+        self.resolver.check_platform_opaque(def_id, span);
         let signature = tcx.instantiate_bound_regions_with_erased(
             tcx.fn_sig(def_id)
                 .instantiate_identity()
@@ -200,27 +199,36 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             let receiver_ty = input.peel_refs();
             receiver_class = self.apple_type(receiver_ty);
-            let receives_value = matches!(
-                receiver_class,
-                Some(
-                    SwiftHostType::Class { .. }
-                        | SwiftHostType::Existential { .. }
-                        | SwiftHostType::Structure { .. }
-                        | SwiftHostType::Error
-                )
-            ) || self.record_of(receiver_ty).is_some();
-            if !receives_value {
-                resolver.error(
-                    span,
-                    format!(
-                        "rydshift: `{receiver_ty}` is not an Apple type, which this binding is on"
-                    ),
-                );
-                return None;
-            }
-            let conversion = resolver.swift_conversion(receiver_ty, span)?;
-            if let Some(slot) = operands.get_mut(index) {
-                *slot = Operand::Receiver(conversion);
+            // A binding on any value that conforms to a protocol of Swift's itself, a SwiftUI
+            // view's modifier, is on what conforms, which crosses as Swift's own value.
+            if resolver.conforms_directly(def_id, index) {
+                if let Some(slot) = operands.get_mut(index) {
+                    *slot = Operand::Receiver(Conversion::Same);
+                }
+            } else {
+                let receives_value = matches!(
+                    receiver_class,
+                    Some(
+                        SwiftHostType::Class { .. }
+                            | SwiftHostType::Existential { .. }
+                            | SwiftHostType::Structure { .. }
+                            | SwiftHostType::Error
+                            | SwiftHostType::Opaque { .. }
+                    )
+                ) || self.record_of(receiver_ty).is_some();
+                if !receives_value {
+                    resolver.error(
+                        span,
+                        format!(
+                            "rydshift: `{receiver_ty}` is not an Apple type, which this binding is on"
+                        ),
+                    );
+                    return None;
+                }
+                let conversion = resolver.swift_conversion(receiver_ty, span)?;
+                if let Some(slot) = operands.get_mut(index) {
+                    *slot = Operand::Receiver(conversion);
+                }
             }
         }
         let mut delivered = None;
@@ -388,112 +396,5 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             "rydshift: this host binding does not take the parameters its operation does",
         );
         None
-    }
-
-    /// The Apple type `ty` is, where it is one.
-    fn apple_type(&self, ty: Ty<'tcx>) -> Option<SwiftHostType> {
-        match ty.peel_refs().kind() {
-            TyKind::Adt(adt, _) => match self.resolver.host_item(adt.did()) {
-                Some(HostItem::Apple(AppleItem::Type(kind))) => Some(kind),
-                _ => None,
-            },
-            _ => None,
-        }
-    }
-
-    /// The type the impl of `def_id` is of, and where its members run: what an initializer, a
-    /// static method or a static property is of.
-    fn owner(&self, def_id: DefId, span: Span) -> Option<(SwiftPath, Isolation)> {
-        let tcx = self.resolver.tcx;
-        let owner = tcx.impl_of_assoc(def_id).and_then(|implementation| {
-            let ty = tcx
-                .type_of(implementation)
-                .instantiate_identity()
-                .skip_normalization();
-            if let Some(path) = self.record_of(ty) {
-                return Some((path, Isolation::Nonisolated));
-            }
-            match self.apple_type(ty) {
-                Some(
-                    SwiftHostType::Class {
-                        path, isolation, ..
-                    }
-                    | SwiftHostType::Existential {
-                        path, isolation, ..
-                    },
-                ) => Some((path, isolation)),
-                Some(SwiftHostType::Structure { path, .. }) => Some((path, Isolation::Nonisolated)),
-                Some(
-                    SwiftHostType::Error
-                    | SwiftHostType::Platform
-                    | SwiftHostType::MainThread
-                    | SwiftHostType::Available(_),
-                )
-                | None => None,
-            }
-        });
-        if owner.is_none() {
-            self.resolver.error(
-                span,
-                "rydshift: an initializer, a static method or a static property is in an impl of the Apple type it belongs to",
-            );
-        }
-        owner
-    }
-
-    /// The structure of Swift's whose members `ty`'s fields are, where it is a record.
-    fn record_of(&self, ty: Ty<'tcx>) -> Option<SwiftPath> {
-        match ty.peel_refs().kind() {
-            TyKind::Adt(adt, _) => match self.resolver.host_item(adt.did()) {
-                Some(HostItem::Apple(AppleItem::Record(path))) => Some(path),
-                _ => None,
-            },
-            _ => None,
-        }
-    }
-
-    /// The class `ty` is.
-    fn class_of(&self, ty: Ty<'tcx>, span: Span) -> Option<SwiftPath> {
-        match self.apple_type(ty) {
-            Some(SwiftHostType::Class { path, .. }) => Some(path),
-            _ => {
-                self.resolver.error(
-                    span,
-                    format!("rydshift: `{ty}` is not a class, which a cast gives"),
-                );
-                None
-            }
-        }
-    }
-
-    /// `T` of `Option<T>`.
-    fn option_of(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
-        let tcx = self.resolver.tcx;
-        match ty.kind() {
-            TyKind::Adt(adt, args)
-                if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Option) =>
-            {
-                args.types().next()
-            }
-            _ => None,
-        }
-    }
-
-    /// `T` of `Result<T, Error>`, `Error` the Apple type of what Swift throws.
-    fn thrown(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
-        let tcx = self.resolver.tcx;
-        let ty = tcx
-            .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(ty))
-            .unwrap_or(ty);
-        match ty.kind() {
-            TyKind::Adt(adt, args)
-                if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Result) =>
-            {
-                let mut types = args.types();
-                let (value, error) = (types.next()?, types.next()?);
-                matches!(self.apple_type(error), Some(SwiftHostType::Error)).then_some(value)
-            }
-            _ => None,
-        }
     }
 }

@@ -1,6 +1,6 @@
 //! Names, types and literals as Swift writes them.
 
-use super::super::{Case, Generic, Literal, Param, Requirement, Type};
+use super::super::{Case, Generic, Literal, Param, Relation, Requirement, Type};
 
 /// The words Swift reserves, which a name takes in backticks.
 const KEYWORDS: &[&str] = &[
@@ -124,8 +124,12 @@ pub(super) fn requirements_text(requirements: &[Requirement]) -> String {
     let requirements: Vec<String> = requirements
         .iter()
         .map(|requirement| {
+            let relation = match requirement.relation {
+                Relation::Same => " ==",
+                Relation::Conforms => ":",
+            };
             format!(
-                "{} == {}",
+                "{}{relation} {}",
                 type_text(&requirement.left),
                 type_text(&requirement.right)
             )
@@ -204,6 +208,10 @@ pub fn type_text(ty: &Type) -> String {
         }
         Type::Conforming => "Self".to_owned(),
         Type::Existential(protocol) => format!("any {}", type_text(protocol)),
+        Type::Opaque(protocols) => {
+            let protocols: Vec<String> = protocols.iter().map(type_text).collect();
+            format!("some {}", protocols.join(" & "))
+        }
         Type::Member {
             base,
             name,

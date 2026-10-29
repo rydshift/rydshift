@@ -235,7 +235,7 @@ impl<'ir> Lowering<'ir, '_> {
             self.lower_into(expression, &Dest::Discard, out)?;
             return Some(SwiftExpression::Tuple(Vec::new()));
         }
-        let ty = self.ty(&expression.ty, expression.span)?;
+        let ty = self.named_ty(&expression.ty, expression.span)?;
         let name = self.fresh("value");
         out.push(Statement::Var {
             name: name.clone(),

@@ -3,6 +3,7 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, TyKind};
 use rydshift_ir::call::{Call, CallItem, MethodArguments, Proof, TraitId};
+use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
 
@@ -120,6 +121,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .filter(|trait_ref| {
                 self.resolver.is_user(trait_ref.def_id)
                     || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
+            })
+            // A bound by a protocol Swift's own types conform to bounds Swift's generic code as
+            // itself, and nothing is handed for it.
+            .filter(|trait_ref| {
+                !matches!(
+                    self.resolver.conformance_of(trait_ref.def_id),
+                    Some((_, ConformanceKind::Direct))
+                )
             })
             .filter(|trait_ref| {
                 let Some(trait_ref) = self.resolver.resolve_trait_ref(*trait_ref, span) else {

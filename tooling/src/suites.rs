@@ -131,4 +131,11 @@ pub const SUITES: &[Suite] = &[
         run: Run::Expected,
         platform: Some(HostPlatform::Apple),
     },
+    // SwiftUI's views, over bindings of SwiftUI written by hand.
+    Suite {
+        package: "fixtures_swiftui",
+        directory: "fixtures/swiftui",
+        run: Run::Expected,
+        platform: Some(HostPlatform::Apple),
+    },
 ];

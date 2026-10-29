@@ -33,6 +33,12 @@ pub(in crate::resolve) struct Spelled {
     pub labels: Vec<Option<String>>,
 }
 
+/// A name as Swift writes it: with its labels where it is a method's, alone where a property's.
+pub(in crate::resolve) struct Named {
+    pub name: String,
+    pub labels: Option<Vec<Option<String>>>,
+}
+
 /// An operation as the attribute names it. What it is on, where it is a type, is the type the
 /// binding's impl is of.
 #[derive(Clone, Debug)]
@@ -273,6 +279,21 @@ impl Resolver<'_> {
             module,
             delivery,
         }))
+    }
+
+    /// `name(label:_:)`, a method's name with its labels, or `name` alone, a property's.
+    pub(super) fn spelled_or_named(&self, text: &str, span: Span) -> Option<Named> {
+        if is_identifier(text) {
+            return Some(Named {
+                name: text.to_owned(),
+                labels: None,
+            });
+        }
+        let spelled = self.spelled(text, span)?;
+        Some(Named {
+            name: spelled.name,
+            labels: Some(spelled.labels),
+        })
     }
 
     /// `name(label:_:)`: a name and the label of each argument.

@@ -161,6 +161,30 @@ the impl that writes it is known; a call through a bound, or of one the impl doe
 error. An impl of the trait is of one type of the crate's and not generic, since an adapter is one
 class, and an adapter is the main actor's, which the build's `isolation` must be.
 
+### Swift's protocols, and what only the platform knows
+
+A protocol of Swift's own, SwiftUI's `View`, is a trait with `protocol = "SwiftUI.View"`, which a
+type conforms to itself, as Swift's types do. The Swift back end writes an extension of the type
+that conforms to the protocol, with a member for each requirement the impl writes, a property
+where the requirement says `property` (`requirement = "body", property`); the trait has no
+protocol of its own, and generic code is bounded by the protocol itself, handed no witness of it
+(`func framed<V>(..) where V: SwiftUI.View`). A generic type conforms where what bounds it holds
+(`extension Boxed: SwiftUI.View where V: SwiftUI.View`), handed no witness of a trait of Rust's
+but `Copy`'s, which copies as Swift does: its witness is the runtime's `Copied`, which is a `Copy`
+type's `Clone` too, as Rust's standard library copies where it clones one. Swift holds and copies
+a value of a conforming type as it likes, neither dropping it as Rust does nor cloning it, so a
+type with drop glue, or one that changes behind a shared reference, is refused; a type parameter
+bounded by the protocol is held to that where it conforms itself. The platform's own conformances,
+which native code needs to type-check, are not translated.
+
+What a binding gives as `impl View` is a type only SwiftUI knows: a struct with `opaque =
+"SwiftUI.View"` (`SomeView`), which the binding gives natively and which every opaque type of the
+platform's reveals, is Swift's `some SwiftUI.View`. A function that gives one gives `some View`, a
+local bound to one is inferred, and where Swift must be told a value's type, a closure's parameter
+or a value declared before it is made, one is an error: only the declaration that gives an opaque
+type names it. An opaque type a binding gives is bounded by protocols of Swift's and markers
+alone.
+
 ### Actions, timers and notifications
 
 A control's action is a selector sent to a target, which neither Rust nor a closure is.

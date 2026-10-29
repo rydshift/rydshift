@@ -6,6 +6,9 @@
 
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind, Generics, TraitRef};
+use rydshift_ir::host::HostProtocol;
+use rydshift_ir::host::swift::SwiftPath;
+use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -15,7 +18,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use crate::SwiftCodegen;
 use crate::drops::Glue;
 use crate::runtime::Runtime;
-use crate::swift::{Expression, Generic, Param, Requirement, Type as SwiftType};
+use crate::swift::{Expression, Generic, Param, Relation, Requirement, Type as SwiftType};
 use crate::types::parameter;
 
 /// The type parameter of the witness of the bound at `index` among an item's.
@@ -25,7 +28,7 @@ pub(crate) fn witness_parameter(index: usize) -> String {
 
 /// Whether a bound by `trait_id` hands on a proof: it is a trait of the crate's, or one of the
 /// standard library's that is no marker and that a closure does not meet.
-pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
+fn runtime_bound(trait_id: TraitId) -> bool {
     match trait_id {
         TraitId::User(_) => true,
         TraitId::Std(trait_id) => !trait_id.is_marker() && !callable(TraitId::Std(trait_id)),
@@ -103,6 +106,7 @@ pub(crate) enum Protocol {
 }
 
 /// What a function's bounds' witnesses are declared as.
+#[derive(Default)]
 pub(crate) struct Witnesses {
     pub(crate) generics: Vec<Generic>,
     pub(crate) requirements: Vec<Requirement>,
@@ -111,6 +115,26 @@ pub(crate) struct Witnesses {
 }
 
 impl SwiftCodegen<'_> {
+    /// Whether generic code is handed a witness of a bound by `trait_id`: not of a marker, of a
+    /// trait a closure meets, or of one that stands for a protocol Swift's own types conform to,
+    /// which bounds Swift's generic code as itself.
+    pub(crate) fn witnessed(&self, trait_id: TraitId) -> bool {
+        runtime_bound(trait_id) && self.direct_protocol(trait_id).is_none()
+    }
+
+    /// The protocol of Swift's `trait_id` stands for, where a type conforms to it itself.
+    pub(crate) fn direct_protocol(&self, trait_id: TraitId) -> Option<&SwiftPath> {
+        let TraitId::User(symbol) = trait_id else {
+            return None;
+        };
+        match self.context.index.trait_item(symbol)?.host.as_ref()? {
+            HostProtocol::Swift(conformance) => match conformance.kind {
+                ConformanceKind::Direct => Some(&conformance.protocol),
+                ConformanceKind::Adapter => None,
+            },
+        }
+    }
+
     /// The protocol a bound by `trait_id` is witnessed by.
     pub(crate) fn witness_protocol(&self, trait_id: TraitId, span: SpanId) -> Option<SwiftType> {
         match self.protocol(trait_id, span)? {
@@ -161,7 +185,16 @@ impl SwiftCodegen<'_> {
         witnesses: &mut Witnesses,
     ) -> Option<()> {
         for (position, bound) in generics.bounds.iter().enumerate() {
-            if !runtime_bound(bound.trait_id) {
+            // A bound by a protocol of Swift's is Swift's own, and no witness is handed for it.
+            if let Some(protocol) = self.direct_protocol(bound.trait_id) {
+                witnesses.requirements.push(Requirement {
+                    left: self.swift_type(&bound.self_ty, Some(span))?,
+                    relation: Relation::Conforms,
+                    right: self.framework_type(protocol, Some(span))?,
+                });
+                continue;
+            }
+            if !self.witnessed(bound.trait_id) {
                 continue;
             }
             let protocol = self.witness_protocol(bound.trait_id, span)?;
@@ -173,6 +206,7 @@ impl SwiftCodegen<'_> {
             };
             witnesses.requirements.push(Requirement {
                 left: witness.clone().member("Value", Vec::new()),
+                relation: Relation::Same,
                 right: self.swift_type(&bound.self_ty, Some(span))?,
             });
             if matches!(
@@ -182,6 +216,7 @@ impl SwiftCodegen<'_> {
                 let other = bound.arguments.first().unwrap_or(&bound.self_ty);
                 witnesses.requirements.push(Requirement {
                     left: witness.clone().member("Other", Vec::new()),
+                    relation: Relation::Same,
                     right: self.swift_type(other, Some(span))?,
                 });
             }
@@ -197,6 +232,7 @@ impl SwiftCodegen<'_> {
             {
                 witnesses.requirements.push(Requirement {
                     left: witness.clone().member("Item", Vec::new()),
+                    relation: Relation::Same,
                     right: self.swift_type(&item.value, Some(span))?,
                 });
             }
@@ -281,7 +317,11 @@ impl SwiftCodegen<'_> {
             .iter()
             .filter(|proof| !callable(proof.trait_ref.trait_id))
             .collect();
-        if bounds.filter(|bound| runtime_bound(bound.trait_id)).count() != proofs.len() {
+        if bounds
+            .filter(|bound| self.witnessed(bound.trait_id))
+            .count()
+            != proofs.len()
+        {
             self.error(
                 span,
                 "rydshift: a call with other than a proof of each of its bounds",

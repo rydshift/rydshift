@@ -41,6 +41,10 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
         let Some(local) = associated.def_id.as_local() else {
             continue;
         };
+        // What a method gives as `impl Trait` is a type of its own the method's signature names.
+        if associated.is_impl_trait_in_trait() {
+            continue;
+        }
         match tcx.def_kind(local) {
             DefKind::AssocFn => {
                 let signature = tcx.instantiate_bound_regions_with_erased(
@@ -112,6 +116,9 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
         return None;
     }
     resolver.check_conformance(impl_id);
+    if resolver.is_platform_conformance(impl_id) {
+        return None;
+    }
     let rust_self_ty = tcx
         .type_of(impl_id)
         .instantiate_identity()
@@ -128,6 +135,10 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
     let mut associated_types = Vec::new();
     let mut associated_constants = Vec::new();
     for associated_id in tcx.associated_item_def_ids(impl_id) {
+        // What a method gives as `impl Trait` is a type of its own the method's signature names.
+        if tcx.associated_item(*associated_id).is_impl_trait_in_trait() {
+            continue;
+        }
         let Some(local) = associated_id.as_local() else {
             resolver.error(
                 tcx.def_span(*associated_id),

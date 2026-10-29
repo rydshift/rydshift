@@ -131,11 +131,16 @@ impl Printer {
                 for _ in 0..self.depth {
                     closing.push_str("    ");
                 }
+                // A closure cannot give an opaque type by name: Swift infers what it gives.
+                let given = if output.holds_opaque() {
+                    String::new()
+                } else {
+                    format!(" -> {}", type_text(output))
+                };
                 format!(
-                    "{{ ({}){} -> {} in\n{}{closing}}}",
+                    "{{ ({}){}{given} in\n{}{closing}}}",
                     params.join(", "),
                     throws_text(throws.as_ref()),
-                    type_text(output),
                     nested.output
                 )
             }

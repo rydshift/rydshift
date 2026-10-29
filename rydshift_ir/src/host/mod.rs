@@ -50,7 +50,7 @@ impl HostCall {
 /// conforms to.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum HostProtocol {
-    Swift(swift::adapter::SwiftAdapter),
+    Swift(swift::conformance::SwiftConformance),
 }
 
 /// A type a platform provides: a struct a crate declares with the platform's attribute, whose

@@ -6,6 +6,8 @@ mod adapter;
 mod call;
 mod callback;
 mod conversion;
+mod direct;
+mod requirement;
 
 pub(crate) use adapter::ADAPT;
 
@@ -39,6 +41,13 @@ impl SwiftCodegen<'_> {
             } => {
                 self.present(*availability, &path.written(), span)?;
                 SwiftType::Existential(Box::new(self.framework_type(path, span)?))
+            }
+            SwiftHostType::Opaque { protocols } => {
+                let mut named = Vec::new();
+                for protocol in protocols {
+                    named.push(self.framework_type(protocol, span)?);
+                }
+                SwiftType::Opaque(named)
             }
             SwiftHostType::Error => {
                 SwiftType::Existential(Box::new(SwiftType::named("Swift", &["Error"])))

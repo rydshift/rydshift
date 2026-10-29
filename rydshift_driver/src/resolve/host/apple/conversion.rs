@@ -16,6 +16,9 @@ impl<'tcx> Resolver<'tcx> {
     /// How a value of `ty` crosses to Swift, or `None` once it is reported that it cannot.
     pub(super) fn swift_conversion(&self, ty: Ty<'tcx>, span: Span) -> Option<Conversion> {
         let ty = self.normalized(ty);
+        if self.platform_alias(ty).is_some() {
+            return Some(Conversion::Same);
+        }
         Some(match ty.kind() {
             TyKind::Tuple(fields) if fields.is_empty() => Conversion::Unit,
             TyKind::Bool | TyKind::Float(_) => Conversion::Same,
@@ -84,7 +87,8 @@ impl<'tcx> Resolver<'tcx> {
                 SwiftHostType::Class { .. }
                 | SwiftHostType::Existential { .. }
                 | SwiftHostType::Structure { .. }
-                | SwiftHostType::Error,
+                | SwiftHostType::Error
+                | SwiftHostType::Opaque { .. },
             ) => Some(Conversion::Same),
             // A proof is handed to nothing but where a binding takes it.
             AppleItem::Type(
@@ -175,8 +179,8 @@ impl<'tcx> Resolver<'tcx> {
             | AppleItem::Member(_)
             | AppleItem::Binding(_)
             | AppleItem::Adapting(_)
-            | AppleItem::Adapter(_)
-            | AppleItem::Requirement(_) => self.crosses_not(ty, span),
+            | AppleItem::Conformance { .. }
+            | AppleItem::Requirement { .. } => self.crosses_not(ty, span),
         }
     }
 }

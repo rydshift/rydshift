@@ -1,0 +1,123 @@
+//! What makes the syntax tree's types and expressions, and what is asked of a type.
+
+use super::{Argument, Expression, Literal, Type};
+
+impl Type {
+    /// Whether an opaque type is in this one, which Swift infers where a value is bound and names
+    /// only as what a declaration gives.
+    pub fn holds_opaque(&self) -> bool {
+        match self {
+            Type::Opaque(_) => true,
+            Type::Named { arguments, .. } => arguments.iter().any(Type::holds_opaque),
+            Type::Tuple(parts) => parts.iter().any(Type::holds_opaque),
+            Type::Metatype(base) | Type::Existential(base) => base.holds_opaque(),
+            Type::Function { params, output, .. } => {
+                params.iter().any(Type::holds_opaque) || output.holds_opaque()
+            }
+            Type::Member {
+                base, arguments, ..
+            } => base.holds_opaque() || arguments.iter().any(Type::holds_opaque),
+            Type::Conforming => false,
+        }
+    }
+
+    /// The type `root.members`, which takes no arguments.
+    pub fn named(root: &str, members: &[&str]) -> Type {
+        Type::Named {
+            path: std::iter::once(root)
+                .chain(members.iter().copied())
+                .map(str::to_owned)
+                .collect(),
+            arguments: Vec::new(),
+        }
+    }
+
+    /// The type `name` declared in `self`, with `arguments`.
+    pub fn member(self, name: &str, arguments: Vec<Type>) -> Type {
+        Type::Member {
+            base: Box::new(self),
+            name: name.to_owned(),
+            arguments,
+        }
+    }
+
+    /// `()`.
+    pub fn unit() -> Type {
+        Type::Tuple(Vec::new())
+    }
+}
+
+impl Expression {
+    pub fn name(name: &str) -> Expression {
+        Expression::Name(name.to_owned())
+    }
+
+    /// The member `member` of `self`.
+    pub fn member(self, member: &str) -> Expression {
+        Expression::Member(Box::new(self), member.to_owned())
+    }
+
+    /// A call of `self` with `arguments`, none of them labelled.
+    /// A call of `self` with `arguments`, each labelled or not.
+    pub fn call_with(self, arguments: Vec<Argument>) -> Expression {
+        Expression::Call {
+            callee: Box::new(self),
+            arguments,
+        }
+    }
+
+    pub fn call(self, arguments: Vec<Expression>) -> Expression {
+        Expression::Call {
+            callee: Box::new(self),
+            arguments: arguments.into_iter().map(Argument::unlabelled).collect(),
+        }
+    }
+
+    /// A call of `self` with one argument, labelled `label`.
+    pub fn call_labelled(self, label: &str, value: Expression) -> Expression {
+        Expression::Call {
+            callee: Box::new(self),
+            arguments: vec![Argument {
+                label: Some(label.to_owned()),
+                value,
+            }],
+        }
+    }
+
+    pub fn tried(self) -> Expression {
+        Expression::Try(Box::new(self))
+    }
+
+    /// `index`, a position or a count, as a Swift `Int`. No platform's `usize` is wider than
+    /// 128 bits, so its magnitude always fits.
+    pub fn index(index: usize) -> Expression {
+        Expression::Typed {
+            literal: Literal::Integer {
+                magnitude: u128::try_from(index).unwrap_or(u128::MAX),
+                negative: false,
+            },
+            ty: Type::named("Swift", &["Int"]),
+        }
+    }
+
+    /// What `path` names, from its first part: `crate.shapes.describe`. None for an empty path.
+    pub fn qualified(path: &[String]) -> Option<Expression> {
+        let (root, members) = path.split_first()?;
+        Some(
+            members
+                .iter()
+                .fold(Expression::name(root), |expression, member| {
+                    expression.member(member)
+                }),
+        )
+    }
+
+    /// `root` and its members `members` as an expression: `RydshiftMirror.Io.print`.
+    pub fn path(root: &str, members: &[&str]) -> Expression {
+        members
+            .iter()
+            .fold(Expression::name(root), |expression, member| {
+                expression.member(member)
+            })
+    }
+}

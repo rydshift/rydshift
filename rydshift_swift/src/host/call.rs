@@ -254,7 +254,7 @@ impl<'ir> Lowering<'ir, '_> {
             self.finished(lowered, &call.output, &expression.ty, span, &mut then)?;
             SwiftExpression::Tuple(Vec::new())
         } else {
-            let swift_type = self.ty(&expression.ty, span)?;
+            let swift_type = self.named_ty(&expression.ty, span)?;
             let name = self.fresh("available");
             out.push(Statement::Let {
                 name: name.clone(),

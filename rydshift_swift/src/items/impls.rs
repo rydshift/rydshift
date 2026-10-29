@@ -4,6 +4,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostProtocol;
+use rydshift_ir::host::swift::conformance::{ConformanceKind, SwiftConformance};
 use rydshift_ir::item::Impl;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
@@ -43,9 +44,25 @@ impl<'ir> SwiftCodegen<'ir> {
             );
         }
         let mut members = Vec::new();
-        let conforms = match self.protocol(trait_id, place)? {
-            Protocol::Of(protocol) => vec![protocol],
-            Protocol::Unwitnessed => Vec::new(),
+        let conformance = match trait_id {
+            TraitId::User(symbol) => self
+                .context
+                .index
+                .trait_item(symbol)
+                .and_then(|trait_item| trait_item.host.as_ref()),
+            TraitId::Std(_) => None,
+        };
+        // A type that conforms to a protocol of Swift's itself is no witness of the trait.
+        let conforms = match (conformance, self.protocol(trait_id, place)?) {
+            (
+                Some(HostProtocol::Swift(SwiftConformance {
+                    kind: ConformanceKind::Direct,
+                    ..
+                })),
+                _,
+            )
+            | (_, Protocol::Unwitnessed) => Vec::new(),
+            (_, Protocol::Of(protocol)) => vec![protocol],
         };
         members.push(Declaration::TypeAlias {
             name: "Value".to_owned(),
@@ -93,25 +110,29 @@ impl<'ir> SwiftCodegen<'ir> {
                 },
             )?);
         }
-        // An impl of a trait that stands for a protocol of Swift's has its adapter.
-        if let TraitId::User(symbol) = trait_id
-            && let Some(HostProtocol::Swift(adapter)) = self
-                .context
-                .index
-                .trait_item(symbol)
-                .and_then(|trait_item| trait_item.host.as_ref())
-        {
-            members.extend(self.adapter_members(implementation, adapter, place)?);
+        // An impl of a trait that stands for a protocol of Swift's has its adapter, or makes its
+        // type conform.
+        let mut placed = Vec::new();
+        if let Some(HostProtocol::Swift(conformance)) = conformance {
+            match conformance.kind {
+                ConformanceKind::Adapter => {
+                    members.extend(self.adapter_members(implementation, conformance, place)?);
+                }
+                ConformanceKind::Direct => {
+                    placed.push(self.direct_conformance(implementation, conformance, place)?);
+                }
+            }
         }
         let mut witnesses = self.type_parameters(&implementation.generics);
         self.bound_witnesses(&implementation.generics, 0, place, &mut witnesses)?;
-        Some(vec![Placed::Member(Declaration::Witness {
+        placed.push(Placed::Member(Declaration::Witness {
             name: witness_name(implementation.symbol),
             generics: witnesses.generics,
             conforms,
             requirements: witnesses.requirements,
             members,
-        })])
+        }));
+        Some(placed)
     }
 
     fn inherent_impl(&self, implementation: &'ir Impl) -> Option<Vec<Placed>> {

@@ -7,7 +7,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
 use crate::body::Lowering;
-use crate::generics::{own_bound, runtime_bound};
+use crate::generics::own_bound;
 use crate::index::Owner;
 use crate::items::method_name;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -82,7 +82,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .generics
                     .bounds
                     .iter()
-                    .filter(|bound| runtime_bound(bound.trait_id))
+                    .filter(|bound| self.module.witnessed(bound.trait_id))
                     .count();
                 let own = call.proofs.get(parent..).unwrap_or_default();
                 let witness = self.module.impl_witness(
@@ -107,7 +107,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .bounds
                         .iter()
                         .take(own)
-                        .filter(|bound| runtime_bound(bound.trait_id))
+                        .filter(|bound| self.module.witnessed(bound.trait_id))
                         .count()
                 });
                 let Some(proof) = position.and_then(|position| call.proofs.get(position)) else {
@@ -122,7 +122,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .generics
                     .bounds
                     .iter()
-                    .filter(|bound| runtime_bound(bound.trait_id))
+                    .filter(|bound| self.module.witnessed(bound.trait_id))
                     .count();
                 let own = call.proofs.get(parent..).unwrap_or_default();
                 (

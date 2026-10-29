@@ -48,6 +48,10 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
                 declare_symbol(resolver, module_id, def_id);
                 if tcx.def_kind(def_id) == DefKind::Trait {
                     for associated in tcx.associated_item_def_ids(def_id) {
+                        // What a method gives as `impl Trait` is named by the method alone.
+                        if tcx.associated_item(*associated).is_impl_trait_in_trait() {
+                            continue;
+                        }
                         if let Some(local) = associated.as_local() {
                             declare_symbol(resolver, module_id, local);
                         }
@@ -60,7 +64,8 @@ pub fn declare_items(resolver: &Resolver<'_>, module: LocalDefId) {
                     if matches!(
                         tcx.def_kind(*associated),
                         DefKind::AssocFn | DefKind::AssocConst | DefKind::AssocTy
-                    ) && let Some(local) = associated.as_local()
+                    ) && !tcx.associated_item(*associated).is_impl_trait_in_trait()
+                        && let Some(local) = associated.as_local()
                     {
                         declare_symbol(resolver, module_id, local);
                     }

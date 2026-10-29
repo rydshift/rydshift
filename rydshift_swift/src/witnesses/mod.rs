@@ -15,7 +15,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::SwiftCodegen;
-use crate::generics::{runtime_bound, witness_parameter};
+use crate::generics::witness_parameter;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
@@ -180,7 +180,7 @@ impl SwiftCodegen<'_> {
             .generics
             .bounds
             .iter()
-            .filter(|bound| runtime_bound(bound.trait_id))
+            .filter(|bound| self.witnessed(bound.trait_id))
             .count();
         let (Some(types), Some(witnesses)) =
             (type_arguments.get(..parameters), proofs.get(..bounds))

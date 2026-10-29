@@ -4,6 +4,7 @@
 pub(super) mod binding;
 
 use rustc_span::Span;
+use rydshift_ir::host::swift::conformance::{ConformanceKind, RequirementAccess};
 use rydshift_ir::host::swift::{
     ApplePlatform, Availability, Isolation, RawKind, Since, SwiftHostType, SwiftPath, is_identifier,
 };
@@ -31,11 +32,16 @@ pub(in crate::resolve) enum AppleItem {
     Binding(AppleBinding),
     /// A function that makes an adapter of what it is handed.
     Adapting(Adapting),
-    /// A trait that stands for a protocol of Swift's, which an impl conforms to through an
-    /// adapter.
-    Adapter(SwiftPath),
+    /// A trait that stands for a protocol of Swift's, and how an impl of it conforms.
+    Conformance {
+        protocol: SwiftPath,
+        kind: ConformanceKind,
+    },
     /// A method of such a trait: the requirement the platform calls it for.
-    Requirement(Spelled),
+    Requirement {
+        spelled: Spelled,
+        access: RequirementAccess,
+    },
 }
 
 impl Resolver<'_> {
@@ -77,23 +83,61 @@ impl Resolver<'_> {
             }
             Place::Trait => {
                 let entry = self.single(entries, span)?;
-                match (entry.key.as_str(), &entry.value) {
-                    ("adapter", Value::Text(path)) => {
-                        Some(AppleItem::Adapter(self.swift_path(path, entry.span)?))
-                    }
-                    _ => self.unknown(entry, "a trait"),
+                let kind = match (entry.key.as_str(), &entry.value) {
+                    ("adapter", Value::Text(_)) => ConformanceKind::Adapter,
+                    ("protocol", Value::Text(_)) => ConformanceKind::Direct,
+                    _ => return self.unknown(entry, "a trait"),
+                };
+                let Value::Text(path) = &entry.value else {
+                    return self.unknown(entry, "a trait");
+                };
+                Some(AppleItem::Conformance {
+                    protocol: self.swift_path(path, entry.span)?,
+                    kind,
+                })
+            }
+            Place::Function => {
+                match entries
+                    .iter()
+                    .find(|entry| entry.key.as_str() == "requirement")
+                {
+                    Some(named) => self.apple_requirement(named, entries, span),
+                    None => self.apple_binding(entries, span),
                 }
             }
-            Place::Function => match entries {
-                [entry] if entry.key.as_str() == "requirement" => match &entry.value {
-                    Value::Text(text) => {
-                        Some(AppleItem::Requirement(self.spelled(text, entry.span)?))
-                    }
-                    Value::Word => self.unknown(entry, "a function"),
-                },
-                _ => self.apple_binding(entries, span),
-            },
         }
+    }
+
+    /// A requirement's attribute, `named` its name as Swift writes it: `property` where the
+    /// protocol reads it as one.
+    fn apple_requirement(&self, named: &Entry, entries: &[Entry], span: Span) -> Option<AppleItem> {
+        let Value::Text(text) = &named.value else {
+            return self.unknown(named, "a requirement");
+        };
+        let spelled = self.spelled_or_named(text, named.span)?;
+        let mut access = RequirementAccess::Method;
+        for entry in entries {
+            match (entry.key.as_str(), &entry.value) {
+                ("requirement", Value::Text(_)) => {}
+                ("property", Value::Word) => access = RequirementAccess::Property,
+                _ => return self.unknown(entry, "a requirement"),
+            }
+        }
+        // A property is named alone, and a method with its labels.
+        if (access == RequirementAccess::Property) != spelled.labels.is_none() {
+            self.error(
+                span,
+                "rydshift: a requirement that is a property is named alone, `requirement = \"body\", property`, and a method with its labels",
+            );
+            return None;
+        }
+        Some(AppleItem::Requirement {
+            spelled: Spelled {
+                name: spelled.name,
+                labels: spelled.labels.unwrap_or_default(),
+            },
+            access,
+        })
     }
 
     /// A struct's attribute: what its values are, and what is said of that.
@@ -119,6 +163,9 @@ impl Resolver<'_> {
                 }
                 ("protocol", Value::Text(path)) => {
                     StructKind::Protocol(self.swift_path(path, entry.span)?)
+                }
+                ("opaque", Value::Text(path)) => {
+                    StructKind::Opaque(self.swift_path(path, entry.span)?)
                 }
                 ("structure", Value::Text(path)) => {
                     StructKind::Structure(self.swift_path(path, entry.span)?)
@@ -174,6 +221,7 @@ impl Resolver<'_> {
             (
                 StructKind::Raw(_)
                 | StructKind::Record(_)
+                | StructKind::Opaque(_)
                 | StructKind::Error
                 | StructKind::Platform
                 | StructKind::MainThread,
@@ -182,6 +230,7 @@ impl Resolver<'_> {
             (
                 StructKind::Raw(_)
                 | StructKind::Record(_)
+                | StructKind::Opaque(_)
                 | StructKind::Error
                 | StructKind::Platform
                 | StructKind::MainThread,
@@ -193,6 +242,9 @@ impl Resolver<'_> {
                 path,
                 isolation,
                 availability,
+            }),
+            StructKind::Opaque(path) => AppleItem::Type(SwiftHostType::Opaque {
+                protocols: vec![path],
             }),
             StructKind::Protocol(path) => AppleItem::Type(SwiftHostType::Existential {
                 path,
@@ -288,6 +340,9 @@ impl Resolver<'_> {
 enum StructKind {
     Class(SwiftPath),
     Protocol(SwiftPath),
+    /// What a binding gives of a type only the platform knows, which conforms to the protocol:
+    /// the type it gives natively, which every opaque type of the platform's reveals.
+    Opaque(SwiftPath),
     Structure(SwiftPath),
     Raw(SwiftPath),
     Record(SwiftPath),

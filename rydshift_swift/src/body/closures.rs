@@ -151,7 +151,7 @@ impl<'ir> Lowering<'ir, '_> {
         let mut owned = Vec::new();
         for param in params {
             let (name, bound) = self.param_binding(param)?;
-            swift_params.push((name, self.ty(&param.ty, param.span)?));
+            swift_params.push((name, self.named_ty(&param.ty, param.span)?));
             statements.extend(bound);
             owned.push((param.local, self.local(param.local, param.span)?));
         }

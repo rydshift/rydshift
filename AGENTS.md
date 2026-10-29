@@ -194,7 +194,11 @@ code in the parity suite and the vanilla playground.
   of Swift's (`adapter = ..`) is a protocol of only what makes an adapter (`_adapt`), and each impl's
   witness has its adapter, an `NSObject` subclass of the main actor's that holds the impl's value,
   drops it in its `isolated deinit`, and has a method for each requirement the impl writes and
-  none other, each an entry through `Boundary` (`host/adapter.rs`). An impl of a type of the
+  none other, each an entry through `Boundary` (`host/adapter.rs`, `host/requirement.rs`). A trait
+  that stands for a protocol a type conforms to itself (`protocol = ..`, SwiftUI's `View`) has no
+  protocol of its own: its impl is an extension of the type that conforms (`host/direct.rs`), and a
+  bound by it a Swift constraint, handed no witness. What only the platform knows, a struct with
+  `opaque = ..`, is `some P`: a local of it is inferred, and one Swift must be told is an error. An impl of a type of the
   platform's is a namespace of its own
   (`impl_<index>`), which nothing the framework declares can collide with. It declares three
   decisions of the program's (`decisions.rs`): `platform`, `macos` (the default), `ios` or
@@ -424,7 +428,8 @@ code in the parity suite and the vanilla playground.
   `apple/` (`fixtures_apple`) calls Apple's bindings as `rydshift::apple::foundation` generates
   them, over what Foundation does on every platform, and runs on the main actor; its `counts`
   module binds a count as a `usize` by hand, which the generator never does. `appkit/`
-  (`fixtures_appkit`) calls AppKit's, on macOS alone.
+  (`fixtures_appkit`) calls AppKit's, on macOS alone. `swiftui/` (`fixtures_swiftui`) makes
+  SwiftUI's views over bindings of SwiftUI written by hand, type-checked by Swift.
   Natively no binding runs, so each entry of either runs through the back end alone and is held
   to what its `expected/` says the Rust does (`<module>.<entry>.txt`, and `.panic` for a panic).
   `islands/` is a fixtures package of its own (`fixtures_islands`) whose `rydshift.toml` opts

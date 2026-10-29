@@ -5,11 +5,12 @@
 
 use rydshift_ir::generics::Generics;
 use rydshift_ir::host::HostProtocol;
+use rydshift_ir::host::swift::conformance::ConformanceKind;
 use rydshift_ir::item::{Trait, TraitMethod};
 
 use super::{Member, Placed};
 use crate::SwiftCodegen;
-use crate::generics::{erased, own_bound, runtime_bound};
+use crate::generics::{erased, own_bound};
 use crate::runtime::panic_type;
 use crate::swift::{Declaration, Function as SwiftFunction, Param};
 
@@ -34,7 +35,7 @@ impl<'ir> SwiftCodegen<'ir> {
         if trait_item
             .supertraits
             .iter()
-            .any(|supertrait| runtime_bound(supertrait.trait_id))
+            .any(|supertrait| self.witnessed(supertrait.trait_id))
         {
             return self.unsupported(span, "a trait with supertraits");
         }
@@ -52,11 +53,17 @@ impl<'ir> SwiftCodegen<'ir> {
             self.error(place, "rydshift: a trait the symbol table does not name");
             return None;
         };
-        // A trait that stands for a protocol of Swift's has only what makes an adapter.
-        if let Some(HostProtocol::Swift(adapter)) = &trait_item.host {
-            return Some(vec![Placed::Member(
-                self.adapter_protocol(name, adapter, place)?,
-            )]);
+        // A trait that stands for a protocol of Swift's has only what makes an adapter, or
+        // nothing where types conform to the protocol themselves.
+        if let Some(HostProtocol::Swift(conformance)) = &trait_item.host {
+            return Some(match conformance.kind {
+                ConformanceKind::Adapter => vec![Placed::Member(self.adapter_protocol(
+                    name,
+                    conformance,
+                    place,
+                )?)],
+                ConformanceKind::Direct => Vec::new(),
+            });
         }
         let mut members = vec![Declaration::AssociatedType {
             name: "Value".to_owned(),

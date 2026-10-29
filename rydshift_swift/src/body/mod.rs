@@ -199,6 +199,21 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         self.module.swift_type(ty, Some(span))
     }
 
+    /// The Swift type of `ty` where Swift is told it rather than inferring it: a value declared
+    /// before what it holds is made, or a closure's parameter. An opaque type is named only by
+    /// the declaration that gives it, so one there is reported at `span`.
+    pub(crate) fn named_ty(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        let named = self.ty(ty, span)?;
+        if named.holds_opaque() {
+            self.module.error(
+                span,
+                "rydshift: Swift cannot name the opaque type a value here is of, which only the declaration that gives it names: bind the value where it is made",
+            );
+            return None;
+        }
+        Some(named)
+    }
+
     /// Declares `value` in a constant of its own, so what runs after it cannot change it.
     pub(crate) fn spill(
         &mut self,

@@ -7,6 +7,8 @@ use rydshift_ir::call::ConstArgument;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::{GenericParamId, TraitRef};
+use rydshift_ir::host::HostType;
+use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
@@ -136,6 +138,12 @@ impl<'tcx> Resolver<'tcx> {
     /// The IR type of `ty`. `span` is where an unsupported type is reported.
     #[track_caller]
     pub fn resolve_type(&self, ty: Ty<'tcx>, span: Span) -> Type {
+        // What only the platform knows stays opaque: Swift names it by its protocols.
+        if let Some(protocols) = self.platform_alias(ty) {
+            return Type::Host(Box::new(HostType::Swift(SwiftHostType::Opaque {
+                protocols,
+            })));
+        }
         if let TyKind::Alias(_, alias) = ty.kind()
             && let Some(opaque) = alias.kind.try_to_opaque()
         {
