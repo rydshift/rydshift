@@ -11,6 +11,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::{changed_in_place, float, integer, parameter, stepped, yielded};
+use crate::generics::witness_parameter;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 impl SwiftCodegen<'_> {
     /// Whether `ty` is `Copy`, as far as the standard library tells what its iterators may
@@ -233,8 +235,32 @@ impl SwiftCodegen<'_> {
                 Runtime::Iter.ty(vec![self.swift_type(&item, span)?])
             }
             Type::Std(StdType::FmtArgument, _) => Runtime::Argument.ty(Vec::new()),
-            Type::Projection { .. } => {
-                return self.unsupported(span, "an associated type");
+            // An associated type of a bound is its witness's, which declares it.
+            Type::Projection {
+                trait_ref,
+                associated,
+            } => {
+                let named = match associated {
+                    AssociatedTypeId::Std(StdAssociatedType::Output) => "Output",
+                    AssociatedTypeId::Std(StdAssociatedType::Item) => "Item",
+                    AssociatedTypeId::Std(_) | AssociatedTypeId::User(_) => {
+                        return self.unsupported(span, "an associated type");
+                    }
+                };
+                let index = self.bounds.borrow().iter().find_map(|(index, bound)| {
+                    (bound.trait_id == trait_ref.trait_id
+                        && bound.self_ty == trait_ref.self_ty
+                        && bound.arguments == trait_ref.arguments)
+                        .then_some(*index)
+                });
+                let Some(index) = index else {
+                    return self.unsupported(span, "an associated type of no bound in scope");
+                };
+                SwiftType::Named {
+                    path: vec![witness_parameter(index)],
+                    arguments: Vec::new(),
+                }
+                .member(named, Vec::new())
             }
             // A shared borrow of a slice is a view of what it borrows.
             Type::Slice(element) => SwiftType::Named {

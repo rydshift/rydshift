@@ -133,3 +133,12 @@ public protocol FutureWitness {
     associatedtype Output
     static func poll(_ future: MutRef<Value>, _ context: Context) throws(Panic) -> Poll<Output>
 }
+
+/// The runtime's own futures' `Future`, which generic code bounded by it is handed.
+public enum Polled<Output>: FutureWitness {
+    public typealias Value = Future<Output>
+
+    public static func poll(_ future: MutRef<Future<Output>>, _ context: Context) throws(Panic) -> Poll<Output> {
+        try future.value.poll(context)
+    }
+}

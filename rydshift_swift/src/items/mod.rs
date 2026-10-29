@@ -85,8 +85,18 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut functions = parent.map(erased).unwrap_or_default();
         functions.extend(erased(&function.generics));
         let previous = self.erased.replace(functions);
+        // Each bound's witness is named by its index, the parent's bounds first.
+        let bounds = parent
+            .into_iter()
+            .flat_map(|generics| &generics.bounds)
+            .chain(&function.generics.bounds)
+            .cloned()
+            .enumerate()
+            .collect();
+        let outer = self.bounds.replace(bounds);
         let declared = self.declared_function(function, member);
         self.erased.replace(previous);
+        self.bounds.replace(outer);
         declared
     }
 

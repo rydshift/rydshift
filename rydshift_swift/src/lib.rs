@@ -130,6 +130,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) self_bound: Cell<Option<usize>>,
     /// The type parameters of the item being generated that it takes as function types.
     pub(crate) erased: RefCell<Vec<generics::Erased>>,
+    /// The bounds of the item being generated, by the index its witness is named by, which a
+    /// projection of one of them reads its witness's associated type through.
+    pub(crate) bounds: RefCell<Vec<(usize, rydshift_ir::generics::TraitRef)>>,
     /// The modules the file names beside the runtime: frameworks, and what stands between
     /// them and the runtime.
     pub(crate) imports: RefCell<BTreeSet<String>>,
@@ -143,6 +146,7 @@ impl<'ir> SwiftCodegen<'ir> {
             failed: Cell::new(false),
             self_bound: Cell::new(None),
             erased: RefCell::new(Vec::new()),
+            bounds: RefCell::new(Vec::new()),
             imports: RefCell::new(BTreeSet::new()),
         }
     }
@@ -214,9 +218,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 .map(|function| vec![Placed::Member(function)]),
             Item::Adt(adt) => self.adt(adt).map(|adt| vec![Placed::Member(adt)]),
             Item::Impl(implementation) => self.implementation(implementation),
-            Item::TypeAlias(alias) => {
-                self.unsupported(self.symbol_span(alias.symbol), "a type alias")
-            }
+            // Rust expands an alias wherever it is named, so every type the crate writes is the
+            // one it stands for, and Swift names none.
+            Item::TypeAlias(_) => Some(Vec::new()),
             Item::Constant(constant) => self
                 .constant(constant)
                 .map(|constant| vec![Placed::Member(constant)]),

@@ -9,8 +9,8 @@ mod standard;
 
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Impl;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -132,6 +132,14 @@ impl SwiftCodegen<'_> {
                         arguments: Vec::new(),
                     }
                 })
+            }
+            // An async block's future is the runtime's, polled by its own `poll`.
+            ProofSource::Builtin
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
+                    && let Type::Std(StdType::Future, arguments) = &proof.trait_ref.self_ty
+                    && let Some(output) = arguments.first() =>
+            {
+                Some(Runtime::Polled.ty(vec![self.swift_type(output, Some(span))?]))
             }
             ProofSource::Builtin => {
                 // The compiler's own `Clone` and `Copy` of a tuple are those of its fields.
