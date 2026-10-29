@@ -3,158 +3,230 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPickerTouchBarItem {
-    /// `AppKit.NSPickerTouchBarItem.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode"))]
-    pub fn selection_mode(&self) -> NsPickerTouchBarItemSelectionMode {
+impl NsPersistentDocument {
+    /// `AppKit.NSPersistentDocument.persistentStoreType(forFileType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "persistentStoreType(forFileType:)")
+    )]
+    pub fn persistent_store_type(&self, file_type: &str) -> String {
+        let _ = file_type;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPickerTouchBarItem.selectionMode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionMode", set))]
-    pub fn set_selection_mode(&self, value: NsPickerTouchBarItemSelectionMode) {
-        let _ = value;
+    /// `AppKit.NSPersistentDocument.write(to:ofType:for:originalContentsURL:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "write(to:ofType:for:originalContentsURL:)",
+            throws,
+            nonisolated
+        )
+    )]
+    pub fn write(
+        &self,
+        absolute_url: &Url,
+        type_name: &str,
+        save_operation: NsDocumentSaveOperationType,
+        absolute_original_contents_url: Option<&Url>,
+    ) -> Result<(), Error> {
+        let _ = (
+            absolute_url,
+            type_name,
+            save_operation,
+            absolute_original_contents_url,
+        );
         match self.absent {}
     }
 
-    /// `AppKit.NSPickerTouchBarItem.numberOfOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfOptions"))]
-    pub fn number_of_options(&self) -> isize {
+    /// `AppKit.NSPersistentDocument.read(from:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "read(from:ofType:)", throws, nonisolated)
+    )]
+    pub fn read(&self, absolute_url: &Url, type_name: &str) -> Result<(), Error> {
+        let _ = (absolute_url, type_name);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPickerTouchBarItem.numberOfOptions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfOptions", set))]
-    pub fn set_number_of_options(&self, value: isize) {
-        let _ = value;
+    /// `AppKit.NSPersistentDocument.revert(toContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "revert(toContentsOf:ofType:)", throws)
+    )]
+    pub fn revert(&self, in_absolute_url: &Url, in_type_name: &str) -> Result<(), Error> {
+        let _ = (in_absolute_url, in_type_name);
         match self.absent {}
     }
 
-    /// `AppKit.NSPickerTouchBarItem.setImage(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setImage(_:at:)"))]
-    pub fn set_image(&self, image: Option<&NsImage>, index: isize) {
-        let _ = (image, index);
-        match self.absent {}
+    /// `AppKit.NSPersistentDocument.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPersistentDocument {
+        main.never()
     }
 
-    /// `AppKit.NSPickerTouchBarItem.image(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "image(at:)"))]
-    pub fn image(&self, index: isize) -> Option<NsImage> {
-        let _ = index;
-        match self.absent {}
+    /// `AppKit.NSPersistentDocument.init(type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(type:)", throws))]
+    pub fn with_type(main: MainThread, type_name: &str) -> Result<NsPersistentDocument, Error> {
+        let _ = type_name;
+        main.never()
     }
 
-    /// `AppKit.NSPickerTouchBarItem.setLabel(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setLabel(_:at:)"))]
-    pub fn set_label(&self, label: &str, index: isize) {
-        let _ = (label, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.label(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "label(at:)"))]
-    pub fn label(&self, index: isize) -> Option<String> {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl NsPickerTouchBarItem {
-    /// `AppKit.NSPickerTouchBarItem.setEnabled(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setEnabled(_:at:)"))]
-    pub fn set_enabled(&self, enabled: bool, index: isize) {
-        let _ = (enabled, index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.isEnabled(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEnabled(at:)"))]
-    pub fn is_enabled_at(&self, index: isize) -> bool {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
-    pub fn customization_label(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPickerTouchBarItem.customizationLabel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
-    pub fn set_customization_label(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPickerTouchBarItem.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(
+    /// `AppKit.NSPersistentDocument.init(contentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentsOf:ofType:)", throws)
+    )]
+    pub fn with_contents_of_of_type(
         main: MainThread,
-        identifier: &NsTouchBarItemIdentifier,
-    ) -> NsPickerTouchBarItem {
-        let _ = identifier;
+        url: &Url,
+        type_name: &str,
+    ) -> Result<NsPersistentDocument, Error> {
+        let _ = (url, type_name);
         main.never()
     }
 
-    /// `AppKit.NSPickerTouchBarItem.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPickerTouchBarItem> {
-        let _ = coder;
+    /// `AppKit.NSPersistentDocument.init(for:withContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(for:withContentsOf:ofType:)", throws)
+    )]
+    pub fn with_for_with_contents_of_of_type(
+        main: MainThread,
+        url_or_nil: Option<&Url>,
+        contents_url: &Url,
+        type_name: &str,
+    ) -> Result<NsPersistentDocument, Error> {
+        let _ = (url_or_nil, contents_url, type_name);
         main.never()
     }
 }
 
-/// `AppKit.NSPickerTouchBarItem.ControlRepresentation`.
+/// `AppKit.NSPickerTouchBarItem`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSPickerTouchBarItem.ControlRepresentation")
+    rydshift_tool::apple(class = "AppKit.NSPickerTouchBarItem", main_actor)
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsPickerTouchBarItemControlRepresentation(pub isize);
-
-impl NsPickerTouchBarItemControlRepresentation {
-    /// `AppKit.NSPickerTouchBarItem.ControlRepresentation.automatic`.
-    pub const AUTOMATIC: NsPickerTouchBarItemControlRepresentation =
-        NsPickerTouchBarItemControlRepresentation(0);
-
-    /// `AppKit.NSPickerTouchBarItem.ControlRepresentation.expanded`.
-    pub const EXPANDED: NsPickerTouchBarItemControlRepresentation =
-        NsPickerTouchBarItemControlRepresentation(1);
-
-    /// `AppKit.NSPickerTouchBarItem.ControlRepresentation.collapsed`.
-    pub const COLLAPSED: NsPickerTouchBarItemControlRepresentation =
-        NsPickerTouchBarItemControlRepresentation(2);
+pub struct NsPickerTouchBarItem {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
 }
 
-/// `AppKit.NSPickerTouchBarItem.SelectionMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSPickerTouchBarItem.SelectionMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsPickerTouchBarItemSelectionMode(pub isize);
+impl Clone for NsPickerTouchBarItem {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
 
-impl NsPickerTouchBarItemSelectionMode {
-    /// `AppKit.NSPickerTouchBarItem.SelectionMode.selectOne`.
-    pub const SELECT_ONE: NsPickerTouchBarItemSelectionMode = NsPickerTouchBarItemSelectionMode(0);
+impl NsPickerTouchBarItem {
+    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPickerTouchBarItem.SelectionMode.selectAny`.
-    pub const SELECT_ANY: NsPickerTouchBarItemSelectionMode = NsPickerTouchBarItemSelectionMode(1);
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSPickerTouchBarItem.SelectionMode.momentary`.
-    pub const MOMENTARY: NsPickerTouchBarItemSelectionMode = NsPickerTouchBarItemSelectionMode(2);
+    /// The value, where `object` is a `AppKit.NSPickerTouchBarItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPickerTouchBarItem> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPickerTouchBarItem) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPickerTouchBarItem {
+    /// `AppKit.NSPickerTouchBarItem.controlRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "controlRepresentation"))]
+    pub fn control_representation(&self) -> NsPickerTouchBarItemControlRepresentation {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.controlRepresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "controlRepresentation", set)
+    )]
+    pub fn set_control_representation(&self, value: NsPickerTouchBarItemControlRepresentation) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPickerTouchBarItem.collapsedRepresentationLabel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationLabel")
+    )]
+    pub fn collapsed_representation_label(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.collapsedRepresentationLabel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationLabel", set)
+    )]
+    pub fn set_collapsed_representation_label(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPickerTouchBarItem.collapsedRepresentationImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationImage")
+    )]
+    pub fn collapsed_representation_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.collapsedRepresentationImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationImage", set)
+    )]
+    pub fn set_collapsed_representation_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPickerTouchBarItem.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex"))]
+    pub fn selected_index(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.selectedIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedIndex", set))]
+    pub fn set_selected_index(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPickerTouchBarItem.selectionColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionColor"))]
+    pub fn selection_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPickerTouchBarItem.selectionColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionColor", set))]
+    pub fn set_selection_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
 }

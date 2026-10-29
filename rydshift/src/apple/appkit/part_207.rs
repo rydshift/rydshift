@@ -3,224 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsGraphicsContext {
-    /// `AppKit.NSGraphicsContext.init(bitmapImageRep:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(bitmapImageRep:)"))]
-    pub fn with_bitmap_image_rep(
+impl NsGradient {
+    /// `AppKit.NSGradient.init(starting:ending:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(starting:ending:)"))]
+    pub fn with_starting_ending(
         platform: Platform,
-        bitmap_rep: &NsBitmapImageRep,
-    ) -> Option<NsGraphicsContext> {
-        let _ = bitmap_rep;
+        starting_color: &NsColor,
+        ending_color: &NsColor,
+    ) -> Option<NsGradient> {
+        let _ = (starting_color, ending_color);
         platform.never()
     }
 
-    /// `AppKit.NSGraphicsContext.init(cgContext:flipped:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgContext:flipped:)"))]
-    pub fn with_cg_context_flipped(
-        platform: Platform,
-        graphics_port: &CgContext,
-        initial_flipped_state: bool,
-    ) -> NsGraphicsContext {
-        let _ = (graphics_port, initial_flipped_state);
+    /// `AppKit.NSGradient.init(colors:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(colors:)"))]
+    pub fn with_colors(platform: Platform, color_array: &[&NsColor]) -> Option<NsGradient> {
+        let _ = color_array;
         platform.never()
     }
 
-    /// `AppKit.NSGraphicsContext.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Option<NsGraphicsContext> {
+    /// `AppKit.NSGradient.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsGradient> {
+        let _ = coder;
         platform.never()
     }
 
-    /// Sets `AppKit.NSGraphicsContext.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current", set))]
-    pub fn set_current(platform: Platform, value: Option<&NsGraphicsContext>) {
-        let _ = value;
-        platform.never()
+    /// `AppKit.NSGradient.draw(from:to:options:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(from:to:options:)"))]
+    pub fn draw_from_to_options(
+        &self,
+        starting_point: CgPoint,
+        ending_point: CgPoint,
+        options: NsGradientDrawingOptions,
+    ) {
+        let _ = (starting_point, ending_point, options);
+        match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.currentContextDrawingToScreen()`.
+    /// `AppKit.NSGradient.draw(in:angle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:angle:)"))]
+    pub fn draw_in_angle_cg_rect(&self, rect: CgRect, angle: f64) {
+        let _ = (rect, angle);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGradient.draw(in:angle:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(in:angle:)"))]
+    pub fn draw_in_angle_ns_bezier_path(&self, path: &NsBezierPath, angle: f64) {
+        let _ = (path, angle);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGradient.draw(fromCenter:radius:toCenter:radius:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "currentContextDrawingToScreen()")
+        rydshift_tool::apple(method = "draw(fromCenter:radius:toCenter:radius:options:)")
     )]
-    pub fn current_context_drawing_to_screen(platform: Platform) -> bool {
-        platform.never()
-    }
-
-    /// `AppKit.NSGraphicsContext.isDrawingToScreen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDrawingToScreen"))]
-    pub fn is_drawing_to_screen(&self) -> bool {
+    pub fn draw_from_center_radius_to_center_radius_options(
+        &self,
+        start_center: CgPoint,
+        start_radius: f64,
+        end_center: CgPoint,
+        end_radius: f64,
+        options: NsGradientDrawingOptions,
+    ) {
+        let _ = (start_center, start_radius, end_center, end_radius, options);
         match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.flushGraphics()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flushGraphics()"))]
-    pub fn flush_graphics(&self) {
+    /// `AppKit.NSGradient.draw(in:relativeCenterPosition:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draw(in:relativeCenterPosition:)")
+    )]
+    pub fn draw_in_relative_center_position_cg_rect(
+        &self,
+        rect: CgRect,
+        relative_center_position: CgPoint,
+    ) {
+        let _ = (rect, relative_center_position);
         match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.cgContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgContext"))]
-    pub fn cg_context(&self) -> CgContext {
+    /// `AppKit.NSGradient.draw(in:relativeCenterPosition:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "draw(in:relativeCenterPosition:)")
+    )]
+    pub fn draw_in_relative_center_position_ns_bezier_path(
+        &self,
+        path: &NsBezierPath,
+        relative_center_position: CgPoint,
+    ) {
+        let _ = (path, relative_center_position);
         match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.isFlipped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
-    pub fn is_flipped(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.shouldAntialias`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldAntialias"))]
-    pub fn should_antialias(&self) -> bool {
+    /// `AppKit.NSGradient.colorSpace`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
+    pub fn color_space(&self) -> NsColorSpace {
         match self.absent {}
     }
 }
 
-impl NsGraphicsContext {
-    /// Sets `AppKit.NSGraphicsContext.shouldAntialias`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shouldAntialias", set))]
-    pub fn set_should_antialias(&self, value: bool) {
-        let _ = value;
+impl NsGradient {
+    /// `AppKit.NSGradient.numberOfColorStops`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColorStops"))]
+    pub fn number_of_color_stops(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.imageInterpolation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInterpolation"))]
-    pub fn image_interpolation(&self) -> NsImageInterpolation {
+    /// `AppKit.NSGradient.interpolatedColor(atLocation:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "interpolatedColor(atLocation:)")
+    )]
+    pub fn interpolated_color(&self, location: f64) -> NsColor {
+        let _ = location;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSGraphicsContext.imageInterpolation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "imageInterpolation", set))]
-    pub fn set_image_interpolation(&self, value: NsImageInterpolation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.patternPhase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "patternPhase"))]
-    pub fn pattern_phase(&self) -> CgPoint {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGraphicsContext.patternPhase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "patternPhase", set))]
-    pub fn set_pattern_phase(&self, value: CgPoint) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.compositingOperation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compositingOperation"))]
-    pub fn compositing_operation(&self) -> NsCompositingOperation {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGraphicsContext.compositingOperation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compositingOperation", set))]
-    pub fn set_compositing_operation(&self, value: NsCompositingOperation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.colorRenderingIntent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorRenderingIntent"))]
-    pub fn color_rendering_intent(&self) -> NsColorRenderingIntent {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSGraphicsContext.colorRenderingIntent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorRenderingIntent", set))]
-    pub fn set_color_rendering_intent(&self, value: NsColorRenderingIntent) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGraphicsContext.init()`.
+    /// `AppKit.NSGradient.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsGraphicsContext {
+    pub fn new(platform: Platform) -> NsGradient {
         platform.never()
     }
-}
 
-/// `AppKit.NSGraphicsContext.AttributeKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSGraphicsContext.AttributeKey")
-)]
-pub struct NsGraphicsContextAttributeKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsGraphicsContextAttributeKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSGradient.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
-}
 
-impl NsGraphicsContextAttributeKey {
-    /// `AppKit.NSGraphicsContext.AttributeKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsGraphicsContextAttributeKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSGraphicsContext.AttributeKey.destination`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "destination"))]
-    pub fn destination(platform: Platform) -> NsGraphicsContextAttributeKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSGraphicsContext.AttributeKey.representationFormat`.
+    /// `AppKit.NSGradient.supportsSecureCoding`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "representationFormat")
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
     )]
-    pub fn representation_format(platform: Platform) -> NsGraphicsContextAttributeKey {
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `AppKit.NSGraphicsContext.RepresentationFormatName`.
+/// `AppKit.NSGradient.DrawingOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSGraphicsContext.RepresentationFormatName")
+    rydshift_tool::apple(raw = "AppKit.NSGradient.DrawingOptions", options)
 )]
-pub struct NsGraphicsContextRepresentationFormatName {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsGradientDrawingOptions(pub usize);
+
+impl std::ops::BitOr for NsGradientDrawingOptions {
+    type Output = NsGradientDrawingOptions;
+
+    fn bitor(self, other: NsGradientDrawingOptions) -> NsGradientDrawingOptions {
+        NsGradientDrawingOptions(self.0 | other.0)
+    }
+}
+
+impl NsGradientDrawingOptions {
+    /// `AppKit.NSGradient.DrawingOptions.drawsBeforeStartingLocation`.
+    pub const DRAWS_BEFORE_STARTING_LOCATION: NsGradientDrawingOptions =
+        NsGradientDrawingOptions(1);
+
+    /// `AppKit.NSGradient.DrawingOptions.drawsAfterEndingLocation`.
+    pub const DRAWS_AFTER_ENDING_LOCATION: NsGradientDrawingOptions = NsGradientDrawingOptions(2);
+}
+
+/// `AppKit.NSGraphicsContext`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSGraphicsContext"))]
+pub struct NsGraphicsContext {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsGraphicsContextRepresentationFormatName {
+impl Clone for NsGraphicsContext {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsGraphicsContextRepresentationFormatName {
-    /// `AppKit.NSGraphicsContext.RepresentationFormatName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> NsGraphicsContextRepresentationFormatName {
-        let _ = raw_value;
-        platform.never()
+impl NsGraphicsContext {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
     }
 
-    /// `AppKit.NSGraphicsContext.RepresentationFormatName.postScript`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postScript"))]
-    pub fn post_script(platform: Platform) -> NsGraphicsContextRepresentationFormatName {
-        platform.never()
+    /// The value, where `object` is a `AppKit.NSGraphicsContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsGraphicsContext> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSGraphicsContext.RepresentationFormatName.pdf`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pdf"))]
-    pub fn pdf(platform: Platform) -> NsGraphicsContextRepresentationFormatName {
-        platform.never()
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsGraphicsContext) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

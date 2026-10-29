@@ -4,167 +4,212 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsSliderCell {
-    /// `AppKit.NSSliderCell.init(textCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textCell:)"))]
-    pub fn with_text_cell(main: MainThread, string: &str) -> NsSliderCell {
-        let _ = string;
+    /// `AppKit.NSSliderCell.prefersTrackingUntilMouseUp`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "prefersTrackingUntilMouseUp")
+    )]
+    pub fn prefers_tracking_until_mouse_up(main: MainThread) -> bool {
         main.never()
     }
 
-    /// `AppKit.NSSliderCell.init(imageCell:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(imageCell:)"))]
-    pub fn with_image_cell(main: MainThread, image: Option<&NsImage>) -> NsSliderCell {
-        let _ = image;
+    /// `AppKit.NSSliderCell.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
+    pub fn min_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSliderCell.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
+    pub fn set_min_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
+    pub fn max_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSliderCell.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
+    pub fn set_max_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.altIncrementValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altIncrementValue"))]
+    pub fn alt_increment_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSliderCell.altIncrementValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altIncrementValue", set))]
+    pub fn set_alt_increment_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.sliderType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sliderType"))]
+    pub fn slider_type(&self) -> NsSliderSliderType {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSliderCell.sliderType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sliderType", set))]
+    pub fn set_slider_type(&self, value: NsSliderSliderType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
+    pub fn is_vertical(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsSliderCell {
+    /// Sets `AppKit.NSSliderCell.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical", set))]
+    pub fn set_is_vertical(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.trackRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackRect"))]
+    pub fn track_rect(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.knobThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobThickness"))]
+    pub fn knob_thickness(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.knobRect(flipped:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "knobRect(flipped:)"))]
+    pub fn knob_rect(&self, flipped: bool) -> CgRect {
+        let _ = flipped;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.barRect(flipped:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "barRect(flipped:)"))]
+    pub fn bar_rect(&self, flipped: bool) -> CgRect {
+        let _ = flipped;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.drawKnob(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawKnob(_:)"))]
+    pub fn draw_knob_cg_rect(&self, knob_rect: CgRect) {
+        let _ = knob_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.drawKnob()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawKnob()"))]
+    pub fn draw_knob(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.drawBar(inside:flipped:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawBar(inside:flipped:)"))]
+    pub fn draw_bar(&self, rect: CgRect, flipped: bool) {
+        let _ = (rect, flipped);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.numberOfTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks"))]
+    pub fn number_of_tick_marks(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSliderCell.numberOfTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks", set))]
+    pub fn set_number_of_tick_marks(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsSliderCell {
+    /// `AppKit.NSSliderCell.tickMarkPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition"))]
+    pub fn tick_mark_position(&self) -> NsSliderTickMarkPosition {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSliderCell.tickMarkPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition", set))]
+    pub fn set_tick_mark_position(&self, value: NsSliderTickMarkPosition) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.allowsTickMarkValuesOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTickMarkValuesOnly"))]
+    pub fn allows_tick_mark_values_only(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSliderCell.allowsTickMarkValuesOnly`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsTickMarkValuesOnly", set)
+    )]
+    pub fn set_allows_tick_mark_values_only(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.tickMarkValue(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tickMarkValue(at:)"))]
+    pub fn tick_mark_value(&self, index: isize) -> f64 {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.rectOfTickMark(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectOfTickMark(at:)"))]
+    pub fn rect_of_tick_mark(&self, index: isize) -> CgRect {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.indexOfTickMark(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfTickMark(at:)"))]
+    pub fn index_of_tick_mark(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.closestTickMarkValue(toValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "closestTickMarkValue(toValue:)")
+    )]
+    pub fn closest_tick_mark_value(&self, value: f64) -> f64 {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.drawTickMarks()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawTickMarks()"))]
+    pub fn draw_tick_marks(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSliderCell.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSliderCell {
         main.never()
-    }
-
-    /// `AppKit.NSSliderCell.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsSliderCell {
-        let _ = coder;
-        main.never()
-    }
-}
-
-/// `AppKit.NSSlider.SliderType`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSSlider.SliderType"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsSliderSliderType(pub usize);
-
-impl NsSliderSliderType {
-    /// `AppKit.NSSlider.SliderType.linear`.
-    pub const LINEAR: NsSliderSliderType = NsSliderSliderType(0);
-
-    /// `AppKit.NSSlider.SliderType.circular`.
-    pub const CIRCULAR: NsSliderSliderType = NsSliderSliderType(1);
-}
-
-/// `AppKit.NSSlider.TickMarkPosition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSSlider.TickMarkPosition")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsSliderTickMarkPosition(pub usize);
-
-impl NsSliderTickMarkPosition {
-    /// `AppKit.NSSlider.TickMarkPosition.below`.
-    pub const BELOW: NsSliderTickMarkPosition = NsSliderTickMarkPosition(0);
-
-    /// `AppKit.NSSlider.TickMarkPosition.above`.
-    pub const ABOVE: NsSliderTickMarkPosition = NsSliderTickMarkPosition(1);
-}
-
-/// `AppKit.NSSliderTouchBarItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSliderTouchBarItem", main_actor)
-)]
-pub struct NsSliderTouchBarItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
-
-impl Clone for NsSliderTouchBarItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
-        match self.absent {}
-    }
-}
-
-impl NsSliderTouchBarItem {
-    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSSliderTouchBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSliderTouchBarItem> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSliderTouchBarItem) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsSliderTouchBarItem {
-    /// `AppKit.NSSliderTouchBarItem.slider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "slider"))]
-    pub fn slider(&self) -> NsSlider {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderTouchBarItem.slider`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "slider", set))]
-    pub fn set_slider(&self, value: &NsSlider) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderTouchBarItem.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
-    pub fn double_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderTouchBarItem.doubleValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue", set))]
-    pub fn set_double_value(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderTouchBarItem.minimumSliderWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSliderWidth"))]
-    pub fn minimum_slider_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderTouchBarItem.minimumSliderWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumSliderWidth", set))]
-    pub fn set_minimum_slider_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderTouchBarItem.maximumSliderWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSliderWidth"))]
-    pub fn maximum_slider_width(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderTouchBarItem.maximumSliderWidth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumSliderWidth", set))]
-    pub fn set_maximum_slider_width(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderTouchBarItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label"))]
-    pub fn label(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderTouchBarItem.label`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "label", set))]
-    pub fn set_label(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
     }
 }

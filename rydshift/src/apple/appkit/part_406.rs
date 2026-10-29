@@ -4,227 +4,140 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsStackView {
-    /// `AppKit.NSStackView.removeArrangedSubview(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeArrangedSubview(_:)"))]
-    pub fn remove_arranged_subview(&self, view: &NsView) {
-        let _ = view;
+    /// `AppKit.NSStackView.init(views:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(views:)"))]
+    pub fn with_views(main: MainThread, views: &[&NsView]) -> NsStackView {
+        let _ = views;
+        main.never()
+    }
+
+    /// `AppKit.NSStackView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsStackViewDelegate> {
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.detachedViews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "detachedViews"))]
-    pub fn detached_views(&self) -> Vec<NsView> {
+    /// Sets `AppKit.NSStackView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsStackViewDelegate>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.setVisibilityPriority(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setVisibilityPriority(_:for:)")
-    )]
-    pub fn set_visibility_priority(&self, priority: &NsStackViewVisibilityPriority, view: &NsView) {
-        let _ = (priority, view);
+    /// `AppKit.NSStackView.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
+    pub fn orientation(&self) -> NsUserInterfaceLayoutOrientation {
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.visibilityPriority(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "visibilityPriority(for:)"))]
-    pub fn visibility_priority(&self, view: &NsView) -> NsStackViewVisibilityPriority {
-        let _ = view;
+    /// Sets `AppKit.NSStackView.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
+    pub fn set_orientation(&self, value: NsUserInterfaceLayoutOrientation) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.clippingResistancePriority(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "clippingResistancePriority(for:)")
-    )]
-    pub fn clipping_resistance_priority(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> NsLayoutConstraintPriority {
-        let _ = orientation;
+    /// `AppKit.NSStackView.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsLayoutConstraintAttribute {
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.setClippingResistancePriority(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setClippingResistancePriority(_:for:)")
-    )]
-    pub fn set_clipping_resistance_priority(
-        &self,
-        clipping_resistance_priority: &NsLayoutConstraintPriority,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (clipping_resistance_priority, orientation);
+    /// Sets `AppKit.NSStackView.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment", set))]
+    pub fn set_alignment(&self, value: NsLayoutConstraintAttribute) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.huggingPriority(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "huggingPriority(for:)"))]
-    pub fn hugging_priority(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> NsLayoutConstraintPriority {
-        let _ = orientation;
+    /// `AppKit.NSStackView.edgeInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edgeInsets"))]
+    pub fn edge_insets(&self) -> NsEdgeInsets {
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.setHuggingPriority(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setHuggingPriority(_:for:)"))]
-    pub fn set_hugging_priority(
-        &self,
-        hugging_priority: &NsLayoutConstraintPriority,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (hugging_priority, orientation);
+    /// Sets `AppKit.NSStackView.edgeInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "edgeInsets", set))]
+    pub fn set_edge_insets(&self, value: NsEdgeInsets) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.addView(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addView(_:in:)"))]
-    pub fn add_view(&self, view: &NsView, gravity: NsStackViewGravity) {
-        let _ = (view, gravity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.insertView(_:at:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertView(_:at:in:)"))]
-    pub fn insert_view(&self, view: &NsView, index: isize, gravity: NsStackViewGravity) {
-        let _ = (view, index, gravity);
+    /// `AppKit.NSStackView.distribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "distribution"))]
+    pub fn distribution(&self) -> NsStackViewDistribution {
         match self.absent {}
     }
 }
 
 impl NsStackView {
-    /// `AppKit.NSStackView.removeView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeView(_:)"))]
-    pub fn remove_view(&self, view: &NsView) {
+    /// Sets `AppKit.NSStackView.distribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "distribution", set))]
+    pub fn set_distribution(&self, value: NsStackViewDistribution) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.spacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spacing"))]
+    pub fn spacing(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSStackView.spacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spacing", set))]
+    pub fn set_spacing(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.setCustomSpacing(_:after:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCustomSpacing(_:after:)"))]
+    pub fn set_custom_spacing(&self, spacing: f64, view: &NsView) {
+        let _ = (spacing, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.customSpacing(after:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "customSpacing(after:)"))]
+    pub fn custom_spacing(&self, view: &NsView) -> f64 {
         let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.views(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "views(in:)"))]
-    pub fn views_in(&self, gravity: NsStackViewGravity) -> Vec<NsView> {
-        let _ = gravity;
+    /// `AppKit.NSStackView.detachesHiddenViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "detachesHiddenViews"))]
+    pub fn detaches_hidden_views(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSStackView.setViews(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setViews(_:in:)"))]
-    pub fn set_views(&self, views: &[&NsView], gravity: NsStackViewGravity) {
-        let _ = (views, gravity);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.views`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "views"))]
-    pub fn views(&self) -> Vec<NsView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSStackView.useDefaultSpacing`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "useDefaultSpacing"))]
-    pub fn use_default_spacing(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `AppKit.NSStackView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsStackView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSStackView.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsStackView> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSStackView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsStackView {
-        main.never()
-    }
-}
-
-/// `any AppKit.NSStackViewDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSStackViewDelegate")
-)]
-pub struct AnyNsStackViewDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsStackViewDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsStackViewDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsStackViewDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsStackViewDelegate {
-    /// An object that conforms to `AppKit.NSStackViewDelegate` by `value`'s impl of `NsStackViewDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsStackViewDelegate>(main: MainThread, value: T) -> AnyNsStackViewDelegate {
+    /// Sets `AppKit.NSStackView.detachesHiddenViews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "detachesHiddenViews", set))]
+    pub fn set_detaches_hidden_views(&self, value: bool) {
         let _ = value;
-        main.never()
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSStackViewDelegate`, which a type conforms to through an adapter: `AnyNsStackViewDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSStackViewDelegate"))]
-pub trait NsStackViewDelegate: Sized + 'static {
-    /// `AppKit.NSStackViewDelegate.stackView(_:didReattach:)`.
+    /// `AppKit.NSStackView.arrangedSubviews`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "arrangedSubviews"))]
+    pub fn arranged_subviews(&self) -> Vec<NsView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.addArrangedSubview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addArrangedSubview(_:)"))]
+    pub fn add_arranged_subview(&self, view: &NsView) {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSStackView.insertArrangedSubview(_:at:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(requirement = "stackView(_:didReattach:)")
+        rydshift_tool::apple(method = "insertArrangedSubview(_:at:)")
     )]
-    fn stack_view_did_reattach(
-        &self,
-        main: MainThread,
-        stack_view: NsStackView,
-        views: Vec<NsView>,
-    ) {
-        let _ = (stack_view, views);
-        main.never()
-    }
-
-    /// `AppKit.NSStackViewDelegate.stackView(_:willDetach:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "stackView(_:willDetach:)")
-    )]
-    fn stack_view_will_detach(
-        &self,
-        main: MainThread,
-        stack_view: NsStackView,
-        views: Vec<NsView>,
-    ) {
-        let _ = (stack_view, views);
-        main.never()
+    pub fn insert_arranged_subview(&self, view: &NsView, index: isize) {
+        let _ = (view, index);
+        match self.absent {}
     }
 }
-
-/// `AppKit.NSStackView.Distribution`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSStackView.Distribution")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsStackViewDistribution(pub isize);

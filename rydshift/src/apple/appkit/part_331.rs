@@ -3,221 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsResponder {
-    /// `AppKit.NSResponder.restorableStateKeyPaths`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "restorableStateKeyPaths")
-    )]
-    pub fn restorable_state_key_paths(main: MainThread) -> Vec<String> {
-        main.never()
-    }
-
-    /// `AppKit.NSResponder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsResponder {
-        main.never()
-    }
-
-    /// `AppKit.NSResponder.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsResponder> {
-        let _ = coder;
-        main.never()
-    }
-
-    /// `AppKit.NSResponder.nextResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder"))]
-    pub fn next_responder(&self) -> Option<NsResponder> {
+impl NsProgressIndicator {
+    /// `AppKit.NSProgressIndicator.isDisplayedWhenStopped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isDisplayedWhenStopped"))]
+    pub fn is_displayed_when_stopped(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSResponder.nextResponder`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nextResponder", set))]
-    pub fn set_next_responder(&self, value: Option<&NsResponder>) {
+    /// Sets `AppKit.NSProgressIndicator.isDisplayedWhenStopped`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isDisplayedWhenStopped", set)
+    )]
+    pub fn set_is_displayed_when_stopped(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.performKeyEquivalent(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "performKeyEquivalent(with:)"))]
-    pub fn perform_key_equivalent(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSProgressIndicator.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsProgressIndicator {
+        let _ = frame_rect;
+        main.never()
     }
 
-    /// `AppKit.NSResponder.mouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
-    pub fn mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSProgressIndicator.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsProgressIndicator> {
+        let _ = coder;
+        main.never()
     }
 
-    /// `AppKit.NSResponder.rightMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
-    pub fn right_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
+    /// `AppKit.NSProgressIndicator.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsProgressIndicator {
+        main.never()
     }
 
-    /// `AppKit.NSResponder.otherMouseDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
-    pub fn other_mouse_down(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSProgressIndicator.accessibilityValue()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityValue()"))]
+    pub fn accessibility_value(&self) -> Option<NsNumber> {
         match self.absent {}
     }
+}
 
-    /// `AppKit.NSResponder.mouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
-    pub fn mouse_up(&self, event: &NsEvent) {
-        let _ = event;
+/// `AppKit.NSProgressIndicator.Style`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSProgressIndicator.Style")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsProgressIndicatorStyle(pub usize);
+
+impl NsProgressIndicatorStyle {
+    /// `AppKit.NSProgressIndicator.Style.bar`.
+    pub const BAR: NsProgressIndicatorStyle = NsProgressIndicatorStyle(0);
+
+    /// `AppKit.NSProgressIndicator.Style.spinning`.
+    pub const SPINNING: NsProgressIndicatorStyle = NsProgressIndicatorStyle(1);
+}
+
+/// `AppKit.NSRectAlignment`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSRectAlignment"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsRectAlignment(pub isize);
+
+impl NsRectAlignment {
+    /// `AppKit.NSRectAlignment.none`.
+    pub const NONE: NsRectAlignment = NsRectAlignment(0);
+
+    /// `AppKit.NSRectAlignment.top`.
+    pub const TOP: NsRectAlignment = NsRectAlignment(1);
+
+    /// `AppKit.NSRectAlignment.topLeading`.
+    pub const TOP_LEADING: NsRectAlignment = NsRectAlignment(2);
+
+    /// `AppKit.NSRectAlignment.leading`.
+    pub const LEADING: NsRectAlignment = NsRectAlignment(3);
+
+    /// `AppKit.NSRectAlignment.bottomLeading`.
+    pub const BOTTOM_LEADING: NsRectAlignment = NsRectAlignment(4);
+
+    /// `AppKit.NSRectAlignment.bottom`.
+    pub const BOTTOM: NsRectAlignment = NsRectAlignment(5);
+
+    /// `AppKit.NSRectAlignment.bottomTrailing`.
+    pub const BOTTOM_TRAILING: NsRectAlignment = NsRectAlignment(6);
+
+    /// `AppKit.NSRectAlignment.trailing`.
+    pub const TRAILING: NsRectAlignment = NsRectAlignment(7);
+
+    /// `AppKit.NSRectAlignment.topTrailing`.
+    pub const TOP_TRAILING: NsRectAlignment = NsRectAlignment(8);
+}
+
+/// `AppKit.NSResponder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSResponder", main_actor)
+)]
+pub struct NsResponder {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsResponder {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
 impl NsResponder {
-    /// `AppKit.NSResponder.rightMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
-    pub fn right_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.otherMouseUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
-    pub fn other_mouse_up(&self, event: &NsEvent) {
-        let _ = event;
+    /// The value, where `object` is a `AppKit.NSResponder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsResponder> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsResponder) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsResponder {
+    /// `AppKit.NSResponder.touchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar"))]
+    pub fn touch_bar(&self) -> Option<NsTouchBar> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.mouseMoved(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseMoved(with:)"))]
-    pub fn mouse_moved(&self, event: &NsEvent) {
-        let _ = event;
+    /// Sets `AppKit.NSResponder.touchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "touchBar", set))]
+    pub fn set_touch_bar(&self, value: Option<&NsTouchBar>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.mouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
-    pub fn mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSResponder.makeTouchBar()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeTouchBar()"))]
+    pub fn make_touch_bar(&self) -> Option<NsTouchBar> {
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.mouseCancelled(with:)`.
+    /// `AppKit.NSResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity"))]
+    pub fn user_activity(&self) -> Option<NsUserActivity> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSResponder.userActivity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userActivity", set))]
+    pub fn set_user_activity(&self, value: Option<&NsUserActivity>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.updateUserActivityState(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateUserActivityState(_:)"))]
+    pub fn update_user_activity_state(&self, user_activity: &NsUserActivity) {
+        let _ = user_activity;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.encodeRestorableState(with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
+        rydshift_tool::apple(method = "encodeRestorableState(with:)")
     )]
-    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
-        let _ = (since, event);
+    pub fn encode_restorable_state_with(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.scrollWheel(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollWheel(with:)"))]
-    pub fn scroll_wheel(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSResponder.encodeRestorableState(with:backgroundQueue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encodeRestorableState(with:backgroundQueue:)")
+    )]
+    pub fn encode_restorable_state_with_background_queue(
+        &self,
+        coder: &NsCoder,
+        queue: &OperationQueue,
+    ) {
+        let _ = (coder, queue);
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.rightMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
-    pub fn right_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSResponder.restoreState(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "restoreState(with:)"))]
+    pub fn restore_state(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.otherMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
-    pub fn other_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseEntered(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseEntered(with:)"))]
-    pub fn mouse_entered(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.mouseExited(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseExited(with:)"))]
-    pub fn mouse_exited(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-}
-
-impl NsResponder {
-    /// `AppKit.NSResponder.keyDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyDown(with:)"))]
-    pub fn key_down(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.keyUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyUp(with:)"))]
-    pub fn key_up(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.flagsChanged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flagsChanged(with:)"))]
-    pub fn flags_changed(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.tabletPoint(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletPoint(with:)"))]
-    pub fn tablet_point(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.tabletProximity(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletProximity(with:)"))]
-    pub fn tablet_proximity(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.cursorUpdate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cursorUpdate(with:)"))]
-    pub fn cursor_update(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.magnify(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(with:)"))]
-    pub fn magnify(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.rotate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(with:)"))]
-    pub fn rotate(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.swipe(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "swipe(with:)"))]
-    pub fn swipe(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.beginGesture(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginGesture(with:)"))]
-    pub fn begin_gesture(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSResponder.invalidateRestorableState()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateRestorableState()"))]
+    pub fn invalidate_restorable_state(&self) {
         match self.absent {}
     }
 }

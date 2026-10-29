@@ -4,157 +4,154 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.rightMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDragged(with:)"))]
-    pub fn right_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSGestureRecognizer.delaysRotationEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents"))]
+    pub fn delays_rotation_events(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.otherMouseDragged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDragged(with:)"))]
-    pub fn other_mouse_dragged(&self, event: &NsEvent) {
-        let _ = event;
+    /// Sets `AppKit.NSGestureRecognizer.delaysRotationEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delaysRotationEvents", set))]
+    pub fn set_delays_rotation_events(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.mouseCancelled(with:)`.
+    /// `AppKit.NSGestureRecognizer.location(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
+    pub fn location(&self, view: Option<&NsView>) -> CgPoint {
+        let _ = view;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.name`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "mouseCancelled(with:)", available = "macOS 26.0")
+        rydshift_tool::apple(property = "name", available = "macOS 26.0")
     )]
-    pub fn mouse_cancelled(&self, since: SinceMacos26_0, event: &NsEvent) {
-        let _ = (since, event);
+    pub fn name(&self, since: SinceMacos26_0) -> Option<String> {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.keyDown(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyDown(with:)"))]
-    pub fn key_down(&self, event: &NsEvent) {
-        let _ = event;
+    /// Sets `AppKit.NSGestureRecognizer.name`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "name", set, available = "macOS 26.0")
+    )]
+    pub fn set_name(&self, since: SinceMacos26_0, value: Option<&str>) {
+        let _ = (since, value);
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.keyUp(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyUp(with:)"))]
-    pub fn key_up(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSGestureRecognizer.modifierFlags`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "modifierFlags", available = "macOS 26.0")
+    )]
+    pub fn modifier_flags(&self, since: SinceMacos26_0) -> NsEventModifierFlags {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.flagsChanged(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flagsChanged(with:)"))]
-    pub fn flags_changed(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSGestureRecognizer.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes"))]
+    pub fn allowed_touch_types(&self) -> NsTouchTouchTypeMask {
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.tabletPoint(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tabletPoint(with:)"))]
-    pub fn tablet_point(&self, event: &NsEvent) {
-        let _ = event;
+    /// Sets `AppKit.NSGestureRecognizer.allowedTouchTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedTouchTypes", set))]
+    pub fn set_allowed_touch_types(&self, value: NsTouchTouchTypeMask) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.magnify(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "magnify(with:)"))]
-    pub fn magnify(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSGestureRecognizer.reset()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reset()"))]
+    pub fn reset(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.rotate(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(with:)"))]
-    pub fn rotate(&self, event: &NsEvent) {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSGestureRecognizer.pressureChange(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pressureChange(with:)"))]
-    pub fn pressure_change(&self, event: &NsEvent) {
-        let _ = event;
+    /// `AppKit.NSGestureRecognizer.canPrevent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canPrevent(_:)"))]
+    pub fn can_prevent(&self, prevented_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = prevented_gesture_recognizer;
         match self.absent {}
     }
 }
 
 impl NsGestureRecognizer {
-    /// `AppKit.NSGestureRecognizer.touchesBegan(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesBegan(with:)"))]
-    pub fn touches_began(&self, event: &NsEvent) {
+    /// `AppKit.NSGestureRecognizer.canBePrevented(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canBePrevented(by:)"))]
+    pub fn can_be_prevented(&self, preventing_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = preventing_gesture_recognizer;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.shouldRequireFailure(of:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldRequireFailure(of:)"))]
+    pub fn should_require_failure(&self, other_gesture_recognizer: &NsGestureRecognizer) -> bool {
+        let _ = other_gesture_recognizer;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.shouldBeRequiredToFail(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shouldBeRequiredToFail(by:)"))]
+    pub fn should_be_required_to_fail(
+        &self,
+        other_gesture_recognizer: &NsGestureRecognizer,
+    ) -> bool {
+        let _ = other_gesture_recognizer;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSGestureRecognizer.mouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDown(with:)"))]
+    pub fn mouse_down(&self, event: &NsEvent) {
         let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.touchesMoved(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesMoved(with:)"))]
-    pub fn touches_moved(&self, event: &NsEvent) {
+    /// `AppKit.NSGestureRecognizer.rightMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseDown(with:)"))]
+    pub fn right_mouse_down(&self, event: &NsEvent) {
         let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.touchesEnded(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesEnded(with:)"))]
-    pub fn touches_ended(&self, event: &NsEvent) {
+    /// `AppKit.NSGestureRecognizer.otherMouseDown(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseDown(with:)"))]
+    pub fn other_mouse_down(&self, event: &NsEvent) {
         let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.touchesCancelled(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "touchesCancelled(with:)"))]
-    pub fn touches_cancelled(&self, event: &NsEvent) {
+    /// `AppKit.NSGestureRecognizer.mouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseUp(with:)"))]
+    pub fn mouse_up(&self, event: &NsEvent) {
         let _ = event;
         match self.absent {}
     }
 
-    /// `AppKit.NSGestureRecognizer.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsGestureRecognizer {
-        main.never()
-    }
-
-    /// `AppKit.NSGestureRecognizer.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `AppKit.NSGestureRecognizer.rightMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rightMouseUp(with:)"))]
+    pub fn right_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
-}
 
-/// `any AppKit.NSGestureRecognizerDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSGestureRecognizerDelegate")
-)]
-pub struct AnyNsGestureRecognizerDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsGestureRecognizerDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSGestureRecognizer.otherMouseUp(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "otherMouseUp(with:)"))]
+    pub fn other_mouse_up(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
     }
-}
 
-impl AnyNsGestureRecognizerDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsGestureRecognizerDelegate) -> bool {
-        let _ = other;
+    /// `AppKit.NSGestureRecognizer.mouseDragged(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mouseDragged(with:)"))]
+    pub fn mouse_dragged(&self, event: &NsEvent) {
+        let _ = event;
         match self.absent {}
-    }
-}
-
-impl AnyNsGestureRecognizerDelegate {
-    /// An object that conforms to `AppKit.NSGestureRecognizerDelegate` by `value`'s impl of `NsGestureRecognizerDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsGestureRecognizerDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyNsGestureRecognizerDelegate {
-        let _ = value;
-        main.never()
     }
 }

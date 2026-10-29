@@ -3,202 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsString {
-    /// `Foundation.NSString.readableTypes(for:)`.
+impl NsExceptionName {
+    /// `Foundation.NSExceptionName.abortPrintingException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "readableTypes(for:)", module = "AppKit")
+        rydshift_tool::apple(static_property = "abortPrintingException", module = "AppKit")
     )]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
+    pub fn abort_printing_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSString.readingOptions(forType:pasteboard:)`.
+    /// `Foundation.NSExceptionName.illegalSelectorException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "illegalSelectorException", module = "AppKit")
+    )]
+    pub fn illegal_selector_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.appKitVirtualMemoryException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "appKitVirtualMemoryException", module = "AppKit")
+    )]
+    pub fn app_kit_virtual_memory_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.badRTFDirectiveException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "badRTFDirectiveException", module = "AppKit")
+    )]
+    pub fn bad_rtf_directive_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.badRTFFontTableException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "badRTFFontTableException", module = "AppKit")
+    )]
+    pub fn bad_rtf_font_table_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.badRTFStyleSheetException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "badRTFStyleSheetException", module = "AppKit")
+    )]
+    pub fn bad_rtf_style_sheet_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.typedStreamVersionException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "typedStreamVersionException", module = "AppKit")
+    )]
+    pub fn typed_stream_version_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.NSTIFFException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSTIFFException", module = "AppKit")
+    )]
+    pub fn nstiff_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.printPackageException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "printPackageException", module = "AppKit")
+    )]
+    pub fn print_package_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.badRTFColorTableException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "badRTFColorTableException", module = "AppKit")
+    )]
+    pub fn bad_rtf_color_table_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+}
+
+impl NsExceptionName {
+    /// `Foundation.NSExceptionName.draggingException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "draggingException", module = "AppKit")
+    )]
+    pub fn dragging_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.colorListIOException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "colorListIOException", module = "AppKit")
+    )]
+    pub fn color_list_io_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.colorListNotEditableException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "colorListNotEditableException", module = "AppKit")
+    )]
+    pub fn color_list_not_editable_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.badBitmapParametersException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "badBitmapParametersException", module = "AppKit")
+    )]
+    pub fn bad_bitmap_parameters_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.windowServerCommunicationException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_method = "readingOptions(forType:pasteboard:)",
+            static_property = "windowServerCommunicationException",
             module = "AppKit"
         )
     )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
+    pub fn window_server_communication_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSString.init(pasteboardPropertyList:ofType:)`.
+    /// `Foundation.NSExceptionName.fontUnavailableException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)", module = "AppKit")
+        rydshift_tool::apple(static_property = "fontUnavailableException", module = "AppKit")
     )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<NsString> {
-        let _ = (property_list, type_);
+    pub fn font_unavailable_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSString.writableTypes(for:)`.
+    /// `Foundation.NSExceptionName.NSPPDIncludeNotFoundException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "writableTypes(for:)", module = "AppKit")
+        rydshift_tool::apple(static_property = "NSPPDIncludeNotFoundException", module = "AppKit")
     )]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSString.writingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)", module = "AppKit")
-    )]
-    pub fn writing_options(
-        &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
-        match self.absent {}
-    }
-}
-
-impl Nsurl {
-    /// `Foundation.NSURL.init(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(from:)", module = "AppKit")
-    )]
-    pub fn with_from(platform: Platform, paste_board: &NsPasteboard) -> Option<Nsurl> {
-        let _ = paste_board;
+    pub fn nsppd_include_not_found_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSURL.write(to:)`.
+    /// `Foundation.NSExceptionName.NSPPDParseException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "write(to:)", module = "AppKit")
+        rydshift_tool::apple(static_property = "NSPPDParseException", module = "AppKit")
     )]
-    pub fn write(&self, paste_board: &NsPasteboard) {
-        let _ = paste_board;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.readableTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "readableTypes(for:)", module = "AppKit")
-    )]
-    pub fn readable_types(
-        platform: Platform,
-        pasteboard: &NsPasteboard,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
+    pub fn nsppd_parse_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSURL.readingOptions(forType:pasteboard:)`.
+    /// `Foundation.NSExceptionName.NSPPDIncludeStackOverflowException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_method = "readingOptions(forType:pasteboard:)",
+            static_property = "NSPPDIncludeStackOverflowException",
             module = "AppKit"
         )
     )]
-    pub fn reading_options(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardReadingOptions {
-        let _ = (type_, pasteboard);
+    pub fn nsppd_include_stack_overflow_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSURL.init(pasteboardPropertyList:ofType:)`.
+    /// `Foundation.NSExceptionName.NSPPDIncludeStackUnderflowException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)", module = "AppKit")
+        rydshift_tool::apple(
+            static_property = "NSPPDIncludeStackUnderflowException",
+            module = "AppKit"
+        )
     )]
-    pub fn with_pasteboard_property_list_of_type(
-        platform: Platform,
-        property_list: &NsObject,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Option<Nsurl> {
-        let _ = (property_list, type_);
+    pub fn nsppd_include_stack_underflow_exception(platform: Platform) -> NsExceptionName {
         platform.never()
-    }
-
-    /// `Foundation.NSURL.writableTypes(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writableTypes(for:)", module = "AppKit")
-    )]
-    pub fn writable_types(&self, pasteboard: &NsPasteboard) -> Vec<NsPasteboardPasteboardType> {
-        let _ = pasteboard;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSURL.writingOptions(forType:pasteboard:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "writingOptions(forType:pasteboard:)", module = "AppKit")
-    )]
-    pub fn writing_options(
-        &self,
-        type_: &NsPasteboardPasteboardType,
-        pasteboard: &NsPasteboard,
-    ) -> NsPasteboardWritingOptions {
-        let _ = (type_, pasteboard);
-        match self.absent {}
-    }
-}
-
-impl RunLoopMode {
-    /// `Foundation.RunLoop.Mode.modalPanel`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "modalPanel", module = "AppKit")
-    )]
-    pub fn modal_panel(platform: Platform) -> RunLoopMode {
-        platform.never()
-    }
-
-    /// `Foundation.RunLoop.Mode.eventTracking`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "eventTracking", module = "AppKit")
-    )]
-    pub fn event_tracking(platform: Platform) -> RunLoopMode {
-        platform.never()
-    }
-}
-
-impl UrlResourceValues {
-    /// `Foundation.URLResourceValues.labelColor`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "labelColor", module = "AppKit")
-    )]
-    pub fn label_color(&self) -> Option<NsColor> {
-        match self.absent {}
-    }
-
-    /// `Foundation.URLResourceValues.customIcon`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "customIcon", module = "AppKit")
-    )]
-    pub fn custom_icon(&self) -> Option<NsImage> {
-        match self.absent {}
     }
 }

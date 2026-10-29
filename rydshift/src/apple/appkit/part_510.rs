@@ -4,241 +4,170 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTypesetter {
-    /// `AppKit.NSTypesetter.setHardInvalidation(_:forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setHardInvalidation(_:forGlyphRange:)")
-    )]
-    pub fn set_hard_invalidation(&self, flag: bool, glyph_range: NsRange) {
-        let _ = (flag, glyph_range);
+    /// `AppKit.NSTypesetter.bidiProcessingEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bidiProcessingEnabled"))]
+    pub fn bidi_processing_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.layoutCharacters(in:for:maximumNumberOfLineFragments:)`.
+    /// Sets `AppKit.NSTypesetter.bidiProcessingEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "layoutCharacters(in:for:maximumNumberOfLineFragments:)")
+        rydshift_tool::apple(property = "bidiProcessingEnabled", set)
     )]
-    pub fn layout_characters(
+    pub fn set_bidi_processing_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString"))]
+    pub fn attributed_string(&self) -> Option<NsAttributedString> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTypesetter.attributedString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedString", set))]
+    pub fn set_attributed_string(&self, value: Option<&NsAttributedString>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.setParagraphGlyphRange(_:separatorGlyphRange:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setParagraphGlyphRange(_:separatorGlyphRange:)")
+    )]
+    pub fn set_paragraph_glyph_range(
         &self,
-        character_range: NsRange,
-        layout_manager: &NsLayoutManager,
-        max_num_lines: isize,
-    ) -> NsRange {
-        let _ = (character_range, layout_manager, max_num_lines);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.baselineOffset(in:glyphIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "baselineOffset(in:glyphIndex:)")
-    )]
-    pub fn baseline_offset(&self, layout_mgr: &NsLayoutManager, glyph_index: isize) -> f64 {
-        let _ = (layout_mgr, glyph_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.sharedSystemTypesetter`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sharedSystemTypesetter")
-    )]
-    pub fn shared_system_typesetter(platform: Platform) -> NsTypesetter {
-        platform.never()
-    }
-
-    /// `AppKit.NSTypesetter.defaultTypesetterBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultTypesetterBehavior")
-    )]
-    pub fn default_typesetter_behavior(platform: Platform) -> NsLayoutManagerTypesetterBehavior {
-        platform.never()
-    }
-
-    /// `AppKit.NSTypesetter.shouldBreakLine(byWordBeforeCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldBreakLine(byWordBeforeCharacterAt:)")
-    )]
-    pub fn should_break_line_by_word_before_character_at(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.shouldBreakLine(byHyphenatingBeforeCharacterAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "shouldBreakLine(byHyphenatingBeforeCharacterAt:)")
-    )]
-    pub fn should_break_line_by_hyphenating_before_character_at(&self, char_index: isize) -> bool {
-        let _ = char_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.hyphenationFactor(forGlyphAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "hyphenationFactor(forGlyphAt:)")
-    )]
-    pub fn hyphenation_factor_for_glyph_at(&self, glyph_index: isize) -> f32 {
-        let _ = glyph_index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "boundingBox(forControlGlyphAt:for:proposedLineFragment:glyphPosition:characterIndex:)"
-        )
-    )]
-    pub fn bounding_box(
-        &self,
-        glyph_index: isize,
-        text_container: &NsTextContainer,
-        proposed_rect: CgRect,
-        glyph_position: CgPoint,
-        char_index: isize,
-    ) -> CgRect {
-        let _ = (
-            glyph_index,
-            text_container,
-            proposed_rect,
-            glyph_position,
-            char_index,
-        );
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTypesetter.setLineFragmentRect(_:forGlyphRange:usedRect:baselineOffset:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "setLineFragmentRect(_:forGlyphRange:usedRect:baselineOffset:)"
-        )
-    )]
-    pub fn set_line_fragment_rect(
-        &self,
-        fragment_rect: CgRect,
-        glyph_range: NsRange,
-        used_rect: CgRect,
-        baseline_offset: f64,
+        paragraph_range: NsRange,
+        paragraph_separator_range: NsRange,
     ) {
-        let _ = (fragment_rect, glyph_range, used_rect, baseline_offset);
+        let _ = (paragraph_range, paragraph_separator_range);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphGlyphRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphGlyphRange"))]
+    pub fn paragraph_glyph_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphSeparatorGlyphRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "paragraphSeparatorGlyphRange")
+    )]
+    pub fn paragraph_separator_glyph_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphCharacterRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "paragraphCharacterRange"))]
+    pub fn paragraph_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphSeparatorCharacterRange`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "paragraphSeparatorCharacterRange")
+    )]
+    pub fn paragraph_separator_character_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.beginParagraph()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginParagraph()"))]
+    pub fn begin_paragraph(&self) {
         match self.absent {}
     }
 }
 
 impl NsTypesetter {
-    /// `AppKit.NSTypesetter.setNotShownAttribute(_:forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setNotShownAttribute(_:forGlyphRange:)")
-    )]
-    pub fn set_not_shown_attribute(&self, flag: bool, glyph_range: NsRange) {
-        let _ = (flag, glyph_range);
+    /// `AppKit.NSTypesetter.endParagraph()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endParagraph()"))]
+    pub fn end_paragraph(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.setDrawsOutsideLineFragment(_:forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setDrawsOutsideLineFragment(_:forGlyphRange:)")
-    )]
-    pub fn set_draws_outside_line_fragment(&self, flag: bool, glyph_range: NsRange) {
-        let _ = (flag, glyph_range);
+    /// `AppKit.NSTypesetter.beginLine(withGlyphAt:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginLine(withGlyphAt:)"))]
+    pub fn begin_line(&self, glyph_index: isize) {
+        let _ = glyph_index;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.setAttachmentSize(_:forGlyphRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAttachmentSize(_:forGlyphRange:)")
-    )]
-    pub fn set_attachment_size(&self, attachment_size: CgSize, glyph_range: NsRange) {
-        let _ = (attachment_size, glyph_range);
+    /// `AppKit.NSTypesetter.endLine(withGlyphRange:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endLine(withGlyphRange:)"))]
+    pub fn end_line(&self, line_glyph_range: NsRange) {
+        let _ = line_glyph_range;
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.actionForControlCharacter(at:)`.
+    /// `AppKit.NSTypesetter.lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "actionForControlCharacter(at:)")
+        rydshift_tool::apple(method = "lineSpacing(afterGlyphAt:withProposedLineFragmentRect:)")
     )]
-    pub fn action_for_control_character(
+    pub fn line_spacing(&self, glyph_index: isize, rect: CgRect) -> f64 {
+        let _ = (glyph_index, rect);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTypesetter.paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "paragraphSpacing(beforeGlyphAt:withProposedLineFragmentRect:)"
+        )
+    )]
+    pub fn paragraph_spacing_before_glyph_at_with_proposed_line_fragment_rect(
         &self,
-        char_index: isize,
-    ) -> NsTypesetterControlCharacterAction {
-        let _ = char_index;
+        glyph_index: isize,
+        rect: CgRect,
+    ) -> f64 {
+        let _ = (glyph_index, rect);
         match self.absent {}
     }
 
-    /// `AppKit.NSTypesetter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTypesetter {
-        platform.never()
+    /// `AppKit.NSTypesetter.paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "paragraphSpacing(afterGlyphAt:withProposedLineFragmentRect:)"
+        )
+    )]
+    pub fn paragraph_spacing_after_glyph_at_with_proposed_line_fragment_rect(
+        &self,
+        glyph_index: isize,
+        rect: CgRect,
+    ) -> f64 {
+        let _ = (glyph_index, rect);
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSTypesetterControlCharacterAction`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSTypesetterControlCharacterAction", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTypesetterControlCharacterAction(pub usize);
-
-impl std::ops::BitOr for NsTypesetterControlCharacterAction {
-    type Output = NsTypesetterControlCharacterAction;
-
-    fn bitor(
-        self,
-        other: NsTypesetterControlCharacterAction,
-    ) -> NsTypesetterControlCharacterAction {
-        NsTypesetterControlCharacterAction(self.0 | other.0)
+    /// `AppKit.NSTypesetter.layoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutManager"))]
+    pub fn layout_manager(&self) -> Option<NsLayoutManager> {
+        match self.absent {}
     }
-}
 
-impl NsTypesetterControlCharacterAction {
-    /// `AppKit.NSTypesetterControlCharacterAction.zeroAdvancementAction`.
-    pub const ZERO_ADVANCEMENT_ACTION: NsTypesetterControlCharacterAction =
-        NsTypesetterControlCharacterAction(1);
+    /// `AppKit.NSTypesetter.textContainers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
+    pub fn text_containers(&self) -> Option<NsArray> {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSTypesetterControlCharacterAction.whitespaceAction`.
-    pub const WHITESPACE_ACTION: NsTypesetterControlCharacterAction =
-        NsTypesetterControlCharacterAction(2);
+    /// `AppKit.NSTypesetter.currentTextContainer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentTextContainer"))]
+    pub fn current_text_container(&self) -> Option<NsTextContainer> {
+        match self.absent {}
+    }
 
-    /// `AppKit.NSTypesetterControlCharacterAction.horizontalTabAction`.
-    pub const HORIZONTAL_TAB_ACTION: NsTypesetterControlCharacterAction =
-        NsTypesetterControlCharacterAction(4);
-
-    /// `AppKit.NSTypesetterControlCharacterAction.lineBreakAction`.
-    pub const LINE_BREAK_ACTION: NsTypesetterControlCharacterAction =
-        NsTypesetterControlCharacterAction(8);
-
-    /// `AppKit.NSTypesetterControlCharacterAction.paragraphBreakAction`.
-    pub const PARAGRAPH_BREAK_ACTION: NsTypesetterControlCharacterAction =
-        NsTypesetterControlCharacterAction(16);
-
-    /// `AppKit.NSTypesetterControlCharacterAction.containerBreakAction`.
-    pub const CONTAINER_BREAK_ACTION: NsTypesetterControlCharacterAction =
-        NsTypesetterControlCharacterAction(32);
-}
-
-/// `AppKit.NSUnderlineStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSUnderlineStyle", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsUnderlineStyle(pub isize);
-
-impl std::ops::BitOr for NsUnderlineStyle {
-    type Output = NsUnderlineStyle;
-
-    fn bitor(self, other: NsUnderlineStyle) -> NsUnderlineStyle {
-        NsUnderlineStyle(self.0 | other.0)
+    /// `AppKit.NSTypesetter.currentParagraphStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentParagraphStyle"))]
+    pub fn current_paragraph_style(&self) -> Option<NsParagraphStyle> {
+        match self.absent {}
     }
 }

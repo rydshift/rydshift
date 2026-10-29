@@ -178,7 +178,7 @@ include!("part_171.rs");
 include!("part_172.rs");
 include!("part_173.rs");
 include!("part_174.rs");
-include!("ui_document_change_kind.rs");
+include!("ui_document_browser_view_controller_delegate.rs");
 include!("part_176.rs");
 include!("ui_document_picker_view_controller.rs");
 include!("ui_document_save_operation.rs");

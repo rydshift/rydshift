@@ -148,13 +148,12 @@ impl UiDocumentViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UIDocumentViewController.openDocument(completionHandler:)`.
+    /// `UIKit.UIDocumentViewController.openDocument()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "openDocument(completionHandler:)", callback = "main")
+        rydshift_tool::apple(method = "openDocument()", async, nonisolated)
     )]
-    pub fn open_document(&self, completion_handler: Box<dyn FnMut(bool)>) {
-        let _ = completion_handler;
+    pub fn open_document(&self) -> Pending<bool> {
         match self.absent {}
     }
 

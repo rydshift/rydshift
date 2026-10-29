@@ -4,157 +4,186 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextView {
-    /// `AppKit.NSTextView.cleanUpAfterDragOperation()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cleanUpAfterDragOperation()"))]
-    pub fn clean_up_after_drag_operation(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.selectedRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRanges"))]
-    pub fn selected_ranges(&self) -> Vec<NsValue> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.selectedRanges`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRanges", set))]
-    pub fn set_selected_ranges(&self, value: &[&NsValue]) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.setSelectedRanges(_:affinity:stillSelecting:)`.
+    /// `AppKit.NSTextView.stronglyReferencesTextStorage`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setSelectedRanges(_:affinity:stillSelecting:)")
+        rydshift_tool::apple(static_property = "stronglyReferencesTextStorage")
     )]
-    pub fn set_selected_ranges_affinity_still_selecting(
-        &self,
-        ranges: &[&NsValue],
-        affinity: NsSelectionAffinity,
-        still_selecting_flag: bool,
-    ) {
-        let _ = (ranges, affinity, still_selecting_flag);
-        match self.absent {}
+    pub fn strongly_references_text_storage(main: MainThread) -> bool {
+        main.never()
     }
 
-    /// `AppKit.NSTextView.setSelectedRange(_:affinity:stillSelecting:)`.
+    /// `AppKit.NSTextView.performValidatedReplacement(in:with:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setSelectedRange(_:affinity:stillSelecting:)")
+        rydshift_tool::apple(method = "performValidatedReplacement(in:with:)")
     )]
-    pub fn set_selected_range_affinity_still_selecting(
+    pub fn perform_validated_replacement(
         &self,
-        char_range: NsRange,
-        affinity: NsSelectionAffinity,
-        still_selecting_flag: bool,
-    ) {
-        let _ = (char_range, affinity, still_selecting_flag);
+        range: NsRange,
+        attributed_string: &NsAttributedString,
+    ) -> bool {
+        let _ = (range, attributed_string);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.selectionAffinity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionAffinity"))]
-    pub fn selection_affinity(&self) -> NsSelectionAffinity {
+    /// `AppKit.NSTextView.usesAdaptiveColorMappingForDarkAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesAdaptiveColorMappingForDarkAppearance")
+    )]
+    pub fn uses_adaptive_color_mapping_for_dark_appearance(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.selectionGranularity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionGranularity"))]
-    pub fn selection_granularity(&self) -> NsSelectionGranularity {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.selectionGranularity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectionGranularity", set))]
-    pub fn set_selection_granularity(&self, value: NsSelectionGranularity) {
+    /// Sets `AppKit.NSTextView.usesAdaptiveColorMappingForDarkAppearance`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesAdaptiveColorMappingForDarkAppearance", set)
+    )]
+    pub fn set_uses_adaptive_color_mapping_for_dark_appearance(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.insertionPointColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "insertionPointColor"))]
-    pub fn insertion_point_color(&self) -> Option<NsColor> {
+    /// `AppKit.NSTextView.complete(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "complete(_:)"))]
+    pub fn complete(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.insertionPointColor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "insertionPointColor", set))]
-    pub fn set_insertion_point_color(&self, value: Option<&NsColor>) {
-        let _ = value;
+    /// `AppKit.NSTextView.rangeForUserCompletion`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rangeForUserCompletion"))]
+    pub fn range_for_user_completion(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.insertCompletion(_:forPartialWordRange:movement:isFinal:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "insertCompletion(_:forPartialWordRange:movement:isFinal:)")
+    )]
+    pub fn insert_completion(&self, word: &str, char_range: NsRange, movement: isize, flag: bool) {
+        let _ = (word, char_range, movement, flag);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.writablePasteboardTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writablePasteboardTypes"))]
+    pub fn writable_pasteboard_types(&self) -> Vec<NsPasteboardPasteboardType> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.writeSelection(to:type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeSelection(to:type:)"))]
+    pub fn write_selection_to_type(
+        &self,
+        pboard: &NsPasteboard,
+        type_: &NsPasteboardPasteboardType,
+    ) -> bool {
+        let _ = (pboard, type_);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.writeSelection(to:types:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeSelection(to:types:)"))]
+    pub fn write_selection_to_types(
+        &self,
+        pboard: &NsPasteboard,
+        types: &[&NsPasteboardPasteboardType],
+    ) -> bool {
+        let _ = (pboard, types);
         match self.absent {}
     }
 }
 
 impl NsTextView {
-    /// `AppKit.NSTextView.updateInsertionPointStateAndRestartTimer(_:)`.
+    /// `AppKit.NSTextView.readablePasteboardTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "readablePasteboardTypes"))]
+    pub fn readable_pasteboard_types(&self) -> Vec<NsPasteboardPasteboardType> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.preferredPasteboardType(from:restrictedToTypesFrom:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateInsertionPointStateAndRestartTimer(_:)")
+        rydshift_tool::apple(method = "preferredPasteboardType(from:restrictedToTypesFrom:)")
     )]
-    pub fn update_insertion_point_state_and_restart_timer(&self, restart_flag: bool) {
-        let _ = restart_flag;
+    pub fn preferred_pasteboard_type(
+        &self,
+        available_types: &[&NsPasteboardPasteboardType],
+        allowed_types: Option<&[&NsPasteboardPasteboardType]>,
+    ) -> Option<NsPasteboardPasteboardType> {
+        let _ = (available_types, allowed_types);
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.displaysLinkToolTips`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displaysLinkToolTips"))]
-    pub fn displays_link_tool_tips(&self) -> bool {
+    /// `AppKit.NSTextView.readSelection(from:type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readSelection(from:type:)"))]
+    pub fn read_selection_from_type(
+        &self,
+        pboard: &NsPasteboard,
+        type_: &NsPasteboardPasteboardType,
+    ) -> bool {
+        let _ = (pboard, type_);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.displaysLinkToolTips`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displaysLinkToolTips", set))]
-    pub fn set_displays_link_tool_tips(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSTextView.readSelection(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readSelection(from:)"))]
+    pub fn read_selection_from(&self, pboard: &NsPasteboard) -> bool {
+        let _ = pboard;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.acceptsGlyphInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsGlyphInfo"))]
-    pub fn accepts_glyph_info(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.acceptsGlyphInfo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsGlyphInfo", set))]
-    pub fn set_accepts_glyph_info(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.usesRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesRuler"))]
-    pub fn uses_ruler(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.usesRuler`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesRuler", set))]
-    pub fn set_uses_ruler(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.usesInspectorBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesInspectorBar"))]
-    pub fn uses_inspector_bar(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.usesInspectorBar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesInspectorBar", set))]
-    pub fn set_uses_inspector_bar(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.isContinuousSpellCheckingEnabled`.
+    /// `AppKit.NSTextView.registerForServices()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isContinuousSpellCheckingEnabled")
+        rydshift_tool::apple(static_method = "registerForServices()")
     )]
-    pub fn is_continuous_spell_checking_enabled(&self) -> bool {
+    pub fn register_for_services(main: MainThread) {
+        main.never()
+    }
+
+    /// `AppKit.NSTextView.pasteAsPlainText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAsPlainText(_:)"))]
+    pub fn paste_as_plain_text(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.pasteAsRichText(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "pasteAsRichText(_:)"))]
+    pub fn paste_as_rich_text(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.dragSelection(with:offset:slideBack:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "dragSelection(with:offset:slideBack:)")
+    )]
+    pub fn drag_selection(&self, event: &NsEvent, mouse_offset: CgSize, slide_back: bool) -> bool {
+        let _ = (event, mouse_offset, slide_back);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.acceptableDragTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptableDragTypes"))]
+    pub fn acceptable_drag_types(&self) -> Vec<NsPasteboardPasteboardType> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.dragOperation(for:type:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dragOperation(for:type:)"))]
+    pub fn drag_operation(
+        &self,
+        drag_info: &AnyNsDraggingInfo,
+        type_: &NsPasteboardPasteboardType,
+    ) -> NsDragOperation {
+        let _ = (drag_info, type_);
         match self.absent {}
     }
 }

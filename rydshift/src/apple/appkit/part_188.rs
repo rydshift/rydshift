@@ -4,12 +4,162 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsFont {
-    /// `AppKit.NSFont.monospacedSystemFont(ofSize:weight:)`.
+    /// `AppKit.NSFont.init(name:size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:size:)"))]
+    pub fn with_name_size(platform: Platform, font_name: &str, font_size: f64) -> Option<NsFont> {
+        let _ = (font_name, font_size);
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.init(descriptor:size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(descriptor:size:)"))]
+    pub fn with_descriptor_size(
+        platform: Platform,
+        font_descriptor: &NsFontDescriptor,
+        font_size: f64,
+    ) -> Option<NsFont> {
+        let _ = (font_descriptor, font_size);
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.init(descriptor:textTransform:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "monospacedSystemFont(ofSize:weight:)")
+        rydshift_tool::apple(init = "init(descriptor:textTransform:)")
     )]
-    pub fn monospaced_system_font(
+    pub fn with_descriptor_text_transform(
+        platform: Platform,
+        font_descriptor: &NsFontDescriptor,
+        text_transform: Option<&AffineTransform>,
+    ) -> Option<NsFont> {
+        let _ = (font_descriptor, text_transform);
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.userFont(ofSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "userFont(ofSize:)"))]
+    pub fn user_font(platform: Platform, font_size: f64) -> Option<NsFont> {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.userFixedPitchFont(ofSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "userFixedPitchFont(ofSize:)")
+    )]
+    pub fn user_fixed_pitch_font(platform: Platform, font_size: f64) -> Option<NsFont> {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.setUser(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setUser(_:)"))]
+    pub fn set_user(platform: Platform, font: Option<&NsFont>) {
+        let _ = font;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.setUserFixedPitch(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "setUserFixedPitch(_:)")
+    )]
+    pub fn set_user_fixed_pitch(platform: Platform, font: Option<&NsFont>) {
+        let _ = font;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.systemFont(ofSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "systemFont(ofSize:)"))]
+    pub fn system_font_of_size(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.boldSystemFont(ofSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "boldSystemFont(ofSize:)")
+    )]
+    pub fn bold_system_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.labelFont(ofSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "labelFont(ofSize:)"))]
+    pub fn label_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+}
+
+impl NsFont {
+    /// `AppKit.NSFont.titleBarFont(ofSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "titleBarFont(ofSize:)")
+    )]
+    pub fn title_bar_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.menuFont(ofSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "menuFont(ofSize:)"))]
+    pub fn menu_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.menuBarFont(ofSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "menuBarFont(ofSize:)"))]
+    pub fn menu_bar_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.messageFont(ofSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "messageFont(ofSize:)"))]
+    pub fn message_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.paletteFont(ofSize:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "paletteFont(ofSize:)"))]
+    pub fn palette_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.toolTipsFont(ofSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "toolTipsFont(ofSize:)")
+    )]
+    pub fn tool_tips_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.controlContentFont(ofSize:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "controlContentFont(ofSize:)")
+    )]
+    pub fn control_content_font(platform: Platform, font_size: f64) -> NsFont {
+        let _ = font_size;
+        platform.never()
+    }
+
+    /// `AppKit.NSFont.systemFont(ofSize:weight:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "systemFont(ofSize:weight:)")
+    )]
+    pub fn system_font_of_size_weight(
         platform: Platform,
         font_size: f64,
         weight: &NsFontWeight,
@@ -18,189 +168,32 @@ impl NsFont {
         platform.never()
     }
 
-    /// `AppKit.NSFont.withSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSize(_:)"))]
-    pub fn with_size(&self, font_size: f64) -> NsFont {
-        let _ = font_size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.systemFontSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemFontSize"))]
-    pub fn system_font_size(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.smallSystemFontSize`.
+    /// `AppKit.NSFont.monospacedDigitSystemFont(ofSize:weight:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "smallSystemFontSize")
+        rydshift_tool::apple(static_method = "monospacedDigitSystemFont(ofSize:weight:)")
     )]
-    pub fn small_system_font_size(platform: Platform) -> f64 {
+    pub fn monospaced_digit_system_font(
+        platform: Platform,
+        font_size: f64,
+        weight: &NsFontWeight,
+    ) -> NsFont {
+        let _ = (font_size, weight);
         platform.never()
     }
 
-    /// `AppKit.NSFont.labelFontSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "labelFontSize"))]
-    pub fn label_font_size(platform: Platform) -> f64 {
+    /// `AppKit.NSFont.systemFont(ofSize:weight:width:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "systemFont(ofSize:weight:width:)")
+    )]
+    pub fn system_font_of_size_weight_width(
+        platform: Platform,
+        font_size: f64,
+        weight: &NsFontWeight,
+        width: &NsFontWidth,
+    ) -> NsFont {
+        let _ = (font_size, weight, width);
         platform.never()
-    }
-
-    /// `AppKit.NSFont.systemFontSize(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "systemFontSize(for:)"))]
-    pub fn system_font_size_for(platform: Platform, control_size: NsControlControlSize) -> f64 {
-        let _ = control_size;
-        platform.never()
-    }
-
-    /// `AppKit.NSFont.fontName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontName"))]
-    pub fn font_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.pointSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointSize"))]
-    pub fn point_size(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.familyName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
-    pub fn family_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.displayName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayName"))]
-    pub fn display_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-}
-
-impl NsFont {
-    /// `AppKit.NSFont.fontDescriptor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fontDescriptor"))]
-    pub fn font_descriptor(&self) -> NsFontDescriptor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.textTransform`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textTransform"))]
-    pub fn text_transform(&self) -> AffineTransform {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.numberOfGlyphs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfGlyphs"))]
-    pub fn number_of_glyphs(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.coveredCharacterSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "coveredCharacterSet"))]
-    pub fn covered_character_set(&self) -> CharacterSet {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.boundingRectForFont`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundingRectForFont"))]
-    pub fn bounding_rect_for_font(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.maximumAdvancement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumAdvancement"))]
-    pub fn maximum_advancement(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.ascender`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ascender"))]
-    pub fn ascender(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.descender`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "descender"))]
-    pub fn descender(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.leading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leading"))]
-    pub fn leading(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.underlinePosition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underlinePosition"))]
-    pub fn underline_position(&self) -> f64 {
-        match self.absent {}
-    }
-}
-
-impl NsFont {
-    /// `AppKit.NSFont.underlineThickness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "underlineThickness"))]
-    pub fn underline_thickness(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.italicAngle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "italicAngle"))]
-    pub fn italic_angle(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.capHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capHeight"))]
-    pub fn cap_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.xHeight`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "xHeight"))]
-    pub fn x_height(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.isFixedPitch`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFixedPitch"))]
-    pub fn is_fixed_pitch(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.boundingRect(forCGGlyph:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "boundingRect(forCGGlyph:)"))]
-    pub fn bounding_rect(&self, glyph: u16) -> CgRect {
-        let _ = glyph;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.advancement(forCGGlyph:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advancement(forCGGlyph:)"))]
-    pub fn advancement(&self, glyph: u16) -> CgSize {
-        let _ = glyph;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.set()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set()"))]
-    pub fn set(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.set(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(in:)"))]
-    pub fn set_in(&self, graphics_context: &NsGraphicsContext) {
-        let _ = graphics_context;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFont.vertical`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vertical"))]
-    pub fn vertical(&self) -> NsFont {
-        match self.absent {}
     }
 }

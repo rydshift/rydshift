@@ -3,181 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl AnyNsTextDelegate {
-    /// An object that conforms to `AppKit.NSTextDelegate` by `value`'s impl of `NsTextDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsTextDelegate>(main: MainThread, value: T) -> AnyNsTextDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `AppKit.NSTextDelegate`, which a type conforms to through an adapter: `AnyNsTextDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSTextDelegate"))]
-pub trait NsTextDelegate: Sized + 'static {
-    /// `AppKit.NSTextDelegate.textDidBeginEditing(_:)`.
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.addressCityAndState`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(requirement = "textDidBeginEditing(_:)")
+        rydshift_tool::apple(static_property = "addressCityAndState")
     )]
-    fn text_did_begin_editing(&self, main: MainThread, notification: Notification) {
-        let _ = notification;
-        main.never()
-    }
-
-    /// `AppKit.NSTextDelegate.textDidChange(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "textDidChange(_:)"))]
-    fn text_did_change(&self, main: MainThread, notification: Notification) {
-        let _ = notification;
-        main.never()
-    }
-
-    /// `AppKit.NSTextDelegate.textDidEndEditing(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "textDidEndEditing(_:)"))]
-    fn text_did_end_editing(&self, main: MainThread, notification: Notification) {
-        let _ = notification;
-        main.never()
-    }
-
-    /// `AppKit.NSTextDelegate.textShouldBeginEditing(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "textShouldBeginEditing(_:)")
-    )]
-    fn text_should_begin_editing(&self, main: MainThread, text_object: NsText) -> bool {
-        let _ = text_object;
-        main.never()
-    }
-
-    /// `AppKit.NSTextDelegate.textShouldEndEditing(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "textShouldEndEditing(_:)")
-    )]
-    fn text_should_end_editing(&self, main: MainThread, text_object: NsText) -> bool {
-        let _ = text_object;
-        main.never()
-    }
-}
-
-/// `AppKit.NSTextElement`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSTextElement"))]
-pub struct NsTextElement {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsTextElement {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsTextElement {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSTextElement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTextElement> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTextElement) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsTextElement {
-    /// `AppKit.NSTextElement.init(textContentManager:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(textContentManager:)"))]
-    pub fn with_text_content_manager(
-        platform: Platform,
-        text_content_manager: Option<&NsTextContentManager>,
-    ) -> NsTextElement {
-        let _ = text_content_manager;
+    pub fn address_city_and_state(platform: Platform) -> NsTextContentType {
         platform.never()
     }
 
-    /// `AppKit.NSTextElement.textContentManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentManager"))]
-    pub fn text_content_manager(&self) -> Option<NsTextContentManager> {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.sublocality`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sublocality"))]
+    pub fn sublocality(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSTextElement.textContentManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContentManager", set))]
-    pub fn set_text_content_manager(&self, value: Option<&NsTextContentManager>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTextContentType.countryName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "countryName"))]
+    pub fn country_name(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTextElement.elementRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elementRange"))]
-    pub fn element_range(&self) -> Option<NsTextRange> {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.postalCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "postalCode"))]
+    pub fn postal_code(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// Sets `AppKit.NSTextElement.elementRange`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "elementRange", set))]
-    pub fn set_element_range(&self, value: Option<&NsTextRange>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSTextContentType.telephoneNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telephoneNumber"))]
+    pub fn telephone_number(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTextElement.childElements`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "childElements"))]
-    pub fn child_elements(&self) -> Vec<NsTextElement> {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.emailAddress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "emailAddress"))]
+    pub fn email_address(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTextElement.parent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
-    pub fn parent(&self) -> Option<NsTextElement> {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.URL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "URL"))]
+    pub fn url(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTextElement.isRepresentedElement`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRepresentedElement"))]
-    pub fn is_represented_element(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSTextContentType.creditCardNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardNumber"))]
+    pub fn credit_card_number(platform: Platform) -> NsTextContentType {
+        platform.never()
     }
 
-    /// `AppKit.NSTextElement.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsTextElement {
+    /// `AppKit.NSTextContentType.creditCardName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardName"))]
+    pub fn credit_card_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardGivenName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardGivenName")
+    )]
+    pub fn credit_card_given_name(platform: Platform) -> NsTextContentType {
         platform.never()
     }
 }
 
-/// `any AppKit.NSTextElementProvider`.
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.creditCardMiddleName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardMiddleName")
+    )]
+    pub fn credit_card_middle_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardFamilyName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardFamilyName")
+    )]
+    pub fn credit_card_family_name(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardSecurityCode`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardSecurityCode")
+    )]
+    pub fn credit_card_security_code(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardExpiration`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpiration")
+    )]
+    pub fn credit_card_expiration(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardExpirationMonth`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpirationMonth")
+    )]
+    pub fn credit_card_expiration_month(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardExpirationYear`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "creditCardExpirationYear")
+    )]
+    pub fn credit_card_expiration_year(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.creditCardType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "creditCardType"))]
+    pub fn credit_card_type(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.shipmentTrackingNumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "shipmentTrackingNumber")
+    )]
+    pub fn shipment_tracking_number(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.flightNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "flightNumber"))]
+    pub fn flight_number(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.dateTime`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "dateTime"))]
+    pub fn date_time(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+}
+
+impl NsTextContentType {
+    /// `AppKit.NSTextContentType.birthdate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdate"))]
+    pub fn birthdate(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.birthdateDay`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateDay"))]
+    pub fn birthdate_day(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.birthdateMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateMonth"))]
+    pub fn birthdate_month(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+
+    /// `AppKit.NSTextContentType.birthdateYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "birthdateYear"))]
+    pub fn birthdate_year(platform: Platform) -> NsTextContentType {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSTextCursorAccessoryPlacement`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSTextElementProvider")
+    rydshift_tool::apple(raw = "AppKit.NSTextCursorAccessoryPlacement")
 )]
-pub struct AnyNsTextElementProvider {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsTextCursorAccessoryPlacement(pub isize);
+
+impl NsTextCursorAccessoryPlacement {
+    /// `AppKit.NSTextCursorAccessoryPlacement.unspecified`.
+    pub const UNSPECIFIED: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(0);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.backward`.
+    pub const BACKWARD: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(1);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.forward`.
+    pub const FORWARD: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(2);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.invisible`.
+    pub const INVISIBLE: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(3);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.center`.
+    pub const CENTER: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(4);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenLeft`.
+    pub const OFFSCREEN_LEFT: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(5);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenTop`.
+    pub const OFFSCREEN_TOP: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(6);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenRight`.
+    pub const OFFSCREEN_RIGHT: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(7);
+
+    /// `AppKit.NSTextCursorAccessoryPlacement.offscreenBottom`.
+    pub const OFFSCREEN_BOTTOM: NsTextCursorAccessoryPlacement = NsTextCursorAccessoryPlacement(8);
+}
+
+/// `any AppKit.NSTextDelegate`.
+#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTextDelegate"))]
+pub struct AnyNsTextDelegate {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AnyNsTextElementProvider {
+impl Clone for AnyNsTextDelegate {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl AnyNsTextElementProvider {
+impl AnyNsTextDelegate {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTextElementProvider) -> bool {
+    pub fn identical(&self, other: &AnyNsTextDelegate) -> bool {
         let _ = other;
         match self.absent {}
     }

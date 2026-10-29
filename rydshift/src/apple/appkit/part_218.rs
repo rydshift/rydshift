@@ -4,250 +4,235 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsImage {
-    /// `AppKit.NSImage.quickLookTemplateName`.
+    /// Sets `AppKit.NSImage.accessibilityDescription`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "quickLookTemplateName")
+        rydshift_tool::apple(property = "accessibilityDescription", set)
     )]
-    pub fn quick_look_template_name(platform: Platform) -> String {
+    pub fn set_accessibility_description(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.init(cgImage:size:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgImage:size:)"))]
+    pub fn with_cg_image_size(platform: Platform, cg_image: &CgImage, size: CgSize) -> NsImage {
+        let _ = (cg_image, size);
         platform.never()
     }
 
-    /// `AppKit.NSImage.refreshFreestandingTemplateName`.
+    /// `AppKit.NSImage.recommendedLayerContentsScale(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "refreshFreestandingTemplateName")
+        rydshift_tool::apple(method = "recommendedLayerContentsScale(_:)")
     )]
-    pub fn refresh_freestanding_template_name(platform: Platform) -> String {
-        platform.never()
+    pub fn recommended_layer_contents_scale(&self, preferred_contents_scale: f64) -> f64 {
+        let _ = preferred_contents_scale;
+        match self.absent {}
     }
 
-    /// `AppKit.NSImage.refreshTemplateName`.
+    /// `AppKit.NSImage.capInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets"))]
+    pub fn cap_insets(&self) -> NsEdgeInsets {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImage.capInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capInsets", set))]
+    pub fn set_cap_insets(&self, value: NsEdgeInsets) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.resizingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode"))]
+    pub fn resizing_mode(&self) -> NsImageResizingMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSImage.resizingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resizingMode", set))]
+    pub fn set_resizing_mode(&self, value: NsImageResizingMode) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.withSymbolConfiguration(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSymbolConfiguration(_:)"))]
+    pub fn with_symbol_configuration(
+        &self,
+        configuration: &NsImageSymbolConfiguration,
+    ) -> Option<NsImage> {
+        let _ = configuration;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.symbolConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolConfiguration"))]
+    pub fn symbol_configuration(&self) -> NsImageSymbolConfiguration {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.withLocale(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withLocale(_:)"))]
+    pub fn with_locale(&self, locale: Option<&Locale>) -> NsImage {
+        let _ = locale;
+        match self.absent {}
+    }
+}
+
+impl NsImage {
+    /// `AppKit.NSImage.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSImage.init(pasteboardPropertyList:ofType:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "refreshTemplateName")
+        rydshift_tool::apple(init = "init(pasteboardPropertyList:ofType:)")
     )]
-    pub fn refresh_template_name(platform: Platform) -> String {
+    pub fn with_pasteboard_property_list_of_type(
+        platform: Platform,
+        property_list: &NsObject,
+        type_: &NsPasteboardPasteboardType,
+    ) -> Option<NsImage> {
+        let _ = (property_list, type_);
         platform.never()
     }
 
-    /// `AppKit.NSImage.removeTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "removeTemplateName"))]
-    pub fn remove_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.addTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "addTemplateName"))]
+    pub fn add_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.revealFreestandingTemplateName`.
+    /// `AppKit.NSImage.bluetoothTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "revealFreestandingTemplateName")
+        rydshift_tool::apple(static_property = "bluetoothTemplateName")
     )]
-    pub fn reveal_freestanding_template_name(platform: Platform) -> String {
+    pub fn bluetooth_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.shareTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shareTemplateName"))]
-    pub fn share_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.bonjourName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bonjourName"))]
+    pub fn bonjour_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.slideshowTemplateName`.
+    /// `AppKit.NSImage.bookmarksTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "slideshowTemplateName")
+        rydshift_tool::apple(static_property = "bookmarksTemplateName")
     )]
-    pub fn slideshow_template_name(platform: Platform) -> String {
+    pub fn bookmarks_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.statusAvailableName`.
+    /// `AppKit.NSImage.cautionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cautionName"))]
+    pub fn caution_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.computerName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "computerName"))]
+    pub fn computer_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.enterFullScreenTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "statusAvailableName")
+        rydshift_tool::apple(static_property = "enterFullScreenTemplateName")
     )]
-    pub fn status_available_name(platform: Platform) -> String {
+    pub fn enter_full_screen_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.statusNoneName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "statusNoneName"))]
-    pub fn status_none_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.statusPartiallyAvailableName`.
+    /// `AppKit.NSImage.exitFullScreenTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "statusPartiallyAvailableName")
+        rydshift_tool::apple(static_property = "exitFullScreenTemplateName")
     )]
-    pub fn status_partially_available_name(platform: Platform) -> String {
+    pub fn exit_full_screen_template_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
 impl NsImage {
-    /// `AppKit.NSImage.statusUnavailableName`.
+    /// `AppKit.NSImage.folderName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderName"))]
+    pub fn folder_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.folderBurnableName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderBurnableName"))]
+    pub fn folder_burnable_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.folderSmartName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "folderSmartName"))]
+    pub fn folder_smart_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.followLinkFreestandingTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "statusUnavailableName")
+        rydshift_tool::apple(static_property = "followLinkFreestandingTemplateName")
     )]
-    pub fn status_unavailable_name(platform: Platform) -> String {
+    pub fn follow_link_freestanding_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.stopProgressFreestandingTemplateName`.
+    /// `AppKit.NSImage.homeTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "homeTemplateName"))]
+    pub fn home_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.iChatTheaterTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stopProgressFreestandingTemplateName")
+        rydshift_tool::apple(static_property = "iChatTheaterTemplateName")
     )]
-    pub fn stop_progress_freestanding_template_name(platform: Platform) -> String {
+    pub fn i_chat_theater_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.stopProgressTemplateName`.
+    /// `AppKit.NSImage.lockLockedTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "stopProgressTemplateName")
+        rydshift_tool::apple(static_property = "lockLockedTemplateName")
     )]
-    pub fn stop_progress_template_name(platform: Platform) -> String {
+    pub fn lock_locked_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.trashEmptyName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashEmptyName"))]
-    pub fn trash_empty_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.trashFullName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashFullName"))]
-    pub fn trash_full_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.actionTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "actionTemplateName"))]
-    pub fn action_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.smartBadgeTemplateName`.
+    /// `AppKit.NSImage.lockUnlockedTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "smartBadgeTemplateName")
+        rydshift_tool::apple(static_property = "lockUnlockedTemplateName")
     )]
-    pub fn smart_badge_template_name(platform: Platform) -> String {
+    pub fn lock_unlocked_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.iconViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "iconViewTemplateName")
-    )]
-    pub fn icon_view_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.networkName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "networkName"))]
+    pub fn network_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.listViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "listViewTemplateName")
-    )]
-    pub fn list_view_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.columnViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "columnViewTemplateName")
-    )]
-    pub fn column_view_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-}
-
-impl NsImage {
-    /// `AppKit.NSImage.flowViewTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "flowViewTemplateName")
-    )]
-    pub fn flow_view_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.invalidDataFreestandingTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "invalidDataFreestandingTemplateName")
-    )]
-    pub fn invalid_data_freestanding_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.goForwardTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "goForwardTemplateName")
-    )]
-    pub fn go_forward_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.goBackTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "goBackTemplateName"))]
-    pub fn go_back_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.goRightTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "goRightTemplateName")
-    )]
-    pub fn go_right_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.goLeftTemplateName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "goLeftTemplateName"))]
-    pub fn go_left_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.rightFacingTriangleTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "rightFacingTriangleTemplateName")
-    )]
-    pub fn right_facing_triangle_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.leftFacingTriangleTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "leftFacingTriangleTemplateName")
-    )]
-    pub fn left_facing_triangle_template_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.mobileMeName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mobileMeName"))]
-    pub fn mobile_me_name(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `AppKit.NSImage.multipleDocumentsName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "multipleDocumentsName")
-    )]
-    pub fn multiple_documents_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.pathTemplateName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pathTemplateName"))]
+    pub fn path_template_name(platform: Platform) -> String {
         platform.never()
     }
 }

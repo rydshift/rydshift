@@ -3,157 +3,189 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFontDescriptorVariationKey {
-    /// `AppKit.NSFontDescriptor.VariationKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorVariationKey {
-        let _ = raw_value;
-        platform.never()
-    }
+impl NsFontDescriptorSymbolicTraits {
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.italic`.
+    pub const ITALIC: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(1);
 
-    /// `AppKit.NSFontDescriptor.VariationKey.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "identifier"))]
-    pub fn identifier(platform: Platform) -> NsFontDescriptorVariationKey {
-        platform.never()
-    }
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.bold`.
+    pub const BOLD: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(2);
 
-    /// `AppKit.NSFontDescriptor.VariationKey.minimumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "minimumValue"))]
-    pub fn minimum_value(platform: Platform) -> NsFontDescriptorVariationKey {
-        platform.never()
-    }
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.expanded`.
+    pub const EXPANDED: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(32);
 
-    /// `AppKit.NSFontDescriptor.VariationKey.maximumValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximumValue"))]
-    pub fn maximum_value(platform: Platform) -> NsFontDescriptorVariationKey {
-        platform.never()
-    }
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.condensed`.
+    pub const CONDENSED: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(64);
 
-    /// `AppKit.NSFontDescriptor.VariationKey.defaultValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultValue"))]
-    pub fn default_value(platform: Platform) -> NsFontDescriptorVariationKey {
-        platform.never()
-    }
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.monoSpace`.
+    pub const MONO_SPACE: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(1024);
 
-    /// `AppKit.NSFontDescriptor.VariationKey.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "name"))]
-    pub fn name(platform: Platform) -> NsFontDescriptorVariationKey {
-        platform.never()
-    }
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.vertical`.
+    pub const VERTICAL: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(2048);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.UIOptimized`.
+    pub const UI_OPTIMIZED: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(4096);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.tightLeading`.
+    pub const TIGHT_LEADING: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(32768);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.looseLeading`.
+    pub const LOOSE_LEADING: NsFontDescriptorSymbolicTraits = NsFontDescriptorSymbolicTraits(65536);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classMask`.
+    pub const CLASS_MASK: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(4026531840);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classOldStyleSerifs`.
+    pub const CLASS_OLD_STYLE_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(268435456);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classTransitionalSerifs`.
+    pub const CLASS_TRANSITIONAL_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(536870912);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classModernSerifs`.
+    pub const CLASS_MODERN_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(805306368);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classClarendonSerifs`.
+    pub const CLASS_CLARENDON_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(1073741824);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSlabSerifs`.
+    pub const CLASS_SLAB_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(1342177280);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classFreeformSerifs`.
+    pub const CLASS_FREEFORM_SERIFS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(1879048192);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSansSerif`.
+    pub const CLASS_SANS_SERIF: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(2147483648);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classOrnamentals`.
+    pub const CLASS_ORNAMENTALS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(2415919104);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classScripts`.
+    pub const CLASS_SCRIPTS: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(2684354560);
+
+    /// `AppKit.NSFontDescriptor.SymbolicTraits.classSymbolic`.
+    pub const CLASS_SYMBOLIC: NsFontDescriptorSymbolicTraits =
+        NsFontDescriptorSymbolicTraits(3221225472);
 }
 
-/// `AppKit.NSFontManager`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFontManager"))]
-pub struct NsFontManager {
+/// `AppKit.NSFontDescriptor.SystemDesign`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.SystemDesign")
+)]
+pub struct NsFontDescriptorSystemDesign {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsFontManager {
+impl Clone for NsFontDescriptorSystemDesign {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsFontManager {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+impl NsFontDescriptorSystemDesign {
+    /// `AppKit.NSFontDescriptor.SystemDesign.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorSystemDesign {
+        let _ = raw_value;
+        platform.never()
     }
 
-    /// The value, where `object` is a `AppKit.NSFontManager`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFontManager> {
-        let _ = object;
-        None
+    /// `AppKit.NSFontDescriptor.SystemDesign.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFontManager) -> bool {
-        let _ = other;
+    /// `AppKit.NSFontDescriptor.SystemDesign.serif`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "serif"))]
+    pub fn serif(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SystemDesign.monospaced`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monospaced"))]
+    pub fn monospaced(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontDescriptor.SystemDesign.rounded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rounded"))]
+    pub fn rounded(platform: Platform) -> NsFontDescriptorSystemDesign {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSFontDescriptor.TraitKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.TraitKey")
+)]
+pub struct NsFontDescriptorTraitKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontDescriptorTraitKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsFontManager {
-    /// `AppKit.NSFontManager.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> NsFontManager {
+impl NsFontDescriptorTraitKey {
+    /// `AppKit.NSFontDescriptor.TraitKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontDescriptorTraitKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSFontManager.isMultiple`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMultiple"))]
-    pub fn is_multiple(&self) -> bool {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.symbolic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "symbolic"))]
+    pub fn symbolic(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFontManager.selectedFont`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedFont"))]
-    pub fn selected_font(&self) -> Option<NsFont> {
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.weight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "weight"))]
+    pub fn weight(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFontManager.setSelectedFont(_:isMultiple:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setSelectedFont(_:isMultiple:)")
-    )]
-    pub fn set_selected_font(&self, font_obj: &NsFont, flag: bool) {
-        let _ = (font_obj, flag);
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.width`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "width"))]
+    pub fn width(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFontManager.setFontMenu(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setFontMenu(_:)"))]
-    pub fn set_font_menu(&self, new_menu: &NsMenu) {
-        let _ = new_menu;
-        match self.absent {}
+    /// `AppKit.NSFontDescriptor.TraitKey.slant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slant"))]
+    pub fn slant(platform: Platform) -> NsFontDescriptorTraitKey {
+        platform.never()
     }
+}
 
-    /// `AppKit.NSFontManager.fontMenu(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fontMenu(_:)"))]
-    pub fn font_menu(&self, create: bool) -> Option<NsMenu> {
-        let _ = create;
-        match self.absent {}
-    }
+/// `AppKit.NSFontDescriptor.VariationKey`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontDescriptor.VariationKey")
+)]
+pub struct NsFontDescriptorVariationKey {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSFontManager.fontPanel(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "fontPanel(_:)"))]
-    pub fn font_panel(&self, create: bool) -> Option<NsFontPanel> {
-        let _ = create;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.font(withFamily:traits:weight:size:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "font(withFamily:traits:weight:size:)")
-    )]
-    pub fn font(
-        &self,
-        family: &str,
-        traits: NsFontTraitMask,
-        weight: isize,
-        size: f64,
-    ) -> Option<NsFont> {
-        let _ = (family, traits, weight, size);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.traits(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "traits(of:)"))]
-    pub fn traits(&self, font_obj: &NsFont) -> NsFontTraitMask {
-        let _ = font_obj;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontManager.weight(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "weight(of:)"))]
-    pub fn weight(&self, font_obj: &NsFont) -> isize {
-        let _ = font_obj;
+impl Clone for NsFontDescriptorVariationKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

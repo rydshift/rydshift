@@ -3,209 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPrintPanel {
-    /// `AppKit.NSPrintPanel.accessoryControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryControllers"))]
-    pub fn accessory_controllers(&self) -> Vec<NsViewController> {
+impl NsPrintOperation {
+    /// `AppKit.NSPrintOperation.pdfPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfPanel"))]
+    pub fn pdf_panel(&self) -> NspdfPanel {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
-    pub fn options(&self) -> NsPrintPanelOptions {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPrintPanel.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options", set))]
-    pub fn set_options(&self, value: NsPrintPanelOptions) {
+    /// Sets `AppKit.NSPrintOperation.pdfPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pdfPanel", set))]
+    pub fn set_pdf_panel(&self, value: &NspdfPanel) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.setDefaultButtonTitle(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setDefaultButtonTitle(_:)"))]
-    pub fn set_default_button_title(&self, default_button_title: Option<&str>) {
-        let _ = default_button_title;
+    /// `AppKit.NSPrintOperation.canSpawnSeparateThread`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canSpawnSeparateThread"))]
+    pub fn can_spawn_separate_thread(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.defaultButtonTitle()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "defaultButtonTitle()"))]
-    pub fn default_button_title(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPrintPanel.jobStyleHint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobStyleHint"))]
-    pub fn job_style_hint(&self) -> Option<NsPrintPanelJobStyleHint> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSPrintPanel.jobStyleHint`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "jobStyleHint", set))]
-    pub fn set_job_style_hint(&self, value: Option<&NsPrintPanelJobStyleHint>) {
+    /// Sets `AppKit.NSPrintOperation.canSpawnSeparateThread`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canSpawnSeparateThread", set)
+    )]
+    pub fn set_can_spawn_separate_thread(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.runModal(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal(with:)"))]
-    pub fn run_modal_with(&self, print_info: &NsPrintInfo) -> isize {
-        let _ = print_info;
+    /// `AppKit.NSPrintOperation.pageOrder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageOrder"))]
+    pub fn page_order(&self) -> NsPrintOperationPageOrder {
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.runModal()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal()"))]
-    pub fn run_modal(&self) -> isize {
+    /// Sets `AppKit.NSPrintOperation.pageOrder`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageOrder", set))]
+    pub fn set_page_order(&self, value: NsPrintOperationPageOrder) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPrintPanel.printInfo`.
+    /// `AppKit.NSPrintOperation.run()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "run()"))]
+    pub fn run(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.view`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
+    pub fn view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.printInfo`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo"))]
     pub fn print_info(&self) -> NsPrintInfo {
         match self.absent {}
     }
+
+    /// Sets `AppKit.NSPrintOperation.printInfo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "printInfo", set))]
+    pub fn set_print_info(&self, value: &NsPrintInfo) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsPrintOperation {
+    /// `AppKit.NSPrintOperation.context`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "context"))]
+    pub fn context(&self) -> Option<NsGraphicsContext> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.pageRange`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pageRange"))]
+    pub fn page_range(&self) -> NsRange {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.currentPage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentPage"))]
+    pub fn current_page(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.createContext()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "createContext()"))]
+    pub fn create_context(&self) -> Option<NsGraphicsContext> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.destroyContext()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "destroyContext()"))]
+    pub fn destroy_context(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.deliverResult()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deliverResult()"))]
+    pub fn deliver_result(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.cleanUp()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cleanUp()"))]
+    pub fn clean_up(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPrintOperation.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsPrintOperation {
+        main.never()
+    }
+}
+
+/// `AppKit.NSPrintOperation.PageOrder`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSPrintOperation.PageOrder")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPrintOperationPageOrder(pub isize);
+
+impl NsPrintOperationPageOrder {
+    /// `AppKit.NSPrintOperation.PageOrder.descendingPageOrder`.
+    pub const DESCENDING_PAGE_ORDER: NsPrintOperationPageOrder = NsPrintOperationPageOrder(-1);
+
+    /// `AppKit.NSPrintOperation.PageOrder.specialPageOrder`.
+    pub const SPECIAL_PAGE_ORDER: NsPrintOperationPageOrder = NsPrintOperationPageOrder(0);
+
+    /// `AppKit.NSPrintOperation.PageOrder.ascendingPageOrder`.
+    pub const ASCENDING_PAGE_ORDER: NsPrintOperationPageOrder = NsPrintOperationPageOrder(1);
+
+    /// `AppKit.NSPrintOperation.PageOrder.unknownPageOrder`.
+    pub const UNKNOWN_PAGE_ORDER: NsPrintOperationPageOrder = NsPrintOperationPageOrder(2);
+}
+
+/// `AppKit.NSPrintOperation.RenderingQuality`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSPrintOperation.RenderingQuality")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPrintOperationRenderingQuality(pub isize);
+
+impl NsPrintOperationRenderingQuality {
+    /// `AppKit.NSPrintOperation.RenderingQuality.best`.
+    pub const BEST: NsPrintOperationRenderingQuality = NsPrintOperationRenderingQuality(0);
+
+    /// `AppKit.NSPrintOperation.RenderingQuality.responsive`.
+    pub const RESPONSIVE: NsPrintOperationRenderingQuality = NsPrintOperationRenderingQuality(1);
+}
+
+/// `AppKit.NSPrintPanel`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSPrintPanel", main_actor)
+)]
+pub struct NsPrintPanel {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsPrintPanel {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
 }
 
 impl NsPrintPanel {
-    /// `AppKit.NSPrintPanel.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPrintPanel {
-        main.never()
-    }
-}
-
-/// `any AppKit.NSPrintPanelAccessorizing`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSPrintPanelAccessorizing")
-)]
-pub struct AnyNsPrintPanelAccessorizing {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsPrintPanelAccessorizing {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
-}
 
-impl AnyNsPrintPanelAccessorizing {
+    /// The value, where `object` is a `AppKit.NSPrintPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPrintPanel> {
+        let _ = object;
+        None
+    }
+
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsPrintPanelAccessorizing) -> bool {
+    pub fn identical(&self, other: &NsPrintPanel) -> bool {
         let _ = other;
         match self.absent {}
-    }
-}
-
-/// `AppKit.NSPrintPanel.AccessorySummaryKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrintPanel.AccessorySummaryKey")
-)]
-pub struct NsPrintPanelAccessorySummaryKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrintPanelAccessorySummaryKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsPrintPanelAccessorySummaryKey {
-    /// `AppKit.NSPrintPanel.AccessorySummaryKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsPrintPanelAccessorySummaryKey {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.AccessorySummaryKey.itemName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "itemName", main_actor)
-    )]
-    pub fn item_name(main: MainThread) -> NsPrintPanelAccessorySummaryKey {
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.AccessorySummaryKey.itemDescription`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "itemDescription", main_actor)
-    )]
-    pub fn item_description(main: MainThread) -> NsPrintPanelAccessorySummaryKey {
-        main.never()
-    }
-}
-
-/// `AppKit.NSPrintPanel.JobStyleHint`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPrintPanel.JobStyleHint")
-)]
-pub struct NsPrintPanelJobStyleHint {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPrintPanelJobStyleHint {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsPrintPanelJobStyleHint {
-    /// `AppKit.NSPrintPanel.JobStyleHint.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsPrintPanelJobStyleHint {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.JobStyleHint.photo`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "photo", main_actor))]
-    pub fn photo(main: MainThread) -> NsPrintPanelJobStyleHint {
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.JobStyleHint.allPresets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "allPresets", main_actor)
-    )]
-    pub fn all_presets(main: MainThread) -> NsPrintPanelJobStyleHint {
-        main.never()
-    }
-
-    /// `AppKit.NSPrintPanel.JobStyleHint.noPresets`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "noPresets", main_actor)
-    )]
-    pub fn no_presets(main: MainThread) -> NsPrintPanelJobStyleHint {
-        main.never()
-    }
-}
-
-/// `AppKit.NSPrintPanel.Options`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSPrintPanel.Options", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsPrintPanelOptions(pub usize);
-
-impl std::ops::BitOr for NsPrintPanelOptions {
-    type Output = NsPrintPanelOptions;
-
-    fn bitor(self, other: NsPrintPanelOptions) -> NsPrintPanelOptions {
-        NsPrintPanelOptions(self.0 | other.0)
     }
 }

@@ -3,196 +3,214 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPasteboard {
-    /// `AppKit.NSPasteboard.index(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
-    pub fn index_(&self, pasteboard_item: &NsPasteboardItem) -> isize {
-        let _ = pasteboard_item;
+impl NsParagraphStyle {
+    /// `AppKit.NSParagraphStyle.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsParagraphStyle> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSParagraphStyle.alignment`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignment"))]
+    pub fn alignment(&self) -> NsTextAlignment {
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.canReadItem(withDataConformingToTypes:)`.
+    /// `AppKit.NSParagraphStyle.tighteningFactorForTruncation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "canReadItem(withDataConformingToTypes:)")
+        rydshift_tool::apple(property = "tighteningFactorForTruncation")
     )]
-    pub fn can_read_item(&self, types: &[&str]) -> bool {
-        let _ = types;
+    pub fn tightening_factor_for_truncation(&self) -> f32 {
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.declareTypes(_:owner:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "declareTypes(_:owner:)"))]
-    pub fn declare_types(
-        &self,
-        new_types: &[&NsPasteboardPasteboardType],
-        new_owner: Option<&NsObject>,
-    ) -> isize {
-        let _ = (new_types, new_owner);
+    /// `AppKit.NSParagraphStyle.textBlocks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textBlocks"))]
+    pub fn text_blocks(&self) -> Vec<NsTextBlock> {
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.addTypes(_:owner:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTypes(_:owner:)"))]
-    pub fn add_types(
-        &self,
-        new_types: &[&NsPasteboardPasteboardType],
-        new_owner: Option<&NsObject>,
-    ) -> isize {
-        let _ = (new_types, new_owner);
+    /// `AppKit.NSParagraphStyle.headerLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "headerLevel"))]
+    pub fn header_level(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSPasteboard.types`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "types"))]
-    pub fn types(&self) -> Option<Vec<NsPasteboardPasteboardType>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.availableType(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "availableType(from:)"))]
-    pub fn available_type(
-        &self,
-        types: &[&NsPasteboardPasteboardType],
-    ) -> Option<NsPasteboardPasteboardType> {
-        let _ = types;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.setData(_:forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setData(_:forType:)"))]
-    pub fn set_data(&self, data: Option<&[u8]>, data_type: &NsPasteboardPasteboardType) -> bool {
-        let _ = (data, data_type);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.setPropertyList(_:forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPropertyList(_:forType:)"))]
-    pub fn set_property_list(
-        &self,
-        plist: &NsObject,
-        data_type: &NsPasteboardPasteboardType,
-    ) -> bool {
-        let _ = (plist, data_type);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.setString(_:forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setString(_:forType:)"))]
-    pub fn set_string(&self, string: &str, data_type: &NsPasteboardPasteboardType) -> bool {
-        let _ = (string, data_type);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.data(forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forType:)"))]
-    pub fn data(&self, data_type: &NsPasteboardPasteboardType) -> Option<Vec<u8>> {
-        let _ = data_type;
-        match self.absent {}
-    }
-}
-
-impl NsPasteboard {
-    /// `AppKit.NSPasteboard.string(forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(forType:)"))]
-    pub fn string(&self, data_type: &NsPasteboardPasteboardType) -> Option<String> {
-        let _ = data_type;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.types(filterableTo:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "types(filterableTo:)"))]
-    pub fn types_filterable_to(
-        platform: Platform,
-        type_: &NsPasteboardPasteboardType,
-    ) -> Vec<NsPasteboardPasteboardType> {
-        let _ = type_;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.init(byFilteringFile:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(byFilteringFile:)"))]
-    pub fn with_by_filtering_file(platform: Platform, filename: &str) -> NsPasteboard {
-        let _ = filename;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.init(byFilteringData:ofType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(byFilteringData:ofType:)"))]
-    pub fn with_by_filtering_data_of_type(
-        platform: Platform,
-        data: &[u8],
-        type_: &NsPasteboardPasteboardType,
-    ) -> NsPasteboard {
-        let _ = (data, type_);
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.init(byFilteringTypesIn:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(byFilteringTypesIn:)"))]
-    pub fn with_by_filtering_types_in(platform: Platform, pboard: &NsPasteboard) -> NsPasteboard {
-        let _ = pboard;
-        platform.never()
-    }
-
-    /// `AppKit.NSPasteboard.writeFileContents(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeFileContents(_:)"))]
-    pub fn write_file_contents(&self, filename: &str) -> bool {
-        let _ = filename;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.readFileContentsType(_:toFile:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "readFileContentsType(_:toFile:)")
-    )]
-    pub fn read_file_contents_type(
-        &self,
-        type_: Option<&NsPasteboardPasteboardType>,
-        filename: &str,
-    ) -> Option<String> {
-        let _ = (type_, filename);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.write(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "write(_:)"))]
-    pub fn write(&self, wrapper: &FileWrapper) -> bool {
-        let _ = wrapper;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.readFileWrapper()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "readFileWrapper()"))]
-    pub fn read_file_wrapper(&self) -> Option<FileWrapper> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPasteboard.init()`.
+    /// `AppKit.NSParagraphStyle.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsPasteboard {
+    pub fn new(platform: Platform) -> NsParagraphStyle {
+        platform.never()
+    }
+
+    /// `AppKit.NSParagraphStyle.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSParagraphStyle.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `AppKit.NSPasteboard.ContentsOptions`.
+/// `AppKit.NSParagraphStyle.LineBreakStrategy`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSPasteboard.ContentsOptions", options)
+    rydshift_tool::apple(raw = "AppKit.NSParagraphStyle.LineBreakStrategy", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsPasteboardContentsOptions(pub usize);
+pub struct NsParagraphStyleLineBreakStrategy(pub usize);
 
-impl std::ops::BitOr for NsPasteboardContentsOptions {
-    type Output = NsPasteboardContentsOptions;
+impl std::ops::BitOr for NsParagraphStyleLineBreakStrategy {
+    type Output = NsParagraphStyleLineBreakStrategy;
 
-    fn bitor(self, other: NsPasteboardContentsOptions) -> NsPasteboardContentsOptions {
-        NsPasteboardContentsOptions(self.0 | other.0)
+    fn bitor(self, other: NsParagraphStyleLineBreakStrategy) -> NsParagraphStyleLineBreakStrategy {
+        NsParagraphStyleLineBreakStrategy(self.0 | other.0)
     }
 }
 
-impl NsPasteboardContentsOptions {
-    /// `AppKit.NSPasteboard.ContentsOptions.currentHostOnly`.
-    pub const CURRENT_HOST_ONLY: NsPasteboardContentsOptions = NsPasteboardContentsOptions(1);
+impl NsParagraphStyleLineBreakStrategy {
+    /// `AppKit.NSParagraphStyle.LineBreakStrategy.pushOut`.
+    pub const PUSH_OUT: NsParagraphStyleLineBreakStrategy = NsParagraphStyleLineBreakStrategy(1);
+
+    /// `AppKit.NSParagraphStyle.LineBreakStrategy.hangulWordPriority`.
+    pub const HANGUL_WORD_PRIORITY: NsParagraphStyleLineBreakStrategy =
+        NsParagraphStyleLineBreakStrategy(2);
+
+    /// `AppKit.NSParagraphStyle.LineBreakStrategy.standard`.
+    pub const STANDARD: NsParagraphStyleLineBreakStrategy =
+        NsParagraphStyleLineBreakStrategy(65535);
+}
+
+/// `AppKit.NSParagraphStyle.TextTabType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSParagraphStyle.TextTabType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsParagraphStyleTextTabType(pub usize);
+
+impl NsParagraphStyleTextTabType {
+    /// `AppKit.NSParagraphStyle.TextTabType.leftTabStopType`.
+    pub const LEFT_TAB_STOP_TYPE: NsParagraphStyleTextTabType = NsParagraphStyleTextTabType(0);
+
+    /// `AppKit.NSParagraphStyle.TextTabType.rightTabStopType`.
+    pub const RIGHT_TAB_STOP_TYPE: NsParagraphStyleTextTabType = NsParagraphStyleTextTabType(1);
+
+    /// `AppKit.NSParagraphStyle.TextTabType.centerTabStopType`.
+    pub const CENTER_TAB_STOP_TYPE: NsParagraphStyleTextTabType = NsParagraphStyleTextTabType(2);
+
+    /// `AppKit.NSParagraphStyle.TextTabType.decimalTabStopType`.
+    pub const DECIMAL_TAB_STOP_TYPE: NsParagraphStyleTextTabType = NsParagraphStyleTextTabType(3);
+}
+
+/// `AppKit.NSPasteboard`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSPasteboard"))]
+pub struct NsPasteboard {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsPasteboard {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsPasteboard {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSPasteboard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsPasteboard> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsPasteboard) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsPasteboard {
+    /// `AppKit.NSPasteboard.general`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "general"))]
+    pub fn general(platform: Platform) -> NsPasteboard {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.init(name:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:)"))]
+    pub fn with_name(platform: Platform, name: &NsPasteboardName) -> NsPasteboard {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.withUniqueName()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "withUniqueName()"))]
+    pub fn with_unique_name(platform: Platform) -> NsPasteboard {
+        platform.never()
+    }
+
+    /// `AppKit.NSPasteboard.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> NsPasteboardName {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPasteboard.changeCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "changeCount"))]
+    pub fn change_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPasteboard.releaseGlobally()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "releaseGlobally()"))]
+    pub fn release_globally(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPasteboard.prepareForNewContents(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "prepareForNewContents(with:)")
+    )]
+    pub fn prepare_for_new_contents(&self, options: NsPasteboardContentsOptions) -> isize {
+        let _ = options;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPasteboard.clearContents()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearContents()"))]
+    pub fn clear_contents(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPasteboard.writeObjects(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "writeObjects(_:)"))]
+    pub fn write_objects(&self, objects: &[&AnyNsPasteboardWriting]) -> bool {
+        let _ = objects;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPasteboard.pasteboardItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pasteboardItems"))]
+    pub fn pasteboard_items(&self) -> Option<Vec<NsPasteboardItem>> {
+        match self.absent {}
+    }
 }

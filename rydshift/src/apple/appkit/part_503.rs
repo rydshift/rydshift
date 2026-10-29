@@ -3,155 +3,70 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTouchBar {
-    /// Sets `AppKit.NSTouchBar.principalItemIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "principalItemIdentifier", set)
-    )]
-    pub fn set_principal_item_identifier(&self, value: Option<&NsTouchBarItemIdentifier>) {
-        let _ = value;
+impl NsTouch {
+    /// `AppKit.NSTouch.phase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
+    pub fn phase(&self) -> NsTouchPhase {
         match self.absent {}
     }
 
-    /// `AppKit.NSTouchBar.escapeKeyReplacementItemIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "escapeKeyReplacementItemIdentifier")
-    )]
-    pub fn escape_key_replacement_item_identifier(&self) -> Option<NsTouchBarItemIdentifier> {
+    /// `AppKit.NSTouch.normalizedPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "normalizedPosition"))]
+    pub fn normalized_position(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTouchBar.escapeKeyReplacementItemIdentifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "escapeKeyReplacementItemIdentifier", set)
-    )]
-    pub fn set_escape_key_replacement_item_identifier(
-        &self,
-        value: Option<&NsTouchBarItemIdentifier>,
-    ) {
-        let _ = value;
+    /// `AppKit.NSTouch.isResting`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isResting"))]
+    pub fn is_resting(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTouchBar.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsTouchBarDelegate> {
+    /// `AppKit.NSTouch.deviceSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deviceSize"))]
+    pub fn device_size(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTouchBar.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsTouchBarDelegate>) {
-        let _ = value;
+    /// `AppKit.NSTouch.type`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "type"))]
+    pub fn type_(&self) -> NsTouchTouchType {
         match self.absent {}
     }
 
-    /// `AppKit.NSTouchBar.item(forIdentifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "item(forIdentifier:)"))]
-    pub fn item(&self, identifier: &NsTouchBarItemIdentifier) -> Option<NsTouchBarItem> {
-        let _ = identifier;
+    /// `AppKit.NSTouch.location(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "location(in:)"))]
+    pub fn location(&self, view: Option<&NsView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSTouchBar.isVisible`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVisible"))]
-    pub fn is_visible(&self) -> bool {
+    /// `AppKit.NSTouch.previousLocation(in:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "previousLocation(in:)"))]
+    pub fn previous_location(&self, view: Option<&NsView>) -> CgPoint {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSTouchBar.isAutomaticCustomizeTouchBarMenuItemEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isAutomaticCustomizeTouchBarMenuItemEnabled")
-    )]
-    pub fn is_automatic_customize_touch_bar_menu_item_enabled(main: MainThread) -> bool {
-        main.never()
-    }
-
-    /// Sets `AppKit.NSTouchBar.isAutomaticCustomizeTouchBarMenuItemEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isAutomaticCustomizeTouchBarMenuItemEnabled", set)
-    )]
-    pub fn set_is_automatic_customize_touch_bar_menu_item_enabled(main: MainThread, value: bool) {
-        let _ = value;
-        main.never()
-    }
-
-    /// `AppKit.NSTouchBar.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
+    /// `AppKit.NSTouch.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsTouch {
+        platform.never()
     }
 }
 
-/// `any AppKit.NSTouchBarDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSTouchBarDelegate"))]
-pub struct AnyNsTouchBarDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsTouchBarDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsTouchBarDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsTouchBarDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsTouchBarDelegate {
-    /// An object that conforms to `AppKit.NSTouchBarDelegate` by `value`'s impl of `NsTouchBarDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsTouchBarDelegate>(main: MainThread, value: T) -> AnyNsTouchBarDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `AppKit.NSTouchBarDelegate`, which a type conforms to through an adapter: `AnyNsTouchBarDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSTouchBarDelegate"))]
-pub trait NsTouchBarDelegate: Sized + 'static {
-    /// `AppKit.NSTouchBarDelegate.touchBar(_:makeItemForIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(requirement = "touchBar(_:makeItemForIdentifier:)")
-    )]
-    fn touch_bar(
-        &self,
-        main: MainThread,
-        touch_bar: NsTouchBar,
-        identifier: NsTouchBarItemIdentifier,
-    ) -> Option<NsTouchBarItem> {
-        let _ = (touch_bar, identifier);
-        main.never()
-    }
-}
-
-/// `AppKit.NSTouchBarItem`.
+/// `AppKit.NSTouchBar`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTouchBarItem", main_actor)
+    rydshift_tool::apple(class = "AppKit.NSTouchBar", main_actor)
 )]
-pub struct NsTouchBarItem {
+pub struct NsTouchBar {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTouchBarItem {
+impl Clone for NsTouchBar {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -159,24 +74,105 @@ impl Clone for NsTouchBarItem {
     }
 }
 
-impl NsTouchBarItem {
+impl NsTouchBar {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTouchBarItem`.
+    /// The value, where `object` is a `AppKit.NSTouchBar`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTouchBarItem> {
+    pub fn downcast(object: &NsObject) -> Option<NsTouchBar> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTouchBarItem) -> bool {
+    pub fn identical(&self, other: &NsTouchBar) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsTouchBar {
+    /// `AppKit.NSTouchBar.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsTouchBar {
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBar.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsTouchBar> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSTouchBar.customizationAllowedItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationAllowedItemIdentifiers")
+    )]
+    pub fn customization_allowed_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTouchBar.customizationAllowedItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationAllowedItemIdentifiers", set)
+    )]
+    pub fn set_customization_allowed_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTouchBar.customizationRequiredItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationRequiredItemIdentifiers")
+    )]
+    pub fn customization_required_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTouchBar.customizationRequiredItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "customizationRequiredItemIdentifiers", set)
+    )]
+    pub fn set_customization_required_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTouchBar.defaultItemIdentifiers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultItemIdentifiers"))]
+    pub fn default_item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTouchBar.defaultItemIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "defaultItemIdentifiers", set)
+    )]
+    pub fn set_default_item_identifiers(&self, value: &[&NsTouchBarItemIdentifier]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTouchBar.itemIdentifiers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "itemIdentifiers"))]
+    pub fn item_identifiers(&self) -> Vec<NsTouchBarItemIdentifier> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTouchBar.principalItemIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "principalItemIdentifier"))]
+    pub fn principal_item_identifier(&self) -> Option<NsTouchBarItemIdentifier> {
         match self.absent {}
     }
 }

@@ -3,100 +3,98 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsTitlebarAccessoryViewController {
-    /// `AppKit.NSTitlebarAccessoryViewController.viewDidDisappear()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear()"))]
-    pub fn view_did_disappear(&self) {
+impl NsTintConfiguration {
+    /// `AppKit.NSTintConfiguration.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> NsTintConfiguration {
+        platform.never()
+    }
+
+    /// `AppKit.NSTintConfiguration.monochrome`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monochrome"))]
+    pub fn monochrome(platform: Platform) -> NsTintConfiguration {
+        platform.never()
+    }
+
+    /// `AppKit.NSTintConfiguration.init(preferredColor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(preferredColor:)"))]
+    pub fn with_preferred_color(platform: Platform, color: &NsColor) -> NsTintConfiguration {
+        let _ = color;
+        platform.never()
+    }
+
+    /// `AppKit.NSTintConfiguration.init(fixedColor:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(fixedColor:)"))]
+    pub fn with_fixed_color(platform: Platform, color: &NsColor) -> NsTintConfiguration {
+        let _ = color;
+        platform.never()
+    }
+
+    /// `AppKit.NSTintConfiguration.baseTintColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baseTintColor"))]
+    pub fn base_tint_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// `AppKit.NSTitlebarAccessoryViewController.init(coder:)`.
+    /// `AppKit.NSTintConfiguration.equivalentContentTintColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "equivalentContentTintColor")
+    )]
+    pub fn equivalent_content_tint_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTintConfiguration.adaptsToUserAccentColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "adaptsToUserAccentColor"))]
+    pub fn adapts_to_user_accent_color(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTintConfiguration.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(
-        main: MainThread,
-        coder: &NsCoder,
-    ) -> Option<NsTitlebarAccessoryViewController> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTintConfiguration> {
         let _ = coder;
-        main.never()
+        platform.never()
     }
 
-    /// `AppKit.NSTitlebarAccessoryViewController.init()`.
+    /// `AppKit.NSTintConfiguration.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsTitlebarAccessoryViewController {
-        main.never()
+    pub fn new(platform: Platform) -> NsTintConfiguration {
+        platform.never()
     }
 
-    /// `AppKit.NSTitlebarAccessoryViewController.animator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "animator()"))]
-    pub fn animator(&self) -> NsTitlebarAccessoryViewController {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.animationShouldStart(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "animationShouldStart(_:)", nonisolated)
-    )]
-    pub fn animation_should_start(&self, animation: &NsAnimation) -> bool {
-        let _ = animation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.animationDidStop(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "animationDidStop(_:)", nonisolated)
-    )]
-    pub fn animation_did_stop(&self, animation: &NsAnimation) {
-        let _ = animation;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTitlebarAccessoryViewController.animationDidEnd(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "animationDidEnd(_:)", nonisolated)
-    )]
-    pub fn animation_did_end(&self, animation: &NsAnimation) {
-        let _ = animation;
+    /// `AppKit.NSTintConfiguration.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSTitlebarSeparatorStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSTitlebarSeparatorStyle")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsTitlebarSeparatorStyle(pub isize);
-
-impl NsTitlebarSeparatorStyle {
-    /// `AppKit.NSTitlebarSeparatorStyle.automatic`.
-    pub const AUTOMATIC: NsTitlebarSeparatorStyle = NsTitlebarSeparatorStyle(0);
-
-    /// `AppKit.NSTitlebarSeparatorStyle.none`.
-    pub const NONE: NsTitlebarSeparatorStyle = NsTitlebarSeparatorStyle(1);
-
-    /// `AppKit.NSTitlebarSeparatorStyle.line`.
-    pub const LINE: NsTitlebarSeparatorStyle = NsTitlebarSeparatorStyle(2);
-
-    /// `AppKit.NSTitlebarSeparatorStyle.shadow`.
-    pub const SHADOW: NsTitlebarSeparatorStyle = NsTitlebarSeparatorStyle(3);
+impl NsTintConfiguration {
+    /// `AppKit.NSTintConfiguration.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
 }
 
-/// `AppKit.NSTokenField`.
+/// `AppKit.NSTitlebarAccessoryViewController`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(class = "AppKit.NSTokenField", main_actor)
+    rydshift_tool::apple(class = "AppKit.NSTitlebarAccessoryViewController", main_actor)
 )]
-pub struct NsTokenField {
+pub struct NsTitlebarAccessoryViewController {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsTokenField {
+impl Clone for NsTitlebarAccessoryViewController {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -104,22 +102,10 @@ impl Clone for NsTokenField {
     }
 }
 
-impl NsTokenField {
-    /// The value as a `AppKit.NSTextField`, a class it descends from.
+impl NsTitlebarAccessoryViewController {
+    /// The value as a `AppKit.NSViewController`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_text_field(&self) -> NsTextField {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSControl`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
-        match self.absent {}
-    }
-
-    /// The value as a `AppKit.NSView`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+    pub fn as_ns_view_controller(&self) -> NsViewController {
         match self.absent {}
     }
 
@@ -135,92 +121,86 @@ impl NsTokenField {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSTokenField`.
+    /// The value, where `object` is a `AppKit.NSTitlebarAccessoryViewController`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsTokenField> {
+    pub fn downcast(object: &NsObject) -> Option<NsTitlebarAccessoryViewController> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsTokenField) -> bool {
+    pub fn identical(&self, other: &NsTitlebarAccessoryViewController) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsTokenField {
-    /// `AppKit.NSTokenField.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsTokenFieldDelegate> {
+impl NsTitlebarAccessoryViewController {
+    /// `AppKit.NSTitlebarAccessoryViewController.layoutAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutAttribute"))]
+    pub fn layout_attribute(&self) -> NsLayoutConstraintAttribute {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTokenField.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsTokenFieldDelegate>) {
+    /// Sets `AppKit.NSTitlebarAccessoryViewController.layoutAttribute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "layoutAttribute", set))]
+    pub fn set_layout_attribute(&self, value: NsLayoutConstraintAttribute) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTokenField.tokenStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenStyle"))]
-    pub fn token_style(&self) -> NsTokenFieldTokenStyle {
+    /// `AppKit.NSTitlebarAccessoryViewController.fullScreenMinHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fullScreenMinHeight"))]
+    pub fn full_screen_min_height(&self) -> f64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTokenField.tokenStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenStyle", set))]
-    pub fn set_token_style(&self, value: NsTokenFieldTokenStyle) {
+    /// Sets `AppKit.NSTitlebarAccessoryViewController.fullScreenMinHeight`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fullScreenMinHeight", set))]
+    pub fn set_full_screen_min_height(&self, value: f64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTokenField.completionDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionDelay"))]
-    pub fn completion_delay(&self) -> f64 {
+    /// `AppKit.NSTitlebarAccessoryViewController.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
+    pub fn is_hidden(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTokenField.completionDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "completionDelay", set))]
-    pub fn set_completion_delay(&self, value: f64) {
+    /// Sets `AppKit.NSTitlebarAccessoryViewController.isHidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
+    pub fn set_is_hidden(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTokenField.defaultCompletionDelay`.
+    /// `AppKit.NSTitlebarAccessoryViewController.automaticallyAdjustsSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "automaticallyAdjustsSize"))]
+    pub fn automatically_adjusts_size(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTitlebarAccessoryViewController.automaticallyAdjustsSize`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "defaultCompletionDelay")
+        rydshift_tool::apple(property = "automaticallyAdjustsSize", set)
     )]
-    pub fn default_completion_delay(main: MainThread) -> f64 {
-        main.never()
-    }
-
-    /// `AppKit.NSTokenField.tokenizingCharacterSet`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tokenizingCharacterSet"))]
-    pub fn tokenizing_character_set(&self) -> Option<CharacterSet> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTokenField.tokenizingCharacterSet`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "tokenizingCharacterSet", set)
-    )]
-    pub fn set_tokenizing_character_set(&self, value: Option<&CharacterSet>) {
+    pub fn set_automatically_adjusts_size(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTokenField.defaultTokenizingCharacterSet`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultTokenizingCharacterSet")
-    )]
-    pub fn default_tokenizing_character_set(main: MainThread) -> CharacterSet {
-        main.never()
+    /// `AppKit.NSTitlebarAccessoryViewController.viewWillAppear()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear()"))]
+    pub fn view_will_appear(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTitlebarAccessoryViewController.viewDidAppear()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear()"))]
+    pub fn view_did_appear(&self) {
+        match self.absent {}
     }
 }

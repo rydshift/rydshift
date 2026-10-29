@@ -4,210 +4,221 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsMatrix {
-    /// `AppKit.NSMatrix.drawsCellBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsCellBackground"))]
-    pub fn draws_cell_background(&self) -> bool {
+    /// `AppKit.NSMatrix.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsMatrix {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSMatrix.init(frame:mode:prototype:numberOfRows:numberOfColumns:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(frame:mode:prototype:numberOfRows:numberOfColumns:)")
+    )]
+    pub fn with_frame_mode_prototype_number_of_rows_number_of_columns(
+        main: MainThread,
+        frame_rect: CgRect,
+        mode: NsMatrixMode,
+        cell: &NsCell,
+        rows_high: isize,
+        cols_wide: isize,
+    ) -> NsMatrix {
+        let _ = (frame_rect, mode, cell, rows_high, cols_wide);
+        main.never()
+    }
+
+    /// `AppKit.NSMatrix.prototype`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prototype"))]
+    pub fn prototype(&self) -> Option<NsCell> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.drawsCellBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsCellBackground", set))]
-    pub fn set_draws_cell_background(&self, value: bool) {
+    /// Sets `AppKit.NSMatrix.prototype`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "prototype", set))]
+    pub fn set_prototype(&self, value: Option<&NsCell>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
-    pub fn draws_background(&self) -> bool {
+    /// `AppKit.NSMatrix.makeCell(atRow:column:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeCell(atRow:column:)"))]
+    pub fn make_cell(&self, row: isize, col: isize) -> NsCell {
+        let _ = (row, col);
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.drawsBackground`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
-    pub fn set_draws_background(&self, value: bool) {
+    /// `AppKit.NSMatrix.mode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode"))]
+    pub fn mode(&self) -> NsMatrixMode {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMatrix.mode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mode", set))]
+    pub fn set_mode(&self, value: NsMatrixMode) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.setState(_:atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setState(_:atRow:column:)"))]
-    pub fn set_state(&self, value: isize, row: isize, col: isize) {
-        let _ = (value, row, col);
+    /// `AppKit.NSMatrix.allowsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection"))]
+    pub fn allows_empty_selection(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.numberOfRows`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRows"))]
-    pub fn number_of_rows(&self) -> isize {
+    /// Sets `AppKit.NSMatrix.allowsEmptySelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsEmptySelection", set))]
+    pub fn set_allows_empty_selection(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.numberOfColumns`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfColumns"))]
-    pub fn number_of_columns(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cell(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(atRow:column:)"))]
-    pub fn cell_at_row_column(&self, row: isize, col: isize) -> Option<NsCell> {
-        let _ = (row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cellFrame(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cellFrame(atRow:column:)"))]
-    pub fn cell_frame(&self, row: isize, col: isize) -> CgRect {
-        let _ = (row, col);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.renewRows(_:columns:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "renewRows(_:columns:)"))]
-    pub fn renew_rows(&self, new_rows: isize, new_cols: isize) {
-        let _ = (new_rows, new_cols);
+    /// `AppKit.NSMatrix.cells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cells"))]
+    pub fn cells(&self) -> Vec<NsCell> {
         match self.absent {}
     }
 }
 
 impl NsMatrix {
-    /// `AppKit.NSMatrix.putCell(_:atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "putCell(_:atRow:column:)"))]
-    pub fn put_cell(&self, new_cell: &NsCell, row: isize, col: isize) {
-        let _ = (new_cell, row, col);
+    /// `AppKit.NSMatrix.selectedCells`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedCells"))]
+    pub fn selected_cells(&self) -> Vec<NsCell> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.addRow()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow()"))]
-    pub fn add_row(&self) {
+    /// `AppKit.NSMatrix.selectedRow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedRow"))]
+    pub fn selected_row(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.addRow(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addRow(with:)"))]
-    pub fn add_row_with(&self, new_cells: &[&NsCell]) {
-        let _ = new_cells;
+    /// `AppKit.NSMatrix.selectedColumn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedColumn"))]
+    pub fn selected_column(&self) -> isize {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.insertRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(_:)"))]
-    pub fn insert_row(&self, row: isize) {
-        let _ = row;
+    /// `AppKit.NSMatrix.isSelectionByRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionByRect"))]
+    pub fn is_selection_by_rect(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.insertRow(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertRow(_:with:)"))]
-    pub fn insert_row_with(&self, row: isize, new_cells: Option<&[&NsCell]>) {
-        let _ = (row, new_cells);
+    /// Sets `AppKit.NSMatrix.isSelectionByRect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectionByRect", set))]
+    pub fn set_is_selection_by_rect(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.removeRow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeRow(_:)"))]
-    pub fn remove_row(&self, row: isize) {
-        let _ = row;
+    /// `AppKit.NSMatrix.setSelectionFrom(_:to:anchor:highlight:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setSelectionFrom(_:to:anchor:highlight:)")
+    )]
+    pub fn set_selection_from(
+        &self,
+        start_pos: isize,
+        end_pos: isize,
+        anchor_pos: isize,
+        lit: bool,
+    ) {
+        let _ = (start_pos, end_pos, anchor_pos, lit);
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.addColumn()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn()"))]
-    pub fn add_column(&self) {
+    /// `AppKit.NSMatrix.deselectSelectedCell()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectSelectedCell()"))]
+    pub fn deselect_selected_cell(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.addColumn(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addColumn(with:)"))]
-    pub fn add_column_with(&self, new_cells: &[&NsCell]) {
-        let _ = new_cells;
+    /// `AppKit.NSMatrix.deselectAllCells()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deselectAllCells()"))]
+    pub fn deselect_all_cells(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.insertColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(_:)"))]
-    pub fn insert_column(&self, column: isize) {
-        let _ = column;
+    /// `AppKit.NSMatrix.selectCell(atRow:column:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectCell(atRow:column:)"))]
+    pub fn select_cell_at_row_column(&self, row: isize, col: isize) {
+        let _ = (row, col);
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.insertColumn(_:with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertColumn(_:with:)"))]
-    pub fn insert_column_with(&self, column: isize, new_cells: Option<&[&NsCell]>) {
-        let _ = (column, new_cells);
+    /// `AppKit.NSMatrix.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
 impl NsMatrix {
-    /// `AppKit.NSMatrix.removeColumn(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeColumn(_:)"))]
-    pub fn remove_column(&self, col: isize) {
-        let _ = col;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMatrix.cell(withTag:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cell(withTag:)"))]
-    pub fn cell_with_tag(&self, tag: isize) -> Option<NsCell> {
+    /// `AppKit.NSMatrix.selectCell(withTag:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectCell(withTag:)"))]
+    pub fn select_cell_with_tag(&self, tag: isize) -> bool {
         let _ = tag;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.autosizesCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosizesCells"))]
-    pub fn autosizes_cells(&self) -> bool {
+    /// `AppKit.NSMatrix.cellSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize"))]
+    pub fn cell_size(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.autosizesCells`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosizesCells", set))]
-    pub fn set_autosizes_cells(&self, value: bool) {
+    /// Sets `AppKit.NSMatrix.cellSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellSize", set))]
+    pub fn set_cell_size(&self, value: CgSize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.sizeToCells()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sizeToCells()"))]
-    pub fn size_to_cells(&self) {
+    /// `AppKit.NSMatrix.intercellSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing"))]
+    pub fn intercell_spacing(&self) -> CgSize {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.setValidateSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValidateSize(_:)"))]
-    pub fn set_validate_size(&self, flag: bool) {
+    /// Sets `AppKit.NSMatrix.intercellSpacing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intercellSpacing", set))]
+    pub fn set_intercell_spacing(&self, value: CgSize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMatrix.setScrollable(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setScrollable(_:)"))]
+    pub fn set_scrollable(&self, flag: bool) {
         let _ = flag;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.drawCell(atRow:column:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawCell(atRow:column:)"))]
-    pub fn draw_cell(&self, row: isize, col: isize) {
-        let _ = (row, col);
+    /// `AppKit.NSMatrix.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.highlightCell(_:atRow:column:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "highlightCell(_:atRow:column:)")
-    )]
-    pub fn highlight_cell(&self, flag: bool, row: isize, col: isize) {
-        let _ = (flag, row, col);
+    /// Sets `AppKit.NSMatrix.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMatrix.isAutoscroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAutoscroll"))]
-    pub fn is_autoscroll(&self) -> bool {
+    /// `AppKit.NSMatrix.cellBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellBackgroundColor"))]
+    pub fn cell_background_color(&self) -> Option<NsColor> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMatrix.isAutoscroll`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAutoscroll", set))]
-    pub fn set_is_autoscroll(&self, value: bool) {
+    /// Sets `AppKit.NSMatrix.cellBackgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cellBackgroundColor", set))]
+    pub fn set_cell_background_color(&self, value: Option<&NsColor>) {
         let _ = value;
         match self.absent {}
     }

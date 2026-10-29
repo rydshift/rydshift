@@ -4,187 +4,208 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextView {
-    /// `AppKit.NSTextView.allowedInputSourceLocales`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedInputSourceLocales"))]
-    pub fn allowed_input_source_locales(&self) -> Option<Vec<String>> {
+    /// `AppKit.NSTextView.allowsUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo"))]
+    pub fn allows_undo(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.allowedInputSourceLocales`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedInputSourceLocales", set)
-    )]
-    pub fn set_allowed_input_source_locales(&self, value: Option<&[&str]>) {
+    /// Sets `AppKit.NSTextView.allowsUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsUndo", set))]
+    pub fn set_allows_undo(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isWritingToolsActive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isWritingToolsActive"))]
-    pub fn is_writing_tools_active(&self) -> bool {
+    /// `AppKit.NSTextView.breakUndoCoalescing()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "breakUndoCoalescing()"))]
+    pub fn break_undo_coalescing(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior"))]
-    pub fn writing_tools_behavior(&self) -> NsWritingToolsBehavior {
+    /// `AppKit.NSTextView.isCoalescingUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isCoalescingUndo"))]
+    pub fn is_coalescing_undo(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.writingToolsBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "writingToolsBehavior", set))]
-    pub fn set_writing_tools_behavior(&self, value: NsWritingToolsBehavior) {
+    /// `AppKit.NSTextView.allowsImageEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsImageEditing"))]
+    pub fn allows_image_editing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.allowsImageEditing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsImageEditing", set))]
+    pub fn set_allows_image_editing(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.allowedWritingToolsResultOptions`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions")
-    )]
-    pub fn allowed_writing_tools_result_options(&self) -> NsWritingToolsResultOptions {
+    /// `AppKit.NSTextView.showFindIndicator(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showFindIndicator(for:)"))]
+    pub fn show_find_indicator(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.allowedWritingToolsResultOptions`.
+    /// `AppKit.NSTextView.usesRolloverButtonForSelection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowedWritingToolsResultOptions", set)
+        rydshift_tool::apple(property = "usesRolloverButtonForSelection")
     )]
-    pub fn set_allowed_writing_tools_result_options(&self, value: NsWritingToolsResultOptions) {
+    pub fn uses_rollover_button_for_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.usesRolloverButtonForSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "usesRolloverButtonForSelection", set)
+    )]
+    pub fn set_uses_rollover_button_for_selection(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.smartInsertDeleteEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "smartInsertDeleteEnabled"))]
-    pub fn smart_insert_delete_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.smartInsertDeleteEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "smartInsertDeleteEnabled", set)
-    )]
-    pub fn set_smart_insert_delete_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartDeleteRange(forProposedRange:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartDeleteRange(forProposedRange:)")
-    )]
-    pub fn smart_delete_range(&self, proposed_char_range: NsRange) -> NsRange {
-        let _ = proposed_char_range;
+    /// `AppKit.NSTextView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyNsTextViewDelegate> {
         match self.absent {}
     }
 }
 
 impl NsTextView {
-    /// `AppKit.NSTextView.toggleSmartInsertDelete(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSmartInsertDelete(_:)"))]
-    pub fn toggle_smart_insert_delete(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartInsert(beforeStringFor:replacing:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartInsert(beforeStringFor:replacing:)")
-    )]
-    pub fn smart_insert_before_string_for_replacing(
-        &self,
-        paste_string: &str,
-        char_range_to_replace: NsRange,
-    ) -> Option<String> {
-        let _ = (paste_string, char_range_to_replace);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.smartInsert(afterStringFor:replacing:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "smartInsert(afterStringFor:replacing:)")
-    )]
-    pub fn smart_insert_after_string_for_replacing(
-        &self,
-        paste_string: &str,
-        char_range_to_replace: NsRange,
-    ) -> Option<String> {
-        let _ = (paste_string, char_range_to_replace);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled")
-    )]
-    pub fn is_automatic_quote_substitution_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.isAutomaticQuoteSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticQuoteSubstitutionEnabled", set)
-    )]
-    pub fn set_is_automatic_quote_substitution_enabled(&self, value: bool) {
+    /// Sets `AppKit.NSTextView.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyNsTextViewDelegate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticQuoteSubstitution(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticQuoteSubstitution(_:)")
-    )]
-    pub fn toggle_automatic_quote_substitution(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextView.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable"))]
+    pub fn is_editable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled")
-    )]
-    pub fn is_automatic_link_detection_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.isAutomaticLinkDetectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticLinkDetectionEnabled", set)
-    )]
-    pub fn set_is_automatic_link_detection_enabled(&self, value: bool) {
+    /// Sets `AppKit.NSTextView.isEditable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEditable", set))]
+    pub fn set_is_editable(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.toggleAutomaticLinkDetection(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticLinkDetection(_:)")
-    )]
-    pub fn toggle_automatic_link_detection(&self, sender: Option<&NsObject>) {
-        let _ = sender;
+    /// `AppKit.NSTextView.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable"))]
+    pub fn is_selectable(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled")
-    )]
-    pub fn is_automatic_data_detection_enabled(&self) -> bool {
+    /// Sets `AppKit.NSTextView.isSelectable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSelectable", set))]
+    pub fn set_is_selectable(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isRichText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRichText"))]
+    pub fn is_rich_text(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isRichText`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRichText", set))]
+    pub fn set_is_rich_text(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics"))]
+    pub fn imports_graphics(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.importsGraphics`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "importsGraphics", set))]
+    pub fn set_imports_graphics(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground"))]
+    pub fn draws_background(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsTextView {
+    /// Sets `AppKit.NSTextView.drawsBackground`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "drawsBackground", set))]
+    pub fn set_draws_background(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor"))]
+    pub fn background_color(&self) -> NsColor {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.backgroundColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundColor", set))]
+    pub fn set_background_color(&self, value: &NsColor) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isFieldEditor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor"))]
+    pub fn is_field_editor(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isFieldEditor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFieldEditor", set))]
+    pub fn set_is_field_editor(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.usesFontPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel"))]
+    pub fn uses_font_panel(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.usesFontPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontPanel", set))]
+    pub fn set_uses_font_panel(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isRulerVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRulerVisible"))]
+    pub fn is_ruler_visible(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isRulerVisible`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRulerVisible", set))]
+    pub fn set_is_ruler_visible(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.setSelectedRange(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setSelectedRange(_:)"))]
+    pub fn set_selected_range(&self, char_range: NsRange) {
+        let _ = char_range;
         match self.absent {}
     }
 }

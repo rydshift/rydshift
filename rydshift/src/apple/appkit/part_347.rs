@@ -3,195 +3,184 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsScreen {
-    /// `AppKit.NSScreen.auxiliaryTopLeftArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "auxiliaryTopLeftArea"))]
-    pub fn auxiliary_top_left_area(&self) -> Option<CgRect> {
+impl NsSavePanel {
+    /// `AppKit.NSSavePanel.showsHiddenFiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsHiddenFiles"))]
+    pub fn shows_hidden_files(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.auxiliaryTopRightArea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "auxiliaryTopRightArea"))]
-    pub fn auxiliary_top_right_area(&self) -> Option<CgRect> {
+    /// Sets `AppKit.NSSavePanel.showsHiddenFiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsHiddenFiles", set))]
+    pub fn set_shows_hidden_files(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.cgDirectDisplayID`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "cgDirectDisplayID", available = "macOS 26.0")
-    )]
-    pub fn cg_direct_display_id(&self, since: SinceMacos26_0) -> Option<u32> {
-        let _ = since;
+    /// `AppKit.NSSavePanel.showsTagField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsTagField"))]
+    pub fn shows_tag_field(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.screens`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "screens"))]
-    pub fn screens(platform: Platform) -> Vec<NsScreen> {
-        platform.never()
-    }
-
-    /// `AppKit.NSScreen.main`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "main"))]
-    pub fn main(platform: Platform) -> Option<NsScreen> {
-        platform.never()
-    }
-
-    /// `AppKit.NSScreen.deepest`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "deepest"))]
-    pub fn deepest(platform: Platform) -> Option<NsScreen> {
-        platform.never()
-    }
-
-    /// `AppKit.NSScreen.screensHaveSeparateSpaces`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "screensHaveSeparateSpaces")
-    )]
-    pub fn screens_have_separate_spaces(platform: Platform) -> bool {
-        platform.never()
-    }
-
-    /// `AppKit.NSScreen.depth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "depth"))]
-    pub fn depth(&self) -> NsWindowDepth {
+    /// Sets `AppKit.NSSavePanel.showsTagField`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsTagField", set))]
+    pub fn set_shows_tag_field(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.frame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
-    pub fn frame(&self) -> CgRect {
+    /// `AppKit.NSSavePanel.tagNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tagNames"))]
+    pub fn tag_names(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.visibleFrame`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleFrame"))]
-    pub fn visible_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-}
-
-impl NsScreen {
-    /// `AppKit.NSScreen.colorSpace`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "colorSpace"))]
-    pub fn color_space(&self) -> Option<NsColorSpace> {
+    /// Sets `AppKit.NSSavePanel.tagNames`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tagNames", set))]
+    pub fn set_tag_names(&self, value: Option<&[&str]>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.canRepresent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "canRepresent(_:)"))]
-    pub fn can_represent(&self, display_gamut: NsDisplayGamut) -> bool {
-        let _ = display_gamut;
+    /// `AppKit.NSSavePanel.showsContentTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsContentTypes"))]
+    pub fn shows_content_types(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.convertRectToBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertRectToBacking(_:)"))]
-    pub fn convert_rect_to_backing(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// Sets `AppKit.NSSavePanel.showsContentTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsContentTypes", set))]
+    pub fn set_shows_content_types(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.convertRectFromBacking(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertRectFromBacking(_:)"))]
-    pub fn convert_rect_from_backing(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    /// `AppKit.NSSavePanel.validateVisibleColumns()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateVisibleColumns()"))]
+    pub fn validate_visible_columns(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.backingScaleFactor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backingScaleFactor"))]
-    pub fn backing_scale_factor(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.localizedName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedName"))]
-    pub fn localized_name(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.safeAreaInsets`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "safeAreaInsets"))]
-    pub fn safe_area_insets(&self) -> NsEdgeInsets {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.maximumExtendedDynamicRangeColorComponentValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumExtendedDynamicRangeColorComponentValue")
-    )]
-    pub fn maximum_extended_dynamic_range_color_component_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.maximumPotentialExtendedDynamicRangeColorComponentValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumPotentialExtendedDynamicRangeColorComponentValue")
-    )]
-    pub fn maximum_potential_extended_dynamic_range_color_component_value(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.maximumReferenceExtendedDynamicRangeColorComponentValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "maximumReferenceExtendedDynamicRangeColorComponentValue")
-    )]
-    pub fn maximum_reference_extended_dynamic_range_color_component_value(&self) -> f64 {
+    /// `AppKit.NSSavePanel.ok(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ok(_:)"))]
+    pub fn ok(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
-impl NsScreen {
-    /// `AppKit.NSScreen.maximumFramesPerSecond`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumFramesPerSecond"))]
-    pub fn maximum_frames_per_second(&self) -> isize {
+impl NsSavePanel {
+    /// `AppKit.NSSavePanel.cancel(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel(_:)"))]
+    pub fn cancel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.minimumRefreshInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumRefreshInterval"))]
-    pub fn minimum_refresh_interval(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.maximumRefreshInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumRefreshInterval"))]
-    pub fn maximum_refresh_interval(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.displayUpdateGranularity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "displayUpdateGranularity"))]
-    pub fn display_update_granularity(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSScreen.lastDisplayUpdateTimestamp`.
+    /// `AppKit.NSSavePanel.beginSheetModal(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "lastDisplayUpdateTimestamp")
+        rydshift_tool::apple(method = "beginSheetModal(for:)", async, nonisolated)
     )]
-    pub fn last_display_update_timestamp(&self) -> f64 {
+    pub fn begin_sheet_modal(&self, window: &NsWindow) -> Pending<NsApplicationModalResponse> {
+        let _ = window;
         match self.absent {}
     }
 
-    /// `AppKit.NSScreen.colorSpaceDidChangeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "colorSpaceDidChangeNotification")
-    )]
-    pub fn color_space_did_change_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
+    /// `AppKit.NSSavePanel.begin()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "begin()", async, nonisolated))]
+    pub fn begin(&self) -> Pending<NsApplicationModalResponse> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSScreen.init()`.
+    /// `AppKit.NSSavePanel.runModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "runModal()"))]
+    pub fn run_modal(&self) -> NsApplicationModalResponse {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSavePanel.init(contentRect:styleMask:backing:defer:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+    ) -> NsSavePanel {
+        let _ = (content_rect, style, backing_store_type, flag);
+        main.never()
+    }
+
+    /// `AppKit.NSSavePanel.init(contentRect:styleMask:backing:defer:screen:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
+    )]
+    pub fn with_content_rect_style_mask_backing_defer_screen(
+        main: MainThread,
+        content_rect: CgRect,
+        style: NsWindowStyleMask,
+        backing_store_type: NsWindowBackingStoreType,
+        flag: bool,
+        screen: Option<&NsScreen>,
+    ) -> NsSavePanel {
+        let _ = (content_rect, style, backing_store_type, flag, screen);
+        main.never()
+    }
+
+    /// `AppKit.NSSavePanel.init(contentViewController:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
+    pub fn with_content_view_controller(
+        main: MainThread,
+        content_view_controller: &NsViewController,
+    ) -> NsSavePanel {
+        let _ = content_view_controller;
+        main.never()
+    }
+
+    /// `AppKit.NSSavePanel.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsScreen {
-        platform.never()
+    pub fn new(main: MainThread) -> NsSavePanel {
+        main.never()
+    }
+}
+
+/// `AppKit.NSScreen`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSScreen"))]
+pub struct NsScreen {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsScreen {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsScreen {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSScreen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsScreen> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsScreen) -> bool {
+        let _ = other;
+        match self.absent {}
     }
 }

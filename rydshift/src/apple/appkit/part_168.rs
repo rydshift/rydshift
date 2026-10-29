@@ -4,6 +4,15 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocument {
+    /// `AppKit.NSDocument.keepBackupFile`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "keepBackupFile", nonisolated)
+    )]
+    pub fn keep_backup_file(&self) -> bool {
+        match self.absent {}
+    }
+
     /// `AppKit.NSDocument.backupFileURL`.
     #[cfg_attr(
         rydshift,
@@ -71,6 +80,23 @@ impl NsDocument {
         match self.absent {}
     }
 
+    /// `AppKit.NSDocument.save(to:ofType:for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "save(to:ofType:for:)", throws, async, nonisolated)
+    )]
+    pub fn save_to_of_type_for(
+        &self,
+        url: &Url,
+        type_name: &str,
+        save_operation: NsDocumentSaveOperationType,
+    ) -> Pending<Result<(), Error>> {
+        let _ = (url, type_name, save_operation);
+        match self.absent {}
+    }
+}
+
+impl NsDocument {
     /// `AppKit.NSDocument.canAsynchronouslyWrite(to:ofType:for:)`.
     #[cfg_attr(
         rydshift,
@@ -94,9 +120,7 @@ impl NsDocument {
     pub fn check_autosaving_safety(&self) -> Result<(), Error> {
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.scheduleAutosaving()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "scheduleAutosaving()"))]
     pub fn schedule_autosaving(&self) {
@@ -106,6 +130,24 @@ impl NsDocument {
     /// `AppKit.NSDocument.hasUnautosavedChanges`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasUnautosavedChanges"))]
     pub fn has_unautosaved_changes(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocument.autosave(withImplicitCancellability:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "autosave(withImplicitCancellability:)",
+            throws,
+            async,
+            nonisolated
+        )
+    )]
+    pub fn autosave(
+        &self,
+        autosaving_is_implicitly_cancellable: bool,
+    ) -> Pending<Result<(), Error>> {
+        let _ = autosaving_is_implicitly_cancellable;
         match self.absent {}
     }
 
@@ -141,33 +183,5 @@ impl NsDocument {
     #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "autosavesDrafts"))]
     pub fn autosaves_drafts(main: MainThread) -> bool {
         main.never()
-    }
-
-    /// `AppKit.NSDocument.autosavingFileType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "autosavingFileType", nonisolated)
-    )]
-    pub fn autosaving_file_type(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.autosavedContentsFileURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "autosavedContentsFileURL", nonisolated)
-    )]
-    pub fn autosaved_contents_file_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.autosavedContentsFileURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "autosavedContentsFileURL", set, nonisolated)
-    )]
-    pub fn set_autosaved_contents_file_url(&self, value: Option<&Url>) {
-        let _ = value;
-        match self.absent {}
     }
 }

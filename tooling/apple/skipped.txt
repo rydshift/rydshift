@@ -376,6 +376,7 @@ AppKit.NSApplication.enumerateWindows(options:using:): it takes a closure that t
 AppKit.NSApplication.isAccessibilitySelectorAllowed(_:): it takes `Selector`, which is not bound
 AppKit.NSApplication.makeWindowsPerform(_:inOrder:): deprecated
 AppKit.NSApplication.orderFrontStandardAboutPanel(options:): it takes a dictionary
+AppKit.NSApplication.restoreWindow(withIdentifier:state:): Swift does not take it on macos: cannot convert return expression of type 'Bool' to return type 'NSWindow'
 AppKit.NSApplication.restoreWindow(withIdentifier:state:completionHandler:): it takes a closure that takes `Error`, which is not bound
 AppKit.NSApplication.runModalSession(_:): it takes `ModalSession`, which is not bound
 AppKit.NSApplication.searchString(_:inUserInterfaceItemString:range:found:): it takes `UnsafeMutablePointer`, which is not bound
@@ -978,6 +979,8 @@ AppKit.NSDocument.unlock(completionHandler:): it takes a closure that is not a p
 AppKit.NSDocument.willNotPresentError(_:): it takes `Error`, which is not bound
 AppKit.NSDocument.willPresentError(_:): it takes `Error`, which is not bound
 AppKit.NSDocument.windowNibName: it gives `Name`, which is not bound
+AppKit.NSDocumentController.beginOpenPanel(_:forTypes:completionHandler:): Swift awaits it too, which is bound
+AppKit.NSDocumentController.beginOpenPanel(completionHandler:): Swift awaits it too, which is bound
 AppKit.NSDocumentController.closeAllDocuments(withDelegate:didCloseAllSelector:contextInfo:): it takes `Selector`, which is not bound
 AppKit.NSDocumentController.documentClass(forType:): it gives `AnyClass`, which is not bound
 AppKit.NSDocumentController.openDocument(withContentsOf:display:completionHandler:): it takes a closure that takes `Error`, which is not bound
@@ -1535,6 +1538,7 @@ AppKit.NSPDFImageRep.init(contentsOfFile:): Swift does not take it on macos: arg
 AppKit.NSPDFImageRep.init(contentsOfURL:): deprecated
 AppKit.NSPDFImageRep.init(pasteboard:): Swift does not take it on macos: argument passed to call that takes no arguments
 AppKit.NSPDFInfo.copy(with:): it takes `NSZone`, which is not bound
+AppKit.NSPDFPanel.beginSheet(with:modalFor:completionHandler:): Swift awaits it too, which is bound
 AppKit.NSPICTImageRep.init(contentsOf:): Swift does not take it on macos: argument passed to call that takes no arguments
 AppKit.NSPICTImageRep.init(contentsOfFile:): Swift does not take it on macos: argument passed to call that takes no arguments
 AppKit.NSPICTImageRep.init(contentsOfURL:): deprecated
@@ -1758,6 +1762,8 @@ AppKit.NSSavePanel.allowedContentTypes (set): it gives `UTType`, which is not bo
 AppKit.NSSavePanel.allowedContentTypes: it gives `UTType`, which is not bound
 AppKit.NSSavePanel.allowedFileTypes (set): deprecated
 AppKit.NSSavePanel.allowedFileTypes: deprecated
+AppKit.NSSavePanel.begin(completionHandler:): Swift awaits it too, which is bound
+AppKit.NSSavePanel.beginSheetModal(for:completionHandler:): Swift awaits it too, which is bound
 AppKit.NSSavePanel.currentContentType (set): it gives `UTType`, which is not bound
 AppKit.NSSavePanel.currentContentType: it gives `UTType`, which is not bound
 AppKit.NSSavePanel.init(coder:): Swift does not take it on macos: 'init(coder:)' is unavailable
@@ -4410,12 +4416,15 @@ Foundation.FileManager.pauseSyncForUbiquitousItem(at:completionHandler:): it tak
 Foundation.FileManager.replaceItem(at:withItemAt:backupItemName:options:resultingItemURL:): it takes `AutoreleasingUnsafeMutablePointer`, which is not bound
 Foundation.FileManager.replaceItemAt(_:withItemAt:backupItemName:options:): deprecated
 Foundation.FileManager.replaceItemAtURL(originalItemURL:withItemAtURL:backupItemName:options:): deprecated
+Foundation.FileManager.resumeSyncForUbiquitousItem(at:with:): it takes `NSFileManagerResumeSyncBehavior`, which is not bound
 Foundation.FileManager.resumeSyncForUbiquitousItem(at:with:completionHandler:): it takes `NSFileManagerResumeSyncBehavior`, which is not bound
 Foundation.FileManager.setAttributes(_:ofItemAtPath:): it takes a dictionary
 Foundation.FileManager.string(withFileSystemRepresentation:length:): it takes `UnsafePointer`, which is not bound
 Foundation.FileManager.trashItem(at:resultingItemURL:): it takes `AutoreleasingUnsafeMutablePointer`, which is not bound
 Foundation.FileManager.ubiquityIdentityToken: it gives a composition of protocols
+Foundation.FileManager.unmountVolume(at:options:): it takes `UnmountOptions`, which is not bound
 Foundation.FileManager.unmountVolume(at:options:completionHandler:): it takes `UnmountOptions`, which is not bound
+Foundation.FileManager.uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:): it takes `NSFileManagerUploadLocalVersionConflictPolicy`, which is not bound
 Foundation.FileManager.uploadLocalVersionOfUbiquitousItem(at:withConflictResolutionPolicy:completionHandler:): it takes `NSFileManagerUploadLocalVersionConflictPolicy`, which is not bound
 Foundation.FileManager.url(forPublishingUbiquitousItemAt:expiration:): it takes `AutoreleasingUnsafeMutablePointer`, which is not bound
 Foundation.FileManagerDelegate.fileManager(_:shouldCopyItemAt:to:): a requirement not of the main actor, which the platform may call on another thread
@@ -4467,6 +4476,7 @@ Foundation.HTTPCookie.init(properties:): it takes a dictionary
 Foundation.HTTPCookie.properties: it gives a dictionary
 Foundation.HTTPCookie.requestHeaderFields(with:): it gives a dictionary
 Foundation.HTTPCookieStorage.CookiesChangedMessage: newer than the baseline, which a type is bound only where it is
+Foundation.HTTPCookieStorage.getCookiesFor(_:): Swift does not take it on macos: cannot convert return expression of type 'Void' to return type 'Array<HTTPCookie>'
 Foundation.HTTPCookieStorage.getCookiesFor(_:completionHandler:): it takes a closure called on another thread that takes `HttpCookie`, a class's
 Foundation.HTTPURLResponse.allHeaderFields: it gives a dictionary
 Foundation.HTTPURLResponse.init(URL:MIMEType:expectedContentLength:textEncodingName:): deprecated
@@ -5017,6 +5027,7 @@ Foundation.NSBackgroundActivityScheduler.Result: a value of a type not wherever 
 Foundation.NSBackgroundActivityScheduler.schedule(_:): it takes an attribute of what is no closure
 Foundation.NSBundleResourceRequest.LowDiskSpaceMessage: newer than the baseline, which a type is bound only where it is
 Foundation.NSBundleResourceRequest.beginAccessingResources(completionHandler:): it takes a closure that takes `Error`, which is not bound
+Foundation.NSBundleResourceRequest.conditionallyBeginAccessingResources(completionHandler:): Swift awaits it too, which is bound
 Foundation.NSBundleResourceRequest.init(): Swift does not take it on ios: 'init()' is unavailable
 Foundation.NSBundleResourceRequest.init(tags:): it takes `Set`, which is not bound
 Foundation.NSBundleResourceRequest.init(tags:bundle:): it takes `Set`, which is not bound
@@ -5308,9 +5319,11 @@ Foundation.NSFilePresenter.primaryPresentedItemURL: a property requirement
 Foundation.NSFilePresenter.relinquishPresentedItem(toReader:): a requirement not of the main actor, which the platform may call on another thread
 Foundation.NSFilePresenter.relinquishPresentedItem(toWriter:): a requirement not of the main actor, which the platform may call on another thread
 Foundation.NSFilePresenter.savePresentedItemChanges(completionHandler:): a requirement not of the main actor, which the platform may call on another thread
+Foundation.NSFileProviderService.getFileProviderConnection(): Swift does not take it on macos: cannot convert return expression of type 'Void' to return type 'NSXPCConnection'
 Foundation.NSFileProviderService.getFileProviderConnection(completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.NSFileSecurity.copy(with:): it takes `NSZone`, which is not bound
 Foundation.NSFileTypeForHFSTypeCode(_:): it takes `OSType`, which is not bound
+Foundation.NSFileVersion.getNonlocalVersionsOfItem(at:): Swift does not take it on macos: cannot convert return expression of type 'Void' to return type 'Array<NSFileVersion>'
 Foundation.NSFileVersion.getNonlocalVersionsOfItem(at:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.NSFileVersion.init(ofItemAtURL:forPersistentIdentifier:): deprecated
 Foundation.NSFreeHashTable(_:): it takes `NSHashTable`, which is not bound
@@ -5368,10 +5381,14 @@ Foundation.NSItemProvider.canLoadObject(ofClass:): generic
 Foundation.NSItemProvider.canLoadObject(ofClass:): it takes an existential of no protocol
 Foundation.NSItemProvider.copy(with:): it takes `NSZone`, which is not bound
 Foundation.NSItemProvider.init(contentsOfURL:): deprecated
+Foundation.NSItemProvider.loadDataRepresentation(forTypeIdentifier:): Swift does not take it on macos: cannot convert return expression of type 'Progress' to return type 'Data'
 Foundation.NSItemProvider.loadDataRepresentation(forTypeIdentifier:completionHandler:): it takes a closure that takes `Error`, which is not bound
+Foundation.NSItemProvider.loadFileRepresentation(forTypeIdentifier:): Swift does not take it on macos: cannot convert return expression of type 'Progress' to return type 'URL'
 Foundation.NSItemProvider.loadFileRepresentation(forTypeIdentifier:completionHandler:): it takes a closure that takes `Error`, which is not bound
+Foundation.NSItemProvider.loadInPlaceFileRepresentation(forTypeIdentifier:): Swift does not take it on macos: cannot convert return expression of type 'Progress' to return type '(URL, Bool)'
 Foundation.NSItemProvider.loadInPlaceFileRepresentation(forTypeIdentifier:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.NSItemProvider.loadItem(forTypeIdentifier:options:completionHandler:): it takes a dictionary
+Foundation.NSItemProvider.loadObject(ofClass:): it takes an existential of no protocol
 Foundation.NSItemProvider.loadObject(ofClass:completionHandler:): generic
 Foundation.NSItemProvider.loadObject(ofClass:completionHandler:): it takes an existential of no protocol
 Foundation.NSItemProvider.loadPreviewImage(options:completionHandler:): it takes a dictionary
@@ -6064,6 +6081,7 @@ Foundation.NSURLComponents.percentEncodedHost (set): deprecated
 Foundation.NSURLComponents.percentEncodedHost: deprecated
 Foundation.NSURLConnection.init(request:delegate:): deprecated
 Foundation.NSURLConnection.init(request:delegate:startImmediately:): deprecated
+Foundation.NSURLConnection.sendAsynchronousRequest(_:queue:): deprecated
 Foundation.NSURLConnection.sendAsynchronousRequest(_:queue:completionHandler:): deprecated
 Foundation.NSURLConnection.sendSynchronousRequest(_:returning:): deprecated
 Foundation.NSURLConnectionDataDelegate.connection(_:canAuthenticateAgainstProtectionSpace:): deprecated
@@ -6134,6 +6152,9 @@ Foundation.NSUniqueIDSpecifier.init(descriptor:): Swift does not take it on maco
 Foundation.NSUniqueIDSpecifier.uniqueID (set): it gives `Any`
 Foundation.NSUniqueIDSpecifier.uniqueID: it gives `Any`
 Foundation.NSUserActivity.addUserInfoEntries(from:): it takes a dictionary
+Foundation.NSUserActivity.deleteAllSavedUserActivities(completionHandler:): Swift awaits it too, which is bound
+Foundation.NSUserActivity.deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:): Swift awaits it too, which is bound
+Foundation.NSUserActivity.getContinuationStreams(): Swift does not take it on macos: cannot convert return expression of type 'Void' to return type '(InputStream, OutputStream)'
 Foundation.NSUserActivity.getContinuationStreams(completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.NSUserActivity.init(): deprecated
 Foundation.NSUserActivity.itemProviderVisibilityForRepresentation(withTypeIdentifier:): Swift does not take it on macos: type 'NSUserActivity' has no member 'itemProviderVisibilityForRepresentation'
@@ -6908,6 +6929,7 @@ Foundation.URLAuthenticationChallenge.init(protectionSpace:proposedCredential:pr
 Foundation.URLAuthenticationChallengeSender (adapter): its required `Foundation.URLAuthenticationChallengeSender.use(_:for:)` is left out: a requirement not of the main actor, which the platform may call on another thread
 Foundation.URLAuthenticationChallengeSender.performDefaultHandling(for:): a requirement not of the main actor, which the platform may call on another thread
 Foundation.URLAuthenticationChallengeSender.rejectProtectionSpaceAndContinue(with:): a requirement not of the main actor, which the platform may call on another thread
+Foundation.URLCache.getCachedResponse(for:): Swift does not take it on macos: cannot convert return expression of type 'Void' to return type 'CachedURLResponse'
 Foundation.URLCache.getCachedResponse(for:completionHandler:): it takes a closure called on another thread that takes `CachedUrlResponse`, a class's
 Foundation.URLCache.init(memoryCapacity:diskCapacity:diskPath:): deprecated
 Foundation.URLComponents.==(_:_:): an operator
@@ -6934,6 +6956,7 @@ Foundation.URLCredential.init(trust:): it takes `SecTrust`, which is not bound
 Foundation.URLCredentialStorage.allCredentials: it gives a dictionary
 Foundation.URLCredentialStorage.credentials(for:): it gives a dictionary
 Foundation.URLCredentialStorage.getCredentials(for:task:completionHandler:): it takes a closure that takes a dictionary
+Foundation.URLCredentialStorage.getDefaultCredential(for:task:): Swift does not take it on macos: cannot convert return expression of type 'Void' to return type 'URLCredential'
 Foundation.URLCredentialStorage.getDefaultCredential(for:task:completionHandler:): it takes a closure called on another thread that takes `UrlCredential`, a class's
 Foundation.URLCredentialStorage.remove(_:for:options:): it takes a dictionary
 Foundation.URLCredentialStorage.remove(_:for:options:task:): it takes a dictionary
@@ -6987,18 +7010,29 @@ Foundation.URLResponse.copy(with:): it takes `NSZone`, which is not bound
 Foundation.URLResponse.init(URL:MIMEType:expectedContentLength:textEncodingName:): deprecated
 Foundation.URLSession.AsyncBytes.Iterator.next(): a member Swift awaits that writes through the value
 Foundation.URLSession.DataTaskPublisher.receive(subscriber:): generic
+Foundation.URLSession.dataTask(with:): Swift does not take it on macos: cannot convert return expression of type 'URLSessionDataTask' to return type '(Data, URLResponse)'
+Foundation.URLSession.dataTask(with:): Swift does not take it on macos: cannot convert return expression of type 'URLSessionDataTask' to return type '(Data, URLResponse)'
 Foundation.URLSession.dataTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.dataTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
+Foundation.URLSession.downloadTask(with:): Swift does not take it on macos: cannot convert return expression of type 'URLSessionDownloadTask' to return type '(URL, URLResponse)'
+Foundation.URLSession.downloadTask(with:): Swift does not take it on macos: cannot convert return expression of type 'URLSessionDownloadTask' to return type '(URL, URLResponse)'
 Foundation.URLSession.downloadTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSession.downloadTask(with:completionHandler:): it takes a closure that takes `Error`, which is not bound
+Foundation.URLSession.downloadTask(withResumeData:): Swift does not take it on macos: cannot convert return expression of type 'URLSessionDownloadTask' to return type '(URL, URLResponse)'
 Foundation.URLSession.downloadTask(withResumeData:completionHandler:): it takes a closure that takes `Error`, which is not bound
+Foundation.URLSession.flush(completionHandler:): Swift awaits it too, which is bound
+Foundation.URLSession.getAllTasks(): Swift does not take it on macos: cannot convert return expression of type 'Void' to return type 'Array<URLSessionTask>'
 Foundation.URLSession.getAllTasks(completionHandler:): it takes a closure called on another thread that takes `UrlSessionTask`, a class's
 Foundation.URLSession.getTasksWithCompletionHandler(_:): it takes a closure called on another thread that takes `UrlSessionDownloadTask`, a class's
 Foundation.URLSession.init(): deprecated
 Foundation.URLSession.new(): deprecated
+Foundation.URLSession.reset(completionHandler:): Swift awaits it too, which is bound
 Foundation.URLSession.streamTask(with:): deprecated
+Foundation.URLSession.uploadTask(with:from:): Swift does not take it on macos: cannot convert return expression of type 'URLSessionUploadTask' to return type '(Data, URLResponse)'
 Foundation.URLSession.uploadTask(with:from:completionHandler:): it takes a closure that takes `Error`, which is not bound
+Foundation.URLSession.uploadTask(with:fromFile:): Swift does not take it on macos: cannot convert return expression of type 'URLSessionUploadTask' to return type '(Data, URLResponse)'
 Foundation.URLSession.uploadTask(with:fromFile:completionHandler:): it takes a closure that takes `Error`, which is not bound
+Foundation.URLSession.uploadTask(withResumeData:): Swift does not take it on macos: cannot convert return expression of type 'URLSessionUploadTask' to return type '(Data, URLResponse)'
 Foundation.URLSession.uploadTask(withResumeData:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSessionConfiguration.MultipathServiceType: a value of a type not wherever its module is
 Foundation.URLSessionConfiguration.backgroundSessionConfiguration(_:): deprecated
@@ -7087,6 +7121,7 @@ Foundation.URLSessionStreamDelegate.urlSession(_:writeClosedFor:): a requirement
 Foundation.URLSessionStreamDelegate.urlSessionDidFinishEvents(forBackgroundURLSession:): a requirement not of the main actor, which the platform may call on another thread
 Foundation.URLSessionStreamTask.init(): deprecated
 Foundation.URLSessionStreamTask.new(): deprecated
+Foundation.URLSessionStreamTask.readData(ofMinLength:maxLength:timeout:): Swift does not take it on macos: cannot convert return expression of type '(Data?, Bool)' to return type '(Data, Bool)'
 Foundation.URLSessionStreamTask.readData(ofMinLength:maxLength:timeout:completionHandler:): it takes a closure that takes `Error`, which is not bound
 Foundation.URLSessionStreamTask.stopSecureConnection(): deprecated
 Foundation.URLSessionStreamTask.write(_:timeout:completionHandler:): it takes a closure that takes `Error`, which is not bound
@@ -11386,6 +11421,7 @@ UIKit.UIDocumentProperties.init(URL:): deprecated
 UIKit.UIDocumentProperties.init(metadata:): it takes `LPLinkMetadata`, which is not bound
 UIKit.UIDocumentProperties.metadata (set): it gives `LPLinkMetadata`, which is not bound
 UIKit.UIDocumentProperties.metadata: it gives `LPLinkMetadata`, which is not bound
+UIKit.UIDocumentViewController.openDocument(completionHandler:): Swift awaits it too, which is bound
 UIKit.UIDragAnimating (adapter): its required `UIKit.UIDragAnimating.addAnimations(_:)` is left out: it takes a closure
 UIKit.UIDragDropSession (adapter): its required `UIKit.UIDragDropSession.items` is left out: a property requirement
 UIKit.UIDragInteraction.init(): Swift does not take it on ios: 'init()' is unavailable
@@ -11567,7 +11603,9 @@ UIKit.UIImage.init(named:inBundle:compatibleWithTraitCollection:): deprecated
 UIKit.UIImage.init(named:inBundle:withConfiguration:): deprecated
 UIKit.UIImage.init(resource:): it takes `ImageResource`, which is not bound
 UIKit.UIImage.loadData(withTypeIdentifier:forItemProviderCompletionHandler:): it takes a closure that takes `Error`, which is not bound
+UIKit.UIImage.prepareForDisplay(): Swift does not take it on ios: cannot convert return expression of type 'Void' to return type 'UIImage'
 UIKit.UIImage.prepareForDisplay(completionHandler:): it takes a closure called on another thread that takes `UiImage`, a class's
+UIKit.UIImage.prepareThumbnail(of:): Swift does not take it on ios: cannot convert return expression of type 'Void' to return type 'UIImage'
 UIKit.UIImage.prepareThumbnail(of:completionHandler:): it takes a closure called on another thread that takes `UiImage`, a class's
 UIKit.UIImagePickerController.ImageURLExportPreset: deprecated
 UIKit.UIImagePickerController.InfoKey.phAsset: deprecated
@@ -11599,6 +11637,7 @@ UIKit.UIIndirectScribbleInteractionDelegate (adapter): its required `UIKit.UIInd
 UIKit.UIInputSuggestion: newer than the baseline, which a type is bound only where it is
 UIKit.UIInputViewAudioFeedback.enableInputClicksWhenVisible: a property requirement
 UIKit.UIInputViewController.conversationContext(_:didChange:): it takes `UIConversationContext`, which is not bound
+UIKit.UIInputViewController.requestSupplementaryLexicon(completion:): Swift awaits it too, which is bound
 UIKit.UIInteraction (adapter): its required `UIKit.UIInteraction.view` is left out: a property requirement
 UIKit.UIInterfaceOrientation.isLandscape: a member of a raw value or of cases
 UIKit.UIInterfaceOrientation.isPortrait: a member of a raw value or of cases

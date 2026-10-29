@@ -4,175 +4,178 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsTextView {
-    /// `AppKit.NSTextView.isIncrementalSearchingEnabled`.
+    /// Sets `AppKit.NSTextView.isAutomaticDataDetectionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isIncrementalSearchingEnabled")
+        rydshift_tool::apple(property = "isAutomaticDataDetectionEnabled", set)
     )]
-    pub fn is_incremental_searching_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.isIncrementalSearchingEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isIncrementalSearchingEnabled", set)
-    )]
-    pub fn set_is_incremental_searching_enabled(&self, value: bool) {
+    pub fn set_is_automatic_data_detection_enabled(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType"))]
-    pub fn inline_prediction_type(&self) -> NsTextInputTraitType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.inlinePredictionType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inlinePredictionType", set))]
-    pub fn set_inline_prediction_type(&self, value: NsTextInputTraitType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.mathExpressionCompletionType`.
+    /// `AppKit.NSTextView.toggleAutomaticDataDetection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType")
+        rydshift_tool::apple(method = "toggleAutomaticDataDetection(_:)")
     )]
-    pub fn math_expression_completion_type(&self) -> NsTextInputTraitType {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSTextView.mathExpressionCompletionType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "mathExpressionCompletionType", set)
-    )]
-    pub fn set_math_expression_completion_type(&self, value: NsTextInputTraitType) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.toggleQuickLookPreviewPanel(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleQuickLookPreviewPanel(_:)")
-    )]
-    pub fn toggle_quick_look_preview_panel(&self, sender: Option<&NsObject>) {
+    pub fn toggle_automatic_data_detection(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.updateQuickLookPreviewPanel()`.
+    /// `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateQuickLookPreviewPanel()")
+        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled")
     )]
-    pub fn update_quick_look_preview_panel(&self) {
+    pub fn is_automatic_dash_substitution_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.orderFrontSharingServicePicker(_:)`.
+    /// Sets `AppKit.NSTextView.isAutomaticDashSubstitutionEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "orderFrontSharingServicePicker(_:)")
+        rydshift_tool::apple(property = "isAutomaticDashSubstitutionEnabled", set)
     )]
-    pub fn order_front_sharing_service_picker(&self, sender: Option<&NsObject>) {
+    pub fn set_is_automatic_dash_substitution_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.toggleAutomaticDashSubstitution(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleAutomaticDashSubstitution(_:)")
+    )]
+    pub fn toggle_automatic_dash_substitution(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.isAutomaticTextCompletionEnabled`.
+    /// `AppKit.NSTextView.isAutomaticTextReplacementEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled")
+        rydshift_tool::apple(property = "isAutomaticTextReplacementEnabled")
     )]
-    pub fn is_automatic_text_completion_enabled(&self) -> bool {
+    pub fn is_automatic_text_replacement_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isAutomaticTextReplacementEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticTextReplacementEnabled", set)
+    )]
+    pub fn set_is_automatic_text_replacement_enabled(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.toggleAutomaticTextReplacement(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "toggleAutomaticTextReplacement(_:)")
+    )]
+    pub fn toggle_automatic_text_replacement(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSTextView.isAutomaticSpellingCorrectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticSpellingCorrectionEnabled")
+    )]
+    pub fn is_automatic_spelling_correction_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.isAutomaticSpellingCorrectionEnabled`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isAutomaticSpellingCorrectionEnabled", set)
+    )]
+    pub fn set_is_automatic_spelling_correction_enabled(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 }
 
 impl NsTextView {
-    /// Sets `AppKit.NSTextView.isAutomaticTextCompletionEnabled`.
+    /// `AppKit.NSTextView.toggleAutomaticSpellingCorrection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isAutomaticTextCompletionEnabled", set)
+        rydshift_tool::apple(method = "toggleAutomaticSpellingCorrection(_:)")
     )]
-    pub fn set_is_automatic_text_completion_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSTextView.toggleAutomaticTextCompletion(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "toggleAutomaticTextCompletion(_:)")
-    )]
-    pub fn toggle_automatic_text_completion(&self, sender: Option<&NsObject>) {
+    pub fn toggle_automatic_spelling_correction(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.allowsCharacterPickerTouchBarItem`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "allowsCharacterPickerTouchBarItem")
-    )]
-    pub fn allows_character_picker_touch_bar_item(&self) -> bool {
+    /// `AppKit.NSTextView.enabledTextCheckingTypes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "enabledTextCheckingTypes"))]
+    pub fn enabled_text_checking_types(&self) -> u64 {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSTextView.allowsCharacterPickerTouchBarItem`.
+    /// Sets `AppKit.NSTextView.enabledTextCheckingTypes`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsCharacterPickerTouchBarItem", set)
+        rydshift_tool::apple(property = "enabledTextCheckingTypes", set)
     )]
-    pub fn set_allows_character_picker_touch_bar_item(&self, value: bool) {
+    pub fn set_enabled_text_checking_types(&self, value: u64) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.updateTouchBarItemIdentifiers()`.
+    /// `AppKit.NSTextView.orderFrontSubstitutionsPanel(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "updateTouchBarItemIdentifiers()")
+        rydshift_tool::apple(method = "orderFrontSubstitutionsPanel(_:)")
     )]
-    pub fn update_touch_bar_item_identifiers(&self) {
+    pub fn order_front_substitutions_panel(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.updateTextTouchBarItems()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateTextTouchBarItems()"))]
-    pub fn update_text_touch_bar_items(&self) {
+    /// `AppKit.NSTextView.checkTextInSelection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkTextInSelection(_:)"))]
+    pub fn check_text_in_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.updateCandidates()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateCandidates()"))]
-    pub fn update_candidates(&self) {
+    /// `AppKit.NSTextView.checkTextInDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "checkTextInDocument(_:)"))]
+    pub fn check_text_in_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSTextView.scrollableTextView()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "scrollableTextView()"))]
-    pub fn scrollable_text_view(main: MainThread) -> NsScrollView {
-        main.never()
+    /// `AppKit.NSTextView.usesFindPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindPanel"))]
+    pub fn uses_find_panel(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.fieldEditor()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "fieldEditor()"))]
-    pub fn field_editor(main: MainThread) -> NsTextView {
-        main.never()
+    /// Sets `AppKit.NSTextView.usesFindPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindPanel", set))]
+    pub fn set_uses_find_panel(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSTextView.scrollableDocumentContentTextView()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "scrollableDocumentContentTextView()")
-    )]
-    pub fn scrollable_document_content_text_view(main: MainThread) -> NsScrollView {
-        main.never()
+    /// `AppKit.NSTextView.usesFindBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindBar"))]
+    pub fn uses_find_bar(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSTextView.usesFindBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFindBar", set))]
+    pub fn set_uses_find_bar(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
 }

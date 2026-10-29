@@ -4,7 +4,7 @@
 // values a program run on the Mac reads, then formats the Rust, each file itself. What it leaves
 // out, and why, is `tooling/apple/skipped.txt`.
 // usage: pixi run generate:apple
-import { chooseBindings } from "./bindings.ts";
+import { chooseBindings, preferredForms } from "./bindings.ts";
 import { ancestors, rustFiles } from "./files.ts";
 import { loadInputs } from "./inputs.ts";
 import type { Availability } from "./model.ts";
@@ -28,12 +28,14 @@ const chosenTypes = chooseTypes(model, raw);
 const types = chosenTypes.types;
 const chosen = chooseBindings(model, types);
 const probed = await typecheck(chosen.bindings, types, inputs.sdks);
-const named = nameBindings(probed.kept, (owner) => {
+// Of the forms of a member Swift takes, the one a binding is made of.
+const preferred = preferredForms(probed.kept);
+const named = nameBindings(preferred.bindings, (owner) => {
 	const type = owner === null ? undefined : types.get(owner);
 	if (type === undefined) return RESERVED;
 	return new Set([...RESERVED, ...ancestors(type, types).map((ancestor) => `as_${snakeCase(ancestor.rust)}`)]);
 }, (owner) => (owner === null ? null : (types.get(owner)?.rust ?? null)));
-const bindings = probed.kept.filter((binding) => named.names.has(bindingKey(binding)));
+const bindings = preferred.bindings.filter((binding) => named.names.has(bindingKey(binding)));
 const chosenRequirements = chooseRequirements(model, types);
 const adapters = await probeAdapters(types, chosenRequirements.requirements, chosenRequirements.unadoptable, inputs.sdks);
 const namedRequirements = nameBindings(adapters.kept, () => RESERVED);
@@ -51,7 +53,7 @@ await formatted(CRATE, rust.keys(), ROOT);
 console.log(`${types.size} types, ${bindings.length} bindings, ${adoptable.size} adoptable protocols, ${tokens.size} tokens`);
 
 const refused = [...unadoptable].map(([precise, reason]) => ({ what: `${types.get(precise)?.swift ?? precise} (adapter)`, reason }));
-const skipped = [...chosenTypes.skipped, ...chosen.skipped, ...probed.skipped, ...named.skipped, ...chosenRequirements.skipped, ...adapters.skipped, ...namedRequirements.skipped, ...refused];
+const skipped = [...chosenTypes.skipped, ...chosen.skipped, ...probed.skipped, ...preferred.skipped, ...named.skipped, ...chosenRequirements.skipped, ...adapters.skipped, ...namedRequirements.skipped, ...refused];
 const lines = skipped.map((skip) => `${skip.what}: ${skip.reason}`).sort(codeUnitOrder);
 await Deno.writeTextFile(REPORT, `# What the generator leaves out of \`rydshift::apple\`, and why: \`pixi run generate:apple\` writes it again.\n${lines.join("\n")}\n`);
 

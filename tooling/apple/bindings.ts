@@ -1,5 +1,6 @@
 // Each member of a bound type, and each function of a module bound, as a binding: the operation
 // Swift calls, what it takes and gives in Rust, where it runs and since when each platform has it.
+import { awaitedForm } from "./awaited.ts";
 import type { Fragment } from "./graph.ts";
 import { PLATFORMS } from "./inputs.ts";
 import { type Availability, type Declaration, isMainActor, isNonisolated, type Model, NEVER, qualifiedIn } from "./model.ts";
@@ -115,6 +116,9 @@ export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundTyp
 			// trait's impl is the platform's.
 			if (meetsRequirement(types, type, declaration)) continue;
 			for (const built of memberBindings(model, types, type, declaration)) add(built);
+			// What Swift awaits of a method with a completion handler, which the graphs leave out.
+			const awaited = awaitedForm(declaration);
+			if (awaited !== null) for (const built of memberBindings(model, types, type, awaited)) add(built);
 		}
 		for (const built of inheritedInitializers(model, types, type)) add(built);
 		for (const built of conformedRequirements(model, types, type)) add(built);
@@ -125,8 +129,15 @@ export function chooseBindings(model: Model, types: ReadonlyMap<string, BoundTyp
 		if (module === null) continue;
 		add(binding(model, types, null, declaration, module, "function", false));
 	}
-	// Where Swift gives a member at once and awaited alike, of the same parameters, Rust has one
-	// name for the two, which is the one given at once.
+	return { bindings, skipped };
+}
+
+/** Of `bindings`, those Swift takes, the one form of each member a binding is made of: where Swift
+ * gives a member at once and awaited alike, of the same parameters, Rust has one name for the two,
+ * which is the one given at once; and where a member hands what it gives to a completion handler
+ * it takes last and Swift awaits the same member without it, the one Swift awaits. */
+export function preferredForms(bindings: readonly Binding[]): { bindings: Binding[]; skipped: Skip[] } {
+	const skipped: Skip[] = [];
 	const signature = (binding: Binding) => [binding.owner, binding.what, ...binding.parameters.map((parameter) => parameter.type.rust)].join("|");
 	const returned = new Set(bindings.filter((binding) => !binding.awaited).map(signature));
 	const awaitedAlso = (binding: Binding) => binding.awaited && returned.has(signature(binding));

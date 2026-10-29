@@ -4,259 +4,193 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.rulerView(_:handleMouseDownWith:)`.
+    /// `AppKit.NSView.setContentHuggingPriority(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rulerView(_:handleMouseDownWith:)")
+        rydshift_tool::apple(method = "setContentHuggingPriority(_:for:)")
     )]
-    pub fn ruler_view_handle_mouse_down_with(&self, ruler: &NsRulerView, event: &NsEvent) {
-        let _ = (ruler, event);
+    pub fn set_content_hugging_priority(
+        &self,
+        priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
+    ) {
+        let _ = (priority, orientation);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rulerView(_:willSetClientView:)`.
+    /// `AppKit.NSView.contentCompressionResistancePriority(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rulerView(_:willSetClientView:)")
+        rydshift_tool::apple(method = "contentCompressionResistancePriority(for:)")
     )]
-    pub fn ruler_view_will_set_client_view(&self, ruler: &NsRulerView, new_client: &NsView) {
-        let _ = (ruler, new_client);
+    pub fn content_compression_resistance_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rulerView(_:locationFor:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:locationFor:)"))]
-    pub fn ruler_view_location_for(&self, ruler: &NsRulerView, point: CgPoint) -> f64 {
-        let _ = (ruler, point);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:pointForLocation:)`.
+    /// `AppKit.NSView.setContentCompressionResistancePriority(_:for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rulerView(_:pointForLocation:)")
+        rydshift_tool::apple(method = "setContentCompressionResistancePriority(_:for:)")
     )]
-    pub fn ruler_view_point_for_location(&self, ruler: &NsRulerView, point: f64) -> CgPoint {
-        let _ = (ruler, point);
+    pub fn set_content_compression_resistance_priority(
+        &self,
+        priority: &NsLayoutConstraintPriority,
+        orientation: NsLayoutConstraintOrientation,
+    ) {
+        let _ = (priority, orientation);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.reflectScrolledClipView(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reflectScrolledClipView(_:)"))]
-    pub fn reflect_scrolled_clip_view(&self, clip_view: &NsClipView) {
-        let _ = clip_view;
+    /// `AppKit.NSView.isHorizontalContentSizeConstraintActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isHorizontalContentSizeConstraintActive")
+    )]
+    pub fn is_horizontal_content_size_constraint_active(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.scroll(_:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scroll(_:to:)"))]
-    pub fn scroll_to(&self, clip_view: &NsClipView, point: CgPoint) {
-        let _ = (clip_view, point);
+    /// Sets `AppKit.NSView.isHorizontalContentSizeConstraintActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isHorizontalContentSizeConstraintActive", set)
+    )]
+    pub fn set_is_horizontal_content_size_constraint_active(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsView {
+    /// `AppKit.NSView.isVerticalContentSizeConstraintActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isVerticalContentSizeConstraintActive")
+    )]
+    pub fn is_vertical_content_size_constraint_active(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.isVerticalContentSizeConstraintActive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "isVerticalContentSizeConstraintActive", set)
+    )]
+    pub fn set_is_vertical_content_size_constraint_active(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.fittingSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fittingSize"))]
+    pub fn fitting_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.constraintsAffectingLayout(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
+    )]
+    pub fn constraints_affecting_layout(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> Vec<NsLayoutConstraint> {
+        let _ = orientation;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.hasAmbiguousLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
+    pub fn has_ambiguous_layout(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.exerciseAmbiguityInLayout()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "exerciseAmbiguityInLayout()"))]
+    pub fn exercise_ambiguity_in_layout(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.noIntrinsicMetric`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "noIntrinsicMetric"))]
+    pub fn no_intrinsic_metric(main: MainThread) -> f64 {
         main.never()
     }
 
-    /// `AppKit.NSView.accessibilityLayoutPoint(forScreenPoint:)`.
+    /// `AppKit.NSView.rulerView(_:shouldMove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldMove:)"))]
+    pub fn ruler_view_should_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:willMove:toLocation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+        rydshift_tool::apple(method = "rulerView(_:willMove:toLocation:)")
     )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    pub fn ruler_view_will_move_to_location(
+        &self,
+        ruler: &NsRulerView,
+        marker: &NsRulerMarker,
+        location: f64,
+    ) -> f64 {
+        let _ = (ruler, marker, location);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityLayoutSize(forScreenSize:)`.
+    /// `AppKit.NSView.rulerView(_:didMove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didMove:)"))]
+    pub fn ruler_view_did_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:shouldRemove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldRemove:)"))]
+    pub fn ruler_view_should_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:didRemove:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didRemove:)"))]
+    pub fn ruler_view_did_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:shouldAdd:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldAdd:)"))]
+    pub fn ruler_view_should_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
+        let _ = (ruler, marker);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rulerView(_:willAdd:atLocation:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
+        rydshift_tool::apple(method = "rulerView(_:willAdd:atLocation:)")
     )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    pub fn ruler_view_will_add_at_location(
+        &self,
+        ruler: &NsRulerView,
+        marker: &NsRulerMarker,
+        location: f64,
+    ) -> f64 {
+        let _ = (ruler, marker, location);
         match self.absent {}
     }
 
-    /// `AppKit.NSView.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-}
-
-impl NsView {
-    /// `AppKit.NSView.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityStyleRange(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
-    )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformCancel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformCancel()")
-    )]
-    pub fn accessibility_perform_cancel(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsView {
-    /// `AppKit.NSView.accessibilityPerformConfirm()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformConfirm()")
-    )]
-    pub fn accessibility_perform_confirm(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformDecrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
-    )]
-    pub fn accessibility_perform_decrement(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformDelete()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDelete()")
-    )]
-    pub fn accessibility_perform_delete(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformIncrement()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
-    )]
-    pub fn accessibility_perform_increment(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformPick()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPick()"))]
-    pub fn accessibility_perform_pick(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformPress()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformPress()"))]
-    pub fn accessibility_perform_press(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformRaise()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityPerformRaise()"))]
-    pub fn accessibility_perform_raise(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformShowAlternateUI()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowAlternateUI()")
-    )]
-    pub fn accessibility_perform_show_alternate_ui(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformShowDefaultUI()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowDefaultUI()")
-    )]
-    pub fn accessibility_perform_show_default_ui(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.accessibilityPerformShowMenu()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformShowMenu()")
-    )]
-    pub fn accessibility_perform_show_menu(&self) -> bool {
+    /// `AppKit.NSView.rulerView(_:didAdd:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didAdd:)"))]
+    pub fn ruler_view_did_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
+        let _ = (ruler, marker);
         match self.absent {}
     }
 }

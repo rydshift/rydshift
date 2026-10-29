@@ -3,198 +3,264 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPopoverBehavior {
-    /// `AppKit.NSPopover.Behavior.applicationDefined`.
-    pub const APPLICATION_DEFINED: NsPopoverBehavior = NsPopoverBehavior(0);
-
-    /// `AppKit.NSPopover.Behavior.transient`.
-    pub const TRANSIENT: NsPopoverBehavior = NsPopoverBehavior(1);
-
-    /// `AppKit.NSPopover.Behavior.semitransient`.
-    pub const SEMITRANSIENT: NsPopoverBehavior = NsPopoverBehavior(2);
-}
-
-/// `AppKit.NSPopover.CloseReason`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSPopover.CloseReason")
-)]
-pub struct NsPopoverCloseReason {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsPopoverCloseReason {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsPopoverCloseReason {
-    /// `AppKit.NSPopover.CloseReason.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsPopoverCloseReason {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSPopover.CloseReason.standard`.
+impl NsPopover {
+    /// `AppKit.NSPopover.accessibilityNumberOfCharacters()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "standard", main_actor)
+        rydshift_tool::apple(method = "accessibilityNumberOfCharacters()")
     )]
-    pub fn standard(main: MainThread) -> NsPopoverCloseReason {
-        main.never()
+    pub fn accessibility_number_of_characters(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPopover.CloseReason.detachToWindow`.
+    /// `AppKit.NSPopover.setAccessibilityNumberOfCharacters(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "detachToWindow", main_actor)
+        rydshift_tool::apple(method = "setAccessibilityNumberOfCharacters(_:)")
     )]
-    pub fn detach_to_window(main: MainThread) -> NsPopoverCloseReason {
-        main.never()
-    }
-}
-
-/// `any AppKit.NSPopoverDelegate`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSPopoverDelegate"))]
-pub struct AnyNsPopoverDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsPopoverDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn set_accessibility_number_of_characters(
+        &self,
+        accessibility_number_of_characters: isize,
+    ) {
+        let _ = accessibility_number_of_characters;
         match self.absent {}
     }
-}
 
-impl AnyNsPopoverDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsPopoverDelegate) -> bool {
-        let _ = other;
+    /// `AppKit.NSPopover.accessibilitySelectedText()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilitySelectedText()"))]
+    pub fn accessibility_selected_text(&self) -> Option<String> {
         match self.absent {}
     }
-}
 
-impl AnyNsPopoverDelegate {
-    /// An object that conforms to `AppKit.NSPopoverDelegate` by `value`'s impl of `NsPopoverDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsPopoverDelegate>(main: MainThread, value: T) -> AnyNsPopoverDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `AppKit.NSPopoverDelegate`, which a type conforms to through an adapter: `AnyNsPopoverDelegate::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSPopoverDelegate"))]
-pub trait NsPopoverDelegate: Sized + 'static {
-    /// `AppKit.NSPopoverDelegate.detachableWindow(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "detachableWindow(for:)"))]
-    fn detachable_window(&self, main: MainThread, popover: NsPopover) -> Option<NsWindow> {
-        let _ = popover;
-        main.never()
-    }
-
-    /// `AppKit.NSPopoverDelegate.popoverDidClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverDidClose(_:)"))]
-    fn popover_did_close(&self, main: MainThread, notification: Notification) {
-        let _ = notification;
-        main.never()
-    }
-
-    /// `AppKit.NSPopoverDelegate.popoverDidDetach(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverDidDetach(_:)"))]
-    fn popover_did_detach(&self, main: MainThread, popover: NsPopover) {
-        let _ = popover;
-        main.never()
-    }
-
-    /// `AppKit.NSPopoverDelegate.popoverDidShow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverDidShow(_:)"))]
-    fn popover_did_show(&self, main: MainThread, notification: Notification) {
-        let _ = notification;
-        main.never()
-    }
-
-    /// `AppKit.NSPopoverDelegate.popoverShouldClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverShouldClose(_:)"))]
-    fn popover_should_close(&self, main: MainThread, popover: NsPopover) -> bool {
-        let _ = popover;
-        main.never()
-    }
-
-    /// `AppKit.NSPopoverDelegate.popoverShouldDetach(_:)`.
+    /// `AppKit.NSPopover.setAccessibilitySelectedText(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(requirement = "popoverShouldDetach(_:)")
+        rydshift_tool::apple(method = "setAccessibilitySelectedText(_:)")
     )]
-    fn popover_should_detach(&self, main: MainThread, popover: NsPopover) -> bool {
-        let _ = popover;
-        main.never()
+    pub fn set_accessibility_selected_text(&self, accessibility_selected_text: Option<&str>) {
+        let _ = accessibility_selected_text;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPopoverDelegate.popoverWillClose(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverWillClose(_:)"))]
-    fn popover_will_close(&self, main: MainThread, notification: Notification) {
-        let _ = notification;
-        main.never()
+    /// `AppKit.NSPopover.accessibilitySelectedTextRange()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRange()")
+    )]
+    pub fn accessibility_selected_text_range(&self) -> NsRange {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPopoverDelegate.popoverWillShow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(requirement = "popoverWillShow(_:)"))]
-    fn popover_will_show(&self, main: MainThread, notification: Notification) {
-        let _ = notification;
-        main.never()
+    /// `AppKit.NSPopover.setAccessibilitySelectedTextRange(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRange(_:)")
+    )]
+    pub fn set_accessibility_selected_text_range(
+        &self,
+        accessibility_selected_text_range: NsRange,
+    ) {
+        let _ = accessibility_selected_text_range;
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSPopoverTouchBarItem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPopoverTouchBarItem", main_actor)
-)]
-pub struct NsPopoverTouchBarItem {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+    /// `AppKit.NSPopover.accessibilitySelectedTextRanges()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilitySelectedTextRanges()")
+    )]
+    pub fn accessibility_selected_text_ranges(&self) -> Option<Vec<NsValue>> {
+        match self.absent {}
+    }
 
-impl Clone for NsPopoverTouchBarItem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSPopover.setAccessibilitySelectedTextRanges(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilitySelectedTextRanges(_:)")
+    )]
+    pub fn set_accessibility_selected_text_ranges(
+        &self,
+        accessibility_selected_text_ranges: Option<&[&NsValue]>,
+    ) {
+        let _ = accessibility_selected_text_ranges;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityToolbarButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityToolbarButton(_:)")
+    )]
+    pub fn set_accessibility_toolbar_button(
+        &self,
+        accessibility_toolbar_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_toolbar_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.isAccessibilityModal()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityModal()"))]
+    pub fn is_accessibility_modal(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsPopoverTouchBarItem {
-    /// The value as a `AppKit.NSTouchBarItem`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_touch_bar_item(&self) -> NsTouchBarItem {
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityModal(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityModal(_:)"))]
+    pub fn set_accessibility_modal(&self, accessibility_modal: bool) {
+        let _ = accessibility_modal;
         match self.absent {}
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    /// `AppKit.NSPopover.setAccessibilityProxy(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityProxy(_:)"))]
+    pub fn set_accessibility_proxy(&self, accessibility_proxy: Option<&NsObject>) {
+        let _ = accessibility_proxy;
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPopoverTouchBarItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPopoverTouchBarItem> {
-        let _ = object;
-        None
+    /// `AppKit.NSPopover.isAccessibilityMain()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMain()"))]
+    pub fn is_accessibility_main(&self) -> bool {
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPopoverTouchBarItem) -> bool {
-        let _ = other;
+    /// `AppKit.NSPopover.setAccessibilityMain(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAccessibilityMain(_:)"))]
+    pub fn set_accessibility_main(&self, accessibility_main: bool) {
+        let _ = accessibility_main;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityFullScreenButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityFullScreenButton(_:)")
+    )]
+    pub fn set_accessibility_full_screen_button(
+        &self,
+        accessibility_full_screen_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_full_screen_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityGrowArea(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityGrowArea(_:)")
+    )]
+    pub fn set_accessibility_grow_area(&self, accessibility_grow_area: Option<&NsObject>) {
+        let _ = accessibility_grow_area;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityDocument()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityDocument()"))]
+    pub fn accessibility_document(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityDocument(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDocument(_:)")
+    )]
+    pub fn set_accessibility_document(&self, accessibility_document: Option<&str>) {
+        let _ = accessibility_document;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityDefaultButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityDefaultButton(_:)")
+    )]
+    pub fn set_accessibility_default_button(
+        &self,
+        accessibility_default_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_default_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityCloseButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCloseButton(_:)")
+    )]
+    pub fn set_accessibility_close_button(&self, accessibility_close_button: Option<&NsObject>) {
+        let _ = accessibility_close_button;
         match self.absent {}
     }
 }
+
+impl NsPopover {
+    /// `AppKit.NSPopover.setAccessibilityZoomButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityZoomButton(_:)")
+    )]
+    pub fn set_accessibility_zoom_button(&self, accessibility_zoom_button: Option<&NsObject>) {
+        let _ = accessibility_zoom_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityMinimizeButton(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimizeButton(_:)")
+    )]
+    pub fn set_accessibility_minimize_button(
+        &self,
+        accessibility_minimize_button: Option<&NsObject>,
+    ) {
+        let _ = accessibility_minimize_button;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.isAccessibilityMinimized()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isAccessibilityMinimized()"))]
+    pub fn is_accessibility_minimized(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityMinimized(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityMinimized(_:)")
+    )]
+    pub fn set_accessibility_minimized(&self, accessibility_minimized: bool) {
+        let _ = accessibility_minimized;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.accessibilityCustomActions()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "accessibilityCustomActions()")
+    )]
+    pub fn accessibility_custom_actions(&self) -> Option<Vec<NsAccessibilityCustomAction>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopover.setAccessibilityCustomActions(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setAccessibilityCustomActions(_:)")
+    )]
+    pub fn set_accessibility_custom_actions(
+        &self,
+        accessibility_custom_actions: Option<&[&NsAccessibilityCustomAction]>,
+    ) {
+        let _ = accessibility_custom_actions;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSPopover.Behavior`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSPopover.Behavior"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsPopoverBehavior(pub isize);

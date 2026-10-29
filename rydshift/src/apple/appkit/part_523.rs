@@ -4,193 +4,226 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
-    /// `AppKit.NSView.setContentHuggingPriority(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setContentHuggingPriority(_:for:)")
-    )]
-    pub fn set_content_hugging_priority(
-        &self,
-        priority: &NsLayoutConstraintPriority,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (priority, orientation);
+    /// `AppKit.NSView.rightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
+    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.contentCompressionResistancePriority(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "contentCompressionResistancePriority(for:)")
-    )]
-    pub fn content_compression_resistance_priority(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> NsLayoutConstraintPriority {
-        let _ = orientation;
+    /// `AppKit.NSView.topAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
+    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.setContentCompressionResistancePriority(_:for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setContentCompressionResistancePriority(_:for:)")
-    )]
-    pub fn set_content_compression_resistance_priority(
-        &self,
-        priority: &NsLayoutConstraintPriority,
-        orientation: NsLayoutConstraintOrientation,
-    ) {
-        let _ = (priority, orientation);
+    /// `AppKit.NSView.bottomAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
+    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isHorizontalContentSizeConstraintActive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isHorizontalContentSizeConstraintActive")
-    )]
-    pub fn is_horizontal_content_size_constraint_active(&self) -> bool {
+    /// `AppKit.NSView.widthAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
+    pub fn width_anchor(&self) -> NsLayoutDimension {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.isHorizontalContentSizeConstraintActive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isHorizontalContentSizeConstraintActive", set)
-    )]
-    pub fn set_is_horizontal_content_size_constraint_active(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.heightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
+    pub fn height_anchor(&self) -> NsLayoutDimension {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.isVerticalContentSizeConstraintActive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isVerticalContentSizeConstraintActive")
-    )]
-    pub fn is_vertical_content_size_constraint_active(&self) -> bool {
+    /// `AppKit.NSView.centerXAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
+    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSView.isVerticalContentSizeConstraintActive`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isVerticalContentSizeConstraintActive", set)
-    )]
-    pub fn set_is_vertical_content_size_constraint_active(&self, value: bool) {
-        let _ = value;
+    /// `AppKit.NSView.centerYAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
+    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.fittingSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fittingSize"))]
-    pub fn fitting_size(&self) -> CgSize {
+    /// `AppKit.NSView.firstBaselineAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstBaselineAnchor"))]
+    pub fn first_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.constraintsAffectingLayout(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
-    )]
-    pub fn constraints_affecting_layout(
-        &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> Vec<NsLayoutConstraint> {
-        let _ = orientation;
+    /// `AppKit.NSView.lastBaselineAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "lastBaselineAnchor"))]
+    pub fn last_baseline_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.hasAmbiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
-    pub fn has_ambiguous_layout(&self) -> bool {
+    /// `AppKit.NSView.constraints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "constraints"))]
+    pub fn constraints(&self) -> Vec<NsLayoutConstraint> {
         match self.absent {}
     }
 }
 
 impl NsView {
-    /// `AppKit.NSView.exerciseAmbiguityInLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "exerciseAmbiguityInLayout()"))]
-    pub fn exercise_ambiguity_in_layout(&self) {
+    /// `AppKit.NSView.addConstraint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraint(_:)"))]
+    pub fn add_constraint(&self, constraint: &NsLayoutConstraint) {
+        let _ = constraint;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.noIntrinsicMetric`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "noIntrinsicMetric"))]
-    pub fn no_intrinsic_metric(main: MainThread) -> f64 {
+    /// `AppKit.NSView.addConstraints(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addConstraints(_:)"))]
+    pub fn add_constraints(&self, constraints: &[&NsLayoutConstraint]) {
+        let _ = constraints;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.removeConstraint(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraint(_:)"))]
+    pub fn remove_constraint(&self, constraint: &NsLayoutConstraint) {
+        let _ = constraint;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.removeConstraints(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeConstraints(_:)"))]
+    pub fn remove_constraints(&self, constraints: &[&NsLayoutConstraint]) {
+        let _ = constraints;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.updateConstraintsForSubtreeIfNeeded()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "updateConstraintsForSubtreeIfNeeded()")
+    )]
+    pub fn update_constraints_for_subtree_if_needed(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.updateConstraints()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateConstraints()"))]
+    pub fn update_constraints(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.needsUpdateConstraints`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsUpdateConstraints"))]
+    pub fn needs_update_constraints(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.needsUpdateConstraints`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "needsUpdateConstraints", set)
+    )]
+    pub fn set_needs_update_constraints(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints")
+    )]
+    pub fn translates_autoresizing_mask_into_constraints(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.translatesAutoresizingMaskIntoConstraints`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "translatesAutoresizingMaskIntoConstraints", set)
+    )]
+    pub fn set_translates_autoresizing_mask_into_constraints(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.requiresConstraintBasedLayout`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "requiresConstraintBasedLayout")
+    )]
+    pub fn requires_constraint_based_layout(main: MainThread) -> bool {
         main.never()
     }
 
-    /// `AppKit.NSView.rulerView(_:shouldMove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldMove:)"))]
-    pub fn ruler_view_should_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
+    /// `AppKit.NSView.alignmentRect(forFrame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignmentRect(forFrame:)"))]
+    pub fn alignment_rect(&self, frame: CgRect) -> CgRect {
+        let _ = frame;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rulerView(_:willMove:toLocation:)`.
+    /// `AppKit.NSView.frame(forAlignmentRect:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "frame(forAlignmentRect:)"))]
+    pub fn frame_for_alignment_rect(&self, alignment_rect: CgRect) -> CgRect {
+        let _ = alignment_rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.alignmentRectInsets`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alignmentRectInsets"))]
+    pub fn alignment_rect_insets(&self) -> NsEdgeInsets {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.firstBaselineOffsetFromTop`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rulerView(_:willMove:toLocation:)")
+        rydshift_tool::apple(property = "firstBaselineOffsetFromTop")
     )]
-    pub fn ruler_view_will_move_to_location(
-        &self,
-        ruler: &NsRulerView,
-        marker: &NsRulerMarker,
-        location: f64,
-    ) -> f64 {
-        let _ = (ruler, marker, location);
+    pub fn first_baseline_offset_from_top(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rulerView(_:didMove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didMove:)"))]
-    pub fn ruler_view_did_move(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:shouldRemove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldRemove:)"))]
-    pub fn ruler_view_should_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:didRemove:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didRemove:)"))]
-    pub fn ruler_view_did_remove(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:shouldAdd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:shouldAdd:)"))]
-    pub fn ruler_view_should_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) -> bool {
-        let _ = (ruler, marker);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.rulerView(_:willAdd:atLocation:)`.
+    /// `AppKit.NSView.lastBaselineOffsetFromBottom`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "rulerView(_:willAdd:atLocation:)")
+        rydshift_tool::apple(property = "lastBaselineOffsetFromBottom")
     )]
-    pub fn ruler_view_will_add_at_location(
-        &self,
-        ruler: &NsRulerView,
-        marker: &NsRulerMarker,
-        location: f64,
-    ) -> f64 {
-        let _ = (ruler, marker, location);
+    pub fn last_baseline_offset_from_bottom(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSView.rulerView(_:didAdd:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rulerView(_:didAdd:)"))]
-    pub fn ruler_view_did_add(&self, ruler: &NsRulerView, marker: &NsRulerMarker) {
-        let _ = (ruler, marker);
+    /// `AppKit.NSView.baselineOffsetFromBottom`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineOffsetFromBottom"))]
+    pub fn baseline_offset_from_bottom(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.intrinsicContentSize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intrinsicContentSize"))]
+    pub fn intrinsic_content_size(&self) -> CgSize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.invalidateIntrinsicContentSize()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "invalidateIntrinsicContentSize()")
+    )]
+    pub fn invalidate_intrinsic_content_size(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.contentHuggingPriority(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "contentHuggingPriority(for:)")
+    )]
+    pub fn content_hugging_priority(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> NsLayoutConstraintPriority {
+        let _ = orientation;
         match self.absent {}
     }
 }

@@ -3,224 +3,200 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsFontCollectionName {
-    /// `AppKit.NSFontCollection.Name.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsFontCollectionName {
-        let _ = raw_value;
+impl NsFontCollection {
+    /// `AppKit.NSFontCollection.exclusionDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "exclusionDescriptors"))]
+    pub fn exclusion_descriptors(&self) -> Option<Vec<NsFontDescriptor>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontCollection.matchingDescriptors`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "matchingDescriptors"))]
+    pub fn matching_descriptors(&self) -> Option<Vec<NsFontDescriptor>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontCollection.matchingDescriptors(forFamily:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "matchingDescriptors(forFamily:)")
+    )]
+    pub fn matching_descriptors_for_family(&self, family: &str) -> Option<Vec<NsFontDescriptor>> {
+        let _ = family;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSFontCollection.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsFontCollection> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `AppKit.NSFontCollection.Name.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontCollectionName {
-        let _ = raw_value;
+    /// `AppKit.NSFontCollection.didChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "didChangeNotification")
+    )]
+    pub fn did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `AppKit.NSFontCollection.Name.allFonts`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "allFonts"))]
-    pub fn all_fonts(platform: Platform) -> NsFontCollectionName {
+    /// `AppKit.NSFontCollection.actionUserInfoKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "actionUserInfoKey"))]
+    pub fn action_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSFontCollection.Name.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "user"))]
-    pub fn user(platform: Platform) -> NsFontCollectionName {
+    /// `AppKit.NSFontCollection.nameUserInfoKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nameUserInfoKey"))]
+    pub fn name_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSFontCollection.Name.favorites`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "favorites"))]
-    pub fn favorites(platform: Platform) -> NsFontCollectionName {
+    /// `AppKit.NSFontCollection.oldNameUserInfoKey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oldNameUserInfoKey"))]
+    pub fn old_name_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
         platform.never()
     }
 
-    /// `AppKit.NSFontCollection.Name.recentlyUsed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "recentlyUsed"))]
-    pub fn recently_used(platform: Platform) -> NsFontCollectionName {
+    /// `AppKit.NSFontCollection.visibilityUserInfoKey`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "visibilityUserInfoKey")
+    )]
+    pub fn visibility_user_info_key(platform: Platform) -> NsFontCollectionUserInfoKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontCollection.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsFontCollection {
         platform.never()
     }
 }
 
-/// `AppKit.NSFontCollectionOptions`.
+impl NsFontCollection {
+    /// `AppKit.NSFontCollection.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+}
+
+/// `AppKit.NSFontCollection.ActionTypeKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSFontCollectionOptions", options)
+    rydshift_tool::apple(structure = "AppKit.NSFontCollection.ActionTypeKey")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsFontCollectionOptions(pub usize);
-
-impl std::ops::BitOr for NsFontCollectionOptions {
-    type Output = NsFontCollectionOptions;
-
-    fn bitor(self, other: NsFontCollectionOptions) -> NsFontCollectionOptions {
-        NsFontCollectionOptions(self.0 | other.0)
-    }
-}
-
-impl NsFontCollectionOptions {
-    /// `AppKit.NSFontCollectionOptions.applicationOnlyMask`.
-    pub const APPLICATION_ONLY_MASK: NsFontCollectionOptions = NsFontCollectionOptions(1);
-}
-
-/// `AppKit.NSFontCollection.UserInfoKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSFontCollection.UserInfoKey")
-)]
-pub struct NsFontCollectionUserInfoKey {
+pub struct NsFontCollectionActionTypeKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsFontCollectionUserInfoKey {
+impl Clone for NsFontCollectionActionTypeKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsFontCollectionUserInfoKey {
-    /// `AppKit.NSFontCollection.UserInfoKey.init(rawValue:)`.
+impl NsFontCollectionActionTypeKey {
+    /// `AppKit.NSFontCollection.ActionTypeKey.init(rawValue:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontCollectionUserInfoKey {
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsFontCollectionActionTypeKey {
         let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSFontCollection.ActionTypeKey.shown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shown"))]
+    pub fn shown(platform: Platform) -> NsFontCollectionActionTypeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontCollection.ActionTypeKey.hidden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hidden"))]
+    pub fn hidden(platform: Platform) -> NsFontCollectionActionTypeKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSFontCollection.ActionTypeKey.renamed`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "renamed"))]
+    pub fn renamed(platform: Platform) -> NsFontCollectionActionTypeKey {
         platform.never()
     }
 }
 
-/// `AppKit.NSFontCollection.Visibility`.
+/// `AppKit.NSFontCollectionMatchingOptionKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSFontCollection.Visibility", options)
+    rydshift_tool::apple(structure = "AppKit.NSFontCollectionMatchingOptionKey")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsFontCollectionVisibility(pub usize);
-
-impl std::ops::BitOr for NsFontCollectionVisibility {
-    type Output = NsFontCollectionVisibility;
-
-    fn bitor(self, other: NsFontCollectionVisibility) -> NsFontCollectionVisibility {
-        NsFontCollectionVisibility(self.0 | other.0)
-    }
-}
-
-impl NsFontCollectionVisibility {
-    /// `AppKit.NSFontCollection.Visibility.process`.
-    pub const PROCESS: NsFontCollectionVisibility = NsFontCollectionVisibility(1);
-
-    /// `AppKit.NSFontCollection.Visibility.user`.
-    pub const USER: NsFontCollectionVisibility = NsFontCollectionVisibility(2);
-
-    /// `AppKit.NSFontCollection.Visibility.computer`.
-    pub const COMPUTER: NsFontCollectionVisibility = NsFontCollectionVisibility(4);
-}
-
-/// `AppKit.NSFontDescriptor`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSFontDescriptor"))]
-pub struct NsFontDescriptor {
+pub struct NsFontCollectionMatchingOptionKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsFontDescriptor {
+impl Clone for NsFontCollectionMatchingOptionKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsFontDescriptor {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSFontDescriptor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsFontDescriptor> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsFontDescriptor) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsFontDescriptor {
-    /// `AppKit.NSFontDescriptor.postscriptName`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "postscriptName"))]
-    pub fn postscript_name(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontDescriptor.pointSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointSize"))]
-    pub fn point_size(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontDescriptor.matrix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "matrix"))]
-    pub fn matrix(&self) -> Option<AffineTransform> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontDescriptor.symbolicTraits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbolicTraits"))]
-    pub fn symbolic_traits(&self) -> NsFontDescriptorSymbolicTraits {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontDescriptor.requiresFontAssetRequest`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresFontAssetRequest"))]
-    pub fn requires_font_asset_request(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSFontDescriptor.init(name:size:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:size:)"))]
-    pub fn with_name_size(platform: Platform, font_name: &str, size: f64) -> NsFontDescriptor {
-        let _ = (font_name, size);
-        platform.never()
-    }
-
-    /// `AppKit.NSFontDescriptor.init(name:matrix:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(name:matrix:)"))]
-    pub fn with_name_matrix(
+impl NsFontCollectionMatchingOptionKey {
+    /// `AppKit.NSFontCollectionMatchingOptionKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(
         platform: Platform,
-        font_name: &str,
-        matrix: &AffineTransform,
-    ) -> NsFontDescriptor {
-        let _ = (font_name, matrix);
+        raw_value: &str,
+    ) -> NsFontCollectionMatchingOptionKey {
+        let _ = raw_value;
         platform.never()
     }
 
-    /// `AppKit.NSFontDescriptor.withSymbolicTraits(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSymbolicTraits(_:)"))]
-    pub fn with_symbolic_traits(
-        &self,
-        symbolic_traits: NsFontDescriptorSymbolicTraits,
-    ) -> NsFontDescriptor {
-        let _ = symbolic_traits;
-        match self.absent {}
+    /// `AppKit.NSFontCollectionMatchingOptionKey.includeDisabledFontsOption`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "includeDisabledFontsOption")
+    )]
+    pub fn include_disabled_fonts_option(platform: Platform) -> NsFontCollectionMatchingOptionKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFontDescriptor.withSize(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withSize(_:)"))]
-    pub fn with_size(&self, new_point_size: f64) -> NsFontDescriptor {
-        let _ = new_point_size;
-        match self.absent {}
+    /// `AppKit.NSFontCollectionMatchingOptionKey.removeDuplicatesOption`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "removeDuplicatesOption")
+    )]
+    pub fn remove_duplicates_option(platform: Platform) -> NsFontCollectionMatchingOptionKey {
+        platform.never()
     }
 
-    /// `AppKit.NSFontDescriptor.withMatrix(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "withMatrix(_:)"))]
-    pub fn with_matrix(&self, matrix: &AffineTransform) -> NsFontDescriptor {
-        let _ = matrix;
+    /// `AppKit.NSFontCollectionMatchingOptionKey.disallowAutoActivationOption`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "disallowAutoActivationOption")
+    )]
+    pub fn disallow_auto_activation_option(
+        platform: Platform,
+    ) -> NsFontCollectionMatchingOptionKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSFontCollection.Name`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSFontCollection.Name")
+)]
+pub struct NsFontCollectionName {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsFontCollectionName {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

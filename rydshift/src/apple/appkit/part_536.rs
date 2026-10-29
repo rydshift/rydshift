@@ -3,201 +3,222 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsViewController {
-    /// `AppKit.NSViewController.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsViewController> {
-        let _ = coder;
+impl NsViewAnimationEffectName {
+    /// `AppKit.NSViewAnimation.EffectName.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsViewAnimationEffectName {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSViewAnimation.EffectName.fadeIn`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fadeIn"))]
+    pub fn fade_in(platform: Platform) -> NsViewAnimationEffectName {
+        platform.never()
+    }
+
+    /// `AppKit.NSViewAnimation.EffectName.fadeOut`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fadeOut"))]
+    pub fn fade_out(platform: Platform) -> NsViewAnimationEffectName {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSViewAnimation.Key`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "AppKit.NSViewAnimation.Key")
+)]
+pub struct NsViewAnimationKey {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NsViewAnimationKey {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NsViewAnimationKey {
+    /// `AppKit.NSViewAnimation.Key.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
+    pub fn with_raw_value(platform: Platform, raw_value: &str) -> NsViewAnimationKey {
+        let _ = raw_value;
+        platform.never()
+    }
+
+    /// `AppKit.NSViewAnimation.Key.target`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "target"))]
+    pub fn target(platform: Platform) -> NsViewAnimationKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSViewAnimation.Key.startFrame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "startFrame"))]
+    pub fn start_frame(platform: Platform) -> NsViewAnimationKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSViewAnimation.Key.endFrame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "endFrame"))]
+    pub fn end_frame(platform: Platform) -> NsViewAnimationKey {
+        platform.never()
+    }
+
+    /// `AppKit.NSViewAnimation.Key.effect`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "effect"))]
+    pub fn effect(platform: Platform) -> NsViewAnimationKey {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSView.AutoresizingMask`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "AppKit.NSView.AutoresizingMask", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewAutoresizingMask(pub usize);
+
+impl std::ops::BitOr for NsViewAutoresizingMask {
+    type Output = NsViewAutoresizingMask;
+
+    fn bitor(self, other: NsViewAutoresizingMask) -> NsViewAutoresizingMask {
+        NsViewAutoresizingMask(self.0 | other.0)
+    }
+}
+
+impl NsViewAutoresizingMask {
+    /// `AppKit.NSView.AutoresizingMask.none`.
+    pub const NONE: NsViewAutoresizingMask = NsViewAutoresizingMask(0);
+
+    /// `AppKit.NSView.AutoresizingMask.minXMargin`.
+    pub const MIN_X_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(1);
+
+    /// `AppKit.NSView.AutoresizingMask.width`.
+    pub const WIDTH: NsViewAutoresizingMask = NsViewAutoresizingMask(2);
+
+    /// `AppKit.NSView.AutoresizingMask.maxXMargin`.
+    pub const MAX_X_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(4);
+
+    /// `AppKit.NSView.AutoresizingMask.minYMargin`.
+    pub const MIN_Y_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(8);
+
+    /// `AppKit.NSView.AutoresizingMask.height`.
+    pub const HEIGHT: NsViewAutoresizingMask = NsViewAutoresizingMask(16);
+
+    /// `AppKit.NSView.AutoresizingMask.maxYMargin`.
+    pub const MAX_Y_MARGIN: NsViewAutoresizingMask = NsViewAutoresizingMask(32);
+}
+
+/// `AppKit.NSView.BackgroundStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSView.BackgroundStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsViewBackgroundStyle(pub isize);
+
+impl NsViewBackgroundStyle {
+    /// `AppKit.NSView.BackgroundStyle.normal`.
+    pub const NORMAL: NsViewBackgroundStyle = NsViewBackgroundStyle(0);
+
+    /// `AppKit.NSView.BackgroundStyle.emphasized`.
+    pub const EMPHASIZED: NsViewBackgroundStyle = NsViewBackgroundStyle(1);
+
+    /// `AppKit.NSView.BackgroundStyle.raised`.
+    pub const RAISED: NsViewBackgroundStyle = NsViewBackgroundStyle(2);
+
+    /// `AppKit.NSView.BackgroundStyle.lowered`.
+    pub const LOWERED: NsViewBackgroundStyle = NsViewBackgroundStyle(3);
+}
+
+/// `any AppKit.NSViewContentSelectionInfo`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(protocol = "AppKit.NSViewContentSelectionInfo")
+)]
+pub struct AnyNsViewContentSelectionInfo {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AnyNsViewContentSelectionInfo {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl AnyNsViewContentSelectionInfo {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &AnyNsViewContentSelectionInfo) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl AnyNsViewContentSelectionInfo {
+    /// An object that conforms to `AppKit.NSViewContentSelectionInfo` by `value`'s impl of `NsViewContentSelectionInfo`, holding `value` until
+    /// the platform and Rust let go of it.
+    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
+    pub fn new<T: NsViewContentSelectionInfo>(
+        main: MainThread,
+        value: T,
+    ) -> AnyNsViewContentSelectionInfo {
+        let _ = value;
         main.never()
     }
+}
 
-    /// `AppKit.NSViewController.nibBundle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nibBundle"))]
-    pub fn nib_bundle(&self) -> Option<Bundle> {
-        match self.absent {}
-    }
+/// `AppKit.NSViewContentSelectionInfo`, which a type conforms to through an adapter: `AnyNsViewContentSelectionInfo::new`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(adapter = "AppKit.NSViewContentSelectionInfo")
+)]
+pub trait NsViewContentSelectionInfo: Sized + 'static {}
 
-    /// `AppKit.NSViewController.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
-    pub fn title(&self) -> Option<String> {
-        match self.absent {}
-    }
+/// `AppKit.NSViewController`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSViewController", main_actor)
+)]
+pub struct NsViewController {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
 
-    /// Sets `AppKit.NSViewController.title`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
-    pub fn set_title(&self, value: Option<&str>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> NsView {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSViewController.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: &NsView) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.viewIfLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "viewIfLoaded"))]
-    pub fn view_if_loaded(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.loadView()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadView()"))]
-    pub fn load_view(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.loadViewIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "loadViewIfNeeded()"))]
-    pub fn load_view_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.commitEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "commitEditing()"))]
-    pub fn commit_editing(&self) -> bool {
+impl Clone for NsViewController {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
         match self.absent {}
     }
 }
 
 impl NsViewController {
-    /// `AppKit.NSViewController.discardEditing()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardEditing()"))]
-    pub fn discard_editing(&self) {
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
         match self.absent {}
     }
 
-    /// `AppKit.NSViewController.viewDidLoad()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLoad()"))]
-    pub fn view_did_load(&self) {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `AppKit.NSViewController.isViewLoaded`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isViewLoaded"))]
-    pub fn is_view_loaded(&self) -> bool {
-        match self.absent {}
+    /// The value, where `object` is a `AppKit.NSViewController`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsViewController> {
+        let _ = object;
+        None
     }
 
-    /// `AppKit.NSViewController.viewWillAppear()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillAppear()"))]
-    pub fn view_will_appear(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.viewDidAppear()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidAppear()"))]
-    pub fn view_did_appear(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.viewWillDisappear()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDisappear()"))]
-    pub fn view_will_disappear(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.viewDidDisappear()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidDisappear()"))]
-    pub fn view_did_disappear(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.preferredContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize"))]
-    pub fn preferred_content_size(&self) -> CgSize {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSViewController.preferredContentSize`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredContentSize", set))]
-    pub fn set_preferred_content_size(&self, value: CgSize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.updateViewConstraints()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updateViewConstraints()"))]
-    pub fn update_view_constraints(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsViewController {
-    /// `AppKit.NSViewController.viewWillLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillLayout()"))]
-    pub fn view_will_layout(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.viewDidLayout()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLayout()"))]
-    pub fn view_did_layout(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.present(_:animator:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "present(_:animator:)"))]
-    pub fn present(
-        &self,
-        view_controller: &NsViewController,
-        animator: &AnyNsViewControllerPresentationAnimator,
-    ) {
-        let _ = (view_controller, animator);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.dismiss(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismiss(_:)"))]
-    pub fn dismiss_ns_view_controller(&self, view_controller: &NsViewController) {
-        let _ = view_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.dismiss(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismiss(_:)"))]
-    pub fn dismiss_option_ns_object(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.presentedViewControllers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentedViewControllers"))]
-    pub fn presented_view_controllers(&self) -> Option<Vec<NsViewController>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.presentingViewController`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentingViewController"))]
-    pub fn presenting_view_controller(&self) -> Option<NsViewController> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.presentAsSheet(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentAsSheet(_:)"))]
-    pub fn present_as_sheet(&self, view_controller: &NsViewController) {
-        let _ = view_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.presentAsModalWindow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "presentAsModalWindow(_:)"))]
-    pub fn present_as_modal_window(&self, view_controller: &NsViewController) {
-        let _ = view_controller;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSViewController.parent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
-    pub fn parent(&self) -> Option<NsViewController> {
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsViewController) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

@@ -3,188 +3,212 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsEventPointingDeviceType {
-    /// `AppKit.NSEvent.PointingDeviceType.unknown`.
-    pub const UNKNOWN: NsEventPointingDeviceType = NsEventPointingDeviceType(0);
+impl NsEventEventTypeMask {
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseDown`.
+    pub const LEFT_MOUSE_DOWN: NsEventEventTypeMask = NsEventEventTypeMask(2);
 
-    /// `AppKit.NSEvent.PointingDeviceType.pen`.
-    pub const PEN: NsEventPointingDeviceType = NsEventPointingDeviceType(1);
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseUp`.
+    pub const LEFT_MOUSE_UP: NsEventEventTypeMask = NsEventEventTypeMask(4);
 
-    /// `AppKit.NSEvent.PointingDeviceType.cursor`.
-    pub const CURSOR: NsEventPointingDeviceType = NsEventPointingDeviceType(2);
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseDown`.
+    pub const RIGHT_MOUSE_DOWN: NsEventEventTypeMask = NsEventEventTypeMask(8);
 
-    /// `AppKit.NSEvent.PointingDeviceType.eraser`.
-    pub const ERASER: NsEventPointingDeviceType = NsEventPointingDeviceType(3);
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseUp`.
+    pub const RIGHT_MOUSE_UP: NsEventEventTypeMask = NsEventEventTypeMask(16);
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseMoved`.
+    pub const MOUSE_MOVED: NsEventEventTypeMask = NsEventEventTypeMask(32);
+
+    /// `AppKit.NSEvent.EventTypeMask.leftMouseDragged`.
+    pub const LEFT_MOUSE_DRAGGED: NsEventEventTypeMask = NsEventEventTypeMask(64);
+
+    /// `AppKit.NSEvent.EventTypeMask.rightMouseDragged`.
+    pub const RIGHT_MOUSE_DRAGGED: NsEventEventTypeMask = NsEventEventTypeMask(128);
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseEntered`.
+    pub const MOUSE_ENTERED: NsEventEventTypeMask = NsEventEventTypeMask(256);
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseExited`.
+    pub const MOUSE_EXITED: NsEventEventTypeMask = NsEventEventTypeMask(512);
+
+    /// `AppKit.NSEvent.EventTypeMask.keyDown`.
+    pub const KEY_DOWN: NsEventEventTypeMask = NsEventEventTypeMask(1024);
+
+    /// `AppKit.NSEvent.EventTypeMask.keyUp`.
+    pub const KEY_UP: NsEventEventTypeMask = NsEventEventTypeMask(2048);
+
+    /// `AppKit.NSEvent.EventTypeMask.flagsChanged`.
+    pub const FLAGS_CHANGED: NsEventEventTypeMask = NsEventEventTypeMask(4096);
+
+    /// `AppKit.NSEvent.EventTypeMask.appKitDefined`.
+    pub const APP_KIT_DEFINED: NsEventEventTypeMask = NsEventEventTypeMask(8192);
+
+    /// `AppKit.NSEvent.EventTypeMask.systemDefined`.
+    pub const SYSTEM_DEFINED: NsEventEventTypeMask = NsEventEventTypeMask(16384);
+
+    /// `AppKit.NSEvent.EventTypeMask.applicationDefined`.
+    pub const APPLICATION_DEFINED: NsEventEventTypeMask = NsEventEventTypeMask(32768);
+
+    /// `AppKit.NSEvent.EventTypeMask.periodic`.
+    pub const PERIODIC: NsEventEventTypeMask = NsEventEventTypeMask(65536);
+
+    /// `AppKit.NSEvent.EventTypeMask.cursorUpdate`.
+    pub const CURSOR_UPDATE: NsEventEventTypeMask = NsEventEventTypeMask(131072);
+
+    /// `AppKit.NSEvent.EventTypeMask.scrollWheel`.
+    pub const SCROLL_WHEEL: NsEventEventTypeMask = NsEventEventTypeMask(4194304);
+
+    /// `AppKit.NSEvent.EventTypeMask.tabletPoint`.
+    pub const TABLET_POINT: NsEventEventTypeMask = NsEventEventTypeMask(8388608);
+
+    /// `AppKit.NSEvent.EventTypeMask.tabletProximity`.
+    pub const TABLET_PROXIMITY: NsEventEventTypeMask = NsEventEventTypeMask(16777216);
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseDown`.
+    pub const OTHER_MOUSE_DOWN: NsEventEventTypeMask = NsEventEventTypeMask(33554432);
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseUp`.
+    pub const OTHER_MOUSE_UP: NsEventEventTypeMask = NsEventEventTypeMask(67108864);
+
+    /// `AppKit.NSEvent.EventTypeMask.otherMouseDragged`.
+    pub const OTHER_MOUSE_DRAGGED: NsEventEventTypeMask = NsEventEventTypeMask(134217728);
+
+    /// `AppKit.NSEvent.EventTypeMask.gesture`.
+    pub const GESTURE: NsEventEventTypeMask = NsEventEventTypeMask(536870912);
+
+    /// `AppKit.NSEvent.EventTypeMask.magnify`.
+    pub const MAGNIFY: NsEventEventTypeMask = NsEventEventTypeMask(1073741824);
+
+    /// `AppKit.NSEvent.EventTypeMask.swipe`.
+    pub const SWIPE: NsEventEventTypeMask = NsEventEventTypeMask(2147483648);
+
+    /// `AppKit.NSEvent.EventTypeMask.rotate`.
+    pub const ROTATE: NsEventEventTypeMask = NsEventEventTypeMask(262144);
+
+    /// `AppKit.NSEvent.EventTypeMask.beginGesture`.
+    pub const BEGIN_GESTURE: NsEventEventTypeMask = NsEventEventTypeMask(524288);
+
+    /// `AppKit.NSEvent.EventTypeMask.endGesture`.
+    pub const END_GESTURE: NsEventEventTypeMask = NsEventEventTypeMask(1048576);
+
+    /// `AppKit.NSEvent.EventTypeMask.smartMagnify`.
+    pub const SMART_MAGNIFY: NsEventEventTypeMask = NsEventEventTypeMask(4294967296);
+
+    /// `AppKit.NSEvent.EventTypeMask.pressure`.
+    pub const PRESSURE: NsEventEventTypeMask = NsEventEventTypeMask(17179869184);
+
+    /// `AppKit.NSEvent.EventTypeMask.directTouch`.
+    pub const DIRECT_TOUCH: NsEventEventTypeMask = NsEventEventTypeMask(137438953472);
+
+    /// `AppKit.NSEvent.EventTypeMask.changeMode`.
+    pub const CHANGE_MODE: NsEventEventTypeMask = NsEventEventTypeMask(274877906944);
+
+    /// `AppKit.NSEvent.EventTypeMask.mouseCancelled`.
+    pub const MOUSE_CANCELLED: NsEventEventTypeMask = NsEventEventTypeMask(1099511627776);
+
+    /// `AppKit.NSEvent.EventTypeMask.any`.
+    pub const ANY: NsEventEventTypeMask = NsEventEventTypeMask(18446744073709551615);
 }
 
-/// `AppKit.NSEvent.PressureBehavior`.
+/// `AppKit.NSEvent.GestureAxis`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSEvent.GestureAxis"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventGestureAxis(pub isize);
+
+impl NsEventGestureAxis {
+    /// `AppKit.NSEvent.GestureAxis.none`.
+    pub const NONE: NsEventGestureAxis = NsEventGestureAxis(0);
+
+    /// `AppKit.NSEvent.GestureAxis.horizontal`.
+    pub const HORIZONTAL: NsEventGestureAxis = NsEventGestureAxis(1);
+
+    /// `AppKit.NSEvent.GestureAxis.vertical`.
+    pub const VERTICAL: NsEventGestureAxis = NsEventGestureAxis(2);
+}
+
+/// `AppKit.NSEvent.ModifierFlags`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSEvent.PressureBehavior")
+    rydshift_tool::apple(raw = "AppKit.NSEvent.ModifierFlags", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsEventPressureBehavior(pub isize);
+pub struct NsEventModifierFlags(pub usize);
 
-impl NsEventPressureBehavior {
-    /// `AppKit.NSEvent.PressureBehavior.unknown`.
-    pub const UNKNOWN: NsEventPressureBehavior = NsEventPressureBehavior(-1);
+impl std::ops::BitOr for NsEventModifierFlags {
+    type Output = NsEventModifierFlags;
 
-    /// `AppKit.NSEvent.PressureBehavior.primaryDefault`.
-    pub const PRIMARY_DEFAULT: NsEventPressureBehavior = NsEventPressureBehavior(0);
-
-    /// `AppKit.NSEvent.PressureBehavior.primaryClick`.
-    pub const PRIMARY_CLICK: NsEventPressureBehavior = NsEventPressureBehavior(1);
-
-    /// `AppKit.NSEvent.PressureBehavior.primaryGeneric`.
-    pub const PRIMARY_GENERIC: NsEventPressureBehavior = NsEventPressureBehavior(2);
-
-    /// `AppKit.NSEvent.PressureBehavior.primaryAccelerator`.
-    pub const PRIMARY_ACCELERATOR: NsEventPressureBehavior = NsEventPressureBehavior(3);
-
-    /// `AppKit.NSEvent.PressureBehavior.primaryDeepClick`.
-    pub const PRIMARY_DEEP_CLICK: NsEventPressureBehavior = NsEventPressureBehavior(5);
-
-    /// `AppKit.NSEvent.PressureBehavior.primaryDeepDrag`.
-    pub const PRIMARY_DEEP_DRAG: NsEventPressureBehavior = NsEventPressureBehavior(6);
+    fn bitor(self, other: NsEventModifierFlags) -> NsEventModifierFlags {
+        NsEventModifierFlags(self.0 | other.0)
+    }
 }
 
-/// `AppKit.NSEvent.SpecialKey`.
+impl NsEventModifierFlags {
+    /// `AppKit.NSEvent.ModifierFlags.capsLock`.
+    pub const CAPS_LOCK: NsEventModifierFlags = NsEventModifierFlags(65536);
+
+    /// `AppKit.NSEvent.ModifierFlags.shift`.
+    pub const SHIFT: NsEventModifierFlags = NsEventModifierFlags(131072);
+
+    /// `AppKit.NSEvent.ModifierFlags.control`.
+    pub const CONTROL: NsEventModifierFlags = NsEventModifierFlags(262144);
+
+    /// `AppKit.NSEvent.ModifierFlags.option`.
+    pub const OPTION: NsEventModifierFlags = NsEventModifierFlags(524288);
+
+    /// `AppKit.NSEvent.ModifierFlags.command`.
+    pub const COMMAND: NsEventModifierFlags = NsEventModifierFlags(1048576);
+
+    /// `AppKit.NSEvent.ModifierFlags.numericPad`.
+    pub const NUMERIC_PAD: NsEventModifierFlags = NsEventModifierFlags(2097152);
+
+    /// `AppKit.NSEvent.ModifierFlags.help`.
+    pub const HELP: NsEventModifierFlags = NsEventModifierFlags(4194304);
+
+    /// `AppKit.NSEvent.ModifierFlags.function`.
+    pub const FUNCTION: NsEventModifierFlags = NsEventModifierFlags(8388608);
+
+    /// `AppKit.NSEvent.ModifierFlags.deviceIndependentFlagsMask`.
+    pub const DEVICE_INDEPENDENT_FLAGS_MASK: NsEventModifierFlags =
+        NsEventModifierFlags(4294901760);
+}
+
+/// `AppKit.NSEvent.Phase`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSEvent.Phase", options))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventPhase(pub usize);
+
+impl std::ops::BitOr for NsEventPhase {
+    type Output = NsEventPhase;
+
+    fn bitor(self, other: NsEventPhase) -> NsEventPhase {
+        NsEventPhase(self.0 | other.0)
+    }
+}
+
+impl NsEventPhase {
+    /// `AppKit.NSEvent.Phase.began`.
+    pub const BEGAN: NsEventPhase = NsEventPhase(1);
+
+    /// `AppKit.NSEvent.Phase.stationary`.
+    pub const STATIONARY: NsEventPhase = NsEventPhase(2);
+
+    /// `AppKit.NSEvent.Phase.changed`.
+    pub const CHANGED: NsEventPhase = NsEventPhase(4);
+
+    /// `AppKit.NSEvent.Phase.ended`.
+    pub const ENDED: NsEventPhase = NsEventPhase(8);
+
+    /// `AppKit.NSEvent.Phase.cancelled`.
+    pub const CANCELLED: NsEventPhase = NsEventPhase(16);
+
+    /// `AppKit.NSEvent.Phase.mayBegin`.
+    pub const MAY_BEGIN: NsEventPhase = NsEventPhase(32);
+}
+
+/// `AppKit.NSEvent.PointingDeviceType`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSEvent.SpecialKey")
+    rydshift_tool::apple(raw = "AppKit.NSEvent.PointingDeviceType")
 )]
-pub struct NsEventSpecialKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsEventSpecialKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsEventSpecialKey {
-    /// `AppKit.NSEvent.SpecialKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> NsEventSpecialKey {
-        let _ = raw_value;
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.upArrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "upArrow"))]
-    pub fn up_arrow(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.downArrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "downArrow"))]
-    pub fn down_arrow(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.leftArrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "leftArrow"))]
-    pub fn left_arrow(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.rightArrow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "rightArrow"))]
-    pub fn right_arrow(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f1`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f1"))]
-    pub fn f1(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f2`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f2"))]
-    pub fn f2(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f3`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f3"))]
-    pub fn f3(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f4`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f4"))]
-    pub fn f4(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-}
-
-impl NsEventSpecialKey {
-    /// `AppKit.NSEvent.SpecialKey.f5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f5"))]
-    pub fn f5(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f6`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f6"))]
-    pub fn f6(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f7`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f7"))]
-    pub fn f7(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f8`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f8"))]
-    pub fn f8(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f9`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f9"))]
-    pub fn f9(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f10`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f10"))]
-    pub fn f10(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f11`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f11"))]
-    pub fn f11(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f12`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f12"))]
-    pub fn f12(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f13`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f13"))]
-    pub fn f13(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.SpecialKey.f14`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "f14"))]
-    pub fn f14(platform: Platform) -> NsEventSpecialKey {
-        platform.never()
-    }
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsEventPointingDeviceType(pub usize);

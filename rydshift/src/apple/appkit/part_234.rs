@@ -3,163 +3,180 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.textContainerChangedTextView(_:)`.
+impl NsLayoutGuide {
+    /// `AppKit.NSLayoutGuide.bottomAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
+    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutGuide.widthAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
+    pub fn width_anchor(&self) -> NsLayoutDimension {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutGuide.heightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
+    pub fn height_anchor(&self) -> NsLayoutDimension {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutGuide.centerXAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
+    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutGuide.centerYAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
+    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutGuide.hasAmbiguousLayout`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
+    pub fn has_ambiguous_layout(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutGuide.constraintsAffectingLayout(for:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "textContainerChangedTextView(_:)")
+        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
     )]
-    pub fn text_container_changed_text_view(&self, container: &NsTextContainer) {
-        let _ = container;
+    pub fn constraints_affecting_layout(
+        &self,
+        orientation: NsLayoutConstraintOrientation,
+    ) -> Vec<NsLayoutConstraint> {
+        let _ = orientation;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
-    pub fn delegate(&self) -> Option<AnyNsLayoutManagerDelegate> {
-        match self.absent {}
+    /// `AppKit.NSLayoutGuide.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutGuide> {
+        let _ = coder;
+        platform.never()
     }
 
-    /// Sets `AppKit.NSLayoutManager.delegate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
-    pub fn set_delegate(&self, value: Option<&AnyNsLayoutManagerDelegate>) {
-        let _ = value;
-        match self.absent {}
+    /// `AppKit.NSLayoutGuide.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsLayoutGuide {
+        platform.never()
     }
 
-    /// `AppKit.NSLayoutManager.showsInvisibleCharacters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsInvisibleCharacters"))]
-    pub fn shows_invisible_characters(&self) -> bool {
+    /// `AppKit.NSLayoutGuide.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
         match self.absent {}
     }
+}
 
-    /// Sets `AppKit.NSLayoutManager.showsInvisibleCharacters`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsInvisibleCharacters", set)
-    )]
-    pub fn set_shows_invisible_characters(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+/// `AppKit.NSLayoutManager`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutManager"))]
+pub struct NsLayoutManager {
+    pub(crate) absent: Absent,
+}
 
-    /// `AppKit.NSLayoutManager.showsControlCharacters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsControlCharacters"))]
-    pub fn shows_control_characters(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.showsControlCharacters`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "showsControlCharacters", set)
-    )]
-    pub fn set_shows_control_characters(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.usesDefaultHyphenation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesDefaultHyphenation"))]
-    pub fn uses_default_hyphenation(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.usesDefaultHyphenation`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "usesDefaultHyphenation", set)
-    )]
-    pub fn set_uses_default_hyphenation(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading"))]
-    pub fn uses_font_leading(&self) -> bool {
+impl Clone for NsLayoutManager {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
 impl NsLayoutManager {
-    /// Sets `AppKit.NSLayoutManager.usesFontLeading`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesFontLeading", set))]
-    pub fn set_uses_font_leading(&self, value: bool) {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `AppKit.NSLayoutManager`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NsLayoutManager> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NsLayoutManager) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsLayoutManager {
+    /// `AppKit.NSLayoutManager.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsLayoutManager {
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutManager.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutManager> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `AppKit.NSLayoutManager.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
+    pub fn text_storage(&self) -> Option<NsTextStorage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutManager.textStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage", set))]
+    pub fn set_text_storage(&self, value: Option<&NsTextStorage>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.allowsNonContiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsNonContiguousLayout"))]
-    pub fn allows_non_contiguous_layout(&self) -> bool {
+    /// `AppKit.NSLayoutManager.replaceTextStorage(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceTextStorage(_:)"))]
+    pub fn replace_text_storage(&self, new_text_storage: &NsTextStorage) {
+        let _ = new_text_storage;
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSLayoutManager.allowsNonContiguousLayout`.
+    /// `AppKit.NSLayoutManager.textContainers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
+    pub fn text_containers(&self) -> Vec<NsTextContainer> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.addTextContainer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTextContainer(_:)"))]
+    pub fn add_text_container(&self, container: &NsTextContainer) {
+        let _ = container;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.insertTextContainer(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTextContainer(_:at:)"))]
+    pub fn insert_text_container(&self, container: &NsTextContainer, index: isize) {
+        let _ = (container, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.removeTextContainer(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTextContainer(at:)"))]
+    pub fn remove_text_container(&self, index: isize) {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutManager.textContainerChangedGeometry(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "allowsNonContiguousLayout", set)
+        rydshift_tool::apple(method = "textContainerChangedGeometry(_:)")
     )]
-    pub fn set_allows_non_contiguous_layout(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.hasNonContiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasNonContiguousLayout"))]
-    pub fn has_non_contiguous_layout(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents")
-    )]
-    pub fn limits_layout_for_suspicious_contents(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.limitsLayoutForSuspiciousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "limitsLayoutForSuspiciousContents", set)
-    )]
-    pub fn set_limits_layout_for_suspicious_contents(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.backgroundLayoutEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "backgroundLayoutEnabled"))]
-    pub fn background_layout_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.backgroundLayoutEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "backgroundLayoutEnabled", set)
-    )]
-    pub fn set_background_layout_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutManager.defaultAttachmentScaling`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultAttachmentScaling"))]
-    pub fn default_attachment_scaling(&self) -> NsImageScaling {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSLayoutManager.defaultAttachmentScaling`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "defaultAttachmentScaling", set)
-    )]
-    pub fn set_default_attachment_scaling(&self, value: NsImageScaling) {
-        let _ = value;
+    pub fn text_container_changed_geometry(&self, container: &NsTextContainer) {
+        let _ = container;
         match self.absent {}
     }
 }

@@ -4,226 +4,217 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsSlider {
-    /// `AppKit.NSSlider.accessibilityPerformIncrement()`.
+    /// `AppKit.NSSlider.sliderType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sliderType"))]
+    pub fn slider_type(&self) -> NsSliderSliderType {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.sliderType`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sliderType", set))]
+    pub fn set_slider_type(&self, value: NsSliderSliderType) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue"))]
+    pub fn min_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.minValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minValue", set))]
+    pub fn set_min_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue"))]
+    pub fn max_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.maxValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maxValue", set))]
+    pub fn set_max_value(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.neutralValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformIncrement()")
+        rydshift_tool::apple(property = "neutralValue", available = "macOS 26.0")
     )]
-    pub fn accessibility_perform_increment(&self) -> bool {
+    pub fn neutral_value(&self, since: SinceMacos26_0) -> f64 {
+        let _ = since;
         match self.absent {}
     }
 
-    /// `AppKit.NSSlider.accessibilityPerformDecrement()`.
+    /// Sets `AppKit.NSSlider.neutralValue`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformDecrement()")
+        rydshift_tool::apple(property = "neutralValue", set, available = "macOS 26.0")
     )]
-    pub fn accessibility_perform_decrement(&self) -> bool {
+    pub fn set_neutral_value(&self, since: SinceMacos26_0, value: f64) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.altIncrementValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altIncrementValue"))]
+    pub fn alt_increment_value(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.altIncrementValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "altIncrementValue", set))]
+    pub fn set_alt_increment_value(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-/// `AppKit.NSSliderAccessory`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSSliderAccessory", main_actor)
-)]
-pub struct NsSliderAccessory {
-    pub(crate) absent: Absent,
-    /// Keeps the value on the main thread, which made it.
-    local: PhantomData<*const ()>,
-}
+impl NsSlider {
+    /// `AppKit.NSSlider.knobThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "knobThickness"))]
+    pub fn knob_thickness(&self) -> f64 {
+        match self.absent {}
+    }
 
-impl Clone for NsSliderAccessory {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        let _ = self.local;
+    /// `AppKit.NSSlider.acceptsFirstMouse(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "acceptsFirstMouse(for:)"))]
+    pub fn accepts_first_mouse(&self, event: Option<&NsEvent>) -> bool {
+        let _ = event;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical"))]
+    pub fn is_vertical(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.isVertical`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isVertical", set))]
+    pub fn set_is_vertical(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.trackFillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackFillColor"))]
+    pub fn track_fill_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.trackFillColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackFillColor", set))]
+    pub fn set_track_fill_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.numberOfTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks"))]
+    pub fn number_of_tick_marks(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.numberOfTickMarks`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfTickMarks", set))]
+    pub fn set_number_of_tick_marks(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.tickMarkPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition"))]
+    pub fn tick_mark_position(&self) -> NsSliderTickMarkPosition {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSlider.tickMarkPosition`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tickMarkPosition", set))]
+    pub fn set_tick_mark_position(&self, value: NsSliderTickMarkPosition) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsSliderAccessory {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+impl NsSlider {
+    /// `AppKit.NSSlider.allowsTickMarkValuesOnly`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsTickMarkValuesOnly"))]
+    pub fn allows_tick_mark_values_only(&self) -> bool {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSSliderAccessory`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsSliderAccessory> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsSliderAccessory) -> bool {
-        let _ = other;
+    /// Sets `AppKit.NSSlider.allowsTickMarkValuesOnly`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsTickMarkValuesOnly", set)
+    )]
+    pub fn set_allows_tick_mark_values_only(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.init(image:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(image:)"))]
-    pub fn with_image(main: MainThread, image: &NsImage) -> NsSliderAccessory {
-        let _ = image;
+    /// `AppKit.NSSlider.tickMarkValue(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tickMarkValue(at:)"))]
+    pub fn tick_mark_value(&self, index: isize) -> f64 {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.rectOfTickMark(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rectOfTickMark(at:)"))]
+    pub fn rect_of_tick_mark(&self, index: isize) -> CgRect {
+        let _ = index;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.indexOfTickMark(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indexOfTickMark(at:)"))]
+    pub fn index_of_tick_mark(&self, point: CgPoint) -> isize {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.closestTickMarkValue(toValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "closestTickMarkValue(toValue:)")
+    )]
+    pub fn closest_tick_mark_value(&self, value: f64) -> f64 {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSlider.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSlider {
+        let _ = frame_rect;
         main.never()
     }
 
-    /// `AppKit.NSSliderAccessory.behavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavior"))]
-    pub fn behavior(&self) -> NsSliderAccessoryBehavior {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderAccessory.behavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "behavior", set))]
-    pub fn set_behavior(&self, value: &NsSliderAccessoryBehavior) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSSliderAccessory.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.init(coder:)`.
+    /// `AppKit.NSSlider.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSliderAccessory> {
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSlider> {
         let _ = coder;
         main.never()
     }
 
-    /// `AppKit.NSSliderAccessory.init()`.
+    /// `AppKit.NSSlider.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSliderAccessory {
+    pub fn new(main: MainThread) -> NsSlider {
         main.never()
     }
 
-    /// `AppKit.NSSliderAccessory.accessibilityLayoutPoint(forScreenPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
-    )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityLayoutSize(forScreenSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
-    )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
-        match self.absent {}
-    }
-}
-
-impl NsSliderAccessory {
-    /// `AppKit.NSSliderAccessory.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityRTF(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRTF(for:)"))]
-    pub fn accessibility_rtf(&self, range: NsRange) -> Option<Vec<u8>> {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityStyleRange(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityStyleRange(for:)")
-    )]
-    pub fn accessibility_style_range(&self, index: isize) -> NsRange {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityLine(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLine(for:)"))]
-    pub fn accessibility_line(&self, index: isize) -> isize {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSliderAccessory.accessibilityPerformCancel()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityPerformCancel()")
-    )]
-    pub fn accessibility_perform_cancel(&self) -> bool {
+    /// `AppKit.NSSlider.accessibilityLabel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityLabel()"))]
+    pub fn accessibility_label(&self) -> Option<String> {
         match self.absent {}
     }
 }

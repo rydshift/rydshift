@@ -4,159 +4,168 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsResponder {
-    /// `AppKit.NSResponder.selectParagraph(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectParagraph(_:)"))]
-    pub fn select_paragraph(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.selectLine(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectLine(_:)"))]
-    pub fn select_line(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.selectWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectWord(_:)"))]
-    pub fn select_word(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.indent(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "indent(_:)"))]
-    pub fn indent(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertTab(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTab(_:)"))]
-    pub fn insert_tab(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertBacktab(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertBacktab(_:)"))]
-    pub fn insert_backtab(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertNewline(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertNewline(_:)"))]
-    pub fn insert_newline(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertParagraphSeparator(_:)`.
+    /// `AppKit.NSResponder.moveParagraphBackwardAndModifySelection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertParagraphSeparator(_:)")
+        rydshift_tool::apple(method = "moveParagraphBackwardAndModifySelection(_:)")
     )]
-    pub fn insert_paragraph_separator(&self, sender: Option<&NsObject>) {
+    pub fn move_paragraph_backward_and_modify_selection(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.insertNewlineIgnoringFieldEditor(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insertNewlineIgnoringFieldEditor(_:)")
-    )]
-    pub fn insert_newline_ignoring_field_editor(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSResponder.moveWordRight(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordRight(_:)"))]
+    pub fn move_word_right(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.insertTabIgnoringFieldEditor(_:)`.
+    /// `AppKit.NSResponder.moveWordLeft(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveWordLeft(_:)"))]
+    pub fn move_word_left(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveRightAndModifySelection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertTabIgnoringFieldEditor(_:)")
+        rydshift_tool::apple(method = "moveRightAndModifySelection(_:)")
     )]
-    pub fn insert_tab_ignoring_field_editor(&self, sender: Option<&NsObject>) {
+    pub fn move_right_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveLeftAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveLeftAndModifySelection(_:)")
+    )]
+    pub fn move_left_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordRightAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveWordRightAndModifySelection(_:)")
+    )]
+    pub fn move_word_right_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveWordLeftAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveWordLeftAndModifySelection(_:)")
+    )]
+    pub fn move_word_left_and_modify_selection(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToLeftEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToLeftEndOfLine(_:)"))]
+    pub fn move_to_left_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToRightEndOfLine(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveToRightEndOfLine(_:)"))]
+    pub fn move_to_right_end_of_line(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.moveToLeftEndOfLineAndModifySelection(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "moveToLeftEndOfLineAndModifySelection(_:)")
+    )]
+    pub fn move_to_left_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 }
 
 impl NsResponder {
-    /// `AppKit.NSResponder.insertLineBreak(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertLineBreak(_:)"))]
-    pub fn insert_line_break(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertContainerBreak(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertContainerBreak(_:)"))]
-    pub fn insert_container_break(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.insertSingleQuoteIgnoringSubstitution(_:)`.
+    /// `AppKit.NSResponder.moveToRightEndOfLineAndModifySelection(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertSingleQuoteIgnoringSubstitution(_:)")
+        rydshift_tool::apple(method = "moveToRightEndOfLineAndModifySelection(_:)")
     )]
-    pub fn insert_single_quote_ignoring_substitution(&self, sender: Option<&NsObject>) {
+    pub fn move_to_right_end_of_line_and_modify_selection(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.insertDoubleQuoteIgnoringSubstitution(_:)`.
+    /// `AppKit.NSResponder.scrollPageUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageUp(_:)"))]
+    pub fn scroll_page_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollPageDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollPageDown(_:)"))]
+    pub fn scroll_page_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollLineUp(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineUp(_:)"))]
+    pub fn scroll_line_up(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollLineDown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollLineDown(_:)"))]
+    pub fn scroll_line_down(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSResponder.scrollToBeginningOfDocument(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "insertDoubleQuoteIgnoringSubstitution(_:)")
+        rydshift_tool::apple(method = "scrollToBeginningOfDocument(_:)")
     )]
-    pub fn insert_double_quote_ignoring_substitution(&self, sender: Option<&NsObject>) {
+    pub fn scroll_to_beginning_of_document(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.changeCaseOfLetter(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "changeCaseOfLetter(_:)"))]
-    pub fn change_case_of_letter(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSResponder.scrollToEndOfDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToEndOfDocument(_:)"))]
+    pub fn scroll_to_end_of_document(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.uppercaseWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uppercaseWord(_:)"))]
-    pub fn uppercase_word(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSResponder.transpose(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transpose(_:)"))]
+    pub fn transpose(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.lowercaseWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "lowercaseWord(_:)"))]
-    pub fn lowercase_word(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSResponder.transposeWords(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "transposeWords(_:)"))]
+    pub fn transpose_words(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSResponder.capitalizeWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "capitalizeWord(_:)"))]
-    pub fn capitalize_word(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteForward(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteForward(_:)"))]
-    pub fn delete_forward(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSResponder.deleteBackward(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteBackward(_:)"))]
-    pub fn delete_backward(&self, sender: Option<&NsObject>) {
+    /// `AppKit.NSResponder.selectAll(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectAll(_:)"))]
+    pub fn select_all(&self, sender: Option<&NsObject>) {
         let _ = sender;
         match self.absent {}
     }

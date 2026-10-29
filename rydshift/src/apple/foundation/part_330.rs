@@ -136,23 +136,15 @@ impl UrlSession {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.reset(completionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "reset(completionHandler:)", callback = "hopped")
-    )]
-    pub fn reset(&self, completion_handler: Box<dyn FnMut()>) {
-        let _ = completion_handler;
+    /// `Foundation.URLSession.reset()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reset()", async))]
+    pub fn reset(&self) -> Pending<()> {
         match self.absent {}
     }
 
-    /// `Foundation.URLSession.flush(completionHandler:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "flush(completionHandler:)", callback = "hopped")
-    )]
-    pub fn flush(&self, completion_handler: Box<dyn FnMut()>) {
-        let _ = completion_handler;
+    /// `Foundation.URLSession.flush()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "flush()", async))]
+    pub fn flush(&self) -> Pending<()> {
         match self.absent {}
     }
 

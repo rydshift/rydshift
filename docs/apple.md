@@ -79,8 +79,11 @@ graph says, and Catalyst has what iOS has where it says nothing of its own.
   deprecated anywhere, generic, or takes or gives what does not cross is left out too. One Swift
   awaits gives a `Pending` of what it gives, unless it writes through the value it is on, which
   the future would do after the borrow ended; where Swift gives a member at once too, that one is
-  bound, and where a member hands what it gives to a completion handler and Swift awaits the
-  same member without the handler, the one Swift awaits is.
+  bound. The graphs list an Objective-C method that hands what it gives to a completion handler
+  only with its handler, so the generator writes the form Swift awaits (`awaited.ts`): the method
+  without the handler, giving what the handler is handed, a tuple where it is handed several, and
+  throwing where it is handed an error. Swift is asked whether that is the form it imports, and
+  where it is, it is bound in place of the one with the handler.
   `CGFloat` crosses as `f64` where Swift converts one to the other, which is where a value of
   one is written; inside an optional or an array of an argument Swift converts none, and the
   binding names the argument (`measured = "spacing"`), whose floats the translation converts

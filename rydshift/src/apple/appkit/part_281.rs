@@ -3,159 +3,81 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsOpenPanel {
-    /// Sets `AppKit.NSOpenPanel.canResolveUbiquitousConflicts`.
+impl NsObjectController {
+    /// `AppKit.NSObjectController.canRemove`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRemove"))]
+    pub fn can_remove(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSObjectController.validateUserInterfaceItem(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "canResolveUbiquitousConflicts", set)
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
     )]
-    pub fn set_can_resolve_ubiquitous_conflicts(&self, value: bool) {
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSObjectController.entityName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "entityName"))]
+    pub fn entity_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSObjectController.entityName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "entityName", set))]
+    pub fn set_entity_name(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.canDownloadUbiquitousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canDownloadUbiquitousContents")
-    )]
-    pub fn can_download_ubiquitous_contents(&self) -> bool {
+    /// `AppKit.NSObjectController.fetchPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fetchPredicate"))]
+    pub fn fetch_predicate(&self) -> Option<NsPredicate> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSOpenPanel.canDownloadUbiquitousContents`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "canDownloadUbiquitousContents", set)
-    )]
-    pub fn set_can_download_ubiquitous_contents(&self, value: bool) {
+    /// Sets `AppKit.NSObjectController.fetchPredicate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fetchPredicate", set))]
+    pub fn set_fetch_predicate(&self, value: Option<&NsPredicate>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.isAccessoryViewDisclosed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAccessoryViewDisclosed"))]
-    pub fn is_accessory_view_disclosed(&self) -> bool {
+    /// `AppKit.NSObjectController.usesLazyFetching`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesLazyFetching"))]
+    pub fn uses_lazy_fetching(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSOpenPanel.isAccessoryViewDisclosed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "isAccessoryViewDisclosed", set)
-    )]
-    pub fn set_is_accessory_view_disclosed(&self, value: bool) {
+    /// Sets `AppKit.NSObjectController.usesLazyFetching`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "usesLazyFetching", set))]
+    pub fn set_uses_lazy_fetching(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSOpenPanel.init(contentRect:styleMask:backing:defer:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer(
-        main: MainThread,
-        content_rect: CgRect,
-        style: NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-    ) -> NsOpenPanel {
-        let _ = (content_rect, style, backing_store_type, flag);
-        main.never()
-    }
-
-    /// `AppKit.NSOpenPanel.init(contentRect:styleMask:backing:defer:screen:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(contentRect:styleMask:backing:defer:screen:)")
-    )]
-    pub fn with_content_rect_style_mask_backing_defer_screen(
-        main: MainThread,
-        content_rect: CgRect,
-        style: NsWindowStyleMask,
-        backing_store_type: NsWindowBackingStoreType,
-        flag: bool,
-        screen: Option<&NsScreen>,
-    ) -> NsOpenPanel {
-        let _ = (content_rect, style, backing_store_type, flag, screen);
-        main.never()
-    }
-
-    /// `AppKit.NSOpenPanel.init(contentViewController:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(contentViewController:)"))]
-    pub fn with_content_view_controller(
-        main: MainThread,
-        content_view_controller: &NsViewController,
-    ) -> NsOpenPanel {
-        let _ = content_view_controller;
-        main.never()
-    }
-
-    /// `AppKit.NSOpenPanel.init()`.
+    /// `AppKit.NSObjectController.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsOpenPanel {
-        main.never()
+    pub fn new(platform: Platform) -> NsObjectController {
+        platform.never()
     }
 }
 
-/// `any AppKit.NSOpenSavePanelDelegate`.
+/// `AppKit.NSOpenPanel`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSOpenSavePanelDelegate")
+    rydshift_tool::apple(class = "AppKit.NSOpenPanel", main_actor)
 )]
-pub struct AnyNsOpenSavePanelDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsOpenSavePanelDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsOpenSavePanelDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsOpenSavePanelDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsOpenSavePanelDelegate {
-    /// An object that conforms to `AppKit.NSOpenSavePanelDelegate` by `value`'s impl of `NsOpenSavePanelDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsOpenSavePanelDelegate>(
-        main: MainThread,
-        value: T,
-    ) -> AnyNsOpenSavePanelDelegate {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `AppKit.NSOpenSavePanelDelegate`, which a type conforms to through an adapter: `AnyNsOpenSavePanelDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "AppKit.NSOpenSavePanelDelegate")
-)]
-pub trait NsOpenSavePanelDelegate: Sized + 'static {}
-
-/// `AppKit.NSOutlineView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSOutlineView", main_actor)
-)]
-pub struct NsOutlineView {
+pub struct NsOpenPanel {
     pub(crate) absent: Absent,
     /// Keeps the value on the main thread, which made it.
     local: PhantomData<*const ()>,
 }
 
-impl Clone for NsOutlineView {
+impl Clone for NsOpenPanel {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         let _ = self.local;
@@ -163,22 +85,22 @@ impl Clone for NsOutlineView {
     }
 }
 
-impl NsOutlineView {
-    /// The value as a `AppKit.NSTableView`, a class it descends from.
+impl NsOpenPanel {
+    /// The value as a `AppKit.NSSavePanel`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_table_view(&self) -> NsTableView {
+    pub fn as_ns_save_panel(&self) -> NsSavePanel {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSControl`, a class it descends from.
+    /// The value as a `AppKit.NSPanel`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_control(&self) -> NsControl {
+    pub fn as_ns_panel(&self) -> NsPanel {
         match self.absent {}
     }
 
-    /// The value as a `AppKit.NSView`, a class it descends from.
+    /// The value as a `AppKit.NSWindow`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_view(&self) -> NsView {
+    pub fn as_ns_window(&self) -> NsWindow {
         match self.absent {}
     }
 
@@ -194,17 +116,89 @@ impl NsOutlineView {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSOutlineView`.
+    /// The value, where `object` is a `AppKit.NSOpenPanel`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsOutlineView> {
+    pub fn downcast(object: &NsObject) -> Option<NsOpenPanel> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsOutlineView) -> bool {
+    pub fn identical(&self, other: &NsOpenPanel) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NsOpenPanel {
+    /// `AppKit.NSOpenPanel.urls`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "urls"))]
+    pub fn urls(&self) -> Vec<Url> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.resolvesAliases`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resolvesAliases"))]
+    pub fn resolves_aliases(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOpenPanel.resolvesAliases`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resolvesAliases", set))]
+    pub fn set_resolves_aliases(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.canChooseDirectories`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canChooseDirectories"))]
+    pub fn can_choose_directories(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOpenPanel.canChooseDirectories`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canChooseDirectories", set))]
+    pub fn set_can_choose_directories(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.allowsMultipleSelection`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsMultipleSelection"))]
+    pub fn allows_multiple_selection(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOpenPanel.allowsMultipleSelection`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsMultipleSelection", set)
+    )]
+    pub fn set_allows_multiple_selection(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.canChooseFiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canChooseFiles"))]
+    pub fn can_choose_files(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSOpenPanel.canChooseFiles`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canChooseFiles", set))]
+    pub fn set_can_choose_files(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSOpenPanel.canResolveUbiquitousConflicts`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "canResolveUbiquitousConflicts")
+    )]
+    pub fn can_resolve_ubiquitous_conflicts(&self) -> bool {
         match self.absent {}
     }
 }

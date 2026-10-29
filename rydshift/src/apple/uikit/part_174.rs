@@ -33,6 +33,45 @@ impl UiDocumentBrowserViewController {
         match self.absent {}
     }
 
+    /// `UIKit.UIDocumentBrowserViewController.importDocument(at:nextToDocumentAt:mode:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "importDocument(at:nextToDocumentAt:mode:)",
+            throws,
+            async,
+            nonisolated
+        )
+    )]
+    pub fn import_document(
+        &self,
+        document_url: &Url,
+        neighbour_url: &Url,
+        import_mode: UiDocumentBrowserViewControllerImportMode,
+    ) -> Pending<Result<Url, Error>> {
+        let _ = (document_url, neighbour_url, import_mode);
+        match self.absent {}
+    }
+
+    /// `UIKit.UIDocumentBrowserViewController.renameDocument(at:proposedName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "renameDocument(at:proposedName:)",
+            throws,
+            async,
+            nonisolated
+        )
+    )]
+    pub fn rename_document(
+        &self,
+        document_url: &Url,
+        proposed_name: &str,
+    ) -> Pending<Result<Url, Error>> {
+        let _ = (document_url, proposed_name);
+        match self.absent {}
+    }
+
     /// `UIKit.UIDocumentBrowserViewController.transitionController(forDocumentAt:)`.
     #[cfg_attr(
         rydshift,
@@ -79,7 +118,9 @@ impl UiDocumentBrowserViewController {
         let _ = value;
         match self.absent {}
     }
+}
 
+impl UiDocumentBrowserViewController {
     /// `UIKit.UIDocumentBrowserViewController.localizedCreateDocumentActionTitle`.
     #[cfg_attr(
         rydshift,
@@ -98,9 +139,7 @@ impl UiDocumentBrowserViewController {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl UiDocumentBrowserViewController {
     /// `UIKit.UIDocumentBrowserViewController.defaultDocumentAspectRatio`.
     #[cfg_attr(
         rydshift,
@@ -195,33 +234,4 @@ impl AnyUiDocumentBrowserViewControllerDelegate {
         let _ = value;
         main.never()
     }
-}
-
-/// `UIKit.UIDocumentBrowserViewControllerDelegate`, which a type conforms to through an adapter: `AnyUiDocumentBrowserViewControllerDelegate::new`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(adapter = "UIKit.UIDocumentBrowserViewControllerDelegate")
-)]
-pub trait UiDocumentBrowserViewControllerDelegate: Sized + 'static {}
-
-/// `UIKit.UIDocumentBrowserViewController.ImportMode`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "UIKit.UIDocumentBrowserViewController.ImportMode")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct UiDocumentBrowserViewControllerImportMode(pub usize);
-
-impl UiDocumentBrowserViewControllerImportMode {
-    /// `UIKit.UIDocumentBrowserViewController.ImportMode.none`.
-    pub const NONE: UiDocumentBrowserViewControllerImportMode =
-        UiDocumentBrowserViewControllerImportMode(0);
-
-    /// `UIKit.UIDocumentBrowserViewController.ImportMode.copy`.
-    pub const COPY: UiDocumentBrowserViewControllerImportMode =
-        UiDocumentBrowserViewControllerImportMode(1);
-
-    /// `UIKit.UIDocumentBrowserViewController.ImportMode.move`.
-    pub const MOVE: UiDocumentBrowserViewControllerImportMode =
-        UiDocumentBrowserViewControllerImportMode(2);
 }

@@ -127,6 +127,16 @@ impl UrlSessionStreamTask {
 }
 
 impl UrlSessionStreamTask {
+    /// `Foundation.URLSessionStreamTask.write(_:timeout:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "write(_:timeout:)", throws, async)
+    )]
+    pub fn write(&self, data: &[u8], timeout: f64) -> Pending<Result<(), Error>> {
+        let _ = (data, timeout);
+        match self.absent {}
+    }
+
     /// `Foundation.URLSessionStreamTask.captureStreams()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "captureStreams()"))]
     pub fn capture_streams(&self) {

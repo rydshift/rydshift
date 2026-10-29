@@ -210,20 +210,19 @@ impl NsUserActivity {
         match self.absent {}
     }
 
-    /// `Foundation.NSUserActivity.deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)`.
+    /// `Foundation.NSUserActivity.deleteSavedUserActivities(withPersistentIdentifiers:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_method = "deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)",
-            callback = "hopped"
+            static_method = "deleteSavedUserActivities(withPersistentIdentifiers:)",
+            async
         )
     )]
     pub fn delete_saved_user_activities(
         platform: Platform,
         persistent_identifiers: &[&str],
-        handler: Box<dyn FnMut()>,
-    ) {
-        let _ = (persistent_identifiers, handler);
+    ) -> Pending<()> {
+        let _ = persistent_identifiers;
         platform.never()
     }
 }

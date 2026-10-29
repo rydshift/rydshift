@@ -78,7 +78,7 @@ include!("part_62.rs");
 include!("file_handle_async_bytes_iterator.rs");
 include!("part_64.rs");
 include!("part_65.rs");
-include!("file_manager_directory_enumerator.rs");
+include!("file_manager_directory_enumeration_options.rs");
 include!("part_67.rs");
 include!("part_68.rs");
 include!("part_69.rs");

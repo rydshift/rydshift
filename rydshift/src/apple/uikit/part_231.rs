@@ -20,16 +20,12 @@ impl UiInputViewController {
         match self.absent {}
     }
 
-    /// `UIKit.UIInputViewController.requestSupplementaryLexicon(completion:)`.
+    /// `UIKit.UIInputViewController.requestSupplementaryLexicon()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "requestSupplementaryLexicon(completion:)",
-            callback = "main"
-        )
+        rydshift_tool::apple(method = "requestSupplementaryLexicon()", async, nonisolated)
     )]
-    pub fn request_supplementary_lexicon(&self, completion_handler: Box<dyn FnMut(UiLexicon)>) {
-        let _ = completion_handler;
+    pub fn request_supplementary_lexicon(&self) -> Pending<UiLexicon> {
         match self.absent {}
     }
 

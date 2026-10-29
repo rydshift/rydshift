@@ -4,16 +4,12 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsUserActivity {
-    /// `Foundation.NSUserActivity.deleteAllSavedUserActivities(completionHandler:)`.
+    /// `Foundation.NSUserActivity.deleteAllSavedUserActivities()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_method = "deleteAllSavedUserActivities(completionHandler:)",
-            callback = "hopped"
-        )
+        rydshift_tool::apple(static_method = "deleteAllSavedUserActivities()", async)
     )]
-    pub fn delete_all_saved_user_activities(platform: Platform, handler: Box<dyn FnMut()>) {
-        let _ = handler;
+    pub fn delete_all_saved_user_activities(platform: Platform) -> Pending<()> {
         platform.never()
     }
 

@@ -3,196 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsSegmentedControlStyle {
-    /// `AppKit.NSSegmentedControl.Style.automatic`.
-    pub const AUTOMATIC: NsSegmentedControlStyle = NsSegmentedControlStyle(0);
-
-    /// `AppKit.NSSegmentedControl.Style.rounded`.
-    pub const ROUNDED: NsSegmentedControlStyle = NsSegmentedControlStyle(1);
-
-    /// `AppKit.NSSegmentedControl.Style.roundRect`.
-    pub const ROUND_RECT: NsSegmentedControlStyle = NsSegmentedControlStyle(3);
-
-    /// `AppKit.NSSegmentedControl.Style.texturedSquare`.
-    pub const TEXTURED_SQUARE: NsSegmentedControlStyle = NsSegmentedControlStyle(4);
-
-    /// `AppKit.NSSegmentedControl.Style.smallSquare`.
-    pub const SMALL_SQUARE: NsSegmentedControlStyle = NsSegmentedControlStyle(6);
-
-    /// `AppKit.NSSegmentedControl.Style.separated`.
-    pub const SEPARATED: NsSegmentedControlStyle = NsSegmentedControlStyle(8);
-
-    /// `AppKit.NSSegmentedControl.Style.texturedRounded`.
-    pub const TEXTURED_ROUNDED: NsSegmentedControlStyle = NsSegmentedControlStyle(2);
-
-    /// `AppKit.NSSegmentedControl.Style.capsule`.
-    pub const CAPSULE: NsSegmentedControlStyle = NsSegmentedControlStyle(5);
-}
-
-/// `AppKit.NSSegmentedControl.SwitchTracking`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSSegmentedControl.SwitchTracking")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsSegmentedControlSwitchTracking(pub usize);
-
-impl NsSegmentedControlSwitchTracking {
-    /// `AppKit.NSSegmentedControl.SwitchTracking.selectOne`.
-    pub const SELECT_ONE: NsSegmentedControlSwitchTracking = NsSegmentedControlSwitchTracking(0);
-
-    /// `AppKit.NSSegmentedControl.SwitchTracking.selectAny`.
-    pub const SELECT_ANY: NsSegmentedControlSwitchTracking = NsSegmentedControlSwitchTracking(1);
-
-    /// `AppKit.NSSegmentedControl.SwitchTracking.momentary`.
-    pub const MOMENTARY: NsSegmentedControlSwitchTracking = NsSegmentedControlSwitchTracking(2);
-
-    /// `AppKit.NSSegmentedControl.SwitchTracking.momentaryAccelerator`.
-    pub const MOMENTARY_ACCELERATOR: NsSegmentedControlSwitchTracking =
-        NsSegmentedControlSwitchTracking(3);
-}
-
-/// `any AppKit.NSSeguePerforming`.
-#[cfg_attr(rydshift, rydshift_tool::apple(protocol = "AppKit.NSSeguePerforming"))]
-pub struct AnyNsSeguePerforming {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsSeguePerforming {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl NsSegmentedControl {
+    /// `AppKit.NSSegmentedControl.toolTip(forSegment:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toolTip(forSegment:)"))]
+    pub fn tool_tip(&self, segment: isize) -> Option<String> {
+        let _ = segment;
         match self.absent {}
     }
-}
 
-impl AnyNsSeguePerforming {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsSeguePerforming) -> bool {
-        let _ = other;
+    /// `AppKit.NSSegmentedControl.setTag(_:forSegment:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setTag(_:forSegment:)"))]
+    pub fn set_tag(&self, tag: isize, segment: isize) {
+        let _ = (tag, segment);
         match self.absent {}
     }
-}
 
-impl AnyNsSeguePerforming {
-    /// An object that conforms to `AppKit.NSSeguePerforming` by `value`'s impl of `NsSeguePerforming`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsSeguePerforming>(main: MainThread, value: T) -> AnyNsSeguePerforming {
+    /// `AppKit.NSSegmentedControl.tag(forSegment:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "tag(forSegment:)"))]
+    pub fn tag(&self, segment: isize) -> isize {
+        let _ = segment;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.setShowsMenuIndicator(_:forSegment:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setShowsMenuIndicator(_:forSegment:)")
+    )]
+    pub fn set_shows_menu_indicator(&self, shows_menu_indicator: bool, segment: isize) {
+        let _ = (shows_menu_indicator, segment);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.showsMenuIndicator(forSegment:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "showsMenuIndicator(forSegment:)")
+    )]
+    pub fn shows_menu_indicator(&self, segment: isize) -> bool {
+        let _ = segment;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.segmentStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentStyle"))]
+    pub fn segment_style(&self) -> NsSegmentedControlStyle {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSegmentedControl.segmentStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentStyle", set))]
+    pub fn set_segment_style(&self, value: NsSegmentedControlStyle) {
         let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded"))]
+    pub fn is_spring_loaded(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSegmentedControl.isSpringLoaded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSpringLoaded", set))]
+    pub fn set_is_spring_loaded(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.trackingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingMode"))]
+    pub fn tracking_mode(&self) -> NsSegmentedControlSwitchTracking {
+        match self.absent {}
+    }
+}
+
+impl NsSegmentedControl {
+    /// Sets `AppKit.NSSegmentedControl.trackingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingMode", set))]
+    pub fn set_tracking_mode(&self, value: NsSegmentedControlSwitchTracking) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.doubleValueForSelectedSegment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "doubleValueForSelectedSegment")
+    )]
+    pub fn double_value_for_selected_segment(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.selectedSegmentBezelColor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "selectedSegmentBezelColor"))]
+    pub fn selected_segment_bezel_color(&self) -> Option<NsColor> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSegmentedControl.selectedSegmentBezelColor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "selectedSegmentBezelColor", set)
+    )]
+    pub fn set_selected_segment_bezel_color(&self, value: Option<&NsColor>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.indexOfSelectedItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indexOfSelectedItem"))]
+    pub fn index_of_selected_item(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.setAlignment(_:forSegment:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setAlignment(_:forSegment:)"))]
+    pub fn set_alignment(&self, alignment: NsTextAlignment, segment: isize) {
+        let _ = (alignment, segment);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.alignment(forSegment:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "alignment(forSegment:)"))]
+    pub fn alignment(&self, segment: isize) -> NsTextAlignment {
+        let _ = segment;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.segmentDistribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentDistribution"))]
+    pub fn segment_distribution(&self) -> NsSegmentedControlDistribution {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSegmentedControl.segmentDistribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "segmentDistribution", set))]
+    pub fn set_segment_distribution(&self, value: NsSegmentedControlDistribution) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.compress(withPrioritizedCompressionOptions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "compress(withPrioritizedCompressionOptions:)")
+    )]
+    pub fn compress(&self, prioritized_options: &[&NsUserInterfaceCompressionOptions]) {
+        let _ = prioritized_options;
+        match self.absent {}
+    }
+}
+
+impl NsSegmentedControl {
+    /// `AppKit.NSSegmentedControl.minimumSize(withPrioritizedCompressionOptions:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "minimumSize(withPrioritizedCompressionOptions:)")
+    )]
+    pub fn minimum_size(
+        &self,
+        prioritized_options: &[&NsUserInterfaceCompressionOptions],
+    ) -> CgSize {
+        let _ = prioritized_options;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.activeCompressionOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "activeCompressionOptions"))]
+    pub fn active_compression_options(&self) -> NsUserInterfaceCompressionOptions {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSegmentedControl.init(frame:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
+    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsSegmentedControl {
+        let _ = frame_rect;
+        main.never()
+    }
+
+    /// `AppKit.NSSegmentedControl.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSegmentedControl> {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSSegmentedControl.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> NsSegmentedControl {
         main.never()
     }
 }
 
-/// `AppKit.NSSeguePerforming`, which a type conforms to through an adapter: `AnyNsSeguePerforming::new`.
-#[cfg_attr(rydshift, rydshift_tool::apple(adapter = "AppKit.NSSeguePerforming"))]
-pub trait NsSeguePerforming: Sized + 'static {}
-
-/// `AppKit.NSSelectionAffinity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSSelectionAffinity"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsSelectionAffinity(pub usize);
-
-impl NsSelectionAffinity {
-    /// `AppKit.NSSelectionAffinity.upstream`.
-    pub const UPSTREAM: NsSelectionAffinity = NsSelectionAffinity(0);
-
-    /// `AppKit.NSSelectionAffinity.downstream`.
-    pub const DOWNSTREAM: NsSelectionAffinity = NsSelectionAffinity(1);
-}
-
-/// `AppKit.NSSelectionGranularity`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSSelectionGranularity"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsSelectionGranularity(pub usize);
-
-impl NsSelectionGranularity {
-    /// `AppKit.NSSelectionGranularity.selectByCharacter`.
-    pub const SELECT_BY_CHARACTER: NsSelectionGranularity = NsSelectionGranularity(0);
-
-    /// `AppKit.NSSelectionGranularity.selectByWord`.
-    pub const SELECT_BY_WORD: NsSelectionGranularity = NsSelectionGranularity(1);
-
-    /// `AppKit.NSSelectionGranularity.selectByParagraph`.
-    pub const SELECT_BY_PARAGRAPH: NsSelectionGranularity = NsSelectionGranularity(2);
-}
-
-/// `any AppKit.NSServicesMenuRequestor`.
+/// `AppKit.NSSegmentedControl.Distribution`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSServicesMenuRequestor")
+    rydshift_tool::apple(raw = "AppKit.NSSegmentedControl.Distribution")
 )]
-pub struct AnyNsServicesMenuRequestor {
-    pub(crate) absent: Absent,
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSegmentedControlDistribution(pub isize);
+
+impl NsSegmentedControlDistribution {
+    /// `AppKit.NSSegmentedControl.Distribution.fit`.
+    pub const FIT: NsSegmentedControlDistribution = NsSegmentedControlDistribution(0);
+
+    /// `AppKit.NSSegmentedControl.Distribution.fill`.
+    pub const FILL: NsSegmentedControlDistribution = NsSegmentedControlDistribution(1);
+
+    /// `AppKit.NSSegmentedControl.Distribution.fillEqually`.
+    pub const FILL_EQUALLY: NsSegmentedControlDistribution = NsSegmentedControlDistribution(2);
+
+    /// `AppKit.NSSegmentedControl.Distribution.fillProportionally`.
+    pub const FILL_PROPORTIONALLY: NsSegmentedControlDistribution =
+        NsSegmentedControlDistribution(3);
 }
 
-impl Clone for AnyNsServicesMenuRequestor {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsServicesMenuRequestor {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsServicesMenuRequestor) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsServicesMenuRequestor {
-    /// An object that conforms to `AppKit.NSServicesMenuRequestor` by `value`'s impl of `NsServicesMenuRequestor`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsServicesMenuRequestor>(
-        main: MainThread,
-        value: T,
-    ) -> AnyNsServicesMenuRequestor {
-        let _ = value;
-        main.never()
-    }
-}
-
-/// `AppKit.NSServicesMenuRequestor`, which a type conforms to through an adapter: `AnyNsServicesMenuRequestor::new`.
+/// `AppKit.NSSegmentedControl.Style`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(adapter = "AppKit.NSServicesMenuRequestor")
+    rydshift_tool::apple(raw = "AppKit.NSSegmentedControl.Style")
 )]
-pub trait NsServicesMenuRequestor: Sized + 'static {}
-
-/// `AppKit.NSShadow`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSShadow"))]
-pub struct NsShadow {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsShadow {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsShadow {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `AppKit.NSShadow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsShadow> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsShadow) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct NsSegmentedControlStyle(pub isize);

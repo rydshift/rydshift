@@ -4,223 +4,211 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsView {
+    /// `AppKit.NSView.setBoundsOrigin(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBoundsOrigin(_:)"))]
+    pub fn set_bounds_origin(&self, new_origin: CgPoint) {
+        let _ = new_origin;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.setBoundsSize(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setBoundsSize(_:)"))]
+    pub fn set_bounds_size(&self, new_size: CgSize) {
+        let _ = new_size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.boundsRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundsRotation"))]
+    pub fn bounds_rotation(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.boundsRotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boundsRotation", set))]
+    pub fn set_bounds_rotation(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.translateOrigin(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "translateOrigin(to:)"))]
+    pub fn translate_origin(&self, translation: CgPoint) {
+        let _ = translation;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.scaleUnitSquare(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scaleUnitSquare(to:)"))]
+    pub fn scale_unit_square(&self, new_unit_size: CgSize) {
+        let _ = new_unit_size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.rotate(byDegrees:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "rotate(byDegrees:)"))]
+    pub fn rotate(&self, angle: f64) {
+        let _ = angle;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds"))]
+    pub fn bounds(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSView.bounds`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bounds", set))]
+    pub fn set_bounds(&self, value: CgRect) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.isFlipped`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
+    pub fn is_flipped(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.isRotatedFromBase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRotatedFromBase"))]
+    pub fn is_rotated_from_base(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.isRotatedOrScaledFromBase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRotatedOrScaledFromBase"))]
+    pub fn is_rotated_or_scaled_from_base(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.isOpaque`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isOpaque"))]
+    pub fn is_opaque(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_point(&self, point: CgPoint, view: Option<&NsView>) -> CgPoint {
+        let _ = (point, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_point(&self, point: CgPoint, view: Option<&NsView>) -> CgPoint {
+        let _ = (point, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_size(&self, size: CgSize, view: Option<&NsView>) -> CgSize {
+        let _ = (size, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_size(&self, size: CgSize, view: Option<&NsView>) -> CgSize {
+        let _ = (size, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convert(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:from:)"))]
+    pub fn convert_from_cg_rect(&self, rect: CgRect, view: Option<&NsView>) -> CgRect {
+        let _ = (rect, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convert(_:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convert(_:to:)"))]
+    pub fn convert_to_cg_rect(&self, rect: CgRect, view: Option<&NsView>) -> CgRect {
+        let _ = (rect, view);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.centerScanRect(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "centerScanRect(_:)"))]
+    pub fn center_scan_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+}
+
+impl NsView {
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertToBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToBacking(_:)"))]
+    pub fn convert_to_backing_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSView.convertFromBacking(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromBacking(_:)"))]
+    pub fn convert_from_backing_cg_rect(&self, rect: CgRect) -> CgRect {
+        let _ = rect;
+        match self.absent {}
+    }
+
     /// `AppKit.NSView.convertToLayer(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
-    pub fn convert_to_layer_cg_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
+    pub fn convert_to_layer_cg_point(&self, point: CgPoint) -> CgPoint {
+        let _ = point;
         match self.absent {}
     }
 
     /// `AppKit.NSView.convertFromLayer(_:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
-    pub fn convert_from_layer_cg_rect(&self, rect: CgRect) -> CgRect {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.canDrawConcurrently`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawConcurrently"))]
-    pub fn can_draw_concurrently(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.canDrawConcurrently`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canDrawConcurrently", set))]
-    pub fn set_can_draw_concurrently(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.setNeedsDisplay(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setNeedsDisplay(_:)"))]
-    pub fn set_needs_display_cg_rect(&self, invalid_rect: CgRect) {
-        let _ = invalid_rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.needsDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay"))]
-    pub fn needs_display(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSView.needsDisplay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "needsDisplay", set))]
-    pub fn set_needs_display_bool(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.focusView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "focusView"))]
-    pub fn focus_view(main: MainThread) -> Option<NsView> {
-        main.never()
-    }
-
-    /// `AppKit.NSView.visibleRect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "visibleRect"))]
-    pub fn visible_rect(&self) -> CgRect {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.display()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display()"))]
-    pub fn display(&self) {
-        match self.absent {}
-    }
-}
-
-impl NsView {
-    /// `AppKit.NSView.displayIfNeeded()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded()"))]
-    pub fn display_if_needed(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.displayIfNeededIgnoringOpacity()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "displayIfNeededIgnoringOpacity()")
-    )]
-    pub fn display_if_needed_ignoring_opacity(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.display(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "display(_:)"))]
-    pub fn display_cg_rect(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.displayIfNeeded(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIfNeeded(_:)"))]
-    pub fn display_if_needed_cg_rect(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.displayIgnoringOpacity(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayIgnoringOpacity(_:)"))]
-    pub fn display_ignoring_opacity(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.displayIfNeededIgnoringOpacity(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "displayIfNeededIgnoringOpacity(_:)")
-    )]
-    pub fn display_if_needed_ignoring_opacity_cg_rect(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.draw(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "draw(_:)"))]
-    pub fn draw(&self, dirty_rect: CgRect) {
-        let _ = dirty_rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.displayIgnoringOpacity(_:in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "displayIgnoringOpacity(_:in:)")
-    )]
-    pub fn display_ignoring_opacity_in(&self, rect: CgRect, context: &NsGraphicsContext) {
-        let _ = (rect, context);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.bitmapImageRepForCachingDisplay(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "bitmapImageRepForCachingDisplay(in:)")
-    )]
-    pub fn bitmap_image_rep_for_caching_display(&self, rect: CgRect) -> Option<NsBitmapImageRep> {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.cacheDisplay(in:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cacheDisplay(in:to:)"))]
-    pub fn cache_display(&self, rect: CgRect, bitmap_image_rep: &NsBitmapImageRep) {
-        let _ = (rect, bitmap_image_rep);
-        match self.absent {}
-    }
-}
-
-impl NsView {
-    /// `AppKit.NSView.viewWillDraw()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWillDraw()"))]
-    pub fn view_will_draw(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.scroll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scroll(_:)"))]
-    pub fn scroll(&self, point: CgPoint) {
+    pub fn convert_from_layer_cg_point(&self, point: CgPoint) -> CgPoint {
         let _ = point;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.scrollToVisible(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "scrollToVisible(_:)"))]
-    pub fn scroll_to_visible(&self, rect: CgRect) -> bool {
-        let _ = rect;
+    /// `AppKit.NSView.convertToLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertToLayer(_:)"))]
+    pub fn convert_to_layer_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 
-    /// `AppKit.NSView.autoscroll(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "autoscroll(with:)"))]
-    pub fn autoscroll(&self, event: &NsEvent) -> bool {
-        let _ = event;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.adjustScroll(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustScroll(_:)"))]
-    pub fn adjust_scroll(&self, new_visible: CgRect) -> CgRect {
-        let _ = new_visible;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.translateRectsNeedingDisplay(in:by:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "translateRectsNeedingDisplay(in:by:)")
-    )]
-    pub fn translate_rects_needing_display(&self, clip_rect: CgRect, delta: CgSize) {
-        let _ = (clip_rect, delta);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.hitTest(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hitTest(_:)"))]
-    pub fn hit_test(&self, point: CgPoint) -> Option<NsView> {
-        let _ = point;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.isMousePoint(_:in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isMousePoint(_:in:)"))]
-    pub fn is_mouse_point(&self, point: CgPoint, rect: CgRect) -> bool {
-        let _ = (point, rect);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.viewWithTag(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewWithTag(_:)"))]
-    pub fn view_with_tag(&self, tag: isize) -> Option<NsView> {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSView.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
+    /// `AppKit.NSView.convertFromLayer(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "convertFromLayer(_:)"))]
+    pub fn convert_from_layer_cg_size(&self, size: CgSize) -> CgSize {
+        let _ = size;
         match self.absent {}
     }
 }

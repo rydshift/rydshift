@@ -4,137 +4,184 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsSplitViewController {
-    /// `AppKit.NSSplitViewController.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsSplitViewController {
+    /// `AppKit.NSSplitViewController.splitView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitView"))]
+    pub fn split_view(&self) -> NsSplitView {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSplitViewController.splitView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitView", set))]
+    pub fn set_split_view(&self, value: &NsSplitView) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitViewItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitViewItems"))]
+    pub fn split_view_items(&self) -> Vec<NsSplitViewItem> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSplitViewController.splitViewItems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "splitViewItems", set))]
+    pub fn set_split_view_items(&self, value: &[&NsSplitViewItem]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.addSplitViewItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addSplitViewItem(_:)"))]
+    pub fn add_split_view_item(&self, split_view_item: &NsSplitViewItem) {
+        let _ = split_view_item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.insertSplitViewItem(_:at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertSplitViewItem(_:at:)"))]
+    pub fn insert_split_view_item(&self, split_view_item: &NsSplitViewItem, index: isize) {
+        let _ = (split_view_item, index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.removeSplitViewItem(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeSplitViewItem(_:)"))]
+    pub fn remove_split_view_item(&self, split_view_item: &NsSplitViewItem) {
+        let _ = split_view_item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitViewItem(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "splitViewItem(for:)"))]
+    pub fn split_view_item(&self, view_controller: &NsViewController) -> Option<NsSplitViewItem> {
+        let _ = view_controller;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.minimumThicknessForInlineSidebars`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumThicknessForInlineSidebars")
+    )]
+    pub fn minimum_thickness_for_inline_sidebars(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSplitViewController.minimumThicknessForInlineSidebars`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumThicknessForInlineSidebars", set)
+    )]
+    pub fn set_minimum_thickness_for_inline_sidebars(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl NsSplitViewController {
+    /// `AppKit.NSSplitViewController.validateUserInterfaceItem(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
+    )]
+    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
+        let _ = item;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.viewDidLoad()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "viewDidLoad()"))]
+    pub fn view_did_load(&self) {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitView(_:canCollapseSubview:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "splitView(_:canCollapseSubview:)")
+    )]
+    pub fn split_view_can_collapse_subview(
+        &self,
+        split_view: &NsSplitView,
+        subview: &NsView,
+    ) -> bool {
+        let _ = (split_view, subview);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitView(_:shouldHideDividerAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "splitView(_:shouldHideDividerAt:)")
+    )]
+    pub fn split_view_should_hide_divider_at(
+        &self,
+        split_view: &NsSplitView,
+        divider_index: isize,
+    ) -> bool {
+        let _ = (split_view, divider_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitView(_:effectiveRect:forDrawnRect:ofDividerAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "splitView(_:effectiveRect:forDrawnRect:ofDividerAt:)")
+    )]
+    pub fn split_view_effective_rect_for_drawn_rect_of_divider_at(
+        &self,
+        split_view: &NsSplitView,
+        proposed_effective_rect: CgRect,
+        drawn_rect: CgRect,
+        divider_index: isize,
+    ) -> CgRect {
+        let _ = (
+            split_view,
+            proposed_effective_rect,
+            drawn_rect,
+            divider_index,
+        );
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.splitView(_:additionalEffectiveRectOfDividerAt:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "splitView(_:additionalEffectiveRectOfDividerAt:)")
+    )]
+    pub fn split_view_additional_effective_rect_of_divider_at(
+        &self,
+        split_view: &NsSplitView,
+        divider_index: isize,
+    ) -> CgRect {
+        let _ = (split_view, divider_index);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.toggleSidebar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleSidebar(_:)"))]
+    pub fn toggle_sidebar(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.toggleInspector(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleInspector(_:)"))]
+    pub fn toggle_inspector(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSplitViewController.automaticDimension`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "automaticDimension"))]
+    pub fn automatic_dimension(main: MainThread) -> f64 {
         main.never()
     }
 
-    /// `AppKit.NSSplitViewController.splitView(_:constrainMinCoordinate:ofSubviewAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "splitView(_:constrainMinCoordinate:ofSubviewAt:)")
-    )]
-    pub fn split_view_constrain_min_coordinate_of_subview_at(
-        &self,
-        split_view: &NsSplitView,
-        proposed_minimum_position: f64,
-        divider_index: isize,
-    ) -> f64 {
-        let _ = (split_view, proposed_minimum_position, divider_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitViewController.splitView(_:constrainMaxCoordinate:ofSubviewAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "splitView(_:constrainMaxCoordinate:ofSubviewAt:)")
-    )]
-    pub fn split_view_constrain_max_coordinate_of_subview_at(
-        &self,
-        split_view: &NsSplitView,
-        proposed_maximum_position: f64,
-        divider_index: isize,
-    ) -> f64 {
-        let _ = (split_view, proposed_maximum_position, divider_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitViewController.splitView(_:constrainSplitPosition:ofSubviewAt:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "splitView(_:constrainSplitPosition:ofSubviewAt:)")
-    )]
-    pub fn split_view_constrain_split_position_of_subview_at(
-        &self,
-        split_view: &NsSplitView,
-        proposed_position: f64,
-        divider_index: isize,
-    ) -> f64 {
-        let _ = (split_view, proposed_position, divider_index);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitViewController.splitView(_:resizeSubviewsWithOldSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "splitView(_:resizeSubviewsWithOldSize:)")
-    )]
-    pub fn split_view_resize_subviews_with_old_size(
-        &self,
-        split_view: &NsSplitView,
-        old_size: CgSize,
-    ) {
-        let _ = (split_view, old_size);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitViewController.splitView(_:shouldAdjustSizeOfSubview:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "splitView(_:shouldAdjustSizeOfSubview:)")
-    )]
-    pub fn split_view_should_adjust_size_of_subview(
-        &self,
-        split_view: &NsSplitView,
-        view: &NsView,
-    ) -> bool {
-        let _ = (split_view, view);
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitViewController.splitViewWillResizeSubviews(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "splitViewWillResizeSubviews(_:)")
-    )]
-    pub fn split_view_will_resize_subviews(&self, notification: &Notification) {
-        let _ = notification;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSplitViewController.splitViewDidResizeSubviews(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "splitViewDidResizeSubviews(_:)")
-    )]
-    pub fn split_view_did_resize_subviews(&self, notification: &Notification) {
-        let _ = notification;
-        match self.absent {}
-    }
-}
-
-/// `any AppKit.NSSplitViewDelegate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(protocol = "AppKit.NSSplitViewDelegate")
-)]
-pub struct AnyNsSplitViewDelegate {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AnyNsSplitViewDelegate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AnyNsSplitViewDelegate {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &AnyNsSplitViewDelegate) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl AnyNsSplitViewDelegate {
-    /// An object that conforms to `AppKit.NSSplitViewDelegate` by `value`'s impl of `NsSplitViewDelegate`, holding `value` until
-    /// the platform and Rust let go of it.
-    #[cfg_attr(rydshift, rydshift_tool::apple(adapt))]
-    pub fn new<T: NsSplitViewDelegate>(main: MainThread, value: T) -> AnyNsSplitViewDelegate {
-        let _ = value;
+    /// `AppKit.NSSplitViewController.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsSplitViewController> {
+        let _ = coder;
         main.never()
     }
 }

@@ -4,184 +4,171 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.willStartLiveResizeNotification`.
+    /// `AppKit.NSWindow.requestSharingOfWindow(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willStartLiveResizeNotification")
+        rydshift_tool::apple(method = "requestSharingOfWindow(_:)", throws, async, nonisolated)
     )]
-    pub fn will_start_live_resize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn request_sharing_of_window(&self, window: &NsWindow) -> Pending<Result<(), Error>> {
+        let _ = window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didEndLiveResizeNotification`.
+    /// `AppKit.NSWindow.requestSharingOfWindow(usingPreview:title:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didEndLiveResizeNotification")
+        rydshift_tool::apple(
+            method = "requestSharingOfWindow(usingPreview:title:)",
+            throws,
+            async,
+            nonisolated
+        )
     )]
-    pub fn did_end_live_resize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn request_sharing_of_window_using_preview_title(
+        &self,
+        image: &NsImage,
+        title: &str,
+    ) -> Pending<Result<(), Error>> {
+        let _ = (image, title);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.willEnterFullScreenNotification`.
+    /// `AppKit.NSWindow.windowTitlebarLayoutDirection`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willEnterFullScreenNotification")
+        rydshift_tool::apple(property = "windowTitlebarLayoutDirection")
     )]
-    pub fn will_enter_full_screen_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn window_titlebar_layout_direction(&self) -> NsUserInterfaceLayoutDirection {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didEnterFullScreenNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEnterFullScreenNotification")
-    )]
-    pub fn did_enter_full_screen_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.nextEvent(matching:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "nextEvent(matching:)"))]
+    pub fn next_event_matching(&self, mask: NsEventEventTypeMask) -> Option<NsEvent> {
+        let _ = mask;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.willExitFullScreenNotification`.
+    /// `AppKit.NSWindow.nextEvent(matching:until:inMode:dequeue:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "willExitFullScreenNotification")
+        rydshift_tool::apple(method = "nextEvent(matching:until:inMode:dequeue:)")
     )]
-    pub fn will_exit_full_screen_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn next_event_matching_until_in_mode_dequeue(
+        &self,
+        mask: NsEventEventTypeMask,
+        expiration: Option<&Date>,
+        mode: &RunLoopMode,
+        deq_flag: bool,
+    ) -> Option<NsEvent> {
+        let _ = (mask, expiration, mode, deq_flag);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didExitFullScreenNotification`.
+    /// `AppKit.NSWindow.discardEvents(matching:before:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didExitFullScreenNotification")
+        rydshift_tool::apple(method = "discardEvents(matching:before:)")
     )]
-    pub fn did_exit_full_screen_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn discard_events(&self, mask: NsEventEventTypeMask, last_event: Option<&NsEvent>) {
+        let _ = (mask, last_event);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.willEnterVersionBrowserNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willEnterVersionBrowserNotification")
-    )]
-    pub fn will_enter_version_browser_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.postEvent(_:atStart:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "postEvent(_:atStart:)"))]
+    pub fn post_event(&self, event: &NsEvent, flag: bool) {
+        let _ = (event, flag);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didEnterVersionBrowserNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEnterVersionBrowserNotification")
-    )]
-    pub fn did_enter_version_browser_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.sendEvent(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sendEvent(_:)"))]
+    pub fn send_event(&self, event: &NsEvent) {
+        let _ = event;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.willExitVersionBrowserNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willExitVersionBrowserNotification")
-    )]
-    pub fn will_exit_version_browser_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.currentEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentEvent"))]
+    pub fn current_event(&self) -> Option<NsEvent> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didExitVersionBrowserNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didExitVersionBrowserNotification")
-    )]
-    pub fn did_exit_version_browser_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.acceptsMouseMovedEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "acceptsMouseMovedEvents"))]
+    pub fn accepts_mouse_moved_events(&self) -> bool {
+        match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.didChangeOcclusionStateNotification`.
+    /// Sets `AppKit.NSWindow.acceptsMouseMovedEvents`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didChangeOcclusionStateNotification")
+        rydshift_tool::apple(property = "acceptsMouseMovedEvents", set)
     )]
-    pub fn did_change_occlusion_state_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsWindow {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.accessibilityLayoutPoint(forScreenPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
-    )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    pub fn set_accepts_mouse_moved_events(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityLayoutSize(forScreenSize:)`.
+    /// `AppKit.NSWindow.ignoresMouseEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoresMouseEvents"))]
+    pub fn ignores_mouse_events(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSWindow.ignoresMouseEvents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ignoresMouseEvents", set))]
+    pub fn set_ignores_mouse_events(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.mouseLocationOutsideOfEventStream`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
+        rydshift_tool::apple(property = "mouseLocationOutsideOfEventStream")
     )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    pub fn mouse_location_outside_of_event_stream(&self) -> CgPoint {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    /// `AppKit.NSWindow.disableCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableCursorRects()"))]
+    pub fn disable_cursor_rects(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    /// `AppKit.NSWindow.enableCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableCursorRects()"))]
+    pub fn enable_cursor_rects(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
+    /// `AppKit.NSWindow.discardCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardCursorRects()"))]
+    pub fn discard_cursor_rects(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
+    /// `AppKit.NSWindow.areCursorRectsEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "areCursorRectsEnabled"))]
+    pub fn are_cursor_rects_enabled(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
+    /// `AppKit.NSWindow.invalidateCursorRects(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateCursorRects(for:)"))]
+    pub fn invalidate_cursor_rects(&self, view: &NsView) {
+        let _ = view;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
+    /// `AppKit.NSWindow.resetCursorRects()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
+    pub fn reset_cursor_rects(&self) {
         match self.absent {}
     }
 }

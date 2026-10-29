@@ -3,8 +3,122 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsMutableSet {
-    /// `Foundation.NSMutableSet.init(collectionViewIndexPath:)`.
+impl NsAttributedStringKey {
+    /// `Foundation.NSAttributedString.Key.accessibilityLanguage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityLanguage", module = "AppKit")
+    )]
+    pub fn accessibility_language(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.accessibilityCustomText`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessibilityCustomText", module = "AppKit")
+    )]
+    pub fn accessibility_custom_text(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.accessibilityAnnotationTextAttribute`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "accessibilityAnnotationTextAttribute",
+            module = "AppKit"
+        )
+    )]
+    pub fn accessibility_annotation_text_attribute(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.writingToolsExclusion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "writingToolsExclusion",
+            available = "macOS 15.2",
+            module = "AppKit"
+        )
+    )]
+    pub fn writing_tools_exclusion(
+        platform: Platform,
+        since: SinceMacos15_2,
+    ) -> NsAttributedStringKey {
+        let _ = since;
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.cursor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "cursor", module = "AppKit")
+    )]
+    pub fn cursor(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.toolTip`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "toolTip", module = "AppKit")
+    )]
+    pub fn tool_tip(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.markedClauseSegment`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "markedClauseSegment", module = "AppKit")
+    )]
+    pub fn marked_clause_segment(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.textAlternatives`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textAlternatives", module = "AppKit")
+    )]
+    pub fn text_alternatives(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.spellingState`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "spellingState", module = "AppKit")
+    )]
+    pub fn spelling_state(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+
+    /// `Foundation.NSAttributedString.Key.superscript`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "superscript", module = "AppKit")
+    )]
+    pub fn superscript(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+}
+
+impl NsAttributedStringKey {
+    /// `Foundation.NSAttributedString.Key.glyphInfo`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "glyphInfo", module = "AppKit")
+    )]
+    pub fn glyph_info(platform: Platform) -> NsAttributedStringKey {
+        platform.never()
+    }
+}
+
+impl NsCountedSet {
+    /// `Foundation.NSCountedSet.init(collectionViewIndexPath:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(collectionViewIndexPath:)")
@@ -12,12 +126,12 @@ impl NsMutableSet {
     pub fn with_collection_view_index_path(
         platform: Platform,
         index_path: &IndexPath,
-    ) -> NsMutableSet {
+    ) -> NsCountedSet {
         let _ = index_path;
         platform.never()
     }
 
-    /// `Foundation.NSMutableSet.init(collectionViewIndexPaths:)`.
+    /// `Foundation.NSCountedSet.init(collectionViewIndexPaths:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(init = "init(collectionViewIndexPaths:)")
@@ -25,174 +139,106 @@ impl NsMutableSet {
     pub fn with_collection_view_index_paths(
         platform: Platform,
         index_paths: &[&IndexPath],
-    ) -> NsMutableSet {
+    ) -> NsCountedSet {
         let _ = index_paths;
         platform.never()
     }
 }
 
-impl NsNotificationName {
-    /// `Foundation.NSNotification.Name.NSApplicationProtectedDataWillBecomeUnavailable`.
+impl NsExceptionName {
+    /// `Foundation.NSExceptionName.printOperationExistsException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "printOperationExistsException", module = "AppKit")
+    )]
+    pub fn print_operation_exists_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.textLineTooLongException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textLineTooLongException", module = "AppKit")
+    )]
+    pub fn text_line_too_long_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.textNoSelectionException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textNoSelectionException", module = "AppKit")
+    )]
+    pub fn text_no_selection_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.wordTablesWriteException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "wordTablesWriteException", module = "AppKit")
+    )]
+    pub fn word_tables_write_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.wordTablesReadException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "wordTablesReadException", module = "AppKit")
+    )]
+    pub fn word_tables_read_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.textReadException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textReadException", module = "AppKit")
+    )]
+    pub fn text_read_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.textWriteException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "textWriteException", module = "AppKit")
+    )]
+    pub fn text_write_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.pasteboardCommunicationException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "NSApplicationProtectedDataWillBecomeUnavailable",
+            static_property = "pasteboardCommunicationException",
             module = "AppKit"
         )
     )]
-    pub fn ns_application_protected_data_will_become_unavailable(
-        platform: Platform,
-    ) -> NsNotificationName {
+    pub fn pasteboard_communication_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSNotification.Name.NSApplicationProtectedDataDidBecomeAvailable`.
+    /// `Foundation.NSExceptionName.printingCommunicationException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "NSApplicationProtectedDataDidBecomeAvailable",
+            static_property = "printingCommunicationException",
             module = "AppKit"
         )
     )]
-    pub fn ns_application_protected_data_did_become_available(
-        platform: Platform,
-    ) -> NsNotificationName {
+    pub fn printing_communication_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSNotification.Name.NSApplicationShouldBeginSuppressingHighDynamicRangeContent`.
+    /// `Foundation.NSExceptionName.abortModalException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "NSApplicationShouldBeginSuppressingHighDynamicRangeContent",
-            available = "macOS 26.0",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(static_property = "abortModalException", module = "AppKit")
     )]
-    pub fn ns_application_should_begin_suppressing_high_dynamic_range_content(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsNotificationName {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `Foundation.NSNotification.Name.NSApplicationShouldEndSuppressingHighDynamicRangeContent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "NSApplicationShouldEndSuppressingHighDynamicRangeContent",
-            available = "macOS 26.0",
-            module = "AppKit"
-        )
-    )]
-    pub fn ns_application_should_end_suppressing_high_dynamic_range_content(
-        platform: Platform,
-        since: SinceMacos26_0,
-    ) -> NsNotificationName {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `Foundation.NSNotification.Name.NSSpellCheckerDidChangeAutomaticInlinePrediction`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "NSSpellCheckerDidChangeAutomaticInlinePrediction",
-            module = "AppKit"
-        )
-    )]
-    pub fn ns_spell_checker_did_change_automatic_inline_prediction(
-        platform: Platform,
-    ) -> NsNotificationName {
-        platform.never()
-    }
-}
-
-impl NsObject {
-    /// `ObjectiveC.NSObject.exposeBinding(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "exposeBinding(_:)", module = "AppKit")
-    )]
-    pub fn expose_binding(platform: Platform, binding: &NsBindingName) {
-        let _ = binding;
-        platform.never()
-    }
-
-    /// `ObjectiveC.NSObject.exposedBindings`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "exposedBindings", module = "AppKit")
-    )]
-    pub fn exposed_bindings(&self) -> Vec<NsBindingName> {
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.unbind(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unbind(_:)", module = "AppKit")
-    )]
-    pub fn unbind(&self, binding: &NsBindingName) {
-        let _ = binding;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityIndex(ofChild:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityIndex(ofChild:)", module = "AppKit")
-    )]
-    pub fn accessibility_index(&self, child: &NsObject) -> isize {
-        let _ = child;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityArrayAttributeCount(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityArrayAttributeCount(_:)", module = "AppKit")
-    )]
-    pub fn accessibility_array_attribute_count(
-        &self,
-        attribute: &NsAccessibilityAttribute,
-    ) -> isize {
-        let _ = attribute;
-        match self.absent {}
-    }
-
-    /// `ObjectiveC.NSObject.accessibilityNotifiesWhenDestroyed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "accessibilityNotifiesWhenDestroyed", module = "AppKit")
-    )]
-    pub fn accessibility_notifies_when_destroyed(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-impl NsSet {
-    /// `Foundation.NSSet.init(collectionViewIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(collectionViewIndexPath:)", module = "AppKit")
-    )]
-    pub fn with_collection_view_index_path(platform: Platform, index_path: &IndexPath) -> NsSet {
-        let _ = index_path;
-        platform.never()
-    }
-
-    /// `Foundation.NSSet.init(collectionViewIndexPaths:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(collectionViewIndexPaths:)", module = "AppKit")
-    )]
-    pub fn with_collection_view_index_paths(
-        platform: Platform,
-        index_paths: &[&IndexPath],
-    ) -> NsSet {
-        let _ = index_paths;
+    pub fn abort_modal_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 }

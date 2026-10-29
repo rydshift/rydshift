@@ -4,223 +4,208 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsEvent {
-    /// `AppKit.NSEvent.tangentialPressure`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tangentialPressure"))]
-    pub fn tangential_pressure(&self) -> f32 {
+    /// `AppKit.NSEvent.deltaX`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deltaX"))]
+    pub fn delta_x(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.vendorID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vendorID"))]
-    pub fn vendor_id(&self) -> isize {
+    /// `AppKit.NSEvent.deltaY`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deltaY"))]
+    pub fn delta_y(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.tabletID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabletID"))]
-    pub fn tablet_id(&self) -> isize {
+    /// `AppKit.NSEvent.deltaZ`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deltaZ"))]
+    pub fn delta_z(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.pointingDeviceID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointingDeviceID"))]
-    pub fn pointing_device_id(&self) -> isize {
+    /// `AppKit.NSEvent.hasPreciseScrollingDeltas`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasPreciseScrollingDeltas"))]
+    pub fn has_precise_scrolling_deltas(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.systemTabletID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "systemTabletID"))]
-    pub fn system_tablet_id(&self) -> isize {
+    /// `AppKit.NSEvent.scrollingDeltaX`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollingDeltaX"))]
+    pub fn scrolling_delta_x(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.vendorPointingDeviceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "vendorPointingDeviceType"))]
-    pub fn vendor_pointing_device_type(&self) -> isize {
+    /// `AppKit.NSEvent.scrollingDeltaY`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollingDeltaY"))]
+    pub fn scrolling_delta_y(&self) -> f64 {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.pointingDeviceSerialNumber`.
+    /// `AppKit.NSEvent.momentumPhase`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "momentumPhase"))]
+    pub fn momentum_phase(&self) -> NsEventPhase {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.isDirectionInvertedFromDevice`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "pointingDeviceSerialNumber")
+        rydshift_tool::apple(property = "isDirectionInvertedFromDevice")
     )]
-    pub fn pointing_device_serial_number(&self) -> isize {
+    pub fn is_direction_inverted_from_device(&self) -> bool {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.uniqueID`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uniqueID"))]
-    pub fn unique_id(&self) -> u64 {
+    /// `AppKit.NSEvent.characters`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characters"))]
+    pub fn characters(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `AppKit.NSEvent.capabilityMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capabilityMask"))]
-    pub fn capability_mask(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.pointingDeviceType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pointingDeviceType"))]
-    pub fn pointing_device_type(&self) -> NsEventPointingDeviceType {
+    /// `AppKit.NSEvent.charactersIgnoringModifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "charactersIgnoringModifiers")
+    )]
+    pub fn characters_ignoring_modifiers(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
 impl NsEvent {
-    /// `AppKit.NSEvent.isEnteringProximity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnteringProximity"))]
-    pub fn is_entering_proximity(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.coalescedTouches(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "coalescedTouches(for:)"))]
-    pub fn coalesced_touches(&self, touch: &NsTouch) -> Vec<NsTouch> {
-        let _ = touch;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.phase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phase"))]
-    pub fn phase(&self) -> NsEventPhase {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.stage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stage"))]
-    pub fn stage(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.stageTransition`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stageTransition"))]
-    pub fn stage_transition(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.associatedEventsMask`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "associatedEventsMask"))]
-    pub fn associated_events_mask(&self) -> NsEventEventTypeMask {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.pressureBehavior`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressureBehavior"))]
-    pub fn pressure_behavior(&self) -> NsEventPressureBehavior {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSEvent.isSwipeTrackingFromScrollEventsEnabled`.
+    /// `AppKit.NSEvent.characters(byApplyingModifiers:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "isSwipeTrackingFromScrollEventsEnabled")
+        rydshift_tool::apple(method = "characters(byApplyingModifiers:)")
     )]
-    pub fn is_swipe_tracking_from_scroll_events_enabled(platform: Platform) -> bool {
-        platform.never()
+    pub fn characters_by_applying_modifiers(
+        &self,
+        modifiers: NsEventModifierFlags,
+    ) -> Option<String> {
+        let _ = modifiers;
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.startPeriodicEvents(afterDelay:withPeriod:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "startPeriodicEvents(afterDelay:withPeriod:)")
-    )]
-    pub fn start_periodic_events(platform: Platform, delay: f64, period: f64) {
-        let _ = (delay, period);
-        platform.never()
+    /// `AppKit.NSEvent.isARepeat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isARepeat"))]
+    pub fn is_a_repeat(&self) -> bool {
+        match self.absent {}
     }
 
-    /// `AppKit.NSEvent.stopPeriodicEvents()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "stopPeriodicEvents()"))]
-    pub fn stop_periodic_events(platform: Platform) {
+    /// `AppKit.NSEvent.keyCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyCode"))]
+    pub fn key_code(&self) -> u16 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.trackingNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingNumber"))]
+    pub fn tracking_number(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.trackingArea`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trackingArea"))]
+    pub fn tracking_area(&self) -> Option<NsTrackingArea> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.subtype`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtype"))]
+    pub fn subtype(&self) -> NsEventEventSubtype {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.data1`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "data1"))]
+    pub fn data1(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.data2`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "data2"))]
+    pub fn data2(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.cgEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cgEvent"))]
+    pub fn cg_event(&self) -> Option<CgEvent> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.init(cgEvent:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(cgEvent:)"))]
+    pub fn with_cg_event(platform: Platform, cg_event: &CgEvent) -> Option<NsEvent> {
+        let _ = cg_event;
         platform.never()
     }
 }
 
 impl NsEvent {
-    /// `AppKit.NSEvent.mouseLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mouseLocation"))]
-    pub fn mouse_location(platform: Platform) -> CgPoint {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.pressedMouseButtons`.
+    /// `AppKit.NSEvent.isMouseCoalescingEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "pressedMouseButtons")
+        rydshift_tool::apple(static_property = "isMouseCoalescingEnabled")
     )]
-    pub fn pressed_mouse_buttons(platform: Platform) -> isize {
+    pub fn is_mouse_coalescing_enabled(platform: Platform) -> bool {
         platform.never()
     }
 
-    /// `AppKit.NSEvent.doubleClickInterval`.
+    /// Sets `AppKit.NSEvent.isMouseCoalescingEnabled`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "doubleClickInterval")
+        rydshift_tool::apple(static_property = "isMouseCoalescingEnabled", set)
     )]
-    pub fn double_click_interval(platform: Platform) -> f64 {
+    pub fn set_is_mouse_coalescing_enabled(platform: Platform, value: bool) {
+        let _ = value;
         platform.never()
     }
 
-    /// `AppKit.NSEvent.keyRepeatDelay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatDelay"))]
-    pub fn key_repeat_delay(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.keyRepeatInterval`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyRepeatInterval"))]
-    pub fn key_repeat_interval(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.removeMonitor(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "removeMonitor(_:)"))]
-    pub fn remove_monitor(platform: Platform, event_monitor: &NsObject) {
-        let _ = event_monitor;
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsEvent> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.foreverDuration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "foreverDuration"))]
-    pub fn forever_duration(platform: Platform) -> f64 {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsEvent {
-        platform.never()
-    }
-
-    /// `AppKit.NSEvent.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    /// `AppKit.NSEvent.magnification`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "magnification"))]
+    pub fn magnification(&self) -> f64 {
         match self.absent {}
     }
-}
 
-/// `AppKit.NSEvent.ButtonMask`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSEvent.ButtonMask", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsEventButtonMask(pub usize);
+    /// `AppKit.NSEvent.deviceID`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "deviceID"))]
+    pub fn device_id(&self) -> isize {
+        match self.absent {}
+    }
 
-impl std::ops::BitOr for NsEventButtonMask {
-    type Output = NsEventButtonMask;
+    /// `AppKit.NSEvent.rotation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rotation"))]
+    pub fn rotation(&self) -> f32 {
+        match self.absent {}
+    }
 
-    fn bitor(self, other: NsEventButtonMask) -> NsEventButtonMask {
-        NsEventButtonMask(self.0 | other.0)
+    /// `AppKit.NSEvent.absoluteX`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteX"))]
+    pub fn absolute_x(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.absoluteY`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteY"))]
+    pub fn absolute_y(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.absoluteZ`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "absoluteZ"))]
+    pub fn absolute_z(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.buttonMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "buttonMask"))]
+    pub fn button_mask(&self) -> NsEventButtonMask {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSEvent.tilt`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tilt"))]
+    pub fn tilt(&self) -> CgPoint {
+        match self.absent {}
     }
 }

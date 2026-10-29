@@ -4,202 +4,201 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsSpellChecker {
-    /// `AppKit.NSSpellChecker.language(forWordRange:in:orthography:)`.
+    /// `AppKit.NSSpellChecker.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> NsSpellChecker {
+        platform.never()
+    }
+
+    /// `AppKit.NSSpellChecker.sharedSpellCheckerExists`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "language(forWordRange:in:orthography:)")
+        rydshift_tool::apple(static_property = "sharedSpellCheckerExists")
     )]
-    pub fn language_for_word_range_in_orthography(
-        &self,
-        range: NsRange,
-        string: &str,
-        orthography: Option<&NsOrthography>,
-    ) -> Option<String> {
-        let _ = (range, string, orthography);
-        match self.absent {}
+    pub fn shared_spell_checker_exists(platform: Platform) -> bool {
+        platform.never()
     }
 
-    /// `AppKit.NSSpellChecker.closeSpellDocument(withTag:)`.
+    /// `AppKit.NSSpellChecker.uniqueSpellDocumentTag()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "closeSpellDocument(withTag:)")
+        rydshift_tool::apple(static_method = "uniqueSpellDocumentTag()")
     )]
-    pub fn close_spell_document(&self, tag: isize) {
-        let _ = tag;
-        match self.absent {}
+    pub fn unique_spell_document_tag(platform: Platform) -> isize {
+        platform.never()
     }
 
-    /// `AppKit.NSSpellChecker.record(_:toCorrection:forWord:language:inSpellDocumentWithTag:)`.
+    /// `AppKit.NSSpellChecker.checkSpelling(of:startingAt:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "record(_:toCorrection:forWord:language:inSpellDocumentWithTag:)"
-        )
+        rydshift_tool::apple(method = "checkSpelling(of:startingAt:)")
     )]
-    pub fn record(
-        &self,
-        response: NsSpellCheckerCorrectionResponse,
-        correction: &str,
-        word: &str,
-        language: Option<&str>,
-        tag: isize,
-    ) {
-        let _ = (response, correction, word, language, tag);
+    pub fn check_spelling(&self, string_to_check: &str, starting_offset: isize) -> NsRange {
+        let _ = (string_to_check, starting_offset);
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.dismissCorrectionIndicator(for:)`.
+    /// `AppKit.NSSpellChecker.countWords(in:language:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "countWords(in:language:)"))]
+    pub fn count_words(&self, string_to_count: &str, language: Option<&str>) -> isize {
+        let _ = (string_to_count, language);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.userQuotesArray(forLanguage:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "dismissCorrectionIndicator(for:)")
+        rydshift_tool::apple(method = "userQuotesArray(forLanguage:)")
     )]
-    pub fn dismiss_correction_indicator(&self, view: &NsView) {
-        let _ = view;
+    pub fn user_quotes_array(&self, language: &str) -> Vec<String> {
+        let _ = language;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.showInlinePrediction(forCandidates:client:)`.
+    /// `AppKit.NSSpellChecker.updateSpellingPanel(withMisspelledWord:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "showInlinePrediction(forCandidates:client:)")
+        rydshift_tool::apple(method = "updateSpellingPanel(withMisspelledWord:)")
     )]
-    pub fn show_inline_prediction(
-        &self,
-        candidates: &[&NsTextCheckingResult],
-        client: &AnyNsTextInputClient,
-    ) {
-        let _ = (candidates, client);
+    pub fn update_spelling_panel(&self, word: &str) {
+        let _ = word;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.preventsAutocorrection(before:language:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "preventsAutocorrection(before:language:)")
-    )]
-    pub fn prevents_autocorrection(&self, string: &str, language: Option<&str>) -> bool {
-        let _ = (string, language);
+    /// `AppKit.NSSpellChecker.spellingPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellingPanel"))]
+    pub fn spelling_panel(&self) -> NsPanel {
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.deletesAutospaceBetweenString(_:andString:language:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "deletesAutospaceBetweenString(_:andString:language:)")
-    )]
-    pub fn deletes_autospace_between_string(
-        &self,
-        preceding_string: &str,
-        following_string: &str,
-        language: Option<&str>,
-    ) -> bool {
-        let _ = (preceding_string, following_string, language);
+    /// `AppKit.NSSpellChecker.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
+    pub fn accessory_view(&self) -> Option<NsView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.availableLanguages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableLanguages"))]
-    pub fn available_languages(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.userPreferredLanguages`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userPreferredLanguages"))]
-    pub fn user_preferred_languages(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSSpellChecker.automaticallyIdentifiesLanguages`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "automaticallyIdentifiesLanguages")
-    )]
-    pub fn automatically_identifies_languages(&self) -> bool {
+    /// Sets `AppKit.NSSpellChecker.accessoryView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
+    pub fn set_accessory_view(&self, value: Option<&NsView>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
 impl NsSpellChecker {
-    /// Sets `AppKit.NSSpellChecker.automaticallyIdentifiesLanguages`.
+    /// `AppKit.NSSpellChecker.substitutionsPanel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "substitutionsPanel"))]
+    pub fn substitutions_panel(&self) -> NsPanel {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSSpellChecker.substitutionsPanelAccessoryViewController`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "automaticallyIdentifiesLanguages", set)
+        rydshift_tool::apple(property = "substitutionsPanelAccessoryViewController")
     )]
-    pub fn set_automatically_identifies_languages(&self, value: bool) {
+    pub fn substitutions_panel_accessory_view_controller(&self) -> Option<NsViewController> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSSpellChecker.substitutionsPanelAccessoryViewController`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "substitutionsPanelAccessoryViewController", set)
+    )]
+    pub fn set_substitutions_panel_accessory_view_controller(
+        &self,
+        value: Option<&NsViewController>,
+    ) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.setWordFieldStringValue(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setWordFieldStringValue(_:)"))]
-    pub fn set_word_field_string_value(&self, string: &str) {
-        let _ = string;
+    /// `AppKit.NSSpellChecker.updatePanels()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "updatePanels()"))]
+    pub fn update_panels(&self) {
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.learnWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "learnWord(_:)"))]
-    pub fn learn_word(&self, word: &str) {
-        let _ = word;
+    /// `AppKit.NSSpellChecker.ignoreWord(_:inSpellDocumentWithTag:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ignoreWord(_:inSpellDocumentWithTag:)")
+    )]
+    pub fn ignore_word(&self, word_to_ignore: &str, tag: isize) {
+        let _ = (word_to_ignore, tag);
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.hasLearnedWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasLearnedWord(_:)"))]
-    pub fn has_learned_word(&self, word: &str) -> bool {
-        let _ = word;
+    /// `AppKit.NSSpellChecker.ignoredWords(inSpellDocumentWithTag:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "ignoredWords(inSpellDocumentWithTag:)")
+    )]
+    pub fn ignored_words(&self, tag: isize) -> Option<Vec<String>> {
+        let _ = tag;
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.unlearnWord(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unlearnWord(_:)"))]
-    pub fn unlearn_word(&self, word: &str) {
-        let _ = word;
+    /// `AppKit.NSSpellChecker.setIgnoredWords(_:inSpellDocumentWithTag:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setIgnoredWords(_:inSpellDocumentWithTag:)")
+    )]
+    pub fn set_ignored_words(&self, words: &[&str], tag: isize) {
+        let _ = (words, tag);
         match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.isAutomaticTextReplacementEnabled`.
+    /// `AppKit.NSSpellChecker.guesses(forWordRange:in:language:inSpellDocumentWithTag:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "isAutomaticTextReplacementEnabled")
+        rydshift_tool::apple(method = "guesses(forWordRange:in:language:inSpellDocumentWithTag:)")
     )]
-    pub fn is_automatic_text_replacement_enabled(platform: Platform) -> bool {
-        platform.never()
+    pub fn guesses(
+        &self,
+        range: NsRange,
+        string: &str,
+        language: Option<&str>,
+        tag: isize,
+    ) -> Option<Vec<String>> {
+        let _ = (range, string, language, tag);
+        match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.isAutomaticSpellingCorrectionEnabled`.
+    /// `AppKit.NSSpellChecker.correction(forWordRange:in:language:inSpellDocumentWithTag:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "isAutomaticSpellingCorrectionEnabled")
+        rydshift_tool::apple(
+            method = "correction(forWordRange:in:language:inSpellDocumentWithTag:)"
+        )
     )]
-    pub fn is_automatic_spelling_correction_enabled(platform: Platform) -> bool {
-        platform.never()
+    pub fn correction(
+        &self,
+        range: NsRange,
+        string: &str,
+        language: &str,
+        tag: isize,
+    ) -> Option<String> {
+        let _ = (range, string, language, tag);
+        match self.absent {}
     }
 
-    /// `AppKit.NSSpellChecker.isAutomaticQuoteSubstitutionEnabled`.
+    /// `AppKit.NSSpellChecker.completions(forPartialWordRange:in:language:inSpellDocumentWithTag:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "isAutomaticQuoteSubstitutionEnabled")
+        rydshift_tool::apple(
+            method = "completions(forPartialWordRange:in:language:inSpellDocumentWithTag:)"
+        )
     )]
-    pub fn is_automatic_quote_substitution_enabled(platform: Platform) -> bool {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.isAutomaticDashSubstitutionEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isAutomaticDashSubstitutionEnabled")
-    )]
-    pub fn is_automatic_dash_substitution_enabled(platform: Platform) -> bool {
-        platform.never()
-    }
-
-    /// `AppKit.NSSpellChecker.isAutomaticCapitalizationEnabled`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "isAutomaticCapitalizationEnabled")
-    )]
-    pub fn is_automatic_capitalization_enabled(platform: Platform) -> bool {
-        platform.never()
+    pub fn completions(
+        &self,
+        range: NsRange,
+        string: &str,
+        language: Option<&str>,
+        tag: isize,
+    ) -> Option<Vec<String>> {
+        let _ = (range, string, language, tag);
+        match self.absent {}
     }
 }

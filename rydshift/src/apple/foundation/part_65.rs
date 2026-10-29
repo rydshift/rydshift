@@ -90,6 +90,46 @@ impl FileManager {
         match self.absent {}
     }
 
+    /// `Foundation.FileManager.pauseSyncForUbiquitousItem(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "pauseSyncForUbiquitousItem(at:)",
+            throws,
+            async,
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn pause_sync_for_ubiquitous_item(
+        &self,
+        since: Since26_0,
+        url: &Url,
+    ) -> Pending<Result<(), Error>> {
+        let _ = (since, url);
+        match self.absent {}
+    }
+}
+
+impl FileManager {
+    /// `Foundation.FileManager.fetchLatestRemoteVersionOfItem(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "fetchLatestRemoteVersionOfItem(at:)",
+            throws,
+            async,
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn fetch_latest_remote_version_of_item(
+        &self,
+        since: Since26_0,
+        url: &Url,
+    ) -> Pending<Result<NsFileVersion, Error>> {
+        let _ = (since, url);
+        match self.absent {}
+    }
+
     /// `Foundation.FileManager.containerURL(forSecurityApplicationGroupIdentifier:)`.
     #[cfg_attr(
         rydshift,
@@ -99,9 +139,7 @@ impl FileManager {
         let _ = group_identifier;
         match self.absent {}
     }
-}
 
-impl FileManager {
     /// `Foundation.FileManager.homeDirectoryForCurrentUser`.
     #[cfg_attr(
         rydshift,
@@ -175,44 +213,3 @@ impl AnyFileManagerDelegate {
     rydshift_tool::apple(adapter = "Foundation.FileManagerDelegate")
 )]
 pub trait FileManagerDelegate: Sized + 'static {}
-
-/// `Foundation.FileManager.DirectoryEnumerationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.FileManager.DirectoryEnumerationOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct FileManagerDirectoryEnumerationOptions(pub usize);
-
-impl std::ops::BitOr for FileManagerDirectoryEnumerationOptions {
-    type Output = FileManagerDirectoryEnumerationOptions;
-
-    fn bitor(
-        self,
-        other: FileManagerDirectoryEnumerationOptions,
-    ) -> FileManagerDirectoryEnumerationOptions {
-        FileManagerDirectoryEnumerationOptions(self.0 | other.0)
-    }
-}
-
-impl FileManagerDirectoryEnumerationOptions {
-    /// `Foundation.FileManager.DirectoryEnumerationOptions.skipsSubdirectoryDescendants`.
-    pub const SKIPS_SUBDIRECTORY_DESCENDANTS: FileManagerDirectoryEnumerationOptions =
-        FileManagerDirectoryEnumerationOptions(1);
-
-    /// `Foundation.FileManager.DirectoryEnumerationOptions.skipsPackageDescendants`.
-    pub const SKIPS_PACKAGE_DESCENDANTS: FileManagerDirectoryEnumerationOptions =
-        FileManagerDirectoryEnumerationOptions(2);
-
-    /// `Foundation.FileManager.DirectoryEnumerationOptions.skipsHiddenFiles`.
-    pub const SKIPS_HIDDEN_FILES: FileManagerDirectoryEnumerationOptions =
-        FileManagerDirectoryEnumerationOptions(4);
-
-    /// `Foundation.FileManager.DirectoryEnumerationOptions.includesDirectoriesPostOrder`.
-    pub const INCLUDES_DIRECTORIES_POST_ORDER: FileManagerDirectoryEnumerationOptions =
-        FileManagerDirectoryEnumerationOptions(8);
-
-    /// `Foundation.FileManager.DirectoryEnumerationOptions.producesRelativePathURLs`.
-    pub const PRODUCES_RELATIVE_PATH_UR_LS: FileManagerDirectoryEnumerationOptions =
-        FileManagerDirectoryEnumerationOptions(16);
-}

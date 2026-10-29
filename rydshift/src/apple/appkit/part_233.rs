@@ -3,180 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsLayoutGuide {
-    /// `AppKit.NSLayoutGuide.bottomAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bottomAnchor"))]
-    pub fn bottom_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.widthAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "widthAnchor"))]
-    pub fn width_anchor(&self) -> NsLayoutDimension {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.heightAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "heightAnchor"))]
-    pub fn height_anchor(&self) -> NsLayoutDimension {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.centerXAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerXAnchor"))]
-    pub fn center_x_anchor(&self) -> NsLayoutXAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.centerYAnchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "centerYAnchor"))]
-    pub fn center_y_anchor(&self) -> NsLayoutYAxisAnchor {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.hasAmbiguousLayout`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasAmbiguousLayout"))]
-    pub fn has_ambiguous_layout(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSLayoutGuide.constraintsAffectingLayout(for:)`.
+impl NsLayoutDimension {
+    /// `AppKit.NSLayoutDimension.constraint(equalToConstant:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "constraintsAffectingLayout(for:)")
+        rydshift_tool::apple(method = "constraint(equalToConstant:)")
     )]
-    pub fn constraints_affecting_layout(
+    pub fn constraint_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
+        let _ = c;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualToConstant:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(greaterThanOrEqualToConstant:)")
+    )]
+    pub fn constraint_greater_than_or_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
+        let _ = c;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualToConstant:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(lessThanOrEqualToConstant:)")
+    )]
+    pub fn constraint_less_than_or_equal_to_constant(&self, c: f64) -> NsLayoutConstraint {
+        let _ = c;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(equalTo:multiplier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(equalTo:multiplier:)")
+    )]
+    pub fn constraint_equal_to_multiplier(
         &self,
-        orientation: NsLayoutConstraintOrientation,
-    ) -> Vec<NsLayoutConstraint> {
-        let _ = orientation;
+        anchor: &NsLayoutDimension,
+        m: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m);
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutGuide.init(coder:)`.
+    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualTo:multiplier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(greaterThanOrEqualTo:multiplier:)")
+    )]
+    pub fn constraint_greater_than_or_equal_to_multiplier(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualTo:multiplier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(lessThanOrEqualTo:multiplier:)")
+    )]
+    pub fn constraint_less_than_or_equal_to_multiplier(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(equalTo:multiplier:constant:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(equalTo:multiplier:constant:)")
+    )]
+    pub fn constraint_equal_to_multiplier_constant(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+        c: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m, c);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(greaterThanOrEqualTo:multiplier:constant:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(greaterThanOrEqualTo:multiplier:constant:)")
+    )]
+    pub fn constraint_greater_than_or_equal_to_multiplier_constant(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+        c: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m, c);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.constraint(lessThanOrEqualTo:multiplier:constant:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "constraint(lessThanOrEqualTo:multiplier:constant:)")
+    )]
+    pub fn constraint_less_than_or_equal_to_multiplier_constant(
+        &self,
+        anchor: &NsLayoutDimension,
+        m: f64,
+        c: f64,
+    ) -> NsLayoutConstraint {
+        let _ = (anchor, m, c);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutDimension.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutGuide> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutDimension> {
         let _ = coder;
         platform.never()
-    }
-
-    /// `AppKit.NSLayoutGuide.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsLayoutGuide {
-        platform.never()
-    }
-
-    /// `AppKit.NSLayoutGuide.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
     }
 }
 
-/// `AppKit.NSLayoutManager`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutManager"))]
-pub struct NsLayoutManager {
+impl NsLayoutDimension {
+    /// `AppKit.NSLayoutDimension.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> NsLayoutDimension {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSLayoutGuide`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSLayoutGuide"))]
+pub struct NsLayoutGuide {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsLayoutManager {
+impl Clone for NsLayoutGuide {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsLayoutManager {
+impl NsLayoutGuide {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSLayoutManager`.
+    /// The value, where `object` is a `AppKit.NSLayoutGuide`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsLayoutManager> {
+    pub fn downcast(object: &NsObject) -> Option<NsLayoutGuide> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsLayoutManager) -> bool {
+    pub fn identical(&self, other: &NsLayoutGuide) -> bool {
         let _ = other;
         match self.absent {}
     }
 }
 
-impl NsLayoutManager {
-    /// `AppKit.NSLayoutManager.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsLayoutManager {
-        platform.never()
-    }
-
-    /// `AppKit.NSLayoutManager.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsLayoutManager> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSLayoutManager.textStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage"))]
-    pub fn text_storage(&self) -> Option<NsTextStorage> {
+impl NsLayoutGuide {
+    /// `AppKit.NSLayoutGuide.frame`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "frame"))]
+    pub fn frame(&self) -> CgRect {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSLayoutManager.textStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textStorage", set))]
-    pub fn set_text_storage(&self, value: Option<&NsTextStorage>) {
+    /// `AppKit.NSLayoutGuide.owningView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "owningView"))]
+    pub fn owning_view(&self) -> Option<NsView> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSLayoutGuide.owningView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "owningView", set))]
+    pub fn set_owning_view(&self, value: Option<&NsView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.replaceTextStorage(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "replaceTextStorage(_:)"))]
-    pub fn replace_text_storage(&self, new_text_storage: &NsTextStorage) {
-        let _ = new_text_storage;
+    /// `AppKit.NSLayoutGuide.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> NsUserInterfaceItemIdentifier {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.textContainers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "textContainers"))]
-    pub fn text_containers(&self) -> Vec<NsTextContainer> {
+    /// Sets `AppKit.NSLayoutGuide.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&self, value: &NsUserInterfaceItemIdentifier) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.addTextContainer(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTextContainer(_:)"))]
-    pub fn add_text_container(&self, container: &NsTextContainer) {
-        let _ = container;
+    /// `AppKit.NSLayoutGuide.leadingAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leadingAnchor"))]
+    pub fn leading_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.insertTextContainer(_:at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "insertTextContainer(_:at:)"))]
-    pub fn insert_text_container(&self, container: &NsTextContainer, index: isize) {
-        let _ = (container, index);
+    /// `AppKit.NSLayoutGuide.trailingAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "trailingAnchor"))]
+    pub fn trailing_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.removeTextContainer(at:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeTextContainer(at:)"))]
-    pub fn remove_text_container(&self, index: isize) {
-        let _ = index;
+    /// `AppKit.NSLayoutGuide.leftAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftAnchor"))]
+    pub fn left_anchor(&self) -> NsLayoutXAxisAnchor {
         match self.absent {}
     }
 
-    /// `AppKit.NSLayoutManager.textContainerChangedGeometry(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "textContainerChangedGeometry(_:)")
-    )]
-    pub fn text_container_changed_geometry(&self, container: &NsTextContainer) {
-        let _ = container;
+    /// `AppKit.NSLayoutGuide.rightAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightAnchor"))]
+    pub fn right_anchor(&self) -> NsLayoutXAxisAnchor {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSLayoutGuide.topAnchor`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "topAnchor"))]
+    pub fn top_anchor(&self) -> NsLayoutYAxisAnchor {
         match self.absent {}
     }
 }

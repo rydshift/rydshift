@@ -4,218 +4,169 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsRulerView {
-    /// Sets `AppKit.NSRulerView.clientView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clientView", set))]
-    pub fn set_client_view(&self, value: Option<&NsView>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.addMarker(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addMarker(_:)"))]
-    pub fn add_marker(&self, marker: &NsRulerMarker) {
-        let _ = marker;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.removeMarker(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeMarker(_:)"))]
-    pub fn remove_marker(&self, marker: &NsRulerMarker) {
-        let _ = marker;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.markers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markers"))]
-    pub fn markers(&self) -> Option<Vec<NsRulerMarker>> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRulerView.markers`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "markers", set))]
-    pub fn set_markers(&self, value: Option<&[&NsRulerMarker]>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.trackMarker(_:withMouseEvent:)`.
+    /// `AppKit.NSRulerView.registerUnit(withName:abbreviation:unitToPointsConversionFactor:stepUpCycle:stepDownCycle:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "trackMarker(_:withMouseEvent:)")
+        rydshift_tool::apple(
+            static_method = "registerUnit(withName:abbreviation:unitToPointsConversionFactor:stepUpCycle:stepDownCycle:)"
+        )
     )]
-    pub fn track_marker(&self, marker: &NsRulerMarker, event: &NsEvent) -> bool {
-        let _ = (marker, event);
+    pub fn register_unit(
+        main: MainThread,
+        unit_name: &NsRulerViewUnitName,
+        abbreviation: &str,
+        conversion_factor: f64,
+        step_up_cycle: &[&NsNumber],
+        step_down_cycle: &[&NsNumber],
+    ) {
+        let _ = (
+            unit_name,
+            abbreviation,
+            conversion_factor,
+            step_up_cycle,
+            step_down_cycle,
+        );
+        main.never()
+    }
+
+    /// `AppKit.NSRulerView.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> NsRulerView {
+        let _ = coder;
+        main.never()
+    }
+
+    /// `AppKit.NSRulerView.init(scrollView:orientation:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(scrollView:orientation:)"))]
+    pub fn with_scroll_view_orientation(
+        main: MainThread,
+        scroll_view: Option<&NsScrollView>,
+        orientation: NsRulerViewOrientation,
+    ) -> NsRulerView {
+        let _ = (scroll_view, orientation);
+        main.never()
+    }
+
+    /// `AppKit.NSRulerView.scrollView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollView"))]
+    pub fn scroll_view(&self) -> Option<NsScrollView> {
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView"))]
-    pub fn accessory_view(&self) -> Option<NsView> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSRulerView.accessoryView`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "accessoryView", set))]
-    pub fn set_accessory_view(&self, value: Option<&NsView>) {
+    /// Sets `AppKit.NSRulerView.scrollView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "scrollView", set))]
+    pub fn set_scroll_view(&self, value: Option<&NsScrollView>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.moveRulerline(fromLocation:toLocation:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "moveRulerline(fromLocation:toLocation:)")
-    )]
-    pub fn move_rulerline(&self, old_location: f64, new_location: f64) {
-        let _ = (old_location, new_location);
+    /// `AppKit.NSRulerView.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation"))]
+    pub fn orientation(&self) -> NsRulerViewOrientation {
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.invalidateHashMarks()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateHashMarks()"))]
-    pub fn invalidate_hash_marks(&self) {
+    /// Sets `AppKit.NSRulerView.orientation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orientation", set))]
+    pub fn set_orientation(&self, value: NsRulerViewOrientation) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRulerView.baselineLocation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "baselineLocation"))]
+    pub fn baseline_location(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRulerView.requiredThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiredThickness"))]
+    pub fn required_thickness(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRulerView.ruleThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ruleThickness"))]
+    pub fn rule_thickness(&self) -> f64 {
         match self.absent {}
     }
 }
 
 impl NsRulerView {
-    /// `AppKit.NSRulerView.drawHashMarksAndLabels(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawHashMarksAndLabels(in:)"))]
-    pub fn draw_hash_marks_and_labels(&self, rect: CgRect) {
-        let _ = rect;
+    /// Sets `AppKit.NSRulerView.ruleThickness`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "ruleThickness", set))]
+    pub fn set_rule_thickness(&self, value: f64) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSRulerView.drawMarkers(in:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "drawMarkers(in:)"))]
-    pub fn draw_markers(&self, rect: CgRect) {
-        let _ = rect;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.isFlipped`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isFlipped"))]
-    pub fn is_flipped(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSRulerView.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsRulerView {
-        let _ = frame_rect;
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsRulerView {
-        main.never()
-    }
-}
-
-/// `AppKit.NSRulerView.Orientation`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSRulerView.Orientation"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsRulerViewOrientation(pub usize);
-
-impl NsRulerViewOrientation {
-    /// `AppKit.NSRulerView.Orientation.horizontalRuler`.
-    pub const HORIZONTAL_RULER: NsRulerViewOrientation = NsRulerViewOrientation(0);
-
-    /// `AppKit.NSRulerView.Orientation.verticalRuler`.
-    pub const VERTICAL_RULER: NsRulerViewOrientation = NsRulerViewOrientation(1);
-}
-
-/// `AppKit.NSRulerView.UnitName`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "AppKit.NSRulerView.UnitName")
-)]
-pub struct NsRulerViewUnitName {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsRulerViewUnitName {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsRulerViewUnitName {
-    /// `AppKit.NSRulerView.UnitName.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
-    pub fn new(main: MainThread, raw_value: &str) -> NsRulerViewUnitName {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.UnitName.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
-    pub fn with_raw_value(main: MainThread, raw_value: &str) -> NsRulerViewUnitName {
-        let _ = raw_value;
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.UnitName.inches`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "inches", main_actor))]
-    pub fn inches(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.UnitName.centimeters`.
+    /// `AppKit.NSRulerView.reservedThicknessForMarkers`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "centimeters", main_actor)
+        rydshift_tool::apple(property = "reservedThicknessForMarkers")
     )]
-    pub fn centimeters(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.UnitName.points`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "points", main_actor))]
-    pub fn points(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
-    }
-
-    /// `AppKit.NSRulerView.UnitName.picas`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picas", main_actor))]
-    pub fn picas(main: MainThread) -> NsRulerViewUnitName {
-        main.never()
-    }
-}
-
-/// `AppKit.NSRunningApplication`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "AppKit.NSRunningApplication"))]
-pub struct NsRunningApplication {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsRunningApplication {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NsRunningApplication {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
+    pub fn reserved_thickness_for_markers(&self) -> f64 {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSRunningApplication`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsRunningApplication> {
-        let _ = object;
-        None
+    /// Sets `AppKit.NSRulerView.reservedThicknessForMarkers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "reservedThicknessForMarkers", set)
+    )]
+    pub fn set_reserved_thickness_for_markers(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsRunningApplication) -> bool {
-        let _ = other;
+    /// `AppKit.NSRulerView.reservedThicknessForAccessoryView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "reservedThicknessForAccessoryView")
+    )]
+    pub fn reserved_thickness_for_accessory_view(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSRulerView.reservedThicknessForAccessoryView`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "reservedThicknessForAccessoryView", set)
+    )]
+    pub fn set_reserved_thickness_for_accessory_view(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRulerView.measurementUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementUnits"))]
+    pub fn measurement_units(&self) -> NsRulerViewUnitName {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSRulerView.measurementUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementUnits", set))]
+    pub fn set_measurement_units(&self, value: &NsRulerViewUnitName) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRulerView.originOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originOffset"))]
+    pub fn origin_offset(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSRulerView.originOffset`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originOffset", set))]
+    pub fn set_origin_offset(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSRulerView.clientView`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "clientView"))]
+    pub fn client_view(&self) -> Option<NsView> {
         match self.absent {}
     }
 }

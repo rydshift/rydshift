@@ -4,229 +4,221 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsMenuItem {
-    /// Sets `AppKit.NSMenuItem.mixedStateImage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mixedStateImage", set))]
-    pub fn set_mixed_state_image(&self, value: Option<&NsImage>) {
+    /// Sets `AppKit.NSMenuItem.submenu`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "submenu", set))]
+    pub fn set_submenu(&self, value: Option<&NsMenu>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled"))]
-    pub fn is_enabled(&self) -> bool {
+    /// `AppKit.NSMenuItem.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<NsMenuItem> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenuItem.isEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEnabled", set))]
-    pub fn set_is_enabled(&self, value: bool) {
+    /// `AppKit.NSMenuItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title"))]
+    pub fn title(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.title`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "title", set))]
+    pub fn set_title(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isAlternate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAlternate"))]
-    pub fn is_alternate(&self) -> bool {
+    /// `AppKit.NSMenuItem.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle"))]
+    pub fn attributed_title(&self) -> Option<NsAttributedString> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenuItem.isAlternate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAlternate", set))]
-    pub fn set_is_alternate(&self, value: bool) {
+    /// Sets `AppKit.NSMenuItem.attributedTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributedTitle", set))]
+    pub fn set_attributed_title(&self, value: Option<&NsAttributedString>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.indentationLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel"))]
-    pub fn indentation_level(&self) -> isize {
+    /// `AppKit.NSMenuItem.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle"))]
+    pub fn subtitle(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenuItem.indentationLevel`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "indentationLevel", set))]
-    pub fn set_indentation_level(&self, value: isize) {
+    /// Sets `AppKit.NSMenuItem.subtitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subtitle", set))]
+    pub fn set_subtitle(&self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag"))]
-    pub fn tag(&self) -> isize {
+    /// `AppKit.NSMenuItem.isSeparatorItem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSeparatorItem"))]
+    pub fn is_separator_item(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenuItem.tag`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tag", set))]
-    pub fn set_tag(&self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view"))]
-    pub fn view(&self) -> Option<NsView> {
+    /// `AppKit.NSMenuItem.isSectionHeader`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isSectionHeader"))]
+    pub fn is_section_header(&self) -> bool {
         match self.absent {}
     }
 }
 
 impl NsMenuItem {
-    /// Sets `AppKit.NSMenuItem.view`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "view", set))]
-    pub fn set_view(&self, value: Option<&NsView>) {
+    /// `AppKit.NSMenuItem.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent"))]
+    pub fn key_equivalent(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.keyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalent", set))]
+    pub fn set_key_equivalent(&self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isHighlighted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHighlighted"))]
-    pub fn is_highlighted(&self) -> bool {
+    /// `AppKit.NSMenuItem.keyEquivalentModifierMask`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "keyEquivalentModifierMask"))]
+    pub fn key_equivalent_modifier_mask(&self) -> NsEventModifierFlags {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden"))]
-    pub fn is_hidden(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.isHidden`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isHidden", set))]
-    pub fn set_is_hidden(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.isHiddenOrHasHiddenAncestor`.
+    /// Sets `AppKit.NSMenuItem.keyEquivalentModifierMask`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isHiddenOrHasHiddenAncestor")
+        rydshift_tool::apple(property = "keyEquivalentModifierMask", set)
     )]
-    pub fn is_hidden_or_has_hidden_ancestor(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip"))]
-    pub fn tool_tip(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSMenuItem.toolTip`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolTip", set))]
-    pub fn set_tool_tip(&self, value: Option<&str>) {
+    pub fn set_key_equivalent_modifier_mask(&self, value: NsEventModifierFlags) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.badge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badge"))]
-    pub fn badge(&self) -> Option<NsMenuItemBadge> {
+    /// `AppKit.NSMenuItem.userKeyEquivalent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "userKeyEquivalent"))]
+    pub fn user_key_equivalent(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSMenuItem.badge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "badge", set))]
-    pub fn set_badge(&self, value: Option<&NsMenuItemBadge>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSMenuItem.importFromDeviceIdentifier`.
+    /// `AppKit.NSMenuItem.allowsKeyEquivalentWhenHidden`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "importFromDeviceIdentifier")
+        rydshift_tool::apple(property = "allowsKeyEquivalentWhenHidden")
     )]
-    pub fn import_from_device_identifier(platform: Platform) -> NsUserInterfaceItemIdentifier {
-        platform.never()
+    pub fn allows_key_equivalent_when_hidden(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.allowsKeyEquivalentWhenHidden`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsKeyEquivalentWhenHidden", set)
+    )]
+    pub fn set_allows_key_equivalent_when_hidden(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentLocalization`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentLocalization")
+    )]
+    pub fn allows_automatic_key_equivalent_localization(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentLocalization`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentLocalization", set)
+    )]
+    pub fn set_allows_automatic_key_equivalent_localization(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentMirroring`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentMirroring")
+    )]
+    pub fn allows_automatic_key_equivalent_mirroring(&self) -> bool {
+        match self.absent {}
     }
 }
 
 impl NsMenuItem {
-    /// `AppKit.NSMenuItem.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsMenuItem {
-        platform.never()
-    }
-
-    /// `AppKit.NSMenuItem.accessibilityLayoutPoint(forScreenPoint:)`.
+    /// Sets `AppKit.NSMenuItem.allowsAutomaticKeyEquivalentMirroring`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutPoint(forScreenPoint:)")
+        rydshift_tool::apple(property = "allowsAutomaticKeyEquivalentMirroring", set)
     )]
-    pub fn accessibility_layout_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    pub fn set_allows_automatic_key_equivalent_mirroring(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityLayoutSize(forScreenSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityLayoutSize(forScreenSize:)")
-    )]
-    pub fn accessibility_layout_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    /// `AppKit.NSMenuItem.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image"))]
+    pub fn image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityScreenPoint(forLayoutPoint:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenPoint(forLayoutPoint:)")
-    )]
-    pub fn accessibility_screen_point(&self, point: CgPoint) -> CgPoint {
-        let _ = point;
+    /// Sets `AppKit.NSMenuItem.image`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "image", set))]
+    pub fn set_image(&self, value: Option<&NsImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityScreenSize(forLayoutSize:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityScreenSize(forLayoutSize:)")
-    )]
-    pub fn accessibility_screen_size(&self, size: CgSize) -> CgSize {
-        let _ = size;
+    /// `AppKit.NSMenuItem.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> NsControlStateValue {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityAttributedString(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityAttributedString(for:)")
-    )]
-    pub fn accessibility_attributed_string(&self, range: NsRange) -> Option<NsAttributedString> {
-        let _ = range;
+    /// Sets `AppKit.NSMenuItem.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state", set))]
+    pub fn set_state(&self, value: &NsControlStateValue) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityRange(forLine:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "accessibilityRange(forLine:)")
-    )]
-    pub fn accessibility_range_for_line(&self, line: isize) -> NsRange {
-        let _ = line;
+    /// `AppKit.NSMenuItem.onStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onStateImage"))]
+    pub fn on_state_image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityString(for:)"))]
-    pub fn accessibility_string(&self, range: NsRange) -> Option<String> {
-        let _ = range;
+    /// Sets `AppKit.NSMenuItem.onStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "onStateImage", set))]
+    pub fn set_on_state_image(&self, value: Option<&NsImage>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityRange(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityRange(for:)"))]
-    pub fn accessibility_range_for(&self, point: CgPoint) -> NsRange {
-        let _ = point;
+    /// `AppKit.NSMenuItem.offStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offStateImage"))]
+    pub fn off_state_image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 
-    /// `AppKit.NSMenuItem.accessibilityFrame(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "accessibilityFrame(for:)"))]
-    pub fn accessibility_frame_for(&self, range: NsRange) -> CgRect {
-        let _ = range;
+    /// Sets `AppKit.NSMenuItem.offStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "offStateImage", set))]
+    pub fn set_off_state_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSMenuItem.mixedStateImage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mixedStateImage"))]
+    pub fn mixed_state_image(&self) -> Option<NsImage> {
         match self.absent {}
     }
 }

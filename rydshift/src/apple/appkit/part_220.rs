@@ -4,185 +4,250 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsImage {
-    /// `AppKit.NSImage.touchBarDeleteTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarDeleteTemplateName")
-    )]
-    pub fn touch_bar_delete_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.userAccountsName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userAccountsName"))]
+    pub fn user_accounts_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarDownloadTemplateName`.
+    /// `AppKit.NSImage.preferencesGeneralName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarDownloadTemplateName")
+        rydshift_tool::apple(static_property = "preferencesGeneralName")
     )]
-    pub fn touch_bar_download_template_name(platform: Platform) -> String {
+    pub fn preferences_general_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarEnterFullScreenTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarEnterFullScreenTemplateName")
-    )]
-    pub fn touch_bar_enter_full_screen_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.advancedName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "advancedName"))]
+    pub fn advanced_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarExitFullScreenTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarExitFullScreenTemplateName")
-    )]
-    pub fn touch_bar_exit_full_screen_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.infoName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "infoName"))]
+    pub fn info_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarFastForwardTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarFastForwardTemplateName")
-    )]
-    pub fn touch_bar_fast_forward_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.fontPanelName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fontPanelName"))]
+    pub fn font_panel_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarFolderCopyToTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderCopyToTemplateName")
-    )]
-    pub fn touch_bar_folder_copy_to_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.colorPanelName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "colorPanelName"))]
+    pub fn color_panel_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarFolderMoveToTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderMoveToTemplateName")
-    )]
-    pub fn touch_bar_folder_move_to_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.userName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userName"))]
+    pub fn user_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarFolderTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarFolderTemplateName")
-    )]
-    pub fn touch_bar_folder_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.userGroupName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userGroupName"))]
+    pub fn user_group_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarGetInfoTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGetInfoTemplateName")
-    )]
-    pub fn touch_bar_get_info_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.everyoneName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "everyoneName"))]
+    pub fn everyone_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarGoBackTemplateName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoBackTemplateName")
-    )]
-    pub fn touch_bar_go_back_template_name(platform: Platform) -> String {
+    /// `AppKit.NSImage.userGuestName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userGuestName"))]
+    pub fn user_guest_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
 impl NsImage {
-    /// `AppKit.NSImage.touchBarGoDownTemplateName`.
+    /// `AppKit.NSImage.menuOnStateTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoDownTemplateName")
+        rydshift_tool::apple(static_property = "menuOnStateTemplateName")
     )]
-    pub fn touch_bar_go_down_template_name(platform: Platform) -> String {
+    pub fn menu_on_state_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarGoForwardTemplateName`.
+    /// `AppKit.NSImage.menuMixedStateTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoForwardTemplateName")
+        rydshift_tool::apple(static_property = "menuMixedStateTemplateName")
     )]
-    pub fn touch_bar_go_forward_template_name(platform: Platform) -> String {
+    pub fn menu_mixed_state_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarGoUpTemplateName`.
+    /// `AppKit.NSImage.applicationIconName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarGoUpTemplateName")
+        rydshift_tool::apple(static_property = "applicationIconName")
     )]
-    pub fn touch_bar_go_up_template_name(platform: Platform) -> String {
+    pub fn application_icon_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarHistoryTemplateName`.
+    /// `AppKit.NSImage.touchBarAddDetailTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarHistoryTemplateName")
+        rydshift_tool::apple(static_property = "touchBarAddDetailTemplateName")
     )]
-    pub fn touch_bar_history_template_name(platform: Platform) -> String {
+    pub fn touch_bar_add_detail_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarIconViewTemplateName`.
+    /// `AppKit.NSImage.touchBarAddTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarIconViewTemplateName")
+        rydshift_tool::apple(static_property = "touchBarAddTemplateName")
     )]
-    pub fn touch_bar_icon_view_template_name(platform: Platform) -> String {
+    pub fn touch_bar_add_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarListViewTemplateName`.
+    /// `AppKit.NSImage.touchBarAlarmTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarListViewTemplateName")
+        rydshift_tool::apple(static_property = "touchBarAlarmTemplateName")
     )]
-    pub fn touch_bar_list_view_template_name(platform: Platform) -> String {
+    pub fn touch_bar_alarm_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarMailTemplateName`.
+    /// `AppKit.NSImage.touchBarAudioInputMuteTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarMailTemplateName")
+        rydshift_tool::apple(static_property = "touchBarAudioInputMuteTemplateName")
     )]
-    pub fn touch_bar_mail_template_name(platform: Platform) -> String {
+    pub fn touch_bar_audio_input_mute_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarNewFolderTemplateName`.
+    /// `AppKit.NSImage.touchBarAudioInputTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarNewFolderTemplateName")
+        rydshift_tool::apple(static_property = "touchBarAudioInputTemplateName")
     )]
-    pub fn touch_bar_new_folder_template_name(platform: Platform) -> String {
+    pub fn touch_bar_audio_input_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarNewMessageTemplateName`.
+    /// `AppKit.NSImage.touchBarAudioOutputMuteTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarNewMessageTemplateName")
+        rydshift_tool::apple(static_property = "touchBarAudioOutputMuteTemplateName")
     )]
-    pub fn touch_bar_new_message_template_name(platform: Platform) -> String {
+    pub fn touch_bar_audio_output_mute_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarOpenInBrowserTemplateName`.
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeHighTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarOpenInBrowserTemplateName")
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeHighTemplateName")
     )]
-    pub fn touch_bar_open_in_browser_template_name(platform: Platform) -> String {
+    pub fn touch_bar_audio_output_volume_high_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+}
+
+impl NsImage {
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeLowTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeLowTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_low_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeMediumTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeMediumTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_medium_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarAudioOutputVolumeOffTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarAudioOutputVolumeOffTemplateName")
+    )]
+    pub fn touch_bar_audio_output_volume_off_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarBookmarksTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarBookmarksTemplateName")
+    )]
+    pub fn touch_bar_bookmarks_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarColorPickerFillName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarColorPickerFillName")
+    )]
+    pub fn touch_bar_color_picker_fill_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarColorPickerFontName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarColorPickerFontName")
+    )]
+    pub fn touch_bar_color_picker_font_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarColorPickerStrokeName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarColorPickerStrokeName")
+    )]
+    pub fn touch_bar_color_picker_stroke_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarCommunicationAudioTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarCommunicationAudioTemplateName")
+    )]
+    pub fn touch_bar_communication_audio_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarCommunicationVideoTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarCommunicationVideoTemplateName")
+    )]
+    pub fn touch_bar_communication_video_template_name(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `AppKit.NSImage.touchBarComposeTemplateName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "touchBarComposeTemplateName")
+    )]
+    pub fn touch_bar_compose_template_name(platform: Platform) -> String {
         platform.never()
     }
 }

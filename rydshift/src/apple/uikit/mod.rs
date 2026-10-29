@@ -26,6 +26,7 @@ use crate::apple::foundation::{
     Operation, OperationQueue, Progress, RunLoopMode, TimeZone, UndoManager, Url, Uuid,
 };
 use crate::apple::host::{Absent, Error, MainThread, Platform};
+use crate::apple::task::Pending;
 
 include!("includes_1.rs");
 include!("includes_2.rs");

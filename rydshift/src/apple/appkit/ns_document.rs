@@ -65,6 +65,25 @@ impl NsDocument {
         match self.absent {}
     }
 
+    /// `AppKit.NSDocument.restoreWindow(withIdentifier:state:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "restoreWindow(withIdentifier:state:)",
+            throws,
+            async,
+            nonisolated
+        )
+    )]
+    pub fn restore_window(
+        &self,
+        identifier: &NsUserInterfaceItemIdentifier,
+        state: &NsCoder,
+    ) -> Pending<Result<NsWindow, Error>> {
+        let _ = (identifier, state);
+        match self.absent {}
+    }
+
     /// `AppKit.NSDocument.encodeRestorableState(with:)`.
     #[cfg_attr(
         rydshift,
@@ -116,7 +135,9 @@ impl NsDocument {
     pub fn last_component_of_file_name(&self) -> String {
         match self.absent {}
     }
+}
 
+impl NsDocument {
     /// Sets `AppKit.NSDocument.lastComponentOfFileName`.
     #[cfg_attr(
         rydshift,
@@ -126,9 +147,7 @@ impl NsDocument {
         let _ = value;
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.objectSpecifier`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "objectSpecifier"))]
     pub fn object_specifier(&self) -> NsScriptObjectSpecifier {
@@ -206,13 +225,6 @@ impl NsDocument {
     /// `AppKit.NSDocument.fileURL`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL", nonisolated))]
     pub fn file_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// Sets `AppKit.NSDocument.fileURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL", set, nonisolated))]
-    pub fn set_file_url(&self, value: Option<&Url>) {
-        let _ = value;
         match self.absent {}
     }
 }

@@ -4,6 +4,152 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocumentController {
+    /// `AppKit.NSDocumentController.newDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "newDocument(_:)"))]
+    pub fn new_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.openUntitledDocumentAndDisplay(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "openUntitledDocumentAndDisplay(_:)", throws)
+    )]
+    pub fn open_untitled_document_and_display(
+        &self,
+        display_document: bool,
+    ) -> Result<NsDocument, Error> {
+        let _ = display_document;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.makeUntitledDocument(ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeUntitledDocument(ofType:)", throws)
+    )]
+    pub fn make_untitled_document(&self, type_name: &str) -> Result<NsDocument, Error> {
+        let _ = type_name;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.openDocument(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "openDocument(_:)"))]
+    pub fn open_document(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.urlsFromRunningOpenPanel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "urlsFromRunningOpenPanel()"))]
+    pub fn urls_from_running_open_panel(&self) -> Option<Vec<Url>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.runModalOpenPanel(_:forTypes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "runModalOpenPanel(_:forTypes:)")
+    )]
+    pub fn run_modal_open_panel(&self, open_panel: &NsOpenPanel, types: Option<&[&str]>) -> isize {
+        let _ = (open_panel, types);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.beginOpenPanel()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "beginOpenPanel()", async, nonisolated)
+    )]
+    pub fn begin_open_panel(&self) -> Pending<Option<Vec<Url>>> {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.beginOpenPanel(_:forTypes:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "beginOpenPanel(_:forTypes:)", async, nonisolated)
+    )]
+    pub fn begin_open_panel_for_types(
+        &self,
+        open_panel: &NsOpenPanel,
+        in_types: Option<&[&str]>,
+    ) -> Pending<isize> {
+        let _ = (open_panel, in_types);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.openDocument(withContentsOf:display:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "openDocument(withContentsOf:display:)",
+            throws,
+            async,
+            nonisolated
+        )
+    )]
+    pub fn open_document_with_contents_of_display(
+        &self,
+        url: &Url,
+        display_document: bool,
+    ) -> Pending<Result<(NsDocument, bool), Error>> {
+        let _ = (url, display_document);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.makeDocument(withContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeDocument(withContentsOf:ofType:)", throws)
+    )]
+    pub fn make_document_with_contents_of_of_type(
+        &self,
+        url: &Url,
+        type_name: &str,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url, type_name);
+        match self.absent {}
+    }
+}
+
+impl NsDocumentController {
+    /// `AppKit.NSDocumentController.reopenDocument(for:withContentsOf:display:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "reopenDocument(for:withContentsOf:display:)",
+            throws,
+            async,
+            nonisolated
+        )
+    )]
+    pub fn reopen_document(
+        &self,
+        url_or_nil: Option<&Url>,
+        contents_url: &Url,
+        display_document: bool,
+    ) -> Pending<Result<(NsDocument, bool), Error>> {
+        let _ = (url_or_nil, contents_url, display_document);
+        match self.absent {}
+    }
+
+    /// `AppKit.NSDocumentController.makeDocument(for:withContentsOf:ofType:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeDocument(for:withContentsOf:ofType:)", throws)
+    )]
+    pub fn make_document_for_with_contents_of_of_type(
+        &self,
+        url_or_nil: Option<&Url>,
+        contents_url: &Url,
+        type_name: &str,
+    ) -> Result<NsDocument, Error> {
+        let _ = (url_or_nil, contents_url, type_name);
+        match self.absent {}
+    }
+
     /// `AppKit.NSDocumentController.autosavingDelay`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "autosavingDelay"))]
     pub fn autosaving_delay(&self) -> f64 {
@@ -68,163 +214,4 @@ impl NsDocumentController {
     pub fn maximum_recent_document_count(&self) -> isize {
         match self.absent {}
     }
-
-    /// `AppKit.NSDocumentController.clearRecentDocuments(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "clearRecentDocuments(_:)"))]
-    pub fn clear_recent_documents(&self, sender: Option<&NsObject>) {
-        let _ = sender;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.noteNewRecentDocument(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "noteNewRecentDocument(_:)"))]
-    pub fn note_new_recent_document(&self, document: &NsDocument) {
-        let _ = document;
-        match self.absent {}
-    }
 }
-
-impl NsDocumentController {
-    /// `AppKit.NSDocumentController.noteNewRecentDocumentURL(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "noteNewRecentDocumentURL(_:)")
-    )]
-    pub fn note_new_recent_document_url(&self, url: &Url) {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.recentDocumentURLs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "recentDocumentURLs"))]
-    pub fn recent_document_ur_ls(&self) -> Vec<Url> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.defaultType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultType"))]
-    pub fn default_type(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.typeForContents(of:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "typeForContents(of:)", throws)
-    )]
-    pub fn type_for_contents(&self, url: &Url) -> Result<String, Error> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.documentClassNames`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "documentClassNames"))]
-    pub fn document_class_names(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.displayName(forType:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "displayName(forType:)"))]
-    pub fn display_name(&self, type_name: &str) -> Option<String> {
-        let _ = type_name;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.validateUserInterfaceItem(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "validateUserInterfaceItem(_:)")
-    )]
-    pub fn validate_user_interface_item(&self, item: &AnyNsValidatedUserInterfaceItem) -> bool {
-        let _ = item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.validateMenuItem(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "validateMenuItem(_:)"))]
-    pub fn validate_menu_item(&self, menu_item: &NsMenuItem) -> bool {
-        let _ = menu_item;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocumentController.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-}
-
-/// `AppKit.NSDocument.SaveOperationType`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSDocument.SaveOperationType")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsDocumentSaveOperationType(pub usize);
-
-impl NsDocumentSaveOperationType {
-    /// `AppKit.NSDocument.SaveOperationType.saveOperation`.
-    pub const SAVE_OPERATION: NsDocumentSaveOperationType = NsDocumentSaveOperationType(0);
-
-    /// `AppKit.NSDocument.SaveOperationType.saveAsOperation`.
-    pub const SAVE_AS_OPERATION: NsDocumentSaveOperationType = NsDocumentSaveOperationType(1);
-
-    /// `AppKit.NSDocument.SaveOperationType.saveToOperation`.
-    pub const SAVE_TO_OPERATION: NsDocumentSaveOperationType = NsDocumentSaveOperationType(2);
-
-    /// `AppKit.NSDocument.SaveOperationType.autosaveInPlaceOperation`.
-    pub const AUTOSAVE_IN_PLACE_OPERATION: NsDocumentSaveOperationType =
-        NsDocumentSaveOperationType(4);
-
-    /// `AppKit.NSDocument.SaveOperationType.autosaveElsewhereOperation`.
-    pub const AUTOSAVE_ELSEWHERE_OPERATION: NsDocumentSaveOperationType =
-        NsDocumentSaveOperationType(3);
-
-    /// `AppKit.NSDocument.SaveOperationType.autosaveAsOperation`.
-    pub const AUTOSAVE_AS_OPERATION: NsDocumentSaveOperationType = NsDocumentSaveOperationType(5);
-}
-
-/// `AppKit.NSDragOperation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "AppKit.NSDragOperation", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsDragOperation(pub usize);
-
-impl std::ops::BitOr for NsDragOperation {
-    type Output = NsDragOperation;
-
-    fn bitor(self, other: NsDragOperation) -> NsDragOperation {
-        NsDragOperation(self.0 | other.0)
-    }
-}
-
-impl NsDragOperation {
-    /// `AppKit.NSDragOperation.copy`.
-    pub const COPY: NsDragOperation = NsDragOperation(1);
-
-    /// `AppKit.NSDragOperation.link`.
-    pub const LINK: NsDragOperation = NsDragOperation(2);
-
-    /// `AppKit.NSDragOperation.generic`.
-    pub const GENERIC: NsDragOperation = NsDragOperation(4);
-
-    /// `AppKit.NSDragOperation.private`.
-    pub const PRIVATE: NsDragOperation = NsDragOperation(8);
-
-    /// `AppKit.NSDragOperation.move`.
-    pub const MOVE: NsDragOperation = NsDragOperation(16);
-
-    /// `AppKit.NSDragOperation.delete`.
-    pub const DELETE: NsDragOperation = NsDragOperation(32);
-
-    /// `AppKit.NSDragOperation.every`.
-    pub const EVERY: NsDragOperation = NsDragOperation(18446744073709551615);
-}
-
-/// `AppKit.NSDraggingContext`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "AppKit.NSDraggingContext"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsDraggingContext(pub isize);

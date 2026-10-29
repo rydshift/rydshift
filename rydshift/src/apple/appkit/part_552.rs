@@ -4,261 +4,156 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsWindow {
-    /// `AppKit.NSWindow.mouseLocationOutsideOfEventStream`.
+    /// Sets `AppKit.NSWindow.toolbar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "toolbar", set))]
+    pub fn set_toolbar(&self, value: Option<&NsToolbar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.toggleToolbarShown(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleToolbarShown(_:)"))]
+    pub fn toggle_toolbar_shown(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.runToolbarCustomizationPalette(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "mouseLocationOutsideOfEventStream")
+        rydshift_tool::apple(method = "runToolbarCustomizationPalette(_:)")
     )]
-    pub fn mouse_location_outside_of_event_stream(&self) -> CgPoint {
+    pub fn run_toolbar_customization_palette(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.disableCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableCursorRects()"))]
-    pub fn disable_cursor_rects(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.enableCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableCursorRects()"))]
-    pub fn enable_cursor_rects(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.discardCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discardCursorRects()"))]
-    pub fn discard_cursor_rects(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.areCursorRectsEnabled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "areCursorRectsEnabled"))]
-    pub fn are_cursor_rects_enabled(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.invalidateCursorRects(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "invalidateCursorRects(for:)"))]
-    pub fn invalidate_cursor_rects(&self, view: &NsView) {
-        let _ = view;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.resetCursorRects()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resetCursorRects()"))]
-    pub fn reset_cursor_rects(&self) {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSWindow.beginDraggingSession(items:event:source:)`.
+    /// `AppKit.NSWindow.allowsAutomaticWindowTabbing`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "beginDraggingSession(items:event:source:)")
+        rydshift_tool::apple(static_property = "allowsAutomaticWindowTabbing")
     )]
-    pub fn begin_dragging_session(
-        &self,
-        items: &[&NsDraggingItem],
-        event: &NsEvent,
-        source: &AnyNsDraggingSource,
-    ) -> NsDraggingSession {
-        let _ = (items, event, source);
+    pub fn allows_automatic_window_tabbing(main: MainThread) -> bool {
+        main.never()
+    }
+
+    /// Sets `AppKit.NSWindow.allowsAutomaticWindowTabbing`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "allowsAutomaticWindowTabbing", set)
+    )]
+    pub fn set_allows_automatic_window_tabbing(main: MainThread, value: bool) {
+        let _ = value;
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.userTabbingPreference`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "userTabbingPreference")
+    )]
+    pub fn user_tabbing_preference(main: MainThread) -> NsWindowUserTabbingPreference {
+        main.never()
+    }
+
+    /// `AppKit.NSWindow.tabbingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbingMode"))]
+    pub fn tabbing_mode(&self) -> NsWindowTabbingMode {
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.registerForDraggedTypes(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "registerForDraggedTypes(_:)"))]
-    pub fn register_for_dragged_types(&self, new_types: &[&NsPasteboardPasteboardType]) {
-        let _ = new_types;
+    /// Sets `AppKit.NSWindow.tabbingMode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbingMode", set))]
+    pub fn set_tabbing_mode(&self, value: NsWindowTabbingMode) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSWindow.unregisterDraggedTypes()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "unregisterDraggedTypes()"))]
-    pub fn unregister_dragged_types(&self) {
+    /// `AppKit.NSWindow.selectNextTab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectNextTab(_:)"))]
+    pub fn select_next_tab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSWindow.selectPreviousTab(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "selectPreviousTab(_:)"))]
+    pub fn select_previous_tab(&self, sender: Option<&NsObject>) {
+        let _ = sender;
         match self.absent {}
     }
 }
 
 impl NsWindow {
-    /// `AppKit.NSWindow.didBecomeKeyNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeKeyNotification")
-    )]
-    pub fn did_become_key_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.moveTabToNewWindow(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "moveTabToNewWindow(_:)"))]
+    pub fn move_tab_to_new_window(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didBecomeMainNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didBecomeMainNotification")
-    )]
-    pub fn did_become_main_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.mergeAllWindows(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mergeAllWindows(_:)"))]
+    pub fn merge_all_windows(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didChangeScreenNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeScreenNotification")
-    )]
-    pub fn did_change_screen_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.toggleTabBar(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleTabBar(_:)"))]
+    pub fn toggle_tab_bar(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didDeminiaturizeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didDeminiaturizeNotification")
-    )]
-    pub fn did_deminiaturize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.toggleTabOverview(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "toggleTabOverview(_:)"))]
+    pub fn toggle_tab_overview(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didExposeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didExposeNotification")
-    )]
-    pub fn did_expose_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.tabbedWindows`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabbedWindows"))]
+    pub fn tabbed_windows(&self) -> Option<Vec<NsWindow>> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didMiniaturizeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didMiniaturizeNotification")
-    )]
-    pub fn did_miniaturize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.addTabbedWindow(_:ordered:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTabbedWindow(_:ordered:)"))]
+    pub fn add_tabbed_window(&self, window: &NsWindow, ordered: NsWindowOrderingMode) {
+        let _ = (window, ordered);
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didMoveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didMoveNotification")
-    )]
-    pub fn did_move_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.tab`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tab"))]
+    pub fn tab(&self) -> NsWindowTab {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didResignKeyNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didResignKeyNotification")
-    )]
-    pub fn did_resign_key_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    /// `AppKit.NSWindow.tabGroup`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "tabGroup"))]
+    pub fn tab_group(&self) -> Option<NsWindowTabGroup> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didResignMainNotification`.
+    /// `AppKit.NSWindow.transferWindowSharing(to:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didResignMainNotification")
+        rydshift_tool::apple(method = "transferWindowSharing(to:)", throws, async, nonisolated)
     )]
-    pub fn did_resign_main_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn transfer_window_sharing(&self, window: &NsWindow) -> Pending<Result<(), Error>> {
+        let _ = window;
+        match self.absent {}
     }
 
-    /// `AppKit.NSWindow.didResizeNotification`.
+    /// `AppKit.NSWindow.hasActiveWindowSharingSession`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "didResizeNotification")
+        rydshift_tool::apple(property = "hasActiveWindowSharingSession")
     )]
-    pub fn did_resize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-}
-
-impl NsWindow {
-    /// `AppKit.NSWindow.didUpdateNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didUpdateNotification")
-    )]
-    pub fn did_update_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.willCloseNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willCloseNotification")
-    )]
-    pub fn will_close_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.willMiniaturizeNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willMiniaturizeNotification")
-    )]
-    pub fn will_miniaturize_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.willMoveNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willMoveNotification")
-    )]
-    pub fn will_move_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.willBeginSheetNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "willBeginSheetNotification")
-    )]
-    pub fn will_begin_sheet_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didEndSheetNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didEndSheetNotification")
-    )]
-    pub fn did_end_sheet_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didChangeBackingPropertiesNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeBackingPropertiesNotification")
-    )]
-    pub fn did_change_backing_properties_notification(main: MainThread) -> NsNotificationName {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.oldScaleFactorUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldScaleFactorUserInfoKey")
-    )]
-    pub fn old_scale_factor_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.oldColorSpaceUserInfoKey`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "oldColorSpaceUserInfoKey")
-    )]
-    pub fn old_color_space_user_info_key(main: MainThread) -> String {
-        main.never()
-    }
-
-    /// `AppKit.NSWindow.didChangeScreenProfileNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didChangeScreenProfileNotification")
-    )]
-    pub fn did_change_screen_profile_notification(main: MainThread) -> NsNotificationName {
-        main.never()
+    pub fn has_active_window_sharing_session(&self) -> bool {
+        match self.absent {}
     }
 }

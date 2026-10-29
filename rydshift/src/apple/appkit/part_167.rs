@@ -4,6 +4,13 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsDocument {
+    /// Sets `AppKit.NSDocument.fileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileURL", set, nonisolated))]
+    pub fn set_file_url(&self, value: Option<&Url>) {
+        let _ = value;
+        match self.absent {}
+    }
+
     /// `AppKit.NSDocument.fileModificationDate`.
     #[cfg_attr(
         rydshift,
@@ -86,7 +93,9 @@ impl NsDocument {
         let _ = (url, type_name);
         match self.absent {}
     }
+}
 
+impl NsDocument {
     /// `AppKit.NSDocument.read(from:ofType:)`.
     #[cfg_attr(
         rydshift,
@@ -100,9 +109,7 @@ impl NsDocument {
         let _ = (file_wrapper, type_name);
         match self.absent {}
     }
-}
 
-impl NsDocument {
     /// `AppKit.NSDocument.read(from:ofType:)`.
     #[cfg_attr(
         rydshift,
@@ -204,15 +211,6 @@ impl NsDocument {
             save_operation,
             absolute_original_contents_url,
         );
-        match self.absent {}
-    }
-
-    /// `AppKit.NSDocument.keepBackupFile`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "keepBackupFile", nonisolated)
-    )]
-    pub fn keep_backup_file(&self) -> bool {
         match self.absent {}
     }
 }

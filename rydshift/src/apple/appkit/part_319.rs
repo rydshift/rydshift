@@ -3,210 +3,217 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsPredicateEditor {
-    /// `AppKit.NSPredicateEditor.rowTemplates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTemplates"))]
-    pub fn row_templates(&self) -> Vec<NsPredicateEditorRowTemplate> {
+impl NsPopoverTouchBarItem {
+    /// `AppKit.NSPopoverTouchBarItem.popoverTouchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "popoverTouchBar"))]
+    pub fn popover_touch_bar(&self) -> NsTouchBar {
         match self.absent {}
     }
 
-    /// Sets `AppKit.NSPredicateEditor.rowTemplates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rowTemplates", set))]
-    pub fn set_row_templates(&self, value: &[&NsPredicateEditorRowTemplate]) {
+    /// Sets `AppKit.NSPopoverTouchBarItem.popoverTouchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "popoverTouchBar", set))]
+    pub fn set_popover_touch_bar(&self, value: &NsTouchBar) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditor.init(frame:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(frame:)"))]
-    pub fn with_frame(main: MainThread, frame_rect: CgRect) -> NsPredicateEditor {
-        let _ = frame_rect;
-        main.never()
+    /// `AppKit.NSPopoverTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel"))]
+    pub fn customization_label(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditor.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPredicateEditor> {
-        let _ = coder;
-        main.never()
+    /// Sets `AppKit.NSPopoverTouchBarItem.customizationLabel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "customizationLabel", set))]
+    pub fn set_customization_label(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `AppKit.NSPredicateEditor.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(main: MainThread) -> NsPredicateEditor {
-        main.never()
+    /// `AppKit.NSPopoverTouchBarItem.collapsedRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collapsedRepresentation"))]
+    pub fn collapsed_representation(&self) -> NsView {
+        match self.absent {}
     }
-}
 
-/// `AppKit.NSPredicateEditorRowTemplate`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "AppKit.NSPredicateEditorRowTemplate")
-)]
-pub struct NsPredicateEditorRowTemplate {
-    pub(crate) absent: Absent,
-}
+    /// Sets `AppKit.NSPopoverTouchBarItem.collapsedRepresentation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentation", set)
+    )]
+    pub fn set_collapsed_representation(&self, value: &NsView) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for NsPredicateEditorRowTemplate {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `AppKit.NSPopoverTouchBarItem.collapsedRepresentationImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationImage")
+    )]
+    pub fn collapsed_representation_image(&self) -> Option<NsImage> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPopoverTouchBarItem.collapsedRepresentationImage`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationImage", set)
+    )]
+    pub fn set_collapsed_representation_image(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopoverTouchBarItem.collapsedRepresentationLabel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationLabel")
+    )]
+    pub fn collapsed_representation_label(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPopoverTouchBarItem.collapsedRepresentationLabel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "collapsedRepresentationLabel", set)
+    )]
+    pub fn set_collapsed_representation_label(&self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-impl NsPredicateEditorRowTemplate {
+impl NsPopoverTouchBarItem {
+    /// `AppKit.NSPopoverTouchBarItem.pressAndHoldTouchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressAndHoldTouchBar"))]
+    pub fn press_and_hold_touch_bar(&self) -> Option<NsTouchBar> {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPopoverTouchBarItem.pressAndHoldTouchBar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pressAndHoldTouchBar", set))]
+    pub fn set_press_and_hold_touch_bar(&self, value: Option<&NsTouchBar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopoverTouchBarItem.showsCloseButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsCloseButton"))]
+    pub fn shows_close_button(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `AppKit.NSPopoverTouchBarItem.showsCloseButton`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "showsCloseButton", set))]
+    pub fn set_shows_close_button(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopoverTouchBarItem.showPopover(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "showPopover(_:)"))]
+    pub fn show_popover(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopoverTouchBarItem.dismissPopover(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dismissPopover(_:)"))]
+    pub fn dismiss_popover(&self, sender: Option<&NsObject>) {
+        let _ = sender;
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopoverTouchBarItem.makeStandardActivatePopoverGestureRecognizer()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "makeStandardActivatePopoverGestureRecognizer()")
+    )]
+    pub fn make_standard_activate_popover_gesture_recognizer(&self) -> NsGestureRecognizer {
+        match self.absent {}
+    }
+
+    /// `AppKit.NSPopoverTouchBarItem.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(
+        main: MainThread,
+        identifier: &NsTouchBarItemIdentifier,
+    ) -> NsPopoverTouchBarItem {
+        let _ = identifier;
+        main.never()
+    }
+
+    /// `AppKit.NSPopoverTouchBarItem.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(main: MainThread, coder: &NsCoder) -> Option<NsPopoverTouchBarItem> {
+        let _ = coder;
+        main.never()
+    }
+}
+
+/// `AppKit.NSPredicateEditor`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "AppKit.NSPredicateEditor", main_actor)
+)]
+pub struct NsPredicateEditor {
+    pub(crate) absent: Absent,
+    /// Keeps the value on the main thread, which made it.
+    local: PhantomData<*const ()>,
+}
+
+impl Clone for NsPredicateEditor {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        let _ = self.local;
+        match self.absent {}
+    }
+}
+
+impl NsPredicateEditor {
+    /// The value as a `AppKit.NSRuleEditor`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_rule_editor(&self) -> NsRuleEditor {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSControl`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_control(&self) -> NsControl {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSView`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_view(&self) -> NsView {
+        match self.absent {}
+    }
+
+    /// The value as a `AppKit.NSResponder`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_responder(&self) -> NsResponder {
+        match self.absent {}
+    }
+
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `AppKit.NSPredicateEditorRowTemplate`.
+    /// The value, where `object` is a `AppKit.NSPredicateEditor`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsPredicateEditorRowTemplate> {
+    pub fn downcast(object: &NsObject) -> Option<NsPredicateEditor> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsPredicateEditorRowTemplate) -> bool {
+    pub fn identical(&self, other: &NsPredicateEditor) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NsPredicateEditorRowTemplate {
-    /// `AppKit.NSPredicateEditorRowTemplate.match(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "match(for:)"))]
-    pub fn match_(&self, predicate: &NsPredicate) -> f64 {
-        let _ = predicate;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.templateViews`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "templateViews"))]
-    pub fn template_views(&self) -> Vec<NsView> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.setPredicate(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setPredicate(_:)"))]
-    pub fn set_predicate(&self, predicate: &NsPredicate) {
-        let _ = predicate;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.predicate(withSubpredicates:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "predicate(withSubpredicates:)")
-    )]
-    pub fn predicate(&self, subpredicates: Option<&[&NsPredicate]>) -> NsPredicate {
-        let _ = subpredicates;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.displayableSubpredicates(of:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "displayableSubpredicates(of:)")
-    )]
-    pub fn displayable_subpredicates(&self, predicate: &NsPredicate) -> Option<Vec<NsPredicate>> {
-        let _ = predicate;
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.init(leftExpressions:rightExpressions:modifier:operators:options:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(leftExpressions:rightExpressions:modifier:operators:options:)"
-        )
-    )]
-    pub fn with_left_expressions_right_expressions_modifier_operators_options(
-        platform: Platform,
-        left_expressions: &[&NsExpression],
-        right_expressions: &[&NsExpression],
-        modifier: NsComparisonPredicateModifier,
-        operators: &[&NsNumber],
-        options: isize,
-    ) -> NsPredicateEditorRowTemplate {
-        let _ = (
-            left_expressions,
-            right_expressions,
-            modifier,
-            operators,
-            options,
-        );
-        platform.never()
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.init(compoundTypes:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(compoundTypes:)"))]
-    pub fn with_compound_types(
-        platform: Platform,
-        compound_types: &[&NsNumber],
-    ) -> NsPredicateEditorRowTemplate {
-        let _ = compound_types;
-        platform.never()
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.leftExpressions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "leftExpressions"))]
-    pub fn left_expressions(&self) -> Option<Vec<NsExpression>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.rightExpressions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rightExpressions"))]
-    pub fn right_expressions(&self) -> Option<Vec<NsExpression>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.modifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "modifier"))]
-    pub fn modifier(&self) -> NsComparisonPredicateModifier {
-        match self.absent {}
-    }
-}
-
-impl NsPredicateEditorRowTemplate {
-    /// `AppKit.NSPredicateEditorRowTemplate.operators`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "operators"))]
-    pub fn operators(&self) -> Option<Vec<NsNumber>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.options`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "options"))]
-    pub fn options(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.compoundTypes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "compoundTypes"))]
-    pub fn compound_types(&self) -> Option<Vec<NsNumber>> {
-        match self.absent {}
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsPredicateEditorRowTemplate> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsPredicateEditorRowTemplate {
-        platform.never()
-    }
-
-    /// `AppKit.NSPredicateEditorRowTemplate.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
         match self.absent {}
     }
 }

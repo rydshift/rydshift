@@ -4,185 +4,185 @@
 // `pixi run generate:apple` writes it again; never edit it.
 
 impl NsImage {
-    /// `AppKit.NSImage.touchBarPauseTemplateName`.
+    /// `AppKit.NSImage.touchBarDeleteTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarPauseTemplateName")
+        rydshift_tool::apple(static_property = "touchBarDeleteTemplateName")
     )]
-    pub fn touch_bar_pause_template_name(platform: Platform) -> String {
+    pub fn touch_bar_delete_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarPlayPauseTemplateName`.
+    /// `AppKit.NSImage.touchBarDownloadTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarPlayPauseTemplateName")
+        rydshift_tool::apple(static_property = "touchBarDownloadTemplateName")
     )]
-    pub fn touch_bar_play_pause_template_name(platform: Platform) -> String {
+    pub fn touch_bar_download_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarPlayTemplateName`.
+    /// `AppKit.NSImage.touchBarEnterFullScreenTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarPlayTemplateName")
+        rydshift_tool::apple(static_property = "touchBarEnterFullScreenTemplateName")
     )]
-    pub fn touch_bar_play_template_name(platform: Platform) -> String {
+    pub fn touch_bar_enter_full_screen_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarQuickLookTemplateName`.
+    /// `AppKit.NSImage.touchBarExitFullScreenTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarQuickLookTemplateName")
+        rydshift_tool::apple(static_property = "touchBarExitFullScreenTemplateName")
     )]
-    pub fn touch_bar_quick_look_template_name(platform: Platform) -> String {
+    pub fn touch_bar_exit_full_screen_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarRecordStartTemplateName`.
+    /// `AppKit.NSImage.touchBarFastForwardTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarRecordStartTemplateName")
+        rydshift_tool::apple(static_property = "touchBarFastForwardTemplateName")
     )]
-    pub fn touch_bar_record_start_template_name(platform: Platform) -> String {
+    pub fn touch_bar_fast_forward_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarRecordStopTemplateName`.
+    /// `AppKit.NSImage.touchBarFolderCopyToTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarRecordStopTemplateName")
+        rydshift_tool::apple(static_property = "touchBarFolderCopyToTemplateName")
     )]
-    pub fn touch_bar_record_stop_template_name(platform: Platform) -> String {
+    pub fn touch_bar_folder_copy_to_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarRefreshTemplateName`.
+    /// `AppKit.NSImage.touchBarFolderMoveToTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarRefreshTemplateName")
+        rydshift_tool::apple(static_property = "touchBarFolderMoveToTemplateName")
     )]
-    pub fn touch_bar_refresh_template_name(platform: Platform) -> String {
+    pub fn touch_bar_folder_move_to_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarRemoveTemplateName`.
+    /// `AppKit.NSImage.touchBarFolderTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarRemoveTemplateName")
+        rydshift_tool::apple(static_property = "touchBarFolderTemplateName")
     )]
-    pub fn touch_bar_remove_template_name(platform: Platform) -> String {
+    pub fn touch_bar_folder_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarRewindTemplateName`.
+    /// `AppKit.NSImage.touchBarGetInfoTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarRewindTemplateName")
+        rydshift_tool::apple(static_property = "touchBarGetInfoTemplateName")
     )]
-    pub fn touch_bar_rewind_template_name(platform: Platform) -> String {
+    pub fn touch_bar_get_info_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarRotateLeftTemplateName`.
+    /// `AppKit.NSImage.touchBarGoBackTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarRotateLeftTemplateName")
+        rydshift_tool::apple(static_property = "touchBarGoBackTemplateName")
     )]
-    pub fn touch_bar_rotate_left_template_name(platform: Platform) -> String {
+    pub fn touch_bar_go_back_template_name(platform: Platform) -> String {
         platform.never()
     }
 }
 
 impl NsImage {
-    /// `AppKit.NSImage.touchBarRotateRightTemplateName`.
+    /// `AppKit.NSImage.touchBarGoDownTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarRotateRightTemplateName")
+        rydshift_tool::apple(static_property = "touchBarGoDownTemplateName")
     )]
-    pub fn touch_bar_rotate_right_template_name(platform: Platform) -> String {
+    pub fn touch_bar_go_down_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarSearchTemplateName`.
+    /// `AppKit.NSImage.touchBarGoForwardTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSearchTemplateName")
+        rydshift_tool::apple(static_property = "touchBarGoForwardTemplateName")
     )]
-    pub fn touch_bar_search_template_name(platform: Platform) -> String {
+    pub fn touch_bar_go_forward_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarShareTemplateName`.
+    /// `AppKit.NSImage.touchBarGoUpTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarShareTemplateName")
+        rydshift_tool::apple(static_property = "touchBarGoUpTemplateName")
     )]
-    pub fn touch_bar_share_template_name(platform: Platform) -> String {
+    pub fn touch_bar_go_up_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarSidebarTemplateName`.
+    /// `AppKit.NSImage.touchBarHistoryTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSidebarTemplateName")
+        rydshift_tool::apple(static_property = "touchBarHistoryTemplateName")
     )]
-    pub fn touch_bar_sidebar_template_name(platform: Platform) -> String {
+    pub fn touch_bar_history_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarSkipAhead15SecondsTemplateName`.
+    /// `AppKit.NSImage.touchBarIconViewTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipAhead15SecondsTemplateName")
+        rydshift_tool::apple(static_property = "touchBarIconViewTemplateName")
     )]
-    pub fn touch_bar_skip_ahead15_seconds_template_name(platform: Platform) -> String {
+    pub fn touch_bar_icon_view_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarSkipAhead30SecondsTemplateName`.
+    /// `AppKit.NSImage.touchBarListViewTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipAhead30SecondsTemplateName")
+        rydshift_tool::apple(static_property = "touchBarListViewTemplateName")
     )]
-    pub fn touch_bar_skip_ahead30_seconds_template_name(platform: Platform) -> String {
+    pub fn touch_bar_list_view_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarSkipAheadTemplateName`.
+    /// `AppKit.NSImage.touchBarMailTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipAheadTemplateName")
+        rydshift_tool::apple(static_property = "touchBarMailTemplateName")
     )]
-    pub fn touch_bar_skip_ahead_template_name(platform: Platform) -> String {
+    pub fn touch_bar_mail_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarSkipBack15SecondsTemplateName`.
+    /// `AppKit.NSImage.touchBarNewFolderTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipBack15SecondsTemplateName")
+        rydshift_tool::apple(static_property = "touchBarNewFolderTemplateName")
     )]
-    pub fn touch_bar_skip_back15_seconds_template_name(platform: Platform) -> String {
+    pub fn touch_bar_new_folder_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarSkipBack30SecondsTemplateName`.
+    /// `AppKit.NSImage.touchBarNewMessageTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipBack30SecondsTemplateName")
+        rydshift_tool::apple(static_property = "touchBarNewMessageTemplateName")
     )]
-    pub fn touch_bar_skip_back30_seconds_template_name(platform: Platform) -> String {
+    pub fn touch_bar_new_message_template_name(platform: Platform) -> String {
         platform.never()
     }
 
-    /// `AppKit.NSImage.touchBarSkipBackTemplateName`.
+    /// `AppKit.NSImage.touchBarOpenInBrowserTemplateName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "touchBarSkipBackTemplateName")
+        rydshift_tool::apple(static_property = "touchBarOpenInBrowserTemplateName")
     )]
-    pub fn touch_bar_skip_back_template_name(platform: Platform) -> String {
+    pub fn touch_bar_open_in_browser_template_name(platform: Platform) -> String {
         platform.never()
     }
 }
