@@ -3,203 +3,181 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DateComponents {
-    /// `Foundation.DateComponents.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Option<Calendar> {
+impl LocaleLanguage {
+    /// `Foundation.Locale.Language.init(components:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(components:)"))]
+    pub fn with_components(
+        platform: Platform,
+        components: &LocaleLanguageComponents,
+    ) -> LocaleLanguage {
+        let _ = components;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Language.init(languageCode:script:region:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(languageCode:script:region:)")
+    )]
+    pub fn with_language_code_script_region(
+        platform: Platform,
+        language_code: Option<&LocaleLanguageCode>,
+        script: Option<&LocaleScript>,
+        region: Option<&LocaleRegion>,
+    ) -> LocaleLanguage {
+        let _ = (language_code, script, region);
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Language.systemLanguages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "systemLanguages"))]
+    pub fn system_languages(platform: Platform) -> Vec<LocaleLanguage> {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Language.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.DateComponents.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&mut self, value: Option<&Calendar>) {
-        let _ = value;
+    /// `Foundation.Locale.Language.parent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parent"))]
+    pub fn parent(&self) -> Option<LocaleLanguage> {
         match self.absent {}
     }
 
-    /// `Foundation.DateComponents.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> Option<TimeZone> {
+    /// `Foundation.Locale.Language.hasCommonParent(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "hasCommonParent(with:)"))]
+    pub fn has_common_parent(&self, language: &LocaleLanguage) -> bool {
+        let _ = language;
         match self.absent {}
     }
 
-    /// Sets `Foundation.DateComponents.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&mut self, value: Option<&TimeZone>) {
-        let _ = value;
+    /// `Foundation.Locale.Language.isEquivalent(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEquivalent(to:)"))]
+    pub fn is_equivalent(&self, language: &LocaleLanguage) -> bool {
+        let _ = language;
         match self.absent {}
     }
 
-    /// `Foundation.DateComponents.era`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era"))]
-    pub fn era(&self) -> Option<isize> {
+    /// `Foundation.Locale.Language.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(platform: Platform, identifier: &str) -> LocaleLanguage {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Language.minimalIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimalIdentifier"))]
+    pub fn minimal_identifier(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `Foundation.DateComponents.era`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era", set))]
-    pub fn set_era(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.year`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year"))]
-    pub fn year(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.year`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year", set))]
-    pub fn set_year(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.month`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month"))]
-    pub fn month(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.month`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month", set))]
-    pub fn set_month(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl DateComponents {
-    /// `Foundation.DateComponents.day`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "day"))]
-    pub fn day(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.day`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "day", set))]
-    pub fn set_day(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.hour`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hour"))]
-    pub fn hour(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.hour`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hour", set))]
-    pub fn set_hour(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.minute`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minute"))]
-    pub fn minute(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.minute`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minute", set))]
-    pub fn set_minute(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.second`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "second"))]
-    pub fn second(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.second`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "second", set))]
-    pub fn set_second(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.nanosecond`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nanosecond"))]
-    pub fn nanosecond(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.nanosecond`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nanosecond", set))]
-    pub fn set_nanosecond(&mut self, value: Option<isize>) {
-        let _ = value;
+    /// `Foundation.Locale.Language.maximalIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximalIdentifier"))]
+    pub fn maximal_identifier(&self) -> String {
         match self.absent {}
     }
 }
 
-impl DateComponents {
-    /// `Foundation.DateComponents.weekday`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekday"))]
-    pub fn weekday(&self) -> Option<isize> {
+impl LocaleLanguage {
+    /// `Foundation.Locale.Language.languageCode`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "languageCode"))]
+    pub fn language_code(&self) -> Option<LocaleLanguageCode> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.DateComponents.weekday`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekday", set))]
-    pub fn set_weekday(&mut self, value: Option<isize>) {
+    /// `Foundation.Locale.Language.script`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "script"))]
+    pub fn script(&self) -> Option<LocaleScript> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Language.region`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "region"))]
+    pub fn region(&self) -> Option<LocaleRegion> {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.Locale.LanguageCode`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Locale.LanguageCode")
+)]
+pub struct LocaleLanguageCode {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for LocaleLanguageCode {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl LocaleLanguageCode {
+    /// `Foundation.Locale.LanguageCode.init(stringLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
+    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleLanguageCode {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, identifier: &str) -> LocaleLanguageCode {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.LanguageCode.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.LanguageCode.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.LanguageCode.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&mut self, value: &str) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.DateComponents.weekdayOrdinal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdayOrdinal"))]
-    pub fn weekday_ordinal(&self) -> Option<isize> {
-        match self.absent {}
+    /// `Foundation.Locale.LanguageCode.unidentified`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unidentified"))]
+    pub fn unidentified(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
     }
 
-    /// Sets `Foundation.DateComponents.weekdayOrdinal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdayOrdinal", set))]
-    pub fn set_weekday_ordinal(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.LanguageCode.uncoded`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uncoded"))]
+    pub fn uncoded(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
     }
 
-    /// `Foundation.DateComponents.quarter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarter"))]
-    pub fn quarter(&self) -> Option<isize> {
-        match self.absent {}
+    /// `Foundation.Locale.LanguageCode.multiple`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "multiple"))]
+    pub fn multiple(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
     }
 
-    /// Sets `Foundation.DateComponents.quarter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarter", set))]
-    pub fn set_quarter(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.LanguageCode.unavailable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unavailable"))]
+    pub fn unavailable(platform: Platform) -> LocaleLanguageCode {
+        platform.never()
     }
 
-    /// `Foundation.DateComponents.weekOfMonth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfMonth"))]
-    pub fn week_of_month(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.weekOfMonth`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfMonth", set))]
-    pub fn set_week_of_month(&mut self, value: Option<isize>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateComponents.weekOfYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfYear"))]
-    pub fn week_of_year(&self) -> Option<isize> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateComponents.weekOfYear`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfYear", set))]
-    pub fn set_week_of_year(&mut self, value: Option<isize>) {
-        let _ = value;
+    /// `Foundation.Locale.LanguageCode.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 }

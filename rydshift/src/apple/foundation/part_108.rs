@@ -3,217 +3,135 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAffineTransform {
-    /// `Foundation.NSAffineTransform.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsAffineTransform {
-        platform.never()
-    }
-
-    /// `Foundation.NSAffineTransform.translateX(by:yBy:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "translateX(by:yBy:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn translate_x(&self, delta_x: f64, delta_y: f64) {
-        let _ = (delta_x, delta_y);
+impl UrlSession {
+    /// `Foundation.URLSession.dataTaskPublisher(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTaskPublisher(for:)"))]
+    pub fn data_task_publisher_for_url(&self, url: &Url) -> UrlSessionDataTaskPublisher {
+        let _ = url;
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.rotate(byDegrees:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "rotate(byDegrees:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn rotate_by_degrees(&self, angle: f64) {
-        let _ = angle;
+    /// `Foundation.URLSession.dataTaskPublisher(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dataTaskPublisher(for:)"))]
+    pub fn data_task_publisher_for_url_request(
+        &self,
+        request: &UrlRequest,
+    ) -> UrlSessionDataTaskPublisher {
+        let _ = request;
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.rotate(byRadians:)`.
+    /// `Foundation.URLSession.data(for:delegate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "rotate(byRadians:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(method = "data(for:delegate:)", throws, async)
     )]
-    pub fn rotate_by_radians(&self, angle: f64) {
-        let _ = angle;
+    pub fn data_for_delegate(
+        &self,
+        request: &UrlRequest,
+        delegate: Option<&AnyUrlSessionTaskDelegate>,
+    ) -> Pending<Result<(Vec<u8>, UrlResponse), Error>> {
+        let _ = (request, delegate);
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.scale(by:)`.
+    /// `Foundation.URLSession.data(from:delegate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "scale(by:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(method = "data(from:delegate:)", throws, async)
     )]
-    pub fn scale(&self, scale: f64) {
-        let _ = scale;
+    pub fn data_from_delegate(
+        &self,
+        url: &Url,
+        delegate: Option<&AnyUrlSessionTaskDelegate>,
+    ) -> Pending<Result<(Vec<u8>, UrlResponse), Error>> {
+        let _ = (url, delegate);
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.scaleX(by:yBy:)`.
+    /// `Foundation.URLSession.upload(for:fromFile:delegate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            method = "scaleX(by:yBy:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(method = "upload(for:fromFile:delegate:)", throws, async)
     )]
-    pub fn scale_x(&self, scale_x: f64, scale_y: f64) {
-        let _ = (scale_x, scale_y);
+    pub fn upload_for_from_file_delegate(
+        &self,
+        request: &UrlRequest,
+        file_url: &Url,
+        delegate: Option<&AnyUrlSessionTaskDelegate>,
+    ) -> Pending<Result<(Vec<u8>, UrlResponse), Error>> {
+        let _ = (request, file_url, delegate);
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.invert()`.
+    /// `Foundation.URLSession.upload(for:from:delegate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "invert()", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(method = "upload(for:from:delegate:)", throws, async)
     )]
-    pub fn invert(&self) {
+    pub fn upload_for_from_delegate(
+        &self,
+        request: &UrlRequest,
+        body_data: &[u8],
+        delegate: Option<&AnyUrlSessionTaskDelegate>,
+    ) -> Pending<Result<(Vec<u8>, UrlResponse), Error>> {
+        let _ = (request, body_data, delegate);
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.transform(_:)`.
+    /// `Foundation.URLSession.download(for:delegate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "transform(_:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(method = "download(for:delegate:)", throws, async)
     )]
-    pub fn transform_cg_point(&self, a_point: CgPoint) -> CgPoint {
-        let _ = a_point;
+    pub fn download_for_delegate(
+        &self,
+        request: &UrlRequest,
+        delegate: Option<&AnyUrlSessionTaskDelegate>,
+    ) -> Pending<Result<(Url, UrlResponse), Error>> {
+        let _ = (request, delegate);
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.transform(_:)`.
+    /// `Foundation.URLSession.download(from:delegate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "transform(_:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(method = "download(from:delegate:)", throws, async)
     )]
-    pub fn transform_cg_size(&self, a_size: CgSize) -> CgSize {
-        let _ = a_size;
+    pub fn download_from_delegate(
+        &self,
+        url: &Url,
+        delegate: Option<&AnyUrlSessionTaskDelegate>,
+    ) -> Pending<Result<(Url, UrlResponse), Error>> {
+        let _ = (url, delegate);
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.transformStruct`.
+    /// `Foundation.URLSession.download(resumeFrom:delegate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            property = "transformStruct",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(method = "download(resumeFrom:delegate:)", throws, async)
     )]
-    pub fn transform_struct(&self) -> NsAffineTransformStruct {
-        match self.absent {}
-    }
-}
-
-impl NsAffineTransform {
-    /// Sets `Foundation.NSAffineTransform.transformStruct`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "transformStruct",
-            set,
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn set_transform_struct(&self, value: NsAffineTransformStruct) {
-        let _ = value;
+    pub fn download_resume_from_delegate(
+        &self,
+        resume_data: &[u8],
+        delegate: Option<&AnyUrlSessionTaskDelegate>,
+    ) -> Pending<Result<(Url, UrlResponse), Error>> {
+        let _ = (resume_data, delegate);
         match self.absent {}
     }
 
-    /// `Foundation.NSAffineTransform.init(coder:)`.
+    /// `Foundation.URLSession.bytes(for:delegate:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(method = "bytes(for:delegate:)", throws, async)
     )]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAffineTransform> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSAffineTransform.encode(with:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "encode(with:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    pub fn bytes_for_delegate(
+        &self,
+        request: &UrlRequest,
+        delegate: Option<&AnyUrlSessionTaskDelegate>,
+    ) -> Pending<Result<(UrlSessionAsyncBytes, UrlResponse), Error>> {
+        let _ = (request, delegate);
         match self.absent {}
-    }
-
-    /// `Foundation.NSAffineTransform.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "supportsSecureCoding",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSAffineTransformStruct`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(record = "Foundation.NSAffineTransformStruct")
-)]
-#[derive(Clone, Copy, PartialEq, Debug)]
-pub struct NsAffineTransformStruct {
-    #[cfg_attr(rydshift, rydshift_tool::apple(member = "m11"))]
-    pub m_11: f64,
-    #[cfg_attr(rydshift, rydshift_tool::apple(member = "m12"))]
-    pub m_12: f64,
-    #[cfg_attr(rydshift, rydshift_tool::apple(member = "m21"))]
-    pub m_21: f64,
-    #[cfg_attr(rydshift, rydshift_tool::apple(member = "m22"))]
-    pub m_22: f64,
-    #[cfg_attr(rydshift, rydshift_tool::apple(member = "tX"))]
-    pub t_x: f64,
-    #[cfg_attr(rydshift, rydshift_tool::apple(member = "tY"))]
-    pub t_y: f64,
-}
-
-impl NsAffineTransformStruct {
-    /// `Foundation.NSAffineTransformStruct.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsAffineTransformStruct {
-        platform.never()
-    }
-
-    /// `Foundation.NSAffineTransformStruct.init(m11:m12:m21:m22:tX:tY:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(m11:m12:m21:m22:tX:tY:)",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn with_m11_m12_m21_m22_t_x_t_y(
-        platform: Platform,
-        m_11: f64,
-        m_12: f64,
-        m_21: f64,
-        m_22: f64,
-        t_x: f64,
-        t_y: f64,
-    ) -> NsAffineTransformStruct {
-        let _ = (m_11, m_12, m_21, m_22, t_x, t_y);
-        platform.never()
     }
 }

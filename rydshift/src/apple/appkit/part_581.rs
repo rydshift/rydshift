@@ -31,144 +31,126 @@ impl CgRect {
     }
 }
 
-impl CocoaError {
-    /// `Foundation.CocoaError.textReadInapplicableDocumentType`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "textReadInapplicableDocumentType",
-            module = "AppKit"
-        )
-    )]
-    pub fn text_read_inapplicable_document_type(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+impl FileWrapper {
+    /// `Foundation.FileWrapper.icon`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "icon", module = "AppKit"))]
+    pub fn icon(&self) -> Option<NsImage> {
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.textWriteInapplicableDocumentType`.
+    /// Sets `Foundation.FileWrapper.icon`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "textWriteInapplicableDocumentType",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(property = "icon", set, module = "AppKit")
     )]
-    pub fn text_write_inapplicable_document_type(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.serviceApplicationNotFound`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serviceApplicationNotFound", module = "AppKit")
-    )]
-    pub fn service_application_not_found(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.serviceApplicationLaunchFailed`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "serviceApplicationLaunchFailed",
-            module = "AppKit"
-        )
-    )]
-    pub fn service_application_launch_failed(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.serviceRequestTimedOut`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serviceRequestTimedOut", module = "AppKit")
-    )]
-    pub fn service_request_timed_out(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.serviceInvalidPasteboardData`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serviceInvalidPasteboardData", module = "AppKit")
-    )]
-    pub fn service_invalid_pasteboard_data(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.serviceMalformedServiceDictionary`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "serviceMalformedServiceDictionary",
-            module = "AppKit"
-        )
-    )]
-    pub fn service_malformed_service_dictionary(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.serviceMiscellaneous`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "serviceMiscellaneous", module = "AppKit")
-    )]
-    pub fn service_miscellaneous(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.sharingServiceNotConfigured`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "sharingServiceNotConfigured", module = "AppKit")
-    )]
-    pub fn sharing_service_not_configured(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.fontAssetDownloadError`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fontAssetDownloadError", module = "AppKit")
-    )]
-    pub fn font_asset_download_error(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    pub fn set_icon(&self, value: Option<&NsImage>) {
+        let _ = value;
+        match self.absent {}
     }
 }
 
-impl CocoaError {
-    /// `Foundation.CocoaError.isServiceError`.
+impl NsAttributedString {
+    /// `Foundation.NSAttributedString.draw(with:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isServiceError", module = "AppKit")
+        rydshift_tool::apple(method = "draw(with:options:)", module = "AppKit")
     )]
-    pub fn is_service_error(&self) -> bool {
+    pub fn draw_with_options(&self, rect: CgRect, options: NsStringDrawingOptions) {
+        let _ = (rect, options);
         match self.absent {}
     }
 
-    /// `Foundation.CocoaError.isSharingServiceError`.
+    /// `Foundation.NSAttributedString.boundingRect(with:options:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isSharingServiceError", module = "AppKit")
+        rydshift_tool::apple(method = "boundingRect(with:options:)", module = "AppKit")
     )]
-    pub fn is_sharing_service_error(&self) -> bool {
+    pub fn bounding_rect_with_options(
+        &self,
+        size: CgSize,
+        options: NsStringDrawingOptions,
+    ) -> CgRect {
+        let _ = (size, options);
         match self.absent {}
     }
 
-    /// `Foundation.CocoaError.isTextReadWriteError`.
+    /// `Foundation.NSAttributedString.lineBreak(before:within:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isTextReadWriteError", module = "AppKit")
+        rydshift_tool::apple(method = "lineBreak(before:within:)", module = "AppKit")
     )]
-    pub fn is_text_read_write_error(&self) -> bool {
+    pub fn line_break(&self, location: isize, a_range: NsRange) -> isize {
+        let _ = (location, a_range);
         match self.absent {}
     }
 
-    /// `Foundation.CocoaError.isFontError`.
+    /// `Foundation.NSAttributedString.lineBreakByHyphenating(before:within:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isFontError", module = "AppKit")
+        rydshift_tool::apple(method = "lineBreakByHyphenating(before:within:)", module = "AppKit")
     )]
-    pub fn is_font_error(&self) -> bool {
+    pub fn line_break_by_hyphenating(&self, location: isize, a_range: NsRange) -> isize {
+        let _ = (location, a_range);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAttributedString.doubleClick(at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "doubleClick(at:)", module = "AppKit")
+    )]
+    pub fn double_click(&self, location: isize) -> NsRange {
+        let _ = location;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAttributedString.nextWord(from:forward:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextWord(from:forward:)", module = "AppKit")
+    )]
+    pub fn next_word(&self, location: isize, is_forward: bool) -> isize {
+        let _ = (location, is_forward);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAttributedString.range(of:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "range(of:at:)", module = "AppKit")
+    )]
+    pub fn range_of_at_ns_text_block(&self, block: &NsTextBlock, location: isize) -> NsRange {
+        let _ = (block, location);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAttributedString.range(of:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "range(of:at:)", module = "AppKit")
+    )]
+    pub fn range_of_at_ns_text_table(&self, table: &NsTextTable, location: isize) -> NsRange {
+        let _ = (table, location);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAttributedString.range(of:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "range(of:at:)", module = "AppKit")
+    )]
+    pub fn range_of_at_ns_text_list(&self, list: &NsTextList, location: isize) -> NsRange {
+        let _ = (list, location);
+        match self.absent {}
+    }
+
+    /// `Foundation.NSAttributedString.itemNumber(in:at:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "itemNumber(in:at:)", module = "AppKit")
+    )]
+    pub fn item_number(&self, list: &NsTextList, location: isize) -> isize {
+        let _ = (list, location);
         match self.absent {}
     }
 }

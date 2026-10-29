@@ -3,193 +3,176 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Iso8601DateFormatterOptions {
-    /// `Foundation.ISO8601DateFormatter.Options.withYear`.
-    pub const WITH_YEAR: Iso8601DateFormatterOptions = Iso8601DateFormatterOptions(1);
+impl NsTextCheckingResult {
+    /// `Foundation.NSTextCheckingResult.range`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "range"))]
+    pub fn range(&self) -> NsRange {
+        match self.absent {}
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withMonth`.
-    pub const WITH_MONTH: Iso8601DateFormatterOptions = Iso8601DateFormatterOptions(2);
+    /// `Foundation.NSTextCheckingResult.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsTextCheckingResult> {
+        let _ = coder;
+        platform.never()
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withWeekOfYear`.
-    pub const WITH_WEEK_OF_YEAR: Iso8601DateFormatterOptions = Iso8601DateFormatterOptions(4);
+    /// `Foundation.NSTextCheckingResult.orthography`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "orthography"))]
+    pub fn orthography(&self) -> Option<NsOrthography> {
+        match self.absent {}
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withDay`.
-    pub const WITH_DAY: Iso8601DateFormatterOptions = Iso8601DateFormatterOptions(16);
+    /// `Foundation.NSTextCheckingResult.date`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "date"))]
+    pub fn date(&self) -> Option<Date> {
+        match self.absent {}
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withTime`.
-    pub const WITH_TIME: Iso8601DateFormatterOptions = Iso8601DateFormatterOptions(32);
+    /// `Foundation.NSTextCheckingResult.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
+        match self.absent {}
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withTimeZone`.
-    pub const WITH_TIME_ZONE: Iso8601DateFormatterOptions = Iso8601DateFormatterOptions(64);
+    /// `Foundation.NSTextCheckingResult.duration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
+    pub fn duration(&self) -> f64 {
+        match self.absent {}
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withSpaceBetweenDateAndTime`.
-    pub const WITH_SPACE_BETWEEN_DATE_AND_TIME: Iso8601DateFormatterOptions =
-        Iso8601DateFormatterOptions(128);
+    /// `Foundation.NSTextCheckingResult.url`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "url"))]
+    pub fn url(&self) -> Option<Url> {
+        match self.absent {}
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withDashSeparatorInDate`.
-    pub const WITH_DASH_SEPARATOR_IN_DATE: Iso8601DateFormatterOptions =
-        Iso8601DateFormatterOptions(256);
+    /// `Foundation.NSTextCheckingResult.replacementString`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "replacementString"))]
+    pub fn replacement_string(&self) -> Option<String> {
+        match self.absent {}
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withColonSeparatorInTime`.
-    pub const WITH_COLON_SEPARATOR_IN_TIME: Iso8601DateFormatterOptions =
-        Iso8601DateFormatterOptions(512);
+    /// `Foundation.NSTextCheckingResult.alternativeStrings`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "alternativeStrings"))]
+    pub fn alternative_strings(&self) -> Option<Vec<String>> {
+        match self.absent {}
+    }
 
-    /// `Foundation.ISO8601DateFormatter.Options.withColonSeparatorInTimeZone`.
-    pub const WITH_COLON_SEPARATOR_IN_TIME_ZONE: Iso8601DateFormatterOptions =
-        Iso8601DateFormatterOptions(1024);
-
-    /// `Foundation.ISO8601DateFormatter.Options.withFractionalSeconds`.
-    pub const WITH_FRACTIONAL_SECONDS: Iso8601DateFormatterOptions =
-        Iso8601DateFormatterOptions(2048);
-
-    /// `Foundation.ISO8601DateFormatter.Options.withFullDate`.
-    pub const WITH_FULL_DATE: Iso8601DateFormatterOptions = Iso8601DateFormatterOptions(275);
-
-    /// `Foundation.ISO8601DateFormatter.Options.withFullTime`.
-    pub const WITH_FULL_TIME: Iso8601DateFormatterOptions = Iso8601DateFormatterOptions(1632);
-
-    /// `Foundation.ISO8601DateFormatter.Options.withInternetDateTime`.
-    pub const WITH_INTERNET_DATE_TIME: Iso8601DateFormatterOptions =
-        Iso8601DateFormatterOptions(1907);
-}
-
-/// `Foundation.JSONDecoder`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.JSONDecoder"))]
-pub struct JsonDecoder {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for JsonDecoder {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NSTextCheckingResult.phoneNumber`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneNumber"))]
+    pub fn phone_number(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-impl JsonDecoder {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &JsonDecoder) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl JsonDecoder {
-    /// `Foundation.JSONDecoder.allowsJSON5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsJSON5"))]
-    pub fn allows_json5(&self) -> bool {
+impl NsTextCheckingResult {
+    /// `Foundation.NSTextCheckingResult.numberOfRanges`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberOfRanges"))]
+    pub fn number_of_ranges(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.JSONDecoder.allowsJSON5`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsJSON5", set))]
-    pub fn set_allows_json5(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.NSTextCheckingResult.range(at:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(at:)"))]
+    pub fn range_at(&self, idx: isize) -> NsRange {
+        let _ = idx;
         match self.absent {}
     }
 
-    /// `Foundation.JSONDecoder.assumesTopLevelDictionary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesTopLevelDictionary"))]
-    pub fn assumes_top_level_dictionary(&self) -> bool {
+    /// `Foundation.NSTextCheckingResult.range(withName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "range(withName:)"))]
+    pub fn range_with_name(&self, name: &str) -> NsRange {
+        let _ = name;
         match self.absent {}
     }
 
-    /// Sets `Foundation.JSONDecoder.assumesTopLevelDictionary`.
+    /// `Foundation.NSTextCheckingResult.adjustingRanges(offset:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "adjustingRanges(offset:)"))]
+    pub fn adjusting_ranges(&self, offset: isize) -> NsTextCheckingResult {
+        let _ = offset;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSTextCheckingResult.orthographyCheckingResult(range:orthography:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "assumesTopLevelDictionary", set)
+        rydshift_tool::apple(static_method = "orthographyCheckingResult(range:orthography:)")
     )]
-    pub fn set_assumes_top_level_dictionary(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.JSONDecoder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> JsonDecoder {
-        platform.never()
-    }
-}
-
-/// `Foundation.JSONEncoder`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.JSONEncoder"))]
-pub struct JsonEncoder {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for JsonEncoder {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl JsonEncoder {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &JsonEncoder) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl JsonEncoder {
-    /// `Foundation.JSONEncoder.outputFormatting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputFormatting"))]
-    pub fn output_formatting(&self) -> JsonEncoderOutputFormatting {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.JSONEncoder.outputFormatting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "outputFormatting", set))]
-    pub fn set_output_formatting(&self, value: &JsonEncoderOutputFormatting) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.JSONEncoder.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> JsonEncoder {
-        platform.never()
-    }
-}
-
-/// `Foundation.JSONEncoder.OutputFormatting`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.JSONEncoder.OutputFormatting")
-)]
-pub struct JsonEncoderOutputFormatting {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for JsonEncoderOutputFormatting {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl JsonEncoderOutputFormatting {
-    /// `Foundation.JSONEncoder.OutputFormatting.prettyPrinted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "prettyPrinted"))]
-    pub fn pretty_printed(platform: Platform) -> JsonEncoderOutputFormatting {
+    pub fn orthography_checking_result(
+        platform: Platform,
+        range: NsRange,
+        orthography: &NsOrthography,
+    ) -> NsTextCheckingResult {
+        let _ = (range, orthography);
         platform.never()
     }
 
-    /// `Foundation.JSONEncoder.OutputFormatting.sortedKeys`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sortedKeys"))]
-    pub fn sorted_keys(platform: Platform) -> JsonEncoderOutputFormatting {
-        platform.never()
-    }
-
-    /// `Foundation.JSONEncoder.OutputFormatting.withoutEscapingSlashes`.
+    /// `Foundation.NSTextCheckingResult.spellCheckingResult(range:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "withoutEscapingSlashes")
+        rydshift_tool::apple(static_method = "spellCheckingResult(range:)")
     )]
-    pub fn without_escaping_slashes(platform: Platform) -> JsonEncoderOutputFormatting {
+    pub fn spell_checking_result(platform: Platform, range: NsRange) -> NsTextCheckingResult {
+        let _ = range;
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.dateCheckingResult(range:date:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "dateCheckingResult(range:date:)")
+    )]
+    pub fn date_checking_result_range_date(
+        platform: Platform,
+        range: NsRange,
+        date: &Date,
+    ) -> NsTextCheckingResult {
+        let _ = (range, date);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.dateCheckingResult(range:date:timeZone:duration:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "dateCheckingResult(range:date:timeZone:duration:)")
+    )]
+    pub fn date_checking_result_range_date_time_zone_duration(
+        platform: Platform,
+        range: NsRange,
+        date: &Date,
+        time_zone: &TimeZone,
+        duration: f64,
+    ) -> NsTextCheckingResult {
+        let _ = (range, date, time_zone, duration);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.linkCheckingResult(range:url:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "linkCheckingResult(range:url:)")
+    )]
+    pub fn link_checking_result(
+        platform: Platform,
+        range: NsRange,
+        url: &Url,
+    ) -> NsTextCheckingResult {
+        let _ = (range, url);
+        platform.never()
+    }
+
+    /// `Foundation.NSTextCheckingResult.quoteCheckingResult(range:replacementString:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "quoteCheckingResult(range:replacementString:)")
+    )]
+    pub fn quote_checking_result(
+        platform: Platform,
+        range: NsRange,
+        replacement_string: &str,
+    ) -> NsTextCheckingResult {
+        let _ = (range, replacement_string);
         platform.never()
     }
 }

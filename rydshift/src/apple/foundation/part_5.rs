@@ -3,231 +3,254 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl AttributedStringCharacterView {
-    /// `Foundation.AttributedString.CharacterView.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> AttributedStringCharacterView {
-        platform.never()
-    }
-
-    /// `Foundation.AttributedString.CharacterView.startIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
-    pub fn start_index(&self) -> AttributedStringIndex {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.CharacterView.endIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
-    pub fn end_index(&self) -> AttributedStringIndex {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.CharacterView.count`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
-    pub fn count(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.CharacterView.index(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
-    pub fn index_before(&self, i: &AttributedStringIndex) -> AttributedStringIndex {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.CharacterView.index(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
-    pub fn index_after(&self, i: &AttributedStringIndex) -> AttributedStringIndex {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.CharacterView.index(_:offsetBy:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(_:offsetBy:)"))]
-    pub fn index_offset_by(
+impl Bundle {
+    /// `Foundation.Bundle.url(forResource:withExtension:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "url(forResource:withExtension:)")
+    )]
+    pub fn url_for_resource_with_extension(
         &self,
-        i: &AttributedStringIndex,
-        distance: isize,
-    ) -> AttributedStringIndex {
-        let _ = (i, distance);
+        name: Option<&str>,
+        ext: Option<&str>,
+    ) -> Option<Url> {
+        let _ = (name, ext);
         match self.absent {}
     }
 
-    /// `Foundation.AttributedString.CharacterView.index(_:offsetBy:limitedBy:)`.
+    /// `Foundation.Bundle.url(forResource:withExtension:subdirectory:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "index(_:offsetBy:limitedBy:)")
+        rydshift_tool::apple(method = "url(forResource:withExtension:subdirectory:)")
     )]
-    pub fn index_offset_by_limited_by(
+    pub fn url_for_resource_with_extension_subdirectory(
         &self,
-        i: &AttributedStringIndex,
-        distance: isize,
-        limit: &AttributedStringIndex,
-    ) -> Option<AttributedStringIndex> {
-        let _ = (i, distance, limit);
+        name: Option<&str>,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+    ) -> Option<Url> {
+        let _ = (name, ext, subpath);
         match self.absent {}
     }
 
-    /// `Foundation.AttributedString.CharacterView.distance(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(from:to:)"))]
-    pub fn distance(&self, start: &AttributedStringIndex, end: &AttributedStringIndex) -> isize {
-        let _ = (start, end);
-        match self.absent {}
-    }
-}
-
-/// `Foundation.AttributedString.FormattingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.FormattingOptions")
-)]
-pub struct AttributedStringFormattingOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AttributedStringFormattingOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AttributedStringFormattingOptions {
-    /// `Foundation.AttributedString.FormattingOptions.applyReplacementIndexAttribute`.
+    /// `Foundation.Bundle.url(forResource:withExtension:subdirectory:localization:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "applyReplacementIndexAttribute")
+        rydshift_tool::apple(method = "url(forResource:withExtension:subdirectory:localization:)")
     )]
-    pub fn apply_replacement_index_attribute(
+    pub fn url_for_resource_with_extension_subdirectory_localization(
+        &self,
+        name: Option<&str>,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+        localization_name: Option<&str>,
+    ) -> Option<Url> {
+        let _ = (name, ext, subpath, localization_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.urls(forResourcesWithExtension:subdirectory:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "urls(forResourcesWithExtension:subdirectory:)")
+    )]
+    pub fn urls_for_resources_with_extension_subdirectory(
+        &self,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+    ) -> Option<Vec<Url>> {
+        let _ = (ext, subpath);
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.urls(forResourcesWithExtension:subdirectory:localization:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "urls(forResourcesWithExtension:subdirectory:localization:)"
+        )
+    )]
+    pub fn urls_for_resources_with_extension_subdirectory_localization(
+        &self,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+        localization_name: Option<&str>,
+    ) -> Option<Vec<Url>> {
+        let _ = (ext, subpath, localization_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.path(forResource:ofType:inDirectory:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "path(forResource:ofType:inDirectory:)")
+    )]
+    pub fn path_for_resource_of_type_in_directory_str(
         platform: Platform,
-    ) -> AttributedStringFormattingOptions {
+        name: Option<&str>,
+        ext: Option<&str>,
+        bundle_path: &str,
+    ) -> Option<String> {
+        let _ = (name, ext, bundle_path);
         platform.never()
     }
-}
 
-/// `Foundation.AttributedString.Index`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.Index")
-)]
-pub struct AttributedStringIndex {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AttributedStringIndex {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.AttributedString.InterpolationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.InterpolationOptions")
-)]
-pub struct AttributedStringInterpolationOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AttributedStringInterpolationOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AttributedStringInterpolationOptions {
-    /// `Foundation.AttributedString.InterpolationOptions.insertAttributesWithoutMerging`.
+    /// `Foundation.Bundle.paths(forResourcesOfType:inDirectory:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "insertAttributesWithoutMerging")
+        rydshift_tool::apple(static_method = "paths(forResourcesOfType:inDirectory:)")
     )]
-    pub fn insert_attributes_without_merging(
+    pub fn paths_for_resources_of_type_in_directory_str(
         platform: Platform,
-    ) -> AttributedStringInterpolationOptions {
-        platform.never()
-    }
-}
-
-/// `Foundation.AttributedString.LocalizationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.LocalizationOptions")
-)]
-pub struct AttributedStringLocalizationOptions {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AttributedStringLocalizationOptions {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AttributedStringLocalizationOptions {
-    /// `Foundation.AttributedString.LocalizationOptions.inflect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inflect"))]
-    pub fn inflect(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.AttributedString.LocalizationOptions.inflect`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "inflect", set))]
-    pub fn set_inflect(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.LocalizationOptions.applyReplacementIndexAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "applyReplacementIndexAttribute")
-    )]
-    pub fn apply_replacement_index_attribute(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.AttributedString.LocalizationOptions.applyReplacementIndexAttribute`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "applyReplacementIndexAttribute", set)
-    )]
-    pub fn set_apply_replacement_index_attribute(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.LocalizationOptions.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> AttributedStringLocalizationOptions {
+        ext: Option<&str>,
+        bundle_path: &str,
+    ) -> Vec<String> {
+        let _ = (ext, bundle_path);
         platform.never()
     }
 
-    /// `Foundation.AttributedString.LocalizationOptions.termsOfAddressConcept(_:)`.
+    /// `Foundation.Bundle.path(forResource:ofType:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "path(forResource:ofType:)"))]
+    pub fn path_for_resource_of_type(
+        &self,
+        name: Option<&str>,
+        ext: Option<&str>,
+    ) -> Option<String> {
+        let _ = (name, ext);
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.path(forResource:ofType:inDirectory:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "termsOfAddressConcept(_:)")
+        rydshift_tool::apple(method = "path(forResource:ofType:inDirectory:)")
     )]
-    pub fn terms_of_address_concept(
+    pub fn path_for_resource_of_type_in_directory_option_str(
+        &self,
+        name: Option<&str>,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+    ) -> Option<String> {
+        let _ = (name, ext, subpath);
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.path(forResource:ofType:inDirectory:forLocalization:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "path(forResource:ofType:inDirectory:forLocalization:)")
+    )]
+    pub fn path_for_resource_of_type_in_directory_for_localization(
+        &self,
+        name: Option<&str>,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+        localization_name: Option<&str>,
+    ) -> Option<String> {
+        let _ = (name, ext, subpath, localization_name);
+        match self.absent {}
+    }
+}
+
+impl Bundle {
+    /// `Foundation.Bundle.paths(forResourcesOfType:inDirectory:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "paths(forResourcesOfType:inDirectory:)")
+    )]
+    pub fn paths_for_resources_of_type_in_directory_option_str(
+        &self,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+    ) -> Vec<String> {
+        let _ = (ext, subpath);
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.paths(forResourcesOfType:inDirectory:forLocalization:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "paths(forResourcesOfType:inDirectory:forLocalization:)")
+    )]
+    pub fn paths_for_resources_of_type_in_directory_for_localization(
+        &self,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+        localization_name: Option<&str>,
+    ) -> Vec<String> {
+        let _ = (ext, subpath, localization_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.localizedString(forKey:value:table:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedString(forKey:value:table:)")
+    )]
+    pub fn localized_string_for_key_value_table(
+        &self,
+        key: &str,
+        value: Option<&str>,
+        table_name: Option<&str>,
+    ) -> String {
+        let _ = (key, value, table_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.bundleIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleIdentifier"))]
+    pub fn bundle_identifier(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.preferredLocalizations`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredLocalizations"))]
+    pub fn preferred_localizations(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.localizations`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizations"))]
+    pub fn localizations(&self) -> Vec<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.developmentLocalization`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "developmentLocalization"))]
+    pub fn development_localization(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.preferredLocalizations(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "preferredLocalizations(from:)")
+    )]
+    pub fn preferred_localizations_from(
         platform: Platform,
-        terms_of_address: &[&TermOfAddress],
-    ) -> AttributedStringLocalizationOptions {
-        let _ = terms_of_address;
+        localizations_array: &[&str],
+    ) -> Vec<String> {
+        let _ = localizations_array;
         platform.never()
     }
 
-    /// `Foundation.AttributedString.LocalizationOptions.localizedPhraseConcept(_:)`.
+    /// `Foundation.Bundle.preferredLocalizations(from:forPreferences:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "localizedPhraseConcept(_:)")
+        rydshift_tool::apple(static_method = "preferredLocalizations(from:forPreferences:)")
     )]
-    pub fn localized_phrase_concept(
+    pub fn preferred_localizations_from_for_preferences(
         platform: Platform,
-        phrase: &str,
-    ) -> AttributedStringLocalizationOptions {
-        let _ = phrase;
+        localizations_array: &[&str],
+        preferences_array: Option<&[&str]>,
+    ) -> Vec<String> {
+        let _ = (localizations_array, preferences_array);
         platform.never()
+    }
+
+    /// `Foundation.Bundle.executableArchitectures`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableArchitectures"))]
+    pub fn executable_architectures(&self) -> Option<Vec<NsNumber>> {
+        match self.absent {}
     }
 }

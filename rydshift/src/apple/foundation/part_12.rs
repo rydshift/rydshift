@@ -3,203 +3,203 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ByteCountFormatStyle {
-    /// `Foundation.ByteCountFormatStyle.attributed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributed"))]
-    pub fn attributed(&self) -> ByteCountFormatStyleAttributed {
+impl DateComponents {
+    /// `Foundation.DateComponents.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.ByteCountFormatStyle.attributed`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributed", set))]
-    pub fn set_attributed(&mut self, value: &ByteCountFormatStyleAttributed) {
+    /// Sets `Foundation.DateComponents.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&mut self, value: Option<&Calendar>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: i64) -> String {
+    /// `Foundation.DateComponents.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
+    pub fn set_time_zone(&mut self, value: Option<&TimeZone>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> ByteCountFormatStyle {
-        let _ = locale;
+    /// `Foundation.DateComponents.era`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era"))]
+    pub fn era(&self) -> Option<isize> {
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatStyle.init(style:allowedUnits:spellsOutZero:includesActualByteCount:locale:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(style:allowedUnits:spellsOutZero:includesActualByteCount:locale:)"
-        )
-    )]
-    pub fn with_style_allowed_units_spells_out_zero_includes_actual_byte_count_locale(
-        platform: Platform,
-        style: ByteCountFormatStyleStyle,
-        allowed_units: &ByteCountFormatStyleUnits,
-        spells_out_zero: bool,
-        includes_actual_byte_count: bool,
-        locale: &Locale,
-    ) -> ByteCountFormatStyle {
-        let _ = (
-            style,
-            allowed_units,
-            spells_out_zero,
-            includes_actual_byte_count,
-            locale,
-        );
-        platform.never()
-    }
-
-    /// `Foundation.ByteCountFormatStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.ByteCountFormatStyle.Attributed`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.ByteCountFormatStyle.Attributed")
-)]
-pub struct ByteCountFormatStyleAttributed {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for ByteCountFormatStyleAttributed {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ByteCountFormatStyleAttributed {
-    /// `Foundation.ByteCountFormatStyle.Attributed.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> ByteCountFormatStyleStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatStyle.Attributed.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: ByteCountFormatStyleStyle) {
+    /// Sets `Foundation.DateComponents.era`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "era", set))]
+    pub fn set_era(&mut self, value: Option<isize>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatStyle.Attributed.allowedUnits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits"))]
-    pub fn allowed_units(&self) -> ByteCountFormatStyleUnits {
+    /// `Foundation.DateComponents.year`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year"))]
+    pub fn year(&self) -> Option<isize> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.ByteCountFormatStyle.Attributed.allowedUnits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits", set))]
-    pub fn set_allowed_units(&mut self, value: &ByteCountFormatStyleUnits) {
+    /// Sets `Foundation.DateComponents.year`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "year", set))]
+    pub fn set_year(&mut self, value: Option<isize>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatStyle.Attributed.spellsOutZero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellsOutZero"))]
-    pub fn spells_out_zero(&self) -> bool {
+    /// `Foundation.DateComponents.month`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month"))]
+    pub fn month(&self) -> Option<isize> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.ByteCountFormatStyle.Attributed.spellsOutZero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellsOutZero", set))]
-    pub fn set_spells_out_zero(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.ByteCountFormatStyle.Attributed.includesActualByteCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesActualByteCount"))]
-    pub fn includes_actual_byte_count(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatStyle.Attributed.includesActualByteCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "includesActualByteCount", set)
-    )]
-    pub fn set_includes_actual_byte_count(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.ByteCountFormatStyle.Attributed.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatStyle.Attributed.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
+    /// Sets `Foundation.DateComponents.month`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "month", set))]
+    pub fn set_month(&mut self, value: Option<isize>) {
         let _ = value;
         match self.absent {}
     }
 }
 
-impl ByteCountFormatStyleAttributed {
-    /// `Foundation.ByteCountFormatStyle.Attributed.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> ByteCountFormatStyleAttributed {
-        let _ = locale;
+impl DateComponents {
+    /// `Foundation.DateComponents.day`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "day"))]
+    pub fn day(&self) -> Option<isize> {
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatStyle.Attributed.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: i64) -> AttributedString {
+    /// Sets `Foundation.DateComponents.day`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "day", set))]
+    pub fn set_day(&mut self, value: Option<isize>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatStyle.Attributed.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.DateComponents.hour`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hour"))]
+    pub fn hour(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.hour`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hour", set))]
+    pub fn set_hour(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.minute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minute"))]
+    pub fn minute(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.minute`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minute", set))]
+    pub fn set_minute(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.second`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "second"))]
+    pub fn second(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.second`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "second", set))]
+    pub fn set_second(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.nanosecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nanosecond"))]
+    pub fn nanosecond(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.nanosecond`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nanosecond", set))]
+    pub fn set_nanosecond(&mut self, value: Option<isize>) {
+        let _ = value;
         match self.absent {}
     }
 }
 
-/// `Foundation.ByteCountFormatStyle.Style`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.ByteCountFormatStyle.Style")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum ByteCountFormatStyleStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "file"))]
-    File,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "memory"))]
-    Memory,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "decimal"))]
-    Decimal,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "binary"))]
-    Binary,
-}
+impl DateComponents {
+    /// `Foundation.DateComponents.weekday`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekday"))]
+    pub fn weekday(&self) -> Option<isize> {
+        match self.absent {}
+    }
 
-/// `Foundation.ByteCountFormatStyle.Units`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.ByteCountFormatStyle.Units")
-)]
-pub struct ByteCountFormatStyleUnits {
-    pub(crate) absent: Absent,
-}
+    /// Sets `Foundation.DateComponents.weekday`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekday", set))]
+    pub fn set_weekday(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for ByteCountFormatStyleUnits {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.DateComponents.weekdayOrdinal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdayOrdinal"))]
+    pub fn weekday_ordinal(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.weekdayOrdinal`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdayOrdinal", set))]
+    pub fn set_weekday_ordinal(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.quarter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarter"))]
+    pub fn quarter(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.quarter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarter", set))]
+    pub fn set_quarter(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.weekOfMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfMonth"))]
+    pub fn week_of_month(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.weekOfMonth`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfMonth", set))]
+    pub fn set_week_of_month(&mut self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponents.weekOfYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfYear"))]
+    pub fn week_of_year(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponents.weekOfYear`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekOfYear", set))]
+    pub fn set_week_of_year(&mut self, value: Option<isize>) {
+        let _ = value;
         match self.absent {}
     }
 }

@@ -3,215 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DateFormatStyleSymbolTimeZone {
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.specificName(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "specificName(_:)"))]
-    pub fn specific_name(
-        platform: Platform,
-        width: DateFormatStyleSymbolTimeZoneWidth,
-    ) -> DateFormatStyleSymbolTimeZone {
-        let _ = width;
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.sierraLeone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sierraLeone"))]
+    pub fn sierra_leone(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.genericName(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "genericName(_:)"))]
-    pub fn generic_name(
-        platform: Platform,
-        width: DateFormatStyleSymbolTimeZoneWidth,
-    ) -> DateFormatStyleSymbolTimeZone {
-        let _ = width;
+    /// `Foundation.Locale.Region.singapore`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "singapore"))]
+    pub fn singapore(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.iso8601(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "iso8601(_:)"))]
-    pub fn iso8601(
-        platform: Platform,
-        width: DateFormatStyleSymbolTimeZoneWidth,
-    ) -> DateFormatStyleSymbolTimeZone {
-        let _ = width;
+    /// `Foundation.Locale.Region.sintMaarten`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sintMaarten"))]
+    pub fn sint_maarten(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.localizedGMT(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "localizedGMT(_:)"))]
-    pub fn localized_gmt(
-        platform: Platform,
-        width: DateFormatStyleSymbolTimeZoneWidth,
-    ) -> DateFormatStyleSymbolTimeZone {
-        let _ = width;
+    /// `Foundation.Locale.Region.slovakia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slovakia"))]
+    pub fn slovakia(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.identifier(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "identifier(_:)"))]
-    pub fn identifier(
-        platform: Platform,
-        width: DateFormatStyleSymbolTimeZoneWidth,
-    ) -> DateFormatStyleSymbolTimeZone {
-        let _ = width;
+    /// `Foundation.Locale.Region.slovenia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "slovenia"))]
+    pub fn slovenia(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.exemplarLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "exemplarLocation"))]
-    pub fn exemplar_location(platform: Platform) -> DateFormatStyleSymbolTimeZone {
+    /// `Foundation.Locale.Region.solomonIslands`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "solomonIslands"))]
+    pub fn solomon_islands(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.genericLocation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "genericLocation"))]
-    pub fn generic_location(platform: Platform) -> DateFormatStyleSymbolTimeZone {
+    /// `Foundation.Locale.Region.somalia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "somalia"))]
+    pub fn somalia(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.TimeZone.omitted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
-    pub fn omitted(platform: Platform) -> DateFormatStyleSymbolTimeZone {
+    /// `Foundation.Locale.Region.southAfrica`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "southAfrica"))]
+    pub fn south_africa(platform: Platform) -> LocaleRegion {
         platform.never()
     }
-}
 
-/// `Foundation.Date.FormatStyle.Symbol.TimeZone.Width`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Date.FormatStyle.Symbol.TimeZone.Width")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum DateFormatStyleSymbolTimeZoneWidth {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "short"))]
-    Short,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "long"))]
-    Long,
-}
-
-/// `Foundation.Date.FormatStyle.Symbol.VerbatimHour`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.VerbatimHour")
-)]
-pub struct DateFormatStyleSymbolVerbatimHour {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DateFormatStyleSymbolVerbatimHour {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateFormatStyleSymbolVerbatimHour {
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.defaultDigits(clock:hourCycle:)`.
+    /// `Foundation.Locale.Region.southGeorgiaSouthSandwichIslands`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "defaultDigits(clock:hourCycle:)")
+        rydshift_tool::apple(static_property = "southGeorgiaSouthSandwichIslands")
     )]
-    pub fn default_digits(
-        platform: Platform,
-        clock: &DateFormatStyleSymbolVerbatimHourClock,
-        hour_cycle: &DateFormatStyleSymbolVerbatimHourHourCycle,
-    ) -> DateFormatStyleSymbolVerbatimHour {
-        let _ = (clock, hour_cycle);
+    pub fn south_georgia_south_sandwich_islands(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.twoDigits(clock:hourCycle:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "twoDigits(clock:hourCycle:)")
-    )]
-    pub fn two_digits(
-        platform: Platform,
-        clock: &DateFormatStyleSymbolVerbatimHourClock,
-        hour_cycle: &DateFormatStyleSymbolVerbatimHourHourCycle,
-    ) -> DateFormatStyleSymbolVerbatimHour {
-        let _ = (clock, hour_cycle);
+    /// `Foundation.Locale.Region.southKorea`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "southKorea"))]
+    pub fn south_korea(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 }
 
-/// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.Clock`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.VerbatimHour.Clock")
-)]
-pub struct DateFormatStyleSymbolVerbatimHourClock {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DateFormatStyleSymbolVerbatimHourClock {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateFormatStyleSymbolVerbatimHourClock {
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.Clock.twelveHour`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "twelveHour"))]
-    pub fn twelve_hour(platform: Platform) -> DateFormatStyleSymbolVerbatimHourClock {
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.southSudan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "southSudan"))]
+    pub fn south_sudan(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.Clock.twentyFourHour`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "twentyFourHour"))]
-    pub fn twenty_four_hour(platform: Platform) -> DateFormatStyleSymbolVerbatimHourClock {
+    /// `Foundation.Locale.Region.spain`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "spain"))]
+    pub fn spain(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.Clock.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.HourCycle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Symbol.VerbatimHour.HourCycle")
-)]
-pub struct DateFormatStyleSymbolVerbatimHourHourCycle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DateFormatStyleSymbolVerbatimHourHourCycle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateFormatStyleSymbolVerbatimHourHourCycle {
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.HourCycle.zeroBased`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zeroBased"))]
-    pub fn zero_based(platform: Platform) -> DateFormatStyleSymbolVerbatimHourHourCycle {
+    /// `Foundation.Locale.Region.sriLanka`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sriLanka"))]
+    pub fn sri_lanka(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.HourCycle.oneBased`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oneBased"))]
-    pub fn one_based(platform: Platform) -> DateFormatStyleSymbolVerbatimHourHourCycle {
+    /// `Foundation.Locale.Region.suriname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "suriname"))]
+    pub fn suriname(platform: Platform) -> LocaleRegion {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.VerbatimHour.HourCycle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.Locale.Region.svalbardJanMayen`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "svalbardJanMayen"))]
+    pub fn svalbard_jan_mayen(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.sweden`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sweden"))]
+    pub fn sweden(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.switzerland`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "switzerland"))]
+    pub fn switzerland(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.taiwan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "taiwan"))]
+    pub fn taiwan(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.tajikistan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tajikistan"))]
+    pub fn tajikistan(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.tanzania`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tanzania"))]
+    pub fn tanzania(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+}
+
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.thailand`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thailand"))]
+    pub fn thailand(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.timorLeste`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "timorLeste"))]
+    pub fn timor_leste(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.togo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "togo"))]
+    pub fn togo(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.tokelau`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tokelau"))]
+    pub fn tokelau(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.tonga`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tonga"))]
+    pub fn tonga(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.trinidadTobago`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trinidadTobago"))]
+    pub fn trinidad_tobago(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.tristanDaCunha`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tristanDaCunha"))]
+    pub fn tristan_da_cunha(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.tunisia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tunisia"))]
+    pub fn tunisia(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.turkey`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "turkey"))]
+    pub fn turkey(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.turkmenistan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "turkmenistan"))]
+    pub fn turkmenistan(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 }

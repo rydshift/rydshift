@@ -3,221 +3,173 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Bundle {
-    /// `Foundation.Bundle.paths(forResourcesOfType:inDirectory:)`.
+impl Date {
+    /// `Foundation.Date.formatted()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
+    pub fn formatted(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.timeIntervalBetween1970AndReferenceDate`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "paths(forResourcesOfType:inDirectory:)")
+        rydshift_tool::apple(static_property = "timeIntervalBetween1970AndReferenceDate")
     )]
-    pub fn paths_for_resources_of_type_in_directory_option_str(
-        &self,
-        ext: Option<&str>,
-        subpath: Option<&str>,
-    ) -> Vec<String> {
-        let _ = (ext, subpath);
-        match self.absent {}
-    }
-
-    /// `Foundation.Bundle.paths(forResourcesOfType:inDirectory:forLocalization:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "paths(forResourcesOfType:inDirectory:forLocalization:)")
-    )]
-    pub fn paths_for_resources_of_type_in_directory_for_localization(
-        &self,
-        ext: Option<&str>,
-        subpath: Option<&str>,
-        localization_name: Option<&str>,
-    ) -> Vec<String> {
-        let _ = (ext, subpath, localization_name);
-        match self.absent {}
-    }
-
-    /// `Foundation.Bundle.localizedString(forKey:value:table:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "localizedString(forKey:value:table:)")
-    )]
-    pub fn localized_string_for_key_value_table(
-        &self,
-        key: &str,
-        value: Option<&str>,
-        table_name: Option<&str>,
-    ) -> String {
-        let _ = (key, value, table_name);
-        match self.absent {}
-    }
-
-    /// `Foundation.Bundle.bundleIdentifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleIdentifier"))]
-    pub fn bundle_identifier(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Bundle.preferredLocalizations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "preferredLocalizations"))]
-    pub fn preferred_localizations(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Bundle.localizations`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizations"))]
-    pub fn localizations(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Bundle.developmentLocalization`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "developmentLocalization"))]
-    pub fn development_localization(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Bundle.preferredLocalizations(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "preferredLocalizations(from:)")
-    )]
-    pub fn preferred_localizations_from(
-        platform: Platform,
-        localizations_array: &[&str],
-    ) -> Vec<String> {
-        let _ = localizations_array;
+    pub fn time_interval_between1970_and_reference_date(platform: Platform) -> f64 {
         platform.never()
     }
 
-    /// `Foundation.Bundle.preferredLocalizations(from:forPreferences:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "preferredLocalizations(from:forPreferences:)")
-    )]
-    pub fn preferred_localizations_from_for_preferences(
-        platform: Platform,
-        localizations_array: &[&str],
-        preferences_array: Option<&[&str]>,
-    ) -> Vec<String> {
-        let _ = (localizations_array, preferences_array);
-        platform.never()
-    }
-
-    /// `Foundation.Bundle.executableArchitectures`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableArchitectures"))]
-    pub fn executable_architectures(&self) -> Option<Vec<NsNumber>> {
-        match self.absent {}
-    }
-}
-
-impl Bundle {
-    /// `Foundation.Bundle.didLoadNotification`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "didLoadNotification")
-    )]
-    pub fn did_load_notification(platform: Platform) -> NsNotificationName {
-        platform.never()
-    }
-
-    /// `Foundation.Bundle.preservationPriority(forTag:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "preservationPriority(forTag:)",
-            available = "iOS 18.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn preservation_priority(&self, tag: &str) -> f64 {
-        let _ = tag;
-        match self.absent {}
-    }
-
-    /// `Foundation.Bundle.init()`.
+    /// `Foundation.Date.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Bundle {
+    pub fn new(platform: Platform) -> Date {
         platform.never()
+    }
+
+    /// `Foundation.Date.init(timeIntervalSinceNow:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeIntervalSinceNow:)"))]
+    pub fn with_time_interval_since_now(platform: Platform, time_interval_since_now: f64) -> Date {
+        let _ = time_interval_since_now;
+        platform.never()
+    }
+
+    /// `Foundation.Date.init(timeIntervalSince1970:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeIntervalSince1970:)"))]
+    pub fn with_time_interval_since1970(platform: Platform, time_interval_since_1970: f64) -> Date {
+        let _ = time_interval_since_1970;
+        platform.never()
+    }
+
+    /// `Foundation.Date.init(timeInterval:since:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeInterval:since:)"))]
+    pub fn with_time_interval_since(platform: Platform, time_interval: f64, date: &Date) -> Date {
+        let _ = (time_interval, date);
+        platform.never()
+    }
+
+    /// `Foundation.Date.init(timeIntervalSinceReferenceDate:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(timeIntervalSinceReferenceDate:)")
+    )]
+    pub fn with_time_interval_since_reference_date(platform: Platform, ti: f64) -> Date {
+        let _ = ti;
+        platform.never()
+    }
+
+    /// `Foundation.Date.timeIntervalSince(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "timeIntervalSince(_:)"))]
+    pub fn time_interval_since(&self, date: &Date) -> f64 {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.timeIntervalSinceNow`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeIntervalSinceNow"))]
+    pub fn time_interval_since_now(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.timeIntervalSince1970`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeIntervalSince1970"))]
+    pub fn time_interval_since1970(&self) -> f64 {
+        match self.absent {}
     }
 }
 
-/// `Foundation.ByteCountFormatStyle`.
+impl Date {
+    /// `Foundation.Date.addingTimeInterval(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addingTimeInterval(_:)"))]
+    pub fn adding_time_interval(&self, time_interval: f64) -> Date {
+        let _ = time_interval;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.addTimeInterval(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTimeInterval(_:)"))]
+    pub fn add_time_interval(&mut self, time_interval: f64) {
+        let _ = time_interval;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.distantFuture`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "distantFuture"))]
+    pub fn distant_future(platform: Platform) -> Date {
+        platform.never()
+    }
+
+    /// `Foundation.Date.distantPast`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "distantPast"))]
+    pub fn distant_past(platform: Platform) -> Date {
+        platform.never()
+    }
+
+    /// `Foundation.Date.now`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "now"))]
+    pub fn now(platform: Platform) -> Date {
+        platform.never()
+    }
+
+    /// `Foundation.Date.compare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn compare(&self, other: &Date) -> ComparisonResult {
+        let _ = other;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.distance(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
+    pub fn distance(&self, other: &Date) -> f64 {
+        let _ = other;
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.advanced(by:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
+    pub fn advanced(&self, n: f64) -> Date {
+        let _ = n;
+        match self.absent {}
+    }
+}
+
+impl Date {
+    /// `Foundation.Date.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Date.description(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(with:)"))]
+    pub fn description_with(&self, locale: Option<&Locale>) -> String {
+        let _ = locale;
+        match self.absent {}
+    }
+}
+
+/// `Foundation.DateComponents`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.ByteCountFormatStyle")
+    rydshift_tool::apple(structure = "Foundation.DateComponents")
 )]
-pub struct ByteCountFormatStyle {
+pub struct DateComponents {
     pub(crate) absent: Absent,
 }
 
-impl Clone for ByteCountFormatStyle {
+impl Clone for DateComponents {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl ByteCountFormatStyle {
-    /// `Foundation.ByteCountFormatStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style"))]
-    pub fn style(&self) -> ByteCountFormatStyleStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatStyle.style`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "style", set))]
-    pub fn set_style(&mut self, value: ByteCountFormatStyleStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.ByteCountFormatStyle.allowedUnits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits"))]
-    pub fn allowed_units(&self) -> ByteCountFormatStyleUnits {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatStyle.allowedUnits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits", set))]
-    pub fn set_allowed_units(&mut self, value: &ByteCountFormatStyleUnits) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.ByteCountFormatStyle.spellsOutZero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellsOutZero"))]
-    pub fn spells_out_zero(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatStyle.spellsOutZero`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "spellsOutZero", set))]
-    pub fn set_spells_out_zero(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.ByteCountFormatStyle.includesActualByteCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesActualByteCount"))]
-    pub fn includes_actual_byte_count(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatStyle.includesActualByteCount`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "includesActualByteCount", set)
-    )]
-    pub fn set_includes_actual_byte_count(&mut self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.ByteCountFormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
         match self.absent {}
     }
 }

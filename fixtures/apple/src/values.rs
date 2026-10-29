@@ -1,7 +1,9 @@
 //! Structures written through `&mut`: a mutating method, a subscript and an optional property.
 
-use rydshift::apple::foundation::{IndexPath, UrlComponents};
+use rydshift::apple::foundation::IndexPath;
 use rydshift::apple::host::Platform;
+
+use crate::bound::UrlComponents;
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {

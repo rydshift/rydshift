@@ -3,228 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedString {
-    /// `Foundation.NSAttributedString.init(contentsOf:options:baseURL:)`.
+impl UrlSessionTask {
+    /// `Foundation.URLSessionTask.taskIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskIdentifier"))]
+    pub fn task_identifier(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.originalRequest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "originalRequest"))]
+    pub fn original_request(&self) -> Option<UrlRequest> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.currentRequest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentRequest"))]
+    pub fn current_request(&self) -> Option<UrlRequest> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.response`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "response"))]
+    pub fn response(&self) -> Option<UrlResponse> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate"))]
+    pub fn delegate(&self) -> Option<AnyUrlSessionTaskDelegate> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.delegate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "delegate", set))]
+    pub fn set_delegate(&self, value: Option<&AnyUrlSessionTaskDelegate>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.progress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "progress"))]
+    pub fn progress(&self) -> Progress {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.earliestBeginDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "earliestBeginDate"))]
+    pub fn earliest_begin_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.earliestBeginDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "earliestBeginDate", set))]
+    pub fn set_earliest_begin_date(&self, value: Option<&Date>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.countOfBytesClientExpectsToSend`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(contentsOf:options:baseURL:)", throws)
+        rydshift_tool::apple(property = "countOfBytesClientExpectsToSend")
     )]
-    pub fn with_contents_of_options_base_url(
-        platform: Platform,
-        url: &Url,
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<NsAttributedString, Error> {
-        let _ = (url, options, base_url);
-        platform.never()
+    pub fn count_of_bytes_client_expects_to_send(&self) -> i64 {
+        match self.absent {}
     }
+}
 
-    /// `Foundation.NSAttributedString.init(markdown:options:baseURL:)`.
+impl UrlSessionTask {
+    /// Sets `Foundation.URLSessionTask.countOfBytesClientExpectsToSend`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(markdown:options:baseURL:)", throws)
+        rydshift_tool::apple(property = "countOfBytesClientExpectsToSend", set)
     )]
-    pub fn with_markdown_options_base_url_u8(
-        platform: Platform,
-        markdown: &[u8],
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<NsAttributedString, Error> {
-        let _ = (markdown, options, base_url);
-        platform.never()
+    pub fn set_count_of_bytes_client_expects_to_send(&self, value: i64) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.init(markdown:options:baseURL:)`.
+    /// `Foundation.URLSessionTask.countOfBytesClientExpectsToReceive`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(markdown:options:baseURL:)", throws)
+        rydshift_tool::apple(property = "countOfBytesClientExpectsToReceive")
     )]
-    pub fn with_markdown_options_base_url_str(
-        platform: Platform,
-        markdown: &str,
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<NsAttributedString, Error> {
-        let _ = (markdown, options, base_url);
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new_attributed_string(
-        platform: Platform,
-        attr_str: &AttributedString,
-    ) -> NsAttributedString {
-        let _ = attr_str;
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.string`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "string"))]
-    pub fn string(&self) -> String {
+    pub fn count_of_bytes_client_expects_to_receive(&self) -> i64 {
         match self.absent {}
     }
 
-    /// `Foundation.NSAttributedString.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAttributedString> {
-        let _ = coder;
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.length`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "length"))]
-    pub fn length(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSAttributedString.attributedSubstring(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "attributedSubstring(from:)"))]
-    pub fn attributed_substring(&self, range: NsRange) -> NsAttributedString {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSAttributedString.isEqual(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
-    pub fn is_equal(&self, other: &NsAttributedString) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSAttributedString.init(string:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(string:)"))]
-    pub fn with_string(platform: Platform, str: &str) -> NsAttributedString {
-        let _ = str;
-        platform.never()
-    }
-}
-
-impl NsAttributedString {
-    /// `Foundation.NSAttributedString.init(attributedString:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attributedString:)"))]
-    pub fn with_attributed_string(
-        platform: Platform,
-        attr_str: &NsAttributedString,
-    ) -> NsAttributedString {
-        let _ = attr_str;
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.inflecting()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inflecting()"))]
-    pub fn inflecting(&self) -> NsAttributedString {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSAttributedString.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NsAttributedString {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSAttributedString.supportsSecureCoding`.
+    /// Sets `Foundation.URLSessionTask.countOfBytesClientExpectsToReceive`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(property = "countOfBytesClientExpectsToReceive", set)
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSAttributedString.EnumerationOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSAttributedString.EnumerationOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsAttributedStringEnumerationOptions(pub usize);
-
-impl std::ops::BitOr for NsAttributedStringEnumerationOptions {
-    type Output = NsAttributedStringEnumerationOptions;
-
-    fn bitor(
-        self,
-        other: NsAttributedStringEnumerationOptions,
-    ) -> NsAttributedStringEnumerationOptions {
-        NsAttributedStringEnumerationOptions(self.0 | other.0)
-    }
-}
-
-impl NsAttributedStringEnumerationOptions {
-    /// `Foundation.NSAttributedString.EnumerationOptions.reverse`.
-    pub const REVERSE: NsAttributedStringEnumerationOptions =
-        NsAttributedStringEnumerationOptions(2);
-
-    /// `Foundation.NSAttributedString.EnumerationOptions.longestEffectiveRangeNotRequired`.
-    pub const LONGEST_EFFECTIVE_RANGE_NOT_REQUIRED: NsAttributedStringEnumerationOptions =
-        NsAttributedStringEnumerationOptions(1048576);
-}
-
-/// `Foundation.NSAttributedStringFormattingContextKey`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSAttributedStringFormattingContextKey")
-)]
-pub struct NsAttributedStringFormattingContextKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsAttributedStringFormattingContextKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn set_count_of_bytes_client_expects_to_receive(&self, value: i64) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-impl NsAttributedStringFormattingContextKey {
-    /// `Foundation.NSAttributedStringFormattingContextKey.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, raw_value: &str) -> NsAttributedStringFormattingContextKey {
-        let _ = raw_value;
-        platform.never()
+    /// `Foundation.URLSessionTask.countOfBytesSent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "countOfBytesSent"))]
+    pub fn count_of_bytes_sent(&self) -> i64 {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedStringFormattingContextKey.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(
-        platform: Platform,
-        raw_value: &str,
-    ) -> NsAttributedStringFormattingContextKey {
-        let _ = raw_value;
-        platform.never()
+    /// `Foundation.URLSessionTask.countOfBytesReceived`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "countOfBytesReceived"))]
+    pub fn count_of_bytes_received(&self) -> i64 {
+        match self.absent {}
     }
 
-    /// `Foundation.NSAttributedStringFormattingContextKey.inflectionConceptsKey`.
+    /// `Foundation.URLSessionTask.countOfBytesExpectedToSend`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "inflectionConceptsKey")
+        rydshift_tool::apple(property = "countOfBytesExpectedToSend")
     )]
-    pub fn inflection_concepts_key(platform: Platform) -> NsAttributedStringFormattingContextKey {
-        platform.never()
+    pub fn count_of_bytes_expected_to_send(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.countOfBytesExpectedToReceive`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "countOfBytesExpectedToReceive")
+    )]
+    pub fn count_of_bytes_expected_to_receive(&self) -> i64 {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.taskDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskDescription"))]
+    pub fn task_description(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.taskDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "taskDescription", set))]
+    pub fn set_task_description(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.cancel()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cancel()"))]
+    pub fn cancel(&self) {
+        match self.absent {}
     }
 }
 
-/// `Foundation.NSAttributedString.Key`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NSAttributedString.Key")
-)]
-pub struct NsAttributedStringKey {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NsAttributedStringKey {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl UrlSessionTask {
+    /// `Foundation.URLSessionTask.state`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "state"))]
+    pub fn state(&self) -> UrlSessionTaskState {
         match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.suspend()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "suspend()"))]
+    pub fn suspend(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.resume()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resume()"))]
+    pub fn resume(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority"))]
+    pub fn priority(&self) -> f32 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.priority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "priority", set))]
+    pub fn set_priority(&self, value: f32) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.prefersIncrementalDelivery`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersIncrementalDelivery")
+    )]
+    pub fn prefers_incremental_delivery(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionTask.prefersIncrementalDelivery`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "prefersIncrementalDelivery", set)
+    )]
+    pub fn set_prefers_incremental_delivery(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionTask.defaultPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultPriority"))]
+    pub fn default_priority(platform: Platform) -> f32 {
+        platform.never()
+    }
+
+    /// `Foundation.URLSessionTask.lowPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lowPriority"))]
+    pub fn low_priority(platform: Platform) -> f32 {
+        platform.never()
+    }
+
+    /// `Foundation.URLSessionTask.highPriority`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "highPriority"))]
+    pub fn high_priority(platform: Platform) -> f32 {
+        platform.never()
     }
 }

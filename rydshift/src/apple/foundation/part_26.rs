@@ -3,155 +3,233 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Data {
-    /// `Foundation.Data.advanced(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
-    pub fn advanced(&self, amount: isize) -> Vec<u8> {
-        let _ = amount;
+impl Locale {
+    /// `Foundation.Locale.collatorIdentifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collatorIdentifier"))]
+    pub fn collator_identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.Data.subscript(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
-    pub fn get(&self, index: isize) -> u8 {
-        let _ = index;
+    /// `Foundation.Locale.quotationBeginDelimiter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quotationBeginDelimiter"))]
+    pub fn quotation_begin_delimiter(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Data.subscript(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)", set))]
-    pub fn set(&mut self, index: isize, value: u8) {
-        let _ = (index, value);
+    /// `Foundation.Locale.quotationEndDelimiter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quotationEndDelimiter"))]
+    pub fn quotation_end_delimiter(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.Data.startIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
-    pub fn start_index(&self) -> isize {
+    /// `Foundation.Locale.alternateQuotationBeginDelimiter`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alternateQuotationBeginDelimiter")
+    )]
+    pub fn alternate_quotation_begin_delimiter(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.Data.endIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
-    pub fn end_index(&self) -> isize {
+    /// `Foundation.Locale.alternateQuotationEndDelimiter`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "alternateQuotationEndDelimiter")
+    )]
+    pub fn alternate_quotation_end_delimiter(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.Data.index(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
-    pub fn index_before(&self, i: isize) -> isize {
-        let _ = i;
+    /// `Foundation.Locale.measurementSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementSystem"))]
+    pub fn measurement_system(&self) -> LocaleMeasurementSystem {
         match self.absent {}
     }
 
-    /// `Foundation.Data.index(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
-    pub fn index_after(&self, i: isize) -> isize {
-        let _ = i;
+    /// `Foundation.Locale.currency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currency"))]
+    pub fn currency(&self) -> Option<LocaleCurrency> {
         match self.absent {}
     }
 
-    /// `Foundation.Data.makeIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
-    pub fn make_iterator(&self) -> DataIterator {
+    /// `Foundation.Locale.numberingSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberingSystem"))]
+    pub fn numbering_system(&self) -> LocaleNumberingSystem {
         match self.absent {}
     }
 
-    /// `Foundation.Data.hashValue`.
+    /// `Foundation.Locale.availableNumberingSystems`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "availableNumberingSystems"))]
+    pub fn available_numbering_systems(&self) -> Vec<LocaleNumberingSystem> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.firstDayOfWeek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstDayOfWeek"))]
+    pub fn first_day_of_week(&self) -> LocaleWeekday {
+        match self.absent {}
+    }
+}
+
+impl Locale {
+    /// `Foundation.Locale.language`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "language"))]
+    pub fn language(&self) -> LocaleLanguage {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.identifier(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "identifier(_:)"))]
+    pub fn identifier_locale_identifier_type(&self, type_: LocaleIdentifierType) -> String {
+        let _ = type_;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.hourCycle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hourCycle"))]
+    pub fn hour_cycle(&self) -> LocaleHourCycle {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.collation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collation"))]
+    pub fn collation(&self) -> LocaleCollation {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.region`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "region"))]
+    pub fn region(&self) -> Option<LocaleRegion> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.subdivision`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subdivision"))]
+    pub fn subdivision(&self) -> Option<LocaleSubdivision> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.variant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "variant"))]
+    pub fn variant(&self) -> Option<LocaleVariant> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.preferredLanguages`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "preferredLanguages"))]
+    pub fn preferred_languages(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.preferredLocales`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            static_property = "preferredLocales",
+            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
+        )
+    )]
+    pub fn preferred_locales(platform: Platform, since: Since26_0) -> Vec<Locale> {
+        let _ = since;
+        platform.never()
+    }
+}
+
+impl Locale {
+    /// `Foundation.Locale.canonicalLanguageIdentifier(from:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "canonicalLanguageIdentifier(from:)")
+    )]
+    pub fn canonical_language_identifier(platform: Platform, string: &str) -> String {
+        let _ = string;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.Data.description`.
+    /// `Foundation.Locale.description`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
     pub fn description(&self) -> String {
         match self.absent {}
     }
-}
 
-impl Data {
-    /// `Foundation.Data.debugDescription`.
+    /// `Foundation.Locale.debugDescription`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
     pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.Data.init(base64Encoded:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(base64Encoded:options:)"))]
-    pub fn with_base64_encoded_options_str(
-        platform: Platform,
-        base_64_string: &str,
-        options: NsDataBase64DecodingOptions,
-    ) -> Option<Data> {
-        let _ = (base_64_string, options);
-        platform.never()
-    }
-
-    /// `Foundation.Data.init(base64Encoded:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(base64Encoded:options:)"))]
-    pub fn with_base64_encoded_options_u8(
-        platform: Platform,
-        base_64_data: &[u8],
-        options: NsDataBase64DecodingOptions,
-    ) -> Option<Data> {
-        let _ = (base_64_data, options);
-        platform.never()
-    }
-
-    /// `Foundation.Data.base64EncodedString(options:)`.
+    /// `Foundation.Locale.identifier(fromWindowsLocaleCode:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "base64EncodedString(options:)")
+        rydshift_tool::apple(static_method = "identifier(fromWindowsLocaleCode:)")
     )]
-    pub fn base64_encoded_string(&self, options: NsDataBase64EncodingOptions) -> String {
-        let _ = options;
-        match self.absent {}
+    pub fn identifier_from_windows_locale_code(platform: Platform, code: isize) -> Option<String> {
+        let _ = code;
+        platform.never()
     }
 
-    /// `Foundation.Data.base64EncodedData(options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "base64EncodedData(options:)"))]
-    pub fn base64_encoded_data(&self, options: NsDataBase64EncodingOptions) -> Vec<u8> {
-        let _ = options;
-        match self.absent {}
+    /// `Foundation.Locale.windowsLocaleCode(fromIdentifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "windowsLocaleCode(fromIdentifier:)")
+    )]
+    pub fn windows_locale_code(platform: Platform, identifier: &str) -> Option<isize> {
+        let _ = identifier;
+        platform.never()
     }
 
-    /// `Foundation.Data.init(referencing:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(referencing:)"))]
-    pub fn with_referencing(platform: Platform, reference: &NsData) -> Data {
-        let _ = reference;
+    /// `Foundation.Locale.identifier(_:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "identifier(_:from:)"))]
+    pub fn identifier_from(
+        platform: Platform,
+        type_: LocaleIdentifierType,
+        string: &str,
+    ) -> String {
+        let _ = (type_, string);
+        platform.never()
+    }
+
+    /// `Foundation.Locale.availableIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "availableIdentifiers")
+    )]
+    pub fn available_identifiers(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.commonISOCurrencyCodes`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "commonISOCurrencyCodes")
+    )]
+    pub fn common_iso_currency_codes(platform: Platform) -> Vec<String> {
         platform.never()
     }
 }
 
-/// `Foundation.Data.Iterator`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Data.Iterator"))]
-pub struct DataIterator {
+/// `Foundation.Locale.Collation`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Locale.Collation")
+)]
+pub struct LocaleCollation {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DataIterator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DataIterator {
-    /// `Foundation.Data.Iterator.next()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "next()"))]
-    pub fn next_(&mut self) -> Option<u8> {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.Date`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Date"))]
-pub struct Date {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for Date {
+impl Clone for LocaleCollation {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

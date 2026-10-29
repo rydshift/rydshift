@@ -52,11 +52,18 @@ declares it, and a member of an isolated type is isolated unless its fragments s
 
 `pixi run generate:apple` (`tooling/apple/`) writes the modules of `rydshift::apple` that are
 generated, each behind a feature of its own: `core_graphics` (CoreGraphics, and the geometry
-CoreFoundation declares), `foundation` (Foundation, `NSObject`, and Swift's own `String` as a
-value, `SwiftString`), `swiftui` (SwiftUICore and SwiftUI, whose implementation detail
+CoreFoundation declares), `foundation` (Foundation's services, `NSObject`, and Swift's own
+`String` as a value, `SwiftString`), `swiftui` (SwiftUICore and SwiftUI, whose implementation detail
 SwiftUICore is: a client imports SwiftUI alone, so what SwiftUICore declares is named SwiftUI's,
 `SwiftUI.View`), `appkit` (AppKit, on macOS) and
 `uikit` (UIKit, on iOS and Catalyst), with the availability tokens they share in `available`.
+Foundation is bound as far as it is reached (`scope.ts`). A translated program computes with
+Rust's own types, which the runtime implements as Rust's standard library does, so what is bound
+of Foundation is what Rust has nothing of, its services (networking, the run loop and its timers
+and notifications, what the system keeps for the app and the user, and what is written as the
+user's settings say), and the types the other frameworks and those services take and give. Its
+data types, and its functions, are left out.
+
 Each module is bound over the ones before it, in that order, so a binding names no type of a later
 one; AppKit and UIKit share Objective-C classes, which each binds as its own. Its inputs are pinned to one Xcode build and cached under
 `RYDSHIFT_APPLE_INPUTS`, by default `target/apple-inputs`: each module's graphs for each platform,

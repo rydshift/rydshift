@@ -3,190 +3,237 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAppleEventDescriptor {
-    /// `Foundation.NSAppleEventDescriptor.init(bundleIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(bundleIdentifier:)", available = "macOS 15.0")
-    )]
-    pub fn with_bundle_identifier(
-        platform: Platform,
-        bundle_identifier: &str,
-    ) -> NsAppleEventDescriptor {
-        let _ = bundle_identifier;
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.init(applicationURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(applicationURL:)", available = "macOS 15.0")
-    )]
-    pub fn with_application_url(
-        platform: Platform,
-        application_url: &Url,
-    ) -> NsAppleEventDescriptor {
-        let _ = application_url;
-        platform.never()
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.data`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "data", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn data(&self) -> Vec<u8> {
+impl UrlSession {
+    /// `Foundation.URLSession.uploadTask(with:from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(with:from:)"))]
+    pub fn upload_task_with_from(
+        &self,
+        request: &UrlRequest,
+        body_data: &[u8],
+    ) -> UrlSessionUploadTask {
+        let _ = (request, body_data);
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.booleanValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "booleanValue",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn boolean_value(&self) -> bool {
+    /// `Foundation.URLSession.uploadTask(withResumeData:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "uploadTask(withResumeData:)"))]
+    pub fn upload_task_with_resume_data(&self, resume_data: &[u8]) -> UrlSessionUploadTask {
+        let _ = resume_data;
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.int32Value`.
+    /// `Foundation.URLSession.uploadTask(withStreamedRequest:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "int32Value", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(method = "uploadTask(withStreamedRequest:)")
     )]
-    pub fn int32_value(&self) -> i32 {
+    pub fn upload_task_with_streamed_request(&self, request: &UrlRequest) -> UrlSessionUploadTask {
+        let _ = request;
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.doubleValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "doubleValue", available = "macOS 15.0")
-    )]
-    pub fn double_value(&self) -> f64 {
+    /// `Foundation.URLSession.downloadTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "downloadTask(with:)"))]
+    pub fn download_task_with_url_request(&self, request: &UrlRequest) -> UrlSessionDownloadTask {
+        let _ = request;
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.stringValue`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "stringValue", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn string_value(&self) -> Option<String> {
+    /// `Foundation.URLSession.downloadTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "downloadTask(with:)"))]
+    pub fn download_task_with_url(&self, url: &Url) -> UrlSessionDownloadTask {
+        let _ = url;
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.dateValue`.
+    /// `Foundation.URLSession.downloadTask(withResumeData:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "dateValue", available = "macOS 15.0")
+        rydshift_tool::apple(method = "downloadTask(withResumeData:)")
     )]
-    pub fn date_value(&self) -> Option<Date> {
+    pub fn download_task_with_resume_data(&self, resume_data: &[u8]) -> UrlSessionDownloadTask {
+        let _ = resume_data;
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.fileURLValue`.
+    /// `Foundation.URLSession.streamTask(withHostName:port:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "fileURLValue", available = "macOS 15.0")
+        rydshift_tool::apple(method = "streamTask(withHostName:port:)")
     )]
-    pub fn file_url_value(&self) -> Option<Url> {
+    pub fn stream_task(&self, hostname: &str, port: isize) -> UrlSessionStreamTask {
+        let _ = (hostname, port);
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.isRecordDescriptor`.
+    /// `Foundation.URLSession.webSocketTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
+    pub fn web_socket_task_with_url(&self, url: &Url) -> UrlSessionWebSocketTask {
+        let _ = url;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.webSocketTask(with:protocols:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "isRecordDescriptor", available = "macOS 15.0")
+        rydshift_tool::apple(method = "webSocketTask(with:protocols:)")
     )]
-    pub fn is_record_descriptor(&self) -> bool {
+    pub fn web_socket_task_with_protocols(
+        &self,
+        url: &Url,
+        protocols: &[&str],
+    ) -> UrlSessionWebSocketTask {
+        let _ = (url, protocols);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSession.webSocketTask(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "webSocketTask(with:)"))]
+    pub fn web_socket_task_with_url_request(
+        &self,
+        request: &UrlRequest,
+    ) -> UrlSessionWebSocketTask {
+        let _ = request;
         match self.absent {}
     }
 }
 
-impl NsAppleEventDescriptor {
-    /// `Foundation.NSAppleEventDescriptor.numberOfItems`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "numberOfItems",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
-    )]
-    pub fn number_of_items(&self) -> isize {
+/// `Foundation.URLSession.AsyncBytes`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.URLSession.AsyncBytes")
+)]
+pub struct UrlSessionAsyncBytes {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlSessionAsyncBytes {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionAsyncBytes {
+    /// `Foundation.URLSession.AsyncBytes.task`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "task"))]
+    pub fn task(&self) -> UrlSessionDataTask {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLSessionConfiguration`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.URLSessionConfiguration")
+)]
+pub struct UrlSessionConfiguration {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlSessionConfiguration {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlSessionConfiguration {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.insert(_:at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "insert(_:at:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn insert(&self, descriptor: &NsAppleEventDescriptor, index: isize) {
-        let _ = (descriptor, index);
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.URLSessionConfiguration`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlSessionConfiguration> {
+        let _ = object;
+        None
     }
 
-    /// `Foundation.NSAppleEventDescriptor.atIndex(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "atIndex(_:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn at_index(&self, index: isize) -> Option<NsAppleEventDescriptor> {
-        let _ = index;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlSessionConfiguration) -> bool {
+        let _ = other;
         match self.absent {}
     }
+}
 
-    /// `Foundation.NSAppleEventDescriptor.remove(at:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "remove(at:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn remove(&self, index: isize) {
-        let _ = index;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSAppleEventDescriptor.init(coder:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsAppleEventDescriptor> {
-        let _ = coder;
+impl UrlSessionConfiguration {
+    /// `Foundation.URLSessionConfiguration.default`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
+    pub fn default(platform: Platform) -> UrlSessionConfiguration {
         platform.never()
     }
 
-    /// `Foundation.NSAppleEventDescriptor.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
-    )]
-    pub fn new(platform: Platform) -> NsAppleEventDescriptor {
+    /// `Foundation.URLSessionConfiguration.ephemeral`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ephemeral"))]
+    pub fn ephemeral(platform: Platform) -> UrlSessionConfiguration {
         platform.never()
     }
 
-    /// `Foundation.NSAppleEventDescriptor.encode(with:)`.
+    /// `Foundation.URLSessionConfiguration.background(withIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "encode(with:)", available = "macOS 15.0, macCatalyst 18.0")
+        rydshift_tool::apple(static_method = "background(withIdentifier:)")
     )]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
+    pub fn background(platform: Platform, identifier: &str) -> UrlSessionConfiguration {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.URLSessionConfiguration.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.NSAppleEventDescriptor.supportsSecureCoding`.
+    /// `Foundation.URLSessionConfiguration.requestCachePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requestCachePolicy"))]
+    pub fn request_cache_policy(&self) -> NsurlRequestCachePolicy {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionConfiguration.requestCachePolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requestCachePolicy", set))]
+    pub fn set_request_cache_policy(&self, value: NsurlRequestCachePolicy) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionConfiguration.timeoutIntervalForRequest`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeoutIntervalForRequest"))]
+    pub fn timeout_interval_for_request(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionConfiguration.timeoutIntervalForRequest`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "supportsSecureCoding",
-            available = "macOS 15.0, macCatalyst 18.0"
-        )
+        rydshift_tool::apple(property = "timeoutIntervalForRequest", set)
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+    pub fn set_timeout_interval_for_request(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLSessionConfiguration.timeoutIntervalForResource`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "timeoutIntervalForResource")
+    )]
+    pub fn timeout_interval_for_resource(&self) -> f64 {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLSessionConfiguration.timeoutIntervalForResource`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "timeoutIntervalForResource", set)
+    )]
+    pub fn set_timeout_interval_for_resource(&self, value: f64) {
+        let _ = value;
+        match self.absent {}
     }
 }

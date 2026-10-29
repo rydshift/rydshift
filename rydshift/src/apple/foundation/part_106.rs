@@ -3,217 +3,226 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NetServiceOptions {
-    /// `Foundation.NetService.Options.noAutoRename`.
-    pub const NO_AUTO_RENAME: NetServiceOptions = NetServiceOptions(1);
-
-    /// `Foundation.NetService.Options.listenForConnections`.
-    pub const LISTEN_FOR_CONNECTIONS: NetServiceOptions = NetServiceOptions(2);
-}
-
-/// `Foundation.Notification`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Notification"))]
-pub struct Notification {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for Notification {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl Notification {
-    /// `Foundation.Notification.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
-    pub fn name(&self) -> NsNotificationName {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Notification.name`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
-    pub fn set_name(&mut self, value: &NsNotificationName) {
+impl UrlRequest {
+    /// Sets `Foundation.URLRequest.assumesHTTP3Capable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "assumesHTTP3Capable", set))]
+    pub fn set_assumes_http3_capable(&mut self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Notification.description`.
+    /// `Foundation.URLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution"))]
+    pub fn attribution(&self) -> NsurlRequestAttribution {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.attribution`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attribution", set))]
+    pub fn set_attribution(&mut self, value: NsurlRequestAttribution) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.requiresDNSSECValidation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "requiresDNSSECValidation"))]
+    pub fn requires_dnssec_validation(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.requiresDNSSECValidation`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "requiresDNSSECValidation", set)
+    )]
+    pub fn set_requires_dnssec_validation(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS"))]
+    pub fn allows_persistent_dns(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.allowsPersistentDNS`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsPersistentDNS", set))]
+    pub fn set_allows_persistent_dns(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod"))]
+    pub fn http_method(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.httpMethod`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpMethod", set))]
+    pub fn set_http_method(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.value(forHTTPHeaderField:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "value(forHTTPHeaderField:)"))]
+    pub fn value(&self, field: &str) -> Option<String> {
+        let _ = field;
+        match self.absent {}
+    }
+}
+
+impl UrlRequest {
+    /// `Foundation.URLRequest.setValue(_:forHTTPHeaderField:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setValue(_:forHTTPHeaderField:)")
+    )]
+    pub fn set_value(&mut self, value: Option<&str>, field: &str) {
+        let _ = (value, field);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.addValue(_:forHTTPHeaderField:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "addValue(_:forHTTPHeaderField:)")
+    )]
+    pub fn add_value(&mut self, value: &str, field: &str) {
+        let _ = (value, field);
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody"))]
+    pub fn http_body(&self) -> Option<Vec<u8>> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.httpBody`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBody", set))]
+    pub fn set_http_body(&mut self, value: Option<&[u8]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream"))]
+    pub fn http_body_stream(&self) -> Option<InputStream> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.httpBodyStream`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpBodyStream", set))]
+    pub fn set_http_body_stream(&mut self, value: Option<&InputStream>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "httpShouldHandleCookies"))]
+    pub fn http_should_handle_cookies(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.httpShouldHandleCookies`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "httpShouldHandleCookies", set)
+    )]
+    pub fn set_http_should_handle_cookies(&mut self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.cookiePartitionIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "cookiePartitionIdentifier",
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn cookie_partition_identifier(
+        &self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+    ) -> Option<String> {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLRequest.cookiePartitionIdentifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "cookiePartitionIdentifier",
+            set,
+            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+        )
+    )]
+    pub fn set_cookie_partition_identifier(
+        &mut self,
+        since: SinceMacos15_2Ios18_2Catalyst18_2,
+        value: Option<&str>,
+    ) {
+        let _ = (since, value);
+        match self.absent {}
+    }
+}
+
+impl UrlRequest {
+    /// `Foundation.URLRequest.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLRequest.description`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
     pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.Notification.debugDescription`.
+    /// `Foundation.URLRequest.debugDescription`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
     pub fn debug_description(&self) -> String {
         match self.absent {}
     }
-
-    /// `Foundation.Notification.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
 }
 
-/// `Foundation.NotificationCenter`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NotificationCenter")
-)]
-pub struct NotificationCenter {
+/// `Foundation.URLResponse`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLResponse"))]
+pub struct UrlResponse {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NotificationCenter {
+impl Clone for UrlResponse {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NotificationCenter {
+impl UrlResponse {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NotificationCenter`.
+    /// The value, where `object` is a `Foundation.URLResponse`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NotificationCenter> {
+    pub fn downcast(object: &NsObject) -> Option<UrlResponse> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NotificationCenter) -> bool {
+    pub fn identical(&self, other: &UrlResponse) -> bool {
         let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NotificationCenter {
-    /// `Foundation.NotificationCenter.default`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "default"))]
-    pub fn default(platform: Platform) -> NotificationCenter {
-        platform.never()
-    }
-
-    /// `Foundation.NotificationCenter.post(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "post(_:)"))]
-    pub fn post(&self, notification: &Notification) {
-        let _ = notification;
-        match self.absent {}
-    }
-
-    /// `Foundation.NotificationCenter.post(name:object:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "post(name:object:)"))]
-    pub fn post_name_object(&self, a_name: &NsNotificationName, an_object: Option<&NsObject>) {
-        let _ = (a_name, an_object);
-        match self.absent {}
-    }
-
-    /// `Foundation.NotificationCenter.removeObserver(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObserver(_:)"))]
-    pub fn remove_observer(&self, observer: &NsObject) {
-        let _ = observer;
-        match self.absent {}
-    }
-
-    /// `Foundation.NotificationCenter.removeObserver(_:name:object:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "removeObserver(_:name:object:)")
-    )]
-    pub fn remove_observer_name_object(
-        &self,
-        observer: &NsObject,
-        a_name: Option<&NsNotificationName>,
-        an_object: Option<&NsObject>,
-    ) {
-        let _ = (observer, a_name, an_object);
-        match self.absent {}
-    }
-
-    /// `Foundation.NotificationCenter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> NotificationCenter {
-        platform.never()
-    }
-}
-
-/// `Foundation.NotificationCenter.Notifications`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(class = "Foundation.NotificationCenter.Notifications")
-)]
-pub struct NotificationCenterNotifications {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NotificationCenterNotifications {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NotificationCenterNotifications {
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NotificationCenterNotifications) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl NotificationCenterNotifications {
-    /// `Foundation.NotificationCenter.Notifications.makeAsyncIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeAsyncIterator()"))]
-    pub fn make_async_iterator(&self) -> NotificationCenterNotificationsIterator {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NotificationCenter.Notifications.Iterator`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NotificationCenter.Notifications.Iterator")
-)]
-pub struct NotificationCenterNotificationsIterator {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NotificationCenterNotificationsIterator {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl NotificationCenterNotificationsIterator {
-    /// `Foundation.NotificationCenter.Notifications.Iterator.next()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "next()", async))]
-    pub fn next_(&self) -> Pending<Option<Notification>> {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.NotificationCenter.Publisher`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.NotificationCenter.Publisher")
-)]
-pub struct NotificationCenterPublisher {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for NotificationCenterPublisher {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

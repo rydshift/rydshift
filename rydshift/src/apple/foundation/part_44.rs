@@ -3,218 +3,191 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DateFormatStyleSymbolYearForWeekOfYear {
-    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.hashValue`.
+impl LocaleScript {
+    /// `Foundation.Locale.Script.init(stringLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
+    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleScript {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Script.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Script.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Script.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, identifier: &str) -> LocaleScript {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.unknown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
+    pub fn unknown(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.defaultDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "defaultDigits"))]
-    pub fn default_digits(platform: Platform) -> DateFormatStyleSymbolYearForWeekOfYear {
+    /// `Foundation.Locale.Script.adlam`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "adlam"))]
+    pub fn adlam(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.twoDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "twoDigits"))]
-    pub fn two_digits(platform: Platform) -> DateFormatStyleSymbolYearForWeekOfYear {
+    /// `Foundation.Locale.Script.arabic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "arabic"))]
+    pub fn arabic(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.padded(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "padded(_:)"))]
-    pub fn padded(platform: Platform, length: isize) -> DateFormatStyleSymbolYearForWeekOfYear {
-        let _ = length;
-        platform.never()
-    }
-
-    /// `Foundation.Date.FormatStyle.Symbol.YearForWeekOfYear.omitted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
-    pub fn omitted(platform: Platform) -> DateFormatStyleSymbolYearForWeekOfYear {
+    /// `Foundation.Locale.Script.arabicNastaliq`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "arabicNastaliq"))]
+    pub fn arabic_nastaliq(platform: Platform) -> LocaleScript {
         platform.never()
     }
 }
 
-/// `Foundation.Date.FormatStyle.TimeStyle`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.TimeStyle")
-)]
-pub struct DateFormatStyleTimeStyle {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DateFormatStyleTimeStyle {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateFormatStyleTimeStyle {
-    /// `Foundation.Date.FormatStyle.TimeStyle.omitted`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "omitted"))]
-    pub fn omitted(platform: Platform) -> DateFormatStyleTimeStyle {
+impl LocaleScript {
+    /// `Foundation.Locale.Script.armenian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "armenian"))]
+    pub fn armenian(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.TimeStyle.shortened`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shortened"))]
-    pub fn shortened(platform: Platform) -> DateFormatStyleTimeStyle {
+    /// `Foundation.Locale.Script.bangla`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bangla"))]
+    pub fn bangla(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.TimeStyle.standard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
-    pub fn standard(platform: Platform) -> DateFormatStyleTimeStyle {
+    /// `Foundation.Locale.Script.cherokee`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cherokee"))]
+    pub fn cherokee(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.TimeStyle.complete`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "complete"))]
-    pub fn complete(platform: Platform) -> DateFormatStyleTimeStyle {
+    /// `Foundation.Locale.Script.cyrillic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cyrillic"))]
+    pub fn cyrillic(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.TimeStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.DateFormatter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.DateFormatter"))]
-pub struct DateFormatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DateFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
-        match self.absent {}
+    /// `Foundation.Locale.Script.devanagari`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "devanagari"))]
+    pub fn devanagari(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
+    /// `Foundation.Locale.Script.ethiopic`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ethiopic"))]
+    pub fn ethiopic(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// The value, where `object` is a `Foundation.DateFormatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<DateFormatter> {
-        let _ = object;
-        None
+    /// `Foundation.Locale.Script.georgian`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "georgian"))]
+    pub fn georgian(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &DateFormatter) -> bool {
-        let _ = other;
-        match self.absent {}
+    /// `Foundation.Locale.Script.greek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "greek"))]
+    pub fn greek(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.gujarati`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gujarati"))]
+    pub fn gujarati(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.gurmukhi`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gurmukhi"))]
+    pub fn gurmukhi(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 }
 
-impl DateFormatter {
-    /// `Foundation.DateFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
-    pub fn formatting_context(&self) -> FormatterContext {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
-    pub fn set_formatting_context(&self, value: FormatterContext) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.string(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
-    pub fn string(&self, date: &Date) -> String {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.date(from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(from:)"))]
-    pub fn date(&self, string: &str) -> Option<Date> {
-        let _ = string;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateFormatter.localizedString(from:dateStyle:timeStyle:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "localizedString(from:dateStyle:timeStyle:)")
-    )]
-    pub fn localized_string(
-        platform: Platform,
-        date: &Date,
-        dstyle: DateFormatterStyle,
-        tstyle: DateFormatterStyle,
-    ) -> String {
-        let _ = (date, dstyle, tstyle);
+impl LocaleScript {
+    /// `Foundation.Locale.Script.hanifiRohingya`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hanifiRohingya"))]
+    pub fn hanifi_rohingya(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.DateFormatter.dateFormat(fromTemplate:options:locale:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "dateFormat(fromTemplate:options:locale:)")
-    )]
-    pub fn date_format_from_template_options_locale(
-        platform: Platform,
-        tmplate: &str,
-        opts: isize,
-        locale: Option<&Locale>,
-    ) -> Option<String> {
-        let _ = (tmplate, opts, locale);
+    /// `Foundation.Locale.Script.hanSimplified`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hanSimplified"))]
+    pub fn han_simplified(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.DateFormatter.defaultFormatterBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultFormatterBehavior")
-    )]
-    pub fn default_formatter_behavior(platform: Platform) -> DateFormatterBehavior {
+    /// `Foundation.Locale.Script.hanTraditional`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hanTraditional"))]
+    pub fn han_traditional(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// Sets `Foundation.DateFormatter.defaultFormatterBehavior`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "defaultFormatterBehavior", set)
-    )]
-    pub fn set_default_formatter_behavior(platform: Platform, value: DateFormatterBehavior) {
-        let _ = value;
+    /// `Foundation.Locale.Script.hebrew`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hebrew"))]
+    pub fn hebrew(platform: Platform) -> LocaleScript {
         platform.never()
     }
 
-    /// `Foundation.DateFormatter.setLocalizedDateFormatFromTemplate(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setLocalizedDateFormatFromTemplate(_:)")
-    )]
-    pub fn set_localized_date_format_from_template(&self, date_format_template: &str) {
-        let _ = date_format_template;
-        match self.absent {}
+    /// `Foundation.Locale.Script.hiragana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hiragana"))]
+    pub fn hiragana(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 
-    /// `Foundation.DateFormatter.dateFormat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateFormat"))]
-    pub fn date_format(&self) -> Option<String> {
-        match self.absent {}
+    /// `Foundation.Locale.Script.japanese`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "japanese"))]
+    pub fn japanese(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.kannada`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "kannada"))]
+    pub fn kannada(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.katakana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "katakana"))]
+    pub fn katakana(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.khmer`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "khmer"))]
+    pub fn khmer(platform: Platform) -> LocaleScript {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Script.korean`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "korean"))]
+    pub fn korean(platform: Platform) -> LocaleScript {
+        platform.never()
     }
 }

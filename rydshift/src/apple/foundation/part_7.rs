@@ -3,219 +3,179 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl AttributedStringMarkdownSourcePosition {
-    /// `Foundation.AttributedString.MarkdownSourcePosition.startLine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startLine"))]
-    pub fn start_line(&self) -> isize {
+impl ByteCountFormatter {
+    /// Sets `Foundation.ByteCountFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
+    pub fn set_formatting_context(&self, value: FormatterContext) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.AttributedString.MarkdownSourcePosition.startColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startColumn"))]
-    pub fn start_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.MarkdownSourcePosition.endLine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endLine"))]
-    pub fn end_line(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.MarkdownSourcePosition.endColumn`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endColumn"))]
-    pub fn end_column(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.MarkdownSourcePosition.init(startLine:startColumn:endLine:endColumn:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(startLine:startColumn:endLine:endColumn:)")
-    )]
-    pub fn with_start_line_start_column_end_line_end_column(
-        platform: Platform,
-        start_line: isize,
-        start_column: isize,
-        end_line: isize,
-        end_column: isize,
-    ) -> AttributedStringMarkdownSourcePosition {
-        let _ = (start_line, start_column, end_line, end_column);
+    /// `Foundation.ByteCountFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<ByteCountFormatter> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.AttributedString.MarkdownSourcePosition.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.ByteCountFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> ByteCountFormatter {
+        platform.never()
     }
 }
 
-/// `Foundation.AttributedString.Runs`.
+/// `Foundation.ByteCountFormatter.CountStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.Runs")
+    rydshift_tool::apple(raw = "Foundation.ByteCountFormatter.CountStyle")
 )]
-pub struct AttributedStringRuns {
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ByteCountFormatterCountStyle(pub isize);
+
+impl ByteCountFormatterCountStyle {
+    /// `Foundation.ByteCountFormatter.CountStyle.file`.
+    pub const FILE: ByteCountFormatterCountStyle = ByteCountFormatterCountStyle(0);
+
+    /// `Foundation.ByteCountFormatter.CountStyle.memory`.
+    pub const MEMORY: ByteCountFormatterCountStyle = ByteCountFormatterCountStyle(1);
+
+    /// `Foundation.ByteCountFormatter.CountStyle.decimal`.
+    pub const DECIMAL: ByteCountFormatterCountStyle = ByteCountFormatterCountStyle(2);
+
+    /// `Foundation.ByteCountFormatter.CountStyle.binary`.
+    pub const BINARY: ByteCountFormatterCountStyle = ByteCountFormatterCountStyle(3);
+}
+
+/// `Foundation.ByteCountFormatter.Units`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.ByteCountFormatter.Units", options)
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ByteCountFormatterUnits(pub usize);
+
+impl std::ops::BitOr for ByteCountFormatterUnits {
+    type Output = ByteCountFormatterUnits;
+
+    fn bitor(self, other: ByteCountFormatterUnits) -> ByteCountFormatterUnits {
+        ByteCountFormatterUnits(self.0 | other.0)
+    }
+}
+
+impl ByteCountFormatterUnits {
+    /// `Foundation.ByteCountFormatter.Units.useBytes`.
+    pub const USE_BYTES: ByteCountFormatterUnits = ByteCountFormatterUnits(1);
+
+    /// `Foundation.ByteCountFormatter.Units.useKB`.
+    pub const USE_KB: ByteCountFormatterUnits = ByteCountFormatterUnits(2);
+
+    /// `Foundation.ByteCountFormatter.Units.useMB`.
+    pub const USE_MB: ByteCountFormatterUnits = ByteCountFormatterUnits(4);
+
+    /// `Foundation.ByteCountFormatter.Units.useGB`.
+    pub const USE_GB: ByteCountFormatterUnits = ByteCountFormatterUnits(8);
+
+    /// `Foundation.ByteCountFormatter.Units.useTB`.
+    pub const USE_TB: ByteCountFormatterUnits = ByteCountFormatterUnits(16);
+
+    /// `Foundation.ByteCountFormatter.Units.usePB`.
+    pub const USE_PB: ByteCountFormatterUnits = ByteCountFormatterUnits(32);
+
+    /// `Foundation.ByteCountFormatter.Units.useEB`.
+    pub const USE_EB: ByteCountFormatterUnits = ByteCountFormatterUnits(64);
+
+    /// `Foundation.ByteCountFormatter.Units.useZB`.
+    pub const USE_ZB: ByteCountFormatterUnits = ByteCountFormatterUnits(128);
+
+    /// `Foundation.ByteCountFormatter.Units.useYBOrHigher`.
+    pub const USE_YB_OR_HIGHER: ByteCountFormatterUnits = ByteCountFormatterUnits(65280);
+
+    /// `Foundation.ByteCountFormatter.Units.useAll`.
+    pub const USE_ALL: ByteCountFormatterUnits = ByteCountFormatterUnits(65535);
+}
+
+/// `Foundation.Calendar`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Calendar"))]
+pub struct Calendar {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AttributedStringRuns {
+impl Clone for Calendar {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl AttributedStringRuns {
-    /// `Foundation.AttributedString.Runs.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
+impl Calendar {
+    /// `Foundation.Calendar.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> Calendar {
+        platform.never()
     }
 
-    /// `Foundation.AttributedString.Runs.startIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
-    pub fn start_index(&self) -> AttributedStringRunsIndex {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.Runs.endIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
-    pub fn end_index(&self) -> AttributedStringRunsIndex {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.Runs.index(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
-    pub fn index_after(&self, i: &AttributedStringRunsIndex) -> AttributedStringRunsIndex {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.Runs.index(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
-    pub fn index_before(&self, i: &AttributedStringRunsIndex) -> AttributedStringRunsIndex {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.Runs.distance(from:to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(from:to:)"))]
-    pub fn distance(
-        &self,
-        start: &AttributedStringRunsIndex,
-        end: &AttributedStringRunsIndex,
-    ) -> isize {
-        let _ = (start, end);
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.Runs.index(_:offsetBy:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(_:offsetBy:)"))]
-    pub fn index_offset_by(
-        &self,
-        i: &AttributedStringRunsIndex,
-        distance: isize,
-    ) -> AttributedStringRunsIndex {
-        let _ = (i, distance);
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.Runs.index(_:offsetBy:limitedBy:)`.
+    /// `Foundation.Calendar.autoupdatingCurrent`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "index(_:offsetBy:limitedBy:)")
+        rydshift_tool::apple(static_property = "autoupdatingCurrent")
     )]
-    pub fn index_offset_by_limited_by(
-        &self,
-        i: &AttributedStringRunsIndex,
-        distance: isize,
-        limit: &AttributedStringRunsIndex,
-    ) -> Option<AttributedStringRunsIndex> {
-        let _ = (i, distance, limit);
+    pub fn autoupdating_current(platform: Platform) -> Calendar {
+        platform.never()
+    }
+
+    /// `Foundation.Calendar.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
         match self.absent {}
     }
 
-    /// `Foundation.AttributedString.Runs.subscript(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
-    pub fn get_attributed_string_runs_index(
-        &self,
-        position: &AttributedStringRunsIndex,
-    ) -> AttributedStringRunsRun {
-        let _ = position;
+    /// Sets `Foundation.Calendar.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&mut self, value: Option<&Locale>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.AttributedString.Runs.subscript(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(subscript = "subscript(_:)"))]
-    pub fn get_attributed_string_index(
-        &self,
-        position: &AttributedStringIndex,
-    ) -> AttributedStringRunsRun {
-        let _ = position;
-        match self.absent {}
-    }
-}
-
-/// `Foundation.AttributedString.Runs.Index`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.Runs.Index")
-)]
-pub struct AttributedStringRunsIndex {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AttributedStringRunsIndex {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.AttributedString.Runs.Run`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.Runs.Run")
-)]
-pub struct AttributedStringRunsRun {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AttributedStringRunsRun {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AttributedStringRunsRun {
-    /// `Foundation.AttributedString.Runs.Run.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// `Foundation.Calendar.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> TimeZone {
         match self.absent {}
     }
 
-    /// `Foundation.AttributedString.Runs.Run.attributes`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "attributes"))]
-    pub fn attributes(&self) -> AttributeContainer {
+    /// Sets `Foundation.Calendar.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
+    pub fn set_time_zone(&mut self, value: &TimeZone) {
+        let _ = value;
         match self.absent {}
     }
-}
 
-/// `Foundation.AttributedString.UnicodeScalarView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.UnicodeScalarView")
-)]
-pub struct AttributedStringUnicodeScalarView {
-    pub(crate) absent: Absent,
-}
+    /// `Foundation.Calendar.firstWeekday`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstWeekday"))]
+    pub fn first_weekday(&self) -> isize {
+        match self.absent {}
+    }
 
-impl Clone for AttributedStringUnicodeScalarView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// Sets `Foundation.Calendar.firstWeekday`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstWeekday", set))]
+    pub fn set_first_weekday(&mut self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Calendar.minimumDaysInFirstWeek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDaysInFirstWeek"))]
+    pub fn minimum_days_in_first_week(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Calendar.minimumDaysInFirstWeek`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumDaysInFirstWeek", set)
+    )]
+    pub fn set_minimum_days_in_first_week(&mut self, value: isize) {
+        let _ = value;
         match self.absent {}
     }
 }

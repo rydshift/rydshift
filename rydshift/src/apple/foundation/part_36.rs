@@ -3,181 +3,197 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DateFormatStyle {
-    /// `Foundation.Date.FormatStyle.second(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "second(_:)"))]
-    pub fn second(&self, format: &DateFormatStyleSymbolSecond) -> DateFormatStyle {
-        let _ = format;
-        match self.absent {}
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.belize`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "belize"))]
+    pub fn belize(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.secondFraction(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "secondFraction(_:)"))]
-    pub fn second_fraction(&self, format: &DateFormatStyleSymbolSecondFraction) -> DateFormatStyle {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.benin`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "benin"))]
+    pub fn benin(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.timeZone(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "timeZone(_:)"))]
-    pub fn time_zone_date_format_style_symbol_time_zone(
-        &self,
-        format: &DateFormatStyleSymbolTimeZone,
-    ) -> DateFormatStyle {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.bermuda`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bermuda"))]
+    pub fn bermuda(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &Date) -> String {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.Region.bhutan`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bhutan"))]
+    pub fn bhutan(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> DateFormatStyle {
-        let _ = locale;
-        match self.absent {}
+    /// `Foundation.Locale.Region.bolivia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bolivia"))]
+    pub fn bolivia(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.parse(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "parse(_:)", throws))]
-    pub fn parse(&self, value: &str) -> Result<Date, Error> {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.Locale.Region.bosniaHerzegovina`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bosniaHerzegovina"))]
+    pub fn bosnia_herzegovina(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.Locale.Region.botswana`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "botswana"))]
+    pub fn botswana(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.parseStrategy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "parseStrategy"))]
-    pub fn parse_strategy(&self) -> DateFormatStyle {
-        match self.absent {}
+    /// `Foundation.Locale.Region.bouvetIsland`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bouvetIsland"))]
+    pub fn bouvet_island(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.discreteInput(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discreteInput(before:)"))]
-    pub fn discrete_input_before(&self, input: &Date) -> Option<Date> {
-        let _ = input;
-        match self.absent {}
+    /// `Foundation.Locale.Region.brazil`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "brazil"))]
+    pub fn brazil(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.discreteInput(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discreteInput(after:)"))]
-    pub fn discrete_input_after(&self, input: &Date) -> Option<Date> {
-        let _ = input;
-        match self.absent {}
+    /// `Foundation.Locale.Region.britishVirginIslands`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "britishVirginIslands")
+    )]
+    pub fn british_virgin_islands(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 }
 
-impl DateFormatStyle {
-    /// `Foundation.Date.FormatStyle.input(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "input(before:)"))]
-    pub fn input_before(&self, input: &Date) -> Option<Date> {
-        let _ = input;
-        match self.absent {}
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.brunei`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "brunei"))]
+    pub fn brunei(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.input(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "input(after:)"))]
-    pub fn input_after(&self, input: &Date) -> Option<Date> {
-        let _ = input;
-        match self.absent {}
+    /// `Foundation.Locale.Region.bulgaria`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "bulgaria"))]
+    pub fn bulgaria(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.burkinaFaso`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "burkinaFaso"))]
+    pub fn burkina_faso(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.burundi`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "burundi"))]
+    pub fn burundi(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.cambodia`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cambodia"))]
+    pub fn cambodia(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.cameroon`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cameroon"))]
+    pub fn cameroon(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.canada`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "canada"))]
+    pub fn canada(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.canaryIslands`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "canaryIslands"))]
+    pub fn canary_islands(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.capeVerde`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "capeVerde"))]
+    pub fn cape_verde(platform: Platform) -> LocaleRegion {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Region.caribbeanNetherlands`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "caribbeanNetherlands")
+    )]
+    pub fn caribbean_netherlands(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 }
 
-/// `Foundation.Date.FormatStyle.Attributed`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.FormatStyle.Attributed")
-)]
-pub struct DateFormatStyleAttributed {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for DateFormatStyleAttributed {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl DateFormatStyleAttributed {
-    /// `Foundation.Date.FormatStyle.Attributed.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, value: &Date) -> AttributedString {
-        let _ = value;
-        match self.absent {}
+impl LocaleRegion {
+    /// `Foundation.Locale.Region.caymanIslands`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "caymanIslands"))]
+    pub fn cayman_islands(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale(&self, locale: &Locale) -> DateFormatStyleAttributed {
-        let _ = locale;
-        match self.absent {}
+    /// `Foundation.Locale.Region.centralAfricanRepublic`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "centralAfricanRepublic")
+    )]
+    pub fn central_african_republic(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
+    /// `Foundation.Locale.Region.ceutaMelilla`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ceutaMelilla"))]
+    pub fn ceuta_melilla(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.era(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "era(_:)"))]
-    pub fn era(&self, format: &DateFormatStyleSymbolEra) -> DateFormatStyleAttributed {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.chad`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "chad"))]
+    pub fn chad(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.year(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "year(_:)"))]
-    pub fn year(&self, format: &DateFormatStyleSymbolYear) -> DateFormatStyleAttributed {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.chagosArchipelago`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "chagosArchipelago"))]
+    pub fn chagos_archipelago(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.quarter(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "quarter(_:)"))]
-    pub fn quarter(&self, format: &DateFormatStyleSymbolQuarter) -> DateFormatStyleAttributed {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.chile`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "chile"))]
+    pub fn chile(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.month(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "month(_:)"))]
-    pub fn month(&self, format: &DateFormatStyleSymbolMonth) -> DateFormatStyleAttributed {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.chinaMainland`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "chinaMainland"))]
+    pub fn china_mainland(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.week(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "week(_:)"))]
-    pub fn week(&self, format: &DateFormatStyleSymbolWeek) -> DateFormatStyleAttributed {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.christmasIsland`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "christmasIsland"))]
+    pub fn christmas_island(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.day(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "day(_:)"))]
-    pub fn day(&self, format: &DateFormatStyleSymbolDay) -> DateFormatStyleAttributed {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.clippertonIsland`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "clippertonIsland"))]
+    pub fn clipperton_island(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 
-    /// `Foundation.Date.FormatStyle.Attributed.dayOfYear(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dayOfYear(_:)"))]
-    pub fn day_of_year(
-        &self,
-        format: &DateFormatStyleSymbolDayOfYear,
-    ) -> DateFormatStyleAttributed {
-        let _ = format;
-        match self.absent {}
+    /// `Foundation.Locale.Region.cocosIslands`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cocosIslands"))]
+    pub fn cocos_islands(platform: Platform) -> LocaleRegion {
+        platform.never()
     }
 }

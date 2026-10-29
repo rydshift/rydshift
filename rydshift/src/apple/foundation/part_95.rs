@@ -3,191 +3,221 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.martinique`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "martinique"))]
-    pub fn martinique(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.mauritania`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mauritania"))]
-    pub fn mauritania(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.mauritius`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mauritius"))]
-    pub fn mauritius(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.mayotte`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mayotte"))]
-    pub fn mayotte(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.mexico`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mexico"))]
-    pub fn mexico(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.micronesia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "micronesia"))]
-    pub fn micronesia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.moldova`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "moldova"))]
-    pub fn moldova(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.monaco`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "monaco"))]
-    pub fn monaco(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.mongolia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mongolia"))]
-    pub fn mongolia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.montenegro`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "montenegro"))]
-    pub fn montenegro(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-}
-
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.montserrat`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "montserrat"))]
-    pub fn montserrat(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.morocco`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "morocco"))]
-    pub fn morocco(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.mozambique`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "mozambique"))]
-    pub fn mozambique(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.myanmar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "myanmar"))]
-    pub fn myanmar(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.namibia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "namibia"))]
-    pub fn namibia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.nauru`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nauru"))]
-    pub fn nauru(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.nepal`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nepal"))]
-    pub fn nepal(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.netherlands`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "netherlands"))]
-    pub fn netherlands(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.newCaledonia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newCaledonia"))]
-    pub fn new_caledonia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.newZealand`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "newZealand"))]
-    pub fn new_zealand(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-}
-
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.nicaragua`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nicaragua"))]
-    pub fn nicaragua(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.niger`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "niger"))]
-    pub fn niger(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.nigeria`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "nigeria"))]
-    pub fn nigeria(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.niue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "niue"))]
-    pub fn niue(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.norfolkIsland`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "norfolkIsland"))]
-    pub fn norfolk_island(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.northernMarianaIslands`.
+impl Progress {
+    /// `Foundation.Progress.isOld`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "northernMarianaIslands")
+        rydshift_tool::apple(property = "isOld", available = "macOS 15.0")
     )]
-    pub fn northern_mariana_islands(platform: Platform) -> LocaleRegion {
+    pub fn is_old(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Progress {
+        platform.never()
+    }
+}
+
+/// `Foundation.RelativeDateTimeFormatter`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.RelativeDateTimeFormatter")
+)]
+pub struct RelativeDateTimeFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for RelativeDateTimeFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl RelativeDateTimeFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.RelativeDateTimeFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<RelativeDateTimeFormatter> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &RelativeDateTimeFormatter) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl RelativeDateTimeFormatter {
+    /// `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle"))]
+    pub fn date_time_style(&self) -> RelativeDateTimeFormatterDateTimeStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.RelativeDateTimeFormatter.dateTimeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateTimeStyle", set))]
+    pub fn set_date_time_style(&self, value: RelativeDateTimeFormatterDateTimeStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.RelativeDateTimeFormatter.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
+    pub fn units_style(&self) -> RelativeDateTimeFormatterUnitsStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.RelativeDateTimeFormatter.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
+    pub fn set_units_style(&self, value: RelativeDateTimeFormatterUnitsStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.RelativeDateTimeFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
+    pub fn formatting_context(&self) -> FormatterContext {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.RelativeDateTimeFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
+    pub fn set_formatting_context(&self, value: FormatterContext) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.RelativeDateTimeFormatter.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.RelativeDateTimeFormatter.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&self, value: Option<&Calendar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.RelativeDateTimeFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.RelativeDateTimeFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl RelativeDateTimeFormatter {
+    /// `Foundation.RelativeDateTimeFormatter.localizedString(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "localizedString(from:)"))]
+    pub fn localized_string_from(&self, date_components: &DateComponents) -> String {
+        let _ = date_components;
+        match self.absent {}
+    }
+
+    /// `Foundation.RelativeDateTimeFormatter.localizedString(fromTimeInterval:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedString(fromTimeInterval:)")
+    )]
+    pub fn localized_string_from_time_interval(&self, time_interval: f64) -> String {
+        let _ = time_interval;
+        match self.absent {}
+    }
+
+    /// `Foundation.RelativeDateTimeFormatter.localizedString(for:relativeTo:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "localizedString(for:relativeTo:)")
+    )]
+    pub fn localized_string_for_relative_to(&self, date: &Date, reference_date: &Date) -> String {
+        let _ = (date, reference_date);
+        match self.absent {}
+    }
+
+    /// `Foundation.RelativeDateTimeFormatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
+        match self.absent {}
+    }
+
+    /// `Foundation.RelativeDateTimeFormatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<RelativeDateTimeFormatter> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.northMacedonia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "northMacedonia"))]
-    pub fn north_macedonia(platform: Platform) -> LocaleRegion {
+    /// `Foundation.RelativeDateTimeFormatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> RelativeDateTimeFormatter {
         platform.never()
     }
+}
 
-    /// `Foundation.Locale.Region.norway`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "norway"))]
-    pub fn norway(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+/// `Foundation.RelativeDateTimeFormatter.DateTimeStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.DateTimeStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct RelativeDateTimeFormatterDateTimeStyle(pub isize);
 
-    /// `Foundation.Locale.Region.oman`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "oman"))]
-    pub fn oman(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+impl RelativeDateTimeFormatterDateTimeStyle {
+    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.numeric`.
+    pub const NUMERIC: RelativeDateTimeFormatterDateTimeStyle =
+        RelativeDateTimeFormatterDateTimeStyle(0);
 
-    /// `Foundation.Locale.Region.pakistan`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "pakistan"))]
-    pub fn pakistan(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+    /// `Foundation.RelativeDateTimeFormatter.DateTimeStyle.named`.
+    pub const NAMED: RelativeDateTimeFormatterDateTimeStyle =
+        RelativeDateTimeFormatterDateTimeStyle(1);
+}
+
+/// `Foundation.RelativeDateTimeFormatter.UnitsStyle`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.RelativeDateTimeFormatter.UnitsStyle")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct RelativeDateTimeFormatterUnitsStyle(pub isize);
+
+impl RelativeDateTimeFormatterUnitsStyle {
+    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.full`.
+    pub const FULL: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(0);
+
+    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.spellOut`.
+    pub const SPELL_OUT: RelativeDateTimeFormatterUnitsStyle =
+        RelativeDateTimeFormatterUnitsStyle(1);
+
+    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.short`.
+    pub const SHORT: RelativeDateTimeFormatterUnitsStyle = RelativeDateTimeFormatterUnitsStyle(2);
+
+    /// `Foundation.RelativeDateTimeFormatter.UnitsStyle.abbreviated`.
+    pub const ABBREVIATED: RelativeDateTimeFormatterUnitsStyle =
+        RelativeDateTimeFormatterUnitsStyle(3);
 }

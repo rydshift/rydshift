@@ -3,191 +3,227 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Date {
-    /// `Foundation.Date.ISO8601Format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "ISO8601Format(_:)"))]
-    pub fn iso8601_format(&self, style: &DateIso8601FormatStyle) -> String {
-        let _ = style;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.formatted(date:time:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted(date:time:)"))]
-    pub fn formatted_date_time(
-        &self,
-        date: &DateFormatStyleDateStyle,
-        time: &DateFormatStyleTimeStyle,
-    ) -> String {
-        let _ = (date, time);
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.formatted()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
-    pub fn formatted(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.timeIntervalBetween1970AndReferenceDate`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "timeIntervalBetween1970AndReferenceDate")
-    )]
-    pub fn time_interval_between1970_and_reference_date(platform: Platform) -> f64 {
+impl LocaleCollation {
+    /// `Foundation.Locale.Collation.init(stringLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
+    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleCollation {
+        let _ = value;
         platform.never()
     }
 
-    /// `Foundation.Date.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Date {
-        platform.never()
-    }
-
-    /// `Foundation.Date.init(timeIntervalSinceNow:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeIntervalSinceNow:)"))]
-    pub fn with_time_interval_since_now(platform: Platform, time_interval_since_now: f64) -> Date {
-        let _ = time_interval_since_now;
-        platform.never()
-    }
-
-    /// `Foundation.Date.init(timeIntervalSince1970:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeIntervalSince1970:)"))]
-    pub fn with_time_interval_since1970(platform: Platform, time_interval_since_1970: f64) -> Date {
-        let _ = time_interval_since_1970;
-        platform.never()
-    }
-
-    /// `Foundation.Date.init(timeInterval:since:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(timeInterval:since:)"))]
-    pub fn with_time_interval_since(platform: Platform, time_interval: f64, date: &Date) -> Date {
-        let _ = (time_interval, date);
-        platform.never()
-    }
-
-    /// `Foundation.Date.init(timeIntervalSinceReferenceDate:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(timeIntervalSinceReferenceDate:)")
-    )]
-    pub fn with_time_interval_since_reference_date(platform: Platform, ti: f64) -> Date {
-        let _ = ti;
-        platform.never()
-    }
-
-    /// `Foundation.Date.timeIntervalSince(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "timeIntervalSince(_:)"))]
-    pub fn time_interval_since(&self, date: &Date) -> f64 {
-        let _ = date;
-        match self.absent {}
-    }
-}
-
-impl Date {
-    /// `Foundation.Date.timeIntervalSinceNow`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeIntervalSinceNow"))]
-    pub fn time_interval_since_now(&self) -> f64 {
+    /// `Foundation.Locale.Collation.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.Date.timeIntervalSince1970`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeIntervalSince1970"))]
-    pub fn time_interval_since1970(&self) -> f64 {
+    /// Sets `Foundation.Locale.Collation.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&mut self, value: &str) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Date.addingTimeInterval(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addingTimeInterval(_:)"))]
-    pub fn adding_time_interval(&self, time_interval: f64) -> Date {
-        let _ = time_interval;
+    /// `Foundation.Locale.Collation.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.Date.addTimeInterval(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addTimeInterval(_:)"))]
-    pub fn add_time_interval(&mut self, time_interval: f64) {
-        let _ = time_interval;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.distantFuture`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "distantFuture"))]
-    pub fn distant_future(platform: Platform) -> Date {
+    /// `Foundation.Locale.Collation.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, identifier: &str) -> LocaleCollation {
+        let _ = identifier;
         platform.never()
     }
 
-    /// `Foundation.Date.distantPast`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "distantPast"))]
-    pub fn distant_past(platform: Platform) -> Date {
+    /// `Foundation.Locale.Collation.searchRules`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "searchRules"))]
+    pub fn search_rules(platform: Platform) -> LocaleCollation {
         platform.never()
     }
 
-    /// `Foundation.Date.now`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "now"))]
-    pub fn now(platform: Platform) -> Date {
+    /// `Foundation.Locale.Collation.standard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
+    pub fn standard(platform: Platform) -> LocaleCollation {
         platform.never()
     }
 
-    /// `Foundation.Date.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, other: &Date) -> ComparisonResult {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.hashValue`.
+    /// `Foundation.Locale.Collation.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.Date.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
+    /// `Foundation.Locale.Collation.availableCollations`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "availableCollations")
+    )]
+    pub fn available_collations(platform: Platform) -> Vec<LocaleCollation> {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Collation.availableCollations(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "availableCollations(for:)")
+    )]
+    pub fn available_collations_for(
+        platform: Platform,
+        language: &LocaleLanguage,
+    ) -> Vec<LocaleCollation> {
+        let _ = language;
+        platform.never()
     }
 }
 
-impl Date {
-    /// `Foundation.Date.distance(to:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "distance(to:)"))]
-    pub fn distance(&self, other: &Date) -> f64 {
-        let _ = other;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.advanced(by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "advanced(by:)"))]
-    pub fn advanced(&self, n: f64) -> Date {
-        let _ = n;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.description(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(with:)"))]
-    pub fn description_with(&self, locale: Option<&Locale>) -> String {
-        let _ = locale;
-        match self.absent {}
-    }
-}
-
-/// `Foundation.Date.AnchoredRelativeFormatStyle`.
+/// `Foundation.Locale.Components`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.Date.AnchoredRelativeFormatStyle")
+    rydshift_tool::apple(structure = "Foundation.Locale.Components")
 )]
-pub struct DateAnchoredRelativeFormatStyle {
+pub struct LocaleComponents {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DateAnchoredRelativeFormatStyle {
+impl Clone for LocaleComponents {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl LocaleComponents {
+    /// `Foundation.Locale.Components.languageComponents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "languageComponents"))]
+    pub fn language_components(&self) -> LocaleLanguageComponents {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.languageComponents`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "languageComponents", set))]
+    pub fn set_language_components(&mut self, value: &LocaleLanguageComponents) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Components.collation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collation"))]
+    pub fn collation(&self) -> Option<LocaleCollation> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.collation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collation", set))]
+    pub fn set_collation(&mut self, value: Option<&LocaleCollation>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Components.currency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currency"))]
+    pub fn currency(&self) -> Option<LocaleCurrency> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.currency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currency", set))]
+    pub fn set_currency(&mut self, value: Option<&LocaleCurrency>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Components.numberingSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberingSystem"))]
+    pub fn numbering_system(&self) -> Option<LocaleNumberingSystem> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.numberingSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberingSystem", set))]
+    pub fn set_numbering_system(&mut self, value: Option<&LocaleNumberingSystem>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Components.firstDayOfWeek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstDayOfWeek"))]
+    pub fn first_day_of_week(&self) -> Option<LocaleWeekday> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.firstDayOfWeek`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstDayOfWeek", set))]
+    pub fn set_first_day_of_week(&mut self, value: Option<LocaleWeekday>) {
+        let _ = value;
+        match self.absent {}
+    }
+}
+
+impl LocaleComponents {
+    /// `Foundation.Locale.Components.hourCycle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hourCycle"))]
+    pub fn hour_cycle(&self) -> Option<LocaleHourCycle> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.hourCycle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hourCycle", set))]
+    pub fn set_hour_cycle(&mut self, value: Option<LocaleHourCycle>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Components.measurementSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementSystem"))]
+    pub fn measurement_system(&self) -> Option<LocaleMeasurementSystem> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.measurementSystem`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "measurementSystem", set))]
+    pub fn set_measurement_system(&mut self, value: Option<&LocaleMeasurementSystem>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Components.region`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "region"))]
+    pub fn region(&self) -> Option<LocaleRegion> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.region`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "region", set))]
+    pub fn set_region(&mut self, value: Option<&LocaleRegion>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Components.subdivision`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subdivision"))]
+    pub fn subdivision(&self) -> Option<LocaleSubdivision> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.subdivision`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subdivision", set))]
+    pub fn set_subdivision(&mut self, value: Option<&LocaleSubdivision>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Components.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Components.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
+    pub fn set_time_zone(&mut self, value: Option<&TimeZone>) {
+        let _ = value;
         match self.absent {}
     }
 }

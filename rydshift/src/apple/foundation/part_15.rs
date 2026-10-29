@@ -3,230 +3,205 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl CachedUrlResponse {
-    /// `Foundation.CachedURLResponse.init(response:data:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(response:data:)"))]
-    pub fn with_response_data(
-        platform: Platform,
-        response: &UrlResponse,
-        data: &[u8],
-    ) -> CachedUrlResponse {
-        let _ = (response, data);
-        platform.never()
-    }
+impl DateComponentsFormatterUnitsStyle {
+    /// `Foundation.DateComponentsFormatter.UnitsStyle.positional`.
+    pub const POSITIONAL: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(0);
 
-    /// `Foundation.CachedURLResponse.response`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "response"))]
-    pub fn response(&self) -> UrlResponse {
-        match self.absent {}
-    }
+    /// `Foundation.DateComponentsFormatter.UnitsStyle.abbreviated`.
+    pub const ABBREVIATED: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(1);
 
-    /// `Foundation.CachedURLResponse.data`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "data"))]
-    pub fn data(&self) -> Vec<u8> {
-        match self.absent {}
-    }
+    /// `Foundation.DateComponentsFormatter.UnitsStyle.short`.
+    pub const SHORT: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(2);
 
-    /// `Foundation.CachedURLResponse.storagePolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "storagePolicy"))]
-    pub fn storage_policy(&self) -> UrlCacheStoragePolicy {
-        match self.absent {}
-    }
+    /// `Foundation.DateComponentsFormatter.UnitsStyle.full`.
+    pub const FULL: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(3);
 
-    /// `Foundation.CachedURLResponse.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<CachedUrlResponse> {
-        let _ = coder;
-        platform.never()
-    }
+    /// `Foundation.DateComponentsFormatter.UnitsStyle.spellOut`.
+    pub const SPELL_OUT: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(4);
 
-    /// `Foundation.CachedURLResponse.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> CachedUrlResponse {
-        platform.never()
-    }
+    /// `Foundation.DateComponentsFormatter.UnitsStyle.brief`.
+    pub const BRIEF: DateComponentsFormatterUnitsStyle = DateComponentsFormatterUnitsStyle(5);
+}
 
-    /// `Foundation.CachedURLResponse.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
+/// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(
+        raw = "Foundation.DateComponentsFormatter.ZeroFormattingBehavior",
+        options
+    )
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct DateComponentsFormatterZeroFormattingBehavior(pub usize);
 
-    /// `Foundation.CachedURLResponse.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
-        platform.never()
+impl std::ops::BitOr for DateComponentsFormatterZeroFormattingBehavior {
+    type Output = DateComponentsFormatterZeroFormattingBehavior;
+
+    fn bitor(
+        self,
+        other: DateComponentsFormatterZeroFormattingBehavior,
+    ) -> DateComponentsFormatterZeroFormattingBehavior {
+        DateComponentsFormatterZeroFormattingBehavior(self.0 | other.0)
     }
 }
 
-/// `Foundation.Calendar`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Calendar"))]
-pub struct Calendar {
+impl DateComponentsFormatterZeroFormattingBehavior {
+    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.default`.
+    pub const DEFAULT: DateComponentsFormatterZeroFormattingBehavior =
+        DateComponentsFormatterZeroFormattingBehavior(1);
+
+    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.dropLeading`.
+    pub const DROP_LEADING: DateComponentsFormatterZeroFormattingBehavior =
+        DateComponentsFormatterZeroFormattingBehavior(2);
+
+    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.dropMiddle`.
+    pub const DROP_MIDDLE: DateComponentsFormatterZeroFormattingBehavior =
+        DateComponentsFormatterZeroFormattingBehavior(4);
+
+    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.dropTrailing`.
+    pub const DROP_TRAILING: DateComponentsFormatterZeroFormattingBehavior =
+        DateComponentsFormatterZeroFormattingBehavior(8);
+
+    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.dropAll`.
+    pub const DROP_ALL: DateComponentsFormatterZeroFormattingBehavior =
+        DateComponentsFormatterZeroFormattingBehavior(14);
+
+    /// `Foundation.DateComponentsFormatter.ZeroFormattingBehavior.pad`.
+    pub const PAD: DateComponentsFormatterZeroFormattingBehavior =
+        DateComponentsFormatterZeroFormattingBehavior(65536);
+}
+
+/// `Foundation.DateFormatter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.DateFormatter"))]
+pub struct DateFormatter {
     pub(crate) absent: Absent,
 }
 
-impl Clone for Calendar {
+impl Clone for DateFormatter {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl Calendar {
-    /// `Foundation.Calendar.current`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
-    pub fn current(platform: Platform) -> Calendar {
-        platform.never()
-    }
-
-    /// `Foundation.Calendar.autoupdatingCurrent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "autoupdatingCurrent")
-    )]
-    pub fn autoupdating_current(platform: Platform) -> Calendar {
-        platform.never()
-    }
-
-    /// `Foundation.Calendar.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Option<Locale> {
+impl DateFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Calendar.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: Option<&Locale>) {
-        let _ = value;
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
-    pub fn time_zone(&self) -> TimeZone {
-        match self.absent {}
+    /// The value, where `object` is a `Foundation.DateFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<DateFormatter> {
+        let _ = object;
+        None
     }
 
-    /// Sets `Foundation.Calendar.timeZone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
-    pub fn set_time_zone(&mut self, value: &TimeZone) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.firstWeekday`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstWeekday"))]
-    pub fn first_weekday(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Calendar.firstWeekday`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "firstWeekday", set))]
-    pub fn set_first_weekday(&mut self, value: isize) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.minimumDaysInFirstWeek`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumDaysInFirstWeek"))]
-    pub fn minimum_days_in_first_week(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Calendar.minimumDaysInFirstWeek`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "minimumDaysInFirstWeek", set)
-    )]
-    pub fn set_minimum_days_in_first_week(&mut self, value: isize) {
-        let _ = value;
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &DateFormatter) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }
 
-impl Calendar {
-    /// `Foundation.Calendar.date(byAdding:to:wrappingComponents:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "date(byAdding:to:wrappingComponents:)")
-    )]
-    pub fn date_by_adding_to_wrapping_components(
-        &self,
-        components: &DateComponents,
-        date: &Date,
-        wrapping_components: bool,
-    ) -> Option<Date> {
-        let _ = (components, date, wrapping_components);
+impl DateFormatter {
+    /// `Foundation.DateFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
+    pub fn formatting_context(&self) -> FormatterContext {
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.date(from:)`.
+    /// Sets `Foundation.DateFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
+    pub fn set_formatting_context(&self, value: FormatterContext) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string(&self, date: &Date) -> String {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.date(from:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(from:)"))]
-    pub fn date_from(&self, components: &DateComponents) -> Option<Date> {
-        let _ = components;
+    pub fn date(&self, string: &str) -> Option<Date> {
+        let _ = string;
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.dateComponents(in:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "dateComponents(in:from:)"))]
-    pub fn date_components(&self, time_zone: &TimeZone, date: &Date) -> DateComponents {
-        let _ = (time_zone, date);
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.startOfDay(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "startOfDay(for:)"))]
-    pub fn start_of_day(&self, date: &Date) -> Date {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.isDate(_:inSameDayAs:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDate(_:inSameDayAs:)"))]
-    pub fn is_date(&self, date_1: &Date, date_2: &Date) -> bool {
-        let _ = (date_1, date_2);
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.isDateInToday(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInToday(_:)"))]
-    pub fn is_date_in_today(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.isDateInYesterday(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInYesterday(_:)"))]
-    pub fn is_date_in_yesterday(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.isDateInTomorrow(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInTomorrow(_:)"))]
-    pub fn is_date_in_tomorrow(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.isDateInWeekend(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDateInWeekend(_:)"))]
-    pub fn is_date_in_weekend(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.dateIntervalOfWeekend(containing:)`.
+    /// `Foundation.DateFormatter.localizedString(from:dateStyle:timeStyle:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "dateIntervalOfWeekend(containing:)")
+        rydshift_tool::apple(static_method = "localizedString(from:dateStyle:timeStyle:)")
     )]
-    pub fn date_interval_of_weekend(&self, date: &Date) -> Option<DateInterval> {
-        let _ = date;
+    pub fn localized_string(
+        platform: Platform,
+        date: &Date,
+        dstyle: DateFormatterStyle,
+        tstyle: DateFormatterStyle,
+    ) -> String {
+        let _ = (date, dstyle, tstyle);
+        platform.never()
+    }
+
+    /// `Foundation.DateFormatter.dateFormat(fromTemplate:options:locale:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "dateFormat(fromTemplate:options:locale:)")
+    )]
+    pub fn date_format_from_template_options_locale(
+        platform: Platform,
+        tmplate: &str,
+        opts: isize,
+        locale: Option<&Locale>,
+    ) -> Option<String> {
+        let _ = (tmplate, opts, locale);
+        platform.never()
+    }
+
+    /// `Foundation.DateFormatter.defaultFormatterBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultFormatterBehavior")
+    )]
+    pub fn default_formatter_behavior(platform: Platform) -> DateFormatterBehavior {
+        platform.never()
+    }
+
+    /// Sets `Foundation.DateFormatter.defaultFormatterBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "defaultFormatterBehavior", set)
+    )]
+    pub fn set_default_formatter_behavior(platform: Platform, value: DateFormatterBehavior) {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.DateFormatter.setLocalizedDateFormatFromTemplate(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setLocalizedDateFormatFromTemplate(_:)")
+    )]
+    pub fn set_localized_date_format_from_template(&self, date_format_template: &str) {
+        let _ = date_format_template;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.dateFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateFormat"))]
+    pub fn date_format(&self) -> Option<String> {
         match self.absent {}
     }
 }

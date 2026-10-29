@@ -3,179 +3,156 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl AttributedString {
-    /// `Foundation.AttributedString.characters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characters"))]
-    pub fn characters(&self) -> AttributedStringCharacterView {
+impl Bundle {
+    /// `Foundation.Bundle.preflight()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "preflight()", throws))]
+    pub fn preflight(&self) -> Result<(), Error> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.AttributedString.characters`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "characters", set))]
-    pub fn set_characters(&mut self, value: &AttributedStringCharacterView) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.runs`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runs"))]
-    pub fn runs(&self) -> AttributedStringRuns {
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.unicodeScalars`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unicodeScalars"))]
-    pub fn unicode_scalars(&self) -> AttributedStringUnicodeScalarView {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.AttributedString.unicodeScalars`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unicodeScalars", set))]
-    pub fn set_unicode_scalars(&mut self, value: &AttributedStringUnicodeScalarView) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributedString.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new_ns_attributed_string(
-        platform: Platform,
-        ns_str: &NsAttributedString,
-    ) -> AttributedString {
-        let _ = ns_str;
-        platform.never()
-    }
-
-    /// `Foundation.AttributedString.init(localized:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(localized:)"))]
-    pub fn with_localized(
-        platform: Platform,
-        resource: &LocalizedStringResource,
-    ) -> AttributedString {
-        let _ = resource;
-        platform.never()
-    }
-
-    /// `Foundation.AttributedString.init(localized:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(localized:options:)"))]
-    pub fn with_localized_options(
-        platform: Platform,
-        resource: &LocalizedStringResource,
-        options: &AttributedStringLocalizationOptions,
-    ) -> AttributedString {
-        let _ = (resource, options);
-        platform.never()
-    }
-
-    /// `Foundation.AttributedString.init(markdown:options:baseURL:)`.
+    /// `Foundation.Bundle.loadAndReturnError()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(markdown:options:baseURL:)", throws)
+        rydshift_tool::apple(method = "loadAndReturnError()", throws)
     )]
-    pub fn with_markdown_options_base_url_str(
-        platform: Platform,
-        markdown: &str,
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<AttributedString, Error> {
-        let _ = (markdown, options, base_url);
-        platform.never()
+    pub fn load_and_return_error(&self) -> Result<(), Error> {
+        match self.absent {}
     }
 
-    /// `Foundation.AttributedString.init(markdown:options:baseURL:)`.
+    /// `Foundation.Bundle.bundleURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundleURL"))]
+    pub fn bundle_url(&self) -> Url {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.resourceURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourceURL"))]
+    pub fn resource_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.executableURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executableURL"))]
+    pub fn executable_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.url(forAuxiliaryExecutable:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(markdown:options:baseURL:)", throws)
+        rydshift_tool::apple(method = "url(forAuxiliaryExecutable:)")
     )]
-    pub fn with_markdown_options_base_url_u8(
-        platform: Platform,
-        markdown: &[u8],
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<AttributedString, Error> {
-        let _ = (markdown, options, base_url);
-        platform.never()
+    pub fn url_for_auxiliary_executable(&self, executable_name: &str) -> Option<Url> {
+        let _ = executable_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.privateFrameworksURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "privateFrameworksURL"))]
+    pub fn private_frameworks_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.sharedFrameworksURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharedFrameworksURL"))]
+    pub fn shared_frameworks_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.sharedSupportURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharedSupportURL"))]
+    pub fn shared_support_url(&self) -> Option<Url> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.builtInPlugInsURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "builtInPlugInsURL"))]
+    pub fn built_in_plug_ins_url(&self) -> Option<Url> {
+        match self.absent {}
     }
 }
 
-impl AttributedString {
-    /// `Foundation.AttributedString.init(contentsOf:options:baseURL:)`.
+impl Bundle {
+    /// `Foundation.Bundle.bundlePath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "bundlePath"))]
+    pub fn bundle_path(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.resourcePath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "resourcePath"))]
+    pub fn resource_path(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.executablePath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "executablePath"))]
+    pub fn executable_path(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.path(forAuxiliaryExecutable:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(init = "init(contentsOf:options:baseURL:)", throws)
+        rydshift_tool::apple(method = "path(forAuxiliaryExecutable:)")
     )]
-    pub fn with_contents_of_options_base_url(
+    pub fn path_for_auxiliary_executable(&self, executable_name: &str) -> Option<String> {
+        let _ = executable_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.privateFrameworksPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "privateFrameworksPath"))]
+    pub fn private_frameworks_path(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.sharedFrameworksPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharedFrameworksPath"))]
+    pub fn shared_frameworks_path(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.sharedSupportPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "sharedSupportPath"))]
+    pub fn shared_support_path(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.builtInPlugInsPath`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "builtInPlugInsPath"))]
+    pub fn built_in_plug_ins_path(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// `Foundation.Bundle.url(forResource:withExtension:subdirectory:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "url(forResource:withExtension:subdirectory:in:)")
+    )]
+    pub fn url_for_resource_with_extension_subdirectory_in(
         platform: Platform,
-        url: &Url,
-        options: &AttributedStringMarkdownParsingOptions,
-        base_url: Option<&Url>,
-    ) -> Result<AttributedString, Error> {
-        let _ = (url, options, base_url);
+        name: Option<&str>,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+        bundle_url: &Url,
+    ) -> Option<Url> {
+        let _ = (name, ext, subpath, bundle_url);
         platform.never()
     }
 
-    /// `Foundation.AttributedString.inflected()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "inflected()"))]
-    pub fn inflected(&self) -> AttributedString {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.AttributedString.AttributeInvalidationCondition`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.AttributeInvalidationCondition")
-)]
-pub struct AttributedStringAttributeInvalidationCondition {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AttributedStringAttributeInvalidationCondition {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl AttributedStringAttributeInvalidationCondition {
-    /// `Foundation.AttributedString.AttributeInvalidationCondition.textChanged`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "textChanged"))]
-    pub fn text_changed(platform: Platform) -> AttributedStringAttributeInvalidationCondition {
+    /// `Foundation.Bundle.urls(forResourcesWithExtension:subdirectory:in:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "urls(forResourcesWithExtension:subdirectory:in:)")
+    )]
+    pub fn urls_for_resources_with_extension_subdirectory_in(
+        platform: Platform,
+        ext: Option<&str>,
+        subpath: Option<&str>,
+        bundle_url: &Url,
+    ) -> Option<Vec<Url>> {
+        let _ = (ext, subpath, bundle_url);
         platform.never()
-    }
-
-    /// `Foundation.AttributedString.AttributeInvalidationCondition.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.AttributedString.AttributeMergePolicy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.AttributedString.AttributeMergePolicy")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum AttributedStringAttributeMergePolicy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "keepNew"))]
-    KeepNew,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "keepCurrent"))]
-    KeepCurrent,
-}
-
-/// `Foundation.AttributedString.CharacterView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributedString.CharacterView")
-)]
-pub struct AttributedStringCharacterView {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for AttributedStringCharacterView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
     }
 }

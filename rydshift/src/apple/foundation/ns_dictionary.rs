@@ -39,12 +39,6 @@ impl NsDictionary {
 }
 
 impl NsDictionary {
-    /// `Foundation.NSDictionary.makeIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
-    pub fn make_iterator(&self) -> NsDictionaryIterator {
-        match self.absent {}
-    }
-
     /// `Foundation.NSDictionary.underestimatedCount`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "underestimatedCount"))]
     pub fn underestimated_count(&self) -> isize {
@@ -99,15 +93,15 @@ impl NsDictionary {
     pub fn file_system_number(&self) -> isize {
         match self.absent {}
     }
-}
 
-impl NsDictionary {
     /// `Foundation.NSDictionary.fileSystemFileNumber()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileSystemFileNumber()"))]
     pub fn file_system_file_number(&self) -> isize {
         match self.absent {}
     }
+}
 
+impl NsDictionary {
     /// `Foundation.NSDictionary.fileExtensionHidden()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "fileExtensionHidden()"))]
     pub fn file_extension_hidden(&self) -> bool {
@@ -150,15 +144,22 @@ impl NsDictionary {
         match self.absent {}
     }
 
-    /// `Foundation.NSDictionary.keyEnumerator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyEnumerator()"))]
-    pub fn key_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
     /// `Foundation.NSDictionary.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
     pub fn new(platform: Platform) -> NsDictionary {
         platform.never()
+    }
+
+    /// `Foundation.NSDictionary.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsDictionary> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSDictionary.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
     }
 }

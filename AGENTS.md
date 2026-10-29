@@ -465,9 +465,10 @@ code in the parity suite and the vanilla playground.
   back end cannot translate leaves its whole crate unwritten: its private modules, which the
   fixture modules share, and its `rydshift.toml` come with them, and its dependencies at a path
   are named from where the suite is.
-  `apple/` (`fixtures_apple`) calls Apple's bindings as `rydshift::apple::foundation` generates
-  them, over what Foundation does on every platform, and runs on the main actor; its `counts`
-  module binds a count as a `usize` by hand, which the generator never does. `appkit/`
+  `apple/` (`fixtures_apple`) calls Apple's bindings, over what Foundation does on every platform,
+  and runs on the main actor: those `rydshift::apple::foundation` generates, and what it calls of
+  Foundation's data types, which the generator leaves out, bound by hand in its `bound` module;
+  its `counts` module binds a count as a `usize` by hand, which the generator never does. `appkit/`
   (`fixtures_appkit`) calls AppKit's, on macOS alone. `swiftui/` (`fixtures_swiftui`) makes
   SwiftUI's views and an app over `rydshift::apple::swiftui`, type-checked by Swift.
   Natively no binding runs, so each entry of either runs through the back end alone and is held

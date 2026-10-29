@@ -3,176 +3,201 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl LocaleScript {
-    /// `Foundation.Locale.Script.lao`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "lao"))]
-    pub fn lao(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.latin`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latin"))]
-    pub fn latin(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.malayalam`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "malayalam"))]
-    pub fn malayalam(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.meiteiMayek`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "meiteiMayek"))]
-    pub fn meitei_mayek(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.myanmar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "myanmar"))]
-    pub fn myanmar(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.odia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "odia"))]
-    pub fn odia(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.olChiki`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "olChiki"))]
-    pub fn ol_chiki(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.sinhala`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sinhala"))]
-    pub fn sinhala(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.syriac`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "syriac"))]
-    pub fn syriac(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.tamil`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tamil"))]
-    pub fn tamil(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-}
-
-impl LocaleScript {
-    /// `Foundation.Locale.Script.telugu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "telugu"))]
-    pub fn telugu(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.thaana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thaana"))]
-    pub fn thaana(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.thai`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "thai"))]
-    pub fn thai(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.tibetan`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tibetan"))]
-    pub fn tibetan(platform: Platform) -> LocaleScript {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Script.isISOScript`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isISOScript"))]
-    pub fn is_iso_script(&self) -> bool {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.Locale.Subdivision`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Locale.Subdivision")
-)]
-pub struct LocaleSubdivision {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for LocaleSubdivision {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl LocaleSubdivision {
-    /// `Foundation.Locale.Subdivision.init(stringLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
-    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleSubdivision {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Subdivision.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
+impl UndoManager {
+    /// `Foundation.UndoManager.setActionName(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
+    pub fn set_action_name_option_localized_string_resource(
+        &self,
+        action_name_resource: Option<&LocalizedStringResource>,
+    ) {
+        let _ = action_name_resource;
         match self.absent {}
     }
 
-    /// Sets `Foundation.Locale.Subdivision.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&mut self, value: &str) {
+    /// `Foundation.UndoManager.beginUndoGrouping()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "beginUndoGrouping()"))]
+    pub fn begin_undo_grouping(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.endUndoGrouping()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "endUndoGrouping()"))]
+    pub fn end_undo_grouping(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.groupingLevel`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupingLevel"))]
+    pub fn grouping_level(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.disableUndoRegistration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "disableUndoRegistration()"))]
+    pub fn disable_undo_registration(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.enableUndoRegistration()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "enableUndoRegistration()"))]
+    pub fn enable_undo_registration(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.isUndoRegistrationEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoRegistrationEnabled"))]
+    pub fn is_undo_registration_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.groupsByEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent"))]
+    pub fn groups_by_event(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.UndoManager.groupsByEvent`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "groupsByEvent", set))]
+    pub fn set_groups_by_event(&self, value: bool) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.Subdivision.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Subdivision.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, identifier: &str) -> LocaleSubdivision {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Subdivision.subdivision(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "subdivision(for:)"))]
-    pub fn subdivision(platform: Platform, region: &LocaleRegion) -> LocaleSubdivision {
-        let _ = region;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Subdivision.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.UndoManager.levelsOfUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo"))]
+    pub fn levels_of_undo(&self) -> isize {
         match self.absent {}
     }
 }
 
-/// `Foundation.Locale.Variant`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Locale.Variant")
-)]
-pub struct LocaleVariant {
-    pub(crate) absent: Absent,
+impl UndoManager {
+    /// Sets `Foundation.UndoManager.levelsOfUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "levelsOfUndo", set))]
+    pub fn set_levels_of_undo(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.runLoopModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModes"))]
+    pub fn run_loop_modes(&self) -> Vec<RunLoopMode> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.UndoManager.runLoopModes`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "runLoopModes", set))]
+    pub fn set_run_loop_modes(&self, value: &[&RunLoopMode]) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undo()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undo()"))]
+    pub fn undo(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redo()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "redo()"))]
+    pub fn redo(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoNestedGroup()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "undoNestedGroup()"))]
+    pub fn undo_nested_group(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.canUndo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canUndo"))]
+    pub fn can_undo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.canRedo`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "canRedo"))]
+    pub fn can_redo(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoCount"))]
+    pub fn undo_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoCount"))]
+    pub fn redo_count(&self) -> isize {
+        match self.absent {}
+    }
 }
 
-impl Clone for LocaleVariant {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+impl UndoManager {
+    /// `Foundation.UndoManager.isUndoing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUndoing"))]
+    pub fn is_undoing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.isRedoing`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isRedoing"))]
+    pub fn is_redoing(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.removeAllActions()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllActions()"))]
+    pub fn remove_all_actions(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.removeAllActions(withTarget:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeAllActions(withTarget:)")
+    )]
+    pub fn remove_all_actions_with_target(&self, target: &NsObject) {
+        let _ = target;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.setActionIsDiscardable(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionIsDiscardable(_:)"))]
+    pub fn set_action_is_discardable(&self, discardable: bool) {
+        let _ = discardable;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoActionIsDiscardable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoActionIsDiscardable"))]
+    pub fn undo_action_is_discardable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoActionIsDiscardable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoActionIsDiscardable"))]
+    pub fn redo_action_is_discardable(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.undoActionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoActionName"))]
+    pub fn undo_action_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoActionName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoActionName"))]
+    pub fn redo_action_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.setActionName(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setActionName(_:)"))]
+    pub fn set_action_name_str(&self, action_name: &str) {
+        let _ = action_name;
         match self.absent {}
     }
 }

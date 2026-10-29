@@ -3,235 +3,219 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Morphology {
-    /// Sets `Foundation.Morphology.grammaticalPerson`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "grammaticalPerson", set))]
-    pub fn set_grammatical_person(&mut self, value: Option<MorphologyGrammaticalPerson>) {
+impl Url {
+    /// `Foundation.URL.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.init(fileReferenceLiteralResourceName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(fileReferenceLiteralResourceName:)")
+    )]
+    pub fn with_file_reference_literal_resource_name(platform: Platform, name: &str) -> Url {
+        let _ = name;
+        platform.never()
+    }
+
+    /// `Foundation.URL.formatted()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
+    pub fn formatted(&self) -> String {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.URLCache`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.URLCache"))]
+pub struct UrlCache {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for UrlCache {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl UrlCache {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLCache`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlCache> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlCache) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlCache {
+    /// `Foundation.URLCache.init(memoryCapacity:diskCapacity:directory:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(memoryCapacity:diskCapacity:directory:)")
+    )]
+    pub fn with_memory_capacity_disk_capacity_directory(
+        platform: Platform,
+        memory_capacity: isize,
+        disk_capacity: isize,
+        directory: Option<&Url>,
+    ) -> UrlCache {
+        let _ = (memory_capacity, disk_capacity, directory);
+        platform.never()
+    }
+
+    /// `Foundation.URLCache.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> UrlCache {
+        platform.never()
+    }
+
+    /// Sets `Foundation.URLCache.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared", set))]
+    pub fn set_shared(platform: Platform, value: &UrlCache) {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.URLCache.removeCachedResponse(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCachedResponse(for:)"))]
+    pub fn remove_cached_response_for_url_request(&self, request: &UrlRequest) {
+        let _ = request;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLCache.removeAllCachedResponses()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAllCachedResponses()"))]
+    pub fn remove_all_cached_responses(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URLCache.removeCachedResponses(since:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeCachedResponses(since:)")
+    )]
+    pub fn remove_cached_responses(&self, date: &Date) {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.URLCache.memoryCapacity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "memoryCapacity"))]
+    pub fn memory_capacity(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.URLCache.memoryCapacity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "memoryCapacity", set))]
+    pub fn set_memory_capacity(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Morphology.pronounType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronounType"))]
-    pub fn pronoun_type(&self) -> Option<MorphologyPronounType> {
+    /// `Foundation.URLCache.diskCapacity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "diskCapacity"))]
+    pub fn disk_capacity(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Morphology.pronounType`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pronounType", set))]
-    pub fn set_pronoun_type(&mut self, value: Option<MorphologyPronounType>) {
+    /// Sets `Foundation.URLCache.diskCapacity`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "diskCapacity", set))]
+    pub fn set_disk_capacity(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
+}
 
-    /// `Foundation.Morphology.determination`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "determination"))]
-    pub fn determination(&self) -> Option<MorphologyDetermination> {
+impl UrlCache {
+    /// `Foundation.URLCache.currentMemoryUsage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentMemoryUsage"))]
+    pub fn current_memory_usage(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Morphology.determination`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "determination", set))]
-    pub fn set_determination(&mut self, value: Option<MorphologyDetermination>) {
-        let _ = value;
+    /// `Foundation.URLCache.currentDiskUsage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "currentDiskUsage"))]
+    pub fn current_disk_usage(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.Morphology.definiteness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "definiteness"))]
-    pub fn definiteness(&self) -> Option<MorphologyDefiniteness> {
+    /// `Foundation.URLCache.removeCachedResponse(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCachedResponse(for:)"))]
+    pub fn remove_cached_response_for_url_session_data_task(&self, data_task: &UrlSessionDataTask) {
+        let _ = data_task;
         match self.absent {}
     }
 
-    /// Sets `Foundation.Morphology.definiteness`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "definiteness", set))]
-    pub fn set_definiteness(&mut self, value: Option<MorphologyDefiniteness>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Morphology.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.Morphology.isUnspecified`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isUnspecified"))]
-    pub fn is_unspecified(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Morphology.user`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "user"))]
-    pub fn user(platform: Platform) -> Morphology {
+    /// `Foundation.URLCache.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UrlCache {
         platform.never()
     }
 }
 
-/// `Foundation.Morphology.Definiteness`.
+/// `Foundation.URLCredentialStorage`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.Definiteness")
+    rydshift_tool::apple(class = "Foundation.URLCredentialStorage")
 )]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyDefiniteness {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "indefinite"))]
-    Indefinite,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "definite"))]
-    Definite,
-}
-
-/// `Foundation.Morphology.Determination`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.Determination")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyDetermination {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "independent"))]
-    Independent,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dependent"))]
-    Dependent,
-}
-
-/// `Foundation.Morphology.GrammaticalCase`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalCase")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyGrammaticalCase {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nominative"))]
-    Nominative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "accusative"))]
-    Accusative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "dative"))]
-    Dative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "genitive"))]
-    Genitive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "prepositional"))]
-    Prepositional,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "ablative"))]
-    Ablative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adessive"))]
-    Adessive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "allative"))]
-    Allative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "elative"))]
-    Elative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "illative"))]
-    Illative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "essive"))]
-    Essive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "inessive"))]
-    Inessive,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "locative"))]
-    Locative,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "translative"))]
-    Translative,
-}
-
-/// `Foundation.Morphology.GrammaticalGender`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalGender")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyGrammaticalGender {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "feminine"))]
-    Feminine,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "masculine"))]
-    Masculine,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "neuter"))]
-    Neuter,
-}
-
-/// `Foundation.Morphology.GrammaticalNumber`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalNumber")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyGrammaticalNumber {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "singular"))]
-    Singular,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "zero"))]
-    Zero,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "plural"))]
-    Plural,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralTwo"))]
-    PluralTwo,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralFew"))]
-    PluralFew,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pluralMany"))]
-    PluralMany,
-}
-
-/// `Foundation.Morphology.GrammaticalPerson`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.GrammaticalPerson")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyGrammaticalPerson {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "first"))]
-    First,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "second"))]
-    Second,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "third"))]
-    Third,
-}
-
-/// `Foundation.Morphology.PartOfSpeech`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Morphology.PartOfSpeech")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum MorphologyPartOfSpeech {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "determiner"))]
-    Determiner,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "pronoun"))]
-    Pronoun,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "letter"))]
-    Letter,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adverb"))]
-    Adverb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "particle"))]
-    Particle,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adjective"))]
-    Adjective,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "adposition"))]
-    Adposition,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "verb"))]
-    Verb,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "noun"))]
-    Noun,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "conjunction"))]
-    Conjunction,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "numeral"))]
-    Numeral,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "interjection"))]
-    Interjection,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "preposition"))]
-    Preposition,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "abbreviation"))]
-    Abbreviation,
-}
-
-/// `Foundation.Morphology.Pronoun`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Morphology.Pronoun")
-)]
-pub struct MorphologyPronoun {
+pub struct UrlCredentialStorage {
     pub(crate) absent: Absent,
 }
 
-impl Clone for MorphologyPronoun {
+impl Clone for UrlCredentialStorage {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
+    }
+}
+
+impl UrlCredentialStorage {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.URLCredentialStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<UrlCredentialStorage> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &UrlCredentialStorage) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UrlCredentialStorage {
+    /// `Foundation.URLCredentialStorage.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> UrlCredentialStorage {
+        platform.never()
+    }
+
+    /// `Foundation.URLCredentialStorage.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UrlCredentialStorage {
+        platform.never()
     }
 }

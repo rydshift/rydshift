@@ -39,12 +39,6 @@ impl NsArray {
 }
 
 impl NsArray {
-    /// `Foundation.NSArray.makeIterator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "makeIterator()"))]
-    pub fn make_iterator(&self) -> NsFastEnumerationIterator {
-        match self.absent {}
-    }
-
     /// `Foundation.NSArray.underestimatedCount`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "underestimatedCount"))]
     pub fn underestimated_count(&self) -> isize {
@@ -103,9 +97,7 @@ impl NsArray {
         let _ = locale;
         match self.absent {}
     }
-}
 
-impl NsArray {
     /// `Foundation.NSArray.description(withLocale:indent:)`.
     #[cfg_attr(
         rydshift,
@@ -119,7 +111,9 @@ impl NsArray {
         let _ = (locale, level);
         match self.absent {}
     }
+}
 
+impl NsArray {
     /// `Foundation.NSArray.index(of:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(of:)"))]
     pub fn index_of(&self, an_object: &NsObject) -> isize {
@@ -158,18 +152,6 @@ impl NsArray {
         match self.absent {}
     }
 
-    /// `Foundation.NSArray.objectEnumerator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "objectEnumerator()"))]
-    pub fn object_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSArray.reverseObjectEnumerator()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "reverseObjectEnumerator()"))]
-    pub fn reverse_object_enumerator(&self) -> NsEnumerator {
-        match self.absent {}
-    }
-
     /// `Foundation.NSArray.sortedArrayHint`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "sortedArrayHint"))]
     pub fn sorted_array_hint(&self) -> Vec<u8> {
@@ -181,5 +163,26 @@ impl NsArray {
     pub fn write(&self, url: &Url) -> Result<(), Error> {
         let _ = url;
         match self.absent {}
+    }
+
+    /// `Foundation.NSArray.init(object:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(object:)"))]
+    pub fn with_object(platform: Platform, an_object: &NsObject) -> NsArray {
+        let _ = an_object;
+        platform.never()
+    }
+
+    /// `Foundation.NSArray.init(array:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:)"))]
+    pub fn with_array_ns_object(platform: Platform, array: &[&NsObject]) -> NsArray {
+        let _ = array;
+        platform.never()
+    }
+
+    /// `Foundation.NSArray.init(array:copyItems:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(array:copyItems:)"))]
+    pub fn with_array_copy_items(platform: Platform, array: &[&NsObject], flag: bool) -> NsArray {
+        let _ = (array, flag);
+        platform.never()
     }
 }

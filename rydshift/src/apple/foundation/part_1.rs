@@ -165,28 +165,6 @@ impl AttributeContainer {
         platform.never()
     }
 
-    /// `Foundation.AttributeContainer.merge(_:mergePolicy:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "merge(_:mergePolicy:)"))]
-    pub fn merge(
-        &mut self,
-        other: &AttributeContainer,
-        merge_policy: AttributedStringAttributeMergePolicy,
-    ) {
-        let _ = (other, merge_policy);
-        match self.absent {}
-    }
-
-    /// `Foundation.AttributeContainer.merging(_:mergePolicy:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "merging(_:mergePolicy:)"))]
-    pub fn merging(
-        &self,
-        other: &AttributeContainer,
-        merge_policy: AttributedStringAttributeMergePolicy,
-    ) -> AttributeContainer {
-        let _ = (other, merge_policy);
-        match self.absent {}
-    }
-
     /// `Foundation.AttributeContainer.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
@@ -213,16 +191,32 @@ impl AttributeContainer {
     }
 }
 
-/// `Foundation.AttributeScopeCodableConfiguration`.
+/// `Foundation.AttributeScopes.FoundationAttributes`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.AttributeScopeCodableConfiguration")
+    rydshift_tool::apple(structure = "Foundation.AttributeScopes.FoundationAttributes")
 )]
-pub struct AttributeScopeCodableConfiguration {
+pub struct AttributeScopesFoundationAttributes {
     pub(crate) absent: Absent,
 }
 
-impl Clone for AttributeScopeCodableConfiguration {
+impl Clone for AttributeScopesFoundationAttributes {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.AttributedString`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.AttributedString")
+)]
+pub struct AttributedString {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for AttributedString {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}

@@ -19,11 +19,11 @@ use crate::apple::foundation::{
     AttributeScopesFoundationAttributes, AttributedString, AttributedStringMarkdownParsingOptions,
     Bundle, Calendar, CharacterSet, ComparisonResult, Date, DateComponents, DateInterval,
     FileWrapper, IndexPath, IndexSet, Locale, LocaleLanguage, LocalizedStringResource,
-    NsAttributedString, NsAttributedStringKey, NsCoder, NsDecimalNumber, NsExceptionName,
-    NsExtensionContext, NsFileVersion, NsIndexPath, NsItemProvider,
-    NsItemProviderRepresentationVisibility, NsMutableAttributedString, NsNotificationName,
-    NsNumber, NsObject, NsPredicate, NsRange, NsStringCompareOptions, NsUserActivity, NsValue,
-    Operation, OperationQueue, Progress, RunLoopMode, TimeZone, UndoManager, Url, Uuid,
+    NsAttributedString, NsAttributedStringKey, NsCoder, NsExceptionName, NsExtensionContext,
+    NsFileVersion, NsItemProvider, NsItemProviderRepresentationVisibility,
+    NsMutableAttributedString, NsNotificationName, NsNumber, NsObject, NsPredicate, NsRange,
+    NsStringCompareOptions, NsUserActivity, NsValue, Operation, OperationQueue, Progress,
+    RunLoopMode, TimeZone, UndoManager, Url, Uuid,
 };
 use crate::apple::host::{Absent, Error, MainThread, Platform};
 use crate::apple::task::Pending;

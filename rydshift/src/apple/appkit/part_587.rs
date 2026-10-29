@@ -3,218 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsExceptionName {
-    /// `Foundation.NSExceptionName.NSRTFPropertyStackOverflowException`.
+impl NsObject {
+    /// `ObjectiveC.NSObject.exposeBinding(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "NSRTFPropertyStackOverflowException",
-            module = "AppKit"
-        )
+        rydshift_tool::apple(static_method = "exposeBinding(_:)", module = "AppKit")
     )]
-    pub fn nsrtf_property_stack_overflow_exception(platform: Platform) -> NsExceptionName {
+    pub fn expose_binding(platform: Platform, binding: &NsBindingName) {
+        let _ = binding;
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.appKitIgnoredException`.
+    /// `ObjectiveC.NSObject.exposedBindings`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "appKitIgnoredException", module = "AppKit")
+        rydshift_tool::apple(property = "exposedBindings", module = "AppKit")
     )]
-    pub fn app_kit_ignored_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.badComparisonException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "badComparisonException", module = "AppKit")
-    )]
-    pub fn bad_comparison_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.imageCacheException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "imageCacheException", module = "AppKit")
-    )]
-    pub fn image_cache_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.nibLoadingException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "nibLoadingException", module = "AppKit")
-    )]
-    pub fn nib_loading_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.browserIllegalDelegateException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "browserIllegalDelegateException",
-            module = "AppKit"
-        )
-    )]
-    pub fn browser_illegal_delegate_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-}
-
-impl NsIndexPath {
-    /// `Foundation.NSIndexPath.init(forItem:inSection:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(forItem:inSection:)", module = "AppKit")
-    )]
-    pub fn with_for_item_in_section(
-        platform: Platform,
-        item: isize,
-        section: isize,
-    ) -> NsIndexPath {
-        let _ = (item, section);
-        platform.never()
-    }
-}
-
-impl NsItemProvider {
-    /// `Foundation.NSItemProvider.sourceFrame`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "sourceFrame", module = "AppKit")
-    )]
-    pub fn source_frame(&self) -> CgRect {
+    pub fn exposed_bindings(&self) -> Vec<NsBindingName> {
         match self.absent {}
     }
 
-    /// `Foundation.NSItemProvider.containerFrame`.
+    /// `ObjectiveC.NSObject.unbind(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "containerFrame", module = "AppKit")
+        rydshift_tool::apple(method = "unbind(_:)", module = "AppKit")
     )]
-    pub fn container_frame(&self) -> CgRect {
-        match self.absent {}
-    }
-}
-
-impl NsMutableAttributedString {
-    /// `Foundation.NSMutableAttributedString.updateAttachments(fromPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "updateAttachments(fromPath:)", module = "AppKit")
-    )]
-    pub fn update_attachments(&self, path: &str) {
-        let _ = path;
+    pub fn unbind(&self, binding: &NsBindingName) {
+        let _ = binding;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableAttributedString.fixFontAttribute(in:)`.
+    /// `ObjectiveC.NSObject.accessibilityIndex(ofChild:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fixFontAttribute(in:)", module = "AppKit")
+        rydshift_tool::apple(method = "accessibilityIndex(ofChild:)", module = "AppKit")
     )]
-    pub fn fix_font_attribute(&self, range: NsRange) {
-        let _ = range;
+    pub fn accessibility_index(&self, child: &NsObject) -> isize {
+        let _ = child;
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableAttributedString.fixParagraphStyleAttribute(in:)`.
+    /// `ObjectiveC.NSObject.accessibilityArrayAttributeCount(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "fixParagraphStyleAttribute(in:)", module = "AppKit")
+        rydshift_tool::apple(method = "accessibilityArrayAttributeCount(_:)", module = "AppKit")
     )]
-    pub fn fix_paragraph_style_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.fixAttachmentAttribute(in:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "fixAttachmentAttribute(in:)", module = "AppKit")
-    )]
-    pub fn fix_attachment_attribute(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.superscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "superscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn superscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.subscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "subscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn subscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.unscriptRange(_:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "unscriptRange(_:)", module = "AppKit")
-    )]
-    pub fn unscript_range(&self, range: NsRange) {
-        let _ = range;
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.applyFontTraits(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "applyFontTraits(_:range:)", module = "AppKit")
-    )]
-    pub fn apply_font_traits(&self, trait_mask: NsFontTraitMask, range: NsRange) {
-        let _ = (trait_mask, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.setAlignment(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setAlignment(_:range:)", module = "AppKit")
-    )]
-    pub fn set_alignment(&self, alignment: NsTextAlignment, range: NsRange) {
-        let _ = (alignment, range);
-        match self.absent {}
-    }
-
-    /// `Foundation.NSMutableAttributedString.setBaseWritingDirection(_:range:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "setBaseWritingDirection(_:range:)", module = "AppKit")
-    )]
-    pub fn set_base_writing_direction(
+    pub fn accessibility_array_attribute_count(
         &self,
-        writing_direction: NsWritingDirection,
-        range: NsRange,
-    ) {
-        let _ = (writing_direction, range);
+        attribute: &NsAccessibilityAttribute,
+    ) -> isize {
+        let _ = attribute;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.accessibilityNotifiesWhenDestroyed`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "accessibilityNotifiesWhenDestroyed", module = "AppKit")
+    )]
+    pub fn accessibility_notifies_when_destroyed(&self) -> bool {
         match self.absent {}
     }
 }
 
-impl NsMutableAttributedString {
-    /// `Foundation.NSMutableAttributedString.init(attachment:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(attachment:)"))]
-    pub fn with_attachment(
-        platform: Platform,
-        attachment: &NsTextAttachment,
-    ) -> NsMutableAttributedString {
-        let _ = attachment;
+impl RunLoopMode {
+    /// `Foundation.RunLoop.Mode.modalPanel`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "modalPanel", module = "AppKit")
+    )]
+    pub fn modal_panel(platform: Platform) -> RunLoopMode {
         platform.never()
     }
+
+    /// `Foundation.RunLoop.Mode.eventTracking`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "eventTracking", module = "AppKit")
+    )]
+    pub fn event_tracking(platform: Platform) -> RunLoopMode {
+        platform.never()
+    }
+}
+
+/// `AppKit.NSPerformService(_:_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSPerformService(_:_:)")
+)]
+pub fn ns_perform_service(
+    platform: Platform,
+    item_name: &str,
+    pboard: Option<&NsPasteboard>,
+) -> bool {
+    let _ = (item_name, pboard);
+    platform.never()
+}
+
+/// `AppKit.NSSetShowsServicesMenuItem(_:_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSSetShowsServicesMenuItem(_:_:)")
+)]
+pub fn ns_set_shows_services_menu_item(
+    platform: Platform,
+    item_name: &str,
+    enabled: bool,
+) -> isize {
+    let _ = (item_name, enabled);
+    platform.never()
+}
+
+/// `AppKit.NSShowsServicesMenuItem(_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSShowsServicesMenuItem(_:)")
+)]
+pub fn ns_shows_services_menu_item(platform: Platform, item_name: &str) -> bool {
+    let _ = item_name;
+    platform.never()
+}
+
+/// `AppKit.NSUpdateDynamicServices()`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSUpdateDynamicServices()")
+)]
+pub fn ns_update_dynamic_services(platform: Platform) {
+    platform.never()
+}
+
+/// `AppKit.NSDottedFrameRect(_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSDottedFrameRect(_:)")
+)]
+pub fn ns_dotted_frame_rect(platform: Platform, rect: CgRect) {
+    let _ = rect;
+    platform.never()
+}
+
+/// `AppKit.NSDrawButton(_:_:)`.
+#[cfg_attr(rydshift, rydshift_tool::apple(function = "AppKit.NSDrawButton(_:_:)"))]
+pub fn ns_draw_button(platform: Platform, rect: CgRect, clip_rect: CgRect) {
+    let _ = (rect, clip_rect);
+    platform.never()
+}
+
+/// `AppKit.NSDrawDarkBezel(_:_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSDrawDarkBezel(_:_:)")
+)]
+pub fn ns_draw_dark_bezel(platform: Platform, rect: CgRect, clip_rect: CgRect) {
+    let _ = (rect, clip_rect);
+    platform.never()
+}
+
+/// `AppKit.NSDrawGrayBezel(_:_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSDrawGrayBezel(_:_:)")
+)]
+pub fn ns_draw_gray_bezel(platform: Platform, rect: CgRect, clip_rect: CgRect) {
+    let _ = (rect, clip_rect);
+    platform.never()
+}
+
+/// `AppKit.NSDrawGroove(_:_:)`.
+#[cfg_attr(rydshift, rydshift_tool::apple(function = "AppKit.NSDrawGroove(_:_:)"))]
+pub fn ns_draw_groove(platform: Platform, rect: CgRect, clip_rect: CgRect) {
+    let _ = (rect, clip_rect);
+    platform.never()
+}
+
+/// `AppKit.NSDrawLightBezel(_:_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSDrawLightBezel(_:_:)")
+)]
+pub fn ns_draw_light_bezel(platform: Platform, rect: CgRect, clip_rect: CgRect) {
+    let _ = (rect, clip_rect);
+    platform.never()
+}
+
+/// `AppKit.NSDrawWhiteBezel(_:_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSDrawWhiteBezel(_:_:)")
+)]
+pub fn ns_draw_white_bezel(platform: Platform, rect: CgRect, clip_rect: CgRect) {
+    let _ = (rect, clip_rect);
+    platform.never()
+}
+
+/// `AppKit.NSDrawWindowBackground(_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSDrawWindowBackground(_:)")
+)]
+pub fn ns_draw_window_background(platform: Platform, rect: CgRect) {
+    let _ = rect;
+    platform.never()
+}
+
+/// `AppKit.NSEraseRect(_:)`.
+#[cfg_attr(rydshift, rydshift_tool::apple(function = "AppKit.NSEraseRect(_:)"))]
+pub fn ns_erase_rect(platform: Platform, rect: CgRect) {
+    let _ = rect;
+    platform.never()
+}
+
+/// `AppKit.NSIsControllerMarker(_:)`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(function = "AppKit.NSIsControllerMarker(_:)")
+)]
+pub fn ns_is_controller_marker(platform: Platform, object: Option<&NsObject>) -> bool {
+    let _ = object;
+    platform.never()
 }

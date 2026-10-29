@@ -3,190 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl FormatStyleCapitalizationContext {
-    /// `Foundation.FormatStyleCapitalizationContext.unknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
-    pub fn unknown(platform: Platform) -> FormatStyleCapitalizationContext {
-        platform.never()
-    }
-
-    /// `Foundation.FormatStyleCapitalizationContext.standalone`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standalone"))]
-    pub fn standalone(platform: Platform) -> FormatStyleCapitalizationContext {
-        platform.never()
-    }
-
-    /// `Foundation.FormatStyleCapitalizationContext.listItem`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "listItem"))]
-    pub fn list_item(platform: Platform) -> FormatStyleCapitalizationContext {
-        platform.never()
-    }
-
-    /// `Foundation.FormatStyleCapitalizationContext.beginningOfSentence`.
+impl NsNumber {
+    /// `Foundation.NSNumber.init(point:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "beginningOfSentence")
+        rydshift_tool::apple(init = "init(point:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn beginning_of_sentence(platform: Platform) -> FormatStyleCapitalizationContext {
+    pub fn with_point(platform: Platform, point: CgPoint) -> NsNumber {
+        let _ = point;
         platform.never()
     }
 
-    /// `Foundation.FormatStyleCapitalizationContext.middleOfSentence`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "middleOfSentence"))]
-    pub fn middle_of_sentence(platform: Platform) -> FormatStyleCapitalizationContext {
+    /// `Foundation.NSNumber.init(size:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(size:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_size(platform: Platform, size: CgSize) -> NsNumber {
+        let _ = size;
         platform.never()
     }
 
-    /// `Foundation.FormatStyleCapitalizationContext.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.Formatter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Formatter"))]
-pub struct Formatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for Formatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl Formatter {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.Formatter`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<Formatter> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &Formatter) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl Formatter {
-    /// `Foundation.Formatter.string(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
-    pub fn string(&self, obj: Option<&NsObject>) -> Option<String> {
-        let _ = obj;
-        match self.absent {}
-    }
-
-    /// `Foundation.Formatter.editingString(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "editingString(for:)"))]
-    pub fn editing_string(&self, obj: &NsObject) -> Option<String> {
-        let _ = obj;
-        match self.absent {}
-    }
-
-    /// `Foundation.Formatter.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Formatter> {
-        let _ = coder;
+    /// `Foundation.NSNumber.init(rect:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(rect:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_rect(platform: Platform, rect: CgRect) -> NsNumber {
+        let _ = rect;
         platform.never()
     }
 
-    /// `Foundation.Formatter.init()`.
+    /// `Foundation.NSNumber.init(edgeInsets:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(edgeInsets:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_edge_insets(platform: Platform, insets: NsEdgeInsets) -> NsNumber {
+        let _ = insets;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(range:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(range:)"))]
+    pub fn with_range(platform: Platform, range: NsRange) -> NsNumber {
+        let _ = range;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(nonretainedObject:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(nonretainedObject:)"))]
+    pub fn with_nonretained_object(platform: Platform, an_object: Option<&NsObject>) -> NsNumber {
+        let _ = an_object;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Formatter {
+    pub fn new(platform: Platform) -> NsNumber {
         platform.never()
     }
-
-    /// `Foundation.Formatter.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
-        let _ = coder;
-        match self.absent {}
-    }
 }
 
-/// `Foundation.Formatter.Context`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.Formatter.Context"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct FormatterContext(pub isize);
-
-impl FormatterContext {
-    /// `Foundation.Formatter.Context.unknown`.
-    pub const UNKNOWN: FormatterContext = FormatterContext(0);
-
-    /// `Foundation.Formatter.Context.dynamic`.
-    pub const DYNAMIC: FormatterContext = FormatterContext(1);
-
-    /// `Foundation.Formatter.Context.standalone`.
-    pub const STANDALONE: FormatterContext = FormatterContext(2);
-
-    /// `Foundation.Formatter.Context.listItem`.
-    pub const LIST_ITEM: FormatterContext = FormatterContext(3);
-
-    /// `Foundation.Formatter.Context.beginningOfSentence`.
-    pub const BEGINNING_OF_SENTENCE: FormatterContext = FormatterContext(4);
-
-    /// `Foundation.Formatter.Context.middleOfSentence`.
-    pub const MIDDLE_OF_SENTENCE: FormatterContext = FormatterContext(5);
-}
-
-/// `Foundation.Formatter.UnitStyle`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.Formatter.UnitStyle"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct FormatterUnitStyle(pub isize);
-
-impl FormatterUnitStyle {
-    /// `Foundation.Formatter.UnitStyle.short`.
-    pub const SHORT: FormatterUnitStyle = FormatterUnitStyle(1);
-
-    /// `Foundation.Formatter.UnitStyle.medium`.
-    pub const MEDIUM: FormatterUnitStyle = FormatterUnitStyle(2);
-
-    /// `Foundation.Formatter.UnitStyle.long`.
-    pub const LONG: FormatterUnitStyle = FormatterUnitStyle(3);
-}
-
-/// `Foundation.HTTPCookie`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.HTTPCookie"))]
-pub struct HttpCookie {
+/// `ObjectiveC.NSObject`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "ObjectiveC.NSObject"))]
+pub struct NsObject {
     pub(crate) absent: Absent,
 }
 
-impl Clone for HttpCookie {
+impl Clone for NsObject {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl HttpCookie {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.HTTPCookie`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<HttpCookie> {
-        let _ = object;
-        None
-    }
-
+impl NsObject {
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &HttpCookie) -> bool {
+    pub fn identical(&self, other: &NsObject) -> bool {
         let _ = other;
         match self.absent {}
+    }
+}
+
+impl NsObject {
+    /// `ObjectiveC.NSObject.className`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "className", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn class_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.classFallbacksForKeyedArchiver()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "classFallbacksForKeyedArchiver()")
+    )]
+    pub fn class_fallbacks_for_keyed_archiver(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.insertValue(_:at:inPropertyWithKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "insertValue(_:at:inPropertyWithKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn insert_value_at_in_property_with_key(&self, value: &NsObject, index: isize, key: &str) {
+        let _ = (value, index, key);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.removeValue(at:fromPropertyWithKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "removeValue(at:fromPropertyWithKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn remove_value(&self, index: isize, key: &str) {
+        let _ = (index, key);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.replaceValue(at:inPropertyWithKey:withValue:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "replaceValue(at:inPropertyWithKey:withValue:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn replace_value(&self, index: isize, key: &str, value: &NsObject) {
+        let _ = (index, key, value);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.insertValue(_:inPropertyWithKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "insertValue(_:inPropertyWithKey:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn insert_value_in_property_with_key(&self, value: &NsObject, key: &str) {
+        let _ = (value, key);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.removeObserver(_:forKeyPath:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeObserver(_:forKeyPath:)")
+    )]
+    pub fn remove_observer(&self, observer: &NsObject, key_path: &str) {
+        let _ = (observer, key_path);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.willChangeValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "willChangeValue(forKey:)"))]
+    pub fn will_change_value(&self, key: &str) {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.didChangeValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "didChangeValue(forKey:)"))]
+    pub fn did_change_value(&self, key: &str) {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.automaticallyNotifiesObservers(forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "automaticallyNotifiesObservers(forKey:)")
+    )]
+    pub fn automatically_notifies_observers(platform: Platform, key: &str) -> bool {
+        let _ = key;
+        platform.never()
     }
 }

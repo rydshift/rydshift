@@ -1,9 +1,11 @@
 //! A binding that throws: what it gives, or what it threw.
 
-use rydshift::apple::foundation::{
-    NsRange, NsRegularExpression, NsRegularExpressionMatchingOptions, NsRegularExpressionOptions,
-};
+use rydshift::apple::foundation::NsRange;
 use rydshift::apple::host::Platform;
+
+use crate::bound::{
+    NsRegularExpression, NsRegularExpressionMatchingOptions, NsRegularExpressionOptions,
+};
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {

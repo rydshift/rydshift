@@ -1,8 +1,10 @@
 //! Enums of Swift's whose cases hold nothing, as a Rust enum each way: one given back, and one
 //! handed over.
 
-use rydshift::apple::foundation::{Locale, Url, UrlDirectoryHint};
+use rydshift::apple::foundation::Locale;
 use rydshift::apple::host::Platform;
+
+use crate::bound::{FileUrl, UrlDirectoryHint};
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {
@@ -16,7 +18,7 @@ pub fn main() {
         UrlDirectoryHint::IsDirectory,
         UrlDirectoryHint::NotDirectory,
     ] {
-        let url = Url::with_file_path_directory_hint_relative_to(platform, "/tmp/a", hint, None);
+        let url = FileUrl::with_file_path(platform, "/tmp/a", hint, None);
         println!("{hint:?} {}", url.has_directory_path());
     }
 }

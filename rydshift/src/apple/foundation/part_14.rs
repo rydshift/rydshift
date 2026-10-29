@@ -3,202 +3,235 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl ByteCountFormatter {
-    /// Sets `Foundation.ByteCountFormatter.includesUnit`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesUnit", set))]
-    pub fn set_includes_unit(&self, value: bool) {
-        let _ = value;
+impl DateComponentsFormatter {
+    /// `Foundation.DateComponentsFormatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string_for(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatter.includesCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesCount"))]
-    pub fn includes_count(&self) -> bool {
+    /// `Foundation.DateComponentsFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string_from_date_components(&self, components: &DateComponents) -> Option<String> {
+        let _ = components;
         match self.absent {}
     }
 
-    /// Sets `Foundation.ByteCountFormatter.includesCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesCount", set))]
-    pub fn set_includes_count(&self, value: bool) {
-        let _ = value;
+    /// `Foundation.DateComponentsFormatter.string(from:to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:to:)"))]
+    pub fn string_from_to(&self, start_date: &Date, end_date: &Date) -> Option<String> {
+        let _ = (start_date, end_date);
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatter.includesActualByteCount`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "includesActualByteCount"))]
-    pub fn includes_actual_byte_count(&self) -> bool {
+    /// `Foundation.DateComponentsFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string_from_f64(&self, ti: f64) -> Option<String> {
+        let _ = ti;
         match self.absent {}
     }
 
-    /// Sets `Foundation.ByteCountFormatter.includesActualByteCount`.
+    /// `Foundation.DateComponentsFormatter.localizedString(from:unitsStyle:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "includesActualByteCount", set)
+        rydshift_tool::apple(static_method = "localizedString(from:unitsStyle:)")
     )]
-    pub fn set_includes_actual_byte_count(&self, value: bool) {
+    pub fn localized_string(
+        platform: Platform,
+        components: &DateComponents,
+        units_style: DateComponentsFormatterUnitsStyle,
+    ) -> Option<String> {
+        let _ = (components, units_style);
+        platform.never()
+    }
+
+    /// `Foundation.DateComponentsFormatter.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
+    pub fn units_style(&self) -> DateComponentsFormatterUnitsStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.unitsStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
+    pub fn set_units_style(&self, value: DateComponentsFormatterUnitsStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatter.isAdaptive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAdaptive"))]
-    pub fn is_adaptive(&self) -> bool {
+    /// `Foundation.DateComponentsFormatter.allowedUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits"))]
+    pub fn allowed_units(&self) -> NsCalendarUnit {
         match self.absent {}
     }
 
-    /// Sets `Foundation.ByteCountFormatter.isAdaptive`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isAdaptive", set))]
-    pub fn set_is_adaptive(&self, value: bool) {
+    /// Sets `Foundation.DateComponentsFormatter.allowedUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowedUnits", set))]
+    pub fn set_allowed_units(&self, value: NsCalendarUnit) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatter.zeroPadsFractionDigits`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zeroPadsFractionDigits"))]
-    pub fn zero_pads_fraction_digits(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.ByteCountFormatter.zeroPadsFractionDigits`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "zeroPadsFractionDigits", set)
-    )]
-    pub fn set_zero_pads_fraction_digits(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.ByteCountFormatter.formattingContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
-    pub fn formatting_context(&self) -> FormatterContext {
+    /// `Foundation.DateComponentsFormatter.zeroFormattingBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "zeroFormattingBehavior"))]
+    pub fn zero_formatting_behavior(&self) -> DateComponentsFormatterZeroFormattingBehavior {
         match self.absent {}
     }
 }
 
-impl ByteCountFormatter {
-    /// Sets `Foundation.ByteCountFormatter.formattingContext`.
+impl DateComponentsFormatter {
+    /// Sets `Foundation.DateComponentsFormatter.zeroFormattingBehavior`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "zeroFormattingBehavior", set)
+    )]
+    pub fn set_zero_formatting_behavior(
+        &self,
+        value: DateComponentsFormatterZeroFormattingBehavior,
+    ) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&self, value: Option<&Calendar>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.referenceDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referenceDate"))]
+    pub fn reference_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.referenceDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "referenceDate", set))]
+    pub fn set_reference_date(&self, value: Option<&Date>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.allowsFractionalUnits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "allowsFractionalUnits"))]
+    pub fn allows_fractional_units(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.allowsFractionalUnits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "allowsFractionalUnits", set)
+    )]
+    pub fn set_allows_fractional_units(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.maximumUnitCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumUnitCount"))]
+    pub fn maximum_unit_count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.maximumUnitCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "maximumUnitCount", set))]
+    pub fn set_maximum_unit_count(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.collapsesLargestUnit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collapsesLargestUnit"))]
+    pub fn collapses_largest_unit(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl DateComponentsFormatter {
+    /// Sets `Foundation.DateComponentsFormatter.collapsesLargestUnit`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "collapsesLargestUnit", set))]
+    pub fn set_collapses_largest_unit(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.includesApproximationPhrase`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "includesApproximationPhrase")
+    )]
+    pub fn includes_approximation_phrase(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.includesApproximationPhrase`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "includesApproximationPhrase", set)
+    )]
+    pub fn set_includes_approximation_phrase(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.includesTimeRemainingPhrase`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "includesTimeRemainingPhrase")
+    )]
+    pub fn includes_time_remaining_phrase(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.includesTimeRemainingPhrase`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "includesTimeRemainingPhrase", set)
+    )]
+    pub fn set_includes_time_remaining_phrase(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateComponentsFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
+    pub fn formatting_context(&self) -> FormatterContext {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateComponentsFormatter.formattingContext`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
     pub fn set_formatting_context(&self, value: FormatterContext) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.ByteCountFormatter.init(coder:)`.
+    /// `Foundation.DateComponentsFormatter.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<ByteCountFormatter> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<DateComponentsFormatter> {
         let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.ByteCountFormatter.init()`.
+    /// `Foundation.DateComponentsFormatter.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> ByteCountFormatter {
+    pub fn new(platform: Platform) -> DateComponentsFormatter {
         platform.never()
     }
 }
 
-/// `Foundation.ByteCountFormatter.CountStyle`.
+/// `Foundation.DateComponentsFormatter.UnitsStyle`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.ByteCountFormatter.CountStyle")
+    rydshift_tool::apple(raw = "Foundation.DateComponentsFormatter.UnitsStyle")
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct ByteCountFormatterCountStyle(pub isize);
-
-impl ByteCountFormatterCountStyle {
-    /// `Foundation.ByteCountFormatter.CountStyle.file`.
-    pub const FILE: ByteCountFormatterCountStyle = ByteCountFormatterCountStyle(0);
-
-    /// `Foundation.ByteCountFormatter.CountStyle.memory`.
-    pub const MEMORY: ByteCountFormatterCountStyle = ByteCountFormatterCountStyle(1);
-
-    /// `Foundation.ByteCountFormatter.CountStyle.decimal`.
-    pub const DECIMAL: ByteCountFormatterCountStyle = ByteCountFormatterCountStyle(2);
-
-    /// `Foundation.ByteCountFormatter.CountStyle.binary`.
-    pub const BINARY: ByteCountFormatterCountStyle = ByteCountFormatterCountStyle(3);
-}
-
-/// `Foundation.ByteCountFormatter.Units`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.ByteCountFormatter.Units", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct ByteCountFormatterUnits(pub usize);
-
-impl std::ops::BitOr for ByteCountFormatterUnits {
-    type Output = ByteCountFormatterUnits;
-
-    fn bitor(self, other: ByteCountFormatterUnits) -> ByteCountFormatterUnits {
-        ByteCountFormatterUnits(self.0 | other.0)
-    }
-}
-
-impl ByteCountFormatterUnits {
-    /// `Foundation.ByteCountFormatter.Units.useBytes`.
-    pub const USE_BYTES: ByteCountFormatterUnits = ByteCountFormatterUnits(1);
-
-    /// `Foundation.ByteCountFormatter.Units.useKB`.
-    pub const USE_KB: ByteCountFormatterUnits = ByteCountFormatterUnits(2);
-
-    /// `Foundation.ByteCountFormatter.Units.useMB`.
-    pub const USE_MB: ByteCountFormatterUnits = ByteCountFormatterUnits(4);
-
-    /// `Foundation.ByteCountFormatter.Units.useGB`.
-    pub const USE_GB: ByteCountFormatterUnits = ByteCountFormatterUnits(8);
-
-    /// `Foundation.ByteCountFormatter.Units.useTB`.
-    pub const USE_TB: ByteCountFormatterUnits = ByteCountFormatterUnits(16);
-
-    /// `Foundation.ByteCountFormatter.Units.usePB`.
-    pub const USE_PB: ByteCountFormatterUnits = ByteCountFormatterUnits(32);
-
-    /// `Foundation.ByteCountFormatter.Units.useEB`.
-    pub const USE_EB: ByteCountFormatterUnits = ByteCountFormatterUnits(64);
-
-    /// `Foundation.ByteCountFormatter.Units.useZB`.
-    pub const USE_ZB: ByteCountFormatterUnits = ByteCountFormatterUnits(128);
-
-    /// `Foundation.ByteCountFormatter.Units.useYBOrHigher`.
-    pub const USE_YB_OR_HIGHER: ByteCountFormatterUnits = ByteCountFormatterUnits(65280);
-
-    /// `Foundation.ByteCountFormatter.Units.useAll`.
-    pub const USE_ALL: ByteCountFormatterUnits = ByteCountFormatterUnits(65535);
-}
-
-/// `Foundation.CachedURLResponse`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.CachedURLResponse"))]
-pub struct CachedUrlResponse {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for CachedUrlResponse {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl CachedUrlResponse {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.CachedURLResponse`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<CachedUrlResponse> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &CachedUrlResponse) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
+pub struct DateComponentsFormatterUnitsStyle(pub isize);

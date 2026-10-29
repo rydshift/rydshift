@@ -55,12 +55,6 @@ impl NsMutableAttributedString {
         match self.absent {}
     }
 
-    /// `Foundation.NSMutableAttributedString.mutableString`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "mutableString"))]
-    pub fn mutable_string(&self) -> NsMutableString {
-        match self.absent {}
-    }
-
     /// `Foundation.NSMutableAttributedString.addAttribute(_:value:range:)`.
     #[cfg_attr(
         rydshift,
@@ -122,15 +116,15 @@ impl NsMutableAttributedString {
     pub fn begin_editing(&self) {
         match self.absent {}
     }
-}
 
-impl NsMutableAttributedString {
     /// `Foundation.NSMutableAttributedString.endEditing()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(method = "endEditing()"))]
     pub fn end_editing(&self) {
         match self.absent {}
     }
+}
 
+impl NsMutableAttributedString {
     /// `Foundation.NSMutableAttributedString.init(contentsOf:options:baseURL:)`.
     #[cfg_attr(
         rydshift,

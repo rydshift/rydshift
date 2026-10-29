@@ -3,182 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl MeasurementFormatter {
-    /// `Foundation.MeasurementFormatter.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> MeasurementFormatter {
-        platform.never()
+impl Url {
+    /// `Foundation.URL.standardize()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "standardize()"))]
+    pub fn standardize(&mut self) {
+        match self.absent {}
     }
 
-    /// `Foundation.MeasurementFormatter.supportsSecureCoding`.
+    /// `Foundation.URL.standardizedFileURL`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standardizedFileURL"))]
+    pub fn standardized_file_url(&self) -> Url {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.resolvingSymlinksInPath()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolvingSymlinksInPath()"))]
+    pub fn resolving_symlinks_in_path(&self) -> Url {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.resolveSymlinksInPath()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "resolveSymlinksInPath()"))]
+    pub fn resolve_symlinks_in_path(&mut self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.checkResourceIsReachable()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
+        rydshift_tool::apple(method = "checkResourceIsReachable()", throws)
     )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    pub fn check_resource_is_reachable(&self) -> Result<bool, Error> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.checkPromisedItemIsReachable()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "checkPromisedItemIsReachable()", throws)
+    )]
+    pub fn check_promised_item_is_reachable(&self) -> Result<bool, Error> {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.removeAllCachedResourceValues()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "removeAllCachedResourceValues()")
+    )]
+    pub fn remove_all_cached_resource_values(&mut self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.writeBookmarkData(_:to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "writeBookmarkData(_:to:)", throws)
+    )]
+    pub fn write_bookmark_data(platform: Platform, data: &[u8], url: &Url) -> Result<(), Error> {
+        let _ = (data, url);
+        platform.never()
+    }
+
+    /// `Foundation.URL.bookmarkData(withContentsOf:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "bookmarkData(withContentsOf:)", throws)
+    )]
+    pub fn bookmark_data(platform: Platform, url: &Url) -> Result<Vec<u8>, Error> {
+        let _ = url;
+        platform.never()
+    }
+
+    /// `Foundation.URL.startAccessingSecurityScopedResource()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "startAccessingSecurityScopedResource()")
+    )]
+    pub fn start_accessing_security_scoped_resource(&self) -> bool {
+        match self.absent {}
+    }
+}
+
+impl Url {
+    /// `Foundation.URL.stopAccessingSecurityScopedResource()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "stopAccessingSecurityScopedResource()")
+    )]
+    pub fn stop_accessing_security_scoped_resource(&self) {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.URL.currentDirectory()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "currentDirectory()"))]
+    pub fn current_directory(platform: Platform) -> Url {
+        platform.never()
+    }
+
+    /// `Foundation.URL.homeDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "homeDirectory"))]
+    pub fn home_directory(platform: Platform) -> Url {
+        platform.never()
+    }
+
+    /// `Foundation.URL.homeDirectory(forUser:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "homeDirectory(forUser:)")
+    )]
+    pub fn home_directory_for_user(platform: Platform, user: &str) -> Option<Url> {
+        let _ = user;
+        platform.never()
+    }
+
+    /// `Foundation.URL.temporaryDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "temporaryDirectory"))]
+    pub fn temporary_directory(platform: Platform) -> Url {
+        platform.never()
+    }
+
+    /// `Foundation.URL.cachesDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "cachesDirectory"))]
+    pub fn caches_directory(platform: Platform) -> Url {
+        platform.never()
+    }
+
+    /// `Foundation.URL.applicationDirectory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "applicationDirectory")
+    )]
+    pub fn application_directory(platform: Platform) -> Url {
+        platform.never()
+    }
+
+    /// `Foundation.URL.libraryDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "libraryDirectory"))]
+    pub fn library_directory(platform: Platform) -> Url {
+        platform.never()
+    }
+
+    /// `Foundation.URL.userDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userDirectory"))]
+    pub fn user_directory(platform: Platform) -> Url {
         platform.never()
     }
 }
 
-/// `Foundation.MeasurementFormatter.UnitOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.MeasurementFormatter.UnitOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct MeasurementFormatterUnitOptions(pub usize);
-
-impl std::ops::BitOr for MeasurementFormatterUnitOptions {
-    type Output = MeasurementFormatterUnitOptions;
-
-    fn bitor(self, other: MeasurementFormatterUnitOptions) -> MeasurementFormatterUnitOptions {
-        MeasurementFormatterUnitOptions(self.0 | other.0)
-    }
-}
-
-impl MeasurementFormatterUnitOptions {
-    /// `Foundation.MeasurementFormatter.UnitOptions.providedUnit`.
-    pub const PROVIDED_UNIT: MeasurementFormatterUnitOptions = MeasurementFormatterUnitOptions(1);
-
-    /// `Foundation.MeasurementFormatter.UnitOptions.naturalScale`.
-    pub const NATURAL_SCALE: MeasurementFormatterUnitOptions = MeasurementFormatterUnitOptions(2);
-
-    /// `Foundation.MeasurementFormatter.UnitOptions.temperatureWithoutUnit`.
-    pub const TEMPERATURE_WITHOUT_UNIT: MeasurementFormatterUnitOptions =
-        MeasurementFormatterUnitOptions(4);
-}
-
-/// `Foundation.MessagePort`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.MessagePort"))]
-pub struct MessagePort {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for MessagePort {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl MessagePort {
-    /// The value as a `Foundation.Port`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_port(&self) -> Port {
-        match self.absent {}
-    }
-
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.MessagePort`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<MessagePort> {
-        let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &MessagePort) -> bool {
-        let _ = other;
-        match self.absent {}
-    }
-}
-
-impl MessagePort {
-    /// `Foundation.MessagePort.init(coder:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<MessagePort> {
-        let _ = coder;
+impl Url {
+    /// `Foundation.URL.documentsDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "documentsDirectory"))]
+    pub fn documents_directory(platform: Platform) -> Url {
         platform.never()
     }
 
-    /// `Foundation.MessagePort.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> MessagePort {
-        platform.never()
-    }
-}
-
-/// `Foundation.Morphology`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Morphology"))]
-pub struct Morphology {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for Morphology {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl Morphology {
-    /// `Foundation.Morphology.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> Morphology {
+    /// `Foundation.URL.desktopDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "desktopDirectory"))]
+    pub fn desktop_directory(platform: Platform) -> Url {
         platform.never()
     }
 
-    /// `Foundation.Morphology.grammaticalGender`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "grammaticalGender"))]
-    pub fn grammatical_gender(&self) -> Option<MorphologyGrammaticalGender> {
-        match self.absent {}
+    /// `Foundation.URL.applicationSupportDirectory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "applicationSupportDirectory")
+    )]
+    pub fn application_support_directory(platform: Platform) -> Url {
+        platform.never()
     }
 
-    /// Sets `Foundation.Morphology.grammaticalGender`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "grammaticalGender", set))]
-    pub fn set_grammatical_gender(&mut self, value: Option<MorphologyGrammaticalGender>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.URL.downloadsDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "downloadsDirectory"))]
+    pub fn downloads_directory(platform: Platform) -> Url {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.partOfSpeech`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "partOfSpeech"))]
-    pub fn part_of_speech(&self) -> Option<MorphologyPartOfSpeech> {
-        match self.absent {}
+    /// `Foundation.URL.moviesDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "moviesDirectory"))]
+    pub fn movies_directory(platform: Platform) -> Url {
+        platform.never()
     }
 
-    /// Sets `Foundation.Morphology.partOfSpeech`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "partOfSpeech", set))]
-    pub fn set_part_of_speech(&mut self, value: Option<MorphologyPartOfSpeech>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.URL.musicDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "musicDirectory"))]
+    pub fn music_directory(platform: Platform) -> Url {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.number`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "number"))]
-    pub fn number(&self) -> Option<MorphologyGrammaticalNumber> {
-        match self.absent {}
+    /// `Foundation.URL.picturesDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "picturesDirectory"))]
+    pub fn pictures_directory(platform: Platform) -> Url {
+        platform.never()
     }
 
-    /// Sets `Foundation.Morphology.number`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "number", set))]
-    pub fn set_number(&mut self, value: Option<MorphologyGrammaticalNumber>) {
-        let _ = value;
-        match self.absent {}
+    /// `Foundation.URL.sharedPublicDirectory`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "sharedPublicDirectory")
+    )]
+    pub fn shared_public_directory(platform: Platform) -> Url {
+        platform.never()
     }
 
-    /// `Foundation.Morphology.grammaticalCase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "grammaticalCase"))]
-    pub fn grammatical_case(&self) -> Option<MorphologyGrammaticalCase> {
-        match self.absent {}
+    /// `Foundation.URL.trashDirectory`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "trashDirectory"))]
+    pub fn trash_directory(platform: Platform) -> Url {
+        platform.never()
     }
 
-    /// Sets `Foundation.Morphology.grammaticalCase`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "grammaticalCase", set))]
-    pub fn set_grammatical_case(&mut self, value: Option<MorphologyGrammaticalCase>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Morphology.grammaticalPerson`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "grammaticalPerson"))]
-    pub fn grammatical_person(&self) -> Option<MorphologyGrammaticalPerson> {
+    /// `Foundation.URL.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
         match self.absent {}
     }
 }

@@ -1,17 +1,19 @@
 //! Text through `NSString`: Rust's text handed over and given back, an array of text, a raw
 //! value of an enumeration and of a set of options, and a record.
 
-use rydshift::apple::foundation::{ComparisonResult, NsString, NsStringCompareOptions};
+use rydshift::apple::foundation::{ComparisonResult, NsStringCompareOptions};
 use rydshift::apple::host::Platform;
+
+use crate::bound::NsString;
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {
         return;
     };
-    let text = NsString::with_string_str(platform, "Hello, Swift");
+    let text = NsString::with_string(platform, "Hello, Swift");
     println!("{}", text.length());
     println!("{}", text.uppercased());
-    println!("{:?}", text.components_separated_by_str(", "));
+    println!("{:?}", text.components_separated_by(", "));
     println!("{:?}", text.compare("Hello, Rust"));
     println!(
         "{:?}",

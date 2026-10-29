@@ -2,8 +2,9 @@
 //! program runs on has it.
 
 use rydshift::apple::available::Since26_0;
-use rydshift::apple::foundation::NsDateComponents;
 use rydshift::apple::host::Platform;
+
+use crate::bound::NsDateComponents;
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {

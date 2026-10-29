@@ -3,196 +3,161 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsBackgroundActivityScheduler {
-    /// `Foundation.NSBackgroundActivityScheduler.init(identifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(identifier:)", available = "macOS 15.0")
-    )]
-    pub fn with_identifier(platform: Platform, identifier: &str) -> NsBackgroundActivityScheduler {
-        let _ = identifier;
-        platform.never()
-    }
+impl UrlSessionWebSocketTaskCloseCode {
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.invalid`.
+    pub const INVALID: UrlSessionWebSocketTaskCloseCode = UrlSessionWebSocketTaskCloseCode(0);
 
-    /// `Foundation.NSBackgroundActivityScheduler.identifier`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "identifier", available = "macOS 15.0")
-    )]
-    pub fn identifier(&self) -> String {
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.normalClosure`.
+    pub const NORMAL_CLOSURE: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1000);
 
-    /// `Foundation.NSBackgroundActivityScheduler.qualityOfService`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "qualityOfService", available = "macOS 15.0")
-    )]
-    pub fn quality_of_service(&self) -> QualityOfService {
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.goingAway`.
+    pub const GOING_AWAY: UrlSessionWebSocketTaskCloseCode = UrlSessionWebSocketTaskCloseCode(1001);
 
-    /// Sets `Foundation.NSBackgroundActivityScheduler.qualityOfService`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "qualityOfService", set, available = "macOS 15.0")
-    )]
-    pub fn set_quality_of_service(&self, value: QualityOfService) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.protocolError`.
+    pub const PROTOCOL_ERROR: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1002);
 
-    /// `Foundation.NSBackgroundActivityScheduler.repeats`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "repeats", available = "macOS 15.0")
-    )]
-    pub fn repeats(&self) -> bool {
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.unsupportedData`.
+    pub const UNSUPPORTED_DATA: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1003);
 
-    /// Sets `Foundation.NSBackgroundActivityScheduler.repeats`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "repeats", set, available = "macOS 15.0")
-    )]
-    pub fn set_repeats(&self, value: bool) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.noStatusReceived`.
+    pub const NO_STATUS_RECEIVED: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1005);
 
-    /// `Foundation.NSBackgroundActivityScheduler.interval`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "interval", available = "macOS 15.0")
-    )]
-    pub fn interval(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.abnormalClosure`.
+    pub const ABNORMAL_CLOSURE: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1006);
 
-    /// Sets `Foundation.NSBackgroundActivityScheduler.interval`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "interval", set, available = "macOS 15.0")
-    )]
-    pub fn set_interval(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.invalidFramePayloadData`.
+    pub const INVALID_FRAME_PAYLOAD_DATA: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1007);
 
-    /// `Foundation.NSBackgroundActivityScheduler.tolerance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "tolerance", available = "macOS 15.0")
-    )]
-    pub fn tolerance(&self) -> f64 {
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.policyViolation`.
+    pub const POLICY_VIOLATION: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1008);
 
-    /// Sets `Foundation.NSBackgroundActivityScheduler.tolerance`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "tolerance", set, available = "macOS 15.0")
-    )]
-    pub fn set_tolerance(&self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.messageTooBig`.
+    pub const MESSAGE_TOO_BIG: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1009);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.mandatoryExtensionMissing`.
+    pub const MANDATORY_EXTENSION_MISSING: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1010);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.internalServerError`.
+    pub const INTERNAL_SERVER_ERROR: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1011);
+
+    /// `Foundation.URLSessionWebSocketTask.CloseCode.tlsHandshakeFailure`.
+    pub const TLS_HANDSHAKE_FAILURE: UrlSessionWebSocketTaskCloseCode =
+        UrlSessionWebSocketTaskCloseCode(1015);
 }
 
-impl NsBackgroundActivityScheduler {
-    /// `Foundation.NSBackgroundActivityScheduler.invalidate()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "invalidate()", available = "macOS 15.0")
-    )]
-    pub fn invalidate(&self) {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSBackgroundActivityScheduler.shouldDefer`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shouldDefer", available = "macOS 15.0")
-    )]
-    pub fn should_defer(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.NSBackgroundActivityScheduler.init()`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init()", available = "macOS 15.0")
-    )]
-    pub fn new(platform: Platform) -> NsBackgroundActivityScheduler {
-        platform.never()
-    }
-}
-
-/// `Foundation.NSBinarySearchingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.NSBinarySearchingOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct NsBinarySearchingOptions(pub usize);
-
-impl std::ops::BitOr for NsBinarySearchingOptions {
-    type Output = NsBinarySearchingOptions;
-
-    fn bitor(self, other: NsBinarySearchingOptions) -> NsBinarySearchingOptions {
-        NsBinarySearchingOptions(self.0 | other.0)
-    }
-}
-
-impl NsBinarySearchingOptions {
-    /// `Foundation.NSBinarySearchingOptions.firstEqual`.
-    pub const FIRST_EQUAL: NsBinarySearchingOptions = NsBinarySearchingOptions(256);
-
-    /// `Foundation.NSBinarySearchingOptions.lastEqual`.
-    pub const LAST_EQUAL: NsBinarySearchingOptions = NsBinarySearchingOptions(512);
-
-    /// `Foundation.NSBinarySearchingOptions.insertionIndex`.
-    pub const INSERTION_INDEX: NsBinarySearchingOptions = NsBinarySearchingOptions(1024);
-}
-
-/// `Foundation.NSBundleResourceRequest`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(
-        class = "Foundation.NSBundleResourceRequest",
-        available = "iOS 18.0, macCatalyst 18.0"
-    )
-)]
-pub struct NsBundleResourceRequest {
+/// `Foundation.UserDefaults`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.UserDefaults"))]
+pub struct UserDefaults {
     pub(crate) absent: Absent,
 }
 
-impl Clone for NsBundleResourceRequest {
+impl Clone for UserDefaults {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl NsBundleResourceRequest {
+impl UserDefaults {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.NSBundleResourceRequest`.
+    /// The value, where `object` is a `Foundation.UserDefaults`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<NsBundleResourceRequest> {
+    pub fn downcast(object: &NsObject) -> Option<UserDefaults> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &NsBundleResourceRequest) -> bool {
+    pub fn identical(&self, other: &UserDefaults) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl UserDefaults {
+    /// `Foundation.UserDefaults.standard`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
+    pub fn standard(platform: Platform) -> UserDefaults {
+        platform.never()
+    }
+
+    /// `Foundation.UserDefaults.resetStandardUserDefaults()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "resetStandardUserDefaults()")
+    )]
+    pub fn reset_standard_user_defaults(platform: Platform) {
+        platform.never()
+    }
+
+    /// `Foundation.UserDefaults.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> UserDefaults {
+        platform.never()
+    }
+
+    /// `Foundation.UserDefaults.init(suiteName:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(suiteName:)"))]
+    pub fn with_suite_name(platform: Platform, suitename: Option<&str>) -> Option<UserDefaults> {
+        let _ = suitename;
+        platform.never()
+    }
+
+    /// `Foundation.UserDefaults.set(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "set(_:forKey:)"))]
+    pub fn set_for_key_option_ns_object(&self, value: Option<&NsObject>, default_name: &str) {
+        let _ = (value, default_name);
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.removeObject(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeObject(forKey:)"))]
+    pub fn remove_object(&self, default_name: &str) {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.string(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(forKey:)"))]
+    pub fn string(&self, default_name: &str) -> Option<String> {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.data(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "data(forKey:)"))]
+    pub fn data(&self, default_name: &str) -> Option<Vec<u8>> {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.stringArray(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "stringArray(forKey:)"))]
+    pub fn string_array(&self, default_name: &str) -> Option<Vec<String>> {
+        let _ = default_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UserDefaults.integer(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integer(forKey:)"))]
+    pub fn integer(&self, default_name: &str) -> isize {
+        let _ = default_name;
         match self.absent {}
     }
 }

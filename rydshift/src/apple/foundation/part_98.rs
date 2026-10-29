@@ -3,202 +3,209 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.turksCaicosIslands`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "turksCaicosIslands"))]
-    pub fn turks_caicos_islands(platform: Platform) -> LocaleRegion {
-        platform.never()
+impl Stream {
+    /// `Foundation.Stream.open()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "open()"))]
+    pub fn open(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.Region.tuvalu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "tuvalu"))]
-    pub fn tuvalu(platform: Platform) -> LocaleRegion {
-        platform.never()
+    /// `Foundation.Stream.close()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "close()"))]
+    pub fn close(&self) {
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.Region.uganda`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uganda"))]
-    pub fn uganda(platform: Platform) -> LocaleRegion {
-        platform.never()
+    /// `Foundation.Stream.schedule(in:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "schedule(in:forMode:)"))]
+    pub fn schedule(&self, a_run_loop: &RunLoop, mode: &RunLoopMode) {
+        let _ = (a_run_loop, mode);
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.Region.ukraine`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ukraine"))]
-    pub fn ukraine(platform: Platform) -> LocaleRegion {
-        platform.never()
+    /// `Foundation.Stream.remove(from:forMode:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(from:forMode:)"))]
+    pub fn remove(&self, a_run_loop: &RunLoop, mode: &RunLoopMode) {
+        let _ = (a_run_loop, mode);
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.Region.unitedArabEmirates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unitedArabEmirates"))]
-    pub fn united_arab_emirates(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.unitedKingdom`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unitedKingdom"))]
-    pub fn united_kingdom(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.unitedStates`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unitedStates"))]
-    pub fn united_states(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.unitedStatesOutlyingIslands`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unitedStatesOutlyingIslands")
-    )]
-    pub fn united_states_outlying_islands(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.unitedStatesVirginIslands`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "unitedStatesVirginIslands")
-    )]
-    pub fn united_states_virgin_islands(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.uruguay`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uruguay"))]
-    pub fn uruguay(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Stream.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Stream {
         platform.never()
     }
 }
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.uzbekistan`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uzbekistan"))]
-    pub fn uzbekistan(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.vanuatu`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vanuatu"))]
-    pub fn vanuatu(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.vaticanCity`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vaticanCity"))]
-    pub fn vatican_city(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.venezuela`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "venezuela"))]
-    pub fn venezuela(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.vietnam`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "vietnam"))]
-    pub fn vietnam(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.wallisFutuna`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "wallisFutuna"))]
-    pub fn wallis_futuna(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.westernSahara`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "westernSahara"))]
-    pub fn western_sahara(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.yemen`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "yemen"))]
-    pub fn yemen(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.zambia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zambia"))]
-    pub fn zambia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.zimbabwe`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "zimbabwe"))]
-    pub fn zimbabwe(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+/// `Swift.String`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Swift.String"))]
+#[derive(Clone, Copy)]
+pub struct SwiftString {
+    absent: Absent,
 }
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.world`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "world"))]
-    pub fn world(platform: Platform) -> LocaleRegion {
+impl SwiftString {
+    /// `Swift.String(_:)`: `text` as Swift's.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, text: &str) -> SwiftString {
+        let _ = text;
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.latinAmerica`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "latinAmerica"))]
-    pub fn latin_america(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.isISORegion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isISORegion"))]
-    pub fn is_iso_region(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Region.subRegions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "subRegions"))]
-    pub fn sub_regions(&self) -> Vec<LocaleRegion> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Region.containingRegion`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "containingRegion"))]
-    pub fn containing_region(&self) -> Option<LocaleRegion> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Region.continent`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "continent"))]
-    pub fn continent(&self) -> Option<LocaleRegion> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Region.isoRegions`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isoRegions"))]
-    pub fn iso_regions(platform: Platform) -> Vec<LocaleRegion> {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.subcontinent`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            property = "subcontinent",
-            available = "macOS 26.0, iOS 26.0, macCatalyst 26.0"
-        )
-    )]
-    pub fn subcontinent(&self, since: Since26_0) -> Option<LocaleRegion> {
-        let _ = since;
+    /// `Swift.String.description`: the text as Rust's.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn text(&self) -> String {
         match self.absent {}
     }
 }
 
-/// `Foundation.Locale.Script`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Locale.Script"))]
-pub struct LocaleScript {
+/// `Foundation.TimeZone`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.TimeZone"))]
+pub struct TimeZone {
     pub(crate) absent: Absent,
 }
 
-impl Clone for LocaleScript {
+impl Clone for TimeZone {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl TimeZone {
+    /// `Foundation.TimeZone.knownTimeZoneIdentifiers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "knownTimeZoneIdentifiers")
+    )]
+    pub fn known_time_zone_identifiers(platform: Platform) -> Vec<String> {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.timeZoneDataVersion`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "timeZoneDataVersion")
+    )]
+    pub fn time_zone_data_version(platform: Platform) -> String {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(platform: Platform, identifier: &str) -> Option<TimeZone> {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(secondsFromGMT:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(secondsFromGMT:)"))]
+    pub fn with_seconds_from_gmt(platform: Platform, seconds: isize) -> Option<TimeZone> {
+        let _ = seconds;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.init(abbreviation:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(abbreviation:)"))]
+    pub fn with_abbreviation(platform: Platform, abbreviation: &str) -> Option<TimeZone> {
+        let _ = abbreviation;
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.current`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "current"))]
+    pub fn current(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.autoupdatingCurrent`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "autoupdatingCurrent")
+    )]
+    pub fn autoupdating_current(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.secondsFromGMT(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "secondsFromGMT(for:)"))]
+    pub fn seconds_from_gmt(&self, date: &Date) -> isize {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.abbreviation(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "abbreviation(for:)"))]
+    pub fn abbreviation(&self, date: &Date) -> Option<String> {
+        let _ = date;
+        match self.absent {}
+    }
+}
+
+impl TimeZone {
+    /// `Foundation.TimeZone.isDaylightSavingTime(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isDaylightSavingTime(for:)"))]
+    pub fn is_daylight_saving_time(&self, date: &Date) -> bool {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.daylightSavingTimeOffset(for:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "daylightSavingTimeOffset(for:)")
+    )]
+    pub fn daylight_saving_time_offset(&self, date: &Date) -> f64 {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition(after:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "nextDaylightSavingTimeTransition(after:)")
+    )]
+    pub fn next_daylight_saving_time_transition_after(&self, date: &Date) -> Option<Date> {
+        let _ = date;
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.nextDaylightSavingTimeTransition`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "nextDaylightSavingTimeTransition")
+    )]
+    pub fn next_daylight_saving_time_transition(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.gmt`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gmt"))]
+    pub fn gmt(platform: Platform) -> TimeZone {
+        platform.never()
+    }
+
+    /// `Foundation.TimeZone.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.TimeZone.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
         match self.absent {}
     }
 }

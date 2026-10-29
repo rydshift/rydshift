@@ -3,209 +3,224 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl HttpCookiePropertyKey {
-    /// `Foundation.HTTPCookiePropertyKey.comment`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "comment"))]
-    pub fn comment(platform: Platform) -> HttpCookiePropertyKey {
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookiePropertyKey.commentURL`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "commentURL"))]
-    pub fn comment_url(platform: Platform) -> HttpCookiePropertyKey {
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookiePropertyKey.discard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "discard"))]
-    pub fn discard(platform: Platform) -> HttpCookiePropertyKey {
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookiePropertyKey.maximumAge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "maximumAge"))]
-    pub fn maximum_age(platform: Platform) -> HttpCookiePropertyKey {
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookiePropertyKey.port`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "port"))]
-    pub fn port(platform: Platform) -> HttpCookiePropertyKey {
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookiePropertyKey.setByJavaScript`.
+impl NsObject {
+    /// `ObjectiveC.NSObject.doesContain(_:)`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "setByJavaScript",
-            available = "macOS 15.2, iOS 18.2, macCatalyst 18.2"
+            method = "doesContain(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
         )
     )]
-    pub fn set_by_java_script(
-        platform: Platform,
-        since: SinceMacos15_2Ios18_2Catalyst18_2,
-    ) -> HttpCookiePropertyKey {
-        let _ = since;
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookiePropertyKey.sameSitePolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "sameSitePolicy"))]
-    pub fn same_site_policy(platform: Platform) -> HttpCookiePropertyKey {
-        platform.never()
-    }
-}
-
-/// `Foundation.HTTPCookieStorage`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.HTTPCookieStorage"))]
-pub struct HttpCookieStorage {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for HttpCookieStorage {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl HttpCookieStorage {
-    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_ns_object(&self) -> NsObject {
-        match self.absent {}
-    }
-
-    /// The value, where `object` is a `Foundation.HTTPCookieStorage`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<HttpCookieStorage> {
+    pub fn does_contain(&self, object: &NsObject) -> bool {
         let _ = object;
-        None
-    }
-
-    /// Whether `other` is the same object.
-    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &HttpCookieStorage) -> bool {
-        let _ = other;
         match self.absent {}
     }
-}
 
-impl HttpCookieStorage {
-    /// `Foundation.HTTPCookieStorage.shared`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
-    pub fn shared(platform: Platform) -> HttpCookieStorage {
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookieStorage.sharedCookieStorage(forGroupContainerIdentifier:)`.
+    /// `ObjectiveC.NSObject.isLike(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "sharedCookieStorage(forGroupContainerIdentifier:)")
+        rydshift_tool::apple(method = "isLike(_:)", available = "macOS 15.0, macCatalyst 18.0")
     )]
-    pub fn shared_cookie_storage(platform: Platform, identifier: &str) -> HttpCookieStorage {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.HTTPCookieStorage.cookies`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cookies"))]
-    pub fn cookies(&self) -> Option<Vec<HttpCookie>> {
+    pub fn is_like(&self, object: &str) -> bool {
+        let _ = object;
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.setCookie(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setCookie(_:)"))]
-    pub fn set_cookie(&self, cookie: &HttpCookie) {
-        let _ = cookie;
-        match self.absent {}
-    }
-
-    /// `Foundation.HTTPCookieStorage.deleteCookie(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "deleteCookie(_:)"))]
-    pub fn delete_cookie(&self, cookie: &HttpCookie) {
-        let _ = cookie;
-        match self.absent {}
-    }
-
-    /// `Foundation.HTTPCookieStorage.removeCookies(since:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCookies(since:)"))]
-    pub fn remove_cookies(&self, date: &Date) {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.HTTPCookieStorage.cookies(for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "cookies(for:)"))]
-    pub fn cookies_for(&self, url: &Url) -> Option<Vec<HttpCookie>> {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Foundation.HTTPCookieStorage.setCookies(_:for:mainDocumentURL:)`.
+    /// `ObjectiveC.NSObject.isCaseInsensitiveLike(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "setCookies(_:for:mainDocumentURL:)")
+        rydshift_tool::apple(
+            method = "isCaseInsensitiveLike(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
     )]
-    pub fn set_cookies(
-        &self,
-        cookies: &[&HttpCookie],
-        url: Option<&Url>,
-        main_document_url: Option<&Url>,
-    ) {
-        let _ = (cookies, url, main_document_url);
+    pub fn is_case_insensitive_like(&self, object: &str) -> bool {
+        let _ = object;
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.cookieAcceptPolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cookieAcceptPolicy"))]
-    pub fn cookie_accept_policy(&self) -> HttpCookieAcceptPolicy {
+    /// `ObjectiveC.NSObject.scriptingIsEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_equal(&self, object: &NsObject) -> bool {
+        let _ = object;
         match self.absent {}
     }
 
-    /// Sets `Foundation.HTTPCookieStorage.cookieAcceptPolicy`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cookieAcceptPolicy", set))]
-    pub fn set_cookie_accept_policy(&self, value: HttpCookieAcceptPolicy) {
-        let _ = value;
+    /// `ObjectiveC.NSObject.scriptingIsLessThanOrEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsLessThanOrEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_less_than_or_equal(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingIsLessThan(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsLessThan(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_less_than(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingIsGreaterThanOrEqual(to:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsGreaterThanOrEqual(to:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_greater_than_or_equal(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingIsGreaterThan(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingIsGreaterThan(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_is_greater_than(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingBegins(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingBegins(with:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_begins(&self, object: &NsObject) -> bool {
+        let _ = object;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.scriptingEnds(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingEnds(with:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_ends(&self, object: &NsObject) -> bool {
+        let _ = object;
         match self.absent {}
     }
 }
 
-impl HttpCookieStorage {
-    /// `Foundation.HTTPCookieStorage.sortedCookies(using:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "sortedCookies(using:)"))]
-    pub fn sorted_cookies(&self, sort_order: &[&NsSortDescriptor]) -> Vec<HttpCookie> {
-        let _ = sort_order;
+impl NsObject {
+    /// `ObjectiveC.NSObject.scriptingContains(_:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "scriptingContains(_:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn scripting_contains(&self, object: &NsObject) -> bool {
+        let _ = object;
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.storeCookies(_:for:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "storeCookies(_:for:)"))]
-    pub fn store_cookies(&self, cookies: &[&HttpCookie], task: &UrlSessionTask) {
-        let _ = (cookies, task);
+    /// `ObjectiveC.NSObject.objectSpecifier`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "objectSpecifier",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn object_specifier(&self) -> Option<NsScriptObjectSpecifier> {
         match self.absent {}
     }
 
-    /// `Foundation.HTTPCookieStorage.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> HttpCookieStorage {
+    /// `ObjectiveC.NSObject.indicesOfObjects(byEvaluatingObjectSpecifier:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "indicesOfObjects(byEvaluatingObjectSpecifier:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn indices_of_objects(&self, specifier: &NsScriptObjectSpecifier) -> Option<Vec<NsNumber>> {
+        let _ = specifier;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.cancelPreviousPerformRequests(withTarget:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_method = "cancelPreviousPerformRequests(withTarget:)")
+    )]
+    pub fn cancel_previous_perform_requests(platform: Platform, a_target: &NsObject) {
+        let _ = a_target;
         platform.never()
     }
-}
 
-/// `Foundation.HTTPCookieStringPolicy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.HTTPCookieStringPolicy")
-)]
-pub struct HttpCookieStringPolicy {
-    pub(crate) absent: Absent,
-}
+    /// `ObjectiveC.NSObject.version()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "version()"))]
+    pub fn version(platform: Platform) -> isize {
+        platform.never()
+    }
 
-impl Clone for HttpCookieStringPolicy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `ObjectiveC.NSObject.setVersion(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "setVersion(_:)"))]
+    pub fn set_version(platform: Platform, a_version: isize) {
+        let _ = a_version;
+        platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.accessInstanceVariablesDirectly`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "accessInstanceVariablesDirectly")
+    )]
+    pub fn access_instance_variables_directly(platform: Platform) -> bool {
+        platform.never()
+    }
+
+    /// `ObjectiveC.NSObject.setValue(_:forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKey:)"))]
+    pub fn set_value_for_key(&self, value: Option<&NsObject>, key: &str) {
+        let _ = (value, key);
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.mutableArrayValue(forKey:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "mutableArrayValue(forKey:)"))]
+    pub fn mutable_array_value_for_key(&self, key: &str) -> NsMutableArray {
+        let _ = key;
+        match self.absent {}
+    }
+
+    /// `ObjectiveC.NSObject.setValue(_:forKeyPath:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "setValue(_:forKeyPath:)"))]
+    pub fn set_value_for_key_path(&self, value: Option<&NsObject>, key_path: &str) {
+        let _ = (value, key_path);
         match self.absent {}
     }
 }

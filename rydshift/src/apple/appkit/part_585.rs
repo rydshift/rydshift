@@ -3,242 +3,185 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.accessibilityLanguage`.
+impl NsExceptionName {
+    /// `Foundation.NSExceptionName.draggingException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityLanguage", module = "AppKit")
+        rydshift_tool::apple(static_property = "draggingException", module = "AppKit")
     )]
-    pub fn accessibility_language(platform: Platform) -> NsAttributedStringKey {
+    pub fn dragging_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityCustomText`.
+    /// `Foundation.NSExceptionName.colorListIOException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "accessibilityCustomText", module = "AppKit")
+        rydshift_tool::apple(static_property = "colorListIOException", module = "AppKit")
     )]
-    pub fn accessibility_custom_text(platform: Platform) -> NsAttributedStringKey {
+    pub fn color_list_io_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.accessibilityAnnotationTextAttribute`.
+    /// `Foundation.NSExceptionName.colorListNotEditableException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "colorListNotEditableException", module = "AppKit")
+    )]
+    pub fn color_list_not_editable_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.badBitmapParametersException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "badBitmapParametersException", module = "AppKit")
+    )]
+    pub fn bad_bitmap_parameters_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.windowServerCommunicationException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "accessibilityAnnotationTextAttribute",
+            static_property = "windowServerCommunicationException",
             module = "AppKit"
         )
     )]
-    pub fn accessibility_annotation_text_attribute(platform: Platform) -> NsAttributedStringKey {
+    pub fn window_server_communication_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.writingToolsExclusion`.
+    /// `Foundation.NSExceptionName.fontUnavailableException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "fontUnavailableException", module = "AppKit")
+    )]
+    pub fn font_unavailable_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.NSPPDIncludeNotFoundException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSPPDIncludeNotFoundException", module = "AppKit")
+    )]
+    pub fn nsppd_include_not_found_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.NSPPDParseException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "NSPPDParseException", module = "AppKit")
+    )]
+    pub fn nsppd_parse_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.NSPPDIncludeStackOverflowException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "writingToolsExclusion",
-            available = "macOS 15.2",
+            static_property = "NSPPDIncludeStackOverflowException",
             module = "AppKit"
         )
     )]
-    pub fn writing_tools_exclusion(
-        platform: Platform,
-        since: SinceMacos15_2,
-    ) -> NsAttributedStringKey {
-        let _ = since;
+    pub fn nsppd_include_stack_overflow_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSAttributedString.Key.cursor`.
+    /// `Foundation.NSExceptionName.NSPPDIncludeStackUnderflowException`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "cursor", module = "AppKit")
+        rydshift_tool::apple(
+            static_property = "NSPPDIncludeStackUnderflowException",
+            module = "AppKit"
+        )
     )]
-    pub fn cursor(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.toolTip`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "toolTip", module = "AppKit")
-    )]
-    pub fn tool_tip(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.markedClauseSegment`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "markedClauseSegment", module = "AppKit")
-    )]
-    pub fn marked_clause_segment(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.textAlternatives`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textAlternatives", module = "AppKit")
-    )]
-    pub fn text_alternatives(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.spellingState`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "spellingState", module = "AppKit")
-    )]
-    pub fn spelling_state(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-
-    /// `Foundation.NSAttributedString.Key.superscript`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "superscript", module = "AppKit")
-    )]
-    pub fn superscript(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-}
-
-impl NsAttributedStringKey {
-    /// `Foundation.NSAttributedString.Key.glyphInfo`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "glyphInfo", module = "AppKit")
-    )]
-    pub fn glyph_info(platform: Platform) -> NsAttributedStringKey {
-        platform.never()
-    }
-}
-
-impl NsCountedSet {
-    /// `Foundation.NSCountedSet.init(collectionViewIndexPath:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(collectionViewIndexPath:)")
-    )]
-    pub fn with_collection_view_index_path(
-        platform: Platform,
-        index_path: &IndexPath,
-    ) -> NsCountedSet {
-        let _ = index_path;
-        platform.never()
-    }
-
-    /// `Foundation.NSCountedSet.init(collectionViewIndexPaths:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(collectionViewIndexPaths:)")
-    )]
-    pub fn with_collection_view_index_paths(
-        platform: Platform,
-        index_paths: &[&IndexPath],
-    ) -> NsCountedSet {
-        let _ = index_paths;
+    pub fn nsppd_include_stack_underflow_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 }
 
 impl NsExceptionName {
-    /// `Foundation.NSExceptionName.printOperationExistsException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "printOperationExistsException", module = "AppKit")
-    )]
-    pub fn print_operation_exists_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.textLineTooLongException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textLineTooLongException", module = "AppKit")
-    )]
-    pub fn text_line_too_long_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.textNoSelectionException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textNoSelectionException", module = "AppKit")
-    )]
-    pub fn text_no_selection_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.wordTablesWriteException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "wordTablesWriteException", module = "AppKit")
-    )]
-    pub fn word_tables_write_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.wordTablesReadException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "wordTablesReadException", module = "AppKit")
-    )]
-    pub fn word_tables_read_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.textReadException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textReadException", module = "AppKit")
-    )]
-    pub fn text_read_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.textWriteException`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "textWriteException", module = "AppKit")
-    )]
-    pub fn text_write_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
-    }
-
-    /// `Foundation.NSExceptionName.pasteboardCommunicationException`.
+    /// `Foundation.NSExceptionName.NSRTFPropertyStackOverflowException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "pasteboardCommunicationException",
+            static_property = "NSRTFPropertyStackOverflowException",
             module = "AppKit"
         )
     )]
-    pub fn pasteboard_communication_exception(platform: Platform) -> NsExceptionName {
+    pub fn nsrtf_property_stack_overflow_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
 
-    /// `Foundation.NSExceptionName.printingCommunicationException`.
+    /// `Foundation.NSExceptionName.appKitIgnoredException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "appKitIgnoredException", module = "AppKit")
+    )]
+    pub fn app_kit_ignored_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.badComparisonException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "badComparisonException", module = "AppKit")
+    )]
+    pub fn bad_comparison_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.imageCacheException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "imageCacheException", module = "AppKit")
+    )]
+    pub fn image_cache_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.nibLoadingException`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "nibLoadingException", module = "AppKit")
+    )]
+    pub fn nib_loading_exception(platform: Platform) -> NsExceptionName {
+        platform.never()
+    }
+
+    /// `Foundation.NSExceptionName.browserIllegalDelegateException`.
     #[cfg_attr(
         rydshift,
         rydshift_tool::apple(
-            static_property = "printingCommunicationException",
+            static_property = "browserIllegalDelegateException",
             module = "AppKit"
         )
     )]
-    pub fn printing_communication_exception(platform: Platform) -> NsExceptionName {
+    pub fn browser_illegal_delegate_exception(platform: Platform) -> NsExceptionName {
         platform.never()
     }
+}
 
-    /// `Foundation.NSExceptionName.abortModalException`.
+impl NsItemProvider {
+    /// `Foundation.NSItemProvider.sourceFrame`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "abortModalException", module = "AppKit")
+        rydshift_tool::apple(property = "sourceFrame", module = "AppKit")
     )]
-    pub fn abort_modal_exception(platform: Platform) -> NsExceptionName {
-        platform.never()
+    pub fn source_frame(&self) -> CgRect {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSItemProvider.containerFrame`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "containerFrame", module = "AppKit")
+    )]
+    pub fn container_frame(&self) -> CgRect {
+        match self.absent {}
     }
 }

@@ -11,17 +11,15 @@ use crate::apple::core_graphics::{
 };
 use crate::apple::foundation::{
     AffineTransform, AnyNsCopying, AttributeScopesFoundationAttributes, AttributedString,
-    AttributedStringMarkdownParsingOptions, Bundle, Calendar, CharacterSet, CocoaError,
-    CocoaErrorCode, ComparisonResult, Date, FileManager, FileWrapper, Formatter, IndexPath,
-    IndexSet, Locale, Notification, NotificationCenter, NsAffineTransform, NsAppleEventDescriptor,
-    NsAppleScript, NsArray, NsAttributedString, NsAttributedStringKey, NsCoder,
-    NsComparisonPredicateModifier, NsCountedSet, NsEdgeInsets, NsException, NsExceptionName,
-    NsExpression, NsExtensionContext, NsFileVersion, NsIndexPath, NsItemProvider,
-    NsItemProviderRepresentationVisibility, NsMutableArray, NsMutableAttributedString,
-    NsMutableData, NsMutableDictionary, NsMutableSet, NsNotificationName, NsNumber, NsObject,
-    NsOrthography, NsPredicate, NsRange, NsScriptObjectSpecifier, NsSet, NsSortDescriptor,
-    NsString, NsTextCheckingResult, NsUserActivity, NsValue, Nsurl, OperationQueue, Progress,
-    RunLoopMode, TimeZone, UndoManager, Url, UrlResourceValues, UserDefaults,
+    AttributedStringMarkdownParsingOptions, Bundle, Calendar, CharacterSet, ComparisonResult, Date,
+    FileWrapper, Formatter, IndexPath, IndexSet, Locale, Notification, NotificationCenter,
+    NsAppleEventDescriptor, NsArray, NsAttributedString, NsAttributedStringKey, NsCoder,
+    NsComparisonPredicateModifier, NsEdgeInsets, NsException, NsExceptionName, NsExpression,
+    NsExtensionContext, NsFileVersion, NsItemProvider, NsItemProviderRepresentationVisibility,
+    NsMutableArray, NsMutableAttributedString, NsMutableData, NsMutableDictionary,
+    NsNotificationName, NsNumber, NsObject, NsOrthography, NsPredicate, NsRange,
+    NsScriptObjectSpecifier, NsSortDescriptor, NsTextCheckingResult, NsUserActivity, NsValue,
+    OperationQueue, Progress, RunLoopMode, TimeZone, UndoManager, Url, UserDefaults,
 };
 use crate::apple::host::{Absent, Error, MainThread, Platform};
 use crate::apple::task::Pending;

@@ -1,8 +1,10 @@
 //! Classes: one changed through a shared reference, as an object is, cast up and down, and told
 //! apart from another by identity.
 
-use rydshift::apple::foundation::{NsMutableString, NsNumber, NsString};
+use rydshift::apple::foundation::NsNumber;
 use rydshift::apple::host::Platform;
+
+use crate::bound::{NsMutableString, NsString};
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {
@@ -15,7 +17,7 @@ pub fn main() {
     println!("{} {}", upcast.length(), upcast.uppercased());
     println!("{}", upcast.identical(&mutable.as_ns_string()));
     println!("{}", upcast.identical(&upcast.clone()));
-    let other = NsString::with_string_str(platform, "abcd");
+    let other = NsString::with_string(platform, "abcd");
     println!("{}", upcast.identical(&other));
     println!(
         "{}",

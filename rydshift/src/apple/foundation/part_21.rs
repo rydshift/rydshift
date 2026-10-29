@@ -3,254 +3,177 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl CocoaError {
-    /// `Foundation.CocoaError.fileReadCorruptFile`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadCorruptFile")
-    )]
-    pub fn file_read_corrupt_file(platform: Platform) -> CocoaErrorCode {
+impl Formatter {
+    /// `Foundation.Formatter.string(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(for:)"))]
+    pub fn string(&self, obj: Option<&NsObject>) -> Option<String> {
+        let _ = obj;
+        match self.absent {}
+    }
+
+    /// `Foundation.Formatter.editingString(for:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "editingString(for:)"))]
+    pub fn editing_string(&self, obj: &NsObject) -> Option<String> {
+        let _ = obj;
+        match self.absent {}
+    }
+
+    /// `Foundation.Formatter.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Formatter> {
+        let _ = coder;
         platform.never()
     }
 
-    /// `Foundation.CocoaError.fileReadNoSuchFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileReadNoSuchFile"))]
-    pub fn file_read_no_such_file(platform: Platform) -> CocoaErrorCode {
+    /// `Foundation.Formatter.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> Formatter {
         platform.never()
     }
 
-    /// `Foundation.CocoaError.fileReadInapplicableStringEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadInapplicableStringEncoding")
-    )]
-    pub fn file_read_inapplicable_string_encoding(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.fileReadUnsupportedScheme`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadUnsupportedScheme")
-    )]
-    pub fn file_read_unsupported_scheme(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.fileReadTooLarge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileReadTooLarge"))]
-    pub fn file_read_too_large(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.fileReadUnknownStringEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadUnknownStringEncoding")
-    )]
-    pub fn file_read_unknown_string_encoding(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.fileWriteUnknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileWriteUnknown"))]
-    pub fn file_write_unknown(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.fileWriteNoPermission`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteNoPermission")
-    )]
-    pub fn file_write_no_permission(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.fileWriteInvalidFileName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteInvalidFileName")
-    )]
-    pub fn file_write_invalid_file_name(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.fileWriteFileExists`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteFileExists")
-    )]
-    pub fn file_write_file_exists(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.Formatter.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
     }
 }
 
-impl CocoaError {
-    /// `Foundation.CocoaError.fileWriteInapplicableStringEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteInapplicableStringEncoding")
-    )]
-    pub fn file_write_inapplicable_string_encoding(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+/// `Foundation.Formatter.Context`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.Formatter.Context"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct FormatterContext(pub isize);
 
-    /// `Foundation.CocoaError.fileWriteUnsupportedScheme`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteUnsupportedScheme")
-    )]
-    pub fn file_write_unsupported_scheme(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+impl FormatterContext {
+    /// `Foundation.Formatter.Context.unknown`.
+    pub const UNKNOWN: FormatterContext = FormatterContext(0);
 
-    /// `Foundation.CocoaError.fileWriteOutOfSpace`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteOutOfSpace")
-    )]
-    pub fn file_write_out_of_space(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+    /// `Foundation.Formatter.Context.dynamic`.
+    pub const DYNAMIC: FormatterContext = FormatterContext(1);
 
-    /// `Foundation.CocoaError.fileWriteVolumeReadOnly`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteVolumeReadOnly")
-    )]
-    pub fn file_write_volume_read_only(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+    /// `Foundation.Formatter.Context.standalone`.
+    pub const STANDALONE: FormatterContext = FormatterContext(2);
 
-    /// `Foundation.CocoaError.fileManagerUnmountUnknown`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            static_property = "fileManagerUnmountUnknown",
-            available = "macOS 15.0"
-        )
-    )]
-    pub fn file_manager_unmount_unknown(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+    /// `Foundation.Formatter.Context.listItem`.
+    pub const LIST_ITEM: FormatterContext = FormatterContext(3);
 
-    /// `Foundation.CocoaError.fileManagerUnmountBusy`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileManagerUnmountBusy", available = "macOS 15.0")
-    )]
-    pub fn file_manager_unmount_busy(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+    /// `Foundation.Formatter.Context.beginningOfSentence`.
+    pub const BEGINNING_OF_SENTENCE: FormatterContext = FormatterContext(4);
 
-    /// `Foundation.CocoaError.keyValueValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyValueValidation"))]
-    pub fn key_value_validation(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+    /// `Foundation.Formatter.Context.middleOfSentence`.
+    pub const MIDDLE_OF_SENTENCE: FormatterContext = FormatterContext(5);
+}
 
-    /// `Foundation.CocoaError.formatting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "formatting"))]
-    pub fn formatting(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+/// `Foundation.Formatter.UnitStyle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.Formatter.UnitStyle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct FormatterUnitStyle(pub isize);
 
-    /// `Foundation.CocoaError.userCancelled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userCancelled"))]
-    pub fn user_cancelled(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+impl FormatterUnitStyle {
+    /// `Foundation.Formatter.UnitStyle.short`.
+    pub const SHORT: FormatterUnitStyle = FormatterUnitStyle(1);
 
-    /// `Foundation.CocoaError.featureUnsupported`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "featureUnsupported"))]
-    pub fn feature_unsupported(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.Formatter.UnitStyle.medium`.
+    pub const MEDIUM: FormatterUnitStyle = FormatterUnitStyle(2);
+
+    /// `Foundation.Formatter.UnitStyle.long`.
+    pub const LONG: FormatterUnitStyle = FormatterUnitStyle(3);
+}
+
+/// `Foundation.HTTPCookie.AcceptPolicy`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.HTTPCookie.AcceptPolicy")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct HttpCookieAcceptPolicy(pub usize);
+
+impl HttpCookieAcceptPolicy {
+    /// `Foundation.HTTPCookie.AcceptPolicy.always`.
+    pub const ALWAYS: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(0);
+
+    /// `Foundation.HTTPCookie.AcceptPolicy.never`.
+    pub const NEVER: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(1);
+
+    /// `Foundation.HTTPCookie.AcceptPolicy.onlyFromMainDocumentDomain`.
+    pub const ONLY_FROM_MAIN_DOCUMENT_DOMAIN: HttpCookieAcceptPolicy = HttpCookieAcceptPolicy(2);
+}
+
+/// `Foundation.HTTPCookieStorage`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.HTTPCookieStorage"))]
+pub struct HttpCookieStorage {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for HttpCookieStorage {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl CocoaError {
-    /// `Foundation.CocoaError.executableNotLoadable`.
+impl HttpCookieStorage {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.HTTPCookieStorage`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<HttpCookieStorage> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &HttpCookieStorage) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl HttpCookieStorage {
+    /// `Foundation.HTTPCookieStorage.shared`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "shared"))]
+    pub fn shared(platform: Platform) -> HttpCookieStorage {
+        platform.never()
+    }
+
+    /// `Foundation.HTTPCookieStorage.sharedCookieStorage(forGroupContainerIdentifier:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "executableNotLoadable")
+        rydshift_tool::apple(static_method = "sharedCookieStorage(forGroupContainerIdentifier:)")
     )]
-    pub fn executable_not_loadable(platform: Platform) -> CocoaErrorCode {
+    pub fn shared_cookie_storage(platform: Platform, identifier: &str) -> HttpCookieStorage {
+        let _ = identifier;
         platform.never()
     }
 
-    /// `Foundation.CocoaError.executableArchitectureMismatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "executableArchitectureMismatch")
-    )]
-    pub fn executable_architecture_mismatch(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.HTTPCookieStorage.removeCookies(since:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeCookies(since:)"))]
+    pub fn remove_cookies(&self, date: &Date) {
+        let _ = date;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.executableRuntimeMismatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "executableRuntimeMismatch")
-    )]
-    pub fn executable_runtime_mismatch(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.HTTPCookieStorage.cookieAcceptPolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cookieAcceptPolicy"))]
+    pub fn cookie_accept_policy(&self) -> HttpCookieAcceptPolicy {
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.executableLoad`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "executableLoad"))]
-    pub fn executable_load(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// Sets `Foundation.HTTPCookieStorage.cookieAcceptPolicy`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "cookieAcceptPolicy", set))]
+    pub fn set_cookie_accept_policy(&self, value: HttpCookieAcceptPolicy) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.executableLink`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "executableLink"))]
-    pub fn executable_link(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.propertyListReadCorrupt`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "propertyListReadCorrupt")
-    )]
-    pub fn property_list_read_corrupt(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.propertyListReadUnknownVersion`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "propertyListReadUnknownVersion")
-    )]
-    pub fn property_list_read_unknown_version(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.propertyListReadStream`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "propertyListReadStream")
-    )]
-    pub fn property_list_read_stream(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.propertyListWriteStream`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "propertyListWriteStream")
-    )]
-    pub fn property_list_write_stream(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.propertyListWriteInvalid`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "propertyListWriteInvalid")
-    )]
-    pub fn property_list_write_invalid(platform: Platform) -> CocoaErrorCode {
+    /// `Foundation.HTTPCookieStorage.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> HttpCookieStorage {
         platform.never()
     }
 }

@@ -3,228 +3,195 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl LocaleLanguageComponents {
-    /// `Foundation.Locale.Language.Components.languageCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "languageCode"))]
-    pub fn language_code(&self) -> Option<LocaleLanguageCode> {
+impl OutputStream {
+    /// `Foundation.OutputStream.hasSpaceAvailable`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hasSpaceAvailable"))]
+    pub fn has_space_available(&self) -> bool {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Locale.Language.Components.languageCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "languageCode", set))]
-    pub fn set_language_code(&mut self, value: Option<&LocaleLanguageCode>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Language.Components.script`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "script"))]
-    pub fn script(&self) -> Option<LocaleScript> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Locale.Language.Components.script`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "script", set))]
-    pub fn set_script(&mut self, value: Option<&LocaleScript>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Language.Components.region`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "region"))]
-    pub fn region(&self) -> Option<LocaleRegion> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Locale.Language.Components.region`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "region", set))]
-    pub fn set_region(&mut self, value: Option<&LocaleRegion>) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Language.Components.init(languageCode:script:region:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(init = "init(languageCode:script:region:)")
-    )]
-    pub fn with_language_code_script_region(
+    /// `Foundation.OutputStream.init(url:append:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(url:append:)"))]
+    pub fn with_url_append(
         platform: Platform,
-        language_code: Option<&LocaleLanguageCode>,
-        script: Option<&LocaleScript>,
-        region: Option<&LocaleRegion>,
-    ) -> LocaleLanguageComponents {
-        let _ = (language_code, script, region);
+        url: &Url,
+        should_append: bool,
+    ) -> Option<OutputStream> {
+        let _ = (url, should_append);
         platform.never()
     }
 
-    /// `Foundation.Locale.Language.Components.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Language.Components.init(identifier:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
-    pub fn with_identifier(platform: Platform, identifier: &str) -> LocaleLanguageComponents {
-        let _ = identifier;
+    /// `Foundation.OutputStream.init(toFileAtPath:append:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(toFileAtPath:append:)"))]
+    pub fn with_to_file_at_path_append(
+        platform: Platform,
+        path: &str,
+        should_append: bool,
+    ) -> Option<OutputStream> {
+        let _ = (path, should_append);
         platform.never()
     }
 
-    /// `Foundation.Locale.Language.Components.init(language:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(language:)"))]
-    pub fn with_language(
-        platform: Platform,
-        language: &LocaleLanguage,
-    ) -> LocaleLanguageComponents {
-        let _ = language;
+    /// `Foundation.OutputStream.toMemory()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "toMemory()"))]
+    pub fn to_memory(platform: Platform) -> OutputStream {
+        platform.never()
+    }
+
+    /// `Foundation.OutputStream.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> OutputStream {
         platform.never()
     }
 }
 
-/// `Foundation.Locale.MeasurementSystem`.
+/// `Foundation.PersonNameComponents`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.Locale.MeasurementSystem")
+    rydshift_tool::apple(structure = "Foundation.PersonNameComponents")
 )]
-pub struct LocaleMeasurementSystem {
+pub struct PersonNameComponents {
     pub(crate) absent: Absent,
 }
 
-impl Clone for LocaleMeasurementSystem {
+impl Clone for PersonNameComponents {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl LocaleMeasurementSystem {
-    /// `Foundation.Locale.MeasurementSystem.init(stringLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
-    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleMeasurementSystem {
+impl PersonNameComponents {
+    /// `Foundation.PersonNameComponents.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> PersonNameComponents {
+        platform.never()
+    }
+
+    /// `Foundation.PersonNameComponents.namePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "namePrefix"))]
+    pub fn name_prefix(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.namePrefix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "namePrefix", set))]
+    pub fn set_name_prefix(&mut self, value: Option<&str>) {
         let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.MeasurementSystem.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Locale.MeasurementSystem.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&mut self, value: &str) {
+    /// `Foundation.PersonNameComponents.givenName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "givenName"))]
+    pub fn given_name(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.givenName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "givenName", set))]
+    pub fn set_given_name(&mut self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.MeasurementSystem.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.PersonNameComponents.middleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "middleName"))]
+    pub fn middle_name(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.MeasurementSystem.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, identifier: &str) -> LocaleMeasurementSystem {
-        let _ = identifier;
-        platform.never()
+    /// Sets `Foundation.PersonNameComponents.middleName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "middleName", set))]
+    pub fn set_middle_name(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.MeasurementSystem.metric`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "metric"))]
-    pub fn metric(platform: Platform) -> LocaleMeasurementSystem {
-        platform.never()
+    /// `Foundation.PersonNameComponents.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName"))]
+    pub fn family_name(&self) -> Option<String> {
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.MeasurementSystem.us`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "us"))]
-    pub fn us(platform: Platform) -> LocaleMeasurementSystem {
-        platform.never()
+    /// Sets `Foundation.PersonNameComponents.familyName`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "familyName", set))]
+    pub fn set_family_name(&mut self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.MeasurementSystem.uk`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "uk"))]
-    pub fn uk(platform: Platform) -> LocaleMeasurementSystem {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.MeasurementSystem.measurementSystems`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "measurementSystems"))]
-    pub fn measurement_systems(platform: Platform) -> Vec<LocaleMeasurementSystem> {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.MeasurementSystem.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.PersonNameComponents.nameSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameSuffix"))]
+    pub fn name_suffix(&self) -> Option<String> {
         match self.absent {}
     }
 }
 
-/// `Foundation.Locale.NumberingSystem`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Locale.NumberingSystem")
-)]
-pub struct LocaleNumberingSystem {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for LocaleNumberingSystem {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl LocaleNumberingSystem {
-    /// `Foundation.Locale.NumberingSystem.init(stringLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
-    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleNumberingSystem {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.NumberingSystem.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Locale.NumberingSystem.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&mut self, value: &str) {
+impl PersonNameComponents {
+    /// Sets `Foundation.PersonNameComponents.nameSuffix`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nameSuffix", set))]
+    pub fn set_name_suffix(&mut self, value: Option<&str>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.NumberingSystem.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.PersonNameComponents.nickname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname"))]
+    pub fn nickname(&self) -> Option<String> {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.NumberingSystem.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, identifier: &str) -> LocaleNumberingSystem {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.NumberingSystem.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// Sets `Foundation.PersonNameComponents.nickname`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "nickname", set))]
+    pub fn set_nickname(&mut self, value: Option<&str>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.NumberingSystem.availableNumberingSystems`.
+    /// `Foundation.PersonNameComponents.phoneticRepresentation`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "phoneticRepresentation"))]
+    pub fn phonetic_representation(&self) -> Option<PersonNameComponents> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.PersonNameComponents.phoneticRepresentation`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "availableNumberingSystems")
+        rydshift_tool::apple(property = "phoneticRepresentation", set)
     )]
-    pub fn available_numbering_systems(platform: Platform) -> Vec<LocaleNumberingSystem> {
+    pub fn set_phonetic_representation(&mut self, value: Option<&PersonNameComponents>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.formatted()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formatted()"))]
+    pub fn formatted(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.PersonNameComponents.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", throws))]
+    pub fn new_str(platform: Platform, value: &str) -> Result<PersonNameComponents, Error> {
+        let _ = value;
         platform.never()
     }
 }

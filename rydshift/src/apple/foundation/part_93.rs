@@ -3,194 +3,215 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.frenchGuiana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "frenchGuiana"))]
-    pub fn french_guiana(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.frenchPolynesia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "frenchPolynesia"))]
-    pub fn french_polynesia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.frenchSouthernTerritories`.
+impl ProcessInfo {
+    /// `Foundation.ProcessInfo.userName`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "frenchSouthernTerritories")
+        rydshift_tool::apple(property = "userName", available = "macOS 15.0")
     )]
-    pub fn french_southern_territories(platform: Platform) -> LocaleRegion {
+    pub fn user_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.fullUserName`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "fullUserName", available = "macOS 15.0")
+    )]
+    pub fn full_user_name(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.thermalState`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "thermalState"))]
+    pub fn thermal_state(&self) -> ProcessInfoThermalState {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isLowPowerModeEnabled`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLowPowerModeEnabled"))]
+    pub fn is_low_power_mode_enabled(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isMacCatalystApp`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isMacCatalystApp"))]
+    pub fn is_mac_catalyst_app(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isiOSAppOnMac`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isiOSAppOnMac"))]
+    pub fn isi_os_app_on_mac(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.isiOSAppOnVision`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "isiOSAppOnVision",
+            available = "macOS 26.1, iOS 26.1, macCatalyst 26.1"
+        )
+    )]
+    pub fn isi_os_app_on_vision(&self, since: Since26_1) -> bool {
+        let _ = since;
+        match self.absent {}
+    }
+
+    /// `Foundation.ProcessInfo.thermalStateDidChangeNotification`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "thermalStateDidChangeNotification")
+    )]
+    pub fn thermal_state_did_change_notification(platform: Platform) -> NsNotificationName {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.gabon`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gabon"))]
-    pub fn gabon(platform: Platform) -> LocaleRegion {
-        platform.never()
+    /// `Foundation.ProcessInfo.performExpiringActivity(withReason:using:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            method = "performExpiringActivity(withReason:using:)",
+            available = "iOS 18.0, macCatalyst 18.0",
+            callback = "hopped"
+        )
+    )]
+    pub fn perform_expiring_activity(&self, reason: &str, block: Box<dyn FnMut(bool)>) {
+        let _ = (reason, block);
+        match self.absent {}
     }
 
-    /// `Foundation.Locale.Region.gambia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gambia"))]
-    pub fn gambia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.georgia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "georgia"))]
-    pub fn georgia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.germany`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "germany"))]
-    pub fn germany(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.ghana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ghana"))]
-    pub fn ghana(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.gibraltar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "gibraltar"))]
-    pub fn gibraltar(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.greece`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "greece"))]
-    pub fn greece(platform: Platform) -> LocaleRegion {
+    /// `Foundation.ProcessInfo.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> ProcessInfo {
         platform.never()
     }
 }
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.greenland`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "greenland"))]
-    pub fn greenland(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+/// `Foundation.ProcessInfo.ThermalState`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(raw = "Foundation.ProcessInfo.ThermalState")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct ProcessInfoThermalState(pub isize);
 
-    /// `Foundation.Locale.Region.grenada`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "grenada"))]
-    pub fn grenada(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+impl ProcessInfoThermalState {
+    /// `Foundation.ProcessInfo.ThermalState.nominal`.
+    pub const NOMINAL: ProcessInfoThermalState = ProcessInfoThermalState(0);
 
-    /// `Foundation.Locale.Region.guadeloupe`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "guadeloupe"))]
-    pub fn guadeloupe(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+    /// `Foundation.ProcessInfo.ThermalState.fair`.
+    pub const FAIR: ProcessInfoThermalState = ProcessInfoThermalState(1);
 
-    /// `Foundation.Locale.Region.guam`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "guam"))]
-    pub fn guam(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+    /// `Foundation.ProcessInfo.ThermalState.serious`.
+    pub const SERIOUS: ProcessInfoThermalState = ProcessInfoThermalState(2);
 
-    /// `Foundation.Locale.Region.guatemala`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "guatemala"))]
-    pub fn guatemala(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+    /// `Foundation.ProcessInfo.ThermalState.critical`.
+    pub const CRITICAL: ProcessInfoThermalState = ProcessInfoThermalState(3);
+}
 
-    /// `Foundation.Locale.Region.guernsey`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "guernsey"))]
-    pub fn guernsey(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
+/// `Foundation.Progress`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Progress"))]
+pub struct Progress {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.Locale.Region.guinea`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "guinea"))]
-    pub fn guinea(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.guineaBissau`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "guineaBissau"))]
-    pub fn guinea_bissau(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.guyana`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "guyana"))]
-    pub fn guyana(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.haiti`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "haiti"))]
-    pub fn haiti(platform: Platform) -> LocaleRegion {
-        platform.never()
+impl Clone for Progress {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl LocaleRegion {
-    /// `Foundation.Locale.Region.heardMcdonaldIslands`.
+impl Progress {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.Progress`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<Progress> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &Progress) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Progress {
+    /// `Foundation.Progress.estimatedTimeRemaining`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "estimatedTimeRemaining"))]
+    pub fn estimated_time_remaining(&self) -> Option<f64> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.estimatedTimeRemaining`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "heardMcdonaldIslands")
+        rydshift_tool::apple(property = "estimatedTimeRemaining", set)
     )]
-    pub fn heard_mcdonald_islands(platform: Platform) -> LocaleRegion {
+    pub fn set_estimated_time_remaining(&self, value: Option<f64>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.throughput`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "throughput"))]
+    pub fn throughput(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.throughput`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "throughput", set))]
+    pub fn set_throughput(&self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.fileTotalCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileTotalCount"))]
+    pub fn file_total_count(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.fileTotalCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileTotalCount", set))]
+    pub fn set_file_total_count(&self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.fileCompletedCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileCompletedCount"))]
+    pub fn file_completed_count(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Progress.fileCompletedCount`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "fileCompletedCount", set))]
+    pub fn set_file_completed_count(&self, value: Option<isize>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Progress.current()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "current()"))]
+    pub fn current(platform: Platform) -> Option<Progress> {
         platform.never()
     }
 
-    /// `Foundation.Locale.Region.honduras`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "honduras"))]
-    pub fn honduras(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.hongKong`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hongKong"))]
-    pub fn hong_kong(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.hungary`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "hungary"))]
-    pub fn hungary(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.iceland`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "iceland"))]
-    pub fn iceland(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.india`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "india"))]
-    pub fn india(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.indonesia`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "indonesia"))]
-    pub fn indonesia(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.iran`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "iran"))]
-    pub fn iran(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.iraq`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "iraq"))]
-    pub fn iraq(platform: Platform) -> LocaleRegion {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Region.ireland`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "ireland"))]
-    pub fn ireland(platform: Platform) -> LocaleRegion {
+    /// `Foundation.Progress.init(totalUnitCount:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(totalUnitCount:)"))]
+    pub fn with_total_unit_count(platform: Platform, unit_count: i64) -> Progress {
+        let _ = unit_count;
         platform.never()
     }
 }

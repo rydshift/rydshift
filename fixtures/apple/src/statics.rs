@@ -1,10 +1,10 @@
 //! What a type has of its own, and a module: a static property read and written, a static
 //! method and a function.
 
-use rydshift::apple::foundation::{
-    NsString, NsTimeZone, ProcessInfo, TimeZone, ns_temporary_directory,
-};
+use rydshift::apple::foundation::{ProcessInfo, TimeZone};
 use rydshift::apple::host::Platform;
+
+use crate::bound::{NsString, NsTimeZone, ns_temporary_directory};
 
 pub fn main() {
     let Some(platform) = Platform::detect() else {

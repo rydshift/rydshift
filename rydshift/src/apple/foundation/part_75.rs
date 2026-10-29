@@ -3,188 +3,225 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl IndexSet {
-    /// `Foundation.IndexSet.formSymmetricDifference(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formSymmetricDifference(_:)"))]
-    pub fn form_symmetric_difference(&mut self, other: &IndexSet) {
-        let _ = other;
+impl NsScriptObjectSpecifier {
+    /// `Foundation.NSScriptObjectSpecifier.init(descriptor:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(descriptor:)", available = "macOS 15.0")
+    )]
+    pub fn with_descriptor(
+        platform: Platform,
+        descriptor: &NsAppleEventDescriptor,
+    ) -> Option<NsScriptObjectSpecifier> {
+        let _ = descriptor;
+        platform.never()
+    }
+
+    /// `Foundation.NSScriptObjectSpecifier.init(containerSpecifier:key:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            init = "init(containerSpecifier:key:)",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn with_container_specifier_key(
+        platform: Platform,
+        container: &NsScriptObjectSpecifier,
+        property: &str,
+    ) -> NsScriptObjectSpecifier {
+        let _ = (container, property);
+        platform.never()
+    }
+
+    /// `Foundation.NSScriptObjectSpecifier.init(coder:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init(coder:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn with_coder(platform: Platform, in_coder: &NsCoder) -> Option<NsScriptObjectSpecifier> {
+        let _ = in_coder;
+        platform.never()
+    }
+
+    /// `Foundation.NSScriptObjectSpecifier.child`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "child", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn child(&self) -> Option<NsScriptObjectSpecifier> {
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.intersection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(_:)"))]
-    pub fn intersection(&self, other: &IndexSet) -> IndexSet {
-        let _ = other;
+    /// Sets `Foundation.NSScriptObjectSpecifier.child`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "child", set, available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn set_child(&self, value: Option<&NsScriptObjectSpecifier>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.formIntersection(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formIntersection(_:)"))]
-    pub fn form_intersection(&mut self, other: &IndexSet) {
-        let _ = other;
+    /// `Foundation.NSScriptObjectSpecifier.container`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "container", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn container(&self) -> Option<NsScriptObjectSpecifier> {
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.update(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
-    pub fn update(&mut self, integer: isize) -> Option<isize> {
-        let _ = integer;
+    /// Sets `Foundation.NSScriptObjectSpecifier.container`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "container",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_container(&self, value: Option<&NsScriptObjectSpecifier>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.remove(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
-    pub fn remove(&mut self, integer: isize) -> Option<isize> {
-        let _ = integer;
+    /// `Foundation.NSScriptObjectSpecifier.containerIsObjectBeingTested`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "containerIsObjectBeingTested",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn container_is_object_being_tested(&self) -> bool {
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.removeAll()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAll()"))]
-    pub fn remove_all(&mut self) {
+    /// Sets `Foundation.NSScriptObjectSpecifier.containerIsObjectBeingTested`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "containerIsObjectBeingTested",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_container_is_object_being_tested(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.IndexSet.isEmpty`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isEmpty"))]
-    pub fn is_empty(&self) -> bool {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.shift(startingAt:by:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "shift(startingAt:by:)"))]
-    pub fn shift(&mut self, integer: isize, delta: isize) {
-        let _ = (integer, delta);
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-impl IndexSet {
-    /// `Foundation.IndexSet.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.IndexSet.Index`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.IndexSet.Index")
-)]
-pub struct IndexSetIndex {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for IndexSetIndex {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl IndexSetIndex {
-    /// `Foundation.IndexSet.Index.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.IndexSet.RangeView`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.IndexSet.RangeView")
-)]
-pub struct IndexSetRangeView {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for IndexSetRangeView {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl IndexSetRangeView {
-    /// `Foundation.IndexSet.RangeView.startIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
-    pub fn start_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.RangeView.endIndex`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
-    pub fn end_index(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.RangeView.index(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
-    pub fn index_after(&self, i: isize) -> isize {
-        let _ = i;
-        match self.absent {}
-    }
-
-    /// `Foundation.IndexSet.RangeView.index(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
-    pub fn index_before(&self, i: isize) -> isize {
-        let _ = i;
+    /// `Foundation.NSScriptObjectSpecifier.containerIsRangeContainerObject`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "containerIsRangeContainerObject",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn container_is_range_container_object(&self) -> bool {
         match self.absent {}
     }
 }
 
-/// `Foundation.InlinePresentationIntent`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.InlinePresentationIntent", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct InlinePresentationIntent(pub usize);
-
-impl std::ops::BitOr for InlinePresentationIntent {
-    type Output = InlinePresentationIntent;
-
-    fn bitor(self, other: InlinePresentationIntent) -> InlinePresentationIntent {
-        InlinePresentationIntent(self.0 | other.0)
+impl NsScriptObjectSpecifier {
+    /// Sets `Foundation.NSScriptObjectSpecifier.containerIsRangeContainerObject`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "containerIsRangeContainerObject",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_container_is_range_container_object(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
     }
-}
 
-impl InlinePresentationIntent {
-    /// `Foundation.InlinePresentationIntent.emphasized`.
-    pub const EMPHASIZED: InlinePresentationIntent = InlinePresentationIntent(1);
+    /// `Foundation.NSScriptObjectSpecifier.key`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "key", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn key(&self) -> String {
+        match self.absent {}
+    }
 
-    /// `Foundation.InlinePresentationIntent.stronglyEmphasized`.
-    pub const STRONGLY_EMPHASIZED: InlinePresentationIntent = InlinePresentationIntent(2);
+    /// Sets `Foundation.NSScriptObjectSpecifier.key`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "key", set, available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn set_key(&self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `Foundation.InlinePresentationIntent.code`.
-    pub const CODE: InlinePresentationIntent = InlinePresentationIntent(4);
+    /// `Foundation.NSScriptObjectSpecifier.evaluationErrorNumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "evaluationErrorNumber",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn evaluation_error_number(&self) -> isize {
+        match self.absent {}
+    }
 
-    /// `Foundation.InlinePresentationIntent.strikethrough`.
-    pub const STRIKETHROUGH: InlinePresentationIntent = InlinePresentationIntent(32);
+    /// Sets `Foundation.NSScriptObjectSpecifier.evaluationErrorNumber`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "evaluationErrorNumber",
+            set,
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn set_evaluation_error_number(&self, value: isize) {
+        let _ = value;
+        match self.absent {}
+    }
 
-    /// `Foundation.InlinePresentationIntent.softBreak`.
-    pub const SOFT_BREAK: InlinePresentationIntent = InlinePresentationIntent(64);
+    /// `Foundation.NSScriptObjectSpecifier.evaluationError`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(
+            property = "evaluationError",
+            available = "macOS 15.0, macCatalyst 18.0"
+        )
+    )]
+    pub fn evaluation_error(&self) -> Option<NsScriptObjectSpecifier> {
+        match self.absent {}
+    }
 
-    /// `Foundation.InlinePresentationIntent.lineBreak`.
-    pub const LINE_BREAK: InlinePresentationIntent = InlinePresentationIntent(128);
+    /// `Foundation.NSScriptObjectSpecifier.descriptor`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "descriptor", available = "macOS 15.0")
+    )]
+    pub fn descriptor(&self) -> Option<NsAppleEventDescriptor> {
+        match self.absent {}
+    }
 
-    /// `Foundation.InlinePresentationIntent.inlineHTML`.
-    pub const INLINE_HTML: InlinePresentationIntent = InlinePresentationIntent(256);
+    /// `Foundation.NSScriptObjectSpecifier.init()`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(init = "init()", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn new(platform: Platform) -> NsScriptObjectSpecifier {
+        platform.never()
+    }
 
-    /// `Foundation.InlinePresentationIntent.blockHTML`.
-    pub const BLOCK_HTML: InlinePresentationIntent = InlinePresentationIntent(512);
+    /// `Foundation.NSScriptObjectSpecifier.encode(with:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "encode(with:)", available = "macOS 15.0, macCatalyst 18.0")
+    )]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
 }

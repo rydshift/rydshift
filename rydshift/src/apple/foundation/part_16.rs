@@ -3,246 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Calendar {
-    /// `Foundation.Calendar.nextWeekend(startingAfter:direction:)`.
+impl DateFormatter {
+    /// Sets `Foundation.DateFormatter.dateFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateFormat", set))]
+    pub fn set_date_format(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.dateStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateStyle"))]
+    pub fn date_style(&self) -> DateFormatterStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.dateStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "dateStyle", set))]
+    pub fn set_date_style(&self, value: DateFormatterStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.timeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeStyle"))]
+    pub fn time_style(&self) -> DateFormatterStyle {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.timeStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeStyle", set))]
+    pub fn set_time_style(&self, value: DateFormatterStyle) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.generatesCalendarDates`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "generatesCalendarDates"))]
+    pub fn generates_calendar_dates(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.generatesCalendarDates`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(method = "nextWeekend(startingAfter:direction:)")
+        rydshift_tool::apple(property = "generatesCalendarDates", set)
     )]
-    pub fn next_weekend(
-        &self,
-        date: &Date,
-        direction: CalendarSearchDirection,
-    ) -> Option<DateInterval> {
-        let _ = (date, direction);
+    pub fn set_generates_calendar_dates(&self, value: bool) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.nextDate(after:matching:matchingPolicy:repeatedTimePolicy:direction:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            method = "nextDate(after:matching:matchingPolicy:repeatedTimePolicy:direction:)"
-        )
-    )]
-    pub fn next_date(
-        &self,
-        date: &Date,
-        components: &DateComponents,
-        matching_policy: CalendarMatchingPolicy,
-        repeated_time_policy: CalendarRepeatedTimePolicy,
-        direction: CalendarSearchDirection,
-    ) -> Option<Date> {
-        let _ = (
-            date,
-            components,
-            matching_policy,
-            repeated_time_policy,
-            direction,
-        );
+    /// `Foundation.DateFormatter.formatterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior"))]
+    pub fn formatter_behavior(&self) -> DateFormatterBehavior {
+        match self.absent {}
+    }
+}
+
+impl DateFormatter {
+    /// Sets `Foundation.DateFormatter.formatterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior", set))]
+    pub fn set_formatter_behavior(&self, value: DateFormatterBehavior) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.date(_:matchesComponents:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "date(_:matchesComponents:)"))]
-    pub fn date_matches_components(&self, date: &Date, components: &DateComponents) -> bool {
-        let _ = (date, components);
+    /// `Foundation.DateFormatter.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone"))]
+    pub fn time_zone(&self) -> Option<TimeZone> {
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// Sets `Foundation.DateFormatter.timeZone`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "timeZone", set))]
+    pub fn set_time_zone(&self, value: Option<&TimeZone>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
+    /// `Foundation.DateFormatter.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
+    pub fn calendar(&self) -> Option<Calendar> {
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// Sets `Foundation.DateFormatter.calendar`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
+    pub fn set_calendar(&self, value: Option<&Calendar>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.eraSymbols`.
+    /// `Foundation.DateFormatter.isLenient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient"))]
+    pub fn is_lenient(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.isLenient`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isLenient", set))]
+    pub fn set_is_lenient(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.twoDigitStartDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "twoDigitStartDate"))]
+    pub fn two_digit_start_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.DateFormatter.twoDigitStartDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "twoDigitStartDate", set))]
+    pub fn set_two_digit_start_date(&self, value: Option<&Date>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.defaultDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultDate"))]
+    pub fn default_date(&self) -> Option<Date> {
+        match self.absent {}
+    }
+}
+
+impl DateFormatter {
+    /// Sets `Foundation.DateFormatter.defaultDate`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "defaultDate", set))]
+    pub fn set_default_date(&self, value: Option<&Date>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.eraSymbols`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "eraSymbols"))]
-    pub fn era_symbols(&self) -> Vec<String> {
+    pub fn era_symbols(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.longEraSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "longEraSymbols"))]
-    pub fn long_era_symbols(&self) -> Vec<String> {
+    /// Sets `Foundation.DateFormatter.eraSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "eraSymbols", set))]
+    pub fn set_era_symbols(&self, value: Option<&[&str]>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.monthSymbols`.
+    /// `Foundation.DateFormatter.monthSymbols`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "monthSymbols"))]
-    pub fn month_symbols(&self) -> Vec<String> {
+    pub fn month_symbols(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.shortMonthSymbols`.
+    /// Sets `Foundation.DateFormatter.monthSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "monthSymbols", set))]
+    pub fn set_month_symbols(&self, value: Option<&[&str]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.shortMonthSymbols`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortMonthSymbols"))]
-    pub fn short_month_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-}
-
-impl Calendar {
-    /// `Foundation.Calendar.veryShortMonthSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "veryShortMonthSymbols"))]
-    pub fn very_short_month_symbols(&self) -> Vec<String> {
+    pub fn short_month_symbols(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.standaloneMonthSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneMonthSymbols"))]
-    pub fn standalone_month_symbols(&self) -> Vec<String> {
+    /// Sets `Foundation.DateFormatter.shortMonthSymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortMonthSymbols", set))]
+    pub fn set_short_month_symbols(&self, value: Option<&[&str]>) {
+        let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.shortStandaloneMonthSymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shortStandaloneMonthSymbols")
-    )]
-    pub fn short_standalone_month_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.veryShortStandaloneMonthSymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "veryShortStandaloneMonthSymbols")
-    )]
-    pub fn very_short_standalone_month_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.weekdaySymbols`.
+    /// `Foundation.DateFormatter.weekdaySymbols`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdaySymbols"))]
-    pub fn weekday_symbols(&self) -> Vec<String> {
+    pub fn weekday_symbols(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 
-    /// `Foundation.Calendar.shortWeekdaySymbols`.
+    /// Sets `Foundation.DateFormatter.weekdaySymbols`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "weekdaySymbols", set))]
+    pub fn set_weekday_symbols(&self, value: Option<&[&str]>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.DateFormatter.shortWeekdaySymbols`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortWeekdaySymbols"))]
-    pub fn short_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.veryShortWeekdaySymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "veryShortWeekdaySymbols"))]
-    pub fn very_short_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.standaloneWeekdaySymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneWeekdaySymbols"))]
-    pub fn standalone_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.shortStandaloneWeekdaySymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shortStandaloneWeekdaySymbols")
-    )]
-    pub fn short_standalone_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.veryShortStandaloneWeekdaySymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "veryShortStandaloneWeekdaySymbols")
-    )]
-    pub fn very_short_standalone_weekday_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-}
-
-impl Calendar {
-    /// `Foundation.Calendar.quarterSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "quarterSymbols"))]
-    pub fn quarter_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.shortQuarterSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "shortQuarterSymbols"))]
-    pub fn short_quarter_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.standaloneQuarterSymbols`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "standaloneQuarterSymbols"))]
-    pub fn standalone_quarter_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.shortStandaloneQuarterSymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shortStandaloneQuarterSymbols")
-    )]
-    pub fn short_standalone_quarter_symbols(&self) -> Vec<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.amSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "amSymbol"))]
-    pub fn am_symbol(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Calendar.pmSymbol`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "pmSymbol"))]
-    pub fn pm_symbol(&self) -> String {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.Calendar.MatchingPolicy`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(cases = "Foundation.Calendar.MatchingPolicy")
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum CalendarMatchingPolicy {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "nextTime"))]
-    NextTime,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "nextTimePreservingSmallerComponents")
-    )]
-    NextTimePreservingSmallerComponents,
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(case = "previousTimePreservingSmallerComponents")
-    )]
-    PreviousTimePreservingSmallerComponents,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "strict"))]
-    Strict,
-}
-
-/// `Foundation.Calendar.RecurrenceRule`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Calendar.RecurrenceRule")
-)]
-pub struct CalendarRecurrenceRule {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for CalendarRecurrenceRule {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    pub fn short_weekday_symbols(&self) -> Option<Vec<String>> {
         match self.absent {}
     }
 }

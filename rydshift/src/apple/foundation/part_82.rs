@@ -3,188 +3,223 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl Locale {
-    /// `Foundation.Locale.canonicalLanguageIdentifier(from:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "canonicalLanguageIdentifier(from:)")
-    )]
-    pub fn canonical_language_identifier(platform: Platform, string: &str) -> String {
+impl NsurlRequestNetworkServiceType {
+    /// `Foundation.NSURLRequest.NetworkServiceType.default`.
+    pub const DEFAULT: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(0);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.video`.
+    pub const VIDEO: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(2);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.background`.
+    pub const BACKGROUND: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(3);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.voice`.
+    pub const VOICE: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(4);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.responsiveData`.
+    pub const RESPONSIVE_DATA: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(6);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.avStreaming`.
+    pub const AV_STREAMING: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(8);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.responsiveAV`.
+    pub const RESPONSIVE_AV: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(9);
+
+    /// `Foundation.NSURLRequest.NetworkServiceType.callSignaling`.
+    pub const CALL_SIGNALING: NsurlRequestNetworkServiceType = NsurlRequestNetworkServiceType(11);
+}
+
+/// `Foundation.NumberFormatter`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.NumberFormatter"))]
+pub struct NumberFormatter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NumberFormatter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NumberFormatter {
+    /// The value as a `Foundation.Formatter`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_formatter(&self) -> Formatter {
+        match self.absent {}
+    }
+
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NumberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NumberFormatter> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NumberFormatter) -> bool {
+        let _ = other;
+        match self.absent {}
+    }
+}
+
+impl NumberFormatter {
+    /// `Foundation.NumberFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext"))]
+    pub fn formatting_context(&self) -> FormatterContext {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.formattingContext`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formattingContext", set))]
+    pub fn set_formatting_context(&self, value: FormatterContext) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string(&self, number: &NsNumber) -> Option<String> {
+        let _ = number;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.number(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "number(from:)"))]
+    pub fn number(&self, string: &str) -> Option<NsNumber> {
         let _ = string;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.description`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
-    pub fn description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.identifier(fromWindowsLocaleCode:)`.
+    /// `Foundation.NumberFormatter.localizedString(from:number:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_method = "identifier(fromWindowsLocaleCode:)")
+        rydshift_tool::apple(static_method = "localizedString(from:number:)")
     )]
-    pub fn identifier_from_windows_locale_code(platform: Platform, code: isize) -> Option<String> {
-        let _ = code;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.windowsLocaleCode(fromIdentifier:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "windowsLocaleCode(fromIdentifier:)")
-    )]
-    pub fn windows_locale_code(platform: Platform, identifier: &str) -> Option<isize> {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.identifier(_:from:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_method = "identifier(_:from:)"))]
-    pub fn identifier_from(
+    pub fn localized_string(
         platform: Platform,
-        type_: LocaleIdentifierType,
-        string: &str,
+        num: &NsNumber,
+        nstyle: NumberFormatterStyle,
     ) -> String {
-        let _ = (type_, string);
+        let _ = (num, nstyle);
         platform.never()
     }
 
-    /// `Foundation.Locale.availableIdentifiers`.
+    /// `Foundation.NumberFormatter.defaultFormatterBehavior()`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "availableIdentifiers")
+        rydshift_tool::apple(static_method = "defaultFormatterBehavior()")
     )]
-    pub fn available_identifiers(platform: Platform) -> Vec<String> {
+    pub fn default_formatter_behavior(platform: Platform) -> NumberFormatterBehavior {
         platform.never()
     }
 
-    /// `Foundation.Locale.commonISOCurrencyCodes`.
+    /// `Foundation.NumberFormatter.setDefaultFormatterBehavior(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "commonISOCurrencyCodes")
+        rydshift_tool::apple(static_method = "setDefaultFormatterBehavior(_:)")
     )]
-    pub fn common_iso_currency_codes(platform: Platform) -> Vec<String> {
-        platform.never()
-    }
-}
-
-/// `Foundation.Locale.Collation`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Locale.Collation")
-)]
-pub struct LocaleCollation {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for LocaleCollation {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl LocaleCollation {
-    /// `Foundation.Locale.Collation.init(stringLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
-    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleCollation {
-        let _ = value;
+    pub fn set_default_formatter_behavior(platform: Platform, behavior: NumberFormatterBehavior) {
+        let _ = behavior;
         platform.never()
     }
 
-    /// `Foundation.Locale.Collation.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
+    /// `Foundation.NumberFormatter.minimumGroupingDigits`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "minimumGroupingDigits"))]
+    pub fn minimum_grouping_digits(&self) -> isize {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Locale.Collation.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&mut self, value: &str) {
+    /// Sets `Foundation.NumberFormatter.minimumGroupingDigits`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "minimumGroupingDigits", set)
+    )]
+    pub fn set_minimum_grouping_digits(&self, value: isize) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Locale.Collation.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.NumberFormatter.numberStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberStyle"))]
+    pub fn number_style(&self) -> NumberFormatterStyle {
         match self.absent {}
-    }
-
-    /// `Foundation.Locale.Collation.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, identifier: &str) -> LocaleCollation {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Collation.searchRules`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "searchRules"))]
-    pub fn search_rules(platform: Platform) -> LocaleCollation {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Collation.standard`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "standard"))]
-    pub fn standard(platform: Platform) -> LocaleCollation {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Collation.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.Locale.Collation.availableCollations`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "availableCollations")
-    )]
-    pub fn available_collations(platform: Platform) -> Vec<LocaleCollation> {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Collation.availableCollations(for:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_method = "availableCollations(for:)")
-    )]
-    pub fn available_collations_for(
-        platform: Platform,
-        language: &LocaleLanguage,
-    ) -> Vec<LocaleCollation> {
-        let _ = language;
-        platform.never()
     }
 }
 
-/// `Foundation.Locale.Components`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.Locale.Components")
-)]
-pub struct LocaleComponents {
-    pub(crate) absent: Absent,
-}
+impl NumberFormatter {
+    /// Sets `Foundation.NumberFormatter.numberStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberStyle", set))]
+    pub fn set_number_style(&self, value: NumberFormatterStyle) {
+        let _ = value;
+        match self.absent {}
+    }
 
-impl Clone for LocaleComponents {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NumberFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.generatesDecimalNumbers`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "generatesDecimalNumbers"))]
+    pub fn generates_decimal_numbers(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.generatesDecimalNumbers`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(property = "generatesDecimalNumbers", set)
+    )]
+    pub fn set_generates_decimal_numbers(&self, value: bool) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.formatterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior"))]
+    pub fn formatter_behavior(&self) -> NumberFormatterBehavior {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.formatterBehavior`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "formatterBehavior", set))]
+    pub fn set_formatter_behavior(&self, value: NumberFormatterBehavior) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.negativeFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeFormat"))]
+    pub fn negative_format(&self) -> Option<String> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.NumberFormatter.negativeFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "negativeFormat", set))]
+    pub fn set_negative_format(&self, value: Option<&str>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.NumberFormatter.positiveFormat`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "positiveFormat"))]
+    pub fn positive_format(&self) -> Option<String> {
         match self.absent {}
     }
 }

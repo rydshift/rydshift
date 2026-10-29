@@ -3,246 +3,213 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl CocoaErrorCode {
-    /// `Foundation.CocoaError.Code.rawValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "rawValue"))]
-    pub fn raw_value(&self) -> isize {
+impl IndexPath {
+    /// `Foundation.IndexPath.startIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "startIndex"))]
+    pub fn start_index(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.init(rawValue:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)"))]
-    pub fn with_raw_value(platform: Platform, raw_value: isize) -> CocoaErrorCode {
-        let _ = raw_value;
-        platform.never()
+    /// `Foundation.IndexPath.endIndex`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "endIndex"))]
+    pub fn end_index(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.fileNoSuchFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileNoSuchFile"))]
-    pub fn file_no_such_file(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexPath.index(before:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(before:)"))]
+    pub fn index_before(&self, i: isize) -> isize {
+        let _ = i;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.fileLocking`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileLocking"))]
-    pub fn file_locking(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexPath.index(after:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "index(after:)"))]
+    pub fn index_after(&self, i: isize) -> isize {
+        let _ = i;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.fileReadUnknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileReadUnknown"))]
-    pub fn file_read_unknown(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexPath.compare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn compare(&self, other: &IndexPath) -> ComparisonResult {
+        let _ = other;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.fileReadNoPermission`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadNoPermission")
-    )]
-    pub fn file_read_no_permission(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexPath.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.fileReadInvalidFileName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadInvalidFileName")
-    )]
-    pub fn file_read_invalid_file_name(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexPath.description`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
+    pub fn description(&self) -> String {
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.fileReadCorruptFile`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadCorruptFile")
-    )]
-    pub fn file_read_corrupt_file(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileReadNoSuchFile`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileReadNoSuchFile"))]
-    pub fn file_read_no_such_file(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileReadInapplicableStringEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadInapplicableStringEncoding")
-    )]
-    pub fn file_read_inapplicable_string_encoding(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexPath.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
     }
 }
 
-impl CocoaErrorCode {
-    /// `Foundation.CocoaError.Code.fileReadUnsupportedScheme`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadUnsupportedScheme")
-    )]
-    pub fn file_read_unsupported_scheme(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
+/// `Foundation.IndexSet`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.IndexSet"))]
+pub struct IndexSet {
+    pub(crate) absent: Absent,
+}
 
-    /// `Foundation.CocoaError.Code.fileReadTooLarge`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileReadTooLarge"))]
-    pub fn file_read_too_large(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileReadUnknownStringEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileReadUnknownStringEncoding")
-    )]
-    pub fn file_read_unknown_string_encoding(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileWriteUnknown`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "fileWriteUnknown"))]
-    pub fn file_write_unknown(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileWriteNoPermission`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteNoPermission")
-    )]
-    pub fn file_write_no_permission(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileWriteInvalidFileName`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteInvalidFileName")
-    )]
-    pub fn file_write_invalid_file_name(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileWriteFileExists`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteFileExists")
-    )]
-    pub fn file_write_file_exists(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileWriteInapplicableStringEncoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteInapplicableStringEncoding")
-    )]
-    pub fn file_write_inapplicable_string_encoding(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileWriteUnsupportedScheme`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteUnsupportedScheme")
-    )]
-    pub fn file_write_unsupported_scheme(platform: Platform) -> CocoaErrorCode {
-        platform.never()
-    }
-
-    /// `Foundation.CocoaError.Code.fileWriteOutOfSpace`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileWriteOutOfSpace")
-    )]
-    pub fn file_write_out_of_space(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+impl Clone for IndexSet {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
     }
 }
 
-impl CocoaErrorCode {
-    /// `Foundation.CocoaError.Code.fileWriteVolumeReadOnly`.
+impl IndexSet {
+    /// `Foundation.IndexSet.init(integer:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integer:)"))]
+    pub fn with_integer(platform: Platform, integer: isize) -> IndexSet {
+        let _ = integer;
+        platform.never()
+    }
+
+    /// `Foundation.IndexSet.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(platform: Platform) -> IndexSet {
+        platform.never()
+    }
+
+    /// `Foundation.IndexSet.count`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "count"))]
+    pub fn count(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.first`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "first"))]
+    pub fn first(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.last`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "last"))]
+    pub fn last(&self) -> Option<isize> {
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.integerGreaterThan(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integerGreaterThan(_:)"))]
+    pub fn integer_greater_than(&self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.integerLessThan(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "integerLessThan(_:)"))]
+    pub fn integer_less_than(&self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.integerGreaterThanOrEqualTo(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(static_property = "fileWriteVolumeReadOnly")
+        rydshift_tool::apple(method = "integerGreaterThanOrEqualTo(_:)")
     )]
-    pub fn file_write_volume_read_only(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    pub fn integer_greater_than_or_equal_to(&self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.fileManagerUnmountUnknown`.
+    /// `Foundation.IndexSet.integerLessThanOrEqualTo(_:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(
-            static_property = "fileManagerUnmountUnknown",
-            available = "macOS 15.0"
-        )
+        rydshift_tool::apple(method = "integerLessThanOrEqualTo(_:)")
     )]
-    pub fn file_manager_unmount_unknown(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    pub fn integer_less_than_or_equal_to(&self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.fileManagerUnmountBusy`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "fileManagerUnmountBusy", available = "macOS 15.0")
-    )]
-    pub fn file_manager_unmount_busy(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexSet.contains(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
+    pub fn contains(&self, integer: isize) -> bool {
+        let _ = integer;
+        match self.absent {}
+    }
+}
+
+impl IndexSet {
+    /// `Foundation.IndexSet.contains(integersIn:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(integersIn:)"))]
+    pub fn contains_integers_in(&self, index_set: &IndexSet) -> bool {
+        let _ = index_set;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.keyValueValidation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "keyValueValidation"))]
-    pub fn key_value_validation(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexSet.formUnion(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formUnion(_:)"))]
+    pub fn form_union(&mut self, other: &IndexSet) {
+        let _ = other;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.formatting`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "formatting"))]
-    pub fn formatting(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexSet.union(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "union(_:)"))]
+    pub fn union_(&self, other: &IndexSet) -> IndexSet {
+        let _ = other;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.userCancelled`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "userCancelled"))]
-    pub fn user_cancelled(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexSet.symmetricDifference(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "symmetricDifference(_:)"))]
+    pub fn symmetric_difference(&self, other: &IndexSet) -> IndexSet {
+        let _ = other;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.featureUnsupported`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "featureUnsupported"))]
-    pub fn feature_unsupported(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexSet.formSymmetricDifference(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formSymmetricDifference(_:)"))]
+    pub fn form_symmetric_difference(&mut self, other: &IndexSet) {
+        let _ = other;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.executableNotLoadable`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "executableNotLoadable")
-    )]
-    pub fn executable_not_loadable(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexSet.intersection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(_:)"))]
+    pub fn intersection(&self, other: &IndexSet) -> IndexSet {
+        let _ = other;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.executableArchitectureMismatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "executableArchitectureMismatch")
-    )]
-    pub fn executable_architecture_mismatch(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexSet.formIntersection(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "formIntersection(_:)"))]
+    pub fn form_intersection(&mut self, other: &IndexSet) {
+        let _ = other;
+        match self.absent {}
     }
 
-    /// `Foundation.CocoaError.Code.executableRuntimeMismatch`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "executableRuntimeMismatch")
-    )]
-    pub fn executable_runtime_mismatch(platform: Platform) -> CocoaErrorCode {
-        platform.never()
+    /// `Foundation.IndexSet.update(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "update(with:)"))]
+    pub fn update(&mut self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.remove(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "remove(_:)"))]
+    pub fn remove(&mut self, integer: isize) -> Option<isize> {
+        let _ = integer;
+        match self.absent {}
+    }
+
+    /// `Foundation.IndexSet.removeAll()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeAll()"))]
+    pub fn remove_all(&mut self) {
+        match self.absent {}
     }
 }

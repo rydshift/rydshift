@@ -3,186 +3,206 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl FileWrapper {
-    /// `Foundation.FileWrapper.filename`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filename"))]
-    pub fn filename(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.FileWrapper.filename`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "filename", set))]
-    pub fn set_filename(&self, value: Option<&str>) {
+impl NsNumber {
+    /// `Foundation.NSNumber.init(integerLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(integerLiteral:)"))]
+    pub fn with_integer_literal(platform: Platform, value: isize) -> NsNumber {
         let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.matchesContents(of:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "matchesContents(of:)"))]
-    pub fn matches_contents(&self, url: &Url) -> bool {
-        let _ = url;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.read(from:options:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "read(from:options:)", throws))]
-    pub fn read(&self, url: &Url, options: FileWrapperReadingOptions) -> Result<(), Error> {
-        let _ = (url, options);
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.write(to:options:originalContentsURL:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "write(to:options:originalContentsURL:)", throws)
-    )]
-    pub fn write(
-        &self,
-        url: &Url,
-        options: FileWrapperWritingOptions,
-        original_contents_url: Option<&Url>,
-    ) -> Result<(), Error> {
-        let _ = (url, options, original_contents_url);
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.serializedRepresentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "serializedRepresentation"))]
-    pub fn serialized_representation(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.addFileWrapper(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "addFileWrapper(_:)"))]
-    pub fn add_file_wrapper(&self, child: &FileWrapper) -> String {
-        let _ = child;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.addRegularFile(withContents:preferredFilename:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(method = "addRegularFile(withContents:preferredFilename:)")
-    )]
-    pub fn add_regular_file(&self, data: &[u8], file_name: &str) -> String {
-        let _ = (data, file_name);
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.removeFileWrapper(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "removeFileWrapper(_:)"))]
-    pub fn remove_file_wrapper(&self, child: &FileWrapper) {
-        let _ = child;
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.keyForChildFileWrapper(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "keyForChildFileWrapper(_:)"))]
-    pub fn key_for_child_file_wrapper(&self, child: &FileWrapper) -> Option<String> {
-        let _ = child;
-        match self.absent {}
-    }
-}
-
-impl FileWrapper {
-    /// `Foundation.FileWrapper.regularFileContents`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "regularFileContents"))]
-    pub fn regular_file_contents(&self) -> Option<Vec<u8>> {
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.symbolicLinkDestinationURL`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "symbolicLinkDestinationURL")
-    )]
-    pub fn symbolic_link_destination_url(&self) -> Option<Url> {
-        match self.absent {}
-    }
-
-    /// `Foundation.FileWrapper.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> FileWrapper {
         platform.never()
     }
 
-    /// `Foundation.FileWrapper.encode(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
-    pub fn encode(&self, coder: &NsCoder) {
+    /// `Foundation.NSNumber.init(floatLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(floatLiteral:)"))]
+    pub fn with_float_literal(platform: Platform, value: f64) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(booleanLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(booleanLiteral:)"))]
+    pub fn with_boolean_literal(platform: Platform, value: bool) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<NsNumber> {
         let _ = coder;
-        match self.absent {}
+        platform.never()
     }
 
-    /// `Foundation.FileWrapper.supportsSecureCoding`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(static_property = "supportsSecureCoding")
-    )]
-    pub fn supports_secure_coding(platform: Platform) -> bool {
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_u8(platform: Platform, value: u8) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_i16(platform: Platform, value: i16) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_u16(platform: Platform, value: u16) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_i32(platform: Platform, value: i32) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_u32(platform: Platform, value: u32) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_i64(platform: Platform, value: i64) -> NsNumber {
+        let _ = value;
         platform.never()
     }
 }
 
-/// `Foundation.FileWrapper.ReadingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.FileWrapper.ReadingOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct FileWrapperReadingOptions(pub usize);
+impl NsNumber {
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_u64(platform: Platform, value: u64) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
 
-impl std::ops::BitOr for FileWrapperReadingOptions {
-    type Output = FileWrapperReadingOptions;
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_f32(platform: Platform, value: f32) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
 
-    fn bitor(self, other: FileWrapperReadingOptions) -> FileWrapperReadingOptions {
-        FileWrapperReadingOptions(self.0 | other.0)
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_f64(platform: Platform, value: f64) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_bool(platform: Platform, value: bool) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.init(value:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(value:)"))]
+    pub fn with_value_isize(platform: Platform, value: isize) -> NsNumber {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.NSNumber.uint8Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint8Value"))]
+    pub fn uint8_value(&self) -> u8 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.int16Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int16Value"))]
+    pub fn int16_value(&self) -> i16 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.uint16Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint16Value"))]
+    pub fn uint16_value(&self) -> u16 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.int32Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int32Value"))]
+    pub fn int32_value(&self) -> i32 {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.uint32Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint32Value"))]
+    pub fn uint32_value(&self) -> u32 {
+        match self.absent {}
     }
 }
 
-impl FileWrapperReadingOptions {
-    /// `Foundation.FileWrapper.ReadingOptions.immediate`.
-    pub const IMMEDIATE: FileWrapperReadingOptions = FileWrapperReadingOptions(1);
-
-    /// `Foundation.FileWrapper.ReadingOptions.withoutMapping`.
-    pub const WITHOUT_MAPPING: FileWrapperReadingOptions = FileWrapperReadingOptions(2);
-}
-
-/// `Foundation.FileWrapper.WritingOptions`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(raw = "Foundation.FileWrapper.WritingOptions", options)
-)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct FileWrapperWritingOptions(pub usize);
-
-impl std::ops::BitOr for FileWrapperWritingOptions {
-    type Output = FileWrapperWritingOptions;
-
-    fn bitor(self, other: FileWrapperWritingOptions) -> FileWrapperWritingOptions {
-        FileWrapperWritingOptions(self.0 | other.0)
+impl NsNumber {
+    /// `Foundation.NSNumber.int64Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "int64Value"))]
+    pub fn int64_value(&self) -> i64 {
+        match self.absent {}
     }
-}
 
-impl FileWrapperWritingOptions {
-    /// `Foundation.FileWrapper.WritingOptions.atomic`.
-    pub const ATOMIC: FileWrapperWritingOptions = FileWrapperWritingOptions(1);
+    /// `Foundation.NSNumber.uint64Value`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "uint64Value"))]
+    pub fn uint64_value(&self) -> u64 {
+        match self.absent {}
+    }
 
-    /// `Foundation.FileWrapper.WritingOptions.withNameUpdating`.
-    pub const WITH_NAME_UPDATING: FileWrapperWritingOptions = FileWrapperWritingOptions(2);
-}
+    /// `Foundation.NSNumber.floatValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "floatValue"))]
+    pub fn float_value(&self) -> f32 {
+        match self.absent {}
+    }
 
-/// `Foundation.FormatStyleCapitalizationContext`.
-#[cfg_attr(
-    rydshift,
-    rydshift_tool::apple(structure = "Foundation.FormatStyleCapitalizationContext")
-)]
-pub struct FormatStyleCapitalizationContext {
-    pub(crate) absent: Absent,
-}
+    /// `Foundation.NSNumber.doubleValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "doubleValue"))]
+    pub fn double_value(&self) -> f64 {
+        match self.absent {}
+    }
 
-impl Clone for FormatStyleCapitalizationContext {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
+    /// `Foundation.NSNumber.boolValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "boolValue"))]
+    pub fn bool_value(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.intValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "intValue"))]
+    pub fn int_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.stringValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "stringValue"))]
+    pub fn string_value(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.compare(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
+    pub fn compare(&self, other_number: &NsNumber) -> ComparisonResult {
+        let _ = other_number;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.isEqual(to:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "isEqual(to:)"))]
+    pub fn is_equal(&self, number: &NsNumber) -> bool {
+        let _ = number;
+        match self.absent {}
+    }
+
+    /// `Foundation.NSNumber.description(withLocale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "description(withLocale:)"))]
+    pub fn description(&self, locale: Option<&NsObject>) -> String {
+        let _ = locale;
         match self.absent {}
     }
 }

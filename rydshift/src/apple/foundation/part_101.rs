@@ -3,199 +3,174 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl LocaleVariant {
-    /// `Foundation.Locale.Variant.init(stringLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
-    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleVariant {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Variant.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
-    pub fn identifier(&self) -> String {
+impl UndoManager {
+    /// `Foundation.UndoManager.setActionUserInfoValue(_:forKey:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "setActionUserInfoValue(_:forKey:)")
+    )]
+    pub fn set_action_user_info_value(
+        &self,
+        info: Option<&NsObject>,
+        key: &UndoManagerUserInfoKey,
+    ) {
+        let _ = (info, key);
         match self.absent {}
     }
 
-    /// Sets `Foundation.Locale.Variant.identifier`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
-    pub fn set_identifier(&mut self, value: &str) {
-        let _ = value;
+    /// `Foundation.UndoManager.undoMenuItemTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "undoMenuItemTitle"))]
+    pub fn undo_menu_item_title(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.Variant.debugDescription`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
-    pub fn debug_description(&self) -> String {
+    /// `Foundation.UndoManager.redoMenuItemTitle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "redoMenuItemTitle"))]
+    pub fn redo_menu_item_title(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.Locale.Variant.init(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
-    pub fn new(platform: Platform, identifier: &str) -> LocaleVariant {
-        let _ = identifier;
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Variant.posix`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "posix"))]
-    pub fn posix(platform: Platform) -> LocaleVariant {
-        platform.never()
-    }
-
-    /// `Foundation.Locale.Variant.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
+    /// `Foundation.UndoManager.undoMenuTitle(forUndoActionName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "undoMenuTitle(forUndoActionName:)")
+    )]
+    pub fn undo_menu_title(&self, action_name: &str) -> String {
+        let _ = action_name;
         match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.redoMenuTitle(forUndoActionName:)`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(method = "redoMenuTitle(forUndoActionName:)")
+    )]
+    pub fn redo_menu_title(&self, action_name: &str) -> String {
+        let _ = action_name;
+        match self.absent {}
+    }
+
+    /// `Foundation.UndoManager.init()`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
+    pub fn new(main: MainThread) -> UndoManager {
+        main.never()
     }
 }
 
-/// `Foundation.Locale.Weekday`.
-#[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.Locale.Weekday"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub enum LocaleWeekday {
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "sunday"))]
-    Sunday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "monday"))]
-    Monday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "tuesday"))]
-    Tuesday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "wednesday"))]
-    Wednesday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "thursday"))]
-    Thursday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "friday"))]
-    Friday,
-    #[cfg_attr(rydshift, rydshift_tool::apple(case = "saturday"))]
-    Saturday,
-}
-
-/// `Foundation.LocalizedStringResource`.
+/// `Foundation.UndoManager.UserInfoKey`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.LocalizedStringResource")
+    rydshift_tool::apple(structure = "Foundation.UndoManager.UserInfoKey")
 )]
-pub struct LocalizedStringResource {
+pub struct UndoManagerUserInfoKey {
     pub(crate) absent: Absent,
 }
 
-impl Clone for LocalizedStringResource {
+impl Clone for UndoManagerUserInfoKey {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl LocalizedStringResource {
-    /// `Foundation.LocalizedStringResource.key`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "key"))]
-    pub fn key(&self) -> String {
-        match self.absent {}
+impl UndoManagerUserInfoKey {
+    /// `Foundation.UndoManager.UserInfoKey.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", main_actor))]
+    pub fn new(main: MainThread, raw_value: &str) -> UndoManagerUserInfoKey {
+        let _ = raw_value;
+        main.never()
     }
 
-    /// `Foundation.LocalizedStringResource.table`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "table"))]
-    pub fn table(&self) -> Option<String> {
-        match self.absent {}
-    }
-
-    /// `Foundation.LocalizedStringResource.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.LocalizedStringResource.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.LocalizedStringResource.init(stringLiteral:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
-    pub fn with_string_literal(platform: Platform, value: &str) -> LocalizedStringResource {
-        let _ = value;
-        platform.never()
-    }
-
-    /// `Foundation.LocalizedStringResource.localizedStringResource`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "localizedStringResource"))]
-    pub fn localized_string_resource(&self) -> LocalizedStringResource {
-        match self.absent {}
+    /// `Foundation.UndoManager.UserInfoKey.init(rawValue:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(rawValue:)", main_actor))]
+    pub fn with_raw_value(main: MainThread, raw_value: &str) -> UndoManagerUserInfoKey {
+        let _ = raw_value;
+        main.never()
     }
 }
 
-/// `Foundation.MachError`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.MachError"))]
-pub struct MachError {
+/// `Foundation.Unit`.
+#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.Unit"))]
+pub struct Unit {
     pub(crate) absent: Absent,
 }
 
-impl Clone for MachError {
+impl Clone for Unit {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl MachError {
-    /// `Foundation.MachError.errorCode`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "errorCode"))]
-    pub fn error_code(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.MachError.errorDomain`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "errorDomain"))]
-    pub fn error_domain(platform: Platform) -> String {
-        platform.never()
-    }
-
-    /// `Foundation.MachError.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-}
-
-/// `Foundation.MassFormatter`.
-#[cfg_attr(rydshift, rydshift_tool::apple(class = "Foundation.MassFormatter"))]
-pub struct MassFormatter {
-    pub(crate) absent: Absent,
-}
-
-impl Clone for MassFormatter {
-    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
-    fn clone(&self) -> Self {
-        match self.absent {}
-    }
-}
-
-impl MassFormatter {
-    /// The value as a `Foundation.Formatter`, a class it descends from.
-    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
-    pub fn as_formatter(&self) -> Formatter {
-        match self.absent {}
-    }
-
+impl Unit {
     /// The value as a `ObjectiveC.NSObject`, a class it descends from.
     #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
     pub fn as_ns_object(&self) -> NsObject {
         match self.absent {}
     }
 
-    /// The value, where `object` is a `Foundation.MassFormatter`.
+    /// The value, where `object` is a `Foundation.Unit`.
     #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
-    pub fn downcast(object: &NsObject) -> Option<MassFormatter> {
+    pub fn downcast(object: &NsObject) -> Option<Unit> {
         let _ = object;
         None
     }
 
     /// Whether `other` is the same object.
     #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
-    pub fn identical(&self, other: &MassFormatter) -> bool {
+    pub fn identical(&self, other: &Unit) -> bool {
         let _ = other;
+        match self.absent {}
+    }
+}
+
+impl Unit {
+    /// `Foundation.Unit.symbol`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "symbol"))]
+    pub fn symbol(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Unit.init(symbol:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(symbol:)"))]
+    pub fn with_symbol(platform: Platform, symbol: &str) -> Unit {
+        let _ = symbol;
+        platform.never()
+    }
+
+    /// `Foundation.Unit.init(coder:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<Unit> {
+        let _ = coder;
+        platform.never()
+    }
+
+    /// `Foundation.Unit.encode(with:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "encode(with:)"))]
+    pub fn encode(&self, coder: &NsCoder) {
+        let _ = coder;
+        match self.absent {}
+    }
+
+    /// `Foundation.Unit.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
+        platform.never()
+    }
+}
+
+/// `Foundation.URL`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.URL"))]
+pub struct Url {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for Url {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
         match self.absent {}
     }
 }

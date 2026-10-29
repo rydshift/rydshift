@@ -3,222 +3,199 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DateFormatter {
-    /// Sets `Foundation.DateFormatter.shortStandaloneQuarterSymbols`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "shortStandaloneQuarterSymbols", set)
-    )]
-    pub fn set_short_standalone_quarter_symbols(&self, value: Option<&[&str]>) {
+impl MeasurementFormatter {
+    /// `Foundation.MeasurementFormatter.unitOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitOptions"))]
+    pub fn unit_options(&self) -> MeasurementFormatterUnitOptions {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.MeasurementFormatter.unitOptions`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitOptions", set))]
+    pub fn set_unit_options(&self, value: MeasurementFormatterUnitOptions) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.DateFormatter.gregorianStartDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gregorianStartDate"))]
-    pub fn gregorian_start_date(&self) -> Option<Date> {
+    /// `Foundation.MeasurementFormatter.unitStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle"))]
+    pub fn unit_style(&self) -> FormatterUnitStyle {
         match self.absent {}
     }
 
-    /// Sets `Foundation.DateFormatter.gregorianStartDate`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "gregorianStartDate", set))]
-    pub fn set_gregorian_start_date(&self, value: Option<&Date>) {
+    /// Sets `Foundation.MeasurementFormatter.unitStyle`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitStyle", set))]
+    pub fn set_unit_style(&self, value: FormatterUnitStyle) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.DateFormatter.doesRelativeDateFormatting`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "doesRelativeDateFormatting")
-    )]
-    pub fn does_relative_date_formatting(&self) -> bool {
+    /// `Foundation.MeasurementFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
+    pub fn locale(&self) -> Option<Locale> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.DateFormatter.doesRelativeDateFormatting`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(property = "doesRelativeDateFormatting", set)
-    )]
-    pub fn set_does_relative_date_formatting(&self, value: bool) {
+    /// Sets `Foundation.MeasurementFormatter.locale`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
+    pub fn set_locale(&self, value: Option<&Locale>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.DateFormatter.init(coder:)`.
+    /// `Foundation.MeasurementFormatter.numberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter"))]
+    pub fn number_formatter(&self) -> Option<NumberFormatter> {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.MeasurementFormatter.numberFormatter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "numberFormatter", set))]
+    pub fn set_number_formatter(&self, value: Option<&NumberFormatter>) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.MeasurementFormatter.string(from:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(method = "string(from:)"))]
+    pub fn string(&self, unit: &Unit) -> String {
+        let _ = unit;
+        match self.absent {}
+    }
+
+    /// `Foundation.MeasurementFormatter.init(coder:)`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(coder:)"))]
-    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<DateFormatter> {
+    pub fn with_coder(platform: Platform, coder: &NsCoder) -> Option<MeasurementFormatter> {
         let _ = coder;
         platform.never()
     }
+}
 
-    /// `Foundation.DateFormatter.init()`.
+impl MeasurementFormatter {
+    /// `Foundation.MeasurementFormatter.init()`.
     #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> DateFormatter {
+    pub fn new(platform: Platform) -> MeasurementFormatter {
+        platform.never()
+    }
+
+    /// `Foundation.MeasurementFormatter.supportsSecureCoding`.
+    #[cfg_attr(
+        rydshift,
+        rydshift_tool::apple(static_property = "supportsSecureCoding")
+    )]
+    pub fn supports_secure_coding(platform: Platform) -> bool {
         platform.never()
     }
 }
 
-/// `Foundation.DateFormatter.Behavior`.
+/// `Foundation.MeasurementFormatter.UnitOptions`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(raw = "Foundation.DateFormatter.Behavior")
+    rydshift_tool::apple(raw = "Foundation.MeasurementFormatter.UnitOptions", options)
 )]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct DateFormatterBehavior(pub usize);
+pub struct MeasurementFormatterUnitOptions(pub usize);
 
-impl DateFormatterBehavior {
-    /// `Foundation.DateFormatter.Behavior.default`.
-    pub const DEFAULT: DateFormatterBehavior = DateFormatterBehavior(0);
+impl std::ops::BitOr for MeasurementFormatterUnitOptions {
+    type Output = MeasurementFormatterUnitOptions;
 
-    /// `Foundation.DateFormatter.Behavior.behavior10_0`.
-    pub const BEHAVIOR_10_0: DateFormatterBehavior = DateFormatterBehavior(1000);
-
-    /// `Foundation.DateFormatter.Behavior.behavior10_4`.
-    pub const BEHAVIOR_10_4: DateFormatterBehavior = DateFormatterBehavior(1040);
+    fn bitor(self, other: MeasurementFormatterUnitOptions) -> MeasurementFormatterUnitOptions {
+        MeasurementFormatterUnitOptions(self.0 | other.0)
+    }
 }
 
-/// `Foundation.DateFormatter.Style`.
-#[cfg_attr(rydshift, rydshift_tool::apple(raw = "Foundation.DateFormatter.Style"))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct DateFormatterStyle(pub usize);
+impl MeasurementFormatterUnitOptions {
+    /// `Foundation.MeasurementFormatter.UnitOptions.providedUnit`.
+    pub const PROVIDED_UNIT: MeasurementFormatterUnitOptions = MeasurementFormatterUnitOptions(1);
 
-impl DateFormatterStyle {
-    /// `Foundation.DateFormatter.Style.none`.
-    pub const NONE: DateFormatterStyle = DateFormatterStyle(0);
+    /// `Foundation.MeasurementFormatter.UnitOptions.naturalScale`.
+    pub const NATURAL_SCALE: MeasurementFormatterUnitOptions = MeasurementFormatterUnitOptions(2);
 
-    /// `Foundation.DateFormatter.Style.short`.
-    pub const SHORT: DateFormatterStyle = DateFormatterStyle(1);
-
-    /// `Foundation.DateFormatter.Style.medium`.
-    pub const MEDIUM: DateFormatterStyle = DateFormatterStyle(2);
-
-    /// `Foundation.DateFormatter.Style.long`.
-    pub const LONG: DateFormatterStyle = DateFormatterStyle(3);
-
-    /// `Foundation.DateFormatter.Style.full`.
-    pub const FULL: DateFormatterStyle = DateFormatterStyle(4);
+    /// `Foundation.MeasurementFormatter.UnitOptions.temperatureWithoutUnit`.
+    pub const TEMPERATURE_WITHOUT_UNIT: MeasurementFormatterUnitOptions =
+        MeasurementFormatterUnitOptions(4);
 }
 
-/// `Foundation.DateInterval`.
-#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.DateInterval"))]
-pub struct DateInterval {
+/// `Foundation.Notification`.
+#[cfg_attr(rydshift, rydshift_tool::apple(structure = "Foundation.Notification"))]
+pub struct Notification {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DateInterval {
+impl Clone for Notification {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
     }
 }
 
-impl DateInterval {
-    /// `Foundation.DateInterval.start`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "start"))]
-    pub fn start(&self) -> Date {
+impl Notification {
+    /// `Foundation.Notification.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name"))]
+    pub fn name(&self) -> NsNotificationName {
         match self.absent {}
     }
 
-    /// Sets `Foundation.DateInterval.start`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "start", set))]
-    pub fn set_start(&mut self, value: &Date) {
+    /// Sets `Foundation.Notification.name`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "name", set))]
+    pub fn set_name(&mut self, value: &NsNotificationName) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.DateInterval.end`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "end"))]
-    pub fn end(&self) -> Date {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateInterval.end`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "end", set))]
-    pub fn set_end(&mut self, value: &Date) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateInterval.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration"))]
-    pub fn duration(&self) -> f64 {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.DateInterval.duration`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "duration", set))]
-    pub fn set_duration(&mut self, value: f64) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateInterval.init()`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init()"))]
-    pub fn new(platform: Platform) -> DateInterval {
-        platform.never()
-    }
-
-    /// `Foundation.DateInterval.init(start:end:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(start:end:)"))]
-    pub fn with_start_end(platform: Platform, start: &Date, end: &Date) -> DateInterval {
-        let _ = (start, end);
-        platform.never()
-    }
-
-    /// `Foundation.DateInterval.init(start:duration:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(start:duration:)"))]
-    pub fn with_start_duration(platform: Platform, start: &Date, duration: f64) -> DateInterval {
-        let _ = (start, duration);
-        platform.never()
-    }
-
-    /// `Foundation.DateInterval.compare(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "compare(_:)"))]
-    pub fn compare(&self, date_interval: &DateInterval) -> ComparisonResult {
-        let _ = date_interval;
-        match self.absent {}
-    }
-}
-
-impl DateInterval {
-    /// `Foundation.DateInterval.intersects(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersects(_:)"))]
-    pub fn intersects(&self, date_interval: &DateInterval) -> bool {
-        let _ = date_interval;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateInterval.intersection(with:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "intersection(with:)"))]
-    pub fn intersection(&self, date_interval: &DateInterval) -> Option<DateInterval> {
-        let _ = date_interval;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateInterval.contains(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "contains(_:)"))]
-    pub fn contains(&self, date: &Date) -> bool {
-        let _ = date;
-        match self.absent {}
-    }
-
-    /// `Foundation.DateInterval.hashValue`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
-    pub fn hash_value(&self) -> isize {
-        match self.absent {}
-    }
-
-    /// `Foundation.DateInterval.description`.
+    /// `Foundation.Notification.description`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "description"))]
     pub fn description(&self) -> String {
         match self.absent {}
     }
 
-    /// `Foundation.DateInterval.debugDescription`.
+    /// `Foundation.Notification.debugDescription`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
     pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Notification.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+}
+
+/// `Foundation.NotificationCenter`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(class = "Foundation.NotificationCenter")
+)]
+pub struct NotificationCenter {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for NotificationCenter {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl NotificationCenter {
+    /// The value as a `ObjectiveC.NSObject`, a class it descends from.
+    #[cfg_attr(rydshift, rydshift_tool::apple(upcast))]
+    pub fn as_ns_object(&self) -> NsObject {
+        match self.absent {}
+    }
+
+    /// The value, where `object` is a `Foundation.NotificationCenter`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(downcast))]
+    pub fn downcast(object: &NsObject) -> Option<NotificationCenter> {
+        let _ = object;
+        None
+    }
+
+    /// Whether `other` is the same object.
+    #[cfg_attr(rydshift, rydshift_tool::apple(identical))]
+    pub fn identical(&self, other: &NotificationCenter) -> bool {
+        let _ = other;
         match self.absent {}
     }
 }

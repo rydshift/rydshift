@@ -3,176 +3,170 @@
 // Written by `tooling/apple/` from the symbol graphs of Xcode build 17F42's SDKs:
 // `pixi run generate:apple` writes it again; never edit it.
 
-impl DateAnchoredRelativeFormatStyle {
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.anchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor"))]
-    pub fn anchor(&self) -> Date {
+impl LocaleComponents {
+    /// `Foundation.Locale.Components.variant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "variant"))]
+    pub fn variant(&self) -> Option<LocaleVariant> {
         match self.absent {}
     }
 
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.anchor`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "anchor", set))]
-    pub fn set_anchor(&mut self, value: &Date) {
+    /// Sets `Foundation.Locale.Components.variant`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "variant", set))]
+    pub fn set_variant(&mut self, value: Option<&LocaleVariant>) {
         let _ = value;
         match self.absent {}
     }
 
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.presentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentation"))]
-    pub fn presentation(&self) -> DateRelativeFormatStylePresentation {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.presentation`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "presentation", set))]
-    pub fn set_presentation(&mut self, value: &DateRelativeFormatStylePresentation) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle"))]
-    pub fn units_style(&self) -> DateRelativeFormatStyleUnitsStyle {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.unitsStyle`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "unitsStyle", set))]
-    pub fn set_units_style(&mut self, value: &DateRelativeFormatStyleUnitsStyle) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.capitalizationContext`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "capitalizationContext"))]
-    pub fn capitalization_context(&self) -> FormatStyleCapitalizationContext {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.capitalizationContext`.
+    /// `Foundation.Locale.Components.init(languageCode:script:languageRegion:)`.
     #[cfg_attr(
         rydshift,
-        rydshift_tool::apple(property = "capitalizationContext", set)
+        rydshift_tool::apple(init = "init(languageCode:script:languageRegion:)")
     )]
-    pub fn set_capitalization_context(&mut self, value: &FormatStyleCapitalizationContext) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale"))]
-    pub fn locale(&self) -> Locale {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.locale`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "locale", set))]
-    pub fn set_locale(&mut self, value: &Locale) {
-        let _ = value;
-        match self.absent {}
-    }
-}
-
-impl DateAnchoredRelativeFormatStyle {
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar"))]
-    pub fn calendar(&self) -> Calendar {
-        match self.absent {}
-    }
-
-    /// Sets `Foundation.Date.AnchoredRelativeFormatStyle.calendar`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(property = "calendar", set))]
-    pub fn set_calendar(&mut self, value: &Calendar) {
-        let _ = value;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.init(anchor:presentation:unitsStyle:locale:calendar:capitalizationContext:)`.
-    #[cfg_attr(
-        rydshift,
-        rydshift_tool::apple(
-            init = "init(anchor:presentation:unitsStyle:locale:calendar:capitalizationContext:)"
-        )
-    )]
-    pub fn with_anchor_presentation_units_style_locale_calendar_capitalization_context(
+    pub fn with_language_code_script_language_region(
         platform: Platform,
-        anchor: &Date,
-        presentation: &DateRelativeFormatStylePresentation,
-        units_style: &DateRelativeFormatStyleUnitsStyle,
-        locale: &Locale,
-        calendar: &Calendar,
-        capitalization_context: &FormatStyleCapitalizationContext,
-    ) -> DateAnchoredRelativeFormatStyle {
-        let _ = (
-            anchor,
-            presentation,
-            units_style,
-            locale,
-            calendar,
-            capitalization_context,
-        );
+        language_code: Option<&LocaleLanguageCode>,
+        script: Option<&LocaleScript>,
+        language_region: Option<&LocaleRegion>,
+    ) -> LocaleComponents {
+        let _ = (language_code, script, language_region);
         platform.never()
     }
 
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.format(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "format(_:)"))]
-    pub fn format(&self, input: &Date) -> String {
-        let _ = input;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.locale(_:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "locale(_:)"))]
-    pub fn locale_locale(&self, locale: &Locale) -> DateAnchoredRelativeFormatStyle {
-        let _ = locale;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.hashValue`.
+    /// `Foundation.Locale.Components.hashValue`.
     #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
     pub fn hash_value(&self) -> isize {
         match self.absent {}
     }
 
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.discreteInput(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discreteInput(before:)"))]
-    pub fn discrete_input_before(&self, input: &Date) -> Option<Date> {
-        let _ = input;
-        match self.absent {}
+    /// `Foundation.Locale.Components.init(identifier:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(identifier:)"))]
+    pub fn with_identifier(platform: Platform, identifier: &str) -> LocaleComponents {
+        let _ = identifier;
+        platform.never()
     }
 
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.discreteInput(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "discreteInput(after:)"))]
-    pub fn discrete_input_after(&self, input: &Date) -> Option<Date> {
-        let _ = input;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.input(before:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "input(before:)"))]
-    pub fn input_before(&self, input: &Date) -> Option<Date> {
-        let _ = input;
-        match self.absent {}
-    }
-
-    /// `Foundation.Date.AnchoredRelativeFormatStyle.input(after:)`.
-    #[cfg_attr(rydshift, rydshift_tool::apple(method = "input(after:)"))]
-    pub fn input_after(&self, input: &Date) -> Option<Date> {
-        let _ = input;
-        match self.absent {}
+    /// `Foundation.Locale.Components.init(locale:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(locale:)"))]
+    pub fn with_locale(platform: Platform, locale: &Locale) -> LocaleComponents {
+        let _ = locale;
+        platform.never()
     }
 }
 
-/// `Foundation.DateComponents`.
+/// `Foundation.Locale.Currency`.
 #[cfg_attr(
     rydshift,
-    rydshift_tool::apple(structure = "Foundation.DateComponents")
+    rydshift_tool::apple(structure = "Foundation.Locale.Currency")
 )]
-pub struct DateComponents {
+pub struct LocaleCurrency {
     pub(crate) absent: Absent,
 }
 
-impl Clone for DateComponents {
+impl Clone for LocaleCurrency {
+    #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
+    fn clone(&self) -> Self {
+        match self.absent {}
+    }
+}
+
+impl LocaleCurrency {
+    /// `Foundation.Locale.Currency.init(stringLiteral:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(stringLiteral:)"))]
+    pub fn with_string_literal(platform: Platform, value: &str) -> LocaleCurrency {
+        let _ = value;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Currency.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier"))]
+    pub fn identifier(&self) -> String {
+        match self.absent {}
+    }
+
+    /// Sets `Foundation.Locale.Currency.identifier`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "identifier", set))]
+    pub fn set_identifier(&mut self, value: &str) {
+        let _ = value;
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Currency.debugDescription`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "debugDescription"))]
+    pub fn debug_description(&self) -> String {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Currency.init(_:)`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)"))]
+    pub fn new(platform: Platform, identifier: &str) -> LocaleCurrency {
+        let _ = identifier;
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Currency.hashValue`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "hashValue"))]
+    pub fn hash_value(&self) -> isize {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Currency.isISOCurrency`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(property = "isISOCurrency"))]
+    pub fn is_iso_currency(&self) -> bool {
+        match self.absent {}
+    }
+
+    /// `Foundation.Locale.Currency.unknown`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "unknown"))]
+    pub fn unknown(platform: Platform) -> LocaleCurrency {
+        platform.never()
+    }
+
+    /// `Foundation.Locale.Currency.isoCurrencies`.
+    #[cfg_attr(rydshift, rydshift_tool::apple(static_property = "isoCurrencies"))]
+    pub fn iso_currencies(platform: Platform) -> Vec<LocaleCurrency> {
+        platform.never()
+    }
+}
+
+/// `Foundation.Locale.HourCycle`.
+#[cfg_attr(rydshift, rydshift_tool::apple(cases = "Foundation.Locale.HourCycle"))]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum LocaleHourCycle {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "zeroToEleven"))]
+    ZeroToEleven,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "oneToTwelve"))]
+    OneToTwelve,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "zeroToTwentyThree"))]
+    ZeroToTwentyThree,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "oneToTwentyFour"))]
+    OneToTwentyFour,
+}
+
+/// `Foundation.Locale.IdentifierType`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(cases = "Foundation.Locale.IdentifierType")
+)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum LocaleIdentifierType {
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "icu"))]
+    Icu,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "bcp47"))]
+    Bcp47,
+    #[cfg_attr(rydshift, rydshift_tool::apple(case = "cldr"))]
+    Cldr,
+}
+
+/// `Foundation.Locale.Language`.
+#[cfg_attr(
+    rydshift,
+    rydshift_tool::apple(structure = "Foundation.Locale.Language")
+)]
+pub struct LocaleLanguage {
+    pub(crate) absent: Absent,
+}
+
+impl Clone for LocaleLanguage {
     #[cfg_attr(rydshift, rydshift_tool::apple(identity))]
     fn clone(&self) -> Self {
         match self.absent {}
